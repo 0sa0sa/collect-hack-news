@@ -30,7 +30,7 @@ OVERLAY = """(() => {
                 margin: -40px 0 0 -40px; border-radius: 50%; border: 5px solid #f59e0b;
                 background: rgba(245,158,11,.25); animation: __rip .7s ease-out forwards; }
     @keyframes __rip { from { transform: scale(.25); opacity: 1 } to { transform: scale(1.3); opacity: 0 } }
-    #__toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 2147483645;
+    #__toast { position: fixed; top: 14px; right: 18px; max-width: 46%; z-index: 2147483645;
                pointer-events: none; padding: 10px 22px; border-radius: 10px; background: rgba(17,24,39,.9);
                color: #fff; font: 600 22px/1.3 Inter, "Noto Sans CJK JP", sans-serif; display: none; }`;
   const svg = `<svg viewBox="0 0 24 24" width="36" height="36"><path d="M3 2 L3 20 L8 15.5 L11.5 23 L14.5 21.6 L11 14.3 L18 14 Z"
@@ -130,6 +130,7 @@ class Demo:
         await self.page.evaluate("t => window.__demo && window.__demo.toast(t)", text)
 
     def mark(self, id: str, label: str) -> None:
+        """Call before the action that starts a step: a clip from one mark to the next must end before the next state appears."""
         self.timeline.append({"id": id, "label": label, "t": round(time.monotonic() - self.t0, 2)})
         (OUT / "timeline.json").write_text(json.dumps(self.timeline, indent=2, ensure_ascii=False) + "\n")
 

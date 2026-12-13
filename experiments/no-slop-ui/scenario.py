@@ -78,9 +78,9 @@ async def run(page, demo):
     await demo.wait(3.5)
     await demo.shot("before-desktop-found")
 
+    demo.mark("after-desktop", "after, desktop, fresh load: blocked row first")
     await page.goto(f"{BASE}/after.html")
     await measure(page, "after_desktop")
-    demo.mark("after-desktop", "after, desktop, fresh load: blocked row first")
     await demo.toast("After · same data: blocked release first, owner beside it")
     await hunt(page, page.locator("main"), "after_desktop")
     await demo.wait(1.5)
@@ -90,6 +90,7 @@ async def run(page, demo):
     await demo.wait(2.5)
 
     # Phone: stage.html holds before and after as two real 390x820 iframes.
+    demo.mark("phone", "phone 390x820 side by side: before left, after right")
     await page.goto(f"{BASE}/stage.html")
     await page.wait_for_load_state("load")
     phone = {"before": page.locator("#before"), "after": page.locator("#after")}
@@ -103,7 +104,6 @@ async def run(page, demo):
 
     await measure(before, "before_phone")
     await measure(after, "after_phone")
-    demo.mark("phone", "phone 390x820 side by side: before left, after right")
     await say("Same task on a phone. Before: hero and metric cards fill the first screen.", 3)
     await demo.shot("before-phone", of=phone["before"])
     await demo.shot("after-phone", of=phone["after"])
@@ -116,8 +116,8 @@ async def run(page, demo):
     await say("Before: tapping the card slides a sheet up from the bottom.", 3)
     await demo.shot("before-phone-detail", of=phone["before"])
 
-    await hunt(after, phone["after"], "after_phone")
     demo.mark("after-phone", "after, phone: blocked row first, status and owner together")
+    await hunt(after, phone["after"], "after_phone")
     await say("After: the blocked row is first. Status and owner share one row.", 3)
     await demo.move_click(after.locator("[data-release][data-status=blocked] button"))
     demo.mark("after-phone-detail", "after, phone: tap opens details in place")
@@ -126,18 +126,18 @@ async def run(page, demo):
 
     # Control: the after layout in the original data order (blocked 5th), so
     # the sort and the layout can be told apart. Phone first, then desktop.
+    demo.mark("control-phone", "control, phone: after layout in original order")
     await page.evaluate("document.getElementById('after').src = 'after.html?order=source'")
     await demo.wait(0.5)
     after = await (await phone["after"].element_handle()).content_frame()
     await after.wait_for_load_state("load")
     await measure(after, "after_source_order_phone")
-    demo.mark("control-phone", "control, phone: after layout in original order")
     await say("Control: the after layout in the original order. Blocked is 5th here too.", 3.5)
     await demo.shot("after-source-order-phone", of=phone["after"])
 
+    demo.mark("control-desktop", "control, desktop: after layout in original order")
     await page.goto(f"{BASE}/after.html?order=source")
     await measure(page, "after_source_order_desktop")
-    demo.mark("control-desktop", "control, desktop: after layout in original order")
     await demo.toast("Control at 1280x800: after layout, original order")
     await demo.wait(3)
     await demo.toast("")

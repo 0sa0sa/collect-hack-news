@@ -107,6 +107,12 @@ def ffmpeg(*args: str) -> None:
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], check=True)
 
 
+# Screencast frames show a new page 0.08-0.18 s before its mark (measured on
+# three navigations), so a clip stops this long before the next mark to keep
+# the next state out of its last, frozen frame.
+MARK_LEAD = 0.3
+
+
 def probe_duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True, check=True)
@@ -178,7 +184,7 @@ def render(root: Path, slug: str, kind: str) -> Path:
         durs = join_wavs(wavs, audio)
         out = work / f"{si:02d}.mp4"
         if scene.kind == "demo":
-            start, end = marks[scene.clip["from"]], marks[scene.clip["to"]]
+            start, end = marks[scene.clip["from"]], marks[scene.clip["to"]] - MARK_LEAD
             demo_scene(rec, start, end, paths, durs, audio, out)
         else:
             still_scene(paths, durs, audio, out)
