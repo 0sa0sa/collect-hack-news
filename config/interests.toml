@@ -1,0 +1,27 @@
+# Placeholder interest profile. Another track overwrites this file.
+# Each topic: keywords are matched case-insensitively against title + URL host/path.
+
+[[topic]]
+name = "LLM agents"
+keywords = ["agent", "agents", "llm", "claude", "gpt", "mcp", "openai", "anthropic"]
+weight = 1.0
+
+[[topic]]
+name = "Programming languages"
+keywords = ["rust", "python", "go", "golang", "typescript", "zig", "compiler"]
+weight = 0.8
+
+[[topic]]
+name = "Web & frontend"
+keywords = ["browser", "css", "javascript", "react", "wasm", "webassembly"]
+weight = 0.6
+
+[[topic]]
+name = "Infrastructure"
+keywords = ["kubernetes", "linux", "database", "postgres", "sqlite", "cloud"]
+weight = 0.6
+
+[[topic]]
+name = "Security"
+keywords = ["security", "vulnerability", "cve", "exploit", "encryption", "privacy"]
+weight = 0.7

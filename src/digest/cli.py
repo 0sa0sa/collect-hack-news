@@ -1,0 +1,48 @@
+"""CLI: `digest collect` and `digest build`."""
+from __future__ import annotations
+
+import argparse
+import logging
+from datetime import datetime, timezone
+from pathlib import Path
+
+from digest.scoring import load_topics, rank
+from digest.site import build_site
+from digest.sources import fetch_all
+from digest.store import day_path, load_day, merge, write_day
+
+log = logging.getLogger("digest")
+
+
+def collect(root: Path) -> int:
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    path = day_path(root / "data", day)
+    fresh = fetch_all()
+    if not fresh:
+        log.error("no items fetched from any source")
+        return 1
+    items = merge(load_day(path), fresh)
+    write_day(path, day, rank(items, load_topics(root / "config/interests.toml")))
+    log.info("wrote %s (%d items)", path.relative_to(root), len(items))
+    return 0
+
+
+def build(root: Path, out: Path) -> int:
+    build_site(root, out, load_topics(root / "config/interests.toml"))
+    log.info("built %s", out)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="digest")
+    p.add_argument("--root", type=Path, default=Path.cwd(), help="project root")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("collect", help="fetch sources and write data/daily/YYYY-MM-DD.json")
+    b = sub.add_parser("build", help="render _site/")
+    b.add_argument("--out", type=Path, default=None)
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    root = args.root.resolve()
+    if args.cmd == "collect":
+        return collect(root)
+    return build(root, args.out or root / "_site")
