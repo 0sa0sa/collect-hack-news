@@ -24,7 +24,7 @@ from pathlib import Path
 KINDS = ("explainer", "demo")
 SCENE_KINDS = ("title", "diagram", "demo")
 MODEL = "claude-opus-5-5"
-PROMPT = Path(__file__).parent / "prompts" / "video-script.v1.md"
+PROMPT = Path(__file__).parent / "prompts" / "video-script.v2.md"
 MAX_LINE = 60  # hard limit; the prompt asks for ~45
 MIN_DIAGRAMS = 6
 ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -168,16 +168,32 @@ def load_marks(root: Path, slug: str) -> list[dict]:
     return json.loads(path.read_text()) if path.exists() else []
 
 
+def run_summary(path: Path, max_output: int = 1500) -> str:
+    """run.json without the timed casts, outputs trimmed: what a script writer needs."""
+    run = json.loads(path.read_text())
+    lines = []
+    for side in run["sides"]:
+        lines.append(f"## {side['name']}: {side['title']}")
+        for st in side["steps"]:
+            out = st["output"].strip()
+            if len(out) > max_output:
+                out = out[:max_output] + "\n..."
+            lines.append(f"### {st['id']} {st['title']}\n$ {st['cmd']}\n{out}\n[exit {st['exit']}, {st['wall_s']:.2f} s]")
+    return "\n\n".join(lines)
+
+
 def build_prompt(root: Path, slug: str, kind: str) -> str:
     post = find_post(root, slug).read_text()
     parts = [PROMPT.read_text().replace("{{KIND}}", kind), f"# 記事 ({slug})\n\n{post}"]
     for label, path in [
         ("実験ノート notes.md", root / "experiments" / slug / "notes.md"),
         ("計測結果 metrics.json", root / "sandbox/out" / slug / "metrics.json"),
+        ("ターミナルの実行記録 run.json の要約（手順ごとのコマンド・終了コード・実時間・出力）", root / "sandbox/out" / slug / "run.json"),
         ("録画のタイムライン timeline.json（clip の from/to にはこの id だけを使う）", root / "sandbox/out" / slug / "timeline.json"),
     ]:
         if path.exists():
-            parts.append(f"# {label}\n\n{path.read_text()}")
+            body = run_summary(path) if path.name == "run.json" else path.read_text()
+            parts.append(f"# {label}\n\n{body}")
     return "\n\n".join(parts)
 
 

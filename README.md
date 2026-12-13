@@ -75,7 +75,7 @@ uv run digest video render no-slop-ui   # → content/media/<slug>-{explainer,de
 uv run digest video embed no-slop-ui    # 図を本文へ挿入、front matter に video / poster を設定
 ```
 
-- 台本 `content/scripts/<slug>-<kind>.json` の形は `src/digest/script.py` の冒頭に書いてあります。場面は `title` / `diagram`（自己完結の SVG）/ `demo`（`timeline.json` のマーカー間を切り出す）で、`lines` がナレーション兼字幕です。LLM の出力はここで検証し、不正なら問題点を添えて 1 回だけ再生成します。プロンプトは `src/digest/prompts/video-script.v1.md`。台本は手で直してから `render` してもかまいません。
+- 台本 `content/scripts/<slug>-<kind>.json` の形は `src/digest/script.py` の冒頭に書いてあります。場面は `title` / `diagram`（自己完結の SVG）/ `demo`（`timeline.json` のマーカー間を切り出す）で、`lines` がナレーション兼字幕です。LLM の出力はここで検証し、不正なら問題点を添えて 1 回だけ再生成します。プロンプトは `src/digest/prompts/video-script.v2.md`（解説動画は初めての人向けの前提から始める）。台本は手で直してから `render` してもかまいません。
 - `render` は行ごとに音声（`.cache/voicevox/` にテキストのハッシュでキャッシュ）と 1280×720 の字幕付きフレーム（サンドボックスのイメージ内の Chromium、ネットワークなし）を作り、ffmpeg で H.264 + AAC に結合します。デモ場面はナレーションが録画区間より長ければ最後のフレームで止めて待ちます。
 - `embed` は `figure` 付きの図を `content/media/<slug>-fig-<id>.svg` に書き出し、記事の指定見出しの直後に `<figure class="diagram">` をマーカーコメントで囲んで入れます。再実行すると置き換わり、重複しません。
 - 動画と記事には「VOICEVOX:ずんだもん」のクレジットを入れます。
