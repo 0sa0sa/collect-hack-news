@@ -202,3 +202,9 @@ figure.compare{min-width:0}
   .post figure.diagram figcaption,.post .explainer figcaption,.post figure.compare figcaption{max-width:40rem;margin-left:auto;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* text compares: Split puts both panes side by side (stacked on phones); Before/After show one */
+.compare-stage.is-text .compare-handle{display:none}
+.compare-stage.is-sbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line)}
+.compare-stage.is-sbs .compare-layer-after{grid-area:1/2;clip-path:none}
+@media (max-width:40rem){.compare-stage.is-sbs{grid-template-columns:minmax(0,1fr)}.compare-stage.is-sbs .compare-layer-after{grid-area:2/1}}
+.compare-stage.is-sbs .compare-layer{position:relative}

@@ -106,6 +106,7 @@ def label_compares(html: str) -> str:
 
 
 # Turns each figure.compare into a stacked stage: Before underneath, After clipped from the left at --pos.
+# Text (code, terminal output) has nothing to compare across a cut line, so its Split shows both panes side by side.
 COMPARE_JS = r"""(()=>{
 const E=(t,c,a)=>{const e=document.createElement(t);if(c)e.className=c;for(const k in a||{})e.setAttribute(k,a[k]);return e};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -127,12 +128,13 @@ document.querySelectorAll('figure.compare').forEach((fig,n)=>{
   const press=(bs,v)=>bs.forEach(([b,x])=>b.setAttribute('aria-pressed',String(x===v)));
   const bar=E('div','compare-bar');
   const setPos=v=>{v=Math.max(0,Math.min(100,Math.round(v)));range.value=v;stage.style.setProperty('--pos',v+'%');
-    range.setAttribute('aria-valuetext',L[0]+' '+v+'%、'+L[1]+' '+(100-v)+'%');press(posBtns,v)};
+    range.setAttribute('aria-valuetext',L[0]+' '+v+'%、'+L[1]+' '+(100-v)+'%');stage.classList.toggle('is-sbs',!media&&v>0&&v<100);press(posBtns,v)};
   let vBtns=[];
   if(variants.length>1){const [g,bs]=seg('表示サイズ',variants.map(v=>[cap(v),v]),v=>setVariant(v));vBtns=bs;bar.append(g)}
   const [pg,posBtns]=seg('比較の表示',[[L[0],100],['Split',50],[L[1],0]],setPos);bar.append(pg);
   range.addEventListener('input',()=>setPos(+range.value));
   const media=stage.querySelector('pre,code,textarea')===null;
+  stage.classList.toggle('is-text',!media);
   const x2pos=x=>{const r=stage.getBoundingClientRect();return (x-r.left)/r.width*100};
   stage.addEventListener('pointerdown',e=>{
     if(e.button||!(media||handle.contains(e.target)))return;
