@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>terminal replay</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; background: #0b1020; }
+  #__cur { display: none !important; }
+  body { font-family: "Noto Sans CJK JP", sans-serif; color: #e5e7eb; }
+  .top { height: 92px; padding: 18px 36px 0; display: flex; align-items: flex-end; justify-content: space-between; }
+  .top .side { font-size: 20px; font-weight: 700; letter-spacing: .08em; padding: 4px 14px; border-radius: 6px; }
+  .side.before { background: #7f1d1d; color: #fee2e2; }
+  .side.after { background: #14532d; color: #dcfce7; }
+  .top h1 { font-size: 26px; font-weight: 700; flex: 1; margin-left: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top .stepno { font-size: 20px; color: #94a3b8; margin-left: 18px; }
+  .win { position: absolute; left: 36px; right: 36px; top: 108px; bottom: 56px; background: #111827;
+         border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
+  .chrome { height: 34px; background: #1f2937; display: flex; align-items: center; padding: 0 14px; gap: 8px; }
+  .chrome i { width: 12px; height: 12px; border-radius: 50%; background: #475569; display: block; }
+  .chrome span { margin-left: 12px; font: 15px "Liberation Mono", monospace; color: #94a3b8; }
+  #screen { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; padding: 12px 18px;
+            font: 18px/1.42 "Liberation Mono", "Noto Sans Mono CJK JP", monospace; white-space: pre; color: #e5e7eb;
+            display: flex; flex-direction: column; justify-content: flex-end; }
+  #screen div { min-height: 25.5px; }
+  .caret { background: #e5e7eb; color: #111827; }
+  .foot { position: absolute; left: 36px; right: 36px; bottom: 10px; height: 36px; display: flex; align-items: center;
+          justify-content: space-between; font-size: 19px; color: #94a3b8; }
+  #wait { color: #fbbf24; font-weight: 700; visibility: hidden; }
+  #wait.on { visibility: visible; }
+  .spin { display: inline-block; width: 16px; height: 16px; border: 3px solid #fbbf24; border-right-color: transparent;
+          border-radius: 50%; vertical-align: -2px; margin-right: 8px; animation: r .8s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg) } }
+  .card { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+          background: rgba(11,16,32,.96); }
+  .card.on { display: flex; }
+  .card .box { text-align: center; }
+  .card .tag { font-size: 30px; font-weight: 800; letter-spacing: .12em; padding: 8px 26px; border-radius: 8px; display: inline-block; }
+  .card h2 { font-size: 40px; margin-top: 26px; font-weight: 800; }
+  .card p { margin-top: 18px; font-size: 22px; color: #94a3b8; }
+  table { margin: 24px auto 0; border-collapse: collapse; font-size: 22px; }
+  td { padding: 8px 18px; border-bottom: 1px solid #334155; text-align: left; }
+  td.num { text-align: right; font-family: "Liberation Mono", monospace; }
+  .okc { color: #4ade80; } .ngc { color: #f87171; }
+</style>
+</head>
+<body>
+<div class="top"><span id="side" class="side before">BEFORE</span><h1 id="title"></h1><span id="stepno" class="stepno"></span></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i><span id="wintitle">sandbox</span></div><div id="screen"></div></div>
+<div class="foot"><span id="wait"><span class="spin"></span><span id="waittext"></span></span><span id="clock"></span></div>
+<div id="card" class="card"><div class="box" id="cardbox"></div></div>
+<script>
+const DATA = /*DATA*/null;
+const ROWS = 22;
+const PALETTE = ["#1f2937","#f87171","#4ade80","#facc15","#60a5fa","#c084fc","#22d3ee","#e5e7eb",
+                 "#6b7280","#fca5a5","#86efac","#fde68a","#93c5fd","#d8b4fe","#67e8f9","#ffffff"];
+const COLS = DATA.cols;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// A small terminal: lines of [char, css] cells, a cursor, SGR colors,
+// carriage return, erase-in-line and cursor-left/right; other escapes are dropped.
+let lines = [[]], row = 0, col = 0, style = {}, dirty = true, caret = false;
+function css() {
+  let s = "";
+  if (style.fg) s += `color:${style.fg};`;
+  if (style.bg) s += `background:${style.bg};`;
+  if (style.bold) s += "font-weight:700;";
+  if (style.dim) s += "opacity:.6;";
+  if (style.ul) s += "text-decoration:underline;";
+  return s;
+}
+function color256(n) {
+  if (n < 16) return PALETTE[n];
+  if (n >= 232) { const v = 8 + (n - 232) * 10; return `rgb(${v},${v},${v})`; }
+  n -= 16; const c = x => x ? 55 + x * 40 : 0;
+  return `rgb(${c(Math.floor(n / 36))},${c(Math.floor(n / 6) % 6)},${c(n % 6)})`;
+}
+function sgr(params) {
+  const p = params.length ? params.split(";").map(Number) : [0];
+  for (let i = 0; i < p.length; i++) {
+    const n = p[i];
+    if (n === 0) style = {};
+    else if (n === 1) style.bold = true;
+    else if (n === 2) style.dim = true;
+    else if (n === 4) style.ul = true;
+    else if (n === 22) { style.bold = false; style.dim = false; }
+    else if (n === 24) style.ul = false;
+    else if (n >= 30 && n <= 37) style.fg = PALETTE[n - 30 + (style.bold ? 8 : 0)];
+    else if (n >= 90 && n <= 97) style.fg = PALETTE[n - 90 + 8];
+    else if (n === 39) delete style.fg;
+    else if (n >= 40 && n <= 47) style.bg = PALETTE[n - 40];
+    else if (n === 49) delete style.bg;
+    else if ((n === 38 || n === 48) && p[i + 1] === 5) { style[n === 38 ? "fg" : "bg"] = color256(p[i + 2]); i += 2; }
+    else if ((n === 38 || n === 48) && p[i + 1] === 2) { style[n === 38 ? "fg" : "bg"] = `rgb(${p[i+2]},${p[i+3]},${p[i+4]})`; i += 4; }
+  }
+}
+function newline() { row++; col = 0; if (!lines[row]) lines[row] = []; }
+function put(ch) {
+  if (col >= COLS) newline();
+  lines[row][col++] = [ch, css()];
+}
+let pending = "";
+function write(data) {
+  data = pending + data; pending = "";
+  for (let i = 0; i < data.length; i++) {
+    const ch = data[i];
+    if (ch === "\x1b") {
+      const rest = data.slice(i);
+      let m = rest.match(/^\x1b\[([0-9;?]*)[ -\/]*([@-~])/);
+      if (m) {
+        const [all, params, fin] = m, n = parseInt(params || "1", 10);
+        if (fin === "m") sgr(params.replace("?", ""));
+        else if (fin === "K") { const mode = parseInt(params || "0", 10); if (mode === 2) lines[row] = []; else lines[row].length = Math.min(lines[row].length, col); }
+        else if (fin === "G") col = Math.max(0, n - 1);
+        else if (fin === "C") col += n;
+        else if (fin === "D") col = Math.max(0, col - n);
+        else if (fin === "J" && params === "2") { lines = [[]]; row = 0; col = 0; }
+        i += all.length - 1; continue;
+      }
+      m = rest.match(/^\x1b\][^\x07\x1b]*(\x07|\x1b\\)/) || rest.match(/^\x1b[()][A-Z0-9]/) || rest.match(/^\x1b[=>78]/);
+      if (m) { i += m[0].length - 1; continue; }
+      if (rest.length < 8) { pending = rest; break; }  // escape split across chunks
+      continue;
+    }
+    if (ch === "\r") col = 0;
+    else if (ch === "\n") newline();
+    else if (ch === "\b") col = Math.max(0, col - 1);
+    else if (ch === "\t") { do put(" "); while (col % 8); }
+    else if (ch >= " ") put(ch);
+  }
+  dirty = true;
+}
+function render() {
+  if (!dirty) return; dirty = false;
+  const view = lines.slice(-ROWS);
+  const base = lines.length - view.length;
+  $("screen").innerHTML = view.map((cells, k) => {
+    let out = "", run = "", cur = null;
+    const flush = () => { if (run) out += cur ? `<span style="${cur}">${esc(run)}</span>` : esc(run); run = ""; };
+    for (let c = 0; c < cells.length; c++) {
+      const [ch, st] = cells[c] || [" ", ""];
+      if (st !== cur) { flush(); cur = st; }
+      run += ch;
+    }
+    flush();
+    if (caret && base + k === row) out += `<span class="caret"> </span>`;
+    return `<div>${out}</div>`;
+  }).join("");
+}
+
+let wait = null, sideName = "before";
+const fmt = s => s < 10 ? s.toFixed(2) : s.toFixed(1);
+function apply(e) {
+  switch (e.do) {
+    case "mark": if (window.__mark) window.__mark(e.id, e.label); break;
+    case "side": {
+      sideName = e.side;
+      lines = [[]]; row = 0; col = 0; style = {}; caret = false; dirty = true;
+      $("side").className = "side " + e.side; $("side").textContent = e.side.toUpperCase();
+      $("title").textContent = DATA.heading; $("stepno").textContent = "";
+      $("wintitle").textContent = "sandbox — ~/";
+      $("clock").textContent = "";
+      $("cardbox").innerHTML = `<span class="tag side ${e.side}">${e.side.toUpperCase()}</span><h2>${esc(e.title)}</h2><p>${esc(DATA.heading)}</p>`;
+      $("card").classList.add("on");
+      break;
+    }
+    case "step":
+      $("card").classList.remove("on");
+      $("title").textContent = e.title; $("stepno").textContent = `手順 ${e.n} / ${e.of}`;
+      $("clock").textContent = "";
+      break;
+    case "prompt": {
+      if (lines[row].length) newline();
+      const dir = e.cwd === "." ? "" : e.cwd;
+      write(`\x1b[1;32msandbox\x1b[0m:\x1b[1;34m~/${dir}\x1b[0m$ `); caret = true; break;
+    }
+    case "type": write(e.ch); break;
+    case "enter": caret = false; write("\r\n"); break;
+    case "out": wait = null; $("wait").classList.remove("on"); write(e.data); break;
+    case "wait": wait = { start: performance.now(), dur: e.dur * 1000, from: e.real_from, to: e.real_to }; break;
+    case "exit": {
+      wait = null; $("wait").classList.remove("on");
+      if (lines[row].length) newline();
+      const okc = e.ok ? "32" : "31";
+      const note = e.code !== 0 && e.ok ? "（想定どおり）" : (e.ok ? "" : "（想定外）");
+      write(`\x1b[2m[\x1b[0;${okc}mexit ${e.code}\x1b[0;2m${note} · ${fmt(e.wall)} s]\x1b[0m`);
+      $("clock").textContent = `実時間 ${fmt(e.wall)} 秒`;
+      break;
+    }
+    case "summary": {
+      const rows = e.rows.map(r => `<tr><td>${esc(r.title)}</td><td class="num ${r.ok ? "okc" : "ngc"}">exit ${r.exit}${r.exit !== 0 && r.ok ? "（想定どおり）" : (r.ok ? "" : "（想定外）")}</td><td class="num">${fmt(r.wall)} s</td></tr>`).join("");
+      $("cardbox").innerHTML = `<span class="tag side ${e.side}">${e.side.toUpperCase()}</span><h2>${esc(e.title)}</h2><table>${rows}</table>`;
+      $("card").classList.add("on");
+      $("stepno").textContent = "";
+      break;
+    }
+    case "done": window.__done = true; break;
+  }
+}
+
+const events = DATA.events;
+let next = 0, t0 = null;
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const t = (now - t0) / 1000;
+  while (next < events.length && events[next].at <= t) apply(events[next++]);
+  if (wait) {
+    const k = Math.min(1, (now - wait.start) / wait.dur);
+    $("waittext").textContent = `実行中… 実時間 ${fmt(wait.from + (wait.to - wait.from) * k)} 秒（待ち時間は早送り）`;
+    $("wait").classList.add("on");
+  }
+  render();
+  if (next < events.length) requestAnimationFrame(frame);
+}
+document.fonts.ready.then(() => requestAnimationFrame(frame));
+</script>
+</body>
+</html>

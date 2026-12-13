@@ -1,4 +1,4 @@
-"""CLI: `digest collect`, `digest build`, `digest video script|render|embed`."""
+"""CLI: `digest collect`, `digest build`, `digest term`, `digest video script|render|embed`."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
-from digest import embed, script, video
+from digest import embed, script, term, video
 from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
@@ -59,6 +59,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("collect", help="fetch sources and write data/daily/YYYY-MM-DD.json")
     b = sub.add_parser("build", help="render _site/")
     b.add_argument("--out", type=Path, default=None)
+    t = sub.add_parser("term", help="run experiments/<slug>/steps.toml in the sandbox and record a terminal replay")
+    t.add_argument("slug")
+    t.add_argument("--no-run", action="store_true", help="reuse sandbox/out/<slug>/run.json; only re-record and re-cut")
     v = sub.add_parser("video", help="narrated videos for a hands-on post")
     v.add_argument("step", choices=["script", "render", "embed"],
                    help="script: claude -p writes content/scripts/<slug>-<kind>.json; "
@@ -70,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     if args.cmd == "collect":
         return collect(root)
+    if args.cmd == "term":
+        return term.term(root, args.slug, rerun=not args.no_run)
     if args.cmd == "video":
         return video_cmd(root, args.step, args.slug, args.kind)
     return build(root, args.out or root / "_site")

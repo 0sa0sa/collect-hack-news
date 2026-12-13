@@ -49,6 +49,21 @@ python3 -m http.server -d _site   # ローカル確認
 - `demo.mark(id, label)`: `timeline.json` に `{id, label, t}`（録画開始からの秒）を追記。解説動画はこのマーカー間を切り出す
 - `await demo.toast(text)` / `await demo.shot(name, of=locator)` / `await demo.wait(seconds)`
 
+### ターミナルの実験（CLI・Go・Rust）
+
+サンドボックスのイメージには Go（1.27.5）と Rust（rustup minimal、1.100.1）も入っています。コマンドを打つ実験は `experiments/<slug>/steps.toml` に before / after の手順を書き、次を実行します。
+
+```sh
+uv run digest term <slug>            # 実行 → 録画 → 切り出し → グラフ
+uv run digest term <slug> --no-run   # run.json を使い回して録画と切り出しだけやり直す
+```
+
+- `steps.toml` の形は `src/digest/term.py` の冒頭にあります。`[[side]]`（`name = "before"|"after"`、任意で `dir`・`show`・`artifacts`）ごとに `[[side.step]]`（`title`・`cmd`、任意で `expect` = 出力に含まれるべき文字列、`exit` = 期待する終了コード）を並べます。
+- ネットワークが使えるのは `[fetch]` の `cmd`（`cargo fetch` など）だけです。取得物は `.cache/term/<slug>/` に残り、手順本体は `--network none` のコンテナで、側ごとに実験フォルダの新しいコピーと空の Go ビルドキャッシュから動きます。
+- 各手順は pty の中で動くので、stdout と stderr が混ざった順序と色がそのまま残ります。結果は `sandbox/out/<slug>/run.json`（手順ごとの `cast` = `{t, stream, data}` の列、終了コード、壁時計時間、`show` で指定したコード片）と、`artifacts` で指定したファイルです。
+- 録画は、記録した出力を再生するページ（1 文字ずつ入力、出力は元のタイミング。0.7 秒を超える待ちは早送りし「実行中… 実時間 N 秒」を表示）を Playwright で撮ります。マーカーは `<side>`・`<side>-<n>`（手順）・`<side>-sum`（まとめ）で、デモ台本の `clip` に使えます。
+- 出力: `sandbox/out/<slug>/recording.mp4` と `timeline.json`、`content/media/<slug>-term-{before,after}.mp4`（+ `.jpg`）。`experiments/<slug>/charts.py` に `charts(run, out_dir) -> {名前: SVG}` があれば `content/media/<slug>-chart-<名前>.svg` も書きます。
+
 ## 解説動画（ずんだもんナレーション）
 
 ハンズオン記事には、冒頭の解説動画（背景と図解 → 録画 → まとめ）と、録画に解説を重ねたデモ動画を付けます。録画（`sandbox/run.sh`）の後に、VOICEVOX エンジン（`http://127.0.0.1:50021`、ずんだもん ノーマル = speaker 3）を起動した状態で実行します。
