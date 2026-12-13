@@ -14,3 +14,10 @@ def test_clean_post_passes(tmp_path):
     posts.mkdir(parents=True)
     (posts / "a.md").write_text("Show HN demo, see https://example.com/@scope/pkg\n")
     assert find_leaks(tmp_path) == []
+
+
+def test_versioned_package_is_not_an_email(tmp_path):
+    posts = tmp_path / "content/posts"
+    posts.mkdir(parents=True)
+    (posts / "a.md").write_text("npx skills@1.10.1 add x; mail me at dev@mail.example.org\n")
+    assert [l.split(": ")[2] for l in find_leaks(tmp_path)] == ["dev@mail.example.org"]
