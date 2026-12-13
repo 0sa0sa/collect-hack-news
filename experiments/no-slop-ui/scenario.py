@@ -39,48 +39,27 @@ BOTH_VISIBLE = """() => {
   });
 }"""
 
-CAPTION = """text => {
-  let c = document.getElementById('__caption');
-  if (!c) {
-    c = document.createElement('div');
-    c.id = '__caption';
-    c.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px 14px;'
-      + 'background:rgba(0,0,0,.82);color:#fff;font:600 16px/1.35 system-ui,sans-serif;pointer-events:none';
-    document.body.appendChild(c);
-  }
-  c.textContent = text;
-  c.style.display = text ? 'block' : 'none';
-}"""
-
 HIGHLIGHT = """() => {
   const b = document.querySelector('[data-release][data-status=blocked]');
   for (const k of ['status', 'owner']) b.querySelector(`[data-role=${k}]`).style.outline = '3px solid #f59e0b';
 }"""
 
 
-async def run(page, shot):
+async def run(page, demo):
     metrics = {"task": "find the blocked release and its owner from a fresh page load"}
-
-    async def caption(text, hold=0.0):
-        await page.evaluate(CAPTION, text)
-        await page.wait_for_timeout(int(hold * 1000))
-
-    async def snap(name):
-        await page.evaluate(CAPTION, "")
-        await shot(name)
 
     async def measure(target, label):
         m = await target.evaluate(MEASURE)
         m["data"] = await target.evaluate("JSON.stringify(RELEASES)")
         metrics[label] = m
 
-    async def hunt(target, label):
-        """Scroll like a reader, one wheel notch at a time over the target, until
-        the blocked release's status and owner are both on screen."""
+    async def hunt(target, over, label):
+        """Scroll like a reader, one 200px wheel step at a time over `over`,
+        until the blocked release's status and owner are both on screen."""
         steps = 0
         while not await target.evaluate(BOTH_VISIBLE) and steps < 30:
-            await page.mouse.wheel(0, 200)
-            await page.wait_for_timeout(450)
+            await demo.scroll(200, over=over if steps == 0 else None)
+            await demo.wait(0.3)
             steps += 1
         metrics[label]["wheel_steps_to_find"] = steps
         await target.evaluate(HIGHLIGHT)
@@ -89,19 +68,26 @@ async def run(page, shot):
     # Desktop 1280x800: before, then after, each from the top of a fresh load.
     await page.goto(f"{BASE}/before.html")
     await measure(page, "before_desktop")
-    await caption("Before (1280x800): which release is blocked, and who owns it?", 3)
-    await snap("before-desktop")
-    await page.mouse.move(640, 400)
-    steps = await hunt(page, "before_desktop")
-    await caption(f"Found after {steps} scroll steps. The label says 'Needs attention', not 'Blocked'.", 3.5)
-    await snap("before-desktop-found")
+    demo.mark("before-desktop", "before, desktop, fresh load")
+    await demo.toast("Before · 1280x800: which release is blocked, and who owns it?")
+    await demo.wait(3)
+    await demo.shot("before-desktop")
+    steps = await hunt(page, page.locator("main"), "before_desktop")
+    demo.mark("before-desktop-found", f"before, desktop: found after {steps} wheel steps")
+    await demo.toast(f"Found after {steps} scroll steps · label says 'Needs attention'")
+    await demo.wait(3.5)
+    await demo.shot("before-desktop-found")
 
     await page.goto(f"{BASE}/after.html")
     await measure(page, "after_desktop")
-    await caption("After (same data): the blocked release is the first row, owner beside it", 1.5)
-    await hunt(page, "after_desktop")
-    await page.wait_for_timeout(2500)
-    await snap("after-desktop")
+    demo.mark("after-desktop", "after, desktop, fresh load: blocked row first")
+    await demo.toast("After · same data: blocked release first, owner beside it")
+    await hunt(page, page.locator("main"), "after_desktop")
+    await demo.wait(1.5)
+    await demo.shot("after-desktop")
+    await demo.move_click(page.locator("[data-release][data-status=blocked] button"))
+    demo.mark("after-desktop-detail", "after, desktop: details open in place")
+    await demo.wait(2.5)
 
     # Phone: stage.html holds before and after as two real 390x820 iframes.
     await page.goto(f"{BASE}/stage.html")
@@ -113,45 +99,49 @@ async def run(page, shot):
 
     async def say(text, hold):
         await page.evaluate(stage_caption, text)
-        await page.wait_for_timeout(int(hold * 1000))
-
-    async def phone_shot(side, name):
-        await phone[side].screenshot(path=f"/work/out/{name}.png")
+        await demo.wait(hold)
 
     await measure(before, "before_phone")
     await measure(after, "after_phone")
+    demo.mark("phone", "phone 390x820 side by side: before left, after right")
     await say("Same task on a phone. Before: hero and metric cards fill the first screen.", 3)
-    await phone_shot("before", "before-phone")
-    await phone_shot("after", "after-phone")
-    box = await phone["before"].bounding_box()
-    await page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-    steps = await hunt(before, "before_phone")
+    await demo.shot("before-phone", of=phone["before"])
+    await demo.shot("after-phone", of=phone["after"])
+    steps = await hunt(before, phone["before"], "before_phone")
+    demo.mark("before-phone-found", f"before, phone: found after {steps} wheel steps")
     await say(f"Before: {steps} scroll steps. Status sits at the top of the card, owner below the button.", 3)
-    await phone_shot("before", "before-phone-found")
-    await before.click("[data-release][data-status=blocked]")
+    await demo.shot("before-phone-found", of=phone["before"])
+    await demo.move_click(before.locator("[data-release][data-status=blocked]"))
+    demo.mark("before-phone-detail", "before, phone: tap opens a bottom sheet")
     await say("Before: tapping the card slides a sheet up from the bottom.", 3)
-    await phone_shot("before", "before-phone-detail")
+    await demo.shot("before-phone-detail", of=phone["before"])
 
-    await hunt(after, "after_phone")
+    await hunt(after, phone["after"], "after_phone")
+    demo.mark("after-phone", "after, phone: blocked row first, status and owner together")
     await say("After: the blocked row is first. Status and owner share one row.", 3)
-    await after.click("[data-release][data-status=blocked] button")
+    await demo.move_click(after.locator("[data-release][data-status=blocked] button"))
+    demo.mark("after-phone-detail", "after, phone: tap opens details in place")
     await say("After: tapping the row opens the details in place.", 3.5)
-    await phone_shot("after", "after-phone-detail")
+    await demo.shot("after-phone-detail", of=phone["after"])
 
     # Control: the after layout in the original data order (blocked 5th), so
     # the sort and the layout can be told apart. Phone first, then desktop.
     await page.evaluate("document.getElementById('after').src = 'after.html?order=source'")
-    await page.wait_for_timeout(500)
+    await demo.wait(0.5)
     after = await (await phone["after"].element_handle()).content_frame()
     await after.wait_for_load_state("load")
     await measure(after, "after_source_order_phone")
+    demo.mark("control-phone", "control, phone: after layout in original order")
     await say("Control: the after layout in the original order. Blocked is 5th here too.", 3.5)
-    await phone_shot("after", "after-source-order-phone")
+    await demo.shot("after-source-order-phone", of=phone["after"])
 
     await page.goto(f"{BASE}/after.html?order=source")
     await measure(page, "after_source_order_desktop")
-    await caption("Control at 1280x800: after layout, original order", 3)
-    await snap("after-source-order-desktop")
+    demo.mark("control-desktop", "control, desktop: after layout in original order")
+    await demo.toast("Control at 1280x800: after layout, original order")
+    await demo.wait(3)
+    await demo.toast("")
+    await demo.shot("after-source-order-desktop")
 
     datas = {metrics[k].pop("data") for k in list(metrics) if k != "task"}
     metrics["same_data_in_both_pages"] = len(datas) == 1

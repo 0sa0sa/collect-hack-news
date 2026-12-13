@@ -40,7 +40,14 @@ python3 -m http.server -d _site   # ローカル確認
 
 `content/posts/YYYY-MM-DD-slug.md` に TOML フロントマター（`+++` で囲む: `title`, `date`, `tags`, `summary`）と Markdown 本文を書きます。動画などは `content/media/` に置き、本文から `<video controls src="../../media/x.mp4"></video>` のように相対パスで参照します（`/posts/<slug>/` から 2 階層上がサイトルート）。例: `2026-12-13-no-slop-ui.md`。
 
-実験はサンドボックスで動かします。`experiments/<slug>/` に `scenario.py`（`async def run(page, shot)`、任意で `SIZE`）と任意の `setup.sh` を置き、`sandbox/run.sh experiments/<slug>` を実行すると、隔離したコンテナ（Node 24 と Chromium 入り）で録画して `content/media/<slug>.mp4` とスクリーンショットを出力します。
+実験はサンドボックスで動かします。`experiments/<slug>/` に `scenario.py`（`async def run(page, demo)`、任意で `SIZE`）と任意の `setup.sh` を置き、`sandbox/run.sh experiments/<slug>` を実行すると、隔離したコンテナ（Node 24、Chromium、Inter と Noto CJK フォント入り）で録画し、`sandbox/out/<slug>/` に `recording.mp4`・`timeline.json`・`metrics.json` などを、`content/media/<slug>-*.png` にスクリーンショットを出力します。
+
+録画には大きなカーソルとクリック時の波紋が映ります。シナリオでは操作をすべて `demo` 経由で行います（`sandbox/record.py` の `Demo`）。
+
+- `await demo.move_click(locator)`: カーソルを要素まで滑らかに動かし、波紋を出してクリック（iframe 内の要素も可）
+- `await demo.scroll(dy, over=locator)`: 100px 刻みのホイールで見える速さでスクロール
+- `demo.mark(id, label)`: `timeline.json` に `{id, label, t}`（録画開始からの秒）を追記。解説動画はこのマーカー間を切り出す
+- `await demo.toast(text)` / `await demo.shot(name, of=locator)` / `await demo.wait(seconds)`
 
 ## プライバシールール
 
