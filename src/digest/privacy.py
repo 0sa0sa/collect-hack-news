@@ -1,0 +1,33 @@
+"""Block publishing text that looks like personal information.
+
+Runs before every build over the files that end up on the site.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+PATTERNS = {
+    "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"),
+    "x handle": re.compile(r"(?<![\w/])@[A-Za-z0-9_]{2,15}\b"),
+    "home path": re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+"),
+    "phone": re.compile(r"\b0\d{1,4}-\d{1,4}-\d{3,4}\b"),
+    "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})"),
+}
+ALLOWED = {"noreply@anthropic.com"}
+SCANNED = ("content/posts", "config", "sandbox/out")
+TEXT = {".md", ".toml", ".txt", ".html", ".json", ".log"}
+
+
+def find_leaks(root: Path) -> list[str]:
+    leaks = []
+    for base in SCANNED:
+        for path in sorted((root / base).rglob("*")):
+            if path.suffix not in TEXT or not path.is_file():
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                for kind, rx in PATTERNS.items():
+                    for m in rx.finditer(line):
+                        if m.group() not in ALLOWED:
+                            leaks.append(f"{path.relative_to(root)}:{n}: {kind}: {m.group()}")
+    return leaks

@@ -6,6 +6,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
+from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
 from digest.sources import fetch_all
@@ -28,6 +29,10 @@ def collect(root: Path) -> int:
 
 
 def build(root: Path, out: Path) -> int:
+    leaks = find_leaks(root)
+    if leaks:
+        log.error("possible personal information, refusing to build:\n%s", "\n".join(leaks))
+        return 1
     build_site(root, out, load_topics(root / "config/interests.toml"))
     log.info("built %s", out)
     return 0
