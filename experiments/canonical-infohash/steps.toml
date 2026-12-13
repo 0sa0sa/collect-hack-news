@@ -1,0 +1,83 @@
+# Same fake model folder, two torrent packers each (Go and Rust).
+# before: each packer makes its own reasonable choices; after: both follow the
+# Canonical Packing Standard v1. `uv run digest term canonical-infohash`.
+title = "同じモデルフォルダ、同じ infohash になるか"
+
+[fetch]  # the only phase with network: Rust crates (sha1, sha2) into .cache/term/
+cmd = ["cd after/rust && cargo fetch --locked", "cd before/rust && cargo fetch --locked"]
+
+[[side]]
+name = "before"
+title = "Go と Rust がそれぞれ自分流に詰める"
+dir = "before"
+show = ["before/go/main.go#L49-L62", "before/rust/src/main.rs#L211-L218"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "道具のバージョンを確かめる"
+  cmd = "go version && cargo --version"
+
+  [[side.step]]
+  title = "架空のモデルフォルダを 2 つ作る"
+  cmd = "python3 ../mkmodel.py ../data"
+  expect = "total"
+
+  [[side.step]]
+  title = "Go をコンパイルする"
+  cmd = "go build -o bin/pack-go ./go && ls -l bin/"
+
+  [[side.step]]
+  title = "Rust をコンパイルする"
+  cmd = "cd rust && cargo build --release --offline"
+
+  [[side.step]]
+  title = "同じフォルダを 2 つの道具で詰める"
+  cmd = "bin/pack-go ../data/a/tiny-model; rust/target/release/pack-rs ../data/a/tiny-model"
+
+  [[side.step]]
+  title = "2 コピー × 10 回ずつ詰めて比べる"
+  cmd = "python3 ../check.py bin/pack-go rust/target/release/pack-rs"
+  expect = "distinct infohashes across all tools: 2"
+
+  [[side.step]]
+  title = "仕様のテストベクタと照合する"
+  cmd = "bash ../golden.sh bin/pack-go rust/target/release/pack-rs"
+  exit = 1
+
+[[side]]
+name = "after"
+title = "どちらも Canonical Packing Standard に従う"
+dir = "after"
+show = ["after/go/main.go#L53-L76", "after/rust/src/main.rs#L211-L218"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "道具のバージョンを確かめる"
+  cmd = "go version && cargo --version"
+
+  [[side.step]]
+  title = "架空のモデルフォルダを 2 つ作る"
+  cmd = "python3 ../mkmodel.py ../data"
+  expect = "total"
+
+  [[side.step]]
+  title = "Go をコンパイルする"
+  cmd = "go build -o bin/pack-go ./go && ls -l bin/"
+
+  [[side.step]]
+  title = "Rust をコンパイルする"
+  cmd = "cd rust && cargo build --release --offline"
+
+  [[side.step]]
+  title = "同じフォルダを 2 つの道具で詰める"
+  cmd = "bin/pack-go ../data/a/tiny-model; rust/target/release/pack-rs ../data/a/tiny-model"
+
+  [[side.step]]
+  title = "2 コピー × 10 回ずつ詰めて比べる"
+  cmd = "python3 ../check.py bin/pack-go rust/target/release/pack-rs"
+  expect = "distinct infohashes across all tools: 1"
+
+  [[side.step]]
+  title = "仕様のテストベクタと照合する"
+  cmd = "bash ../golden.sh bin/pack-go rust/target/release/pack-rs"
+  expect = "PASS  pack-rs"

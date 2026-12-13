@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="34" fill="#191919" text-anchor="start" font-weight="700">1 回詰めるのにかかった時間（65 MiB、20 回ずつ）</text>
+<text x="60" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">点 = 1 回、縦棒 = 中央値。同じマシン・同じ実行の中での比較で、言語の速さ比べではない</text>
+<line x1="330.0" y1="150" x2="330.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="330.0" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.00</text>
+<line x1="504.0" y1="150" x2="504.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="504.0" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.05</text>
+<line x1="678.0" y1="150" x2="678.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="678.0" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.10</text>
+<line x1="852.0" y1="150" x2="852.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="852.0000000000001" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.15</text>
+<line x1="1026.0" y1="150" x2="1026.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1026.0" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.20</text>
+<line x1="1200.0" y1="150" x2="1200.0" y2="600" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1200.0" y="634" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.25</text>
+<text x="765.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#666666" text-anchor="middle" font-weight="400">秒（壁時計時間、プロセス起動を含む）</text>
+<text x="60" y="208" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">Go before（v1 のみ）</text>
+<circle cx="525.8" cy="190" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.056 秒</title></circle>
+<circle cx="510.9" cy="200" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.052 秒</title></circle>
+<circle cx="484.5" cy="210" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.044 秒</title></circle>
+<circle cx="524.3" cy="195" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.056 秒</title></circle>
+<circle cx="532.7" cy="205" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.058 秒</title></circle>
+<circle cx="468.1" cy="190" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.040 秒</title></circle>
+<circle cx="504.6" cy="200" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.050 秒</title></circle>
+<circle cx="549.2" cy="210" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.063 秒</title></circle>
+<circle cx="463.5" cy="195" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.038 秒</title></circle>
+<circle cx="476.7" cy="205" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーa: 0.042 秒</title></circle>
+<circle cx="514.5" cy="190" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.053 秒</title></circle>
+<circle cx="520.0" cy="200" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.055 秒</title></circle>
+<circle cx="473.4" cy="210" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.041 秒</title></circle>
+<circle cx="482.1" cy="195" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.044 秒</title></circle>
+<circle cx="498.4" cy="205" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.048 秒</title></circle>
+<circle cx="514.0" cy="190" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.053 秒</title></circle>
+<circle cx="551.0" cy="200" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.064 秒</title></circle>
+<circle cx="480.6" cy="210" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.043 秒</title></circle>
+<circle cx="488.2" cy="195" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.045 秒</title></circle>
+<circle cx="499.7" cy="205" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go before コピーb: 0.049 秒</title></circle>
+<line x1="502.1" y1="176" x2="502.1" y2="224" stroke="#191919" stroke-width="3"/>
+<text x="514.1332061849535" y="172" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">中央値 0.049</text>
+<text x="60" y="308" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">Go after（v1+v2）</text>
+<circle cx="719.6" cy="290" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.112 秒</title></circle>
+<circle cx="709.8" cy="300" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.109 秒</title></circle>
+<circle cx="636.7" cy="310" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.088 秒</title></circle>
+<circle cx="660.8" cy="295" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.095 秒</title></circle>
+<circle cx="667.9" cy="305" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.097 秒</title></circle>
+<circle cx="635.3" cy="290" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.088 秒</title></circle>
+<circle cx="651.1" cy="300" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.092 秒</title></circle>
+<circle cx="614.7" cy="310" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.082 秒</title></circle>
+<circle cx="629.8" cy="295" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.086 秒</title></circle>
+<circle cx="632.0" cy="305" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーa: 0.087 秒</title></circle>
+<circle cx="657.2" cy="290" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.094 秒</title></circle>
+<circle cx="694.9" cy="300" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.105 秒</title></circle>
+<circle cx="657.8" cy="310" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.094 秒</title></circle>
+<circle cx="654.2" cy="295" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.093 秒</title></circle>
+<circle cx="643.4" cy="305" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.090 秒</title></circle>
+<circle cx="624.7" cy="290" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.085 秒</title></circle>
+<circle cx="630.5" cy="300" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.086 秒</title></circle>
+<circle cx="628.0" cy="310" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.086 秒</title></circle>
+<circle cx="634.5" cy="295" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.088 秒</title></circle>
+<circle cx="640.3" cy="305" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Go after コピーb: 0.089 秒</title></circle>
+<line x1="641.9" y1="276" x2="641.9" y2="324" stroke="#191919" stroke-width="3"/>
+<text x="653.8576334958198" y="272" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">中央値 0.090</text>
+<text x="60" y="408" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">Rust before（v1+v2）</text>
+<circle cx="1026.3" cy="390" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.200 秒</title></circle>
+<circle cx="1013.0" cy="400" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.196 秒</title></circle>
+<circle cx="1017.2" cy="410" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.197 秒</title></circle>
+<circle cx="1004.8" cy="395" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.194 秒</title></circle>
+<circle cx="1012.7" cy="405" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.196 秒</title></circle>
+<circle cx="1018.3" cy="390" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.198 秒</title></circle>
+<circle cx="1014.4" cy="400" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.197 秒</title></circle>
+<circle cx="1024.4" cy="410" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.200 秒</title></circle>
+<circle cx="1014.9" cy="395" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.197 秒</title></circle>
+<circle cx="1035.4" cy="405" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーa: 0.203 秒</title></circle>
+<circle cx="1017.1" cy="390" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.197 秒</title></circle>
+<circle cx="1032.4" cy="400" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.202 秒</title></circle>
+<circle cx="1017.9" cy="410" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.198 秒</title></circle>
+<circle cx="1016.3" cy="395" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.197 秒</title></circle>
+<circle cx="1018.1" cy="405" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.198 秒</title></circle>
+<circle cx="1020.8" cy="390" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.199 秒</title></circle>
+<circle cx="1037.8" cy="400" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.203 秒</title></circle>
+<circle cx="1036.9" cy="410" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.203 秒</title></circle>
+<circle cx="1076.3" cy="395" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.214 秒</title></circle>
+<circle cx="1047.3" cy="405" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust before コピーb: 0.206 秒</title></circle>
+<line x1="1018.2" y1="376" x2="1018.2" y2="424" stroke="#191919" stroke-width="3"/>
+<text x="1030.2186782103963" y="372" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">中央値 0.198</text>
+<text x="60" y="508" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">Rust after（v1+v2）</text>
+<circle cx="1050.4" cy="490" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.207 秒</title></circle>
+<circle cx="1041.5" cy="500" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.204 秒</title></circle>
+<circle cx="1013.1" cy="510" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.196 秒</title></circle>
+<circle cx="1015.1" cy="495" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.197 秒</title></circle>
+<circle cx="1034.8" cy="505" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.203 秒</title></circle>
+<circle cx="1020.2" cy="490" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.198 秒</title></circle>
+<circle cx="1018.2" cy="500" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.198 秒</title></circle>
+<circle cx="1046.5" cy="510" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.206 秒</title></circle>
+<circle cx="1014.9" cy="495" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.197 秒</title></circle>
+<circle cx="1027.9" cy="505" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーa: 0.201 秒</title></circle>
+<circle cx="1030.1" cy="490" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.201 秒</title></circle>
+<circle cx="1013.5" cy="500" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.196 秒</title></circle>
+<circle cx="1016.6" cy="510" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.197 秒</title></circle>
+<circle cx="1008.1" cy="495" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.195 秒</title></circle>
+<circle cx="1022.5" cy="505" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.199 秒</title></circle>
+<circle cx="1038.3" cy="490" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.204 秒</title></circle>
+<circle cx="1015.4" cy="500" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.197 秒</title></circle>
+<circle cx="1038.3" cy="510" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.204 秒</title></circle>
+<circle cx="1017.8" cy="495" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.198 秒</title></circle>
+<circle cx="1040.4" cy="505" r="7" fill="#257de0" fill-opacity=".75" stroke="#ffffff" stroke-width="2"><title>Rust after コピーb: 0.204 秒</title></circle>
+<line x1="1021.4" y1="476" x2="1021.4" y2="524" stroke="#191919" stroke-width="3"/>
+<text x="1033.3766407646472" y="472" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">中央値 0.199</text>
+</svg>
