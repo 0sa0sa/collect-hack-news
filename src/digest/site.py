@@ -65,7 +65,7 @@ def load_post(path: Path) -> Post:
         date=str(meta.get("date", path.stem[:10]))[:10],
         tags=list(meta.get("tags", [])),
         summary=meta.get("summary", ""),
-        html=wrap_tables(markdown.markdown(body, extensions=["fenced_code", "tables"])),
+        html=label_compares(wrap_tables(markdown.markdown(body, extensions=["fenced_code", "tables", "md_in_html"]))),
         video=meta.get("video", ""),
         poster=meta.get("poster", ""),
     )
@@ -75,6 +75,101 @@ def wrap_tables(html: str) -> str:
     """Let wide tables scroll sideways on phones instead of stretching the page."""
     html = re.sub(r"<table>", '<div class="table-scroll"><table>', html)
     return html.replace("</table>", "</table></div>")
+
+
+COMPARE_FIG = re.compile(r'<figure class="compare(?:\s[^"]*)?"([^>]*)>(.*?)</figure>', re.S)
+COMPARE_PANE = re.compile(r'<div class="compare-(before|after)"([^>]*)>')
+
+
+def compare_labels(attrs: str) -> list[str]:
+    m = re.search(r'data-labels="([^"]*)"', attrs)
+    given = [s.strip() for s in m.group(1).split(",")] if m else []
+    return [(given[i] if i < len(given) and given[i] else d) for i, d in enumerate(("Before", "After"))]
+
+
+def label_compares(html: str) -> str:
+    """Stamp each pane of a figure.compare with its visible name, so the no-JS fallback can label it."""
+    def figure(fm: re.Match) -> str:
+        names = compare_labels(fm.group(1))
+
+        def pane(pm: re.Match) -> str:
+            side, attrs = pm.group(1), pm.group(2)
+            label = names[side == "after"]
+            v = re.search(r'data-variant="([^"]*)"', attrs)
+            if v and v.group(1):
+                label += " · " + v.group(1)[:1].upper() + v.group(1)[1:]
+            return f'<div class="compare-{side}"{attrs} data-label="{label}">'
+
+        return fm.group(0)[:fm.start(2) - fm.start(0)] + COMPARE_PANE.sub(pane, fm.group(2)) + "</figure>"
+
+    return COMPARE_FIG.sub(figure, html)
+
+
+# Turns each figure.compare into a stacked stage: Before underneath, After clipped from the left at --pos.
+COMPARE_JS = r"""(()=>{
+const E=(t,c,a)=>{const e=document.createElement(t);if(c)e.className=c;for(const k in a||{})e.setAttribute(k,a[k]);return e};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+document.querySelectorAll('figure.compare').forEach((fig,n)=>{
+  const panes=[...fig.querySelectorAll(':scope>.compare-before,:scope>.compare-after')];
+  if(!panes.length)return;
+  const given=(fig.dataset.labels||'').split(',').map(s=>s.trim());
+  const L=[given[0]||'Before',given[1]||'After'];
+  const variants=(fig.dataset.variants||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const stage=E('div','compare-stage'),id='compare-'+(n+1)+'-pos';
+  const layers=L.map((name,i)=>{const l=E('div','compare-layer compare-layer-'+(i?'after':'before')),t=E('span','compare-tag');t.textContent=name;l.append(t);return l});
+  panes.forEach(p=>layers[+p.classList.contains('compare-after')].prepend(p));
+  const range=E('input','compare-range',{type:'range',min:0,max:100,step:1,value:50,id});
+  const label=E('label','visually-hidden',{for:id});label.textContent=L[0]+' と '+L[1]+' の境界（右へ動かすと '+L[0]+' が広がる）';
+  const handle=E('div','compare-handle',{'aria-hidden':'true'});
+  stage.append(...layers,label,range,handle);
+  const seg=(name,items,pick)=>{const g=E('div','compare-seg',{role:'group','aria-label':name});
+    return [g,items.map(([text,val])=>{const b=E('button','',{type:'button','aria-pressed':'false'});b.textContent=text;b.onclick=()=>pick(val);g.append(b);return [b,val]})]};
+  const press=(bs,v)=>bs.forEach(([b,x])=>b.setAttribute('aria-pressed',String(x===v)));
+  const bar=E('div','compare-bar');
+  const setPos=v=>{v=Math.max(0,Math.min(100,Math.round(v)));range.value=v;stage.style.setProperty('--pos',v+'%');
+    range.setAttribute('aria-valuetext',L[0]+' '+v+'%、'+L[1]+' '+(100-v)+'%');press(posBtns,v)};
+  let vBtns=[];
+  if(variants.length>1){const [g,bs]=seg('表示サイズ',variants.map(v=>[cap(v),v]),v=>setVariant(v));vBtns=bs;bar.append(g)}
+  const [pg,posBtns]=seg('比較の表示',[[L[0],100],['Split',50],[L[1],0]],setPos);bar.append(pg);
+  range.addEventListener('input',()=>setPos(+range.value));
+  const media=stage.querySelector('pre,code,textarea')===null;
+  const x2pos=x=>{const r=stage.getBoundingClientRect();return (x-r.left)/r.width*100};
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button||!(media||handle.contains(e.target)))return;
+    e.preventDefault();stage.setPointerCapture(e.pointerId);stage.classList.add('is-dragging');setPos(x2pos(e.clientX));range.focus({preventScroll:true});
+    const move=e=>setPos(x2pos(e.clientX)),end=()=>{stage.classList.remove('is-dragging');stage.removeEventListener('pointermove',move)};
+    stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',end,{once:true});stage.addEventListener('pointercancel',end,{once:true});
+  });
+  const pres=[...stage.querySelectorAll('pre')];
+  const codeW=()=>{stage.style.removeProperty('--code-w');stage.style.setProperty('--code-w',Math.max(0,...pres.map(p=>p.firstElementChild?p.firstElementChild.offsetWidth:0))+'px')};
+  pres.forEach(p=>p.addEventListener('scroll',()=>pres.forEach(o=>{if(o!==p)o.scrollLeft=p.scrollLeft}),{passive:true}));
+  const ctl=E('div','compare-media'),play=E('button','',{type:'button'}),seek=E('input','',{type:'range',min:0,max:1000,step:1,value:0,'aria-label':'再生位置'});
+  ctl.append(play,seek);ctl.hidden=true;
+  let pair=[],off=null;
+  const shown=layer=>[...layer.querySelectorAll(':scope>div:not([hidden]) video')];
+  const sync=()=>{
+    if(off)off.abort();pair.forEach(v=>v.pause());
+    const b=shown(layers[0]),a=shown(layers[1]);
+    pair=b.length===1&&a.length===1?[b[0],a[0]]:[];ctl.hidden=!pair.length;if(!pair.length)return;
+    off=new AbortController();const o={signal:off.signal},[vb,va]=pair;
+    pair.forEach(v=>{v.controls=false;v.muted=true;v.playsInline=true});
+    const label=()=>{const p=va.paused;play.textContent=p?'▶ 再生':'❚❚ 一時停止';play.setAttribute('aria-label',p?'両方を再生':'両方を一時停止')};
+    play.onclick=()=>{if(va.paused){vb.currentTime=va.currentTime;pair.forEach(v=>v.play())}else pair.forEach(v=>v.pause())};
+    seek.oninput=()=>{const t=seek.value/1000*(va.duration||0);pair.forEach(v=>{v.currentTime=Math.min(t,v.duration||t)})};
+    va.addEventListener('timeupdate',()=>{if(va.duration)seek.value=Math.round(va.currentTime/va.duration*1000);
+      if(!va.paused&&Math.abs(vb.currentTime-va.currentTime)>.15&&va.currentTime<(vb.duration||0))vb.currentTime=va.currentTime},o);
+    ['play','pause','ended'].forEach(t=>va.addEventListener(t,label,o));
+    va.addEventListener('pause',()=>vb.pause(),o);label();
+  };
+  const fit=()=>{const imgs=[...stage.querySelectorAll(':scope>div>div:not([hidden]) img')];
+    const raster=!stage.querySelector(':scope>div>div:not([hidden]) :is(pre,svg,video)')&&imgs.length&&imgs.every(i=>!/\.svg(\?|$)/i.test(i.src));
+    const w=raster?Math.max(...imgs.map(i=>+i.getAttribute('width')||i.naturalWidth)):0;stage.style.maxWidth=w?w+2+'px':''};
+  stage.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit));
+  const setVariant=v=>{panes.forEach(p=>{p.hidden=!!(v&&p.dataset.variant&&p.dataset.variant!==v)});press(vBtns,v);fit();codeW();sync()};
+  fig.prepend(bar,stage);stage.after(ctl);fig.classList.add('is-live');
+  setPos(50);setVariant(variants.length>1?variants[0]:'');
+});
+})();"""
 
 
 class Site:
@@ -107,8 +202,12 @@ class Site:
 </div></header>
 <main class="wrap">{body}</main>
 <footer class="site"><div class="wrap">Hacker News と Lobsters の公開データから自動で集めています。解説動画の音声は {VOICE_CREDIT}。</div></footer>
-</body></html>
+{self.compare_script(body)}</body></html>
 """
+
+    @staticmethod
+    def compare_script(body: str) -> str:
+        return f"<script>{COMPARE_JS}</script>\n" if COMPARE_FIG.search(body) else ""
 
     def write(self, rel: str, content: str) -> None:
         path = self.out / rel

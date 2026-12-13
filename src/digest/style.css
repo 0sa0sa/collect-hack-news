@@ -136,6 +136,60 @@ figure.diagram figcaption{color:var(--ink-2);font-size:.875rem}
 figure.diagram figcaption::before{content:"図" counter(fig);font-family:var(--display);font-weight:700;color:var(--zunda-deep);margin-right:.75em}
 @media (prefers-color-scheme:dark){figure.diagram>img,figure.diagram>svg{border-color:#3a443d}}
 
+/* before/after compare: no-JS shows the panes side by side; the script stacks them under a draggable divider */
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+figure.compare{min-width:0}
+.compare-before,.compare-after{min-width:0;background:#fff}
+.compare-before>:is(img,svg,video),.compare-after>:is(img,svg,video){display:block;width:100%;height:auto;margin:0;border-radius:0}
+.compare-before>pre,.compare-after>pre{margin:0;flex:1 1 auto;border:0;border-radius:0;white-space:pre;overflow-wrap:normal}
+.compare:not(.is-live){display:grid;gap:1rem}
+.compare:not(.is-live)>:is(.compare-before,.compare-after){display:flex;flex-direction:column;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.compare:not(.is-live)>:is(.compare-before,.compare-after)::before{content:"Before";flex:none;padding:.3rem .75rem;
+  font-size:.8125rem;font-weight:700;color:var(--ink-2);background:var(--paper);border-bottom:1px solid var(--line)}
+.compare:not(.is-live)>.compare-after::before{content:"After";color:var(--zunda-deep)}
+.compare:not(.is-live)>[data-label]::before{content:attr(data-label)}
+.compare:not(.is-live)>figcaption{margin-top:0}
+@media (min-width:40rem){
+  .compare:not(.is-live){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;align-items:start}
+  .compare:not(.is-live)>.compare-before{grid-column:1}
+  .compare:not(.is-live)>.compare-after{grid-column:2}
+  .compare:not(.is-live)>figcaption{grid-column:1/-1}
+}
+.compare-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;margin-bottom:.75rem}
+.compare-seg{display:inline-flex;gap:.15rem;padding:.2rem;background:var(--surface);border:1px solid var(--line);border-radius:.55rem}
+.compare-seg button,.compare-media button{font:inherit;font-size:.8125rem;font-weight:700;line-height:1.2;min-height:2.25rem;padding:.4rem .85rem;
+  border:0;border-radius:.4rem;background:none;color:var(--ink-2);cursor:pointer;font-variant-numeric:tabular-nums}
+.compare-seg button:hover{color:var(--ink);background:var(--tag-bg)}
+.compare-seg button[aria-pressed="true"]{background:var(--zunda-deep);color:var(--surface)}
+.compare-stage{--pos:50%;position:relative;display:grid;width:100%;margin:0 auto;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:.75rem;touch-action:pan-y}
+.compare-layer pre{padding-top:2.6rem}
+.compare-layer pre>code{display:block;width:max-content;min-width:var(--code-w,0)}
+.compare-stage.is-dragging{user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.compare-layer{grid-area:1/1;display:grid;min-width:0;background:#fff;isolation:isolate}
+.compare-layer-after{clip-path:inset(0 0 0 var(--pos))}
+.compare-layer>:is(.compare-before,.compare-after){grid-area:1/1;display:flex;flex-direction:column}
+.compare-layer>[hidden]{display:none}
+.compare-tag{position:absolute;top:.6rem;left:.6rem;z-index:1;pointer-events:none;padding:.1rem .55rem;border-radius:.3rem;
+  background:rgb(10 16 12/.8);color:#fff;font-size:.75rem;font-weight:700;line-height:1.6;letter-spacing:.02em}
+.compare-layer-after .compare-tag{left:auto;right:.6rem;background:var(--zunda-deep)}
+@media (prefers-color-scheme:dark){.compare-layer-after .compare-tag{background:#2f6b12}}
+.compare-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.compare-handle{position:absolute;top:0;bottom:0;left:var(--pos);z-index:2;width:2px;margin-left:-1px;background:#fff;
+  box-shadow:0 0 0 1px rgb(10 16 12/.35);cursor:ew-resize;touch-action:none}
+.compare-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.25rem;width:2.625rem}
+.compare-handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:2.5rem;height:2.5rem;transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:50%;background:var(--zunda-deep);color:#fff;border:2px solid #fff;
+  box-shadow:0 1px 4px rgb(10 16 12/.35);font:700 1.125rem/1 var(--sans);letter-spacing:.1em}
+@media (prefers-color-scheme:dark){.compare-handle::after{background:#2f6b12}}
+.compare-range:focus-visible~.compare-handle::after{outline:3px solid var(--zunda);outline-offset:2px}
+.compare-media{display:flex;align-items:center;gap:.75rem;max-width:40rem;margin:.75rem auto 0}
+.compare-media[hidden]{display:none}
+.compare-media button{border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap}
+.compare-media input{flex:1;min-width:0;accent-color:var(--zunda-deep)}
+.compare.is-live figcaption{max-width:40rem;margin-left:auto;margin-right:auto}
+@media (prefers-color-scheme:dark){.compare-before,.compare-after,.compare-stage{border-color:#3a443d}}
+
 /* tables */
 .table-scroll{overflow-x:auto;margin:1.75rem 0;-webkit-overflow-scrolling:touch}
 .post-body table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.65;font-variant-numeric:tabular-nums}
@@ -144,7 +198,7 @@ figure.diagram figcaption::before{content:"図" counter(fig);font-family:var(--d
 .post-body td img{display:block;min-width:7rem;width:100%;border:1px solid var(--line);border-radius:.35rem}
 
 @media (min-width:64rem){
-  .post .explainer,.post figure.diagram{width:var(--bleed);margin-left:calc((100% - var(--bleed))/2)}
-  .post figure.diagram figcaption,.post .explainer figcaption{max-width:40rem;margin-left:auto;margin-right:auto}
+  .post .explainer,.post figure.diagram,.post figure.compare{width:var(--bleed);margin-left:calc((100% - var(--bleed))/2)}
+  .post figure.diagram figcaption,.post .explainer figcaption,.post figure.compare figcaption{max-width:40rem;margin-left:auto;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

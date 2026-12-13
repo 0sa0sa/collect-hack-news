@@ -52,3 +52,61 @@ def test_post_without_video_has_no_player(tmp_path):
     Site(tmp_path, tmp_path / "_site", [], "/", "").build()
     html = (tmp_path / "_site/posts/2026-12-14-plain/index.html").read_text(encoding="utf-8")
     assert "<video" not in html and 'class="explainer"' not in html
+
+
+COMPARE_POST = """+++
+title = "比較"
+date = 2026-12-14
++++
+
+<figure class="compare" data-variants="desktop,phone" data-labels="Go 1.21,Go 1.22">
+  <div class="compare-before" data-variant="desktop"><img src="../../media/a.png" alt="a"></div>
+  <div class="compare-after" data-variant="desktop"><pre><code>x := 1
+
+y := 2</code></pre></div>
+  <div class="compare-before" data-variant="phone"><img src="../../media/b.png" alt="b"></div>
+  <div class="compare-after" data-variant="phone"><img src="../../media/c.png" alt="c"></div>
+  <figcaption>図の説明</figcaption>
+</figure>
+
+<figure class="compare">
+  <div class="compare-before"><video src="../../media/a.mp4"></video></div>
+  <div class="compare-after"><video src="../../media/b.mp4"></video></div>
+</figure>
+
+本文。
+"""
+
+
+def build_compare(tmp_path: Path) -> str:
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "content/posts/2026-12-14-compare.md").write_text(COMPARE_POST, encoding="utf-8")
+    (tmp_path / "content/posts/2026-12-14-plain.md").write_text('+++\ntitle = "t"\n+++\n本文', encoding="utf-8")
+    Site(tmp_path, tmp_path / "_site", [], "/sub/", "").build()
+    return (tmp_path / "_site/posts/2026-12-14-compare/index.html").read_text(encoding="utf-8")
+
+
+def test_compare_panes_pass_through_raw_with_fallback_labels(tmp_path):
+    html = build_compare(tmp_path)
+    assert '<figure class="compare" data-variants="desktop,phone" data-labels="Go 1.21,Go 1.22">' in html
+    for label in ("Go 1.21 · Desktop", "Go 1.22 · Desktop", "Go 1.21 · Phone", "Go 1.22 · Phone"):
+        assert f'data-label="{label}"' in html
+    assert 'data-label="Before"' in html and 'data-label="After"' in html
+    assert "<pre><code>x := 1\n\ny := 2</code></pre>" in html  # raw HTML is not re-parsed as markdown
+    assert '<img src="../../media/a.png"' in html and "<figcaption>図の説明</figcaption>" in html
+
+
+def test_compare_script_builds_accessible_controls_once(tmp_path):
+    html = build_compare(tmp_path)
+    assert html.count("<script>") == 1 and html.index("<script>") > html.index("</footer>")
+    script = html[html.index("<script>"):html.index("</script>")]
+    for needle in ("type:'range'", "'aria-pressed'", "type:'button'", "[[L[0],100],['Split',50],[L[1],0]]",
+                   "'label'", "aria-valuetext", "両方を再生", "is-live"):
+        assert needle in script
+
+
+def test_script_only_on_pages_with_compare(tmp_path):
+    build_compare(tmp_path)
+    out = tmp_path / "_site"
+    for page in ("posts/2026-12-14-plain/index.html", "index.html", "archive/index.html"):
+        assert "<script>" not in (out / page).read_text(encoding="utf-8")

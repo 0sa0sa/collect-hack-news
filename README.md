@@ -73,6 +73,26 @@ uv run digest video embed no-slop-ui    # 図を本文へ挿入、front matter �
 - 本文の図は `<figure class="diagram"><img src="../../media/x.svg" alt="..."><figcaption>...</figcaption></figure>`（インライン `<svg>` も可）。白地の枠に入れ、PC では本文より広く表示し、キャプションに「図1」から番号が付きます。
 - Markdown の表は横スクロールできる枠で包みます。
 
+### Split 比較の書き方
+
+Before/After は `figure.compare` で書くと、2 枚を重ねて境界線をドラッグで動かせる比較になります（`Before | Split | After` のボタンで境界を 100/50/0 % に移動）。本文に生の HTML として書きます（中身は Markdown として解釈されません）。
+
+```html
+<figure class="compare" data-variants="desktop,phone" data-labels="Go 1.21,Go 1.22">
+  <div class="compare-before" data-variant="desktop"><img src="../../media/x-before.png" alt="..." width="1280" height="800"></div>
+  <div class="compare-after" data-variant="desktop"><img src="../../media/x-after.png" alt="..." width="1280" height="800"></div>
+  <div class="compare-before" data-variant="phone">...</div>
+  <div class="compare-after" data-variant="phone">...</div>
+  <figcaption>...</figcaption>
+</figure>
+```
+
+- 中身は何でも可: `<img>`（PNG/SVG）、インライン `<svg>`、`<video>`、`<pre><code>…</code></pre>`（端末出力も）。高さが違えば高いほうに合わせて上揃え、コードは両側を同じ大きさの枠にそろえ、横スクロールも連動します。
+- `data-variants` / `data-variant` は任意。あれば `Desktop | Phone` のような切り替えボタンが出ます（値の先頭を大文字にして表示）。無ければ 1 組だけ書きます。`data-labels` は任意で、Before/After の表示名を変えます。
+- PNG/JPG だけの比較は、画像の `width` 属性（無ければ実寸）より大きく引き伸ばしません。スマホのスクリーンショットは `width="371"` のように実寸を書いておくと、読み込み前から枠の幅が決まります。
+- 両側が動画なら、1 つの再生ボタンとシークバーで両方を同期して動かします（両方ミュート）。
+- スクリプトは `figure.compare` があるページにだけ埋め込みます。JavaScript が無いときは、PC では左右に、スマホでは縦に並べて「Before · Desktop」のようなラベルを付けます。`<figure>` の中に `<figure>` は入れないでください。
+
 ## プライバシールール
 
 **個人情報は絶対に公開しない。**
