@@ -1,27 +1,55 @@
-# Placeholder interest profile. Another track overwrites this file.
-# Each topic: keywords are matched case-insensitively against title + URL host/path.
+# 興味プロファイル。X のブックマーク/いいね約390件をローカルで集計して作った。
+# 公開されるのはトピック名とキーワードだけ。元データ（private/）はコミットしない。
+# [core] = 履歴に直接多く出たもの / [adjacent] = そこから広げた隣接領域
+
+# [core]
+[[topic]]
+name = "AIエージェント・LLM開発"
+keywords = ["agent", "agents", "agentic", "llm", "llms", "claude", "anthropic", "openai", "gpt", "gemini", "mcp", "prompt", "skills", "agents.md", "eval", "evals", "context window", "coding assistant", "vibe coding", "エージェント", "プロンプト", "生成ai"]
+weight = 1.5
 
 [[topic]]
-name = "LLM agents"
-keywords = ["agent", "agents", "llm", "claude", "gpt", "mcp", "openai", "anthropic"]
+name = "テスト・品質・仕様"
+keywords = ["tests", "testing", "e2e", "qa", "regression", "visual regression", "vitest", "playwright", "spec", "specification", "traceability", "flaky", "テスト", "品質", "仕様", "検証"]
+weight = 1.3
+
+[[topic]]
+name = "設計・アーキテクチャ"
+keywords = ["architecture", "design", "ddd", "domain-driven", "event-driven", "microservices", "monolith", "spring", "java", "api design", "type system", "設計", "アーキテクチャ"]
+weight = 1.1
+
+[[topic]]
+name = "フロントエンド・UI"
+keywords = ["react", "next.js", "nextjs", "tanstack", "css", "frontend", "ui", "ux", "typescript", "svelte", "pwa", "browser", "dom", "generative ui", "フロントエンド"]
 weight = 1.0
 
 [[topic]]
-name = "Programming languages"
-keywords = ["rust", "python", "go", "golang", "typescript", "zig", "compiler"]
+name = "セキュリティ・ネットワーク"
+keywords = ["security", "vulnerability", "cve", "exploit", "waf", "cryptography", "rsa", "elliptic", "tls", "ransomware", "edr", "backdoor", "auth bypass", "firmware", "network", "セキュリティ", "ネットワーク", "脆弱性"]
+weight = 1.0
+
+[[topic]]
+name = "インフラ・クラウド"
+keywords = ["aws", "terraform", "kubernetes", "docker", "infra", "infrastructure", "storage", "postgres", "postgresql", "sqlite", "database", "ebpf", "observability", "インフラ"]
 weight = 0.8
 
 [[topic]]
-name = "Web & frontend"
-keywords = ["browser", "css", "javascript", "react", "wasm", "webassembly"]
-weight = 0.6
+name = "ML・コンピュータビジョン"
+keywords = ["neural", "segmentation", "perception", "computer vision", "reinforcement learning", "diffusion", "open weight", "fine-tuning", "transformer", "強化学習", "機械学習"]
+weight = 0.8
+
+# [adjacent]
+[[topic]]
+name = "形式検証・型で守る"
+keywords = ["formal verification", "verified", "proof", "theorem", "lean", "coq", "rocq", "tla+", "property-based", "memory safe", "compile time", "static analysis", "形式検証"]
+weight = 0.9
 
 [[topic]]
-name = "Infrastructure"
-keywords = ["kubernetes", "linux", "database", "postgres", "sqlite", "cloud"]
-weight = 0.6
-
-[[topic]]
-name = "Security"
-keywords = ["security", "vulnerability", "cve", "exploit", "encryption", "privacy"]
+name = "3D・Webグラフィックス"
+keywords = ["three.js", "webgpu", "webgl", "3d", "gaussian splatting", "projection mapping", "shader", "rendering"]
 weight = 0.7
+
+[[topic]]
+name = "開発者ツール・ローカル実行"
+keywords = ["cli", "terminal", "editor", "vscode", "emacs", "zellij", "devtools", "local-first", "self-hosted", "show hn", "open source"]
+weight = 0.6
