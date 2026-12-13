@@ -37,7 +37,7 @@ def embed_figures(markdown: str, slug: str, figures: list[tuple[str, str, str, s
     for sid, alt, caption, heading in figures:
         by_heading.setdefault(heading, []).append(figure_block(slug, sid, alt, caption))
     for heading, blocks in by_heading.items():
-        m = re.search(rf"^#{{2,4}}\s+{re.escape(heading)}\s*$", out, re.M)
+        m = re.search(rf"^#{{2,4}}\s+{re.escape(heading)}[ \t]*$", out, re.M)
         if not m:
             raise ValueError(f"heading not found in post: {heading!r}")
         out = out[:m.end()] + "".join(f"\n\n{b}" for b in blocks) + out[m.end():]

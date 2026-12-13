@@ -87,7 +87,8 @@ def test_embed_is_idempotent_and_replaces():
     once = embed_figures(POST, "x", figs)
     assert embed_figures(once, "x", figs) == once
     assert once.count('<figure class="diagram">') == 3
-    assert once.index("x-fig-a.svg") < once.index("x-fig-b.svg") < once.index("本文。")
+    assert "## 何を試したか\n\n<!-- fig:x-fig-a.svg -->" in once
+    assert "<!-- /fig -->\n\n本文。" in once
     fewer = embed_figures(once, "x", figs[:1])
     assert fewer.count("<figure") == 1 and embed_figures(once, "x", []) == POST
 
