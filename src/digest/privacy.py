@@ -15,8 +15,8 @@ PATTERNS = {
     "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})"),
 }
 ALLOWED = {"noreply@anthropic.com"}
-SCANNED = ("content/posts", "config", "sandbox/out")
-TEXT = {".md", ".toml", ".txt", ".html", ".json", ".log"}
+SCANNED = ("content/posts", "content/scripts", "config", "sandbox/out")
+TEXT = {".md", ".toml", ".txt", ".html", ".json", ".log", ".svg"}
 
 
 def find_leaks(root: Path) -> list[str]:
