@@ -41,6 +41,7 @@
   table { margin: 24px auto 0; border-collapse: collapse; font-size: 22px; }
   td { padding: 8px 18px; border-bottom: 1px solid #334155; text-align: left; }
   td.num { text-align: right; font-family: "Liberation Mono", monospace; }
+  #tick { position: absolute; right: 0; bottom: 0; width: 2px; height: 2px; }
   .okc { color: #4ade80; } .ngc { color: #f87171; }
 </style>
 </head>
@@ -48,6 +49,7 @@
 <div class="top"><span id="side" class="side before">BEFORE</span><h1 id="title"></h1><span id="stepno" class="stepno"></span></div>
 <div class="win"><div class="chrome"><i></i><i></i><i></i><span id="wintitle">sandbox</span></div><div id="screen"></div></div>
 <div class="foot"><span id="wait"><span class="spin"></span><span id="waittext"></span></span><span id="clock"></span></div>
+<div id="tick"></div>
 <div id="card" class="card"><div class="box" id="cardbox"></div></div>
 <script>
 const DATA = /*DATA*/null;
@@ -200,7 +202,7 @@ function apply(e) {
 }
 
 const events = DATA.events;
-let next = 0, t0 = null;
+let next = 0, t0 = null, ticks = 0;
 function frame(now) {
   if (t0 === null) t0 = now;
   const t = (now - t0) / 1000;
@@ -211,6 +213,10 @@ function frame(now) {
     $("wait").classList.add("on");
   }
   render();
+  // Repaint a 2px corner every frame: the screencast only sends a frame after the
+  // previous one is acknowledged, so a lone change followed by stillness can be
+  // missing from the video until the next change.
+  $("tick").style.background = (++ticks & 1) ? "#0b1020" : "#0c1121";
   if (next < events.length) requestAnimationFrame(frame);
 }
 document.fonts.ready.then(() => requestAnimationFrame(frame));
