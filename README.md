@@ -49,11 +49,27 @@ python3 -m http.server -d _site   # ローカル確認
 - `demo.mark(id, label)`: `timeline.json` に `{id, label, t}`（録画開始からの秒）を追記。解説動画はこのマーカー間を切り出す
 - `await demo.toast(text)` / `await demo.shot(name, of=locator)` / `await demo.wait(seconds)`
 
+## 解説動画（ずんだもんナレーション）
+
+ハンズオン記事には、冒頭の解説動画（背景と図解 → 録画 → まとめ）と、録画に解説を重ねたデモ動画を付けます。録画（`sandbox/run.sh`）の後に、VOICEVOX エンジン（`http://127.0.0.1:50021`、ずんだもん ノーマル = speaker 3）を起動した状態で実行します。
+
+```sh
+docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-arm64-latest
+uv run digest video script no-slop-ui   # claude -p --model claude-opus-5-5 → content/scripts/<slug>-{explainer,demo}.json
+uv run digest video render no-slop-ui   # → content/media/<slug>-{explainer,demo}.mp4 と .jpg（ポスター）
+uv run digest video embed no-slop-ui    # 図を本文へ挿入、front matter に video / poster を設定
+```
+
+- 台本 `content/scripts/<slug>-<kind>.json` の形は `src/digest/script.py` の冒頭に書いてあります。場面は `title` / `diagram`（自己完結の SVG）/ `demo`（`timeline.json` のマーカー間を切り出す）で、`lines` がナレーション兼字幕です。LLM の出力はここで検証し、不正なら問題点を添えて 1 回だけ再生成します。プロンプトは `src/digest/prompts/video-script.v1.md`。台本は手で直してから `render` してもかまいません。
+- `render` は行ごとに音声（`.cache/voicevox/` にテキストのハッシュでキャッシュ）と 1280×720 の字幕付きフレーム（サンドボックスのイメージ内の Chromium、ネットワークなし）を作り、ffmpeg で H.264 + AAC に結合します。デモ場面はナレーションが録画区間より長ければ最後のフレームで止めて待ちます。
+- `embed` は `figure` 付きの図を `content/media/<slug>-fig-<id>.svg` に書き出し、記事の指定見出しの直後に `<figure class="diagram">` をマーカーコメントで囲んで入れます。再実行すると置き換わり、重複しません。
+- 動画と記事には「VOICEVOX:ずんだもん」のクレジットを入れます。
+
 ## プライバシールール
 
 **個人情報は絶対に公開しない。**
 
 - 収集データに投稿者のユーザー名は保存しない（`Item` に author フィールドはない）。
 - User-Agent は汎用の `tech-digest-bot/0.1`。個人のメールや名前を入れない。
-- `private/`、`.env`、`*.zip` は `.gitignore` 済み。録画や下書きなど個人情報を含みうるものは `private/` に置き、公開前に必ず確認する。
+- `private/`、`.env`、`*.zip` は `.gitignore` 済み。公開前チェック（`build` 時）は `content/posts`・`content/scripts`・`config`・`sandbox/out` を走査します。録画や下書きなど個人情報を含みうるものは `private/` に置き、公開前に必ず確認する。
 - 実験ノートや動画に、氏名・メール・社内情報・画面に映った通知などが含まれていないか、コミット前に確認する。
