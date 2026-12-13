@@ -65,6 +65,14 @@ uv run digest video embed no-slop-ui    # 図を本文へ挿入、front matter �
 - `embed` は `figure` 付きの図を `content/media/<slug>-fig-<id>.svg` に書き出し、記事の指定見出しの直後に `<figure class="diagram">` をマーカーコメントで囲んで入れます。再実行すると置き換わり、重複しません。
 - 動画と記事には「VOICEVOX:ずんだもん」のクレジットを入れます。
 
+## 表示（UI）
+
+`src/digest/site.py` が HTML を組み立て、`src/digest/style.css` をページに埋め込みます（`BASE_URL` に依存しない）。見出しだけ Google Fonts の Zen Maru Gothic、本文はシステムのゴシック体です。配色は `prefers-color-scheme` でライト/ダークを切り替えます。
+
+- 記事のフロントマターに `video = "x.mp4"`（`content/media/` のファイル名）があると、本文より前に解説動画を置き、キャプションに `VOICEVOX:ずんだもん` のクレジットを出します（音声ライセンスの条件）。`poster = "x.jpg"` は動画のポスターと、トップ・アーカイブの記事カードのサムネイルになります。
+- 本文の図は `<figure class="diagram"><img src="../../media/x.svg" alt="..."><figcaption>...</figcaption></figure>`（インライン `<svg>` も可）。白地の枠に入れ、PC では本文より広く表示し、キャプションに「図1」から番号が付きます。
+- Markdown の表は横スクロールできる枠で包みます。
+
 ## プライバシールール
 
 **個人情報は絶対に公開しない。**
