@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release queue</title>
+<!-- before.html reworked by applying no-slop-ui SKILL.md rules. Same fictional data. See notes.md. -->
+<style>
+  :root {
+    --background: #fafafa; --surface: #ffffff; --primary: #2563eb; --accent: #dc2626; --text: #0f172a;
+    --muted: #475569; --border: #e2e8f0; --ring: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 Inter, system-ui, sans-serif; color: var(--text); background: var(--background); }
+  .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; }
+  .product { font-weight: 600; font-size: 16px; padding: 4px 8px 16px; }
+  .sidebar a { display: block; padding: 8px; border-radius: 6px; color: var(--muted); text-decoration: none; transition: background-color 150ms ease; }
+  .sidebar a:hover { background: #f1f5f9; }
+  .sidebar a[aria-current] { background: #eff6ff; color: var(--primary); font-weight: 600; }
+  main { padding: 24px 32px; min-width: 0; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 8px; }
+  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; }
+  td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr.row { cursor: pointer; transition: background-color 150ms ease; }
+  tr.row:hover { background: #f8fafc; }
+  tr.row[data-status="blocked"] { background: #fef2f2; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .status svg { width: 16px; height: 16px; flex: none; }
+  .s-blocked { color: #b91c1c; background: #fee2e2; }
+  .s-review, .s-qa { color: #1d4ed8; background: #dbeafe; }
+  .s-ready { color: #15803d; background: #dcfce7; }
+  .s-scheduled, .s-draft { color: var(--muted); background: #f1f5f9; }
+  .release button { all: unset; font-weight: 600; cursor: pointer; }
+  .release button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  .area { color: var(--muted); font-size: 13px; }
+  .target { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .due-today { color: var(--accent); font-weight: 600; }
+  tr.detail td { background: var(--surface); color: var(--muted); padding: 12px 12px 16px 24px; }
+  tr.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+  tr.detail dt { font-weight: 600; color: var(--text); }
+  tr.detail dd { margin: 0; }
+  @media (max-width: 640px) {
+    .app { display: block; }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    .sidebar nav { display: none; }
+    .product { padding: 0; }
+    main { padding: 16px; }
+    thead { display: none; }
+    caption { display: block; padding: 8px 12px; }
+    table, tbody { display: block; }
+    tr.row { display: grid; grid-template-columns: 8.5rem 1fr; grid-template-areas: "status release" "owner target"; gap: 4px 12px; padding: 12px; border-bottom: 1px solid var(--border); }
+    tr.row td { padding: 0; border: 0; }
+    td.status-cell { grid-area: status; }
+    td.release { grid-area: release; }
+    td.owner { grid-area: owner; font-size: 14px; }
+    td.target { grid-area: target; font-size: 14px; color: var(--muted); }
+    td.next { display: none; }
+    tr.detail { display: block; border-bottom: 1px solid var(--border); }
+    tr.detail[hidden] { display: none; }
+    tr.detail td { display: block; border: 0; padding: 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="product">ShipFlow</div>
+    <nav><a href="#" aria-current="page">Releases</a><a href="#">Teams</a><a href="#">Settings</a></nav>
+  </aside>
+  <main>
+    <h1>Release queue</h1>
+    <table>
+      <caption>Sorted by status, blocked first. Select a release for details.</caption>
+      <thead><tr><th>Status</th><th>Release</th><th>Owner</th><th>Target</th><th>Next step</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+</div>
+<script>
+const RELEASES = [
+  {"id": "r43", "name": "Release 4.3", "area": "Web app", "owner": "Team Kestrel", "status": "review", "target": "2026-12-16", "progress": 70, "next": "Approve design review", "note": "New checkout summary behind a flag."},
+  {"id": "r421", "name": "Release 4.2.1", "area": "iOS", "owner": "Team Heron", "status": "ready", "target": "2026-12-14", "progress": 100, "next": "Submit to store", "note": "Crash fix for offline sync."},
+  {"id": "r28", "name": "Release 2.8", "area": "Android", "owner": "Team Heron", "status": "qa", "target": "2026-12-18", "progress": 55, "next": "Finish regression pass", "note": "Widget refresh and dark theme fixes."},
+  {"id": "r19", "name": "Release 1.9", "area": "Billing API", "owner": "Team Osprey", "status": "scheduled", "target": "2026-12-20", "progress": 40, "next": "Code freeze on Dec 18", "note": "Invoice export v2."},
+  {"id": "r42", "name": "Release 4.2", "area": "Web app", "owner": "Team Lark", "status": "blocked", "target": "2026-12-13", "progress": 85, "next": "Split migration 0142 and rerun on staging", "note": "Migration 0142 times out on staging (orders table). Rollback tested."},
+  {"id": "r31", "name": "Release 3.1", "area": "Admin console", "owner": "Team Kestrel", "status": "qa", "target": "2026-12-17", "progress": 60, "next": "Fix 2 open QA bugs", "note": "Bulk role editing."},
+  {"id": "r07", "name": "Release 0.7", "area": "Search beta", "owner": "Team Wren", "status": "draft", "target": "2027-01-12", "progress": 15, "next": "Write rollout plan", "note": "Typo-tolerant search for 5% of users."},
+  {"id": "r50", "name": "Release 5.0", "area": "Desktop", "owner": "Team Osprey", "status": "scheduled", "target": "2027-01-08", "progress": 25, "next": "Start beta builds", "note": "New sync engine."}
+];
+const STATUS = {
+  blocked:   { label: "Blocked",       rank: 0, icon: '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12 12 4" stroke="currentColor" stroke-width="1.5"/>' },
+  review:    { label: "In review",     rank: 1, icon: '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
+  qa:        { label: "In QA",         rank: 2, icon: '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
+  ready:     { label: "Ready to ship", rank: 3, icon: '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5 8 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
+  scheduled: { label: "Scheduled",     rank: 4, icon: '<rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12" stroke="currentColor" stroke-width="1.5"/>' },
+  draft:     { label: "Draft",         rank: 5, icon: '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>' },
+};
+const TODAY = "2026-12-13";
+const fmt = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+// ?order=source keeps the data order: the control for "is it the layout or the sort?"
+const sourceOrder = new URLSearchParams(location.search).get("order") === "source";
+const sorted = sourceOrder ? RELEASES : [...RELEASES].sort((a, b) => STATUS[a.status].rank - STATUS[b.status].rank || a.target.localeCompare(b.target));
+if (sourceOrder) document.querySelector("caption").textContent = "Original order. Select a release for details.";
+document.getElementById("rows").innerHTML = sorted.map(r => {
+  const s = STATUS[r.status];
+  const today = r.target === TODAY;
+  return `<tr class="row" data-release="${r.id}" data-status="${r.status}">
+      <td class="status-cell"><span class="status s-${r.status}" data-role="status"><svg viewBox="0 0 16 16" aria-hidden="true">${s.icon}</svg>${s.label}</span></td>
+      <td class="release"><button aria-expanded="false" aria-controls="d-${r.id}">${r.name}</button> <span class="area">${r.area}</span></td>
+      <td class="owner" data-role="owner">${r.owner}</td>
+      <td class="target${today ? " due-today" : ""}">${today ? "Today" : fmt(r.target)}</td>
+      <td class="next">${r.next}</td>
+    </tr>
+    <tr class="detail" id="d-${r.id}" hidden><td colspan="5"><dl>
+      <dt>Summary</dt><dd>${r.note}</dd>
+      <dt>Next step</dt><dd>${r.next}</dd>
+      <dt>Owner</dt><dd>${r.owner}</dd>
+      <dt>Target</dt><dd>${fmt(r.target)}, ${r.progress}% of checklist done</dd>
+    </dl></td></tr>`;
+}).join("");
+document.querySelectorAll("tr.row").forEach(row => row.addEventListener("click", () => {
+  const btn = row.querySelector("button");
+  const detail = document.getElementById(btn.getAttribute("aria-controls"));
+  const open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!open));
+  detail.hidden = open;
+}));
+</script>
+</body>
+</html>

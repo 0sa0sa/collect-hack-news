@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone comparison stage</title>
+<!-- Recording harness, not part of the design under test. Each iframe is a real
+     390x820 viewport, drawn at 95% so both fit in the 1280x800 video. -->
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; gap: 24px; padding: 0 24px; box-sizing: border-box;
+         background: #1f2937; color: #f9fafb; font: 18px/1.4 Inter, system-ui, sans-serif; }
+  .side { flex: 1; }
+  .side h2 { font-size: 22px; margin: 0; }
+  .side p { color: #9ca3af; margin: 4px 0 20px; }
+  #caption { font-size: 20px; font-weight: 600; min-height: 4em; }
+  .phone { width: 370px; height: 779px; flex: none; }
+  iframe { width: 390px; height: 820px; border: 0; transform: scale(.95); transform-origin: 0 0; background: #fff; }
+</style>
+</head>
+<body>
+  <div class="side"><h2>Phone, 390x820</h2><p>Left: before. Right: after.</p><div id="caption"></div></div>
+  <div class="phone"><iframe id="before" src="before.html"></iframe></div>
+  <div class="phone"><iframe id="after" src="after.html"></iframe></div>
+</body>
+</html>
