@@ -1,0 +1,98 @@
+{
+  "title": "No Slop UI 実演: ブロック中のリリースと担当を探す",
+  "scenes": [
+    {
+      "id": "before-desktop-search",
+      "kind": "demo",
+      "heading": "PCのbeforeで探す",
+      "lines": [
+        "まずはPCのbefore画面なのだ。ヒーローとKPIカードが場所を取っているのだ",
+        "ホイールを3回回して、5番目のカードでやっと見つかったのだ",
+        "ラベルは「Needs attention」で、担当はカードの一番下なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "after-desktop"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-desktop-table",
+      "kind": "demo",
+      "heading": "PCのafter",
+      "lines": [
+        "afterは1行1リリースの表。赤い「Blocked」の行が先頭なのだ",
+        "同じ行に担当と期日が並び、行を選ぶと詳細がその場で開くのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-desktop",
+        "to": "phone"
+      },
+      "figure": null
+    },
+    {
+      "id": "phone-before-scroll",
+      "kind": "demo",
+      "heading": "スマホで並べて比較",
+      "lines": [
+        "次はスマホ幅で、左がbefore、右がafterなのだ",
+        "beforeは最初の画面がヒーローとKPIカードで埋まっているのだ",
+        "ブロック中のカードまで、ホイール10回もスクロールしたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "phone",
+        "to": "before-phone-found"
+      },
+      "figure": null
+    },
+    {
+      "id": "phone-before-sheet",
+      "kind": "demo",
+      "heading": "beforeの詳細シート",
+      "lines": [
+        "見つけても、担当は「View details」ボタンのさらに下なのだ",
+        "タップすると、詳細が下からシートで出てくるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-phone-found",
+        "to": "after-phone"
+      },
+      "figure": null
+    },
+    {
+      "id": "phone-after-rows",
+      "kind": "demo",
+      "heading": "スマホのafter",
+      "lines": [
+        "afterは1リリース2行で、8件すべてが最初の画面に収まるのだ",
+        "状態と担当が近くに並び、タップするとその場で詳細が開くのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-phone",
+        "to": "control-phone"
+      },
+      "figure": null
+    },
+    {
+      "id": "control-source-order",
+      "kind": "demo",
+      "heading": "対照: 元の順番",
+      "lines": [
+        "最後は対照。afterのレイアウトで元の順番のままなのだ",
+        "ブロック中は5番目でも、スマホでもPCでも最初の画面に入るのだ",
+        "差を生んだのは並べ替えではなく、レイアウトの方なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "control-phone",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

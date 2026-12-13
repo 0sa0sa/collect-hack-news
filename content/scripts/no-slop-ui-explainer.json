@@ -1,0 +1,215 @@
+{
+  "title": "No Slop UI を試す: AI っぽい管理画面を規則で直す",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "No Slop UI を試す",
+      "lines": [
+        "AIっぽいリリース管理画面を、スキルの規則で直してみたのだ",
+        "ブロック中のリリースと担当が、どれだけ早く見つかるかを測ったのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-skill",
+      "kind": "diagram",
+      "heading": "どんな道具か",
+      "lines": [
+        "ノー・スロップ・UIは、コーディングエージェントに読ませる指示書なのだ",
+        "中身はマークダウンで、規則とチェックリストが入っているのだ",
+        "ヒーローを置かない、などの具体的な禁止事項が並ぶのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#64748b\"/></marker></defs><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">No Slop UI とは</text><rect x=\"80\" y=\"170\" width=\"320\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"240\" y=\"225\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\">指示書</text><text x=\"240\" y=\"270\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">SKILL.md</text><line x1=\"410\" y1=\"235\" x2=\"470\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><rect x=\"480\" y=\"170\" width=\"320\" height=\"130\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"640\" y=\"225\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\">エージェント</text><text x=\"640\" y=\"270\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">Claude Code など</text><line x1=\"810\" y1=\"235\" x2=\"870\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><rect x=\"880\" y=\"170\" width=\"320\" height=\"130\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"1040\" y=\"225\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\">UIを作る・直す</text><text x=\"1040\" y=\"270\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">規則に沿って</text><text x=\"80\" y=\"390\" font-size=\"30\" font-weight=\"bold\">規則の例</text><rect x=\"80\" y=\"420\" width=\"360\" height=\"90\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"260\" y=\"475\" font-size=\"26\" text-anchor=\"middle\">ヒーローを置かない</text><rect x=\"460\" y=\"420\" width=\"360\" height=\"90\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"640\" y=\"475\" font-size=\"26\" text-anchor=\"middle\">KPIカードを既定にしない</text><rect x=\"840\" y=\"420\" width=\"360\" height=\"90\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"1020\" y=\"475\" font-size=\"26\" text-anchor=\"middle\">丸い点で状態を表さない</text><text x=\"80\" y=\"600\" font-size=\"30\" fill=\"#2563eb\">＋ レビュー用チェックリスト</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "エージェントに読ませる UI 規則の指示書",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "why-chosen",
+      "kind": "diagram",
+      "heading": "なぜ選んだか",
+      "lines": [
+        "この日の収集データで、この記事は2位だったのだ",
+        "UIの話題で1.0、開発者ツールで0.6、人気度で0.416なのだ",
+        "AIエージェントの話題でもあるのに、語が無くて加点されなかったのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">fit スコア 2.016（2位）の内訳</text><text x=\"80\" y=\"240\" font-size=\"28\">フロントエンド・UI</text><rect x=\"480\" y=\"200\" width=\"600\" height=\"60\" fill=\"#2563eb\"/><text x=\"1100\" y=\"240\" font-size=\"28\" font-weight=\"bold\">+1.0</text><text x=\"80\" y=\"350\" font-size=\"28\">開発者ツール</text><rect x=\"480\" y=\"310\" width=\"360\" height=\"60\" fill=\"#60a5fa\"/><text x=\"860\" y=\"350\" font-size=\"28\" font-weight=\"bold\">+0.6</text><text x=\"80\" y=\"460\" font-size=\"28\">人気度（176点）</text><rect x=\"480\" y=\"420\" width=\"250\" height=\"60\" fill=\"#94a3b8\"/><text x=\"750\" y=\"460\" font-size=\"28\" font-weight=\"bold\">+0.416</text><line x1=\"80\" y1=\"530\" x2=\"1200\" y2=\"530\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"80\" y=\"600\" font-size=\"30\" fill=\"#dc2626\">AIエージェントの話題 → 語が無く加点なし</text><text x=\"80\" y=\"650\" font-size=\"26\" fill=\"#64748b\">キーワード照合の限界</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "fit スコアの内訳と、加点されなかった話題",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "sandbox",
+      "kind": "diagram",
+      "heading": "隔離した環境",
+      "lines": [
+        "実験はすべて、隔離したドッカーコンテナの中で動かしたのだ",
+        "権限を外し、メモリやCPUを制限して、ホストの環境変数も渡さないのだ",
+        "ネットワークだけは、取得のために開けてあるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">隔離したサンドボックス</text><rect x=\"80\" y=\"140\" width=\"740\" height=\"520\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"110\" y=\"195\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">Docker コンテナ</text><rect x=\"110\" y=\"250\" width=\"12\" height=\"12\" fill=\"#2563eb\"/><text x=\"140\" y=\"265\" font-size=\"28\">全ての権限を外す</text><rect x=\"110\" y=\"325\" width=\"12\" height=\"12\" fill=\"#2563eb\"/><text x=\"140\" y=\"340\" font-size=\"28\">メモリ2GB・CPU2</text><rect x=\"110\" y=\"400\" width=\"12\" height=\"12\" fill=\"#2563eb\"/><text x=\"140\" y=\"415\" font-size=\"28\">ホストの環境変数を渡さない</text><rect x=\"110\" y=\"475\" width=\"12\" height=\"12\" fill=\"#2563eb\"/><text x=\"140\" y=\"490\" font-size=\"28\">実験フォルダは読み取り専用</text><rect x=\"110\" y=\"550\" width=\"12\" height=\"12\" fill=\"#2563eb\"/><text x=\"140\" y=\"565\" font-size=\"28\">テレメトリ無効で導入</text><rect x=\"880\" y=\"180\" width=\"340\" height=\"180\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"1050\" y=\"255\" font-size=\"28\" text-anchor=\"middle\">ホーム・認証情報</text><text x=\"1050\" y=\"315\" font-size=\"30\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">マウントしない</text><rect x=\"880\" y=\"420\" width=\"340\" height=\"180\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"1050\" y=\"495\" font-size=\"28\" text-anchor=\"middle\">ネットワーク</text><text x=\"1050\" y=\"555\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">取得のため開放</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "コンテナの制限と、渡さなかったもの",
+        "after_heading": "環境（サンドボックスの隔離内容）"
+      }
+    },
+    {
+      "id": "install",
+      "kind": "diagram",
+      "heading": "インストールの発見",
+      "lines": [
+        "公式の手順のままだと、端末が無い環境では選択画面で止まるのだ",
+        "エージェント指定と、確認を省くフラグを付けたら成功したのだ",
+        "書き込まれたのは24ファイル。作業メモや画像までコピーされたのだ",
+        "最後に、全権限で動くので使う前に確認を、と表示されるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#64748b\"/></marker></defs><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">インストールで分かったこと</text><rect x=\"80\" y=\"160\" width=\"300\" height=\"100\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"230\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">公式の手順</text><line x1=\"390\" y1=\"210\" x2=\"450\" y2=\"210\" stroke=\"#64748b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><rect x=\"460\" y=\"160\" width=\"320\" height=\"100\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"620\" y=\"220\" font-size=\"28\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">非対話で中断</text><rect x=\"80\" y=\"310\" width=\"300\" height=\"100\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"230\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">--agent と -y</text><line x1=\"390\" y1=\"360\" x2=\"450\" y2=\"360\" stroke=\"#64748b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><rect x=\"460\" y=\"310\" width=\"320\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"620\" y=\"370\" font-size=\"28\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">インストール成功</text><text x=\"80\" y=\"500\" font-size=\"28\" fill=\"#64748b\">最後の表示</text><text x=\"80\" y=\"555\" font-size=\"30\" font-weight=\"bold\">「使う前に確認を」</text><text x=\"80\" y=\"605\" font-size=\"26\" fill=\"#64748b\">全権限で動くため</text><rect x=\"860\" y=\"150\" width=\"360\" height=\"480\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"1040\" y=\"210\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">書き込まれた物</text><text x=\"1040\" y=\"300\" font-size=\"56\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">24 ファイル</text><text x=\"1040\" y=\"380\" font-size=\"26\" text-anchor=\"middle\">本体: SKILL.md 等</text><text x=\"1040\" y=\"440\" font-size=\"26\" text-anchor=\"middle\">作業メモ・画像</text><text x=\"1040\" y=\"490\" font-size=\"26\" text-anchor=\"middle\">CI 設定も複製</text><text x=\"1040\" y=\"570\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">skills-lock.json</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "非対話で止まる手順と、コピーされたファイル",
+        "after_heading": "インストールして分かったこと"
+      }
+    },
+    {
+      "id": "before-problems",
+      "kind": "diagram",
+      "heading": "ビフォーの問題点",
+      "lines": [
+        "ビフォーは、AIが作りがちな特徴をわざと盛り込んだ画面なのだ",
+        "PCの最初の画面に、全体が見えるリリースは1件も無いのだ",
+        "状態はニーズ・アテンション表記で、担当はカードの一番下なのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">before の問題点</text><rect x=\"80\" y=\"140\" width=\"620\" height=\"500\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"3\"/><rect x=\"100\" y=\"160\" width=\"580\" height=\"130\" fill=\"#e2e8f0\"/><text x=\"390\" y=\"235\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">ヒーロー</text><rect x=\"100\" y=\"310\" width=\"180\" height=\"100\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"190\" y=\"370\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">KPI</text><rect x=\"300\" y=\"310\" width=\"180\" height=\"100\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"390\" y=\"370\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">KPI</text><rect x=\"500\" y=\"310\" width=\"180\" height=\"100\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"590\" y=\"370\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">KPI</text><rect x=\"100\" y=\"430\" width=\"580\" height=\"115\" fill=\"#f1f5f9\"/><text x=\"120\" y=\"505\" font-size=\"26\" fill=\"#64748b\">飾りの折れ線</text><polyline points=\"300,530 400,500 500,515 600,480 660,495\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"3\"/><rect x=\"100\" y=\"565\" width=\"280\" height=\"75\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"612\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">カード</text><rect x=\"400\" y=\"565\" width=\"280\" height=\"75\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-dasharray=\"8 6\"/><text x=\"540\" y=\"612\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">カード</text><text x=\"80\" y=\"685\" font-size=\"26\" fill=\"#64748b\">PC の最初の画面</text><rect x=\"760\" y=\"180\" width=\"460\" height=\"120\" rx=\"8\" fill=\"#fef2f2\"/><text x=\"790\" y=\"230\" font-size=\"28\">全体が見える件数</text><text x=\"790\" y=\"280\" font-size=\"36\" font-weight=\"bold\" fill=\"#dc2626\">0 / 8</text><rect x=\"760\" y=\"330\" width=\"460\" height=\"120\" rx=\"8\" fill=\"#fef2f2\"/><text x=\"790\" y=\"380\" font-size=\"28\">状態ラベル</text><text x=\"790\" y=\"430\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\">Needs attention</text><rect x=\"760\" y=\"480\" width=\"460\" height=\"120\" rx=\"8\" fill=\"#fef2f2\"/><text x=\"790\" y=\"530\" font-size=\"28\">担当の位置</text><text x=\"790\" y=\"580\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\">カードの一番下</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "before の最初の画面はヒーローと KPI で埋まる",
+        "after_heading": "Before → After"
+      }
+    },
+    {
+      "id": "rules-applied",
+      "kind": "diagram",
+      "heading": "当てた規則",
+      "lines": [
+        "スキルの規則だけを根拠に、ヒーローとKPIカードを消したのだ",
+        "1行1リリースの表にして、状態の右に名前と担当を並べたのだ",
+        "ブロック中を先頭に並べ替え、そのことも画面に書いてあるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">規則を当てて直したこと</text><text x=\"80\" y=\"180\" font-size=\"30\" font-weight=\"bold\" fill=\"#64748b\">before</text><text x=\"700\" y=\"180\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">after</text><line x1=\"80\" y1=\"200\" x2=\"1200\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"80\" y=\"255\" font-size=\"28\">ヒーロー・KPIカード</text><text x=\"600\" y=\"255\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">→</text><text x=\"700\" y=\"255\" font-size=\"28\">削除して見出しだけ</text><line x1=\"80\" y1=\"285\" x2=\"1200\" y2=\"285\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text x=\"80\" y=\"340\" font-size=\"28\">カードの並び</text><text x=\"600\" y=\"340\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">→</text><text x=\"700\" y=\"340\" font-size=\"28\">1行1リリースの表</text><line x1=\"80\" y1=\"370\" x2=\"1200\" y2=\"370\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text x=\"80\" y=\"425\" font-size=\"28\">Needs attention</text><text x=\"600\" y=\"425\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">→</text><text x=\"700\" y=\"425\" font-size=\"28\">Blocked と状態名</text><line x1=\"80\" y1=\"455\" x2=\"1200\" y2=\"455\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text x=\"80\" y=\"510\" font-size=\"28\">光る丸の状態表示</text><text x=\"600\" y=\"510\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">→</text><text x=\"700\" y=\"510\" font-size=\"28\">アイコンと文字</text><line x1=\"80\" y1=\"540\" x2=\"1200\" y2=\"540\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text x=\"80\" y=\"595\" font-size=\"28\">ブロック中は5番目</text><text x=\"600\" y=\"595\" font-size=\"30\" fill=\"#64748b\" text-anchor=\"middle\">→</text><text x=\"700\" y=\"595\" font-size=\"28\" fill=\"#2563eb\">状態順で先頭に（明記）</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "before の特徴と、規則に従った after の変更",
+        "after_heading": "Before → After"
+      }
+    },
+    {
+      "id": "demo-desktop",
+      "kind": "demo",
+      "heading": "PCで探す",
+      "lines": [
+        "まずPCのビフォーなのだ。ヒーローとKPIが上を占めているのだ",
+        "3回スクロールして、やっと5番目のカードに出てくるのだ",
+        "アフターは赤いBlockedの行が先頭で、担当も同じ行なのだ",
+        "行を選ぶと、その場で詳細が開くのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-desktop",
+        "to": "phone"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-phone",
+      "kind": "demo",
+      "heading": "スマホで比べる",
+      "lines": [
+        "次はスマホ幅なのだ。左がビフォー、右がアフターなのだ",
+        "ビフォーは最初の画面がヒーローとKPIで埋まるのだ",
+        "10回スクロールして、ようやくブロック中が見つかるのだ",
+        "タップすると、下から詳細のシートが出てくるのだ",
+        "アフターは8件すべてが1画面に収まっているのだ",
+        "行をタップすると、その場で詳細が開くのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "phone",
+        "to": "control-phone"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-control",
+      "kind": "demo",
+      "heading": "対照の画面",
+      "lines": [
+        "最後は対照。並べ替えず元の順番にしたアフターなのだ",
+        "ブロック中は5番目でも、最初の画面に入っているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "control-phone",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "scroll-metrics",
+      "kind": "diagram",
+      "heading": "計測の結果",
+      "lines": [
+        "読み込み直後に、ページ内のスクリプトで位置を測ったのだ",
+        "担当が見えるまで、PCのビフォーは464ピクセルのスクロールなのだ",
+        "スマホでは1951ピクセル、ホイール10回が必要だったのだ",
+        "アフターは、どちらもスクロール0で見つかるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">担当が見えるまでのスクロール量</text><line x1=\"120\" y1=\"580\" x2=\"960\" y2=\"580\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"180\" y=\"490\" width=\"140\" height=\"90\" fill=\"#dc2626\"/><text x=\"250\" y=\"475\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">464px</text><rect x=\"360\" y=\"576\" width=\"140\" height=\"4\" fill=\"#2563eb\"/><text x=\"430\" y=\"560\" font-size=\"28\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">0px</text><text x=\"250\" y=\"615\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">before</text><text x=\"430\" y=\"615\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">after</text><text x=\"340\" y=\"665\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">PC</text><rect x=\"600\" y=\"200\" width=\"140\" height=\"380\" fill=\"#dc2626\"/><text x=\"670\" y=\"185\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">1951px</text><rect x=\"780\" y=\"576\" width=\"140\" height=\"4\" fill=\"#2563eb\"/><text x=\"850\" y=\"560\" font-size=\"28\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">0px</text><text x=\"670\" y=\"615\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">before</text><text x=\"850\" y=\"615\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">after</text><text x=\"760\" y=\"665\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">スマホ</text><rect x=\"1000\" y=\"220\" width=\"240\" height=\"300\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"1120\" y=\"270\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">ホイール操作</text><text x=\"1120\" y=\"330\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">PC</text><text x=\"1120\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">3回 → 0回</text><text x=\"1120\" y=\"430\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">スマホ</text><text x=\"1120\" y=\"470\" font-size=\"28\" text-anchor=\"middle\">10回 → 0回</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "担当が見えるまでのスクロール量とホイール回数",
+        "after_heading": "計測結果"
+      }
+    },
+    {
+      "id": "control-result",
+      "kind": "diagram",
+      "heading": "対照で分かったこと",
+      "lines": [
+        "並べ替えの効果を分けるため、元の順番のアフターも測ったのだ",
+        "それでも8件すべてが、最初の画面に収まったのだ",
+        "差を生んだのは並べ替えではなく、1行1件のレイアウトなのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">並べ替えか、レイアウトか</text><rect x=\"80\" y=\"160\" width=\"320\" height=\"260\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"240\" y=\"215\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">before</text><text x=\"240\" y=\"255\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">カード並び</text><text x=\"240\" y=\"355\" font-size=\"64\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">0 / 8</text><rect x=\"480\" y=\"160\" width=\"320\" height=\"260\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"640\" y=\"215\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">after</text><text x=\"640\" y=\"255\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">状態順に並べ替え</text><text x=\"640\" y=\"355\" font-size=\"64\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">8 / 8</text><rect x=\"880\" y=\"160\" width=\"320\" height=\"260\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"10 6\"/><text x=\"1040\" y=\"215\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">対照</text><text x=\"1040\" y=\"255\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">元の順番のまま</text><text x=\"1040\" y=\"355\" font-size=\"64\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">8 / 8</text><text x=\"640\" y=\"470\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">最初の画面に収まる件数</text><rect x=\"80\" y=\"520\" width=\"1120\" height=\"130\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"640\" y=\"600\" font-size=\"36\" font-weight=\"bold\" text-anchor=\"middle\">効いたのは1行1件のレイアウト</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "対照でも 8 件すべてが最初の画面に入る",
+        "after_heading": "計測結果"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "学びと限界",
+      "lines": [
+        "規則は見た目より、この画面で何を決めるかから入るのだ",
+        "それでも描画して確かめると、スマホで崩れが見つかったのだ",
+        "人が探す時間は測っていないし、ビフォーは自作の悪い例なのだ",
+        "エージェント自身がスキルを使った場合は、まだ未検証なのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"80\" y=\"100\" font-size=\"40\" font-weight=\"bold\">学びと限界</text><rect x=\"80\" y=\"150\" width=\"540\" height=\"500\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"110\" y=\"215\" font-size=\"34\" font-weight=\"bold\" fill=\"#2563eb\">学び</text><text x=\"110\" y=\"295\" font-size=\"28\">・何を決める画面かから</text><text x=\"110\" y=\"385\" font-size=\"28\">・描画して崩れを確かめる</text><text x=\"110\" y=\"475\" font-size=\"28\">・比較の条件を揃える</text><text x=\"110\" y=\"565\" font-size=\"28\">・対照で効果を分ける</text><rect x=\"660\" y=\"150\" width=\"540\" height=\"500\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"690\" y=\"215\" font-size=\"34\" font-weight=\"bold\" fill=\"#dc2626\">限界</text><text x=\"690\" y=\"295\" font-size=\"28\">・人の探索時間は未計測</text><text x=\"690\" y=\"385\" font-size=\"28\">・before は自作の悪い例</text><text x=\"690\" y=\"475\" font-size=\"28\">・8件のみで確認</text><text x=\"690\" y=\"565\" font-size=\"28\">・スキル読込での生成は未検証</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の実験で分かったことと、確かめていないこと",
+        "after_heading": "操作感と所感"
+      }
+    }
+  ]
+}
