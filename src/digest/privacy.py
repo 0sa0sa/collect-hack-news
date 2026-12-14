@@ -15,7 +15,7 @@ PATTERNS = {
     "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})"),
 }
 ALLOWED = {"noreply@anthropic.com"}
-SCANNED = ("content/posts", "content/scripts", "config", "sandbox/out", "data/x", "data/summaries")
+SCANNED = ("content/posts", "content/scripts", "config", "sandbox/out", "data/x", "data/summaries", "data/slides")
 TEXT = {".md", ".toml", ".txt", ".html", ".json", ".log", ".svg"}
 
 

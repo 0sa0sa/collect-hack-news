@@ -113,11 +113,12 @@ def test_index_links_pick_page_with_excerpt(tmp_path):
 def test_pick_page_sections_credit_and_no_raw_html(tmp_path):
     out, sid = site_with_summary(tmp_path)
     page = (out / f"picks/{sid}/index.html").read_text()
-    for text in ("元記事を読む", "<h2>要約</h2>", "<h2>要点</h2>", "<h2>あなたにとって</h2>", "<h2>図解</h2>",
+    for text in ("元記事を読む", "<h2>要約</h2>", "<h2>要点</h2>", "<h2>あなたにとって</h2>",
                  "<h2>議論の傾向</h2>", "<h2>出典</h2>", "要約: Claude Opus 5.5（自動生成）", "<strong>キツネ</strong>", "動物"):
         assert text in page
     assert "<script>alert" not in page and 'href="javascript' not in page
     assert '<img src="diagram.svg"' in page and (out / f"picks/{sid}/diagram.svg").read_text() == SVG
+    assert page.index('<img src="diagram.svg"') < page.index("<h2>要約</h2>")  # the diagram leads the page
     assert "本文は取得できませんでした" not in page
 
 
@@ -125,7 +126,7 @@ def test_unavailable_pick_says_so(tmp_path):
     out, sid = site_with_summary(tmp_path, status="unavailable", reading_minutes=None,
                                  diagram_svg=None, diagram_caption=None)
     page = (out / f"picks/{sid}/index.html").read_text()
-    assert "本文は取得できませんでした" in page and "<h2>図解</h2>" not in page
+    assert "本文は取得できませんでした" in page and "diagram.svg" not in page
     assert not (out / f"picks/{sid}/diagram.svg").exists()
 
 

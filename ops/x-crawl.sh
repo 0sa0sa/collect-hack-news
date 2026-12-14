@@ -1,7 +1,7 @@
 #!/bin/bash
 # The local job, run by launchd every 6 hours (ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
-# X ingest -> pull the CI-collected data -> summarize the latest day's picks -> read them aloud -> commit and push
-# data/x/, data/summaries/ and data/narration.json only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
+# X ingest -> pull the CI-collected data -> summarize the latest day's picks -> overview slides -> read them aloud -> commit and
+# push data/x/, data/summaries/, data/slides/ and data/narration.json only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
@@ -24,11 +24,13 @@ fi
 git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
 
 uv run digest summarize || { echo "summarize failed (exit $?)"; status=1; }
+# one-page overview slide for each new summary
+uv run digest slides || { echo "slides failed (exit $?)"; status=1; }
 # read new summaries aloud; each mp3 is uploaded to the media release before data/narration.json lists it
 uv run digest narrate || { echo "narrate failed (exit $?)"; status=1; }
 
 paths=()
-for p in data/x data/summaries data/narration.json; do [ -e "$p" ] && paths+=("$p"); done
+for p in data/x data/summaries data/slides data/narration.json; do [ -e "$p" ] && paths+=("$p"); done
 [ ${#paths[@]} -gt 0 ] || { echo "no local data"; exit "$status"; }
 git add -- "${paths[@]}"
 if git diff --cached --quiet -- "${paths[@]}"; then

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 import markdown
 
-from digest import narrate
+from digest import narrate, slides
 from digest.models import ScoredItem, Topic
 from digest.scoring import rank
 from digest.store import day_path, list_days, load_day, url_key
@@ -316,10 +316,11 @@ class Site:
         points = "".join(f"<li>{safe_md_inline(p)}</li>" for p in sm.points)
         sections = [("要約", safe_md(sm.summary)), ("要点", f"<ul>{points}</ul>"),
                     ("あなたにとって", f"<p>{safe_md_inline(sm.why_you)}</p>")]
+        diagram = ""
         if sm.diagram_svg:
             cap = escape(sm.diagram_caption or "")
-            sections.append(("図解", f'<figure class="diagram"><img src="diagram.svg" alt="{cap}">'
-                                    f"<figcaption>{cap}</figcaption></figure>"))
+            diagram = (f'<figure class="diagram pick-diagram"><img src="diagram.svg" alt="{cap}">'
+                       f"<figcaption>{cap}</figcaption></figure>")
         if sm.discussion:
             sections.append(("議論の傾向", safe_md(sm.discussion)))
         sections.append(("出典", f'<p><a href="{escape(sm.url)}">{escape(sm.title)}</a>（{escape(host)}）</p>'))
@@ -328,7 +329,8 @@ class Site:
         return (
             f'<article class="post pick"><header class="post-head">'
             f'<div class="pick-meta">{"".join(meta)}</div>'
-            f"<h1>{escape(sm.title)}</h1>{fit}{source_box}{self.listen_html(f'pick/{sm.id}')}</header>{notice}"
+            f"<h1>{escape(sm.title)}</h1>{fit}{source_box}{self.listen_html(f'pick/{sm.id}')}</header>"
+            f"{self.slide_html(f'pick/{sm.id}', sm.title)}{diagram}{notice}"
             f'<div class="post-body">{body}</div>'
             f'<p class="pick-credit">要約: {escape(model)}（自動生成）。元記事と議論を読んで自動で書いた要約です。'
             "誤りが含まれることがあるので、正確な内容は元記事で確かめてください。</p></article>"
@@ -343,6 +345,40 @@ class Site:
         if self.video_base and name.endswith((".mp4", ".mp3")):
             return f"{self.video_base}/{name}"
         return self.u("media/" + name)
+
+    def slide_html(self, key: str, title: str) -> str:
+        src = slides.path(self.root, key)
+        if not src.exists():
+            return ""
+        name = src.name
+        self.write(f"slides/{name}", src.read_text(encoding="utf-8"))
+        url = escape(self.u(f"slides/{name}"))
+        return (f'<figure class="slide"><a href="{url}" aria-label="スライドを全画面で開く">'
+                f'<img src="{url}" alt="{escape(title)} の概要スライド" width="1280" height="720"></a>'
+                "<figcaption>この記事を 1 枚にまとめたスライド</figcaption></figure>")
+
+    @staticmethod
+    def figure_strip(html: str) -> tuple[str, str]:
+        """Give each diagram in the body an id and list them all at the top of the post."""
+        items = []
+
+        def tag(m: re.Match) -> str:
+            n = len(items) + 1
+            img = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', m.group(0))
+            cap = re.search(r"<figcaption>(.*?)</figcaption>", m.group(0), re.S)
+            if img:
+                text = re.sub(r"<[^>]+>", "", cap.group(1)) if cap else ""
+                items.append(f'<li><a href="#fig-{n}"><img src="{img.group(1)}" alt="" loading="lazy" decoding="async">'
+                             f'<span><b>図{n}</b>{text}</span></a></li>')
+            else:
+                items.append("")
+            return m.group(0).replace('<figure class="diagram"', f'<figure class="diagram" id="fig-{n}"', 1)
+
+        body = re.sub(r'<figure class="diagram".*?</figure>', tag, html, flags=re.S)
+        items = [i for i in items if i]
+        if not items:
+            return "", body
+        return (f'<nav class="figstrip" aria-label="図解の一覧"><h2>図解</h2><ol>{"".join(items)}</ol></nav>', body)
 
     def listen_html(self, key: str) -> str:
         n = self.narration.get(key)
@@ -386,6 +422,7 @@ class Site:
         return '<ul class="cards">' + "".join(self.card_html(p) for p in posts) + "</ul>"
 
     def post_page(self, p: Post) -> str:
+        strip, body = self.figure_strip(p.html)
         tags = "".join(f"<li>{escape(t)}</li>" for t in p.tags)
         video = ""
         if p.video:
@@ -402,7 +439,8 @@ class Site:
             + (f'<p class="lede">{escape(p.summary)}</p>' if p.summary else "")
             + (f'<ul class="topics">{tags}</ul>' if tags else "")
             + self.listen_html(f"post/{p.slug}")
-            + f"</header>{video}<div class=\"post-body\">{self.videos(p.html)}</div></article>"
+            + f"</header>{self.slide_html(f'post/{p.slug}', p.title)}{strip}{video}"
+            f"<div class=\"post-body\">{self.videos(body)}</div></article>"
         )
 
     def build(self) -> None:

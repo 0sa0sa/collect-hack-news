@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
-from digest import embed, media, narrate, script, term, video
+from digest import embed, media, narrate, script, slides, term, video
 from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
@@ -84,6 +84,9 @@ def main(argv: list[str] | None = None) -> int:
                         "render: content/media/<slug>-<kind>.mp4; embed: figures + front matter into the post")
     v.add_argument("slug")
     v.add_argument("--kind", choices=["explainer", "demo", "all"], default="all")
+    sl = sub.add_parser("slides", help="one-page overview slide (SVG) for each post and pick summary, by claude -p")
+    sl.add_argument("pages", nargs="*", help="only these keys, e.g. post/<slug> pick/<id>")
+    sl.add_argument("--force", action="store_true", help="redraw even if the slide exists")
     n = sub.add_parser("narrate", help="read-aloud mp3 for each post and pick summary (Soniox TTS, key in SONIOX_API_KEY or .env)")
     n.add_argument("pages", nargs="*", help="only these keys, e.g. post/<slug> pick/<id>")
     n.add_argument("--voice", default=narrate.VOICE)
@@ -106,6 +109,8 @@ def main(argv: list[str] | None = None) -> int:
         return summarize(root, args.date, args.top)
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
+    if args.cmd == "slides":
+        return slides.run(root, args.pages or None, args.force)
     if args.cmd == "narrate":
         return narrate.run(root, args.pages or None, args.voice, args.force, not args.no_publish, args.speed)
     if args.cmd == "media":
