@@ -39,7 +39,7 @@
    "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
    "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
    "discussion_url": "https://news.ycombinator.com/item?id=50876782",
-   "points": 288,
+   "points": 289,
    "comments": 42,
    "created_at": "2026-12-13T14:26:20Z",
    "tags": [],
@@ -55,8 +55,8 @@
    "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
    "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
    "discussion_url": "https://news.ycombinator.com/item?id=50869724",
-   "points": 562,
-   "comments": 177,
+   "points": 566,
+   "comments": 179,
    "created_at": "2026-12-12T21:18:38Z",
    "tags": [],
    "fit": 2.0,
@@ -71,10 +71,25 @@
    "url": "https://www.sid.ai/research/llm-output-vs-human-text",
    "discussion_url": "https://news.ycombinator.com/item?id=50879862",
    "points": 406,
-   "comments": 258,
+   "comments": 259,
    "created_at": "2026-12-13T19:06:06Z",
    "tags": [],
    "fit": 1.983,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50872677",
+   "title": "Opus and Sonnet keep breaking written rules in skills",
+   "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+   "discussion_url": "https://news.ycombinator.com/item?id=50872677",
+   "points": 190,
+   "comments": 134,
+   "created_at": "2026-12-13T03:53:26Z",
+   "tags": [],
+   "fit": 1.922,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -88,21 +103,6 @@
    "points": 337,
    "comments": 1,
    "created_at": "2026-12-14T00:45:16Z",
-   "tags": [],
-   "fit": 1.921,
-   "topics": [
-    "AIエージェント・LLM開発"
-   ]
-  },
-  {
-   "source": "hn",
-   "id": "50872677",
-   "title": "Opus and Sonnet keep breaking written rules in skills",
-   "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
-   "discussion_url": "https://news.ycombinator.com/item?id=50872677",
-   "points": 186,
-   "comments": 132,
-   "created_at": "2026-12-13T03:53:26Z",
    "tags": [],
    "fit": 1.921,
    "topics": [
@@ -310,11 +310,11 @@
    "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
    "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431",
    "discussion_url": "https://news.ycombinator.com/item?id=50883369",
-   "points": 262,
+   "points": 270,
    "comments": 89,
    "created_at": "2026-12-14T00:31:21Z",
    "tags": [],
-   "fit": 1.448,
+   "fit": 1.451,
    "topics": [
     "セキュリティ・ネットワーク"
    ]
@@ -326,7 +326,7 @@
    "url": "https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/",
    "discussion_url": "https://news.ycombinator.com/item?id=50879762",
    "points": 234,
-   "comments": 168,
+   "comments": 170,
    "created_at": "2026-12-13T18:56:23Z",
    "tags": [],
    "fit": 1.439,
@@ -388,11 +388,11 @@
    "title": "MIT CADR Lisp Machine Emulator in the Browser",
    "url": "https://stass.github.io/webcadr/",
    "discussion_url": "https://news.ycombinator.com/item?id=50883325",
-   "points": 45,
+   "points": 46,
    "comments": 4,
    "created_at": "2026-12-14T00:25:12Z",
    "tags": [],
-   "fit": 1.308,
+   "fit": 1.31,
    "topics": [
     "フロントエンド・UI"
    ]
@@ -556,11 +556,11 @@
    "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
    "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
    "discussion_url": "https://news.ycombinator.com/item?id=50876644",
-   "points": 349,
-   "comments": 148,
+   "points": 351,
+   "comments": 149,
    "created_at": "2026-12-13T14:14:38Z",
    "tags": [],
-   "fit": 1.171,
+   "fit": 1.172,
    "topics": [
     "3D・Webグラフィックス"
    ]
@@ -581,6 +581,21 @@
    "fit": 1.147,
    "topics": [
     "形式検証・型で守る"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50843049",
+   "title": "Cryptography for normies – A brief primer on keys, tactics, and threats",
+   "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+   "discussion_url": "https://news.ycombinator.com/item?id=50843049",
+   "points": 5,
+   "comments": 0,
+   "created_at": "2026-12-10T19:32:50Z",
+   "tags": [],
+   "fit": 1.144,
+   "topics": [
+    "セキュリティ・ネットワーク"
    ]
   },
   {
@@ -621,11 +636,11 @@
    "title": "I’m leaving Canonical and planning to support open source software in Namibia",
    "url": "https://vurt.org/articles/leaving-canonical/",
    "discussion_url": "https://news.ycombinator.com/item?id=50882876",
-   "points": 317,
-   "comments": 74,
+   "points": 327,
+   "comments": 75,
    "created_at": "2026-12-13T23:31:19Z",
    "tags": [],
-   "fit": 1.063,
+   "fit": 1.066,
    "topics": [
     "開発者ツール・ローカル実行"
    ]
@@ -681,13 +696,13 @@
    "title": "Show HN: A logic puzzle game where you guide lasers with mirrors and portals",
    "url": "https://lasergrid.app/?from=rd-hn2",
    "discussion_url": "https://news.ycombinator.com/item?id=50854572",
-   "points": 58,
+   "points": 61,
    "comments": 26,
    "created_at": "2026-12-11T15:41:03Z",
    "tags": [
     "show"
    ],
-   "fit": 0.928,
+   "fit": 0.932,
    "topics": [
     "開発者ツール・ローカル実行"
    ]
@@ -761,7 +776,7 @@
    "url": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
    "discussion_url": "https://lobste.rs/s/dghvwf/jank_is_being_renamed_clojurenative",
    "points": 155,
-   "comments": 21,
+   "comments": 22,
    "created_at": "2026-12-11T18:09:58.861000Z",
    "tags": [
     "c++",
@@ -810,7 +825,7 @@
    "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
    "discussion_url": "https://lobste.rs/s/uw6jqr/stop_stop_csam_act",
    "points": 73,
-   "comments": 12,
+   "comments": 13,
    "created_at": "2026-12-13T05:20:19.172000Z",
    "tags": [
     "law",
@@ -873,11 +888,11 @@
    "title": "First steps on a new server",
    "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
    "discussion_url": "https://news.ycombinator.com/item?id=50876802",
-   "points": 490,
-   "comments": 233,
+   "points": 495,
+   "comments": 234,
    "created_at": "2026-12-13T14:28:14Z",
    "tags": [],
-   "fit": 0.498,
+   "fit": 0.499,
    "topics": []
   },
   {
@@ -886,11 +901,11 @@
    "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
    "url": "https://gravitylinux.org/blog/m4-release/",
    "discussion_url": "https://news.ycombinator.com/item?id=50880229",
-   "points": 488,
+   "points": 494,
    "comments": 210,
    "created_at": "2026-12-13T19:39:58Z",
    "tags": [],
-   "fit": 0.498,
+   "fit": 0.499,
    "topics": []
   },
   {
@@ -912,11 +927,11 @@
    "title": "Young viewers are losing interest in AI-made content",
    "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
    "discussion_url": "https://news.ycombinator.com/item?id=50883914",
-   "points": 451,
-   "comments": 522,
+   "points": 464,
+   "comments": 547,
    "created_at": "2026-12-14T01:37:28Z",
    "tags": [],
-   "fit": 0.492,
+   "fit": 0.494,
    "topics": []
   },
   {
@@ -926,7 +941,7 @@
    "url": "https://www.adriankrebs.ch/blog/white-christmas/",
    "discussion_url": "https://news.ycombinator.com/item?id=50874752",
    "points": 446,
-   "comments": 244,
+   "comments": 246,
    "created_at": "2026-12-13T10:33:27Z",
    "tags": [],
    "fit": 0.491,
@@ -938,8 +953,8 @@
    "title": "Apple's password reset was offline with error 503",
    "url": "https://iforgot.apple.com/",
    "discussion_url": "https://news.ycombinator.com/item?id=50875702",
-   "points": 379,
-   "comments": 222,
+   "points": 380,
+   "comments": 223,
    "created_at": "2026-12-13T12:37:27Z",
    "tags": [],
    "fit": 0.478,
@@ -966,11 +981,11 @@
    "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
    "url": "https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth",
    "discussion_url": "https://news.ycombinator.com/item?id=50839932",
-   "points": 325,
-   "comments": 139,
+   "points": 328,
+   "comments": 141,
    "created_at": "2026-12-10T15:54:36Z",
    "tags": [],
-   "fit": 0.465,
+   "fit": 0.466,
    "topics": []
   },
   {
@@ -979,13 +994,13 @@
    "title": "Ask HN: Best podcasts of 2026?",
    "url": "https://news.ycombinator.com/item?id=50876124",
    "discussion_url": "https://news.ycombinator.com/item?id=50876124",
-   "points": 316,
+   "points": 318,
    "comments": 375,
    "created_at": "2026-12-13T13:22:22Z",
    "tags": [
     "ask"
    ],
-   "fit": 0.463,
+   "fit": 0.464,
    "topics": []
   },
   {
@@ -1030,6 +1045,21 @@
    "topics": []
   },
   {
+   "source": "hn",
+   "id": "50880426",
+   "title": "Ask HN: What are you working on? (December 2026)",
+   "url": "https://news.ycombinator.com/item?id=50880426",
+   "discussion_url": "https://news.ycombinator.com/item?id=50880426",
+   "points": 255,
+   "comments": 819,
+   "created_at": "2026-12-13T19:58:37Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.446,
+   "topics": []
+  },
+  {
    "source": "lobsters",
    "id": "3uabp6",
    "title": "An offline computer fed through a webcam data diode",
@@ -1046,30 +1076,15 @@
   },
   {
    "source": "hn",
-   "id": "50880426",
-   "title": "Ask HN: What are you working on? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50880426",
-   "discussion_url": "https://news.ycombinator.com/item?id=50880426",
-   "points": 250,
-   "comments": 805,
-   "created_at": "2026-12-13T19:58:37Z",
-   "tags": [
-    "ask"
-   ],
-   "fit": 0.444,
-   "topics": []
-  },
-  {
-   "source": "hn",
    "id": "50880412",
    "title": "Global Azure Outage",
    "url": "https://azure.status.microsoft/en-us/status",
    "discussion_url": "https://news.ycombinator.com/item?id=50880412",
-   "points": 242,
+   "points": 245,
    "comments": 55,
    "created_at": "2026-12-13T19:57:19Z",
    "tags": [],
-   "fit": 0.442,
+   "fit": 0.443,
    "topics": []
   },
   {
@@ -1079,7 +1094,7 @@
    "url": "https://jyn.dev/rust-needs-to-decentralize/",
    "discussion_url": "https://news.ycombinator.com/item?id=50877748",
    "points": 226,
-   "comments": 136,
+   "comments": 137,
    "created_at": "2026-12-13T15:46:35Z",
    "tags": [],
    "fit": 0.436,
@@ -1107,8 +1122,8 @@
    "title": "Native macOS on OnePlus Pad 2 Pro",
    "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
    "discussion_url": "https://news.ycombinator.com/item?id=50881180",
-   "points": 177,
-   "comments": 73,
+   "points": 178,
+   "comments": 74,
    "created_at": "2026-12-13T21:00:41Z",
    "tags": [],
    "fit": 0.417,
@@ -1121,7 +1136,7 @@
    "url": "https://free.law/justice-initiatives/litigant-portal/",
    "discussion_url": "https://news.ycombinator.com/item?id=50872748",
    "points": 158,
-   "comments": 42,
+   "comments": 43,
    "created_at": "2026-12-13T04:08:35Z",
    "tags": [],
    "fit": 0.408,
@@ -1133,11 +1148,11 @@
    "title": "Ancient DNA shows no sign of modern dog breeds until the Middle Ages",
    "url": "https://arstechnica.com/science/2026/12/europes-dog-breeds-can-be-traced-back-to-the-middle-ages/",
    "discussion_url": "https://news.ycombinator.com/item?id=50851402",
-   "points": 152,
-   "comments": 76,
+   "points": 156,
+   "comments": 75,
    "created_at": "2026-12-11T11:08:44Z",
    "tags": [],
-   "fit": 0.405,
+   "fit": 0.407,
    "topics": []
   },
   {
@@ -1146,7 +1161,7 @@
    "title": "Consider the Lobster (2004) [pdf]",
    "url": "https://www.columbia.edu/~col8/lobsterarticle.pdf",
    "discussion_url": "https://news.ycombinator.com/item?id=50879699",
-   "points": 150,
+   "points": 151,
    "comments": 42,
    "created_at": "2026-12-13T18:50:14Z",
    "tags": [],
@@ -1275,11 +1290,11 @@
    "title": "Photographic VR at 30 FPS on a 90 MHz Pentium in 1994",
    "url": "https://colo.to/vtv.html",
    "discussion_url": "https://news.ycombinator.com/item?id=50883499",
-   "points": 73,
+   "points": 75,
    "comments": 11,
    "created_at": "2026-12-14T00:45:48Z",
    "tags": [],
-   "fit": 0.346,
+   "fit": 0.348,
    "topics": []
   },
   {
@@ -1288,11 +1303,11 @@
    "title": "Serial Diners Official Rules",
    "url": "https://probability.ca/diners/rules.html",
    "discussion_url": "https://news.ycombinator.com/item?id=50868782",
-   "points": 72,
+   "points": 73,
    "comments": 12,
    "created_at": "2026-12-12T19:38:39Z",
    "tags": [],
-   "fit": 0.345,
+   "fit": 0.346,
    "topics": []
   },
   {
@@ -1330,24 +1345,11 @@
    "title": "The Tiny Chip That Powers Montreal Subway Tickets (2024)",
    "url": "https://www.righto.com/2024/06/montreal-mifare-ultralight-nfc.html",
    "discussion_url": "https://news.ycombinator.com/item?id=50798138",
-   "points": 66,
-   "comments": 10,
+   "points": 69,
+   "comments": 11,
    "created_at": "2026-12-07T17:51:24Z",
    "tags": [],
-   "fit": 0.338,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "50883376",
-   "title": "Be sure to clean up your SPF records when moving hosts",
-   "url": "https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/",
-   "discussion_url": "https://news.ycombinator.com/item?id=50883376",
-   "points": 62,
-   "comments": 19,
-   "created_at": "2026-12-14T00:33:06Z",
-   "tags": [],
-   "fit": 0.333,
+   "fit": 0.342,
    "topics": []
   },
   {
@@ -1356,11 +1358,24 @@
    "title": "Instagram, WhatsApp, Muse, and other Meta products down",
    "url": "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
    "discussion_url": "https://news.ycombinator.com/item?id=50886001",
-   "points": 61,
-   "comments": 5,
+   "points": 69,
+   "comments": 8,
    "created_at": "2026-12-14T06:06:12Z",
    "tags": [],
-   "fit": 0.332,
+   "fit": 0.342,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50883376",
+   "title": "Be sure to clean up your SPF records when moving hosts",
+   "url": "https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50883376",
+   "points": 63,
+   "comments": 19,
+   "created_at": "2026-12-14T00:33:06Z",
+   "tags": [],
+   "fit": 0.334,
    "topics": []
   },
   {
@@ -1391,6 +1406,19 @@
   },
   {
    "source": "hn",
+   "id": "50885734",
+   "title": "High Disruption WhatsApp Business API",
+   "url": "https://metastatus.com/whatsapp-business-api",
+   "discussion_url": "https://news.ycombinator.com/item?id=50885734",
+   "points": 43,
+   "comments": 20,
+   "created_at": "2026-12-14T05:34:22Z",
+   "tags": [],
+   "fit": 0.304,
+   "topics": []
+  },
+  {
+   "source": "hn",
    "id": "50883381",
    "title": "Blood: A memory-safe systems language",
    "url": "https://blood-lang.org/",
@@ -1400,19 +1428,6 @@
    "created_at": "2026-12-14T00:34:02Z",
    "tags": [],
    "fit": 0.301,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "50885734",
-   "title": "High Disruption WhatsApp Business API",
-   "url": "https://metastatus.com/whatsapp-business-api",
-   "discussion_url": "https://news.ycombinator.com/item?id=50885734",
-   "points": 37,
-   "comments": 17,
-   "created_at": "2026-12-14T05:34:22Z",
-   "tags": [],
-   "fit": 0.293,
    "topics": []
   },
   {
@@ -1447,11 +1462,11 @@
    "title": "An Interactive HDD Simulator",
    "url": "https://bitrotlab.com/hdd-simulator/",
    "discussion_url": "https://news.ycombinator.com/item?id=50853857",
-   "points": 25,
-   "comments": 11,
+   "points": 28,
+   "comments": 12,
    "created_at": "2026-12-11T14:52:22Z",
    "tags": [],
-   "fit": 0.262,
+   "fit": 0.271,
    "topics": []
   },
   {
