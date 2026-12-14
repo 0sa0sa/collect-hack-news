@@ -38,6 +38,8 @@ python3 -m http.server -d _site   # ローカル確認
 
 ## 実験ノート
 
+記事を選ぶところからコミットまでの手順は Claude Code のスキル `.claude/skills/hands-on-post/SKILL.md` にまとめてあります。
+
 `content/posts/YYYY-MM-DD-slug.md` に TOML フロントマター（`+++` で囲む: `title`, `date`, `tags`, `summary`）と Markdown 本文を書きます。動画などは `content/media/` に置き、本文から `<video controls src="../../media/x.mp4"></video>` のように相対パスで参照します（`/posts/<slug>/` から 2 階層上がサイトルート）。例: `2026-12-13-no-slop-ui.md`。
 
 実験はサンドボックスで動かします。`experiments/<slug>/` に `scenario.py`（`async def run(page, demo)`、任意で `SIZE`）と任意の `setup.sh` を置き、`sandbox/run.sh experiments/<slug>` を実行すると、隔離したコンテナ（Node 24、Chromium、Inter と Noto CJK フォント入り）で録画し、`sandbox/out/<slug>/` に `recording.mp4`・`timeline.json`・`metrics.json` などを、`content/media/<slug>-*.png` にスクリーンショットを出力します。
