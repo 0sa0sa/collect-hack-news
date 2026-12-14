@@ -26,10 +26,12 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from digest import origins
 from digest.models import ScoredItem
@@ -46,6 +48,7 @@ STATUSES = ("ok", "unavailable")
 MAX_ARTICLE = 40_000
 MAX_DISCUSSION = 12_000
 MAX_COMMENT = 1_500
+WORKERS = 3  # claude -p runs at once
 MIN_ARTICLE = 600  # less than this after extraction is a paywall, a login wall or an error page
 PDF_PAGES = 15
 SUMMARY_LEN = (250, 1100)  # the prompt asks for 400-700
@@ -212,6 +215,10 @@ def article_text(ctype: str, body: bytes, url: str) -> str:
         from pypdf import PdfReader
         pages = PdfReader(io.BytesIO(body)).pages[:PDF_PAGES]
         return "\n".join((p.extract_text() or "") for p in pages).strip()
+    if urlsplit(url).netloc.endswith("speakerdeck.com"):  # slides are images; the deck page carries their text
+        slides = re.findall(r'<div class="slide-transcript">.*?<a\b[^>]*>(.*?)</a>', body.decode("utf-8", errors="replace"), re.S)
+        if slides:
+            return "\n".join(f"スライド {n}: {" ".join(unescape(re.sub(r"<[^>]+>", " ", t)).split())}" for n, t in enumerate(slides, 1))
     import trafilatura
     return (trafilatura.extract(body.decode("utf-8", errors="replace"), url=url,
                                 include_comments=False, include_tables=True) or "").strip()
@@ -338,13 +345,12 @@ def is_current(path: Path) -> bool:
 
 def summarize(data_dir: Path, day: str, picks: list[ScoredItem], ask=ask_claude, fetch=fetch_source) -> int:
     """Write a summary for each pick that has none or an old prompt version.
-    Sequential on purpose; a failing item is logged and skipped. Returns the number of failures."""
-    failed = 0
-    for s in picks:
+    WORKERS items at a time, each to its own file; a failing item is logged and skipped. Returns the number of failures."""
+    def one(s: ScoredItem) -> bool:
         path = summary_path(data_dir, s.item.url)
         if is_current(path):
             log.info("have %s (%s)", path.name, s.item.title)
-            continue
+            return True
         try:
             src = fetch(s.item)
             if src.article is None and src.origin is None and not src.discussion:
@@ -353,10 +359,12 @@ def summarize(data_dir: Path, day: str, picks: list[ScoredItem], ask=ask_claude,
             if leaks := scan_text(summary.to_json()):  # the build's privacy gate would refuse it
                 raise SummaryError([f"looks like personal information ({k}): {h}" for _, k, h in leaks])
         except Exception as e:
-            failed += 1
             log.warning("skipped %s: %s", s.item.url, e)
-            continue
+            return False
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(summary.to_json(), encoding="utf-8")
         log.info("wrote %s [%s] %s", path.name, summary.status, s.item.title)
-    return failed
+        return True
+
+    with ThreadPoolExecutor(WORKERS) as ex:
+        return sum(not ok for ok in ex.map(one, picks))

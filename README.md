@@ -14,7 +14,7 @@ Hacker News / Lobsters の公開データを定期収集し、興味プロファ
 
 ```sh
 uv run digest collect   # 全ソース取得 → URL で重複排除 → スコア → data/daily/YYYY-MM-DD.json (UTC)
-uv run digest summarize # 最新日のピック上位 10 件を読んで日本語の要約 → data/summaries/（この Mac だけ）
+uv run digest summarize # 最新日の全項目を読んで日本語の要約 → data/summaries/（この Mac だけ）
 uv run digest build     # _site/ を生成（index, daily, archive, posts, picks, feed.xml, media/）
 uv run --with pytest pytest
 python3 -m http.server -d _site   # ローカル確認
@@ -46,15 +46,17 @@ ops/uninstall-launchd.sh
 
 ## ピックの要約（ローカルの claude -p）
 
-「あなた向けピック」の記事は、リンクを並べるだけでなく、このブログが記事を読んで日本語の要約ページ `/picks/<id>/` を作ります。`claude -p --model claude-opus-5-5` はこの Mac でしか認証されていないので、CI ではなく launchd のローカルジョブ（`ops/x-crawl.sh`）が CI の収集データを pull した後に実行し、`data/summaries/` をコミットします。X の巡回が失敗しても要約は作ります。
+その日に集めた項目は、リンクを並べるだけでなく、すべてこのブログが記事を読んで日本語の要約ページ `/picks/<id>/` を作ります。一覧のタイトルはこの要約ページへのリンクです。本文・議論・大元の情報源のどれも読めなかった項目だけは要約を作らず、元のページへ直接リンクします。要約は 3 件ずつ並列に作ります。`claude -p --model claude-opus-5-5` はこの Mac でしか認証されていないので、CI ではなく launchd のローカルジョブ（`ops/x-crawl.sh`）が CI の収集データを pull した後に実行し、`data/summaries/` をコミットします。X の巡回が失敗しても要約は作ります。
 
 ```sh
-uv run digest summarize                      # 最新日の上位 10 件（トップページと同じ並び）
-uv run digest summarize --date 2026-12-14 --top 5
+uv run digest summarize                      # 最新日の全項目（トップページと同じ並びの順に）
+uv run digest summarize --date 2026-12-14 --top 5   # 上位 5 件だけ
 ```
 
+SpeakerDeck のスライドは画像ですが、デッキのページにはスライドごとの文字（Transcript）が載っています。これを「スライド N: …」の本文として読みます。
+
 - 1 件 = `data/summaries/<id>.json`（id は正規化した URL のハッシュ 12 桁）。形は `src/digest/summaries.py` の冒頭にあります。要約・要点・あなたにとって・議論の傾向・図解（自己完結の SVG）と、`status`（`ok` / `unavailable`）、`model`、`prompt_version`。
-- 冪等です。同じ URL で現在の `prompt_version` の要約があればスキップします。プロンプト（`src/digest/prompts/pick-summary.v1.md`）の契約を変えたらファイル名と `PROMPT_VERSION` を上げると、次の実行で作り直します。1 件ずつ順番に処理し、失敗した記事はログを出して飛ばします。
+- 冪等です。同じ URL で現在の `prompt_version` の要約があればスキップします。プロンプト（`src/digest/prompts/pick-summary.v1.md`）の契約を変えたらファイル名と `PROMPT_VERSION` を上げると、次の実行で作り直します。3 件ずつ並列に処理し（それぞれ別のファイルに書くので競合しません）、失敗した記事はログを出して飛ばします。
 - 本文は HTML なら trafilatura で本文だけ、PDF なら先頭 15 ページを pypdf で取り出し、4 万字までモデルに渡します。議論は HN（Algolia の items API）/ Lobsters のトップレベルのコメント本文だけで、投稿者名は渡しません。
 - 本文が取れない（有料記事・403・本文が短すぎる）ときは `unavailable` として議論だけを要約し、ページに「本文は取得できませんでした」と出します。記事の中身は作りません。
 - モデルの出力はここで検証し、不正なら問題点を添えて 1 回だけ再生成します。検証するのは形と長さ、40 字を超える引用、本文から 50 字以上の丸写し、ユーザー名やメールなど個人情報らしい文字列、SVG の外部参照とイベント属性です。

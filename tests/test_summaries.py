@@ -145,3 +145,11 @@ def test_github_pdf_blob_is_fetched_raw_and_short_text_is_unavailable(monkeypatc
     src = summaries.fetch_source(item)
     assert "https://github.com/o/r/raw/main/paper.pdf" in seen
     assert src.article is None and src.discussion == "- Nice & tidy" and "alice" not in src.discussion
+
+
+def test_a_speakerdeck_deck_is_read_from_its_slide_transcript():
+    from digest.summaries import article_text
+    html = ('<html><body><div class="slide-transcript"><h3><a title="x" href="s0.jpg">攻撃者を &amp; 止める\n構成</a></h3></div>'
+            '<div class="slide-transcript"><h3><a href="s1.jpg">入られる前提で <b>どこで</b> 気づくか</a></h3></div></body></html>')
+    text = article_text("text/html", html.encode(), "https://speakerdeck.com/someone/deck")
+    assert text == "スライド 1: 攻撃者を & 止める 構成\nスライド 2: 入られる前提で どこで 気づくか"

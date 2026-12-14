@@ -36,7 +36,7 @@ def summarize(root: Path, day: str | None, top: int) -> int:
     if day is None or not day_path(data, day).exists():
         log.error("no data/daily file for %s", day)
         return 1
-    picks = rank(load_day(day_path(data, day)), load_topics(root / "config/interests.toml"))[:top]
+    picks = rank(load_day(day_path(data, day)), load_topics(root / "config/interests.toml"))[:top or None]
     failed = summaries.summarize(data, day, picks)
     log.info("%s: %d picks, %d failed", day, len(picks), failed)
     return 1 if picks and failed == len(picks) else 0
@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", type=Path, default=None)
     sm = sub.add_parser("summarize", help="claude -p reads the day's top picks -> data/summaries/<id>.json")
     sm.add_argument("--date", default=None, help="YYYY-MM-DD (default: latest data/daily file)")
-    sm.add_argument("--top", type=int, default=10, help="how many top-ranked items (default 10)")
+    sm.add_argument("--top", type=int, default=0, help="only the N top-ranked items (default: every item of the day)")
     t = sub.add_parser("term", help="run experiments/<slug>/steps.toml in the sandbox and record a terminal replay")
     t.add_argument("slug")
     t.add_argument("--no-run", action="store_true", help="reuse sandbox/out/<slug>/run.json; only re-record and re-cut")
