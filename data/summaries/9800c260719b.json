@@ -1,0 +1,26 @@
+{
+ "id": "9800c260719b",
+ "url": "https://philipotoole.com/loading-the-dice-in-sqlite/",
+ "title": "Loading the Dice in SQLite",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50853562",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:41:42Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "rqlite（SQLiteを土台に、Raft合意プロトコル（複数ノードが操作の順序に合意する仕組み）で複製する軽量な分散データベース）の v10.10.0 では、書き込み要求ごとに全ノードの RANDOM() が同じ値を返すようになった。rqlite はSQL文そのものをRaftログに記録し、各ノードが自分のSQLiteで実行する「文ベースの複製」を採っている。そのため random() のような非決定的な関数は、ノードごとに違う値を生みうる。従来は最初に要求を受けたノードがSQLを解析し、random() を具体的な数値に書き換えていた。しかし、パーサーがすべての構文に対応している保証はなかった。列のデフォルト値で randomblob() を使う場合や ORDER BY RANDOM()、パラメータ化した RANDOMBLOB(N) も扱えなかった。\n\n前回の時刻の固定ではVFS（SQLiteがOSとやり取りする層）を差し替えた。ところが乱数用のフックは、SQLite内部の生成器を最初に一度初期化するだけで、プロセス全体で共有される。そこで著者は、同じ名前のアプリ定義関数が組み込み関数を置き換えられる性質を使った。random() と randomblob() の独自版（著者によればClaudeが書いた）を書き込み用の接続に組み込んだのである。要求を受けたノードがシードを生成し、SQLと一緒にログへ入れる。各ノードは実行前にそのシードを読み込み、SQLite内部と同じChaCha20（乱数生成に使われる暗号アルゴリズム）で値を作る。\n\nこれでデフォルト値やトリガー、ORDER BY RANDOM() まで値が一致し、ログには送ったSQLがそのまま残る。ただし、自前で乱数を作る拡張（多くのUUID関数など）は対象外である。読み取りは意図的にシードしない。",
+ "points": [
+  "rqlite v10.10.0で、書き込みごとに全ノードのRANDOM()が同じ値を返すようになった",
+  "以前はSQLを解析して乱数をリテラルに書き換えていたが、デフォルト値などに対応できなかった",
+  "SQLiteのVFSの乱数フックは初期化時に一度だけ呼ばれ、プロセス全体で共有されるため使えなかった",
+  "同名の独自関数で組み込みのrandom()とrandomblob()を置き換え、ログに記録したシードで値を決める",
+  "独自に乱数を作る拡張（UUID関数など）は対象外で、読み取りは意図的にシードしない"
+ ],
+ "why_you": "分散データベースでノード間のデータをそろえる設計上の工夫を扱っており、インフラやクラウドで複製・耐障害性を考える人に直接役立つ内容です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">シードを共有して乱数をそろえる</text><rect x=\"60\" y=\"250\" width=\"260\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">受付ノード</text><text x=\"190\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">シードを生成</text><line x1=\"320\" y1=\"320\" x2=\"440\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"230\" width=\"300\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"600\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Raftログ</text><text x=\"600\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">元のSQL</text><text x=\"600\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">＋ シード</text><line x1=\"750\" y1=\"300\" x2=\"850\" y2=\"175\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"320\" x2=\"850\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"340\" x2=\"850\" y2=\"465\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"860\" y=\"125\" width=\"280\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ノードA：同じ値</text><rect x=\"860\" y=\"270\" width=\"280\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ノードB：同じ値</text><rect x=\"860\" y=\"415\" width=\"280\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"475\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ノードC：同じ値</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">独自のrandom()がシードから値を決める</text></svg>",
+ "diagram_caption": "書き込みごとのシードをログで配り、全ノードで同じ乱数にする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

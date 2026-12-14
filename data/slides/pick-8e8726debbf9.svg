@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Just Dashboard：自前の管理画面</text>
+<text x="64" y="172" font-size="30" font-weight="700" fill="#2f6b12">1台のLinuxのデプロイ・DB・通信を、無料で1画面にまとめる</text>
+<line x1="64" y1="204" x2="1216" y2="204" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="290" width="170" height="110" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="149" y="355" font-size="28" text-anchor="middle" fill="#17211b">ブラウザ</text>
+<line x1="236" y1="345" x2="284" y2="345" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="290" y="290" width="240" height="110" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="410" y="337" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">Tailscale</text>
+<text x="410" y="377" font-size="26" text-anchor="middle" fill="#5d6962">自分専用の網</text>
+<line x1="532" y1="345" x2="570" y2="345" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<text x="64" y="448" font-size="26" fill="#2f6b12">インターネットからは見えない</text>
+
+<rect x="576" y="240" width="304" height="226" rx="12" fill="#ffffff" stroke="#17211b" stroke-width="3"/>
+<text x="728" y="281" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">Linuxサーバー</text>
+<rect x="592" y="300" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="658" y="331" font-size="26" text-anchor="middle" fill="#17211b">デプロイ</text>
+<rect x="732" y="300" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="798" y="331" font-size="26" text-anchor="middle" fill="#17211b">Docker</text>
+<rect x="592" y="354" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="658" y="385" font-size="26" text-anchor="middle" fill="#17211b">DB</text>
+<rect x="732" y="354" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="798" y="385" font-size="26" text-anchor="middle" fill="#17211b">プロキシ</text>
+<rect x="592" y="408" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="658" y="439" font-size="26" text-anchor="middle" fill="#17211b">証明書</text>
+<rect x="732" y="408" width="132" height="44" rx="8" fill="#e3eeda"/>
+<text x="798" y="439" font-size="26" text-anchor="middle" fill="#17211b">Git</text>
+
+<rect x="928" y="240" width="288" height="226" rx="12" fill="#e3eeda"/>
+<text x="1072" y="290" font-size="26" text-anchor="middle" fill="#5d6962">ビルド時の目安</text>
+<text x="1072" y="390" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">2GB</text>
+<text x="1072" y="438" font-size="26" text-anchor="middle" fill="#17211b">＋スワップ2GB</text>
+
+<rect x="64" y="516" width="368" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="248" y="576" font-size="26" text-anchor="middle" fill="#17211b">全機能無料（AGPL-3.0）</text>
+<rect x="456" y="516" width="368" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="576" font-size="26" text-anchor="middle" fill="#17211b">Tailscaleで外から隠す</text>
+<rect x="848" y="516" width="368" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1032" y="576" font-size="26" text-anchor="middle" fill="#17211b">検証済み/未検証を明記</text>
+</g>
+</svg>

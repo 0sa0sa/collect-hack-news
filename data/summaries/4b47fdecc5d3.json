@@ -1,0 +1,26 @@
+{
+ "id": "4b47fdecc5d3",
+ "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+ "title": "Remote code execution using `__vite-browser-external` virtual module",
+ "source": "x",
+ "discussion_url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:41:08Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Vite（フロントエンド開発用のビルドツール）の開発サーバーに、リモートコード実行（外部から任意のコードを動かせてしまう問題）の脆弱性が見つかり、セキュリティアドバイザリが公開された。HTTP リクエストを送るだけで、サーバー上で任意のコードを実行できたという。影響を受けるのは、--host オプションや server.host 設定で開発サーバーを明示的にネットワークへ公開しているアプリに限られる。報告は AI の支援を受けて提出されたと記されている。\n\n原因は、Vite の解決プラグインが持つ `__vite-browser-external:<suffix>` と `__vite-optional-peer-dep:<suffix>` という仮想モジュール（実ファイルを持たず、ツールの内部で生成されるモジュール）にある。URL から得たモジュール ID が、エスケープ（特殊文字を無害化する処理）されないままコードに埋め込まれていた。そのため suffix 部分に任意のコードを差し込めた。Vite はこのコードを信頼するため、問題は二つ生じた。一つ目は、差し込んだ import 文で参照したファイルが server.fs（配信してよいファイルの許可リスト）の検査を通ってしまうことだ。本来 403 で拒否されるプロジェクト外のファイルを読み出せた。二つ目は、Vite が new Worker や import.meta.glob の値を取り出すのに eval（文字列をコードとして実行する機能）を使っている点だ。これを利用すると、注入したコードをサーバー上で評価させられた。一部の変数は使えないようにされていたが、これはセキュリティ境界ではなかった。globalThis.process.getBuiltinModule などで回避できたという。\n\nVite 8 系では問題のコードが Rolldown（Vite が内部で使うバンドラー）のバイナリにある。Vite 8.3.7 と 8.2.5 は Rolldown 1.2.17 の修正に、Vite 8.1.7 は Rolldown 1.1.7 の修正に依存するとされている。",
+ "points": [
+  "--host などで開発サーバーをネットワークに公開していると、HTTP 要求だけで任意コードを実行できた。",
+  "仮想モジュールに URL 由来の ID がエスケープなしで埋め込まれ、コードを注入できた。",
+  "注入した import 文により、許可リスト外のファイルを読み出せるようになった。",
+  "Vite が値の取り出しに使う eval を悪用し、サーバー上でコードを評価させられた。",
+  "修正は Vite 8.3.7・8.2.5・8.1.7 で、いずれも Rolldown 側の修正に依存する。"
+ ],
+ "why_you": "フロントエンド開発で広く使われる Vite の開発サーバーで見つかった脆弱性です。開発環境をネットワークに公開する設定の危険性を示す、セキュリティ面でも重要な事例です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='80' font-size='40' text-anchor='middle'>Vite 開発サーバーへの注入攻撃</text><rect x='50' y='220' width='300' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='200' y='282' font-size='30' text-anchor='middle'>細工したURL</text><text x='200' y='326' font-size='28' text-anchor='middle' fill='#5d6962'>（HTTP要求）</text><line x1='350' y1='290' x2='420' y2='290' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='430' y='220' width='340' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='282' font-size='30' text-anchor='middle'>仮想モジュール</text><text x='600' y='326' font-size='28' text-anchor='middle' fill='#c4501a'>IDを無加工で埋込</text><line x1='770' y1='270' x2='870' y2='200' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='770' y1='310' x2='870' y2='380' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='880' y='130' width='280' height='120' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1020' y='182' font-size='30' text-anchor='middle'>許可外ファイル</text><text x='1020' y='224' font-size='30' text-anchor='middle'>を読み出し</text><rect x='880' y='330' width='280' height='120' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1020' y='382' font-size='30' text-anchor='middle'>evalで</text><text x='1020' y='424' font-size='30' text-anchor='middle'>コード実行</text><rect x='50' y='520' width='1110' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='90' y='580' font-size='30' fill='#5d6962'>条件：ネットワーク公開時</text><text x='660' y='580' font-size='30' fill='#2f6b12'>Vite 8.3.7等で修正</text></g></svg>",
+ "diagram_caption": "細工したURLで仮想モジュールにコードを注入する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

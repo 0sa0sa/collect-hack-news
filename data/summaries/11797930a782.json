@@ -1,0 +1,26 @@
+{
+ "id": "11797930a782",
+ "url": "https://kakunin-san.com/",
+ "title": "確認さん for network | IPアドレス確認・DNS・ネットワークツール集",
+ "source": "x",
+ "discussion_url": "https://kakunin-san.com/",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:41:25Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "「確認さん for network」は、ネットワークの確認や設定に使う道具と解説を 1 か所に集めた日本語の Web サイトです。トップページを開くと、まず接続元の IP アドレス（ネット上で機器を識別する番号）を IPv4 と IPv6 の両方で表示し、回線事業者の情報も調べます。表示された値はボタンでコピーでき、さらに詳しい情報を見るページもあります。\n\nツールは用途ごとに分かれています。IP・ネットワーク確認には、ブラックリストチェック（IP が迷惑行為の一覧に載っていないかを調べる）、スピードテスト、サブネット計算（IP アドレスの範囲を区切る計算）、ポート開放チェックがあります。DNS・メール認証には、DNS レコード照会、DNS 伝播チェック、逆引き DNS（IP からホスト名を調べる PTR）、WHOIS 照会（ドメインや IP の登録者情報を調べる）、メール認証チェックが並びます。このほか、パスワード生成、ACL（通信の許可・拒否のルール）の作成とチェック、保守切れ（EOL）製品の一覧、セキュリティ情報も載っています。\n\n道具だけでなく、読み物もあります。リモート VPN の概要や IPsec（IKEv1／IKEv2）の設定値の説明、スイッチの冗長化方式、LAN・光ケーブルの種類、無線 LAN、LAN 工事、データ消去、インターネット接続方式などを TIPS としてまとめています。SCS評価制度やキャリア／DC の項目もありますが、中身は本文からは分かりません。サイトには広告が入っていて、改善要望を送るフォームもあります。",
+ "points": [
+  "接続元の IPv4／IPv6 アドレスと回線事業者の情報をトップで自動表示する",
+  "ブラックリスト・ポート開放・サブネット計算など IP 関連の確認ツールがそろう",
+  "DNS 照会、伝播チェック、PTR、WHOIS、メール認証チェックができる",
+  "パスワード生成、ACL 作成・チェック、EOL 一覧などセキュリティ寄りの機能もある",
+  "IPsec VPN の設定値やケーブル種別など、現場向けの解説記事も載せている"
+ ],
+ "why_you": "IP やポート、DNS、メール認証の確認、それに VPN や ACL の設定は、セキュリティ・ネットワーク運用で毎日のように行う作業です。このサイトはそれらを日本語の 1 サイトで済ませられる道具箱になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">ネットワーク実務のツールと解説</text><rect x=\"360\" y=\"130\" width=\"480\" height=\"100\" rx=\"14\" fill=\"#2f6b12\"/><text x=\"600\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" font-weight=\"bold\" fill=\"#ffffff\">確認さん for network</text><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\"><line x1=\"600\" y1=\"230\" x2=\"600\" y2=\"265\"/><line x1=\"230\" y1=\"265\" x2=\"970\" y2=\"265\"/><line x1=\"230\" y1=\"265\" x2=\"230\" y2=\"300\"/><line x1=\"600\" y1=\"265\" x2=\"600\" y2=\"300\"/><line x1=\"970\" y1=\"265\" x2=\"970\" y2=\"300\"/><line x1=\"415\" y1=\"265\" x2=\"415\" y2=\"490\"/><line x1=\"785\" y1=\"265\" x2=\"785\" y2=\"490\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><rect x=\"60\" y=\"300\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"230\" y=\"362\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">IP・回線の確認</text><text x=\"230\" y=\"412\" font-size=\"28\" fill=\"#17211b\">IP確認・ポート開放</text><rect x=\"430\" y=\"300\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"362\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">DNS・メール認証</text><text x=\"600\" y=\"412\" font-size=\"28\" fill=\"#17211b\">PTR・WHOIS・伝播</text><rect x=\"800\" y=\"300\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"970\" y=\"362\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">セキュリティ</text><text x=\"970\" y=\"412\" font-size=\"28\" fill=\"#17211b\">パスワード・ACL・EOL</text><rect x=\"245\" y=\"490\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"415\" y=\"552\" font-size=\"30\" font-weight=\"bold\" fill=\"#5d6962\">VPN設定の解説</text><text x=\"415\" y=\"602\" font-size=\"28\" fill=\"#17211b\">IPsec IKEv1/v2</text><rect x=\"615\" y=\"490\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"785\" y=\"552\" font-size=\"30\" font-weight=\"bold\" fill=\"#5d6962\">現場のTIPS</text><text x=\"785\" y=\"602\" font-size=\"28\" fill=\"#17211b\">冗長化・ケーブル・無線</text></g></svg>",
+ "diagram_caption": "確認ツール（緑・橙）と解説記事（灰）を1サイトに集約",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "c58c7c1d3569",
+ "url": "https://yoshikiito.net/blog/archives/20261208-aidd-quality/",
+ "title": "AI駆動開発 品質勉強会 vol.1でAI駆動開発におけるテストについて話してきました - テストウフ",
+ "source": "x",
+ "discussion_url": "https://yoshikiito.net/blog/archives/20261208-aidd-quality/",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:40:49Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "筆者は「AI駆動開発 品質勉強会 vol.1」というイベントに登壇し、AI駆動開発（AIを使ってソフトウェアを作る開発スタイル）におけるテストについて話した。この記事は、その発表の要点と参加した感想をまとめたもの。\n\n発表の中心となる問題意識は、AIを使えばテストが手軽に大量に作れるぶん、そのテストが信頼できるのか判断しにくくなるという点だ。そこで筆者は、従来人間がやってきたテストプロセスと同じように、AIによるテスト生成も段階を分けて進め、途中でできる成果物を人がレビューするべきだと主張した。そうしてテストを生成するプロセスそのものを少しずつ改善していくことが、少なくとも現時点では大事だとしている。\n\n他の登壇者の発表で筆者が注目したのは、何人かの発表が、仕様書などのテストベース（テストを設計する際の根拠になる資料）が曖昧なときにどう対処するかという点を共通して扱っていたことだ。筆者はこれをテストに関わる人たちの共通課題と見ている。最後に筆者は、「開発にAIを導入する」という話題は一段落し、今は各社が自社の事情に合わせて工夫を重ねる段階に入ったと述べ、唯一のベストプラクティスを探す流れが弱まって、多様なやり方が並ぶ今の状況を楽しい時期だと評している。",
+ "points": [
+  "AIはテストを手軽に大量に作れるが、その信頼性は判断しづらい",
+  "テスト生成を段階に分け、途中の成果物を人がレビューすべきと主張",
+  "テスト生成プロセス自体を育てていくことが現時点では重要",
+  "仕様書など曖昧なテストベースへの対応が登壇者共通の課題だった",
+  "AI活用は単一の正解よりも各社ごとの工夫が広がる段階にあると筆者は見る"
+ ],
+ "why_you": "AIが作ったテストの品質をどう担保するか、曖昧な仕様にどう向き合うかという話題で、テスト・品質・仕様への関心に直接つながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">AIによるテスト生成を段階的に進める</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"272\" font-size=\"30\" text-anchor=\"middle\">段階1の成果物</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"272\" font-size=\"30\" text-anchor=\"middle\">段階2の成果物</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"272\" font-size=\"30\" text-anchor=\"middle\">テスト</text><line x1=\"360\" y1=\"260\" x2=\"445\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"260\" x2=\"835\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"110\" y=\"400\" width=\"200\" height=\"80\" rx=\"40\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"450\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">人がレビュー</text><rect x=\"500\" y=\"400\" width=\"200\" height=\"80\" rx=\"40\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"450\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">人がレビュー</text><line x1=\"210\" y1=\"395\" x2=\"210\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"395\" x2=\"600\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"580\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">レビューを通じて生成プロセス自体を育てる</text><text x=\"210\" y=\"170\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">起点: 曖昧な仕様</text></g></svg>",
+ "diagram_caption": "途中の成果物を人がレビューしながらテストを生成する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

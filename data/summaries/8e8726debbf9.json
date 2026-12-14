@@ -1,0 +1,26 @@
+{
+ "id": "8e8726debbf9",
+ "url": "https://github.com/JustDashboard/Just-Dashboard",
+ "title": "Show HN: Just Dashboard – a self-hosted control panel for a single Linux server",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50885345",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:42:01Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Just Dashboard は、1 台の Linux サーバーをまとめて管理する自己ホスト型（自分のサーバーに入れて使う形）のコントロールパネルです。アプリのデプロイ、Docker コンテナ（アプリを隔離して動かす仕組み）の実行、データベースの管理を扱います。ネットワーク、リバースプロキシ（外からの通信を各アプリへ振り分ける中継役）、証明書の管理も担当します。さらに、ブラウザ上で本物のシェル、ファイル操作、Git が使え、バックアップも取れるとしています。ライセンスは AGPL-3.0 です。すべての機能が無料で、今後も無料のままとしており、有料プランやクラウドのアカウントも要りません。\n\n動かせるのは、root 権限があり systemd を使う x86_64 または arm64 のマシンです。リポジトリを取得して install.sh を実行すれば、インストーラーが条件を確かめてから設定を進めます。メモリが要るのはダッシュボードを動かすときではなく、セットアップと更新のたびに行うビルドのときです。目安はメモリ 2GB とスワップ 2GB、またはメモリ 3GB です。接続方法は既定では Tailscale（自分の端末同士だけを結ぶプライベートネットワーク）です。サーバーをインターネットから見えないようにしたまま、正式な証明書付きで入れます。SSH トンネルを使う方法も選べます。\n\n特徴的なのは、対応するディストリビューションを「実際に試したもの」と「動くはずだが試していないもの」に分けて書いている点です。Ubuntu、Debian、Fedora、Rocky Linux、Arch などで、まっさらな環境からインストールし、読み取り専用の API 呼び出しと再起動後の再確認を自動で実行したと説明しています。一方で、アプリのデプロイやデータベースの作成、Tailscale 経由の接続はこの検証に含まれていません。arm64 上で動かしたことがないことも明記しています。",
+ "points": [
+  "1台の Linux サーバー向けに、デプロイから DB、ネットワークまで1画面で管理できる",
+  "全機能が無料の AGPL-3.0 で、クラウドアカウントや有料プランは不要",
+  "既定では Tailscale 経由で接続し、サーバーをインターネットから隠せる",
+  "必要なメモリの多くは、セットアップや更新時のビルドで使われる",
+  "検証済みと未検証のディストリビューションを分け、検証の範囲も明記している"
+ ],
+ "why_you": "手元のサーバーで開発環境やアプリを動かしたい人にとって、クラウドに頼らない自己ホスト型の開発・運用ツールの一例になります。",
+ "discussion": "コメントの多くは、既存のツールとどう違うのかを尋ねています。似た自己ホスト型のデプロイ基盤である Coolify や、Linux サーバー管理用の Web 画面である Cockpit との違いを聞く声がありました。あるコメントは、最初はサーバーを監視するツールだと思ったものの、実際は自己ホスト版の Heroku に近いと受け止めています。そのうえで、複数台のサーバーを管理して高可用性（一部が止まってもサービスを続けられる構成）の PostgreSQL を組めないかと尋ね、データベースのバックアップと高可用性の構築が一番の悩みだと書いています。ほかにも、自作の監視アプリや、複数台に対応する管理ツールを紹介するコメントがありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">1台のサーバーを1つの画面で管理</text><rect x=\"40\" y=\"270\" width=\"200\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"140\" y=\"335\" font-size=\"30\" text-anchor=\"middle\">ブラウザ</text><line x1=\"240\" y1=\"325\" x2=\"330\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"285\" y=\"300\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">非公開</text><rect x=\"335\" y=\"230\" width=\"260\" height=\"190\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"465\" y=\"300\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">Just</text><text x=\"465\" y=\"340\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">Dashboard</text><text x=\"465\" y=\"390\" font-size=\"28\" text-anchor=\"middle\">ログインは1つ</text><text x=\"140\" y=\"440\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Tailscale</text><text x=\"140\" y=\"478\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">または SSH</text><line x1=\"595\" y1=\"325\" x2=\"660\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"665\" y=\"110\" width=\"500\" height=\"450\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"915\" y=\"150\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">Linux サーバー 1台</text><rect x=\"690\" y=\"175\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"797\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">アプリ配置</text><rect x=\"925\" y=\"175\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1032\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">Docker</text><rect x=\"690\" y=\"295\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"797\" y=\"355\" font-size=\"28\" text-anchor=\"middle\">データベース</text><rect x=\"925\" y=\"295\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1032\" y=\"355\" font-size=\"28\" text-anchor=\"middle\">通信・証明書</text><rect x=\"690\" y=\"415\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"797\" y=\"475\" font-size=\"28\" text-anchor=\"middle\">端末・Git</text><rect x=\"925\" y=\"415\" width=\"215\" height=\"100\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1032\" y=\"475\" font-size=\"28\" text-anchor=\"middle\">バックアップ</text><text x=\"600\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">全機能無料・AGPL-3.0</text></g></svg>",
+ "diagram_caption": "非公開の経路から1つの画面でサーバーの機能を管理する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

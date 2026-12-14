@@ -1,0 +1,33 @@
+{
+ "id": "04cb492557cd",
+ "url": "https://surfingcomplexity.blog/2026/12/13/buildkite-incident-nov-11-2026/",
+ "title": "Analyzing the Buildkite incident on Nov 11, 2026",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/b8yhoi/analyzing_buildkite_incident_on_nov_11",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:42:31Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "CI（コードを push すると自動でビルドやテストを走らせる仕組み）を提供する Buildkite で 2026年11月11日に起きた障害を、同社の公式報告をもとに読み解いた記事。Buildkite によると、発端はある顧客の操作だった。その顧客のパイプラインには「scheduled（実行待ち）」のビルドが数千件たまっており、そこで古い待ちビルドを飛ばす機能を有効にした。この機能では、新しいビルドが作られるたびに、待ちビルドを1件ずつ skipped に書き換える処理が走る。\n\n書き換えに使う SQL は、主キーと現在の状態の両方を条件にして行を指定していた。PostgreSQL の統計情報（表の中身を抜き取りで調べて出す推計）は、scheduled の行をほとんど見ていなかったため「1行」と見積もった。その結果、クエリプランナー（SQL をどう実行するかを選ぶ部品）は、主キーのインデックスではなく scheduled 行だけを対象にした部分インデックスを選んだ。実際には数千行が当てはまったため、1件 20ms だった更新が1秒を超えた。さらに、ワーカーが同じ範囲の処理を並行してやり直したので、クエリ数はおよそ二乗で増えた。同社によると、このため同じ DB クラスタを使う顧客まで巻き込まれ、18:40〜20:02 に障害が出た。主キーを使うようプランナーにヒント（実行方法の指示）を与えて復旧したとしている。\n\n筆者が強調する点は2つある。Buildkite 側には何の変更もなく、顧客の設定変更が引き金になったこと。そして、システムは機能としては正しいのに、性能の面で壊れたこと。筆者は、こうした飽和（資源を使い切る）型の障害は予防も診断も難しいと述べる。なぜ部分インデックスのほうが安く見積もられたのかというコスト計算の説明は、筆者自身の推測である。また記事は並行実行について「複数のクエリ」と書くだけだが、公式報告はクエリ数の二乗的な増加まで書いている。",
+ "points": [
+  "顧客が数千件の待ちビルドがある状態で、待ちビルドを飛ばす機能を有効にしたのが発端",
+  "統計が scheduled 行を1行と見誤り、プランナーが非効率な部分インデックスを選んだ",
+  "更新が20msから1秒超に遅くなり、並行実行でクエリが二乗的に増えてDBが飽和した",
+  "主キーを使わせるヒントを入れ、18:40に始まった障害は20:02に復旧した",
+  "筆者は、機能は正しくても性能で壊れる飽和型障害は予防も診断も難しいと指摘する"
+ ],
+ "why_you": "一致した興味トピックはありません。データベースの実行計画や SaaS の障害対応に関心がある人には、具体的な事例として参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"85\" font-size=\"40\" fill=\"#17211b\">Buildkite 障害の連鎖</text><rect x=\"45\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"222\" font-size=\"28\" fill=\"#17211b\">待ち数千件で</text><text x=\"210\" y=\"262\" font-size=\"28\" fill=\"#17211b\">skip機能を有効化</text><rect x=\"435\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"222\" font-size=\"28\" fill=\"#17211b\">統計が待ち行を</text><text x=\"600\" y=\"262\" font-size=\"28\" fill=\"#17211b\">「1行」と推定</text><rect x=\"825\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"222\" font-size=\"28\" fill=\"#17211b\">部分インデックスを</text><text x=\"990\" y=\"262\" font-size=\"28\" fill=\"#17211b\">誤って選択</text><rect x=\"825\" y=\"420\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"482\" font-size=\"28\" fill=\"#c4501a\">更新が</text><text x=\"990\" y=\"522\" font-size=\"28\" fill=\"#c4501a\">20ms→1秒超</text><rect x=\"435\" y=\"420\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"482\" font-size=\"28\" fill=\"#c4501a\">並行実行が重なり</text><text x=\"600\" y=\"522\" font-size=\"28\" fill=\"#c4501a\">共有DBが飽和</text><rect x=\"45\" y=\"420\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"482\" font-size=\"28\" fill=\"#2f6b12\">主キーを使う</text><text x=\"210\" y=\"522\" font-size=\"28\" fill=\"#2f6b12\">ヒントで復旧</text><line x1=\"378\" y1=\"230\" x2=\"430\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"768\" y1=\"230\" x2=\"820\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"990\" y1=\"303\" x2=\"990\" y2=\"414\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"822\" y1=\"490\" x2=\"770\" y2=\"490\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"432\" y1=\"490\" x2=\"380\" y2=\"490\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"625\" font-size=\"28\" fill=\"#5d6962\">Buildkite 側の変更はなし</text></g></svg>",
+ "diagram_caption": "顧客の設定変更から誤った実行計画、DB飽和、復旧までの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "report",
+  "url": "https://www.buildkitestatus.com/incidents/vm95hj4pycv7",
+  "title": "Increased error rates on Agent API",
+  "publisher": "buildkitestatus.com",
+  "minutes": 2,
+  "captions": null
+ }
+}
