@@ -127,3 +127,20 @@ def test_unavailable_pick_says_so(tmp_path):
     page = (out / f"picks/{sid}/index.html").read_text()
     assert "本文は取得できませんでした" in page and "<h2>図解</h2>" not in page
     assert not (out / f"picks/{sid}/diagram.svg").exists()
+
+
+def test_github_pdf_blob_is_fetched_raw_and_short_text_is_unavailable(monkeypatch):
+    from digest import summaries
+    seen = []
+
+    def get(url, retries=1):
+        seen.append(url)
+        if "algolia" in url:
+            return "application/json", json.dumps({"children": [{"type": "comment", "author": "alice", "text": "<p>Nice &amp; tidy</p>"}]}).encode()
+        return "text/html", b"<html><body><p>Subscribe to read.</p></body></html>"
+
+    monkeypatch.setattr(summaries, "http_get", get)
+    item = Item("hn", "9", "Paper", "https://github.com/o/r/blob/main/paper.pdf", "https://news.ycombinator.com/item?id=9", 1, 1, "")
+    src = summaries.fetch_source(item)
+    assert "https://github.com/o/r/raw/main/paper.pdf" in seen
+    assert src.article is None and src.discussion == "- Nice & tidy" and "alice" not in src.discussion

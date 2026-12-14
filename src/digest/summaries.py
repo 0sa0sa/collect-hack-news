@@ -249,8 +249,10 @@ def fetch_source(item) -> Source:
     if item.source != "x" and item.url == item.discussion_url:  # Ask HN etc.: the story text is the article
         text = story_text
     else:
+        # a GitHub blob page wraps a PDF in a viewer; the raw URL serves the file
+        url = re.sub(r"^(https://github\.com/[^/]+/[^/]+)/blob/(.+\.pdf)$", r"\1/raw/\2", item.url)
         try:
-            text = article_text(*http_get(item.url), item.url)
+            text = article_text(*http_get(url), url)
         except Exception as e:
             log.warning("article %s: %s", item.url, e)
             text = ""
