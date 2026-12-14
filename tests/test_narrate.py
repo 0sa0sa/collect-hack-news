@@ -1,0 +1,74 @@
+import json
+from pathlib import Path
+
+from digest import media, narrate
+from digest.site import Site
+from test_site import POST
+
+
+def test_speech_keeps_prose_and_skips_code_figures_and_tables():
+    html = ('<h2>何を試したか</h2><p>PC（1280×800）で 1.8× 遅い。詳しくは https://example.com/a を参照。</p>'
+            '<pre><code>go build ./...</code></pre><figure><img alt="図"><figcaption>図 1</figcaption></figure>'
+            '<table><tr><td>1</td></tr></table><ul><li>一つ目</li><li>二つ目。</li></ul>')
+    assert narrate.html_speech(html) == [
+        "何を試したか。", "PC（1280かける800）で 1.8倍 遅い。詳しくは を参照。", "一つ目。", "二つ目。"]
+
+
+def test_chunks_stay_under_the_limit_without_splitting_sentences():
+    lines = ["あ" * 90 + "。", "い" * 90 + "。", "う" * 90 + "。"]
+    assert narrate.chunks(lines, limit=200) == ["あ" * 90 + "。" + "い" * 90 + "。", "う" * 90 + "。"]
+
+
+def test_a_run_on_sentence_is_cut_at_a_comma():
+    out = narrate.chunks(["あ" * 150 + "、" + "い" * 100 + "。"], limit=200)
+    assert out == ["あ" * 150 + "、", "い" * 100 + "。"]
+    assert all(len(c) <= 200 for c in out)
+
+
+def write_manifest(root: Path) -> None:
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    entry = {"file": "narr-post-2026-12-14-video-abcd1234.mp3", "seconds": 312.4, "voice": "Kenji", "sha": "x"}
+    (root / narrate.MANIFEST).write_text(json.dumps({"post/2026-12-14-video": entry}), encoding="utf-8")
+
+
+def test_post_page_gets_a_player_served_from_the_release(tmp_path):
+    rel = "https://github.com/o/r/releases/download/media"
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "content/media").mkdir(parents=True)
+    (tmp_path / "content/media/narr-post-2026-12-14-video-abcd1234.mp3").write_bytes(b"x")
+    (tmp_path / "content/posts/2026-12-14-video.md").write_text(POST, encoding="utf-8")
+    write_manifest(tmp_path)
+    out = tmp_path / "_site"
+    Site(tmp_path, out, [], "/r/", "https://o.github.io", rel).build()
+    html = (out / "posts/2026-12-14-video/index.html").read_text(encoding="utf-8")
+    assert f'<audio controls preload="none" src="{rel}/narr-post-2026-12-14-video-abcd1234.mp3">' in html
+    assert "約 5 分" in html and "Kenji" in html
+    assert not (out / "media/narr-post-2026-12-14-video-abcd1234.mp3").exists()
+
+
+def test_page_without_a_reading_has_no_player(tmp_path):
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "content/posts/2026-12-14-video.md").write_text(POST, encoding="utf-8")
+    out = tmp_path / "_site"
+    Site(tmp_path, out, [], "/", "").build()
+    assert "<audio" not in (out / "posts/2026-12-14-video/index.html").read_text(encoding="utf-8")
+
+
+def test_media_check_requires_every_narration_file(tmp_path):
+    write_manifest(tmp_path)
+    (tmp_path / "content/posts").mkdir(parents=True)
+    assert media.referenced(tmp_path) == {"narr-post-2026-12-14-video-abcd1234.mp3"}
+
+
+def test_pick_summaries_are_read_aloud(tmp_path):
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "data/summaries").mkdir(parents=True)
+    sm = {"id": "abc123def456", "url": "https://www.example.com/a", "title": "記事", "source": "hn",
+          "discussion_url": "", "picked_on": "2026-12-14", "fetched_at": "2026-12-14T00:00:00Z", "status": "ok",
+          "reading_minutes": 3, "summary": "一段落目。\n\n二段落目。", "points": ["要点1", "要点2"],
+          "why_you": "理由。", "discussion": None, "diagram_svg": None, "diagram_caption": None,
+          "model": "m", "prompt_version": "v"}
+    (tmp_path / "data/summaries/abc123def456.json").write_text(json.dumps(sm, ensure_ascii=False), encoding="utf-8")
+    assert narrate.pages(tmp_path)["pick/abc123def456"] == [
+        "記事。", "example.com の記事を、このブログが読んで要約しました。", "一段落目。", "二段落目。",
+        "要点です。", "要点1。", "要点2。", "理由。"]

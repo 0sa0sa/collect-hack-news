@@ -1,8 +1,9 @@
-"""Videos live as assets of one GitHub release (tag `media`), not in git.
+"""Videos and read-aloud audio live as assets of one GitHub release (tag `media`), not in git.
 
-`publish` uploads every local content/media/*.mp4 (replacing same-named assets).
-`check` fails when a post references an mp4 the release does not have, so CI
-never deploys a page with a broken player.
+`publish` uploads every local content/media/*.mp4 (replacing same-named assets)
+and each narration mp3 the release lacks (their names carry a content hash).
+`check` fails when a post references an mp4, or data/narration.json an mp3,
+that the release does not have, so CI never deploys a page with a broken player.
 """
 from __future__ import annotations
 
@@ -12,13 +13,16 @@ import re
 import subprocess
 from pathlib import Path
 
+from digest.narrate import load_manifest
+
 log = logging.getLogger(__name__)
 TAG = "media"
 REF = re.compile(r"""(?:video\s*=\s*"|media/)([\w.-]+\.mp4)""")
 
 
 def referenced(root: Path) -> set[str]:
-    return {m.group(1) for p in (root / "content/posts").glob("*.md") for m in REF.finditer(p.read_text(encoding="utf-8"))}
+    videos = {m.group(1) for p in (root / "content/posts").glob("*.md") for m in REF.finditer(p.read_text(encoding="utf-8"))}
+    return videos | {n["file"] for n in load_manifest(root).values()}
 
 
 def gh(*args: str) -> subprocess.CompletedProcess:
@@ -33,18 +37,22 @@ def release_assets() -> set[str] | None:
 
 
 def publish(root: Path) -> int:
-    files = sorted((root / "content/media").glob("*.mp4"))
-    if release_assets() is None:
+    have = release_assets()
+    if have is None:
         r = gh("release", "create", TAG, "--title", "Post videos", "--notes", "Videos embedded in blog posts. Replaced in place by `digest media publish`.", "--latest=false")
         if r.returncode:
             log.error("could not create release %s: %s", TAG, r.stderr.strip())
             return 1
+        have = set()
+    audio = {n["file"] for n in load_manifest(root).values()} - have
+    files = sorted((root / "content/media").glob("*.mp4")) + sorted(
+        f for f in (root / "content/media").glob("*.mp3") if f.name in audio)
     if files:
         r = gh("release", "upload", TAG, "--clobber", *map(str, files))
         if r.returncode:
             log.error("upload failed: %s", r.stderr.strip())
             return 1
-        log.info("uploaded %d videos to release %s", len(files), TAG)
+        log.info("uploaded %d files to release %s", len(files), TAG)
     return check(root)
 
 
@@ -55,7 +63,7 @@ def check(root: Path) -> int:
         return 1
     missing = sorted(referenced(root) - have)
     if missing:
-        log.error("videos referenced by posts but missing from release %s: %s", TAG, ", ".join(missing))
+        log.error("media referenced by posts or narration but missing from release %s: %s", TAG, ", ".join(missing))
         return 1
-    log.info("all %d referenced videos are in release %s", len(referenced(root)), TAG)
+    log.info("all %d referenced media files are in release %s", len(referenced(root)), TAG)
     return 0

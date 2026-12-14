@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 import markdown
 
+from digest import narrate
 from digest.models import ScoredItem, Topic
 from digest.scoring import rank
 from digest.store import day_path, list_days, load_day, url_key
@@ -212,6 +213,7 @@ class Site:
         self.site_url = site_url.rstrip("/")
         self.video_base = video_base.rstrip("/")
         self.summaries: dict[str, Summary] = {}
+        self.narration = narrate.load_manifest(root)
 
     def u(self, path: str = "") -> str:
         return self.base + path.lstrip("/")
@@ -312,7 +314,7 @@ class Site:
         return (
             f'<article class="post pick"><header class="post-head">'
             f'<div class="pick-meta">{"".join(meta)}</div>'
-            f"<h1>{escape(sm.title)}</h1>{fit}{source_box}</header>{notice}"
+            f"<h1>{escape(sm.title)}</h1>{fit}{source_box}{self.listen_html(f'pick/{sm.id}')}</header>{notice}"
             f'<div class="post-body">{body}</div>'
             f'<p class="pick-credit">要約: {escape(model)}（自動生成）。元記事と議論を読んで自動で書いた要約です。'
             "誤りが含まれることがあるので、正確な内容は元記事で確かめてください。</p></article>"
@@ -324,9 +326,17 @@ class Site:
             self.item_html(n, s, top) for n, s in enumerate(scored, 1)) + "</ol>"
 
     def media_u(self, name: str) -> str:
-        if self.video_base and name.endswith(".mp4"):
+        if self.video_base and name.endswith((".mp4", ".mp3")):
             return f"{self.video_base}/{name}"
         return self.u("media/" + name)
+
+    def listen_html(self, key: str) -> str:
+        n = self.narration.get(key)
+        if not n:
+            return ""
+        return ('<figure class="listen"><figcaption><span class="listen-label">耳で聞く</span>'
+                f'<span class="muted">約 {max(1, round(n["seconds"] / 60))} 分・読み上げ: {escape(narrate.CREDIT)}（{escape(n["voice"])}）</span>'
+                f'</figcaption><audio controls preload="none" src="{escape(self.media_u(n["file"]))}"></audio></figure>')
 
     def videos(self, html: str) -> str:
         """Point mp4 references at the release that hosts them; posts write them as ../../media/x.mp4."""
@@ -372,6 +382,7 @@ class Site:
             f"<h1>{escape(p.title)}</h1>"
             + (f'<p class="lede">{escape(p.summary)}</p>' if p.summary else "")
             + (f'<ul class="topics">{tags}</ul>' if tags else "")
+            + self.listen_html(f"post/{p.slug}")
             + f"</header>{video}<div class=\"post-body\">{self.videos(p.html)}</div></article>"
         )
 
@@ -443,7 +454,7 @@ class Site:
 
         media = self.root / "content/media"
         if media.is_dir():
-            shutil.copytree(media, self.out / "media", ignore=shutil.ignore_patterns("*.mp4") if self.video_base else None)
+            shutil.copytree(media, self.out / "media", ignore=shutil.ignore_patterns("*.mp4", "*.mp3") if self.video_base else None)
         (self.out / ".nojekyll").touch()
 
     def feed(self, days: list[str], ranked: dict, posts: list[Post]) -> str:

@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
-from digest import embed, media, script, term, video
+from digest import embed, media, narrate, script, term, video
 from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
@@ -84,6 +84,11 @@ def main(argv: list[str] | None = None) -> int:
                         "render: content/media/<slug>-<kind>.mp4; embed: figures + front matter into the post")
     v.add_argument("slug")
     v.add_argument("--kind", choices=["explainer", "demo", "all"], default="all")
+    n = sub.add_parser("narrate", help="read-aloud mp3 for each post and pick summary (Soniox TTS, key in SONIOX_API_KEY or .env)")
+    n.add_argument("pages", nargs="*", help="only these keys, e.g. post/<slug> pick/<id>")
+    n.add_argument("--voice", default=narrate.VOICE)
+    n.add_argument("--force", action="store_true", help="re-read even if the words did not change")
+    n.add_argument("--no-publish", action="store_true", help="keep the mp3 local; do not upload it to the media release")
     m = sub.add_parser("media", help="videos are GitHub release assets (tag media), not git files")
     m.add_argument("step", choices=["publish", "check"], help="publish: upload content/media/*.mp4; check: every mp4 a post uses is in the release")
     x = sub.add_parser("x", help="crawl X with a dedicated Chrome profile (private/x-profile/) into data/x/")
@@ -100,6 +105,8 @@ def main(argv: list[str] | None = None) -> int:
         return summarize(root, args.date, args.top)
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
+    if args.cmd == "narrate":
+        return narrate.run(root, args.pages or None, args.voice, args.force, not args.no_publish)
     if args.cmd == "media":
         return media.publish(root) if args.step == "publish" else media.check(root)
     if args.cmd == "x":
