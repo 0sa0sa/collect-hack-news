@@ -1,1 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#ffffff"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker></defs><g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif"><text x="48" y="98" font-size="52" font-weight="bold" fill="#17211b">同じモデルは同じinfohashに</text><text x="48" y="150" font-size="30" fill="#2f6b12">ツールごとの選択をすべて固定し、誰が作っても同じハッシュにする仕様</text><rect x="48" y="180" width="560" height="280" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/><text x="72" y="218" font-size="26" font-weight="bold" fill="#c4501a">Before：ツールごとにバラバラ</text><rect x="72" y="280" width="190" height="60" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/><text x="167" y="320" font-size="26" fill="#17211b" text-anchor="middle">同じフォルダ</text><line x1="262" y1="304" x2="394" y2="277" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/><line x1="262" y1="316" x2="394" y2="343" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/><rect x="398" y="250" width="190" height="50" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/><text x="493" y="284" font-size="26" fill="#c4501a" text-anchor="middle">ハッシュA</text><rect x="398" y="320" width="190" height="50" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/><text x="493" y="354" font-size="26" fill="#c4501a" text-anchor="middle">ハッシュB</text><text x="328" y="428" font-size="26" fill="#c4501a" text-anchor="middle">シーダーが二手に分かれる</text><rect x="672" y="180" width="560" height="280" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/><text x="696" y="218" font-size="26" font-weight="bold" fill="#2f6b12">After：この仕様で統一</text><rect x="696" y="280" width="180" height="60" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/><text x="786" y="320" font-size="26" fill="#17211b" text-anchor="middle">同じフォルダ</text><text x="947" y="266" font-size="26" fill="#2f6b12" text-anchor="middle">固定ルール</text><line x1="880" y1="310" x2="1012" y2="310" stroke="#2f6b12" stroke-width="3" marker-end="url(#ag)"/><rect x="1018" y="280" width="190" height="60" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/><text x="1113" y="320" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">ハッシュ1つ</text><text x="952" y="428" font-size="26" fill="#2f6b12" text-anchor="middle">全員が同じ群れでつながる</text><text x="48" y="494" font-size="26" fill="#5d6962">※ ハッシュ＝infohash（トーレントの識別値）</text><rect x="48" y="510" width="340" height="162" rx="12" fill="#e3eeda"/><text x="218" y="612" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">6</text><text x="218" y="656" font-size="26" fill="#17211b" text-anchor="middle">infoのキーは6つだけ</text><rect x="424" y="538" width="14" height="14" fill="#2f6b12"/><text x="452" y="557" font-size="28" fill="#17211b">ピースサイズ・順序・詰め物を固定</text><rect x="424" y="588" width="14" height="14" fill="#2f6b12"/><text x="452" y="607" font-size="28" fill="#17211b">常にv1/v2両対応の複数ファイル形式</text><rect x="424" y="638" width="14" height="14" fill="#2f6b12"/><text x="452" y="657" font-size="28" fill="#17211b">参照実装とバイト単位で一致すれば適合</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">モデル配布のトレントを1つに</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">作り方を全て固定し、誰が作っても同じ infohash に</text>
+
+<rect x="48" y="196" width="572" height="276" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="238" font-size="28" font-weight="700" fill="#c4501a">Before：群れが分裂</text>
+<rect x="72" y="300" width="170" height="100" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="157" y="342" font-size="26" fill="#17211b" text-anchor="middle">同じ</text>
+<text x="157" y="378" font-size="26" fill="#17211b" text-anchor="middle">フォルダ</text>
+<line x1="242" y1="335" x2="352" y2="297" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="242" y1="365" x2="352" y2="403" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="360" y="262" width="240" height="70" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="480" y="306" font-size="26" fill="#c4501a" text-anchor="middle">ツールA：値X</text>
+<rect x="360" y="368" width="240" height="70" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="480" y="412" font-size="26" fill="#c4501a" text-anchor="middle">ツールB：値Y</text>
+
+<rect x="660" y="196" width="572" height="276" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="684" y="238" font-size="28" font-weight="700" fill="#2f6b12">After：仕様で固定</text>
+<rect x="684" y="300" width="140" height="100" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="754" y="342" font-size="26" fill="#17211b" text-anchor="middle">同じ</text>
+<text x="754" y="378" font-size="26" fill="#17211b" text-anchor="middle">フォルダ</text>
+<text x="864" y="338" font-size="26" fill="#2f6b12" text-anchor="middle">仕様</text>
+<line x1="826" y1="362" x2="900" y2="362" stroke="#2f6b12" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="906" y="290" width="306" height="124" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1059" y="342" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">infohash は1つ</text>
+<text x="1059" y="386" font-size="26" fill="#5d6962" text-anchor="middle">（トレントの識別値）</text>
+
+<circle cx="62" cy="539" r="8" fill="#2f6b12"/>
+<text x="84" y="549" font-size="28" fill="#17211b">順番・ピース・埋め方を固定</text>
+<circle cx="62" cy="595" r="8" fill="#2f6b12"/>
+<text x="84" y="605" font-size="28" fill="#17211b">ピース幅は合計サイズのみで決定</text>
+<circle cx="62" cy="651" r="8" fill="#2f6b12"/>
+<text x="84" y="661" font-size="28" fill="#17211b">既存の再現は元の名付けに合わせる</text>
+
+<rect x="800" y="500" width="432" height="172" rx="16" fill="#e3eeda"/>
+<text x="1016" y="588" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">1 バイト</text>
+<text x="1016" y="642" font-size="26" fill="#17211b" text-anchor="middle">単位で参照実装と一致</text>
+</g>
+</svg>
