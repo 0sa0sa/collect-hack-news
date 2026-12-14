@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
+from digest.origins import KIND_LABEL
 from digest.sources import USER_AGENT
 
 log = logging.getLogger(__name__)
@@ -187,7 +188,7 @@ def pages(root: Path) -> dict[str, list[str]]:
         host = re.sub(r"^www\.", "", sm.url.split("/")[2]) if "//" in sm.url else ""
         out[f"pick/{sm.id}"] = (
             [speakable(sm.title), speakable(
-                f"{host} の記事と、その元になった{'動画' if sm.origin['kind'] == 'video' else '情報源'}を、このブログが読んで要約しました"
+                f"{host} の記事と、その元になった{KIND_LABEL.get(sm.origin['kind'], '情報源')}を、このブログが読んで要約しました"
                 if sm.origin else f"{host} の記事を、このブログが読んで要約しました")]
             + [speakable(l) for l in sm.summary.split("\n") if l.strip()]
             + ["要点です。"] + [speakable(p) for p in sm.points]

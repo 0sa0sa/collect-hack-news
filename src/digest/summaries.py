@@ -40,7 +40,7 @@ from digest.sources import TIMEOUT, USER_AGENT
 from digest.store import url_key
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "pick-summary.v2"
+PROMPT_VERSION = "pick-summary.v3"
 PROMPT = Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md"
 STATUSES = ("ok", "unavailable")
 MAX_ARTICLE = 40_000
@@ -272,13 +272,19 @@ def fetch_source(item) -> Source:
             log.warning("article %s: %s", item.url, e)
             text = ""
     origin = origin_text = None
-    if found := origins.find(item.url, html):
+    found = origins.find(item.url, html)
+    if not found and html and len(text) >= MIN_ARTICLE:
+        try:
+            found = origins.choose(item.title, item.url, text, html)
+        except Exception as e:
+            log.warning("choosing a primary source for %s: %s", item.url, e)
+    if found:
         try:
             origin, origin_text = origins.fetch(*found)
             log.info("primary source for %s: %s", item.url, origin.url)
         except Exception as e:  # no origin is not a failure; the article alone still gets summarized
             log.warning("primary source %s: %s", found[1], e)
-    # a video page itself has no article text worth reading; its captions are the source
+    # a video or paper page itself: its captions or PDF are the source, not the page text
     if len(text) < MIN_ARTICLE or (origin and origins.find(item.url, "")):
         return Source(None, discussion, None, origin, origin_text)
     return Source(text[:MAX_ARTICLE], discussion, reading_minutes(text), origin, origin_text)
@@ -294,8 +300,7 @@ def build_prompt(s: ScoredItem, src: Source) -> str:
     discussion = src.discussion or "（コメントは渡されていない）"
     if o := src.origin:
         captions = {"auto": "・字幕は自動生成（誤認識を含む）", "manual": "・字幕は投稿者が付けたもの"}.get(o.captions or "", "")
-        origin = (f"{KIND_LABEL[o.kind]}「{o.title}」（{o.publisher}"
-                  + (f"・約 {o.minutes} 分" if o.minutes else "") + f"{captions}）\n{o.url}\n\n{src.origin_text}")
+        origin = (f"{KIND_LABEL[o.kind]}「{o.title}」（{o.publisher}{captions}）\n{o.url}\n\n{src.origin_text}")
     else:
         origin = "（見つからなかった。origin_is_basis は null）"
     return (f"{PROMPT.read_text(encoding='utf-8')}\n\n# 記事のメタ情報\n\n{meta}\n\n"

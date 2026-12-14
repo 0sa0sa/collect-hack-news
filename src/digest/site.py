@@ -309,9 +309,9 @@ class Site:
             f'<div class="pick-origin"><span class="pick-origin-label">大元の情報源</span>'
             f'<a href="{escape(o["url"])}">{escape(o["title"])} ↗</a>'
             f'<span class="muted">{KIND_LABEL.get(o["kind"], "")}・{escape(o["publisher"])}'
-            + (f'・約 {o["minutes"]} 分' if o.get("minutes") else "")
+            + ((f'・約 {o["minutes"]} 分' if o["kind"] == "video" else f'・約 {o["minutes"]} 分で読める') if o.get("minutes") else "")
             + "</span><p>この要約は、元記事だけでなく大元の"
-            + ("動画の字幕" if o["kind"] == "video" else "情報源")
+            + ("動画の字幕" if o["kind"] == "video" else KIND_LABEL.get(o["kind"], "情報源"))
             + "も読んで書いています"
             + ("（字幕は自動生成のため、固有名詞などに聞き取りの誤りが残ることがあります）" if o.get("captions") == "auto" else "")
             + "。</p></div>") if o else ""

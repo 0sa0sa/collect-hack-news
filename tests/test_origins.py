@@ -12,9 +12,13 @@ ORIGIN = Origin("video", WATCH, "対談の動画", "Tech Channel", 55, "auto")
 CAPTIONS = "字幕の本文。並行でエージェントを回しても成果は変わらないという話。" * 30
 
 
-def test_the_one_video_a_page_carries_is_its_origin():
-    page = f'<p>本文</p><iframe src="https://www.youtube.com/embed/{VID}?rel=0"></iframe><a href="https://www.youtube.com/@chan">channel</a>'
-    assert find_youtube("https://blog.example.com/post", page) == WATCH
+def test_an_embedded_video_alone_is_only_a_candidate():
+    from digest.origins import page_links
+    page = (f'<p>本文</p><iframe src="https://www.youtube.com/embed/{VID}?rel=0"></iframe>'
+            '<p>Nature, 2026. DOI: <a href="https://doi.org/10.1038/s41586-026-11383-w">10.1038/...</a></p>')
+    assert find_youtube("https://blog.example.com/post", page) is None
+    assert page_links(page) == [("（ページ内の論文リンク）", "https://doi.org/10.1038/s41586-026-11383-w"),
+                                ("（埋め込み動画）", WATCH)]
 
 
 def test_with_several_videos_only_the_one_named_in_the_page_url_counts():
@@ -75,3 +79,47 @@ def test_pick_page_links_the_origin(tmp_path):
     assert f'<a href="{WATCH}">対談の動画 ↗</a>' in page and "動画・Tech Channel・約 55 分" in page
     assert "動画の字幕" in page and "聞き取りの誤り" in page
     assert "大元の情報源" not in (site_with_summary(tmp_path / "b")[0] / f"picks/{sid}/index.html").read_text()
+
+
+def test_an_arxiv_page_or_pdf_is_its_own_origin():
+    from digest.origins import find
+    assert find("https://arxiv.org/pdf/2612.01234v2", "") == ("paper", "https://arxiv.org/abs/2612.01234")
+    assert find("https://arxiv.org/abs/2612.01234", "") == ("paper", "https://arxiv.org/abs/2612.01234")
+
+
+def test_body_links_keep_external_links_once_and_drop_share_buttons():
+    from digest.origins import body_links
+    md = ("[the paper](https://arxiv.org/abs/2612.01234) and [again](https://arxiv.org/abs/2612.01234#s2) "
+          "[our other post](https://news.example.com/other) [Share](https://twitter.com/intent/tweet?u=x) "
+          "[release notes](https://vendor.example.org/blog/release)")
+    assert body_links("https://news.example.com/story", md) == [
+        ("the paper", "https://arxiv.org/abs/2612.01234"), ("release notes", "https://vendor.example.org/blog/release")]
+
+
+def test_the_models_choice_is_checked_against_the_links_it_saw():
+    from digest.origins import parse_choice
+    links = [("paper", "https://arxiv.org/pdf/2612.01234v1"), ("post", "https://vendor.example.org/blog/release")]
+    assert parse_choice({"index": 1, "kind": "paper"}, links) == ("paper", "https://arxiv.org/abs/2612.01234")
+    assert parse_choice({"index": 2, "kind": "announcement"}, links) == ("announcement", links[1][1])
+    assert parse_choice({"index": None, "kind": None, "reason": "original work"}, links) is None
+    for bad in ({"index": 3, "kind": "paper"}, {"index": 1, "kind": "tweet"}, {"index": "1", "kind": "paper"}):
+        with pytest.raises(ValueError):
+            parse_choice(bad, links)
+
+
+def test_choose_shows_the_body_links_and_returns_the_pick():
+    from digest.origins import choose
+    html = ('<html><body><article><h1>Vendor ships X</h1><p>' + "Vendor announced X today with many details. " * 30
+            + '<a href="https://vendor.example.org/blog/x-launch">announcement</a></p></article></body></html>')
+    seen = []
+    ask = lambda prompt: seen.append(prompt) or json.dumps({"index": 1, "kind": "announcement", "reason": "reports it"})
+    assert choose("Vendor ships X", "https://news.example.com/x", "text", html, ask) == (
+        "announcement", "https://vendor.example.org/blog/x-launch")
+    assert "1. announcement — https://vendor.example.org/blog/x-launch" in seen[0]
+
+
+def test_pick_page_names_a_paper_origin(tmp_path):
+    out, sid = site_with_summary(tmp_path, origin={"kind": "paper", "url": "https://arxiv.org/abs/2612.01234",
+                                                   "title": "A Paper", "publisher": "arXiv", "minutes": 30, "captions": None})
+    page = (out / f"picks/{sid}/index.html").read_text()
+    assert "論文・arXiv・約 30 分で読める" in page and "大元の論文も読んで" in page and "聞き取り" not in page
