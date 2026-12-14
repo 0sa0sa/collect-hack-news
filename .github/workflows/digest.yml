@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["content/**", "config/**", "src/**", ".github/workflows/digest.yml"]
+    paths: ["content/**", "config/**", "src/**", "data/**", ".github/workflows/digest.yml"]  # the local job pushes data/summaries; bot pushes (GITHUB_TOKEN) trigger nothing
 
 concurrency:
   group: digest
