@@ -1,4 +1,4 @@
-"""CLI: `digest collect`, `digest build`, `digest term`, `digest video script|render|embed`, `digest x login|crawl`."""
+"""CLI: `digest collect`, `digest build`, `digest summarize`, `digest term`, `digest video script|render|embed`, `digest x login|crawl`."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
 from digest.sources import fetch_all
-from digest.store import day_path, load_day, merge, write_day
+from digest.store import day_path, list_days, load_day, merge, write_day
 
 log = logging.getLogger("digest")
 
@@ -27,6 +27,19 @@ def collect(root: Path) -> int:
     write_day(path, day, rank(items, load_topics(root / "config/interests.toml")))
     log.info("wrote %s (%d items)", path.relative_to(root), len(items))
     return 0
+
+
+def summarize(root: Path, day: str | None, top: int) -> int:
+    from digest import summaries
+    data = root / "data"
+    day = day or next(iter(list_days(data)), None)
+    if day is None or not day_path(data, day).exists():
+        log.error("no data/daily file for %s", day)
+        return 1
+    picks = rank(load_day(day_path(data, day)), load_topics(root / "config/interests.toml"))[:top]
+    failed = summaries.summarize(data, day, picks)
+    log.info("%s: %d picks, %d failed", day, len(picks), failed)
+    return 1 if picks and failed == len(picks) else 0
 
 
 def build(root: Path, out: Path) -> int:
@@ -59,6 +72,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("collect", help="fetch sources and write data/daily/YYYY-MM-DD.json")
     b = sub.add_parser("build", help="render _site/")
     b.add_argument("--out", type=Path, default=None)
+    sm = sub.add_parser("summarize", help="claude -p reads the day's top picks -> data/summaries/<id>.json")
+    sm.add_argument("--date", default=None, help="YYYY-MM-DD (default: latest data/daily file)")
+    sm.add_argument("--top", type=int, default=10, help="how many top-ranked items (default 10)")
     t = sub.add_parser("term", help="run experiments/<slug>/steps.toml in the sandbox and record a terminal replay")
     t.add_argument("slug")
     t.add_argument("--no-run", action="store_true", help="reuse sandbox/out/<slug>/run.json; only re-record and re-cut")
@@ -79,6 +95,8 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     if args.cmd == "collect":
         return collect(root)
+    if args.cmd == "summarize":
+        return summarize(root, args.date, args.top)
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
     if args.cmd == "media":
