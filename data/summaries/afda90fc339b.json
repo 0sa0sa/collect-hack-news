@@ -1,0 +1,26 @@
+{
+ "id": "afda90fc339b",
+ "url": "https://status.hashicorp.com",
+ "title": "HashiCorp HCP Terraform is still down after the weekend",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50889233",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:28:33Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "HashiCorp の公式ステータスページに、HCP Terraform の停止について新しい情報が出た。HCP Terraform は、インフラの構成をコードで管理するツール Terraform を動かし、state（管理しているリソースの状態を記録したデータ）を預かるクラウドサービスで、以前は Terraform Cloud と呼ばれていた。同社は復旧の準備を進めているとしている。再開は米東部時間 2026年12月14日（月）午後8時（太平洋時間では午後5時）を見込む。停止が明けたあとは、テナント（契約者ごとの環境）ごとに利用者が自分で操作を有効に戻す機能を入れる予定だ。いつ再開するかを利用者が決められるようにするためだという。記事のタイトルは、週末を過ぎてもサービスが止まったままだと伝えている。\n\n同じページでは、関連するサービスの不調も報告されている。HCP Infragraph では、今あるデータの照会はできるが、新しいスナップショットの予約は失敗する。HCP Vault Dedicated（機密情報を管理する Vault を HashiCorp が運用する版）では、動いているクラスタはそのまま使える。DR フェイルオーバー（障害時に予備の系統へ切り替える仕組み）も使える。一方で、バックアップからの復元、元のクラスタへの切り戻し、新しいクラスタの作成、拡張、アップグレードはできない。止まった原因や詳しい経緯は、本文には書かれていない。",
+ "points": [
+  "HCP Terraform（旧 Terraform Cloud）は、週末を過ぎても止まったままになっている",
+  "同社は、米東部時間12月14日午後8時の再開を見込むとしている",
+  "再開後は、テナントごとに利用者が自分で操作を有効に戻す仕組みにする",
+  "HCP Infragraph では、新しいスナップショットの予約が失敗している",
+  "Vault Dedicated は今あるクラスタは動くが、復元・新規作成・拡張はできない"
+ ],
+ "why_you": "インフラをコードで管理する定番の Terraform を、マネージドサービス経由で使っているチームに直接関わる大きな障害です。クラウドの運用基盤を外部の SaaS に任せるリスクを考える材料にもなります。",
+ "discussion": "コメントには、停止が約5日続いていることへの驚きと怒りが目立つ。鍵が盗まれたという報道に触れる声もあり、セキュリティ事故が背景にあると受け止められている（本文では確認できない）。批判が最も集まっているのは、情報の出し方のまずさと IBM の買収後の体制だ。社員を名乗る投稿は、社内では情報の発信が抑えられていると述べた。対策としては、すでに移行を始めた、state を手元に取り込んだ、Atlantis を自分で運用する、別のツールに切り替えた、という報告が多い。より広い教訓として、SaaS に集中するのは危険なので自社運用に戻るべきだという意見や、CI が止まっても手作業でデプロイできる手順書を用意しておくべきだという意見も出ている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>公式発表による各サービスの状況</text><rect x='37' y='150' width='350' height='420' rx='16' fill='#e3eeda'/><rect x='425' y='150' width='350' height='420' rx='16' fill='#e3eeda'/><rect x='813' y='150' width='350' height='420' rx='16' fill='#e3eeda'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><text x='212' y='215' text-anchor='middle' font-size='32' fill='#17211b'>HCP Terraform</text><text x='600' y='215' text-anchor='middle' font-size='32' fill='#17211b'>HCP Infragraph</text><text x='988' y='215' text-anchor='middle' font-size='30' fill='#17211b'>HCP Vault Dedicated</text><text x='212' y='300' text-anchor='middle' font-size='28' fill='#c4501a'>サービス停止中</text><text x='212' y='370' text-anchor='middle' font-size='28' fill='#5d6962'>復旧の準備中</text><text x='212' y='440' text-anchor='middle' font-size='28' fill='#2f6b12'>12/14夜に再開見込み</text><text x='212' y='510' text-anchor='middle' font-size='28' fill='#5d6962'>再開は利用者が操作</text><text x='600' y='300' text-anchor='middle' font-size='28' fill='#2f6b12'>既存データ照会：可</text><text x='600' y='370' text-anchor='middle' font-size='28' fill='#c4501a'>新しいスナップ</text><text x='600' y='410' text-anchor='middle' font-size='28' fill='#c4501a'>ショット予約：不可</text><text x='988' y='300' text-anchor='middle' font-size='28' fill='#2f6b12'>既存クラスタ：稼働</text><text x='988' y='370' text-anchor='middle' font-size='28' fill='#2f6b12'>DR切り替え：可</text><text x='988' y='440' text-anchor='middle' font-size='28' fill='#c4501a'>復元・新規作成：不可</text><text x='988' y='510' text-anchor='middle' font-size='28' fill='#c4501a'>拡張・更新：不可</text><text x='600' y='625' text-anchor='middle' font-size='28' fill='#5d6962'>原因は公式発表に書かれていない</text></g></svg>",
+ "diagram_caption": "停止・不調が出ている3サービスで、できることとできないこと",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

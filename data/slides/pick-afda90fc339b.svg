@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">HCP Terraform、週末越えの停止</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">旧Terraform Cloudが停止中。再開は12/14夜（米東部）見込み</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="64" y="240" width="230" height="200" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="179" y="310" font-size="34" font-weight="700" fill="#c4501a" text-anchor="middle">停止中</text>
+<text x="179" y="362" font-size="26" fill="#17211b" text-anchor="middle">週末を越えて</text>
+<text x="179" y="400" font-size="26" fill="#17211b" text-anchor="middle">続いている</text>
+<line x1="302" y1="340" x2="336" y2="340" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="344" y="240" width="230" height="200" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="4"/>
+<text x="459" y="310" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">再開</text>
+<text x="459" y="362" font-size="26" fill="#17211b" text-anchor="middle">米東部 12/14</text>
+<text x="459" y="400" font-size="26" fill="#17211b" text-anchor="middle">午後8時見込み</text>
+<line x1="582" y1="340" x2="616" y2="340" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="624" y="240" width="230" height="200" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="739" y="310" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">テナント別</text>
+<text x="739" y="362" font-size="26" fill="#17211b" text-anchor="middle">利用者が自分で</text>
+<text x="739" y="400" font-size="26" fill="#17211b" text-anchor="middle">操作を有効化</text>
+<text x="64" y="482" font-size="26" fill="#5d6962">※テナント＝契約者ごとの環境</text>
+<rect x="896" y="240" width="320" height="200" rx="12" fill="#e3eeda"/>
+<text x="1056" y="290" font-size="26" fill="#5d6962" text-anchor="middle">再開見込み</text>
+<text x="1056" y="378" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">20:00</text>
+<text x="1056" y="420" font-size="26" fill="#17211b" text-anchor="middle">米東部 12/14（月）</text>
+<rect x="64" y="516" width="368" height="128" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="516" width="8" height="128" fill="#2f6b12"/>
+<text x="92" y="568" font-size="26" fill="#17211b">state（状態データ）を</text>
+<text x="92" y="610" font-size="26" fill="#17211b">預かるSaaSが停止</text>
+<rect x="456" y="516" width="368" height="128" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="456" y="516" width="8" height="128" fill="#2f6b12"/>
+<text x="484" y="568" font-size="26" fill="#17211b">Vaultは動くが</text>
+<text x="484" y="610" font-size="26" fill="#17211b">新規作成・拡張は不可</text>
+<rect x="848" y="516" width="368" height="128" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="848" y="516" width="8" height="128" fill="#2f6b12"/>
+<text x="876" y="568" font-size="26" fill="#17211b">外部SaaSに任せる</text>
+<text x="876" y="610" font-size="26" fill="#17211b">リスクを見直す材料</text>
+</g>
+</svg>

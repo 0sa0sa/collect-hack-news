@@ -1,0 +1,26 @@
+{
+ "id": "df1e21b23443",
+ "url": "https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0",
+ "title": "GPUI Kit 1.0",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890140",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:33:41Z",
+ "status": "ok",
+ "reading_minutes": 38,
+ "summary": "GPUI Kit 1.0.0 は、Rust 製のデスクトップ UI ツールキット GPUI Kit の初の安定版です。GPUI（エディタ Zed の開発元が作った、GPU で画面を描く UI フレームワーク）の上に、ボタンやリスト、ドック（パネルを並べて配置する仕組み）などの部品をそろえたものです。もともとは Longbridge 社の商用デスクトップアプリ Longbridge Pro の部品層として作られました。\n\n1.0 では、Kit が自分で定義する公開 API をセマンティックバージョニング（互換性を壊す変更は大きい版番号を上げるときだけにする決まり）で管理すると約束しています。互換性を壊す変更は 2.0 まで待ち、古い API はまず非推奨にしてから消す方針です。標準の土台は、これまでの Kit 側で管理していたスナップショットから、Zed 社が公式に単独公開した GPUI 0.3.0 に切り替わりました。性能を改善した GPUI Fast も選べ、どちらを使うかは Cargo のフィーチャー（ビルド時の機能の選択）で決めます。ただし GPUI 自体はまだ 0.x なので、GPUI の更新は 1.1 や 1.2 のようなマイナー版でだけ取り込み、そのたびに移行方法を書くとしています。\n\nほかにも、実際のウィンドウをスクリプトから操作できる driver 機能、単語単位の検索、フォームのエラー表示、多くの部品のアクセシビリティ（支援技術への名前や状態の伝達）対応、右から左に書く言語での表示の修正、5 言語の翻訳追加が入っています。0.13 からの移行には破壊的変更があり、手順はリリースノートに書かれています。",
+ "points": [
+  "Rust の UI ツールキット GPUI Kit が初の安定版 1.0 を公開した",
+  "Kit 自身の公開 API は 1.x の間は互換性を壊さないと約束している",
+  "標準の土台を Zed 社公式の GPUI 0.3.0 に切り替え、GPUI Fast も選べる",
+  "GPUI はまだ 0.x のため、その更新はマイナー版で移行手順と一緒に取り込む",
+  "実ウィンドウを操作する driver やアクセシビリティ対応、翻訳追加も含む"
+ ],
+ "why_you": "一致したトピックはありません。Rust でデスクトップアプリを作る手段を探している人には、今の選択肢を知る材料になります。",
+ "discussion": "GPUI をめぐる動きへの関心が中心です。Zed が GPUI を別リポジトリに切り出したことと、Longbridge 側の fork や Kit がどう関係するのかを尋ねる声があります。好意的な意見として、これで 3 本のアプリを作って役に立ったという体験談や、Rust の GUI がようやく成熟してきたという見方が出ています。一方で、egui や Slint など他の Rust GUI のほうが良いのになぜ GPUI なのか、実際に使われている例が少ない、という疑問も目立ちます。ほかに、Tauri や Crux など別の作り方との比較、WebAssembly の位置づけの質問、リリースページを見ても何のソフトか分からないという指摘もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>GPUI Kit 1.0 の層構造</text><rect x='250' y='110' width='700' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='172' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>アプリケーション</text><rect x='250' y='250' width='700' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#2f6b12'>GPUI Kit 1.0</text><text x='600' y='352' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>1.x の間は API を保証</text><line x1='600' y1='210' x2='600' y2='250' stroke='#5d6962' stroke-width='3'/><rect x='150' y='440' width='420' height='150' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='360' y='500' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>公式 GPUI 0.3.0</text><text x='360' y='548' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>標準</text><rect x='630' y='440' width='420' height='150' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='840' y='500' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>GPUI Fast 0.1.23</text><text x='840' y='548' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>任意で選択</text><line x1='500' y1='380' x2='360' y2='440' stroke='#5d6962' stroke-width='3'/><line x1='700' y1='380' x2='840' y2='440' stroke='#5d6962' stroke-width='3'/><text x='600' y='640' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>GPUI の更新はマイナー版でのみ</text></svg>",
+ "diagram_caption": "Kit の API は安定、下の GPUI は 2 つから選べる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "100bb35cb0fd",
+ "url": "https://p3dk.com/",
+ "title": "Show HN: P3dK – a 3D-printing workbench that runs in the browser",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890802",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:52Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "P3dK は、3D プリント用の部品づくりに使う道具をブラウザだけで動かす「ワークベンチ」です。渡された本文は製品説明ではなく画面の操作パネルの文字なので、機能はそこに並ぶ項目名から読み取れる範囲で紹介します。表示は「PANTHEON WORKBENCH · V7.0」で、形状処理には Manifold-3d（立体同士の足し引きを行うライブラリ）の WASM 版（ブラウザで高速に動くバイナリ形式）を使っています。\n\n画面にある機能は次のとおりです。プリンターの造形台に入らない大きな部品を分割する機能があり、分けた片方にピン、もう片方に穴を付けてはめ合わせられます。中身を格子状にするラティス（12 パターン）、部品の引き伸ばし、穴やボス（突起）の追加もあります。サポート（宙に浮く部分を支える仮の柱）は、ドーリア式・イオニア式などの古代建築風の柱や、植物のつる状の形で作れます。荷重の向きと大きさを指定して材料を減らす「トポロジー最適化」の項目や、風の流れを 10 万個の粒子で表示する CFD（流体シミュレーション）風の機能も並んでいます。\n\n入力と出力の手段も多く用意されています。ガウシアンスプラット（写真から作る点群風の 3D 表現）のファイルや、スマホの AR 機能で撮った奥行きを形に変換できます。スライサー（模型を G-code というプリンター用の命令列に変換するソフト）もブラウザ内に入っていて、OrcaSlicer から派生したエンジンを使っています。ほかのスライサーで作った G-code を読み込み、サポートなしで出っ張った部分を、よく冷ましながらゆっくり波のように重ねて印刷する実験的な機能もあります。ただ、各機能がどの程度うまく動くのかは本文からは分かりません。",
+ "points": [
+  "3D プリント用の部品加工からスライスまでを、ブラウザだけで扱う作業台型のツール。",
+  "大きな部品を分割し、ピンと穴ではめ合わせる仕組みを自動で付けられる。",
+  "古代建築の柱風やつる状のサポート、格子による中身の軽量化などの機能がある。",
+  "ガウシアンスプラットや、スマホ AR で撮った奥行きを 3D の形に変換する入口も持つ。",
+  "OrcaSlicer 由来のスライサーと、サポートなしで出っ張りを印刷する実験的機能を備える。"
+ ],
+ "why_you": "WASM や GPU を使って重い 3D 処理をブラウザ上で完結させている例です。3D・Web グラフィックス、フロントエンド、ローカルで動く開発者ツールのどれに関心がある人にも参考になります。",
+ "discussion": "渡されたトップレベルのコメントは 1 件だけでした。その人はサイトの内容がよく分からないと率直に書いています。本文も記号と短い項目名ばかりで、説明文はほとんどありません。機能はたくさん詰め込まれているものの、初めて来た人にはそれぞれが何をするのか伝わりにくい作りだと思われます。賛成・反対のように意見が分かれるほどの議論はありませんでした。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"72\" font-size=\"40\" text-anchor=\"middle\" fill=\"#17211b\" font-weight=\"bold\">P3dK：ブラウザ内の 3D プリント作業台</text><rect x=\"60\" y=\"125\" width=\"320\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"220\" y=\"171\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffffff\">入力</text><rect x=\"440\" y=\"125\" width=\"320\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"600\" y=\"171\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffffff\">加工</text><rect x=\"820\" y=\"125\" width=\"320\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"980\" y=\"171\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffffff\">出力</text><rect x=\"60\" y=\"230\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"220\" y=\"272\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">メッシュ読み込み</text><rect x=\"60\" y=\"315\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"220\" y=\"357\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">ガウシアンスプラット</text><rect x=\"60\" y=\"400\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"220\" y=\"442\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">スマホ AR 撮影</text><rect x=\"440\" y=\"230\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"272\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">分割とピン接続</text><rect x=\"440\" y=\"315\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"357\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">格子パターン</text><rect x=\"440\" y=\"400\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"442\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">柱やつる状のサポート</text><rect x=\"440\" y=\"485\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"527\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">トポロジー最適化</text><rect x=\"820\" y=\"230\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"980\" y=\"272\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">G-code へスライス</text><rect x=\"820\" y=\"315\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"980\" y=\"357\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">波状オーバーハング</text><rect x=\"820\" y=\"400\" width=\"320\" height=\"65\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"980\" y=\"442\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">STL 書き出し</text><line x1=\"385\" y1=\"390\" x2=\"432\" y2=\"390\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#ah)\"/><line x1=\"765\" y1=\"390\" x2=\"812\" y2=\"390\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#ah)\"/><rect x=\"300\" y=\"585\" width=\"600\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">すべてブラウザ内（WASM・GPU）</text></g></svg>",
+ "diagram_caption": "入力から加工、印刷用の出力までをブラウザだけで行う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

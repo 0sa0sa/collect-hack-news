@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">DeepSeek V4.1-Flash更新</text>
+<text x="48" y="166" font-size="30" font-weight="700" fill="#2f6b12">価格・API名は据え置きで、PC操作と作業速度を強化</text>
+<rect x="48" y="206" width="768" height="306" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="250" font-size="26" fill="#5d6962">ツールの呼び方（外部機能を使う手順）</text>
+<text x="72" y="320" font-size="26" font-weight="700" fill="#c4501a">前版</text>
+<rect x="160" y="280" width="130" height="60" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="225" y="320" font-size="26" text-anchor="middle" fill="#17211b">ツールA</text>
+<line x1="292" y1="310" x2="326" y2="310" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="330" y="280" width="130" height="60" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="395" y="320" font-size="26" text-anchor="middle" fill="#17211b">ツールB</text>
+<line x1="462" y1="310" x2="496" y2="310" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="500" y="280" width="130" height="60" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="565" y="320" font-size="26" text-anchor="middle" fill="#17211b">ツールC</text>
+<text x="652" y="320" font-size="26" fill="#c4501a">順に待つ</text>
+<text x="72" y="420" font-size="26" font-weight="700" fill="#2f6b12">新版</text>
+<rect x="160" y="380" width="470" height="60" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="395" y="420" font-size="26" text-anchor="middle" fill="#17211b">ツールA・B・Cを同時に呼ぶ</text>
+<text x="652" y="420" font-size="26" font-weight="700" fill="#2f6b12">待ちが減る</text>
+<text x="72" y="486" font-size="26" fill="#17211b">→ 作業全体の時間が大きく縮む</text>
+<rect x="848" y="206" width="384" height="306" rx="14" fill="#e3eeda"/>
+<text x="1040" y="256" font-size="26" text-anchor="middle" fill="#17211b">PC操作の評価（新版）</text>
+<text x="1040" y="382" font-size="120" font-weight="700" text-anchor="middle" fill="#2f6b12">83.3</text>
+<text x="1040" y="432" font-size="26" text-anchor="middle" fill="#5d6962">OSWorld V2.1</text>
+<text x="1040" y="476" font-size="26" text-anchor="middle" fill="#5d6962">ネット接続なし82問で測定</text>
+<rect x="48" y="540" width="376" height="132" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="540" width="8" height="132" fill="#2f6b12"/>
+<text x="76" y="592" font-size="26" font-weight="700" fill="#17211b">API名・価格は変更なし</text>
+<text x="76" y="640" font-size="26" fill="#5d6962">呼び出し方はそのまま</text>
+<rect x="452" y="540" width="376" height="132" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="452" y="540" width="8" height="132" fill="#2f6b12"/>
+<text x="480" y="592" font-size="26" font-weight="700" fill="#17211b">並列呼び出しで待ちを短縮</text>
+<text x="480" y="640" font-size="26" fill="#5d6962">作業全体が速くなる</text>
+<rect x="856" y="540" width="376" height="132" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="856" y="540" width="8" height="132" fill="#2f6b12"/>
+<text x="884" y="592" font-size="26" font-weight="700" fill="#17211b">PC自動操作を重点強化</text>
+<text x="884" y="640" font-size="26" fill="#5d6962">画面を読みPCを操作</text>
+</g>
+</svg>

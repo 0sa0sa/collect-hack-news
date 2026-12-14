@@ -1,0 +1,26 @@
+{
+ "id": "675cf0b54e9f",
+ "url": "https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails",
+ "title": "定理証明ガードレールで AI エージェントに業務ルールを守らせる - freee Developers Hub",
+ "source": "x",
+ "discussion_url": "https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:12Z",
+ "status": "ok",
+ "reading_minutes": 46,
+ "summary": "freee のエンジニアが個人研究として、業務ルールを AI エージェントに確実に守らせる仕組みを紹介した記事。業務ルールが増えると、LLM（大規模言語モデル）を使ったエージェントは同じ依頼でも判断がぶれる。記事は、同じ課題を k 回解かせて k 回とも成功した場合だけを合格とする指標 passk を例に挙げる。gpt-4o の小売ドメインでは、1 回なら約 61% 解ける課題が、8 回連続では約 25% まで落ちるという。一方で、命令型のプログラムだけでは客の言い換えや曖昧な同意を扱えない。著者は、LLM と決定論のどちらを選ぶかより、どこで役割を分けるかが問題だとする。\n\n提案は、業務ルールを Lean（証明が正しいかを機械が検査する定理証明支援系）の公理系として渡すもの。会話ごとに、客の目的を「事実がこの最終状態に達している」という命題で表し、AI に証明を書かせて、処理系が検査する。検査に通った証明を実行すると、足りない事実が一覧で出てくる。受付役のエージェントは、会話や DB の読み書きでそれを集める。公理から導けない処理は実行されない。「共感的に応対する」のような決定論では扱えない規則は、判断の中身を LLM に任せる。そのうえで、確認が必ず行われることのほうを保証する。\n\nτ²-bench（顧客対応エージェントのベンチマーク）の金融ドメインで試した。開発用 74 タスクのうち 45 タスクで、満点かつ証明完了だった。29 タスクでは、文書と模範解答のずれや、文書から答えが一つに決まらない箇所が見つかった。ただし評価用 23 タスクでの評価とぶれの測定はまだで、実行環境にも厳密さの課題が残ると著者は書いている。",
+ "points": [
+  "業務ルールが増えると、AI エージェントは同じ依頼でも判断がぶれる",
+  "業務ルールを Lean の公理系にし、会話ごとの受付定理を処理系に検査させる",
+  "目的は最終状態の命題で書き、手順は書かない。不足する事実は処理系が出す",
+  "判断の中身は LLM に任せ、判断が必ず行われることを決定論で保証する",
+  "開発用 74 タスク中 45 で満点・証明完了。評価用 23 タスクの評価はこれから"
+ ],
+ "why_you": "LLM エージェントの出力のぶれを、型検査と定理証明（形式検証）で抑えるという内容です。「AIエージェント・LLM開発」と「形式検証・型で守る」の両方のトピックにそのまま当てはまります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker><marker id=\"w\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">証明が通った処理だけを実行する</text><rect x=\"40\" y=\"220\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"165\" y=\"280\" font-size=\"28\" fill=\"#17211b\">受付エージェント</text><text x=\"165\" y=\"325\" font-size=\"28\" fill=\"#5d6962\">客と会話</text><rect x=\"330\" y=\"220\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"455\" y=\"280\" font-size=\"28\" fill=\"#17211b\">命題作成</text><text x=\"455\" y=\"325\" font-size=\"28\" fill=\"#5d6962\">目的を最終状態に</text><rect x=\"620\" y=\"220\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"745\" y=\"280\" font-size=\"28\" fill=\"#17211b\">証明作成</text><text x=\"745\" y=\"325\" font-size=\"28\" fill=\"#5d6962\">業務公理を組合せ</text><rect x=\"910\" y=\"220\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1035\" y=\"280\" font-size=\"28\" fill=\"#2f6b12\" font-weight=\"bold\">Lean 処理系</text><text x=\"1035\" y=\"325\" font-size=\"28\" fill=\"#5d6962\">証明を検査</text><path d=\"M290 290H326\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M580 290H616\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M870 290H906\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M1035 220V165H745V214\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" marker-end=\"url(#w)\"/><text x=\"890\" y=\"150\" font-size=\"28\" fill=\"#c4501a\">通らなければ差し戻し</text><path d=\"M1035 360V466\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"470\" width=\"540\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"890\" y=\"535\" font-size=\"28\" fill=\"#17211b\">通れば実行→不足事実のリスト</text><path d=\"M620 525H165V366\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"390\" y=\"505\" font-size=\"28\" fill=\"#5d6962\">事実を集めて再挑戦</text><text x=\"600\" y=\"635\" font-size=\"30\" fill=\"#2f6b12\">公理から導けない書き込みは実行しない</text></g></svg>",
+ "diagram_caption": "会話ごとに定理を立て、処理系の検査を通ったものだけを実行する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

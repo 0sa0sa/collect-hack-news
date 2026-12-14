@@ -1,0 +1,26 @@
+{
+ "id": "9da1c4694649",
+ "url": "https://claude.com/resources/articles/building-always-on-agents",
+ "title": "Building always-on agents: agentic AI architecture",
+ "source": "x",
+ "discussion_url": "https://claude.com/resources/articles/building-always-on-agents",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:11Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "Anthropicの解説記事で、「常時稼働エージェント」の作り方を説明している。常時稼働エージェントとは、複数のセッションをまたいで文脈を持ち続け、人が見ていなくても自分から動くAIエージェントのこと。記事によると、実際には常に動いているわけではない。短い「実行（run）」と長い休眠を繰り返していて、それが利用者からは常に動いているように見える。エージェントの中心にある処理ループは普通のエージェントと同じで、違うのは周りの仕組みだと記事は説明する。最近こうしたエージェントが増えている理由として、モデルが意図を読み取ったり確認のタイミングを判断したりする力が上がったこと、長時間かかるタスクを中心に利用コストが下がったことを挙げている。\n\n周りの仕組みは5つの部品でできている。1つ目はイベント受信箱で、Webhook（外部サービスからの通知）などあらゆるきっかけを、データベースのような消えない場所に一度ためる。ワーカー（背景で動く処理役）は1つだけにして、イベントを取りこぼしたり二重に処理したりしないようにする。2つ目のタイマーは、自分で決めた期限や定期実行を管理し、時間が来たら受信箱にイベントを入れる。3つ目のメモリは、利用者からの指示、利用者について分かったこと、すでに伝えた内容、タスクの進み具合などをファイルとして保存し、次の実行に引き継ぐ。\n\n4つ目の権限では、認証情報をエージェントに直接持たせず、外側のプロキシ（中継役）が後から付け加える方法を勧めている。危険な操作は分類器で止め、重要な判断は利用者の承認が来るまで保留する。5つ目の送信箱は、途中経過ではなく結果だけを利用者に届ける場所だ。記事は、メッセージを送りすぎも少なすぎもしない加減を評価テストで調整し、最初は控えめにするよう勧めている。",
+ "points": [
+  "常時稼働エージェントは、短い実行と休眠を繰り返すことで「常に動いている」ように見せている",
+  "中核の処理ループは普通のエージェントと同じで、違いは周りの5つの部品にある",
+  "すべてのイベントを受信箱にためてワーカーを1つに絞ると、取りこぼしや二重実行を防げる",
+  "メモリには、他のシステムで調べ直せない情報だけを保存し、それ以外は参照先だけを残す",
+  "認証情報は外部のプロキシで付け加え、重要な操作は利用者の承認が来るまで保留する"
+ ],
+ "why_you": "自律的に動くAIエージェントを、受信箱・タイマー・メモリ・権限・送信箱という部品に分け、データベースや背景処理とどう組み合わせるかを示した設計の解説です。エージェント開発とアーキテクチャ設計の両方の関心に直接つながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">常時稼働エージェントの1サイクル</text><rect x=\"60\" y=\"200\" width=\"240\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"180\" y=\"260\" font-size=\"30\" text-anchor=\"middle\">イベント受信箱</text><rect x=\"360\" y=\"200\" width=\"200\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"460\" y=\"260\" font-size=\"30\" text-anchor=\"middle\">ワーカー</text><rect x=\"620\" y=\"160\" width=\"280\" height=\"300\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"760\" y=\"215\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">エージェントの実行</text><rect x=\"650\" y=\"250\" width=\"220\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"760\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">メモリ</text><rect x=\"650\" y=\"355\" width=\"220\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"760\" y=\"405\" font-size=\"28\" text-anchor=\"middle\">権限</text><rect x=\"960\" y=\"200\" width=\"190\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1055\" y=\"260\" font-size=\"30\" text-anchor=\"middle\">送信箱</text><rect x=\"960\" y=\"400\" width=\"190\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1055\" y=\"460\" font-size=\"30\" text-anchor=\"middle\">ユーザー</text><rect x=\"60\" y=\"420\" width=\"240\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"180\" y=\"480\" font-size=\"30\" text-anchor=\"middle\">タイマー</text><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><path d=\"M300 250H356\"/><path d=\"M560 250H616\"/><path d=\"M900 250H956\"/><path d=\"M1055 300V396\"/><path d=\"M620 450L304 470\"/><path d=\"M180 420V304\"/><path d=\"M1055 500V600H30V250H56\"/></g><text x=\"195\" y=\"372\" font-size=\"28\" fill=\"#5d6962\">期限で起動</text><text x=\"460\" y=\"425\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">次の起動を予約</text><text x=\"540\" y=\"645\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">返信もイベントとして受信箱へ</text></g></svg>",
+ "diagram_caption": "受信箱から送信箱までを回る、5つの部品のサイクル",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

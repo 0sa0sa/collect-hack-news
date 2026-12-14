@@ -1,0 +1,26 @@
+{
+ "id": "3e7ba3c2fa25",
+ "url": "https://qiita.com/md-304rr/items/4df95887dd99f7019c13",
+ "title": "HashiCorpのセキュリティインシデントから考えるTerraformのバージョン管理とサプライチェーン対策 - Qiita",
+ "source": "x",
+ "discussion_url": "https://qiita.com/md-304rr/items/4df95887dd99f7019c13",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:28:15Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "2026年12月、HashiCorpはCI基盤（ソフトウェアを自動でビルド・テストする仕組み）で不正活動があったと公表した（HCSEC-2026-64）。記事は12月14日時点の公式発表をもとに状況を整理している。今回の件はTerraform本体の脆弱性ではない。同社は、Terraform本体の公式配布物が本物であること、HashiCorp製Provider（AWSなど外部サービスを操作するためのプラグイン）のリリースが改ざんされていないことを確認したとしている。一方、SaaS版のHCP Terraformでは不正アクセスが確認され、サービスが停止された。自社環境でCLIを使う場合とTerraform Enterpriseは影響範囲外とされるが、記事はBackend設定（状態ファイルの保存先の設定）でHCP Terraformを使っていないかの確認を勧めている。\n\n利用者がとるべき対応として、記事は次の点を挙げている。使っているバージョンと取得経路の棚卸し、ロックファイルとログの保全、取得履歴とクラウド操作ログの調査。さらに、それぞれの確認結果から「言えること」と「言えないこと」を表で分けて示している。\n\n後半では平時のバージョン管理を整理している。Terraform本体はrequired_versionで実行できるバージョンを制限する。Providerはバージョン制約と.terraform.lock.hcl（選ばれた版とチェックサムを記録するファイル）を組み合わせ、Gitで管理する。ロックファイルはModuleを対象にしないので、外部Moduleはバージョンやコミットを明示する。またチェックサムは初回に取得したものを信頼する前提（TOFU）に立つため、初回取得時と更新時の確認が欠かせない。そのため記事は、普段はterraform init -lockfile=readonlyを使い、更新は専用ブランチで差分をレビューしてから行う運用を提案している。",
+ "points": [
+  "HashiCorpのCI基盤で不正活動が見つかったが、Terraform本体の脆弱性ではない",
+  "Terraform本体とHashiCorp製Providerの配布物は真正だと公式に確認された",
+  "HCP Terraformでは不正アクセスが確認され、サービスが停止された",
+  "ロックファイルで固定されるのはProviderだけで、本体とModuleは別に管理する",
+  "更新はレビューを経て計画的に行い、普段の初期化はreadonly指定で行う"
+ ],
+ "why_you": "ソフトウェアサプライチェーン攻撃への備えというセキュリティの話題であり、同時にインフラをコードで管理するTerraformの運用の話題でもあるため、両方の関心に直接関わる。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Terraformで管理する3つの対象</text><rect x='60' y='150' width='340' height='300' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='230' y='210' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>Terraform本体</text><text x='230' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>required_version</text><text x='230' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>CLIは別途管理</text><rect x='430' y='150' width='340' height='300' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='600' y='210' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>Provider</text><text x='600' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>バージョン制約</text><text x='600' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>＋ロックファイル</text><rect x='800' y='150' width='340' height='300' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='970' y='210' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>外部Module</text><text x='970' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>完全なバージョン</text><text x='970' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>またはコミットID</text><rect x='430' y='500' width='340' height='70' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='546' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>ロックファイルの対象</text><line x1='600' y1='450' x2='600' y2='500' stroke='#2f6b12' stroke-width='3'/><text x='600' y='630' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>本体とModuleは対象外</text></svg>",
+ "diagram_caption": "本体・Provider・Moduleで管理方法が異なる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

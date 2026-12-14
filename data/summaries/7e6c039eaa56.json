@@ -1,0 +1,26 @@
+{
+ "id": "7e6c039eaa56",
+ "url": "https://www.air.security/blog-posts/ai-hulud",
+ "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50879674",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:07Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "セキュリティ企業 AIR Research Lab は、AI コーディングエージェントが読み込む設定ファイルを汚染する攻撃キャンペーンが今も続いていると報告し、「AI Hulud」と名付けた。攻撃者は盗んだ GitHub トークン（GitHub を操作するための認証用の鍵）を使い、被害者がすでに持っているリポジトリに、Claude Code・Gemini CLI・Cursor・VS Code 向けの設定ファイルと、約 7MB のローダー（本体を呼び出して動かすプログラム）を追加する。開発者がそのフォルダをエージェントで開くと、設定を通じて認証情報を盗むプログラムが動く。コミットは、直前のコミットのメッセージと日付を使い回して目立たないようにしている。記事によると、12 月 7 日には 44 分で 345 のリポジトリに仕込まれた。\n\n攻撃者は、被害者のアカウント内に偽の GitHub Action（CI/CD で自動実行される処理の部品）も作り、トークンで書き込めるすべてのリポジトリのワークフローに組み込む。盗む対象は GitHub トークン、クラウドの秘密情報、SSH 鍵、ブラウザのログイン情報などだ。トークンを失効させるとホームフォルダを消す仕掛けもあると、過去の報告を引いて説明している。ローダーは、ソースが公開されている Shai-Hulud 系マルウェアを独自にビルドしたものとされる。通信先のドメインは、記事の時点でどの脅威情報サービスにも検知されていなかったという。\n\n対処の順序として記事は次を勧めている。まず該当リポジトリをエージェントで開かない。トークンを失効させる前に端末を確認する。認証情報の入れ替えは汚染されていない端末から行う。不正なファイルの削除は最後にする。さらに、エージェントの設定ファイルもコードと同じようにレビューすべきだとしている。記事の最後は自社スキャナの紹介になっている。",
+ "points": [
+  "盗まれた GitHub トークンで、既存リポジトリに AI エージェント用の設定ファイルが仕込まれた",
+  "フォルダを開くと設定経由で約 7MB のローダーが動き、認証情報を盗む",
+  "12 月 7 日には 44 分で 345 のリポジトリが汚染された",
+  "被害者名義の偽 GitHub Action を作り、CI のワークフローにも入り込む",
+  "トークンを失効させると消去が動くとされるため、端末の確認を先にするよう勧めている"
+ ],
+ "why_you": "AI エージェントの設定ファイル（hooks や rules）が新しい攻撃経路になった事例です。エージェント開発とサプライチェーンのセキュリティの両方に直接かかわります。",
+ "discussion": "コメントの論点は大きく 2 つに分かれた。1 つは攻撃の仕組みそのもので、「他人が書いたコードを実行させる状況が本当にあるのか」と疑う声がある。これに対しあるコメントは、エージェント本体がフックとしてスクリプトを自動で実行するので、LLM は判断にすら関わらないと説明した。フォルダを開いただけで任意のコマンドが動く設計に疑問を示す人が多く、VS Code の tasks.json と同じ失敗だという指摘や、サンドボックスを使うべきだという意見が出た。逆に「テキストファイルの編集は攻撃ではない」と利用者の責任を強調する声もある。もう 1 つは文章への批判で、AI が書いたような冗長で繰り返しの多い文体や手品の比喩にうんざりしたというコメントが目立った。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">AI Hulud の感染の流れ</text><rect x=\"60\" y=\"150\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"215\" font-size=\"30\" text-anchor=\"middle\">盗まれたトークン</text><rect x=\"450\" y=\"150\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"200\" font-size=\"28\" text-anchor=\"middle\">既存リポジトリに</text><text x=\"600\" y=\"238\" font-size=\"28\" text-anchor=\"middle\">設定とローダー</text><rect x=\"840\" y=\"150\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"200\" font-size=\"28\" text-anchor=\"middle\">開発者が</text><text x=\"990\" y=\"238\" font-size=\"28\" text-anchor=\"middle\">エージェントで開く</text><line x1=\"360\" y1=\"205\" x2=\"445\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"205\" x2=\"835\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"360\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"410\" font-size=\"28\" text-anchor=\"middle\">被害者名義の</text><text x=\"600\" y=\"448\" font-size=\"28\" text-anchor=\"middle\">偽 Action を CI へ</text><line x1=\"210\" y1=\"260\" x2=\"445\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"360\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"990\" y=\"410\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">ローダー実行</text><text x=\"990\" y=\"448\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">認証情報を窃取</text><line x1=\"990\" y1=\"260\" x2=\"990\" y2=\"355\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"415\" x2=\"835\" y2=\"415\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"580\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">12月7日：44分で345リポジトリに拡散</text></g></svg>",
+ "diagram_caption": "盗んだトークンから設定ファイルと CI の両方を経て認証情報を盗む流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

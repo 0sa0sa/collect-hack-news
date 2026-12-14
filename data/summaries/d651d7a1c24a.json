@@ -1,0 +1,26 @@
+{
+ "id": "d651d7a1c24a",
+ "url": "https://www.mattkeeter.com/blog/2026-11-23-snowflake/",
+ "title": "An O(N) implicit representation for the Koch Snowflake",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890715",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:32:34Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "コッホ雪片（線分を4つに分ける操作を繰り返して作る雪の結晶形のフラクタル）を、陰関数表現で描く方法を探った記事です。陰関数表現とは、座標を入れると形の内側なら負、外側なら正の値を返す関数で形を表すやり方です。この記事では、ループや再帰を使わない閉じた式で書くこと、同じ部分式は一度計算すれば使い回せること（共通部分式の削除）を条件にしています。素直に再帰で書くと式の大きさは O(4^N) になりますが、目標はレベル数 N に比例する O(N) です。\n\n筆者はまず、小さな三角形の組を大きな三角形にまとめ、境界に厚みゼロの隙間ができる問題を解消しました。ただ、この方法でも1段ごとに形が6つに複製され、式は指数的に増えます。次に、三角形が無限に繰り返す敷き詰め模様の一部になっていることに気づき、剰余演算を使って各レベルを定数個の項で作りました。そのままでは余計な三角形も大量にできるため、前のレベルを少し膨らませた「安全領域」で切り抜いて、雪片だけを残しています。\n\n残った課題は、外側の距離の値が不正確なことでした。そこで別の人の提案を取り入れ、6つの複製を座標の折り返し（鏡映と和を一度に行う操作）3回に置き換えました。これで1段あたりの追加は定数個の項に収まり、距離の値もほぼ正確になりました。なお追記によると、鋭い角の近くでは距離を短く見積もる箇所があり、「正確な距離場」とした当初の説明は訂正されています。",
+ "points": [
+  "座標から内外を符号付きの値で返す関数として、コッホ雪片を閉じた式で表す試み",
+  "素朴な再帰では式が O(4^N) に膨らむため、レベル数に比例する O(N) を目標にした",
+  "剰余による無限の敷き詰めと、前段を膨らませた領域での切り抜きで O(N) を達成した",
+  "6つの複製を座標の折り返し3回に置き換え、各段の項数を定数に抑えつつ距離の精度も上げた",
+  "最終形も鋭い角の近くでは距離を短く見積もることがあり、筆者は後から説明を訂正した"
+ ],
+ "why_you": "この記事は読者の興味トピックのどれにも一致していません。ただ、計算量を抑える式の組み立て方やコンピュータグラフィックスの形状表現に関心があれば、具体例として楽しめる内容です。",
+ "discussion": "コメントは2件だけで、どちらも好意的です。1件は、6つの複製を3回の折り返しに書き換えた点を高く評価しています。ループで座標を書き換えるシェーダーでは式の膨張を意識しにくい一方、ループのない静的な式グラフでは共通部分式の削除が式の増加を抑える要になっている、という説明です。訂正にある角付近の過小評価は、折り返しと平行移動を組み合わせたときによく起きる現象だとしています。そのうえで、レイを少しずつ進めて表面を探す描画法なら、距離を短く見積もっても安全側の誤りで済み、余分な計算が増えるだけだと補足しています。もう1件は、折り返しで同じ雪片を作った過去の自作記事を紹介しています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">式の大きさを抑える工夫の流れ</text><rect x=\"30\" y=\"200\" width=\"240\" height=\"220\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"150\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">再帰で4分割</text><text x=\"150\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">O(4^N)</text><rect x=\"330\" y=\"200\" width=\"240\" height=\"220\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"450\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">6つに複製</text><text x=\"450\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">指数的に増加</text><rect x=\"630\" y=\"200\" width=\"240\" height=\"220\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"750\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">繰り返し模様</text><text x=\"750\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">＋切り抜き</text><text x=\"750\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">O(N)</text><rect x=\"930\" y=\"200\" width=\"240\" height=\"220\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1050\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">座標の折り返し</text><text x=\"1050\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">距離もほぼ正確</text><text x=\"1050\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">O(N)</text><line x1=\"272\" y1=\"310\" x2=\"326\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"572\" y1=\"310\" x2=\"626\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"872\" y1=\"310\" x2=\"926\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">1段あたりの項数が一定なら全体はO(N)</text></svg>",
+ "diagram_caption": "素朴な再帰から折り返しまで、式の大きさを抑えていった流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

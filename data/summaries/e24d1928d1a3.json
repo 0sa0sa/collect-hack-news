@@ -1,0 +1,26 @@
+{
+ "id": "e24d1928d1a3",
+ "url": "https://github.com/skillland-io/skill-validator",
+ "title": "Show HN: An open-source linter for SKILL.md where every rule quotes the docs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50889337",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:30:13Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "この記事は、AIエージェント向けの「スキル」を検査するオープンソースのリンター（書き方の誤りや問題を自動で指摘するツール）を紹介する Show HN 投稿です。スキルとは、Claude Code、Codex、Cursor などのエージェントが読み込む SKILL.md を中心にしたフォルダで、Agent Skills 仕様に沿ったものが対象です。最大の特徴は、どのルールにも根拠となる公式文書の一文がそのまま引用されている点です。根拠には仕様書、Anthropic・OpenAI・Cursor・NVIDIA の文書、各社のスキル作成ツールに付属する検証スクリプト、OWASP Agentic Skills Top 10 が含まれます。文字数の上限のように公式文書が数値を決めていない部分は、そう明記したうえで作者が値を決めています。\n\n使い方は、npx で単一のスキルやフォルダを検査するか、--installed を付けてホームディレクトリと現在のプロジェクトにあるスキルをまとめて検査します。出力形式はテキスト、JSON、GitHub のプルリクエスト向け注釈から選べます。専用の GitHub Action もあり、CI（コード変更のたびに自動で検査する仕組み）に組み込めます。ライブラリとしても使え、依存パッケージは yaml の1つだけで、ブラウザでも動きます。\n\n採点は100点から始まり、失敗したルールごとにエラーは25点、警告は8点、提案は2点を引きます。A〜Fの総合評価に加え、仕様・説明文・構成と内容・セキュリティの4分野にもそれぞれ評価が付きます。この採点式は Skillland 独自のもので、ベンダーが公表したものではないと作者は明記しています。",
+ "points": [
+  "SKILL.md 形式のエージェント用スキルを検査する、MIT ライセンスのリンター",
+  "各ルールに、根拠となる公式文書の一文がそのまま引用されている",
+  "--installed でローカルに入っているスキルをまとめて検査できる",
+  "GitHub Action や CI 向けの出力形式があり、点数の下限で失敗させられる",
+  "100点からの減点方式で、総合と4分野それぞれにA〜Fの評価が付く"
+ ],
+ "why_you": "手元で npx を実行するだけで、インストール済みのスキルを一括で検査できる開発者ツールです。CLI・CI・ライブラリのどれでもローカルで使えるため、関心トピックに直接つながります。",
+ "discussion": "トップレベルのコメントは1件だけで、議論はほとんど起きていません。そのコメントは、自分は身内びいきかもしれないと断ったうえで、良いアイデアだと好意的に評価しています。投稿者に近い立場からの発言と思われます。ルールの妥当性や採点方式について、賛否が分かれるような議論は見当たりません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-size='40' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>根拠を引用するスキル検査</text><rect x='60' y='260' width='280' height='130' rx='12' fill='#e3eeda'/><text x='200' y='335' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>SKILL.md フォルダ</text><rect x='460' y='200' width='300' height='250' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='610' y='275' text-anchor='middle' font-size='32' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>ルール群</text><text x='610' y='335' text-anchor='middle' font-size='28' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>各ルールに</text><text x='610' y='380' text-anchor='middle' font-size='28' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>公式文書の引用</text><rect x='880' y='200' width='280' height='250' rx='12' fill='#e3eeda'/><text x='1020' y='275' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>点数 0〜100</text><text x='1020' y='330' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>評価 A〜F</text><text x='1020' y='385' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>4分野ごとにも</text><line x1='340' y1='325' x2='450' y2='325' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='760' y1='325' x2='870' y2='325' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='560' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>CLI・GitHub Action・ライブラリで利用</text></svg>",
+ "diagram_caption": "スキルを根拠付きルールで検査し、点数と評価を出す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

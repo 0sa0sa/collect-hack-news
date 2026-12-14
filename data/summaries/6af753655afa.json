@@ -1,0 +1,26 @@
+{
+ "id": "6af753655afa",
+ "url": "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/",
+ "title": "Radio ga ga replaces screens with analog dials and e-ink display for AI audio",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50888828",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:32:09Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "「Radio Ga Ga」は、ハーバード大学デザイン大学院（GSD）の学生チームが作った、家で共有するラジオ型のAI機器のコンセプトです。エージェント型AI（利用者に代わって自分で情報を集め、作業をこなすAI）を、個人のスマホ画面ではなく、台所や居間に置く家電として考え直しています。筐体は3Dプリントした樹脂製で、形は20世紀半ばのラジオに似せています。アプリやタッチ画面、ウェイクワード（音声操作を始める合図の言葉）は使いません。代わりに、つまみとボタン、それに電力をあまり使わない電子ペーパーの表示があります。\n\n中心になる操作は「注意の半径」を変えるつまみです。自分向けの短い報告から、家の中のチャンネル、外の放送までを途切れなく切り替えられます。チャンネルは4つで、いつも流れています。地域のニュースと天気、AIが司会するトーク番組、音楽、音声メモです。専用のボタンを押している間は、聞き手が生放送に電話で参加するように話しかけられます。ほかの家とつながるには、NFC（かざすだけで通信できる近距離の無線）を使った物の札を直接手渡します。札を読み取らせると、二つのラジオがWebSocket（双方向でつなぎっぱなしにする通信方式）で結ばれます。すると友人のAI司会者が番組にゲストで出たり、相手の家でよく聴く曲が選曲に影響したりします。\n\n中身はRaspberry Pi 5です。Pythonで書いた処理が天気・ニュース・音楽のデータとAnthropicのClaude SDKを組み合わせて番組の台本を作ります。ElevenLabsが司会者の声を合成し、Deepgramが聞き手の発話を文字にします。次の番組を裏で先に作っておくので、アナログのチューニングのようにすぐチャンネルを替えられるとしています。",
+ "points": [
+  "ハーバード大学デザイン大学院の学生が作った、家庭で共有するラジオ型AI機器の構想。",
+  "画面やアプリの代わりに、つまみ・ボタンと電子ペーパー表示で操作する。",
+  "ニュースと天気、AI司会のトーク、音楽、音声メモの4チャンネルがいつも流れている。",
+  "NFCの札を手渡すと、別の家のラジオと常時つながり、互いの番組や選曲に影響し合う。",
+  "Raspberry Pi 5の上で、Claudeが台本を作り、ElevenLabsが声を合成する。"
+ ],
+ "why_you": "一致したトピックはありません。AIエージェントを画面のない物理的な機器に組み込んだ試みとして、AIとハードウェアの両方の関心につながります。",
+ "discussion": "否定的なコメントが大半です。「LLMがなくても、友人との音楽共有の仕組みで足りる」「誰に向けた製品なのか分からない」「記事を読んでも何なのか分からない」といった声が多くあります。プライバシーや安全性を心配する声も目立ちます。友人のAIを招き入れると、相手が知られたくない情報を共有してしまうのではないか、という懸念です。また、レコードやフィルムカメラが再び人気なのは、まさにこうしたデジタルから離れたいからだ、という指摘もあります。「電子ペーパーも画面では」「3Dプリントの樹脂では昔のラジオの雰囲気は出ない」という意見もありました。一方で、方向性の違う実験として評価する人や、ハードの見た目を好む人も一部にいます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Radio Ga Ga の仕組み</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='40' y='130' width='255' height='110' rx='12' fill='#e3eeda'/><text x='167' y='195'>つまみ・ボタン</text><rect x='330' y='130' width='255' height='110' rx='12' fill='#e3eeda'/><text x='457' y='195'>Raspberry Pi 5</text><rect x='620' y='130' width='255' height='110' rx='12' fill='#e3eeda'/><text x='747' y='195'>AIが台本作成</text><rect x='910' y='130' width='255' height='110' rx='12' fill='#e3eeda'/><text x='1037' y='195'>合成音声で放送</text></g><g stroke='#2f6b12' stroke-width='4'><line x1='297' y1='185' x2='326' y2='185' marker-end='url(#a)'/><line x1='587' y1='185' x2='616' y2='185' marker-end='url(#a)'/><line x1='877' y1='185' x2='906' y2='185' marker-end='url(#a)'/></g><text x='600' y='335' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>別の家庭とのつながり</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle'><rect x='60' y='380' width='300' height='110' rx='12' fill='#e3eeda'/><text x='210' y='445' fill='#17211b'>家庭Aのラジオ</text><rect x='450' y='380' width='300' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='445' fill='#2f6b12'>NFCの札を手渡し</text><rect x='840' y='380' width='300' height='110' rx='12' fill='#e3eeda'/><text x='990' y='445' fill='#17211b'>家庭Bのラジオ</text></g><g stroke='#2f6b12' stroke-width='4'><line x1='362' y1='435' x2='446' y2='435' marker-end='url(#a)' marker-start='url(#a)'/><line x1='754' y1='435' x2='836' y2='435' marker-end='url(#a)' marker-start='url(#a)'/><line x1='214' y1='545' x2='986' y2='545' marker-end='url(#a)' marker-start='url(#a)'/></g><text x='600' y='600' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>WebSocketで常時接続</text></svg>",
+ "diagram_caption": "物の操作でAI放送を聴き、札の交換で家庭同士がつながる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

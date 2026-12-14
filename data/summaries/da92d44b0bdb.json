@@ -1,0 +1,26 @@
+{
+ "id": "da92d44b0bdb",
+ "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+ "title": "DeepSeek-v4.1-Flash-1214",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50889013",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:30:07Z",
+ "status": "ok",
+ "reading_minutes": 22,
+ "summary": "AI企業DeepSeekのAPIドキュメントにある更新履歴ページで、2026年12月14日付の軽量モデル「DeepSeek-V4.1-Flash-1214」への更新が告知された。本文によると、このモデルは英伟达（NVIDIA）のGPUと昇腾950DTを組み合わせて学習された。公式のWeb版、アプリ、APIはすでに新モデルに切り替わっている。API（プログラムからモデルを呼び出す窓口）の呼び出し方と価格は変わらず、これまでどおり deepseek-flash という名前で使える。\n\n前版の1017と比べた成績として、Terminal Bench 4.1が61.1、OSWorld V2.1が83.3などと示されている。注記によると、コーディング系の数値はClaude Codeの枠組みで測ったもので、OSWorldの数値はネットに接続しない82問の部分集合での結果である。出力の総量は前版と同程度だが、並列ツール呼び出し（複数の外部機能を同時に使うこと）でツールの応答を待つ回数と時間を減らした。その結果、作業全体にかかる時間が大きく縮んだとしている。\n\n重点として挙げられているのはComputer Use（モデルが画面を読み取ってPCを操作する機能）の強化である。権限を与えて指示を出せば、裏側でPCを操作して長い作業をこなすという。Codex、Claude Code、OpenCodeなどの枠組みから呼び出せる。少ない指示と素材から3Dモデリングを含むプロジェクトを一から作る力も伸びたと同社は述べている。モデル自身の学習に必要な演算子や基盤の設計力も同様に向上したという。ページには、11月に検索やファイル入力をAPIで公開したことなど、過去の更新も並んでいる。",
+ "points": [
+  "12月14日付でV4.1-Flash-1214に更新され、Web・アプリ・APIが新モデルに切り替わった。",
+  "API名deepseek-flashと価格は据え置きで、呼び出し方を変える必要はないとされる。",
+  "並列ツール呼び出しで待ち時間を減らし、作業全体の所要時間を短くしたとしている。",
+  "PCを自動で操作するComputer Useを重点的に強化し、複数の外部の枠組みから使える。",
+  "評価条件の注記があり、OSWorldはネット接続なしの82問、数学は65問の非公開テストで測った。"
+ ],
+ "why_you": "メタ情報に一致した興味トピックはありません。ただ、AIエージェントやコーディング支援の選択肢を比べている人には、価格を据え置いたまま性能を更新したモデルの事例として参考になります。",
+ "discussion": "反応はおおむね好意的で、前版から使っている人を中心に、性能に比べて安い点を評価する声が多く見られた。大手のサブスクリプションから乗り換えると話す人や、自前のサーバーで動かせる点を喜ぶ人もいた。他社モデルと成績を並べた比較表や、独自の画像系ベンチマークで前版より明確に伸びたという報告も投稿された。一方で、ベンチマークだけでは分からないので自分で試すべきだという指摘があった。長い小説の細かな伏線を読み取れなかったという報告や、幻覚（もっともらしい誤り）や考えすぎを心配する声も出ている。価格の記載が見当たらないという疑問や、改訂番号ではなく4.2と名付けるべきだという意見もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='75' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>V4.1-Flash-1214 の主な更新点</text><rect x='60' y='265' width='260' height='120' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='190' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>前版 1017</text><text x='190' y='355' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>から更新</text><line x1='320' y1='325' x2='470' y2='190' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='320' y1='325' x2='470' y2='325' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='320' y1='325' x2='470' y2='460' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='480' y='140' width='660' height='100' rx='12' fill='#e3eeda'/><text x='810' y='200' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>並列ツール呼び出しで時短</text><rect x='480' y='275' width='660' height='100' rx='12' fill='#e3eeda'/><text x='810' y='335' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>PC自動操作を強化</text><rect x='480' y='410' width='660' height='100' rx='12' fill='#e3eeda'/><text x='810' y='470' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>少ない指示で構築</text><rect x='60' y='560' width='1080' height='80' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>据え置き：API名 deepseek-flash と価格</text></svg>",
+ "diagram_caption": "前版1017からの主な変更点と、据え置かれた点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

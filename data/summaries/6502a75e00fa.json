@@ -1,0 +1,26 @@
+{
+ "id": "6502a75e00fa",
+ "url": "https://datafusion.apache.org/blog/2026/12/11/topk-per-partition/",
+ "title": "Optimizing Top-K Per Group Queries in Apache DataFusion",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/y2qd5m/optimizing_top_k_per_group_queries_apache",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:33:16Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "Apache DataFusion（SQL などのクエリを実行するデータベースエンジン）の開発者が、「グループごとに上位 K 件を取り出す」クエリを速くする新しい仕組みを紹介した記事です。例えば「カテゴリごとに売上上位 3 商品」を求めるとき、SQL ではウィンドウ関数 ROW_NUMBER()（グループ内の行に 1, 2, 3… と順位を振る関数）で番号を付け、`rn <= 3` で絞り込むのが定番の書き方です。\n\nこれまでの実行計画では、データをグループのキーで振り分けたあと、全行をソートし、全行に番号を付け、最後に大半の行を捨てていました。1000 万行から 3000 行しか残らない場合でも全件を処理するため、無駄が大きくなります。新しく加わった PartitionedTopKExec という演算子は、グループごとにヒープ（最小値をすぐ取り出せるデータ構造）で暫定の上位 K 件だけを持ちます。届いた行がヒープ内の最小値より小さければ、その場で捨てます。計算量は O(N log N) から O(N log K) に、メモリは全行分から「K × グループ数」分に減ります。\n\n1000 万行の Parquet ファイルで各グループの上位 2 件を求めるベンチマークでは、3.08〜5.32 倍速くなりました。グループ数が多いほど速くなる幅は小さくなっています。対象は ROW_NUMBER・RANK・DENSE_RANK で、PARTITION BY があり、整数の定数と比べる条件のときに限られます。バージョン 57 では最初から有効です。55 と 56 では、遅くなるクエリもあり得るため既定ではオフになっていて、設定を変えれば有効にできます。",
+ "points": [
+  "「グループごとの上位 K 件」を求めるクエリを速くする専用の演算子が DataFusion に入った",
+  "従来は全行をソートして番号を付けてから、大半の行を捨てていた",
+  "新しい方式はグループごとのヒープで上位 K 件だけを持ち、残りはすぐ捨てる",
+  "1000 万行のベンチマークで 3.08〜5.32 倍速く、グループが多いほど効果は小さい",
+  "57 では既定で有効、55・56 では設定で有効にできる（遅くなる場合もある）"
+ ],
+ "why_you": "一致したトピックはありません。SQL のウィンドウ関数でランキングを扱う人や、データベースが実行計画をどう最適化するかに興味がある人に向いた記事です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" fill=\"#17211b\">グループごとの上位K件の求め方</text><text x=\"60\" y=\"160\" font-size=\"30\" fill=\"#c4501a\">従来の計画</text><rect x=\"60\" y=\"185\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"180\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">ハッシュで分割</text><rect x=\"340\" y=\"185\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"460\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">全件をソート</text><rect x=\"620\" y=\"185\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"740\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">全行に番号</text><rect x=\"900\" y=\"185\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"1020\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">大半を捨てる</text><line x1=\"300\" y1=\"225\" x2=\"336\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"580\" y1=\"225\" x2=\"616\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"860\" y1=\"225\" x2=\"896\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"60\" y=\"385\" font-size=\"30\" fill=\"#2f6b12\">新しい計画</text><rect x=\"60\" y=\"410\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"180\" y=\"460\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">ハッシュで分割</text><rect x=\"340\" y=\"410\" width=\"520\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"460\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">グループごとのヒープで上位K件</text><rect x=\"900\" y=\"410\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#f3f5f4\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1020\" y=\"460\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">番号付きで出力</text><line x1=\"300\" y1=\"450\" x2=\"336\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"860\" y1=\"450\" x2=\"896\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"600\" y=\"560\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">下位の行は届いた時点で捨てる</text><text x=\"600\" y=\"615\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">O(N log N) → O(N log K)</text></g></svg>",
+ "diagram_caption": "全件ソートをやめ、グループごとに上位K件だけを持つ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

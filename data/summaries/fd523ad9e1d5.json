@@ -1,0 +1,26 @@
+{
+ "id": "fd523ad9e1d5",
+ "url": "https://github.com/gnawbit/tabretake",
+ "title": "Show HN: TabRetake – Re-record app demos from JSON using Playwright and FFmpeg",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890206",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:50Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "TabRetake は、Web アプリのデモ動画を作り直す手間を減らすためのコマンドラインツールです。開発者がブラウザで一度操作すると、クリックや入力の手順が demo.json という JSON ファイルに保存されます。ツールは Playwright（ブラウザを自動操作するライブラリ）でその手順を再生しながら画面を録画し、FFmpeg（動画を変換・加工するツール）などで README 用の GIF と縦長 9:16 の動画を手元のマシンで書き出します。クリックした箇所へのズーム、カーソルの波紋、キャプション、5 種類の配色プリセットも付けられます。\n\nUI を変えたときは、アプリを同じアドレスで起動し、デモ用データを元に戻してから手順を再生すれば撮り直せます。本文の例では、ゲーム「2048」の New Game ボタンが移動しても同じ手順で操作し、盤面がリセットされたことまで確かめています。ただし、ボタン名などが変わった場合は手順を先に直す必要があります。録画ごとに record.json（操作と時刻の記録）も保存されるので、テーマや画面の切り取り方だけを変えるときはブラウザ操作をやり直さずに書き出せます。GIF の容量上限も指定でき、5.67MB が 1.88MB になった例が載っています。\n\nほかに、手持ちの MP4 や WebM に強調したい場面を印を付けて加工する機能、ページ内の操作部品を調べて手順の案を自動で作る機能、Claude Code・Codex・Cursor から使うためのスキルもあります。対応 OS は Windows・macOS・Linux で、ライセンスは MIT です。",
+ "points": [
+  "一度のブラウザ操作を JSON の手順として保存し、再生して動画を撮り直せる",
+  "README 用の GIF と縦長 9:16 の動画をローカル環境で同時に書き出せる",
+  "UI が変わったら手順を再生するだけで更新でき、名前が変わった部品は手順の修正が必要",
+  "保存した記録から、操作をやり直さずにテーマ変更や容量調整をして書き出せる",
+  "既存の録画に印を付けて加工でき、AI エージェント向けのスキルもある"
+ ],
+ "why_you": "Playwright で手順を再生し、waitFor で結果を確かめる仕組みはテストの自動化とほぼ同じ考え方です。また、録画と書き出しを手元で完結できる開発者ツールでもあります。",
+ "discussion": "コメントは 1 件だけです。投稿者は、似た流れで製品紹介の音楽動画を作っていると紹介しています。その方法は実際のアプリの HTML を使わないので見た目が完全には一致しませんが、説明の邪魔になるボタンを省けるという利点があるそうです。一方で結果が毎回同じにならず、更新のたびに手間がかかるとも書いています。そのうえで、このツールを動画によるスナップショットテスト（画面を記録して前回との差を見る手法）に使えないかと関心を示しました。静止画では見えないアニメーションの動き方の違いも確かめられるからです。そして、録画がどこまで毎回同じ結果になるかを作者に尋ねています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">TabRetake の撮り直しの流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"40\" y=\"200\" width=\"250\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"165\" y=\"260\" fill=\"#17211b\">ブラウザで操作</text><rect x=\"330\" y=\"200\" width=\"250\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"455\" y=\"245\" fill=\"#17211b\">demo.json</text><text x=\"455\" y=\"282\" fill=\"#5d6962\">手順を保存</text><rect x=\"620\" y=\"200\" width=\"250\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"745\" y=\"260\" fill=\"#17211b\">再生して録画</text><rect x=\"910\" y=\"200\" width=\"250\" height=\"100\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1035\" y=\"260\" fill=\"#ffffff\">GIF・MP4 出力</text><line x1=\"290\" y1=\"250\" x2=\"326\" y2=\"250\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"250\" x2=\"616\" y2=\"250\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"870\" y1=\"250\" x2=\"906\" y2=\"250\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"440\" width=\"250\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"745\" y=\"485\" fill=\"#17211b\">record.json</text><text x=\"745\" y=\"522\" fill=\"#5d6962\">録画の記録</text><line x1=\"745\" y1=\"300\" x2=\"745\" y2=\"436\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M870,490 L1035,490 L1035,304\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"1035\" y=\"600\" fill=\"#2f6b12\">見た目だけ再描画</text><rect x=\"40\" y=\"440\" width=\"520\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"300\" y=\"500\" fill=\"#c4501a\">UI 変更時は手順を再生</text><line x1=\"455\" y1=\"440\" x2=\"455\" y2=\"304\" stroke=\"#c4501a\" stroke-width=\"3\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "一度の操作を手順として保存し、UI 変更時に再生して撮り直す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

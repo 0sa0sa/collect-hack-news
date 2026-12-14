@@ -1,0 +1,26 @@
+{
+ "id": "ac455e798f1a",
+ "url": "https://0xkrt26.github.io/math_behind_security/2026/12/10/md4-md5.html",
+ "title": "How do cryptographic algorithms get broken? – Lessons from MD4 and MD5",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50845839",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:28:49Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "暗号はどのようにして「破られる」のか。この記事は、AIが暗号を脅かすという話題を入り口に、過去に破られたハッシュ関数（任意の長さのデータを固定長の指紋に縮める関数）のMD4とMD5を題材にして、その仕組みと攻撃の流れを解説しています。\n\nMD4は1990年にRivestが作りました。Merkle-Damgård構造（圧縮関数を鎖のようにつないで使う作り）を採り、3ラウンドの論理演算と加算、ビット回転でデータを混ぜます。攻撃は3段階で説明されています。まず、途中の状態で「ほぼ衝突」（異なる入力から、ほぼ同じ結果が出る状態）を見つけます。次に、その地点までの処理が逆にたどれることを利用し、差分攻撃（入力の差が出力にどう伝わるかを追う手法）で入力側へ戻ります。最後に、初期値を決められた値に合わせます。ただし記事は、この3段目を省いています。圧縮関数が弱ければ全体も安全ではない、という理由です。\n\nMD5はMD4を強化したものです。ラウンドを4つに増やし、論理関数を変え、正弦関数から作った定数を足し、前の結果を足し込んで変化が早く広がるようにしました。それでも、まず圧縮関数の衝突が示され、後にXiaoyun Wangが固定の初期値に合う差分の経路を探し当てて、正式に破られました。筆者は暗号が破られる道筋を2つに分けています。1つはDESのように計算機が速くなって総当たりが現実的になる場合、もう1つは数学的な弱点が見つかる場合です。そのうえで、AIは理論を自分で生み出せなくても強力な探索の道具になりうるため、攻撃の助けになるかもしれないと考えています。",
+ "points": [
+  "MD4とMD5は、どちらも圧縮関数を連鎖させるMerkle-Damgård構造のハッシュ関数",
+  "MD4への攻撃は、途中状態のほぼ衝突を見つけ、それを入力側へ逆算する流れ",
+  "MD5はラウンドの追加や正弦由来の定数で強化されたが、同じ系統の手法で破られた",
+  "暗号が破られるのは、計算量の壁が崩れるときと、数学的な弱点が見つかるとき",
+  "筆者は、AIが探索の道具として攻撃者を助ける可能性を指摘している"
+ ],
+ "why_you": "セキュリティに関心がある人にとって、古いハッシュ関数が実際にどう破られたかを知ると、アルゴリズムを入れ替える必要性やAI時代の暗号リスクを考える足がかりになります。",
+ "discussion": "コメントでは、衝突攻撃の威力を示す例が多く挙がりました。自分自身のMD5値を表示するPDF（NESのROMとしても動く）や、GIFでのハッシュクワイン（自分のハッシュ値を中に含むファイル）が紹介され、原像攻撃（ハッシュ値から元の入力を探す攻撃）がなくても衝突攻撃だけで驚くことができると指摘されています。あるコメントは、SHA-1の弱さを「ただの衝突攻撃」と軽く見るのは危険で、暗号を使うシステムは将来アルゴリズムを入れ替える前提で設計すべきだと述べています。一方で、「AIは証明は得意だが理論は作れない」という筆者の一文には疑問の声があり、「大きな進展には新しい理論が要る」として同意する意見もありました。ほかに、暗号資産が耐量子署名へ移るときにSHA256も替えるのかという問いや、MD1〜MD3の経緯を補う書き込みがありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">暗号が破られる2つの道筋</text><rect x=\"80\" y=\"140\" width=\"480\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">計算量の壁が崩れる</text><text x=\"320\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ハードが速くなり</text><text x=\"320\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">総当たりが現実的に</text><text x=\"320\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: DES</text><rect x=\"640\" y=\"140\" width=\"480\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"880\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">数学の弱点が見つかる</text><text x=\"880\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ほぼ衝突を探し</text><text x=\"880\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">差分で入力へ逆算</text><text x=\"880\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: MD4・MD5</text><line x1=\"880\" y1=\"440\" x2=\"880\" y2=\"515\" stroke=\"#c4501a\" stroke-width=\"4\"/><polygon points=\"866,510 894,510 880,532\" fill=\"#c4501a\"/><rect x=\"560\" y=\"540\" width=\"640\" height=\"100\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\" transform=\"translate(-0,0)\"/><text x=\"880\" y=\"602\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">AIは探索の道具になりうる</text></svg>",
+ "diagram_caption": "暗号が破られる2つの道筋と、AIが関わりうる場所",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">Terraformのサプライチェーン対策</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">配布物は真正。Providerはロックで固定し、更新はレビューを経て</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="48" y="244" font-size="28" font-weight="bold" fill="#17211b">何をどう固定するか</text>
+
+<rect x="48" y="270" width="220" height="72" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="315" font-size="26" text-anchor="middle" fill="#17211b">Terraform本体</text>
+<line x1="272" y1="306" x2="304" y2="306" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="308" y="270" width="380" height="72" rx="10" fill="#e3eeda"/>
+<text x="498" y="315" font-size="26" text-anchor="middle" fill="#17211b">required_versionで制限</text>
+
+<rect x="48" y="362" width="220" height="72" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="158" y="407" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">Provider</text>
+<line x1="272" y1="398" x2="304" y2="398" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="308" y="362" width="380" height="72" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="498" y="407" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">ロックファイル＋Git管理</text>
+
+<rect x="48" y="454" width="220" height="72" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="499" font-size="26" text-anchor="middle" fill="#17211b">Module</text>
+<line x1="272" y1="490" x2="304" y2="490" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="308" y="454" width="380" height="72" rx="10" fill="#e3eeda"/>
+<text x="498" y="499" font-size="26" text-anchor="middle" fill="#17211b">版やコミットを明示</text>
+
+<text x="48" y="586" font-size="26" fill="#5d6962">ロックファイル＝選ばれた版と検証値の記録</text>
+<text x="48" y="636" font-size="26" fill="#5d6962">Provider＝AWS等を操作するプラグイン</text>
+
+<text x="728" y="244" font-size="28" font-weight="bold" fill="#17211b">今回の要点</text>
+
+<rect x="728" y="270" width="504" height="88" rx="10" fill="#e3eeda"/>
+<circle cx="762" cy="314" r="10" fill="#2f6b12"/>
+<text x="788" y="323" font-size="26" fill="#17211b">本体と公式Providerは真正と確認</text>
+
+<rect x="728" y="378" width="504" height="88" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<circle cx="762" cy="422" r="10" fill="#c4501a"/>
+<text x="788" y="431" font-size="26" fill="#c4501a">SaaS版(HCP)は不正アクセスで停止</text>
+
+<rect x="728" y="486" width="504" height="88" rx="10" fill="#e3eeda"/>
+<circle cx="762" cy="530" r="10" fill="#2f6b12"/>
+<text x="788" y="539" font-size="26" fill="#17211b">普段のinitはreadonly指定で</text>
+
+<text x="728" y="636" font-size="26" font-weight="bold" fill="#2f6b12">Terraform本体の脆弱性ではない</text>
+</g>
+</svg>

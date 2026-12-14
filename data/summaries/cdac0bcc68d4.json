@@ -1,0 +1,26 @@
+{
+ "id": "cdac0bcc68d4",
+ "url": "https://www.futilitycloset.com/2026/11/23/soddys-hexlet/",
+ "title": "Soddy's Hexlet",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50852820",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:31:32Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "球を3つ用意し、2つを互いに接する（ちょうど1点で触れ合う）ように置き、それを大きな3つ目の球で包みます。この3つすべてに接する新しい球を入れ、さらに隣どうしが接するように次々と球を足していきます。この記事は、そうして並ぶ球が必ず6個でぐるりと一周する「首飾り」になる、という意外な事実を紹介しています。この6個の輪は「Soddy's Hexlet（ソディのヘクスレット）」と呼ばれます。\n\n本文によると、この性質はイギリスの放射化学者フレデリック・ソディが1937年に見つけました。ただし、日本の数学者には少なくとも1822年には知られていたそうです。ソディは1936年6月、デカルトの定理（互いに接する円の大きさの関係を表す定理）をたたえる詩を科学誌Natureに載せています。同じ年の12月には、この発見を祝う詩も発表しました。記事の大部分は、この詩の全文の紹介です。\n\n詩では、3つの球の大きさがどれほど不ぞろいでも6個の輪ができること、輪を回すと球の大きさが変わっていくことが詠まれています。また、球の「曲がり具合（bend）」に保たれる関係も詠まれています。向かい合う2球の曲がり具合の平均が、周りの3球の曲がり具合の和に等しい、という内容です。ただし記事は、なぜ必ず6個になるのかの証明や図解の説明はしていません。",
+ "points": [
+  "2つの球を大きな球で包み、全部に接する球を並べると、必ず6個の輪になる。",
+  "この性質は1937年にソディが見つけたが、日本では1822年までに知られていた。",
+  "ソディは、デカルトの定理に続いてこの発見を祝う詩をNatureに載せた。",
+  "詩では、向かい合う球の曲がり具合に保たれる関係が詠まれている。",
+  "記事は詩の紹介が中心で、なぜ6個になるのかの証明は載っていない。"
+ ],
+ "why_you": "一致した興味トピックはありません。幾何学の意外な性質や数学史が好きな人向けの、軽い読み物です。",
+ "discussion": "コメントは2件だけで、議論はあまり広がっていません。1件は、この性質に証明はあるのかと問いかけています。記事に証明が載っていないことへの自然な疑問です。もう1件は、関連する話としてダンデリンの証明を挙げています。円錐と平面に接する球を使って、円錐の断面が楕円になることと、2つの焦点からの距離の和が一定になることを結びつける方法です。このコメントは「知っている中で唯一の直感的な説明」と高く評価し、古代ギリシャ人でも見つけられたほど簡単だと述べています。接する球を使う幾何学の面白さに目が向いています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ソディのヘクスレット</text><circle cx=\"300\" cy=\"370\" r=\"220\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"300\" cy=\"290\" r=\"80\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"300\" cy=\"450\" r=\"80\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"300\" y=\"640\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">接し合う3つの球</text><text x=\"610\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">接する球を追加</text><line x1=\"535\" y1=\"370\" x2=\"650\" y2=\"370\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"665,370 645,358 645,382\" fill=\"#17211b\"/><circle cx=\"1050\" cy=\"370\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"975\" cy=\"500\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"825\" cy=\"500\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"750\" cy=\"370\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"825\" cy=\"240\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><circle cx=\"975\" cy=\"240\" r=\"75\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"900\" y=\"382\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">必ず6個</text><text x=\"900\" y=\"640\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">接し合う首飾り</text></svg>",
+ "diagram_caption": "3つの球すべてに接する球は、必ず6個で輪になる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

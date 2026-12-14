@@ -1,0 +1,26 @@
+{
+ "id": "bc9e2a51c934",
+ "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+ "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50888073",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:30:13Z",
+ "status": "ok",
+ "reading_minutes": 23,
+ "summary": "GoogleのAIコーディングエージェントAntigravity CLI（agy）のGitHub issueで、バックグラウンドで動くコマンドの出力ログに関する不具合が報告された。agyはこのログを、毎秒まるごと書き直している。最初の報告はバージョン1.5.11、Linuxでのもの。毎秒表示を描き直すテストランナーが終わらないまま放置され、25MBのタスクログに対して約3.5時間で287GBが書き込まれた。新しい出力を末尾に足せば済むところを、毎回ファイルを空にして全体を書き直している。そのため1回の書き込み量はログの大きさに比例し、合計はコマンドの実行時間の2乗で増える。\n\nその後、macOS・Windows・Linuxの各環境と、1.5.30やデスクトップ版2.40.0でも再現したという報告が続いた。ある報告の見積もりでは、毎秒1KBを出力する開発サーバーなら最初の1時間で約6.5GB、8時間で約400GBになる。ディスク装置の単位で測った報告もある。書き込みはページキャッシュ（メモリ上の一時保管）で吸収されず、実際にSSDへ届いていた。プログラムを解析した報告によれば、ログ更新の処理は同じパッケージにある追記用の関数を使わず、いつもファイルを空にしてから書き直している。\n\n提案されている修正は2つある。O_APPEND（ファイルの末尾に追記するモード）で差分だけを書くことと、ログの大きさに上限を設けることだ。SQLite（会話の保存に使うデータベース）のWAL（変更を先に書き留めるファイル）でも余分な書き込みが起きており、別のissueで追われている。ただし、ここでは副次的な原因とされる。最初の報告から約1か月たっても修正されておらず、設定で止める手段もない。",
+ "points": [
+  "バックグラウンドのタスクログを毎秒まるごと書き直すため、ログが大きいほど書き込みが膨らむ",
+  "最初の報告では25MBのログに対して約3.5時間で287GBが書き込まれた",
+  "Linux・macOS・Windowsと新しいバージョンでも再現したと多数の報告がある",
+  "書き込みはメモリで吸収されず、実際にSSDまで届いていると計測で示された",
+  "提案されている修正は、末尾への追記にすることとログの大きさの上限設定"
+ ],
+ "why_you": "手元のマシンで動かすAI開発ツールが、知らないうちにSSDを大きくすり減らしうる事例です。ローカルで開発ツールを使うときに、ディスクI/Oを確かめる大切さが分かります。",
+ "discussion": "多くのコメントは、出荷前に実際の動作を計測していないと批判しています。AIに書かせたコードをそのまま出す開発姿勢を問題視する声も目立ちます。SSDの寿命への心配は広く共有されており、OpenAIのCodexにも似たissueがあると指摘されました。Antigravityのサブスクリプションが自社製の実行環境に縛られている点への不満も多く出ています。一方で、ログ自体は25MBのままなのでディスクが埋まるわけではない、と補足する人もいます。issueに並ぶ再現報告や本文がAIの書いたものらしく、読みにくく情報が薄まっているという冷ややかな見方もありました。長時間動くタスクでは誰でもやりがちな失敗だ、と理解を示す声も少数あります。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>タスクログの書き方の違い</text><text x='320' y='160' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>現状：毎秒全体を書き直す</text><text x='880' y='160' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>期待：新しい分だけ追記</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'><text x='70' y='242'>1秒目</text><text x='70' y='332'>2秒目</text><text x='70' y='422'>3秒目</text><text x='630' y='242'>1秒目</text><text x='630' y='332'>2秒目</text><text x='630' y='422'>3秒目</text></g><rect x='170' y='210' width='300' height='44' fill='#c4501a'/><rect x='170' y='300' width='340' height='44' fill='#c4501a'/><rect x='170' y='390' width='380' height='44' fill='#c4501a'/><rect x='730' y='210' width='300' height='44' fill='#e3eeda'/><rect x='730' y='300' width='300' height='44' fill='#e3eeda'/><rect x='1030' y='300' width='40' height='44' fill='#2f6b12'/><rect x='730' y='390' width='340' height='44' fill='#e3eeda'/><rect x='1070' y='390' width='40' height='44' fill='#2f6b12'/><line x1='600' y1='140' x2='600' y2='460' stroke='#5d6962' stroke-width='2'/><rect x='150' y='520' width='900' height='90' fill='#e3eeda'/><text x='600' y='577' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>25MBのログで約287GBの書き込み</text></svg>",
+ "diagram_caption": "毎秒の全体書き直しと追記の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

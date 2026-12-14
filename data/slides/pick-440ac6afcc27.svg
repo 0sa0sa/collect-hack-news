@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">100万トークンの文脈を24秒で復元</text>
+<text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">文脈をSSDに保存し、再起動後も再計算なしで戻す</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="236" width="460" height="80" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="88" y="286" font-size="26" fill="#17211b">メモリ：最大4会話を保持</text>
+<line x1="180" y1="320" x2="180" y2="372" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<text x="210" y="356" font-size="26" fill="#5d6962">溢れた分を退避</text>
+<rect x="64" y="378" width="460" height="80" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="88" y="428" font-size="26" fill="#17211b">SSD（高速ストレージ）に保存</text>
+<text x="64" y="494" font-size="26" fill="#5d6962">再起動後はここから読み戻す</text>
+<text x="620" y="262" font-size="26" fill="#5d6962">約986Kトークンの再開にかかる時間</text>
+<rect x="620" y="280" width="596" height="84" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="644" y="333" font-size="26" fill="#c4501a">Before 計算し直し</text>
+<text x="1192" y="338" font-size="40" font-weight="700" fill="#c4501a" text-anchor="end">約34分</text>
+<rect x="620" y="380" width="596" height="120" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="644" y="450" font-size="26" fill="#2f6b12">After SSDから復元</text>
+<text x="1192" y="472" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="end">24.1秒</text>
+<rect x="64" y="528" width="368" height="132" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="88" y="580" font-size="26" fill="#17211b">途中編集は状態を合成</text>
+<text x="88" y="628" font-size="26" fill="#2f6b12">500K：約17分→35秒</text>
+<rect x="456" y="528" width="368" height="132" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="480" y="580" font-size="26" fill="#17211b">ずれが大きければ</text>
+<text x="480" y="628" font-size="26" fill="#17211b">正確な再計算に戻す</text>
+<rect x="848" y="528" width="368" height="132" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="872" y="580" font-size="26" fill="#17211b">計算結果を4ビットに圧縮</text>
+<text x="872" y="628" font-size="26" fill="#17211b">64GBのMacに収める</text>
+</g>
+</svg>

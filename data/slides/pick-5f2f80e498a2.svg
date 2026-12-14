@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">鍵生成サイトの「乱数鍵」は予測できた</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">単純な一次式で鍵を再現でき、使っている鍵は作り直すべき</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="250" width="220" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="158" y="312" font-size="26" text-anchor="middle" fill="#c4501a" font-weight="700">乱数 x は1回</text>
+<text x="158" y="358" font-size="26" text-anchor="middle" fill="#17211b">定数 a と b</text>
+<line x1="272" y1="325" x2="296" y2="325" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="300" y="250" width="250" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="425" y="312" font-size="26" text-anchor="middle" fill="#17211b" font-weight="700">一次式で計算</text>
+<text x="425" y="358" font-size="26" text-anchor="middle" fill="#17211b">66字の輪を進む</text>
+<line x1="554" y1="325" x2="578" y2="325" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="582" y="250" width="238" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="701" y="312" font-size="26" text-anchor="middle" fill="#17211b" font-weight="700">1,000 個の鍵を</text>
+<text x="701" y="358" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="700">完全に再現</text>
+<text x="48" y="452" font-size="26" fill="#5d6962">66字の輪＝紛らわしい字を除いた文字の並び</text>
+<rect x="860" y="230" width="372" height="240" rx="12" fill="#e3eeda"/>
+<text x="1046" y="282" font-size="26" text-anchor="middle" fill="#17211b">鍵1つの推測の難しさ</text>
+<text x="1046" y="384" text-anchor="middle" fill="#c4501a" font-weight="700"><tspan font-size="96">15.2</tspan><tspan font-size="32"> ビット</tspan></text>
+<text x="1046" y="440" font-size="26" text-anchor="middle" fill="#5d6962">ランダム3文字未満</text>
+<rect x="48" y="520" width="376" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="573" font-size="26" fill="#17211b">乱数は一括生成ごとに</text>
+<text x="72" y="617" font-size="26" fill="#17211b">1回選ぶだけ</text>
+<rect x="452" y="520" width="376" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="476" y="573" font-size="26" fill="#17211b">鍵はサーバーで作られ</text>
+<text x="476" y="617" font-size="26" fill="#17211b">記録された恐れも</text>
+<rect x="856" y="520" width="376" height="130" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="880" y="573" font-size="26" fill="#17211b">JWT（署名用）の鍵は</text>
+<text x="880" y="617" font-size="26" fill="#2f6b12" font-weight="700">手元で作り直す</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "id": "4145b1626403",
+ "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+ "title": "DeepSeek v4.1 Flash 1214 after an hour of use",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890044",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:32:48Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "DeepSeekは12月14日、軽量モデル「DeepSeek V4.1 Flash」の更新版「1214」をHugging Faceで公開した。重み（学習済みのパラメータ）はMITライセンスで配布されている。OpenRouter（複数の事業者が動かすAIモデルを1つのAPIで呼べる仲介サービス）でも、複数の事業者経由で使える。同社はこの版を、コーディングエージェント（自分でコードを書き、コマンドを実行するAI）とコンピューター操作の用途に向けた更新だとしている。\n\n最大の変更点は並列ツール呼び出し（外部の機能を同時に複数呼び出すこと）だ。DeepSeekによると、前の版の1017と比べて出力の量はほぼ同じまま、ツールとのやり取りの往復回数と待ち時間が減り、作業が終わるまでの時間が大きく縮んだという。自社のベンチマークでは、Terminal-Bench 4.1の得点が39.2から61.1に上がった。同社は、数倍の規模のオープンモデルと並ぶ一方で、最先端の商用モデルにはまだ及ばないと認めている。なお、OSWorldの一部の得点はネット接続なしの82課題に絞った条件で測ったもので、他社が公表した値とは条件が違う。\n\nOpenRouterのページによると、料金は入力100万トークン（トークンは文章を細かく区切った単位）あたり0.018ドルからと安い。コンテキスト（一度に扱える文章の量）は約100万トークンで、入力には文章と画像を受け付ける。",
+ "points": [
+  "DeepSeekがV4.1 Flashの12月14日版を公開し、重みをMITライセンスで配布した",
+  "並列ツール呼び出しで往復回数を減らし、作業の完了時間を縮めたと同社は説明する",
+  "自社評価ではTerminal-Bench 4.1が39.2から61.1に伸びたが、商用の最上位モデルには及ばない",
+  "OpenRouterでは入力100万トークンあたり0.018ドルからで、約100万トークンを扱える",
+  "独自に評価したコメントでは、所要時間とツール呼び出しの回数がむしろ増えていた"
+ ],
+ "why_you": "一致したトピックはないが、安いオープンウェイトモデルでコーディングエージェントを動かしたい人には、性能と費用の目安になる記事だ。",
+ "discussion": "ベンチマークはDeepSeek自身が報告したもので、しかも実際にはほとんど使われないClaude Codeの環境で測っているので、割り引いて見るべきだという声がある。一方、手元のGPU群で動かした人は、1017よりツール呼び出しの誤りが減り、応答も簡潔になったと報告している。この人は、前の版で起きていた英語から中国語への切り替わりが直ったかどうかも見守っている。公開から数時間でOpenRouterの利用量が膨大になったことや、公式より大幅に安い事業者がすぐ現れたことに驚く声もあった。独自のベンチマークを公開した人の結果では、得点は1017より上がったものの、所要時間は倍以上でツール呼び出しも312回と多かった。「完了時間が短くなった」という公式の主張とは食い違う結果だ。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='70' font-size='40' text-anchor='middle'>ツール呼び出しの進め方</text><text x='315' y='150' font-size='32' text-anchor='middle' fill='#5d6962'>1017：1つずつ順番に</text><rect x='165' y='180' width='300' height='70' fill='#e3eeda'/><text x='315' y='226' font-size='28' text-anchor='middle'>ツールA</text><rect x='165' y='290' width='300' height='70' fill='#e3eeda'/><text x='315' y='336' font-size='28' text-anchor='middle'>ツールB</text><rect x='165' y='400' width='300' height='70' fill='#e3eeda'/><text x='315' y='446' font-size='28' text-anchor='middle'>ツールC</text><line x1='315' y1='250' x2='315' y2='286' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='315' y1='360' x2='315' y2='396' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><text x='315' y='530' font-size='30' text-anchor='middle' fill='#c4501a'>往復と待ちが多い</text><text x='890' y='150' font-size='32' text-anchor='middle' fill='#2f6b12'>1214：同時に並列で</text><rect x='640' y='180' width='150' height='70' fill='#e3eeda'/><text x='715' y='226' font-size='28' text-anchor='middle'>ツールA</text><rect x='815' y='180' width='150' height='70' fill='#e3eeda'/><text x='890' y='226' font-size='28' text-anchor='middle'>ツールB</text><rect x='990' y='180' width='150' height='70' fill='#e3eeda'/><text x='1065' y='226' font-size='28' text-anchor='middle'>ツールC</text><line x1='715' y1='250' x2='800' y2='326' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='890' y1='250' x2='890' y2='326' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='1065' y1='250' x2='980' y2='326' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='735' y='330' width='310' height='70' fill='none' stroke='#2f6b12' stroke-width='3'/><text x='890' y='376' font-size='28' text-anchor='middle'>結果をまとめる</text><text x='890' y='530' font-size='30' text-anchor='middle' fill='#2f6b12'>往復と待ちが少ない</text><text x='600' y='625' font-size='30' text-anchor='middle' fill='#5d6962'>出力量は同程度のまま完了時間を短縮</text></g></svg>",
+ "diagram_caption": "並列ツール呼び出しで往復と待ち時間を減らす仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 · Hugging Face",
+  "publisher": "huggingface.co",
+  "minutes": 3,
+  "captions": null
+ }
+}

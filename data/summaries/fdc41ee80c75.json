@@ -1,0 +1,26 @@
+{
+ "id": "fdc41ee80c75",
+ "url": "https://github.com/rafaelfranca/rails-formal",
+ "title": "Rails-formal: TLA+ models of concurrent designs in Ruby on Rails",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890071",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:29:26Z",
+ "status": "ok",
+ "reading_minutes": 135,
+ "summary": "「rails-formal」は、Ruby on Rails の並行処理まわりの設計を TLA+（並行して動くシステムの振る舞いを数式で書く仕様言語）でモデル化し、モデル検査器 TLC（起こり得る実行順を総当たりで調べる道具）で確かめる実験的なリポジトリです。モデルが表すのは設計で、コードそのものではありません。そのため、モデルの各動作がどの Ruby メソッドに当たるかを対応表で示しています。見つかった問題は、実際の Rails に対する Ruby テストで再現できてから発見として数える方針です。\n\n対象は主に 3 つあります。1 つ目は、トランザクションを使うシステムテストで 1 本の DB 接続を複数スレッドが共有する「ピン留め」の仕組みです。2 つ目は ActiveRecord のコネクションプール（DB 接続を使い回す仕組み）で、接続の貸し出しと返却、リーパー（終了したスレッドの接続を回収する処理）を扱います。3 つ目は、アダプタの再接続とトランザクションの復元です。どのモデルでも「1 本の接続を 2 つのスレッドに同時に貸さない」などの不変条件（常に成り立つべき性質）を決めておき、破れる実行手順を TLC に探させます。プールのモデルで 10 件、アダプタのモデルで 8 件の問題が見つかり、修正済みです。修正前のコードを再現する設定も残しています。\n\n利用者が報告した「テストが 1 日に 1 回ほど固まる」問題では、デッドロック（互いに相手の解放を待って止まる状態）が起きていました。モデルが当初これを見逃した理由と、修正案をマージ前にモデルで検証したことも書かれています。一方で、放棄されたファイバーの接続が回収されない件など、未解決の発見も残っています。",
+ "points": [
+  "TLA+ で Rails の並行設計を記述し、TLC で起こり得る実行順をすべて調べる実験",
+  "モデルは設計を写したものなので、発見は実コード上の Ruby テストで再現してから数える",
+  "プールのモデルで 10 件、アダプタのモデルで 8 件の問題が見つかり修正された",
+  "修正案をマージ前にモデルで確かめ、別の修正案ではデッドロックが残ることも示した",
+  "放棄されたファイバーの接続が回収されない件など、未解決の発見やモデル化していない範囲も明記している"
+ ],
+ "why_you": "広く使われているフレームワークに形式検証を当て、実際のバグ修正までつなげた具体例です。形式手法が設計の誤りをどう見つけるかがよく分かります。",
+ "discussion": "コメントは少なく、評価は分かれています。Rails 自体をもう本気で使うものではないとする冷ややかな声があります。README が雑で、生成 AI が作った粗いプロジェクトのように見えるという指摘も複数ありました。どちらも、作者が知られた開発者であることや、発想自体は評価しています。一方で、AI が書いたコードでも形式仕様で裏付けがあれば作り方は問わない、という前向きな見方もあり、Elixir にも似た取り組みがあるという紹介が添えられていました。モデルの中身や見つかったバグにまで踏み込んだ議論は、ほとんどありません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"85\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">設計の検査から実コードの修正へ</text><rect x=\"40\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"200\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">設計をTLA+で記述</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">TLCが全実行順を探索</text><rect x=\"840\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">不変条件の違反を発見</text><rect x=\"640\" y=\"380\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"800\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Rubyテストで再現</text><rect x=\"240\" y=\"380\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"400\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">Railsに修正を反映</text><line x1=\"362\" y1=\"205\" x2=\"436\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"762\" y1=\"205\" x2=\"836\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"1000\" y1=\"262\" x2=\"870\" y2=\"376\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"638\" y1=\"435\" x2=\"564\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">修正案もマージ前にモデルで検査</text></svg>",
+ "diagram_caption": "設計をモデル化してから実コードを修正するまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

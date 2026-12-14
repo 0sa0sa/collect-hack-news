@@ -1,0 +1,26 @@
+{
+ "id": "877e4742b16f",
+ "url": "https://www.htmhell.dev/adventcalendar/2026/11/",
+ "title": "Let's Code Like It's 1995",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/emrmni/let_s_code_like_it_s_1995",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:31:23Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "筆者は、1995年に大学の友人の部屋で初めてWebサイトを作った体験を物語のように振り返り、手書きのHTMLだけでサイトを作るやり方に戻ろうと呼びかけている。当時はエディタでHTMLを書き、学内サーバーにtelnet（遠隔のコンピューターに文字だけで接続する仕組み）で入って、公開中のページをその場で書き換えていた。2026年の今はフレームワーク（開発を助ける部品やルールのまとまり）や多数の言語・ツールが当たり前になり、AIにサイトを作らせると言う人も多い。筆者は、それに従う必要はないと言う。\n\n必要なのは、サーバーにつながるコンピューター、キーボード、テキストエディタの3つだけだという。今ならDOCTYPEや、header・main・footerのような意味を表すタグを足してもよい。ただし基本は、見出し・段落・リンクだけの素朴なHTMLファイルだとしている。\n\n利点として4つを挙げる。ファイルが小さく、電波の弱い場所でもすぐ読み込めること。サーバーにデータを送り返さないので攻撃の入口になりにくく、訪問者の情報も集めないこと。どんな環境でも動くので、アクセシビリティ（障害や利用環境によらず使えること）の確認が楽なこと。バックアップや別サーバーへの引っ越しが数分で済むこと。筆者のサイトは全体で53MBあるが、大半はPDFで、HTMLは合計131KBだという。",
+ "points": [
+  "1995年の手書きHTMLのように、エディタだけでサイトを作ろうと呼びかけている",
+  "必要なのはサーバーにつながるPC、キーボード、テキストエディタの3つだけ",
+  "ページが軽く、通信状況が悪くてもすぐ表示できる",
+  "サーバーへデータを送らないため、攻撃の入口になりにくく情報も集めない",
+  "どの環境でも動き、バックアップや移転も数分で済むとしている"
+ ],
+ "why_you": "一致した興味トピックはありません。Web制作の道具が複雑になりすぎたと感じている人には、シンプルな作り方を考え直すきっかけになる記事です。",
+ "discussion": "多くのコメントは筆者に共感している。自分も同じようにサーバーへ接続してページを直接編集している、という人がいる。Markdownで書いて簡単なビルドツールでまとめる方法が一番続けやすい、という声もある。一方で反論もある。1995年にも数百KBの巨大なイメージマップ（画像の部分ごとにリンクを付ける仕組み）があったという指摘や、筆者が懐かしんでいるのは当時の技術ではなく18歳の気楽さではないか、という疑問が出ている。文章が短い断片の連続で読みにくい、という文体への不満もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>1995年流のWebサイト作り</text><rect x='60' y='140' width='300' height='100' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='202' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>テキストエディタ</text><rect x='450' y='140' width='300' height='100' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='202' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>index.html</text><rect x='840' y='140' width='300' height='100' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='202' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>Webサーバー</text><line x1='365' y1='190' x2='440' y2='190' stroke='#5d6962' stroke-width='4'/><polygon points='440,178 460,190 440,202' fill='#5d6962'/><line x1='755' y1='190' x2='830' y2='190' stroke='#5d6962' stroke-width='4'/><polygon points='830,178 850,190 830,202' fill='#5d6962'/><text x='600' y='320' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12' text-anchor='middle'>得られること</text><rect x='60' y='360' width='510' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='315' y='426' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>小さく速く表示</text><rect x='630' y='360' width='510' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='885' y='426' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>データを送らず安全</text><rect x='60' y='500' width='510' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='315' y='566' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>どの環境でも動く</text><rect x='630' y='500' width='510' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='885' y='566' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>移転が数分で済む</text></svg>",
+ "diagram_caption": "エディタとHTMLだけで作るサイトと、筆者が挙げる利点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

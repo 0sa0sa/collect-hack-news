@@ -1,0 +1,26 @@
+{
+ "id": "5f2f80e498a2",
+ "url": "https://dram.page/p/allkeysgenerator-weak/",
+ "title": "The case of the linear key: allkeysgenerator",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/4vfj8w/case_linear_key_allkeysgenerator",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:33:24Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "かつて存在した鍵生成サイト allkeysgenerator[.]com が作った「暗号鍵」が、ほとんど予測できる弱いものだったことを突き止めた調査記事です。発端は、あるソフトウェアが設定ファイルの難読化に使っていた `p3s6v9y$B&E)H@Mc` という鍵でした。1 文字おきに並べ直すと規則的な列になることから、まったくランダムでないと分かりました。同じ鍵は Pastebin に貼られた「1,000 個の 128bit 鍵」の一覧にも入っており、著者はこの一覧を Python で分析しています。\n\n分析の結果、鍵に使われる文字は紛らわしい文字（i、l、o、0、1 など）を除いた 66 文字で、それが 1 つの輪のように並んでいました。隣り合う文字は、その輪の上で 34 か 35 だけ進んだ位置にほぼ交互に現れます。協力者の Hoshino Lina 氏は、浮動小数点の丸め（小数を整数に切り捨てるときのずれ）が原因だと見当を付けました。n 番目の鍵の m 文字目は「(a·n + b·m + x) を切り捨てて 66 で割った余り」の位置にある文字で、a と b は定数、乱数は一括生成ごとに 1 回選ぶ x だけ、という式です。この式で一覧の 1,000 個すべてを再現できました。\n\n著者の見積もりでは、鍵 1 つあたりのエントロピー（推測の難しさを表す量）はわずか約 15.2 ビットで、ランダムな文字 3 文字分にも届きません。さらに鍵はサーバー側で作られていたため、運営者が記録していた可能性もあります。GitHub には JWT（Web のログイン状態を署名付きで受け渡す仕組み）の秘密鍵としてこの鍵を使ったコードが多数あり、このサイトを勧める解説動画もあったといいます。著者は、使っている人は鍵が漏れたものとみなし、手元の安全な方法で作り直すよう呼びかけています。",
+ "points": [
+  "allkeysgenerator[.]com が作った鍵は、単純な一次式でほぼ決まる予測可能なものだった",
+  "使われる文字は紛らわしい文字を除いた 66 種で、隣の文字は輪の上で 34 か 35 ずつ進む",
+  "一括生成の乱数 x と定数 a、b だけで、1,000 個の鍵を完全に再現できた",
+  "実質のエントロピーは鍵 1 つあたり約 15.2 ビットで、ほぼ安全性がない",
+  "JWT の秘密鍵などに使っている場合は、すぐに手元で安全に作り直すべきとしている"
+ ],
+ "why_you": "一致したトピックは設定されていませんが、Web 認証や暗号鍵の扱いに関わる人なら、自分の環境の鍵の出どころを見直すきっかけになる記事です。",
+ "discussion": "渡されたコメントは 1 件だけで、記事の「15.2 ビット」という数字から、鍵の強さの誤解という話題に広げています。このコメントによると、鍵に 112 ビット以上の強さを求める決まりに合わせて「パスワードは 14 文字以上」という案内が出回っています。14 文字 × 8 ビット = 112 ビットという計算です。しかし人が入力する文字は種類が限られ、完全にランダムに選んでも 1 文字あたり 6.5 ビット程度にしかならず、人が考えればさらに下がると指摘しています。投稿者自身、この 14 文字の基準が本当に FIPS や NIST（米国の標準規格・標準化機関）の要件なのかは確信がなく、Java のキーストアから広まったものではないかと推測しています。賛否が分かれるほどの議論にはなっていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">「ランダムな鍵」の正体は一次式</text><rect x=\"50\" y=\"180\" width=\"320\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">66 文字の輪</text><text x=\"210\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">紛らわしい文字を除外</text><rect x=\"440\" y=\"180\" width=\"320\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">⌊a·n+b·m+x⌋</text><text x=\"600\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">mod 66</text><text x=\"600\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">乱数は x だけ</text><rect x=\"830\" y=\"180\" width=\"320\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">約 15.2 ビット</text><text x=\"990\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ほぼ推測可能</text><line x1=\"375\" y1=\"280\" x2=\"430\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"430,268 440,280 430,292\" fill=\"#5d6962\"/><line x1=\"765\" y1=\"280\" x2=\"820\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"820,268 830,280 820,292\" fill=\"#5d6962\"/><rect x=\"250\" y=\"470\" width=\"700\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"538\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">鍵は手元で作り直す</text></svg>",
+ "diagram_caption": "鍵の各文字は一次式で決まり、乱数は x だけだった",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

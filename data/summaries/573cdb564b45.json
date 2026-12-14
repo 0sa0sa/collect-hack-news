@@ -1,0 +1,26 @@
+{
+ "id": "573cdb564b45",
+ "url": "https://speakerdeck.com/kazuki1023/slides-9",
+ "title": "開発は速くなった 体験はどう担保する？ 〜爆速開発の中で体験を守る内製エージェント haro の活用〜",
+ "source": "x",
+ "discussion_url": "https://speakerdeck.com/kazuki1023/slides-9",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:28:25Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "LayerX でバクラク勤怠を開発するエンジニアが、AI で開発が速くなった中でユーザー体験をどう守るかを話した講演のスライドです。社内では、マージされる PR（コードの変更提案）が 1 年で 5 倍に増えました。プロダクトも四半期に 1 つ以上のペースで増えています。2〜6 名のチームの間で異動も多いため、「なぜその体験にしたか」は過去の PR や仕様書、ADR（設計判断の記録）に埋もれ、暗黙知になりがちでした。勤怠は Web、スマホアプリ、Slack、共有端末、PC ログアプリと「面」（お客様が触る画面や端末）が多くあります。面ごとに制約が違い、ロールによって見え方も変わるため、確認に手間がかかっていました。\n\nそこで、社内の Background Coding Agent（裏で自律的に開発作業をする AI）である haro の中に QA エージェントを作り、毎晩 0:30 に動作確認を自動で回すようにしました。表示崩れ、ロールごとの権限、ほかの面との食い違いも確かめます。直近の PR 50 本で試すと 46 本は指摘なしでした。ただ、「その体験でいいのか」という判断は AI に任せられずに残りました。\n\nその対策として作ったのが「体験のルールブック」です。過去の PR や仕様書をもとに AI がルールの候補を書き、必ず人が承認します。1 ルールは 4 行に収め、章ごとに分けます。人が見るのは週 1 回の短い一覧だけです。ルールができたことで、大きすぎる Excel を選んだときにトーストとエラーのモーダルが同時に出る件も、直すべきか判断できたとしています。このほか、OS のコマンドを偽物に差し替えて、本物の PC ログアプリを Linux 上で動かすエミュレーターも紹介されています。",
+ "points": [
+  "マージされる PR が 1 年で 5 倍になり、体験の決めごとが暗黙知になりやすくなった",
+  "勤怠は Web・スマホ・Slack・共有端末など面が多く、面ごとの確認が負担だった",
+  "社内エージェント haro 上の QA エージェントが毎晩、動作・表示・権限を自動で確認する",
+  "PR 50 本で試すと 46 本は指摘なしだったが、体験の良し悪しは AI では判断できなかった",
+  "AI が候補を書き、人が承認する小さな「体験のルールブック」で判断の基準を補った"
+ ],
+ "why_you": "AI エージェントを開発現場の QA に組み込んだ実践例です。エージェントに任せられる範囲と人が決めるべき範囲を、どう線引きしたかが具体的に分かります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"75\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\" font-weight=\"bold\">AIが確かめ、人が体験を決める</text><rect x=\"60\" y=\"190\" width=\"280\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"200\" y=\"255\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">日々のPR</text><rect x=\"440\" y=\"190\" width=\"330\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"605\" y=\"238\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">毎晩のQA</text><text x=\"605\" y=\"278\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">エージェント</text><rect x=\"860\" y=\"130\" width=\"290\" height=\"100\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1005\" y=\"190\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">動作・表示・権限</text><rect x=\"860\" y=\"270\" width=\"290\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1005\" y=\"330\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">体験の良し悪し？</text><rect x=\"440\" y=\"470\" width=\"330\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"605\" y=\"535\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">体験のルールブック</text><rect x=\"60\" y=\"470\" width=\"280\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"200\" y=\"535\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">AIが候補を書く</text><rect x=\"860\" y=\"470\" width=\"290\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1005\" y=\"535\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">人が必ず承認</text><line x1=\"340\" y1=\"245\" x2=\"432\" y2=\"245\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"770\" y1=\"225\" x2=\"852\" y2=\"185\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"770\" y1=\"265\" x2=\"852\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"340\" y1=\"525\" x2=\"432\" y2=\"525\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"860\" y1=\"525\" x2=\"778\" y2=\"525\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"605\" y1=\"470\" x2=\"605\" y2=\"308\" stroke=\"#2f6b12\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#a)\"/><text x=\"620\" y=\"400\" font-size=\"28\" fill=\"#2f6b12\">迷ったら参照</text></g></svg>",
+ "diagram_caption": "毎晩の自動QAと、人が承認する体験のルールブック",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

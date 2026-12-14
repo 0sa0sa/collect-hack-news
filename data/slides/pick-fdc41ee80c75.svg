@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">Rails の並行設計を TLA+ で検証</text>
+<text x="48" y="158" font-size="30" font-weight="700" fill="#2f6b12">形式検証でプール10件・アダプタ8件の不具合を発見し修正</text>
+<line x1="48" y1="188" x2="1232" y2="188" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="220" width="260" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="278" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">Rails の設計</text>
+<text x="178" y="322" font-size="26" fill="#5d6962" text-anchor="middle">DB 接続プール等</text>
+
+<rect x="356" y="220" width="260" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="278" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">TLA+ モデル</text>
+<text x="486" y="322" font-size="26" fill="#5d6962" text-anchor="middle">動きを数式で記述</text>
+
+<rect x="664" y="220" width="260" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="794" y="278" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">TLC で総当たり</text>
+<text x="794" y="322" font-size="26" fill="#5d6962" text-anchor="middle">全実行順を調べる</text>
+
+<rect x="972" y="220" width="260" height="140" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1102" y="278" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">Ruby テストで再現</text>
+<text x="1102" y="322" font-size="26" fill="#5d6962" text-anchor="middle">再現で発見と確定</text>
+
+<line x1="312" y1="290" x2="350" y2="290" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="620" y1="290" x2="658" y2="290" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="928" y1="290" x2="966" y2="290" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<text x="48" y="408" font-size="26" fill="#5d6962">守る性質の例：1本の DB 接続を2つのスレッドに同時に貸さない</text>
+
+<circle cx="66" cy="491" r="10" fill="#2f6b12"/>
+<text x="92" y="500" font-size="28" fill="#17211b">設計を数式化し全実行順を機械で確認</text>
+<circle cx="66" cy="551" r="10" fill="#2f6b12"/>
+<text x="92" y="560" font-size="28" fill="#17211b">発見は実際の Rails のテストで再現</text>
+<circle cx="66" cy="611" r="10" fill="#2f6b12"/>
+<text x="92" y="620" font-size="28" fill="#17211b">修正案もマージ前にモデルで検証</text>
+
+<rect x="772" y="450" width="460" height="210" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1002" y="498" font-size="26" fill="#5d6962" text-anchor="middle">見つけて修正した問題</text>
+<text x="1002" y="584" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">10件 + 8件</text>
+<text x="1002" y="634" font-size="26" fill="#5d6962" text-anchor="middle">プール ＋ アダプタ</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "440ac6afcc27",
+ "url": "https://github.com/zach0028/oxil/blob/main/docs/ARCHITECTURE.md",
+ "title": "OXIL: Cold-resuming 1M-token LLM context in 24s on a 64GB M1 Max",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50890109",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T21:27:42Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "OXILは、Apple Silicon搭載のMac上で大規模言語モデル（LLM）をローカル実行するための推論エンジンで、Rust、C++20、Metal（AppleのGPU向けプログラミング環境）で書かれている。対象はQwen4-35B-A3Bで、これはMoE（問題ごとに一部の専門部分だけを動かす構成）のモデルである。目標は、100万トークン級の長い文脈を64GBのMacで保持し、再開することだ。本文はその設計を説明する文書である。\n\n中心となる工夫は3つある。1つ目はキャッシュの階層化だ。最大4つの会話やサブエージェントをメモリ上に置いたままにし、溢れた分はNVMe SSDにチャンク単位で保存する。サーバーを再起動しても、計算をやり直さずにSSDから復元できる。2つ目は、文脈の途中を編集したときの扱いである。位置に依存しない形でキー（注意機構が参照する値）を保存しておき、再帰的な層の状態は代数的に合成する。こうして全体を再計算せずに済ませる。合成後のずれが大きいと検査で分かった場合は、正確な再計算に戻る。3つ目は省メモリ化で、KVキャッシュ（過去トークンの計算結果）を4ビットに量子化し、長い文脈では一部のブロックだけを読む疎な注意に切り替える。\n\nほかにも、専用のMetalカーネル21種や、出力を変えずに生成を速める投機的デコード（小さなモデルが先読みし、本体が検証する方式）、画像・動画入力にも対応する。タイトルの「24秒」は再起動後の復元時間を指す。作者のコメントによれば、約986Kトークンで実測した値である。",
+ "points": [
+  "Apple Silicon向けに、Rust・C++・Metalで作られたローカルLLM推論エンジン",
+  "会話の文脈をメモリとNVMe SSDに分けて保持し、再起動後も再計算なしで復元する",
+  "文脈の途中を編集しても、状態を代数的に合成して全体の再計算を避ける",
+  "ずれが大きいと検査で判明した場合は、正確な再計算に自動で戻る安全策を持つ",
+  "KVの4ビット量子化と疎な注意で、約100万トークンを64GB機に収める"
+ ],
+ "why_you": "ローカルのコーディングエージェントで長い文脈を扱うときの課題に、キャッシュ設計で答える事例である。LLM開発とアーキテクチャ設計の両方の観点から参考になる。",
+ "discussion": "渡されたコメントは作者本人による1件だけで、途中で切れている。作者は動機を次のように説明している。64GBのMacでローカルのコーディングエージェントを使うと、短いプロンプトの速度よりも、セッションが大きくなってからの問題が深刻になる。具体的には、メモリ不足、再起動後の長い待ち時間、ファイルを1つ編集しただけでの全再計算である。実測値も挙げており、約986Kトークンの復元は24.1秒で、冷えた状態から計算し直すと約34分かかるという。500Kトークンの途中編集は約17分から35秒に縮んだとしている。最新版ではSSDへの退避でRAM使用量を減らし、24GBや32GBのMacにも対応したと述べている。他の参加者の賛否は渡されておらず、議論の傾向は本文からは分からない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">長い文脈を捨てずに持ち越す仕組み</text><rect x=\"50\" y=\"140\" width=\"310\" height=\"150\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"205\" y=\"205\" font-size=\"30\" text-anchor=\"middle\">長い会話の文脈</text><text x=\"205\" y=\"250\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">約100万トークン</text><rect x=\"445\" y=\"140\" width=\"310\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"205\" font-size=\"30\" text-anchor=\"middle\">メモリ上に保持</text><text x=\"600\" y=\"250\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">最大4セッション</text><rect x=\"840\" y=\"140\" width=\"310\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"995\" y=\"205\" font-size=\"30\" text-anchor=\"middle\">SSDに保存</text><text x=\"995\" y=\"250\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">再起動後に復元</text><line x1=\"365\" y1=\"215\" x2=\"438\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"200\" x2=\"833\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"835\" y1=\"235\" x2=\"767\" y2=\"235\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"380\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">途中を編集したとき</text><rect x=\"50\" y=\"420\" width=\"240\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"170\" y=\"485\" font-size=\"28\" text-anchor=\"middle\">文脈の途中を編集</text><rect x=\"345\" y=\"420\" width=\"240\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"465\" y=\"485\" font-size=\"28\" text-anchor=\"middle\">保存分をつなぎ直す</text><rect x=\"640\" y=\"420\" width=\"220\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"750\" y=\"485\" font-size=\"28\" text-anchor=\"middle\">ずれを検査</text><rect x=\"915\" y=\"420\" width=\"235\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1032\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">大きければ</text><text x=\"1032\" y=\"508\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">全て再計算</text><line x1=\"292\" y1=\"475\" x2=\"338\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"587\" y1=\"475\" x2=\"633\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"862\" y1=\"475\" x2=\"908\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"750\" y=\"600\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">小さければそのまま採用</text><line x1=\"750\" y1=\"535\" x2=\"750\" y2=\"568\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "メモリとSSDで文脈を保持し、編集時は差分をつなぎ直す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
