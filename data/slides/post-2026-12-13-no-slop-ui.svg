@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">No Slop UI で管理画面を直した</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12">ヒーローとKPIを消して1行1件にすると、8件全部が最初の画面に入る</text>
+
+<rect x="48" y="196" width="340" height="272" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="68" y="236" font-size="28" font-weight="700" fill="#c4501a">Before</text>
+<rect x="68" y="256" width="300" height="52" rx="6" fill="#f6e1d6"/>
+<text x="84" y="292" font-size="26" fill="#17211b">ヒーロー（飾り帯）</text>
+<rect x="68" y="320" width="300" height="52" rx="6" fill="#f6e1d6"/>
+<text x="84" y="356" font-size="26" fill="#17211b">KPIカード（数字の札）</text>
+<text x="68" y="430" font-size="26" fill="#5d6962">目的の行は画面の外</text>
+
+<line x1="400" y1="332" x2="440" y2="332" stroke="#2f6b12" stroke-width="4"/>
+<polygon points="440,320 456,332 440,344" fill="#2f6b12"/>
+
+<rect x="460" y="196" width="340" height="272" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="480" y="236" font-size="28" font-weight="700" fill="#2f6b12">After</text>
+<rect x="480" y="256" width="130" height="44" rx="4" fill="#c4501a"/>
+<text x="545" y="288" font-size="26" fill="#ffffff" text-anchor="middle">Blocked</text>
+<text x="626" y="288" font-size="26" fill="#17211b">Team Lark</text>
+<rect x="480" y="312" width="130" height="30" rx="4" fill="#d8ded9"/>
+<rect x="626" y="320" width="150" height="14" rx="4" fill="#d8ded9"/>
+<rect x="480" y="354" width="130" height="30" rx="4" fill="#d8ded9"/>
+<rect x="626" y="362" width="150" height="14" rx="4" fill="#d8ded9"/>
+<text x="480" y="430" font-size="26" fill="#17211b">状態と担当が同じ行に</text>
+
+<rect x="840" y="196" width="392" height="272" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1036" y="244" font-size="26" fill="#5d6962" text-anchor="middle">スマホで担当を見つけるまで</text>
+<text x="1036" y="364" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">10 → 0</text>
+<text x="1036" y="428" font-size="26" fill="#17211b" text-anchor="middle">スクロール操作の回数</text>
+
+<rect x="48" y="500" width="373" height="172" rx="8" fill="#e3eeda"/>
+<rect x="48" y="500" width="373" height="8" fill="#2f6b12"/>
+<text x="68" y="568" font-size="26" fill="#17211b">PCもスマホも</text>
+<text x="68" y="612" font-size="26" fill="#17211b">8件すべてが1画面に</text>
+
+<rect x="453" y="500" width="374" height="172" rx="8" fill="#e3eeda"/>
+<rect x="453" y="500" width="374" height="8" fill="#2f6b12"/>
+<text x="473" y="568" font-size="26" fill="#17211b">効いたのは並べ替えでなく</text>
+<text x="473" y="612" font-size="26" fill="#17211b">ヒーローとKPIの削除</text>
+
+<rect x="859" y="500" width="373" height="172" rx="8" fill="#e3eeda"/>
+<rect x="859" y="500" width="373" height="8" fill="#5d6962"/>
+<text x="879" y="568" font-size="26" fill="#17211b">人が探す時間は未計測</text>
+<text x="879" y="612" font-size="26" fill="#17211b">悪い例は自作で比較</text>
+</g>
+</svg>

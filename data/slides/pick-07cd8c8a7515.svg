@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">pstack を Orca 向けに移植</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">AI エージェント用の手順書とボット雛形の非公式パッケージ</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="250" width="280" height="200" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="188" y="340" font-size="32" font-weight="700" text-anchor="middle">pstack-orca</text>
+<text x="188" y="388" font-size="26" fill="#5d6962" text-anchor="middle">非公式の移植版</text>
+
+<rect x="410" y="230" width="400" height="110" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="610" y="276" font-size="30" font-weight="700" text-anchor="middle">スキル 121 個</text>
+<text x="610" y="316" font-size="26" fill="#5d6962" text-anchor="middle">AI に作業手順を教える</text>
+
+<rect x="410" y="370" width="400" height="110" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="610" y="416" font-size="30" font-weight="700" text-anchor="middle">ボット雛形 15 種</text>
+<text x="610" y="456" font-size="26" fill="#5d6962" text-anchor="middle">Slack・Gmail 連携など</text>
+
+<line x1="330" y1="320" x2="404" y2="290" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="330" y1="380" x2="404" y2="420" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+
+<line x1="812" y1="285" x2="874" y2="320" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="812" y1="425" x2="874" y2="390" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="880" y="240" width="352" height="230" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1056" y="290" font-size="30" font-weight="700" text-anchor="middle">導入方法</text>
+<text x="1056" y="342" font-size="26" text-anchor="middle">Orca から</text>
+<text x="1056" y="386" font-size="26" text-anchor="middle">npx skills add</text>
+<text x="1056" y="430" font-size="26" text-anchor="middle">Claude Code</text>
+
+<line x1="48" y1="508" x2="1232" y2="508" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="188" y="626" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">121</text>
+<text x="188" y="668" font-size="26" fill="#5d6962" text-anchor="middle">個のスキル</text>
+
+<circle cx="400" cy="562" r="8" fill="#2f6b12"/>
+<text x="424" y="571" font-size="28">計画・実装比較・PR レビュー</text>
+<circle cx="400" cy="612" r="8" fill="#2f6b12"/>
+<text x="424" y="621" font-size="28">定時実行や Webhook の設定例</text>
+<circle cx="400" cy="662" r="8" fill="#2f6b12"/>
+<text x="424" y="671" font-size="28">MIT ライセンスで公開</text>
+</g>
+</svg>

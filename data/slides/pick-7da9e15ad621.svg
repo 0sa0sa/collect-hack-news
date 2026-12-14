@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">リグレッションテストをほぼ自動化</text>
+<text x="64" y="168" font-size="30" font-weight="700" fill="#2f6b12">範囲を絞ってからAIに任せ、人の作業は1回30分以下に</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="225" width="280" height="220" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="204" y="275" font-size="26" fill="#5d6962" text-anchor="middle">以前：手作業</text>
+<text x="204" y="362" font-size="64" font-weight="700" fill="#c4501a" text-anchor="middle">152回</text>
+<text x="204" y="415" font-size="26" fill="#17211b" text-anchor="middle">両OSで約4時間</text>
+<text x="422" y="318" font-size="26" fill="#5d6962" text-anchor="middle">絞り込み</text>
+<line x1="356" y1="340" x2="486" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="500" y="225" width="280" height="220" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="275" font-size="26" fill="#5d6962" text-anchor="middle">自動化の前に</text>
+<text x="640" y="362" font-size="64" font-weight="700" fill="#17211b" text-anchor="middle">51回</text>
+<text x="640" y="415" font-size="26" fill="#17211b" text-anchor="middle">重複を外して</text>
+<text x="858" y="318" font-size="26" fill="#5d6962" text-anchor="middle">AIに渡す</text>
+<line x1="792" y1="340" x2="922" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="936" y="225" width="280" height="220" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1076" y="275" font-size="26" fill="#5d6962" text-anchor="middle">今：AIが実行</text>
+<text x="1076" y="360" font-size="52" font-weight="700" fill="#2f6b12" text-anchor="middle">3〜4時間</text>
+<text x="1076" y="415" font-size="26" fill="#17211b" text-anchor="middle">Claude Code＋adb</text>
+<text x="64" y="490" font-size="26" fill="#5d6962">※リグレッションテスト：変更で壊れていないかの再確認</text>
+<text x="1216" y="490" font-size="26" fill="#5d6962" text-anchor="end">adb：PCからAndroid端末を操作</text>
+<rect x="64" y="528" width="368" height="144" rx="16" fill="#e3eeda"/>
+<text x="248" y="590" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">人の作業は</text>
+<text x="248" y="634" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">1回30分以下に</text>
+<rect x="456" y="528" width="368" height="144" rx="16" fill="#e3eeda"/>
+<text x="640" y="590" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">手順と判断基準を</text>
+<text x="640" y="634" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">スキルにまとめた</text>
+<rect x="848" y="528" width="368" height="144" rx="16" fill="#e3eeda"/>
+<text x="1032" y="590" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">リリース日程を</text>
+<text x="1032" y="634" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">自分たちで決める</text>
+</g>
+</svg>

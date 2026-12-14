@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">PWAのインストールが簡単に</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">Webアプリが自分の画面にインストールボタンを置ける</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="222" width="340" height="214" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="264" font-size="26" font-weight="700" fill="#c4501a">Before</text>
+<text x="72" y="330" font-size="28">入口がブラウザの奥</text>
+<text x="72" y="380" font-size="28">気づかれにくい</text>
+
+<line x1="398" y1="329" x2="448" y2="329" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+
+<rect x="460" y="222" width="772" height="214" rx="14" fill="#e3eeda"/>
+<text x="484" y="264" font-size="26" font-weight="700" fill="#2f6b12">After</text>
+<text x="590" y="264" font-size="26" fill="#5d6962">PWA＝サイトをアプリとして入れる</text>
+
+<rect x="491" y="292" width="210" height="116" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="596" y="341" font-size="26" text-anchor="middle">ページ内の</text>
+<text x="596" y="380" font-size="26" text-anchor="middle">ボタン</text>
+<line x1="705" y1="350" x2="737" y2="350" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="741" y="292" width="210" height="116" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="846" y="341" font-size="26" text-anchor="middle">ブラウザの</text>
+<text x="846" y="380" font-size="26" text-anchor="middle">いつもの手順</text>
+<line x1="955" y1="350" x2="987" y2="350" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="991" y="292" width="210" height="116" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1096" y="341" font-size="26" text-anchor="middle">専用の窓と</text>
+<text x="1096" y="380" font-size="26" text-anchor="middle">アイコン</text>
+
+<circle cx="60" cy="510" r="7" fill="#2f6b12"/>
+<text x="80" y="520" font-size="28">&lt;install&gt;要素はボタンを置くだけ</text>
+<circle cx="60" cy="575" r="7" fill="#2f6b12"/>
+<text x="80" y="585" font-size="28">navigator.install()は許可が必要</text>
+<circle cx="60" cy="640" r="7" fill="#2f6b12"/>
+<text x="80" y="650" font-size="28">ストア型サイトから他のアプリも</text>
+
+<rect x="860" y="460" width="372" height="212" rx="14" fill="#e3eeda"/>
+<text x="1046" y="502" font-size="26" text-anchor="middle" fill="#5d6962">Edge・Chrome</text>
+<text x="1046" y="597" text-anchor="middle" fill="#2f6b12" font-weight="700"><tspan font-size="96">158</tspan><tspan font-size="30">以降</tspan></text>
+<text x="1046" y="646" font-size="26" text-anchor="middle">主要なデスクトップOS</text>
+</g>
+</svg>
