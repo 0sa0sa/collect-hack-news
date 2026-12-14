@@ -1,13 +1,16 @@
-"""Read-aloud audio for every post and pick summary, spoken by Soniox TTS.
+"""Read-aloud audio for every post and pick summary, spoken by Soniox TTS, with a
+timed transcript so the page can highlight the sentence being read.
 
 data/narration.json maps a page to its audio (committed; the mp3 is an asset of
 the `media` release, like the videos):
 
     {"post/<slug>" | "pick/<summary id>":
-        {"file": "narr-<kind>-<id>-<sha8>.mp3", "seconds": float, "voice": str, "sha": str}}
+        {"file": "narr-<kind>-<id>-<sha8>.mp3", "seconds": float, "voice": str, "speed": float, "sha": str,
+         "cues": [[start seconds, sentence as it appears on the page], ...]}}
 
-`sha` hashes the spoken text and the voice, so a page is re-read only when its
-words or the voice change, and a new reading gets a new file name.
+Each sentence is synthesized on its own and the audio is joined with fixed pauses,
+so every cue time is exact (counted in samples), not estimated. `sha` hashes the
+segments, voice and format, so a page is re-read only when one of them changes.
 """
 from __future__ import annotations
 
@@ -22,6 +25,8 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -38,22 +43,35 @@ MODEL = "tts-rt-v2"
 VOICE = "Kenji"
 SPEED = 0.9  # Soniox accepts 0.7-1.3; Kenji at 1.0 is ~430 characters a minute, brisk for listening
 CREDIT = "Soniox TTS"
-# one request may return at most 2 minutes of audio; ~350 Japanese characters is about 1 minute
-CHUNK = 350
+RATE = 24_000  # Hz, 16-bit mono PCM from the API
+# A sentence synthesized alone has ~0.1 s of lead-in and no tail; read as one chunk, Kenji pauses
+# 0.4-0.8 s between sentences (measured 2026-12-14). These pauses restore that rhythm.
+PAUSE_SENTENCE = 0.45
+PAUSE_BLOCK = 0.8
+MAX_SENTENCE = 300  # characters; one request may return at most 2 minutes of audio
 WORKERS = 3  # the REST API allows 3 concurrent requests
+FORMAT = 2  # bump when the audio layout changes, so every page is re-read
 
 SKIP = {"pre", "figure", "table", "video", "audio", "svg", "script", "style", "button", "nav"}
 BLOCK = {"h1", "h2", "h3", "h4", "p", "li", "blockquote", "dt", "dd", "figcaption"}
 SPOKEN = [(re.compile(r"https?://\S+"), ""), (re.compile(r"\s*→\s*"), " から "), (re.compile(r"(\d)\s*[×x]\s*(\d)"), r"\1かける\2"), (re.compile(r"(\d)\s*×"), r"\1倍"),
-          (re.compile(r"[*_`#>|]"), ""), (re.compile(r"[ \t　]+"), " ")]
+          (re.compile(r"[*_`#>|]"), ""), (re.compile(r"[ \t\u3000]+"), " ")]
+SENTENCE = re.compile(r"[^。！？!?]+[。！？!?」』）)]*")
 
 
-class _Speech(HTMLParser):
-    """Collects the prose of rendered HTML as one sentence-ended line per block; code, figures and tables are skipped."""
+@dataclass(frozen=True)
+class Segment:
+    spoken: str       # what the voice reads
+    raw: str | None   # the same sentence as the page shows it (whitespace collapsed); None when only spoken
+    pause: float      # silence after it, in seconds
+
+
+class _Blocks(HTMLParser):
+    """The text of each prose block of rendered HTML; code, figures and tables are skipped."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.lines: list[str] = []
+        self.blocks: list[str] = []
         self.cur: list[str] = []
         self.skip = 0
 
@@ -74,10 +92,10 @@ class _Speech(HTMLParser):
             self.cur.append(data)
 
     def flush(self) -> None:
-        line = speakable("".join(self.cur))
+        text = " ".join("".join(self.cur).split())
         self.cur = []
-        if line:
-            self.lines.append(line)
+        if text:
+            self.blocks.append(text)
 
 
 def speakable(text: str) -> str:
@@ -89,31 +107,37 @@ def speakable(text: str) -> str:
     return text
 
 
-def html_speech(html: str) -> list[str]:
-    p = _Speech()
+def html_blocks(html: str) -> list[str]:
+    p = _Blocks()
     p.feed(html)
     p.close()
     p.flush()
-    return p.lines
+    return p.blocks
 
 
-def chunks(lines: list[str], limit: int = CHUNK) -> list[str]:
-    """Pack sentences into requests of at most `limit` characters, never splitting a sentence that fits."""
-    sentences = [s for line in lines for s in re.findall(r"[^。！？!?]+[。！？!?]*", line) or [line]]
-    out: list[str] = []
-    cur = ""
-    for s in sentences:
-        while len(s) > limit:  # a run-on sentence: cut at a comma near the limit, else hard
-            cut = max(s.rfind("、", 0, limit), s.rfind(",", 0, limit))
-            cut = cut + 1 if cut > limit // 2 else limit
-            out, cur = (out + [cur] if cur else out), ""
+def sentences(block: str) -> list[str]:
+    out = []
+    for s in SENTENCE.findall(block) or [block]:
+        while len(s) > MAX_SENTENCE:  # a run-on sentence: cut at a comma near the limit, else hard
+            cut = max(s.rfind("、", 0, MAX_SENTENCE), s.rfind(",", 0, MAX_SENTENCE))
+            cut = cut + 1 if cut > MAX_SENTENCE // 2 else MAX_SENTENCE
             out.append(s[:cut])
             s = s[cut:]
-        if len(cur) + len(s) > limit:
-            out.append(cur)
-            cur = ""
-        cur += s
-    return out + [cur] if cur else out
+        out.append(s)
+    return [s.strip() for s in out if s.strip()]
+
+
+def html_segments(html: str) -> list[Segment]:
+    segs: list[Segment] = []
+    for block in html_blocks(html):
+        said = [Segment(sp, s, PAUSE_SENTENCE) for s in sentences(block) if (sp := speakable(s)) and sp != "。"]
+        if said:
+            segs += said[:-1] + [Segment(said[-1].spoken, said[-1].raw, PAUSE_BLOCK)]
+    return segs
+
+
+def said_only(text: str) -> Segment:
+    return Segment(speakable(text), None, PAUSE_BLOCK)
 
 
 def api_key() -> str:
@@ -129,8 +153,8 @@ def api_key() -> str:
 
 
 def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SPEED) -> bytes:
-    body = json.dumps({"model": MODEL, "language": "ja", "voice": voice, "audio_format": "mp3",
-                       "sample_rate": 44100, "bitrate": 128000, "speed": speed, "text": text}).encode()
+    body = json.dumps({"model": MODEL, "language": "ja", "voice": voice, "audio_format": "pcm_s16le",
+                       "sample_rate": RATE, "speed": speed, "text": text}).encode()
     req = urllib.request.Request(TTS_URL, data=body, method="POST", headers={
         "Authorization": f"Bearer {key or api_key()}", "Content-Type": "application/json",
         "User-Agent": USER_AGENT})  # Cloudflare in front of Soniox answers Python's default agent with 403 (error 1010)
@@ -149,25 +173,28 @@ def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SP
 def seconds(path: Path) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                        capture_output=True, text=True, check=True)
-    return round(float(r.stdout.strip()), 1)
+    return round(float(r.stdout.strip()), 2)
 
 
-def synthesize(lines: list[str], out: Path, voice: str = VOICE, speed: float = SPEED) -> float:
+def synthesize(segs: list[Segment], out: Path, voice: str = VOICE, speed: float = SPEED) -> tuple[float, list]:
+    """Read each segment, join with its pause, encode once; return (seconds, cues)."""
     key = api_key()
-    parts = chunks(lines)
     with ThreadPoolExecutor(WORKERS) as ex:
-        audio = list(ex.map(lambda t: tts(t, voice, key, speed), parts))
+        audio = list(ex.map(lambda seg: tts(seg.spoken, voice, key, speed), segs))
+    pcm, cues, samples = bytearray(), [], 0
+    for seg, a in zip(segs, audio):
+        if seg.raw:
+            cues.append([round(samples / RATE, 2), seg.raw])
+        a = a[: len(a) // 2 * 2]
+        gap = int(seg.pause * RATE) * 2
+        pcm += a + bytes(gap)
+        samples += (len(a) + gap) // 2
     with tempfile.TemporaryDirectory() as tmp:
-        files = []
-        for i, a in enumerate(audio):
-            f = Path(tmp) / f"{i:03}.mp3"
-            f.write_bytes(a)
-            files.append(f)
-        listing = Path(tmp) / "list.txt"
-        listing.write_text("".join(f"file '{f}'\n" for f in files))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
-                        "-c:a", "libmp3lame", "-b:a", "128k", "-ar", "44100", str(out)], check=True)
-    return seconds(out)
+        raw = Path(tmp) / "all.pcm"
+        raw.write_bytes(pcm)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", str(raw),
+                        "-c:a", "libmp3lame", "-b:a", "64k", str(out)], check=True)
+    return round(samples / RATE, 2), cues
 
 
 def load_manifest(root: Path) -> dict[str, dict]:
@@ -175,25 +202,26 @@ def load_manifest(root: Path) -> dict[str, dict]:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def pages(root: Path) -> dict[str, list[str]]:
-    """Every page that gets a reading, as its spoken lines."""
-    from digest.site import load_post  # site imports this module for the manifest
+def pages(root: Path) -> dict[str, list[Segment]]:
+    """Every page that gets a reading, as segments in reading order. The HTML is rendered the way the
+    site renders it, so each segment's `raw` is text the page really shows."""
+    from digest.site import load_post, safe_md, safe_md_inline  # site imports this module for the manifest
     from digest.summaries import load_summaries
 
-    out: dict[str, list[str]] = {}
+    out: dict[str, list[Segment]] = {}
     for path in sorted((root / "content/posts").glob("*.md")):
         p = load_post(path)
-        out[f"post/{p.slug}"] = [speakable(p.title)] + ([speakable(p.summary)] if p.summary else []) + html_speech(p.html)
+        out[f"post/{p.slug}"] = html_segments(f"<h1>{escape(p.title)}</h1>"
+                                              + (f"<p>{escape(p.summary)}</p>" if p.summary else "") + p.html)
     for sm in load_summaries(root / "data").values():
         host = re.sub(r"^www\.", "", sm.url.split("/")[2]) if "//" in sm.url else ""
+        intro = (f"{host} の記事と、その元になった{KIND_LABEL.get(sm.origin['kind'], '情報源')}を、このブログが読んで要約しました"
+                 if sm.origin else f"{host} の記事を、このブログが読んで要約しました")
         out[f"pick/{sm.id}"] = (
-            [speakable(sm.title), speakable(
-                f"{host} の記事と、その元になった{KIND_LABEL.get(sm.origin['kind'], '情報源')}を、このブログが読んで要約しました"
-                if sm.origin else f"{host} の記事を、このブログが読んで要約しました")]
-            + [speakable(l) for l in sm.summary.split("\n") if l.strip()]
-            + ["要点です。"] + [speakable(p) for p in sm.points]
-            + [speakable(sm.why_you)]
-            + ([speakable(l) for l in sm.discussion.split("\n") if l.strip()] if sm.discussion else []))
+            html_segments(f"<h1>{escape(sm.title)}</h1>") + [said_only(intro)] + html_segments(safe_md(sm.summary))
+            + [said_only("要点です")] + html_segments("".join(f"<li>{safe_md_inline(x)}</li>" for x in sm.points))
+            + html_segments(f"<p>{safe_md_inline(sm.why_you)}</p>")
+            + (html_segments(safe_md(sm.discussion)) if sm.discussion else []))
     return out
 
 
@@ -211,22 +239,23 @@ def run(root: Path, only: list[str] | None = None, voice: str = VOICE, force: bo
     media = root / MEDIA
     media.mkdir(parents=True, exist_ok=True)
     failed = 0
-    for key, lines in pages(root).items():
+    for key, segs in pages(root).items():
         if only and key not in only:
             continue
-        sha = hashlib.sha1(json.dumps([voice, MODEL, speed, lines], ensure_ascii=False).encode()).hexdigest()
+        sha = hashlib.sha1(json.dumps([FORMAT, voice, MODEL, speed, [list(vars(x).values()) for x in segs]],
+                                      ensure_ascii=False).encode()).hexdigest()
         if not force and manifest.get(key, {}).get("sha") == sha:
             continue
         name = f"narr-{key.replace('/', '-')}-{sha[:8]}.mp3"
         try:
-            secs = synthesize(lines, media / name, voice, speed)
+            secs, cues = synthesize(segs, media / name, voice, speed)
             if publish:
                 upload(media / name)
         except Exception as e:  # one page failing must not lose the others
             log.error("%s: %s", key, e)
             failed += 1
             continue
-        manifest[key] = {"file": name, "seconds": secs, "voice": voice, "speed": speed, "sha": sha}
-        log.info("%s: %s (%.0f s, %d chars)", key, name, secs, sum(map(len, lines)))
+        manifest[key] = {"file": name, "seconds": secs, "voice": voice, "speed": speed, "sha": sha, "cues": cues}
+        log.info("%s: %s (%.0f s, %d sentences)", key, name, secs, len(segs))
         (root / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 1 if failed else 0

@@ -32,17 +32,23 @@ def path(root: Path, key: str) -> Path:
 
 def sources(root: Path) -> dict[str, tuple[str, str]]:
     """page key -> (title, text the slide is drawn from)."""
-    from digest import narrate
+    from digest.narrate import speakable
+    from digest.origins import KIND_LABEL
     from digest.site import load_post
+    from digest.summaries import load_summaries
 
     out: dict[str, tuple[str, str]] = {}
     for p in sorted((root / "content/posts").glob("*.md")):
         post = load_post(p)
         body = FIGURE.sub("", p.read_text(encoding="utf-8").split("+++", 2)[2])
         out[f"post/{post.slug}"] = (post.title, f"{post.summary}\n\n{body}".strip())
-    for key, lines in narrate.pages(root).items():
-        if key.startswith("pick/"):
-            out[key] = (lines[0].rstrip("。"), "\n".join(lines[1:]))
+    for sm in load_summaries(root / "data").values():
+        host = sm.url.split("/")[2].removeprefix("www.") if "//" in sm.url else ""
+        intro = (f"{host} の記事と、その元になった{KIND_LABEL.get(sm.origin['kind'], '情報源')}を、このブログが読んで要約しました"
+                 if sm.origin else f"{host} の記事を、このブログが読んで要約しました")
+        lines = ([intro] + [l for l in sm.summary.split("\n") if l.strip()] + ["要点です"] + sm.points + [sm.why_you]
+                 + ([l for l in sm.discussion.split("\n") if l.strip()] if sm.discussion else []))
+        out[f"pick/{sm.id}"] = (speakable(sm.title).rstrip("。"), "\n".join(map(speakable, lines)))
     return out
 
 

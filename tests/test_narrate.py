@@ -6,28 +6,39 @@ from digest.site import Site
 from test_site import POST
 
 
-def test_speech_keeps_prose_and_skips_code_figures_and_tables():
+def test_segments_keep_the_page_text_and_say_it_readably():
+    from digest.narrate import PAUSE_BLOCK, PAUSE_SENTENCE, Segment, html_segments
     html = ('<h2>何を試したか</h2><p>PC（1280×800）で 1.8× 遅い。詳しくは https://example.com/a を参照。</p>'
             '<pre><code>go build ./...</code></pre><figure><img alt="図"><figcaption>図 1</figcaption></figure>'
-            '<table><tr><td>1</td></tr></table><ul><li>一つ目</li><li>二つ目。</li></ul>')
-    assert narrate.html_speech(html) == [
-        "何を試したか。", "PC（1280かける800）で 1.8倍 遅い。詳しくは を参照。", "一つ目。", "二つ目。"]
-
-
-def test_chunks_stay_under_the_limit_without_splitting_sentences():
-    lines = ["あ" * 90 + "。", "い" * 90 + "。", "う" * 90 + "。"]
-    assert narrate.chunks(lines, limit=200) == ["あ" * 90 + "。" + "い" * 90 + "。", "う" * 90 + "。"]
+            '<table><tr><td>1</td></tr></table><ul><li>一つ目</li></ul>')
+    assert html_segments(html) == [
+        Segment("何を試したか。", "何を試したか", PAUSE_BLOCK),
+        Segment("PC（1280かける800）で 1.8倍 遅い。", "PC（1280×800）で 1.8× 遅い。", PAUSE_SENTENCE),
+        Segment("詳しくは を参照。", "詳しくは https://example.com/a を参照。", PAUSE_BLOCK),
+        Segment("一つ目。", "一つ目", PAUSE_BLOCK)]
 
 
 def test_a_run_on_sentence_is_cut_at_a_comma():
-    out = narrate.chunks(["あ" * 150 + "、" + "い" * 100 + "。"], limit=200)
-    assert out == ["あ" * 150 + "、", "い" * 100 + "。"]
-    assert all(len(c) <= 200 for c in out)
+    from digest.narrate import MAX_SENTENCE, sentences
+    long = "あ" * 200 + "、" + "い" * 150 + "。"
+    assert sentences(long) == ["あ" * 200 + "、", "い" * 150 + "。"]
+    assert all(len(x) <= MAX_SENTENCE for x in sentences(long))
+
+
+def test_cues_are_exact_sample_offsets(tmp_path, monkeypatch):
+    from digest import narrate
+    from digest.narrate import RATE, Segment
+    monkeypatch.setattr(narrate, "api_key", lambda: "k")
+    monkeypatch.setattr(narrate, "tts", lambda text, voice, key, speed: bytes(2 * RATE))  # one second each
+    segs = [Segment("一。", "一", 0.5), Segment("読むだけ。", None, 0.25), Segment("三。", "三", 0.8)]
+    secs, cues = narrate.synthesize(segs, tmp_path / "x.mp3")
+    assert cues == [[0.0, "一"], [2.75, "三"]] and secs == 4.55
 
 
 def write_manifest(root: Path) -> None:
     (root / "data").mkdir(parents=True, exist_ok=True)
-    entry = {"file": "narr-post-2026-12-14-video-abcd1234.mp3", "seconds": 312.4, "voice": "Kenji", "sha": "x"}
+    entry = {"file": "narr-post-2026-12-14-video-abcd1234.mp3", "seconds": 312.4, "voice": "Kenji", "sha": "x",
+             "cues": [[0.0, "見出し"], [1.5, "本文</script>に続く"]]}
     (root / narrate.MANIFEST).write_text(json.dumps({"post/2026-12-14-video": entry}), encoding="utf-8")
 
 
@@ -44,6 +55,9 @@ def test_post_page_gets_a_player_served_from_the_release(tmp_path):
     assert f'<audio controls preload="none" src="{rel}/narr-post-2026-12-14-video-abcd1234.mp3">' in html
     assert "約 5 分" in html and "Kenji" in html
     assert '<button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>' in html
+    assert 'data-rate="3"' in html and "文字を追う" in html
+    cues = html.split('<script type="application/json" class="listen-cues">')[1].split("</script>")[0]
+    assert json.loads(cues) == [[0.0, "見出し"], [1.5, "本文</script>に続く"]]  # the cue cannot end the script early
     assert not (out / "media/narr-post-2026-12-14-video-abcd1234.mp3").exists()
 
 
@@ -70,9 +84,11 @@ def test_pick_summaries_are_read_aloud(tmp_path):
           "why_you": "理由。", "discussion": None, "diagram_svg": None, "diagram_caption": None,
           "model": "m", "prompt_version": "v"}
     (tmp_path / "data/summaries/abc123def456.json").write_text(json.dumps(sm, ensure_ascii=False), encoding="utf-8")
-    assert narrate.pages(tmp_path)["pick/abc123def456"] == [
+    segs = narrate.pages(tmp_path)["pick/abc123def456"]
+    assert [x.spoken for x in segs] == [
         "記事。", "example.com の記事を、このブログが読んで要約しました。", "一段落目。", "二段落目。",
         "要点です。", "要点1。", "要点2。", "理由。"]
+    assert [x.raw for x in segs] == ["記事", None, "一段落目。", "二段落目。", None, "要点1", "要点2", "理由。"]
 
 
 def test_post_top_has_the_slide_and_every_diagram(tmp_path):
