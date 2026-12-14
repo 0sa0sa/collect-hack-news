@@ -1,0 +1,25 @@
+{
+ "id": "582f45b11fa0",
+ "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+ "title": "Installing PWA just became way easier",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50871407",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:29:47Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Microsoft Edgeのチームが、Chromiumの開発コミュニティと一緒に「Web Install API」を発表した。PWA（Webサイトをアプリのように端末へインストールして使える仕組み）はこれまでも使えたが、インストール用のアイコンがブラウザのどこにあるのか分かりにくかった。インストールできること自体に気づかない人も多い。開発者の側も、インストールをいつどう案内するかをほとんど決められなかった。新しいAPIを使うと、Webアプリは自分の画面の好きな場所にインストールボタンを置ける。ボタンが押された後はブラウザが見慣れた手順で処理するので、サイトが勝手にアプリを入れることはできないと説明している。\n\nもう一つの特徴は、自分のアプリだけでなく他のサイトのアプリも入れられる点だ。アプリを集めたストアのようなサイトから、ページを離れずに直接インストールできる。入れたアプリにはスタートメニューやタスクバーのアイコンと専用の窓が付く。ただし裏で動かしているのはEdgeで、組織の管理ポリシーもそのまま効く。\n\n開発者が使える方法は2つある。HTMLの `<install>` 要素は、ブラウザが用意するボタンを置くだけで済む。マニフェスト（アプリ名やアイコンを書いたファイル）を指定すれば、他のアプリも入れられる。`navigator.install()` は見た目を自由に作れる代わりに、ユーザーの許可が必要になる。どちらもEdgeとChromeのバージョン158以降で、Windows・macOS・Linux・ChromeOSで最初から使える。",
+ "points": [
+  "Webアプリが自分の画面にインストールボタンを置けるWeb Install APIが登場した",
+  "ストアのようなサイトから、他のWebアプリをページ内で直接インストールできる",
+  "HTMLの<install>要素なら、ブラウザが用意するボタンを置くだけで使える",
+  "navigator.install()は独自のUIを作れるが、ユーザーの許可が必要になる",
+  "EdgeとChromeの158以降で、主要なデスクトップOSに最初から入っている"
+ ],
+ "why_you": "インストールの入口をページのUIに組み込める新しいHTML要素とJavaScript APIの話で、フロントエンドでボタンの置き方や見た目をどう設計するかに直接関わる。",
+ "discussion": "PWAの弱点が一つ減ると歓迎する声が多い。社内のアプリカタログでもう使っているという報告もあった。一方で、通知や位置情報のように許可を求めるポップアップがまた増える、サイトに案内を任せると詐欺に悪用される、と心配する人もいる。いちばん大きな論点はApple（WebKit）が標準化の議論を閉じたことで、iOSで使えない限り広がらないという意見が目立つ。その背景にはアプリストアの収益があるという見方も出ている。Mozillaはまだ立場を示していない。また、記事で例に使われたURLが実在するオープンソースのアプリにつながっていて、そのアプリは紹介された機能を実装していない、という指摘もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"90\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">Web Install API の流れ</text><rect x=\"60\" y=\"160\" width=\"300\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"222\" font-size=\"30\" fill=\"#17211b\">自分のアプリ</text><text x=\"210\" y=\"266\" font-size=\"28\" fill=\"#5d6962\">自分を入れる</text><rect x=\"60\" y=\"340\" width=\"300\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"402\" font-size=\"30\" fill=\"#17211b\">ストアサイト</text><text x=\"210\" y=\"446\" font-size=\"28\" fill=\"#5d6962\">他アプリを入れる</text><rect x=\"440\" y=\"160\" width=\"340\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"222\" font-size=\"30\" fill=\"#17211b\">&lt;install&gt; 要素</text><text x=\"610\" y=\"266\" font-size=\"28\" fill=\"#5d6962\">ボタンを置くだけ</text><rect x=\"440\" y=\"340\" width=\"340\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"402\" font-size=\"28\" fill=\"#17211b\">navigator.install</text><text x=\"610\" y=\"446\" font-size=\"28\" fill=\"#c4501a\">独自UI・要許可</text><rect x=\"860\" y=\"160\" width=\"300\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1010\" y=\"222\" font-size=\"30\" fill=\"#17211b\">ブラウザが</text><text x=\"1010\" y=\"266\" font-size=\"30\" fill=\"#17211b\">確認画面を表示</text><rect x=\"860\" y=\"360\" width=\"300\" height=\"140\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1010\" y=\"422\" font-size=\"30\" fill=\"#ffffff\">独立した窓と</text><text x=\"1010\" y=\"466\" font-size=\"30\" fill=\"#ffffff\">アイコンで起動</text><line x1=\"362\" y1=\"230\" x2=\"436\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"362\" y1=\"410\" x2=\"436\" y2=\"410\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"782\" y1=\"230\" x2=\"856\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"782\" y1=\"400\" x2=\"856\" y2=\"262\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"1010\" y1=\"302\" x2=\"1010\" y2=\"356\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"590\" font-size=\"28\" fill=\"#5d6962\">どちらの方法でも、最後はブラウザが手順を引き継ぐ</text></g></svg>",
+ "diagram_caption": "2つの方法でブラウザに渡し、独立したアプリとしてインストールする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

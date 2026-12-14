@@ -1,0 +1,25 @@
+{
+ "id": "2a1fdf1eebcc",
+ "url": "https://tldrtls.com/",
+ "title": "TldrTLS: TLS in Plain English",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50810823",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:33:35Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "「TldrTLS」は、Webサイトを運営する人向けに、TLS（HTTPS の通信を暗号化し、接続先が本物かを確かめる仕組み）の設定で何をすべきかを平易な英語でまとめたサイトです。項目は緊急度で「すぐやる」「今四半期」「計画を立てる」「まだ待つ」に分かれています。それぞれに短い説明と具体的な対処が付いています。\n\n「すぐやる」には、eMudhra の emSign ルート証明書に依存する証明書の差し替え、HSTS（ブラウザに次回から必ず HTTPS で接続させる指示）の送信、TLS 1.0/1.1 の無効化などが並びます。ハイブリッド鍵交換（従来の方式と量子コンピューターに強い方式を組み合わせて鍵を共有するやり方）の有効化もここに入っています。Anthropic と OpenAI がそれぞれ、インターネットの暗号の弱点を見つけたと報告したことにも触れています。中期の大きな締め切りは 2027 年 3 月 15 日です。この日から Chrome は P-256 の CA 鍵で署名された証明書を拒否し、証明書の最長有効期間も 100 日に縮むとされています。そのため、更新の自動化と P-384 鍵への切り替えを勧めています。\n\nほかにも、AWS・Google Cloud・Azure それぞれの既定設定の落とし穴、サーバーごとの設定例、OpenSSL 3.5 以降などの確認ツールを紹介しています。TLS の仕組みを解説するサイトというより、運用者向けの実践的なチェックリストに近いと思われます。",
+ "points": [
+  "TLS 設定の課題を「すぐやる」から「まだ待つ」まで緊急度別に整理している",
+  "emSign ルートに依存する証明書は期限前でも失効しうるので、差し替えを促している",
+  "2027年3月15日から Chrome が P-256 の CA 鍵による証明書を拒否する予定",
+  "同じ日に証明書の最長有効期間が100日になるため、更新の自動化を勧めている",
+  "主要クラウドの既定 TLS 設定の注意点と、確認ツールも案内している"
+ ],
+ "why_you": "セキュリティとネットワークに関心のある読者にとって、HTTPS を守る TLS の運用で近く迫る期限と対処を一覧できる実用的な資料です。",
+ "discussion": "渡されたコメントは 1 件だけです。そのコメントは、タイトルの「TLS in Plain English」から TLS の仕組みをかみ砕いて説明するサイトを想像していたと述べています。そのうえで、実際の中身は SSL Labs（外部からサーバーの TLS 設定を採点するサービス）のようなチェックリストで、自動チェックの機能はなく、利用者側への助言も混ざっていると指摘しています。期待とのずれを指摘する声ですが、ほかの反応が分からないため、議論全体の傾向は本文からは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">TLS の対応を緊急度で仕分ける</text><rect x=\"80\" y=\"130\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#c4501a\"/><text x=\"210\" y=\"191\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">すぐやる</text><rect x=\"370\" y=\"130\" width=\"750\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"400\" y=\"191\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">HSTS・ハイブリッド鍵交換</text><rect x=\"80\" y=\"260\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"210\" y=\"321\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">今四半期</text><rect x=\"370\" y=\"260\" width=\"750\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"400\" y=\"321\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">P-256鍵の置換・更新自動化</text><text x=\"1095\" y=\"321\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">期限 2027/3/15</text><rect x=\"80\" y=\"390\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#5d6962\"/><text x=\"210\" y=\"451\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">計画を立てる</text><rect x=\"370\" y=\"390\" width=\"750\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"400\" y=\"451\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">暗号の利用箇所を棚卸し・ECH</text><rect x=\"80\" y=\"520\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"581\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\">まだ待つ</text><rect x=\"370\" y=\"520\" width=\"750\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"400\" y=\"581\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">ブラウザ・発行者の対応待ち</text></svg>",
+ "diagram_caption": "サイトの4段階の緊急度と主な対応の例",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

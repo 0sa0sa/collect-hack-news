@@ -1,0 +1,25 @@
+{
+ "id": "0da6440a8242",
+ "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+ "title": "AI is writing the equivalent of the public internet every 15 days",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50879862",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:28:11Z",
+ "status": "ok",
+ "reading_minutes": 24,
+ "summary": "SID AI の研究チームが、LLM（大規模言語モデル）が生成した出力トークン（モデルが文章を扱う単位。入力やキャッシュ分を除いた生成分）の量と、人間がこれまでにデジタルで書いた文章の総量を比べた推計です。2026年に世界で処理されるトークンは約200〜230Q（Qは千兆）で、そのうち出力は約6.5%、約15Qと見積もっています。推計には3つの方法を使いました。売上と平均単価からの逆算、主要10社の公表値の合算、第三者推計の検証です。結果はおおむね一致したとしています。\n\n人間側は、検索エンジンで見つかる公開ウェブが約0.6Q、メール・メッセージ・業務文書などの非公開の文章が約8.1Qで、合わせて約8.7Qと推定しています。この計算では、2026年のLLM出力だけで公開ウェブ分を2月初めに、非公開分を夏の終わりごろに上回ります。公開ウェブと同じ量を約15日ごとに生成したことになります。最大の不確実要素は中国です。政府の公表値では世界の約3分の2を占めます。筆者は、輸出規制のもとでも技術的にはあり得る量だと判断しています。\n\nもう1つの論点として、LLMの出力が急増する一方で、公開ウェブの伸び率は過去10年で最も低くなっていると指摘しています。LLMが人間の書く文章に取って代わり始めた可能性を示すものです。ただし、推計は多くの前提を重ねたもので、元になった推定値の幅も大きいことを筆者自身が認めています。",
+ "points": [
+  "2026年のLLM出力トークンは約15Qで、人間のデジタル文章の総量（約8.7Q）の約1.7倍と推計。",
+  "公開ウェブ（約0.6Q）と同じ量を、LLMは2026年に約15日ごとに生成した計算になる。",
+  "推計は売上からの逆算、各社公表値の合算、第三者推計の検証の3方法で突き合わせている。",
+  "中国の公表値が世界の約3分の2を占め最大の不確実要素だが、技術的には可能と判断している。",
+  "LLM出力が急増する一方で公開ウェブの伸び率は下がっており、置き換えの可能性を示唆している。"
+ ],
+ "why_you": "AIエージェントの推論やツール呼び出しがどれほど大量のトークンを生んでいるかを数字でつかめます。生成した出力を保存して再利用することの意味を、LLM開発の視点から考える材料にもなります。",
+ "discussion": "多くのコメントは、何を測っているのかに疑問を向けています。出力の大半は推論の過程やツール呼び出しで、人が読む文章ではないため、監視カメラの録画量を映画と比べるようなものだという指摘があります。あるコメントは、自社のデータでは利用者に見える出力は約2%だったと述べています。ほかに、冗長さや重複が多く情報としては増えていないという批判や、根拠の一部である集計サイトは信頼性が低いという批判もあります。逆に、非公開のエージェント群まで数えればむしろ過小評価だという声もあります。全体としては、AI生成文があふれてウェブの質が落ちることへの懸念が目立ちます。課税で抑えるべきだという意見がある一方、今のネットが終わることを歓迎する声もあり、評価は分かれています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"80\" y=\"95\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">2026年のLLM出力と人間の文章量</text><text x=\"80\" y=\"190\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">LLMの出力（2026年分）</text><rect x=\"80\" y=\"210\" width=\"900\" height=\"90\" fill=\"#2f6b12\"/><text x=\"1000\" y=\"268\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">約15Q</text><text x=\"80\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">人間のデジタル文章（累計）</text><rect x=\"80\" y=\"405\" width=\"36\" height=\"90\" fill=\"#5d6962\"/><rect x=\"116\" y=\"405\" width=\"486\" height=\"90\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"625\" y=\"463\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#5d6962\">約8.7Q</text><rect x=\"80\" y=\"540\" width=\"30\" height=\"30\" fill=\"#5d6962\"/><text x=\"122\" y=\"566\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">公開ウェブ 約0.6Q</text><rect x=\"470\" y=\"540\" width=\"30\" height=\"30\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"512\" y=\"566\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">非公開の文章 約8.1Q</text><text x=\"80\" y=\"635\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">公開ウェブ相当を約15日ごとに生成</text></svg>",
+ "diagram_caption": "2026年のLLM出力量と人間の文章総量の比較（Qは千兆トークン）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "8222d6de4725",
+ "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+ "title": "Opus and Sonnet keep breaking written rules in skills",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50872677",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:28:57Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "記事の主張は、Opus や Sonnet のようなフロンティアモデル（各社で最も高性能なモデル）でコーディングエージェントを動かすなら、Superpowers などのスキル（エージェントに作業手順を教える指示文のまとまり）は外し、結果を確かめるチェックだけを残すべき、というものだ。根拠の一つは別の人物による比較実験である。実際の課題 42 件を 3 つのモデルに、プラグインあり・なしの両方で解かせた。最も強いモデルは解決率が 65.5% から 54.8% に下がり、1 件あたり費用の中央値は約 3 倍に増えた。改善したのは最も弱いモデルだけだった。\n\n筆者自身の記録も同じ傾向を示している。筆者は自作のスキル群とシェルスクリプトで開発を回している。10 月 26 日から 12 月 13 日までに、スキルに書かれたルールを破ったためにブロックされたツール呼び出しは 3,787 回あった。たとえば、読み取り専用のはずのレビュー役がコードを編集しようとした例がある。一方、出荷ゲートはテストの成否、レビューファイルの有無、重大な指摘がゼロか、画面がモックアップと一致するかを終了コード（プログラムが成否を返す数値）で判定する。このゲートは 869 回の実行を人の承認なしで出荷可とした。\n\nただし筆者は限界も認めている。小さいモデルではスキルを残したほうがよいこと。比較実験は課題を 1 件ずつ直す狭い評価で、機能を本番に出す作業とは違うこと。自分の仕組みで同じベンチマークをまだ試していないこと。",
+ "points": [
+  "強いモデルでは Superpowers を入れると解決率が下がり、費用と時間が増えた",
+  "3 モデルのうち最も弱いモデルだけは、スキルを入れると解決率が上がった",
+  "筆者の環境では、スキルに書いたルールの違反が 7 週間で 3,787 回ブロックされた",
+  "終了コードで判定する出荷ゲートは、869 回の実行を人の承認なしで通した",
+  "比較は 1 件ずつの課題修正に限られ、筆者は自分の仕組みでは未検証だ"
+ ],
+ "why_you": "AI エージェントを使った開発で、ルールを指示文で伝えるか、機械的な検査で強制するかという設計判断に直接関わる話題です。",
+ "discussion": "多くのコメントは記事に同意している。プロンプトやスキルは「提案」にすぎず、本当に守らせたいなら権限設定や決定的な検査（毎回同じ結果になる機械的なチェック）で強制すべきだ、という意見が中心だ。細かく指示しすぎると質が落ちる、モデルは事前学習で開発手法をすでに知っている、という声もある。Anthropic のモデルは特にルールを無視しやすいという体験談や、謝るだけで同じ違反を繰り返す様子を皮肉るコメントも見られた。反対意見としては、ベンチマークは短く独立した課題であり、全体の文脈を踏まえる実際の開発では仕様駆動の道具が役立つ、という反論があった。ほかに、ハーネス（モデルを動かす周辺の仕組み）をそろえないとモデル比較は意味がないという指摘や、小さなモデルを監視役にする案も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"85\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ルールは書くより検査で守らせる</text><rect x=\"80\" y=\"140\" width=\"480\" height=\"460\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"320\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">スキルの文章</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">書いたルールに頼る</text><line x1=\"320\" y1=\"290\" x2=\"320\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><rect x=\"120\" y=\"410\" width=\"400\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"320\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">違反のブロック</text><text x=\"320\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">7週間で3,787回</text><rect x=\"640\" y=\"140\" width=\"480\" height=\"460\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">スクリプトの検査</text><text x=\"880\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">終了コードで判定</text><line x1=\"880\" y1=\"290\" x2=\"880\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><rect x=\"680\" y=\"410\" width=\"400\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"880\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">人手なしで出荷可</text><text x=\"880\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">869回</text></svg>",
+ "diagram_caption": "書いたルールは破られ、機械的な検査は機能した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}
