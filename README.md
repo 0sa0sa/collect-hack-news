@@ -118,3 +118,12 @@ Before/After は `figure.compare` で書くと、2 枚を重ねて境界線を�
 - User-Agent は汎用の `tech-digest-bot/0.1`。個人のメールや名前を入れない。
 - `private/`、`.env`、`*.zip` は `.gitignore` 済み。公開前チェック（`build` 時）は `content/posts`・`content/scripts`・`config`・`sandbox/out` を走査します。録画や下書きなど個人情報を含みうるものは `private/` に置き、公開前に必ず確認する。
 - 実験ノートや動画に、氏名・メール・社内情報・画面に映った通知などが含まれていないか、コミット前に確認する。
+
+## 動画の置き場所（GitHub Releases）
+
+動画（`content/media/*.mp4`）は git に入れず、GitHub Release `media` のアセットとして置きます。記事からは今までどおり `../../media/x.mp4` や front matter の `video = "x.mp4"` で参照します。CI はビルド時に `VIDEO_BASE_URL` を設定し、これらをリリースの URL に書き換えます。ローカルでは書き換えないので、手元の mp4 でプレビューできます。
+
+```sh
+uv run digest media publish   # content/media/*.mp4 をリリース media へアップロード（同名は置き換え）し、check も実行
+uv run digest media check     # 記事が参照する mp4 がすべてリリースにあるか確認（CI でも実行）
+```

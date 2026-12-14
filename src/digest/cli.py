@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
-from digest import embed, script, term, video
+from digest import embed, media, script, term, video
 from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
@@ -68,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
                         "render: content/media/<slug>-<kind>.mp4; embed: figures + front matter into the post")
     v.add_argument("slug")
     v.add_argument("--kind", choices=["explainer", "demo", "all"], default="all")
+    m = sub.add_parser("media", help="videos are GitHub release assets (tag media), not git files")
+    m.add_argument("step", choices=["publish", "check"], help="publish: upload content/media/*.mp4; check: every mp4 a post uses is in the release")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     root = args.root.resolve()
@@ -75,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
         return collect(root)
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
+    if args.cmd == "media":
+        return media.publish(root) if args.step == "publish" else media.check(root)
     if args.cmd == "video":
         return video_cmd(root, args.step, args.slug, args.kind)
     return build(root, args.out or root / "_site")

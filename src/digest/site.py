@@ -174,11 +174,15 @@ document.querySelectorAll('figure.compare').forEach((fig,n)=>{
 })();"""
 
 
+VIDEO_REF = re.compile(r'(?:\.\./)*media/([\w.-]+\.mp4)')
+
+
 class Site:
-    def __init__(self, root: Path, out: Path, topics: list[Topic], base: str, site_url: str):
+    def __init__(self, root: Path, out: Path, topics: list[Topic], base: str, site_url: str, video_base: str = ""):
         self.root, self.out, self.topics = root, out, topics
         self.base = norm_base(base)
         self.site_url = site_url.rstrip("/")
+        self.video_base = video_base.rstrip("/")
 
     def u(self, path: str = "") -> str:
         return self.base + path.lstrip("/")
@@ -240,7 +244,15 @@ class Site:
             self.item_html(n, s, top) for n, s in enumerate(scored, 1)) + "</ol>"
 
     def media_u(self, name: str) -> str:
+        if self.video_base and name.endswith(".mp4"):
+            return f"{self.video_base}/{name}"
         return self.u("media/" + name)
+
+    def videos(self, html: str) -> str:
+        """Point mp4 references at the release that hosts them; posts write them as ../../media/x.mp4."""
+        if not self.video_base:
+            return html
+        return VIDEO_REF.sub(lambda m: f"{self.video_base}/{m.group(1)}", html)
 
     def card_html(self, p: Post) -> str:
         if p.poster:
@@ -280,7 +292,7 @@ class Site:
             f"<h1>{escape(p.title)}</h1>"
             + (f'<p class="lede">{escape(p.summary)}</p>' if p.summary else "")
             + (f'<ul class="topics">{tags}</ul>' if tags else "")
-            + f"</header>{video}<div class=\"post-body\">{p.html}</div></article>"
+            + f"</header>{video}<div class=\"post-body\">{self.videos(p.html)}</div></article>"
         )
 
     def build(self) -> None:
@@ -342,7 +354,7 @@ class Site:
 
         media = self.root / "content/media"
         if media.is_dir():
-            shutil.copytree(media, self.out / "media")
+            shutil.copytree(media, self.out / "media", ignore=shutil.ignore_patterns("*.mp4") if self.video_base else None)
         (self.out / ".nojekyll").touch()
 
     def feed(self, days: list[str], ranked: dict, posts: list[Post]) -> str:
@@ -353,7 +365,7 @@ class Site:
                 for s in ranked[d][:PICKS_N])
             entries.append((f"{d}T23:59:59Z", f"{d} のダイジェスト", f"daily/{d}/", f"<ol>{top}</ol>"))
         for p in posts:
-            entries.append((f"{p.date}T00:00:00Z", p.title, f"posts/{p.slug}/", p.html))
+            entries.append((f"{p.date}T00:00:00Z", p.title, f"posts/{p.slug}/", self.videos(p.html)))
         entries.sort(reverse=True)
         updated = entries[0][0] if entries else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         xml = "".join(
@@ -370,4 +382,5 @@ class Site:
 
 
 def build_site(root: Path, out: Path, topics: list[Topic]) -> None:
-    Site(root, out, topics, os.environ.get("BASE_URL", "/"), os.environ.get("SITE_URL", "")).build()
+    Site(root, out, topics, os.environ.get("BASE_URL", "/"), os.environ.get("SITE_URL", ""),
+         os.environ.get("VIDEO_BASE_URL", "")).build()

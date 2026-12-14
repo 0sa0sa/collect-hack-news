@@ -110,3 +110,21 @@ def test_script_only_on_pages_with_compare(tmp_path):
     out = tmp_path / "_site"
     for page in ("posts/2026-12-14-plain/index.html", "index.html", "archive/index.html"):
         assert "<script>" not in (out / page).read_text(encoding="utf-8")
+
+
+def test_videos_come_from_the_release_when_configured(tmp_path):
+    rel = "https://github.com/o/r/releases/download/media"
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "content/media").mkdir(parents=True)
+    for name in ("explainer.mp4", "explainer.jpg"):
+        (tmp_path / "content/media" / name).write_bytes(b"x")
+    body = POST + '\n<video controls src="../../media/demo.mp4"></video>\n'
+    (tmp_path / "content/posts/2026-12-14-video.md").write_text(body, encoding="utf-8")
+    out = tmp_path / "_site"
+    Site(tmp_path, out, [], "/r/", "https://o.github.io", rel).build()
+    html = (out / "posts/2026-12-14-video/index.html").read_text(encoding="utf-8")
+    assert f'src="{rel}/explainer.mp4"' in html
+    assert f'src="{rel}/demo.mp4"' in html
+    assert 'poster="/r/media/explainer.jpg"' in html
+    assert not (out / "media/explainer.mp4").exists()
+    assert (out / "media/explainer.jpg").exists()

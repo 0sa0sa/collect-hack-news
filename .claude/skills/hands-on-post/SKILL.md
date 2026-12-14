@@ -72,4 +72,4 @@ The explainer opens with newcomer-context diagrams (prompt v2). Read the scripts
 
 ## 7. Commit
 
-Small ordered commits, staging only your own paths (`git add <paths>`, never `-A`): experiment → media → post/scripts. Messages `type(scope): subject`, ending with the Co-Authored-By line the session asks for. Push only when asked; CI (`.github/workflows/digest.yml`) builds and deploys on push to main.
+Small ordered commits, staging only your own paths (`git add <paths>`, never `-A`): experiment → media → post/scripts. Messages `type(scope): subject`, ending with the Co-Authored-By line the session asks for. Videos are not committed (`content/media/*.mp4` is gitignored): run `uv run digest media publish` to upload them to the `media` GitHub release before pushing. CI runs `digest media check` and refuses to deploy a post whose video is missing from the release. Push only when asked; CI (`.github/workflows/digest.yml`) builds and deploys on push to main.
