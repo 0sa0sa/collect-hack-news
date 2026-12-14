@@ -61,7 +61,11 @@ section:first-of-type>h2{margin-top:1.5rem}
 .items.compact .item{padding:.7rem 0}
 .items.compact .title{font-size:.9375rem;font-weight:500}
 .items.compact .rank{font-size:.9375rem}
-.items.compact .topics,.items.compact .fit{display:none}
+.items.compact .topics,.items.compact .fit,.items.compact .excerpt{display:none}
+.excerpt{margin:.35rem 0 0;font-size:.875rem;line-height:1.75;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.excerpt-tag{font-size:.6875rem;font-weight:700;color:var(--zunda-deep);background:var(--wash);border-radius:.25rem;
+  padding:.1rem .4rem;margin-right:.5rem;vertical-align:.08em}
 .more{margin:1rem 0 0;font-size:.9375rem}
 @media (min-width:40rem){
   .item{grid-template-columns:2.25rem minmax(0,1fr) 7.5rem;column-gap:1rem}
@@ -208,3 +212,20 @@ figure.compare{min-width:0}
 .compare-stage.is-sbs .compare-layer-after{grid-area:1/2;clip-path:none}
 @media (max-width:40rem){.compare-stage.is-sbs{grid-template-columns:minmax(0,1fr)}.compare-stage.is-sbs .compare-layer-after{grid-area:2/1}}
 .compare-stage.is-sbs .compare-layer{position:relative}
+
+/* pick summaries: the source stays one tap away and the automated origin is always stated */
+.pick-meta{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.875rem;color:var(--muted)}
+.pick-fit{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 1.25rem}
+.pick-fit .fit{margin:0;flex-direction:row;align-items:center;gap:.6rem}
+.pick-fit .fit-bar{width:7rem;flex:none}
+.pick-fit .topics{margin:0}
+.pick-source{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.9rem 1rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:.6rem;font-size:.875rem}
+.pick-read{display:inline-flex;align-items:center;min-height:2.5rem;padding:.4rem 1rem;border-radius:.45rem;
+  background:var(--zunda-deep);color:var(--surface);font-weight:700;font-size:.9375rem;text-decoration:none}
+.pick-read:hover{text-decoration:underline}
+.notice{margin:0 0 2rem;padding:.9rem 1rem;border-left:3px solid var(--hn);background:var(--surface);
+  border-radius:0 .5rem .5rem 0;font-size:.9375rem;line-height:1.8}
+.pick .post-body h2{font-size:1.25rem;margin:2.5rem 0 .75rem}
+.pick .post-body>h2:first-child{margin-top:0}
+.pick-credit{margin:3rem 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted);line-height:1.7}

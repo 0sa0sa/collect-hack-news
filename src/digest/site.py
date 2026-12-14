@@ -15,7 +15,8 @@ import markdown
 
 from digest.models import ScoredItem, Topic
 from digest.scoring import rank
-from digest.store import day_path, list_days, load_day
+from digest.store import day_path, list_days, load_day, url_key
+from digest.summaries import Summary, load_summaries
 
 SITE_TITLE = "Tech Digest"
 PICKS_N = 10
@@ -26,6 +27,28 @@ VOICE_CREDIT = "VOICEVOX:ずんだもん"  # required by the voice license where
 WEEKDAYS = "月火水木金土日"
 FONT_CSS = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
 CSS = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
+MODEL_NAME = {"claude-opus-5-5": "Claude Opus 5.5"}
+EXCERPT_LEN = 140
+# summaries are model output: no raw HTML, no links or images; everything else is plain Markdown
+UNSAFE_MD = ("html", "link", "image_link", "reference", "image_reference", "short_reference",
+             "short_image_ref", "autolink", "automail")
+
+
+def safe_md(text: str) -> str:
+    md = markdown.Markdown()
+    md.preprocessors.deregister("html_block")
+    for name in UNSAFE_MD:
+        md.inlinePatterns.deregister(name)
+    return md.convert(text)
+
+
+def safe_md_inline(text: str) -> str:
+    return re.sub(r"^<p>|</p>$", "", safe_md(text))
+
+
+def excerpt(text: str, n: int = EXCERPT_LEN) -> str:
+    plain = re.sub(r"[*_`#>]+", "", re.sub(r"\s+", " ", text)).strip()
+    return plain if len(plain) <= n else plain[:n].rstrip() + "…"
 
 
 def ja_date(d: str, year: bool = True) -> str:
@@ -183,6 +206,7 @@ class Site:
         self.base = norm_base(base)
         self.site_url = site_url.rstrip("/")
         self.video_base = video_base.rstrip("/")
+        self.summaries: dict[str, Summary] = {}
 
     def u(self, path: str = "") -> str:
         return self.base + path.lstrip("/")
@@ -224,18 +248,68 @@ class Site:
         i = s.item
         host = urlsplit(i.url).netloc.removeprefix("www.")
         tags = "".join(f"<li>{escape(t)}</li>" for t in s.topics)
-        width = 0 if top_fit <= 0 else max(0.0, min(1.0, s.fit / top_fit)) * 100
+        sm = self.summaries.get(url_key(i.url))
+        href = self.u(f"picks/{sm.id}/") if sm else i.url
         return (
             f'<li class="item"><span class="rank">{rank}</span>'
-            f'<div class="item-body"><a class="title" href="{escape(i.url)}">{escape(i.title)}</a>'
-            f'<div class="meta"><span class="src src-{escape(i.source)}" title="{SOURCE_LABEL.get(i.source, i.source)}">'
+            f'<div class="item-body"><a class="title" href="{escape(href)}">{escape(i.title)}</a>'
+            + (f'<p class="excerpt"><span class="excerpt-tag">要約</span>{escape(excerpt(sm.summary))}</p>' if sm else "")
+            + f'<div class="meta"><span class="src src-{escape(i.source)}" title="{SOURCE_LABEL.get(i.source, i.source)}">'
             f"{SOURCE_SHORT.get(i.source, escape(i.source))}</span>"
-            f'<span class="host">{escape(host)}</span>'
-            f"<span>{i.points} ポイント</span>"
+            + (f'<a class="host" href="{escape(i.url)}">{escape(host)} ↗</a>' if sm else f'<span class="host">{escape(host)}</span>')
+            + f"<span>{i.points} ポイント</span>"
             f'<a href="{escape(i.discussion_url)}">議論 {i.comments} 件</a></div>'
             + (f'<ul class="topics">{tags}</ul>' if tags else "")
-            + f'</div><div class="fit" title="fit（興味との一致度）"><span class="fit-n">{s.fit:.2f}</span>'
-            f'<span class="fit-bar"><span style="width:{width:.0f}%"></span></span></div></li>'
+            + f"</div>{self.fit_html(s, top_fit)}</li>"
+        )
+
+    @staticmethod
+    def fit_html(s: ScoredItem, top_fit: float) -> str:
+        width = 0 if top_fit <= 0 else max(0.0, min(1.0, s.fit / top_fit)) * 100
+        return (f'<div class="fit" title="fit（興味との一致度）"><span class="fit-n">{s.fit:.2f}</span>'
+                f'<span class="fit-bar"><span style="width:{width:.0f}%"></span></span></div>')
+
+    def pick_page(self, sm: Summary, scored: ScoredItem | None, top_fit: float) -> str:
+        host = urlsplit(sm.url).netloc.removeprefix("www.")
+        src = escape(sm.source)
+        meta = [f'<span class="src src-{src}">{SOURCE_LABEL.get(sm.source, src)}</span>',
+                f'<time datetime="{sm.picked_on}">{ja_date(sm.picked_on)}のピック</time>']
+        if sm.reading_minutes:
+            meta.append(f"<span>元記事は約 {sm.reading_minutes} 分</span>")
+        fit = ""
+        if scored:
+            tags = "".join(f"<li>{escape(t)}</li>" for t in scored.topics)
+            fit = (f'<div class="pick-fit">{self.fit_html(scored, top_fit)}'
+                   + (f'<ul class="topics">{tags}</ul>' if tags else "") + "</div>")
+        source_box = (
+            f'<div class="pick-source"><a class="pick-read" href="{escape(sm.url)}">元記事を読む ↗</a>'
+            f'<span class="muted">{escape(host)}</span>'
+            + (f'<a href="{escape(sm.discussion_url)}">{SOURCE_LABEL.get(sm.source, src)} の議論</a>'
+               if sm.discussion_url and sm.discussion_url != sm.url else "")
+            + "</div>")
+        notice = ('<p class="notice"><strong>本文は取得できませんでした。</strong>'
+                  "有料記事・アクセス制限・取得エラーなどで記事を読めなかったため、"
+                  "下の要約は議論のコメントだけから書いています。記事の中身は元記事で確かめてください。</p>"
+                  if sm.status == "unavailable" else "")
+        points = "".join(f"<li>{safe_md_inline(p)}</li>" for p in sm.points)
+        sections = [("要約", safe_md(sm.summary)), ("要点", f"<ul>{points}</ul>"),
+                    ("あなたにとって", f"<p>{safe_md_inline(sm.why_you)}</p>")]
+        if sm.diagram_svg:
+            cap = escape(sm.diagram_caption or "")
+            sections.append(("図解", f'<figure class="diagram"><img src="diagram.svg" alt="{cap}">'
+                                    f"<figcaption>{cap}</figcaption></figure>"))
+        if sm.discussion:
+            sections.append(("議論の傾向", safe_md(sm.discussion)))
+        sections.append(("出典", f'<p><a href="{escape(sm.url)}">{escape(sm.title)}</a>（{escape(host)}）</p>'))
+        body = "".join(f"<h2>{h}</h2>{html}" for h, html in sections)
+        model = MODEL_NAME.get(sm.model, sm.model)
+        return (
+            f'<article class="post pick"><header class="post-head">'
+            f'<div class="pick-meta">{"".join(meta)}</div>'
+            f"<h1>{escape(sm.title)}</h1>{fit}{source_box}</header>{notice}"
+            f'<div class="post-body">{body}</div>'
+            f'<p class="pick-credit">要約: {escape(model)}（自動生成）。元記事と議論を読んで自動で書いた要約です。'
+            "誤りが含まれることがあるので、正確な内容は元記事で確かめてください。</p></article>"
         )
 
     def items_html(self, scored: list[ScoredItem], top_fit: float | None = None, cls: str = "") -> str:
@@ -302,6 +376,7 @@ class Site:
         data_dir = self.root / "data"
         days = list_days(data_dir)
         ranked = {d: rank(load_day(day_path(data_dir, d)), self.topics) for d in days}
+        self.summaries = load_summaries(data_dir)
         posts = sorted(
             (load_post(p) for p in (self.root / "content/posts").glob("*.md")),
             key=lambda p: (p.date, p.slug),
@@ -317,6 +392,14 @@ class Site:
 
         for p in posts:
             self.write(f"posts/{p.slug}/index.html", self.page(p.title, self.post_page(p), "post-page"))
+
+        for key, sm in self.summaries.items():
+            day = ranked.get(sm.picked_on, [])
+            scored = next((s for s in day if url_key(s.item.url) == key), None)
+            self.write(f"picks/{sm.id}/index.html", self.page(
+                sm.title, self.pick_page(sm, scored, max((s.fit for s in day), default=0)), "pick-page"))
+            if sm.diagram_svg:
+                self.write(f"picks/{sm.id}/diagram.svg", sm.diagram_svg)
 
         if days:
             latest = days[0]
@@ -366,6 +449,10 @@ class Site:
             entries.append((f"{d}T23:59:59Z", f"{d} のダイジェスト", f"daily/{d}/", f"<ol>{top}</ol>"))
         for p in posts:
             entries.append((f"{p.date}T00:00:00Z", p.title, f"posts/{p.slug}/", self.videos(p.html)))
+        for sm in sorted(self.summaries.values(), key=lambda s: s.fetched_at, reverse=True)[:30]:
+            note = "<p>本文は取得できませんでした。議論のコメントだけから要約しています。</p>" if sm.status == "unavailable" else ""
+            entries.append((sm.fetched_at, f"要約: {sm.title}", f"picks/{sm.id}/",
+                            f'{note}{safe_md(sm.summary)}<p><a href="{escape(sm.url)}">元記事を読む</a></p>'))
         entries.sort(reverse=True)
         updated = entries[0][0] if entries else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         xml = "".join(
