@@ -2,7 +2,7 @@
 :root{
   --paper:#f4f6f3;--surface:#fff;--ink:#17211b;--ink-2:#3b4740;--muted:#5d6962;--line:#d8ded9;
   --zunda:#6fa83a;--zunda-deep:#2f6b12;--wash:#e3eeda;--track:#e1e6e2;
-  --hn:#c4501a;--lob:#a3140e;--tag-bg:#e7ece8;--tag-fg:#34433a;--code-bg:#e5eae6;--pre-bg:#ebefec;
+  --hn:#c4501a;--lob:#a3140e;--x:#1f2421;--tag-bg:#e7ece8;--tag-fg:#34433a;--code-bg:#e5eae6;--pre-bg:#ebefec;
   --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Segoe UI",Meiryo,sans-serif;
   --display:"Zen Maru Gothic",var(--sans);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{
   --paper:#121714;--surface:#1a201c;--ink:#e3e9e4;--ink-2:#c3cdc6;--muted:#94a199;--line:#2b342e;
   --zunda:#8cc152;--zunda-deep:#a8d872;--wash:#1e2a1d;--track:#29322c;
-  --hn:#f08a4b;--lob:#f0675f;--tag-bg:#222b25;--tag-fg:#bfcbc3;--code-bg:#232b25;--pre-bg:#0d110f;
+  --hn:#f08a4b;--lob:#f0675f;--x:#e4e9e5;--tag-bg:#222b25;--tag-fg:#bfcbc3;--code-bg:#232b25;--pre-bg:#0d110f;
 }}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -51,7 +51,7 @@ section:first-of-type>h2{margin-top:1.5rem}
 .meta a{color:var(--muted)}
 .meta a:hover{color:var(--ink)}
 .src{font-weight:700}
-.src-hn{color:var(--hn)}.src-lobsters{color:var(--lob)}
+.src-hn{color:var(--hn)}.src-lobsters{color:var(--lob)}.src-x{color:var(--x)}
 .topics{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0;padding:0}
 .topics li{background:var(--tag-bg);color:var(--tag-fg);border-radius:.3rem;padding:.05rem .5rem;font-size:.75rem;line-height:1.7}
 .fit{grid-column:2;display:flex;align-items:center;gap:.6rem;margin-top:.5rem}

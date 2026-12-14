@@ -3,7 +3,9 @@
 - interest: sum of weights of topics with at least one keyword hit in
   title + URL host/path (each topic counts once).
 - popularity: log1p(points) / log1p(reference points for the source), capped at 1.
-  Per-source references make HN and Lobsters scores comparable.
+  Per-source references make HN, Lobsters and X scores comparable. X points are the
+  summed likes of the posts that shared a link; tech links there routinely reach a few
+  hundred likes and a big one a few thousand, so its reference is 1000.
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from urllib.parse import urlsplit
 from digest.models import Item, ScoredItem, Topic
 
 POPULARITY_WEIGHT = 0.5
-POPULARITY_REF = {"hn": 500, "lobsters": 50}
+POPULARITY_REF = {"hn": 500, "lobsters": 50, "x": 1000}
 DEFAULT_REF = 100
 
 

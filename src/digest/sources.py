@@ -9,7 +9,8 @@ import logging
 import time
 import urllib.request
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from digest.models import Item
 
@@ -77,9 +78,32 @@ def fetch_lobsters() -> list[Item]:
     return out
 
 
+X_DIR = Path("data/x")
+X_WINDOW = timedelta(hours=48)
+
+
+def fetch_x(data_dir: Path = X_DIR, now: datetime | None = None) -> list[Item]:
+    """No network: X links are crawled on the operator's Mac (`digest x crawl`) into
+    data/x/YYYY-MM-DD.json; fold in those first seen within the last 48h. The newest
+    file wins for a link seen on several days (its counts are the latest)."""
+    now = now or datetime.now(timezone.utc)
+    cutoff = (now - X_WINDOW).strftime("%Y-%m-%dT%H:%M:%SZ")
+    first_day = (now - X_WINDOW).strftime("%Y-%m-%d")
+    by_url: dict[str, Item] = {}
+    for path in sorted(data_dir.glob("*.json")):
+        if path.stem < first_day:
+            continue
+        for d in json.loads(path.read_text(encoding="utf-8")):
+            item = Item.from_dict(d)
+            if item.created_at >= cutoff:
+                by_url[item.id] = item
+    return list(by_url.values())
+
+
 SOURCES: dict[str, Callable[[], list[Item]]] = {
     "hn": fetch_hn,
     "lobsters": fetch_lobsters,
+    "x": fetch_x,
 }
 
 

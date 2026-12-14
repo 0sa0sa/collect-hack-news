@@ -20,8 +20,8 @@ from digest.store import day_path, list_days, load_day
 SITE_TITLE = "Tech Digest"
 PICKS_N = 10
 TOP_N = 15
-SOURCE_LABEL = {"hn": "Hacker News", "lobsters": "Lobsters"}
-SOURCE_SHORT = {"hn": "HN", "lobsters": "Lobsters"}
+SOURCE_LABEL = {"hn": "Hacker News", "lobsters": "Lobsters", "x": "X"}
+SOURCE_SHORT = {"hn": "HN", "lobsters": "Lobsters", "x": "X"}
 VOICE_CREDIT = "VOICEVOX:ずんだもん"  # required by the voice license wherever the voice is used
 WEEKDAYS = "月火水木金土日"
 FONT_CSS = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
