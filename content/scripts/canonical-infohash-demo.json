@@ -1,0 +1,202 @@
+{
+  "title": "ターミナルで見る：Go と Rust のインフォハッシュがそろうまで",
+  "scenes": [
+    {
+      "id": "intro-version",
+      "kind": "demo",
+      "heading": "録画のはじまり",
+      "lines": [
+        "ここからはターミナルの録画を見ていくのだ。前半はビフォーなのだ。",
+        "最初のコマンドは、Go と Rust のバージョン確認なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-folder-go",
+      "kind": "demo",
+      "heading": "フォルダ作成と Go",
+      "lines": [
+        "次のパイソンのコマンドで、架空のモデルフォルダを2つ作るのだ。",
+        "7ファイルで合計65メビバイト。中身は同じで、書く順番だけ違うのだ。",
+        "続く go build で、Go の道具を実行ファイルにするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-rust-build",
+      "kind": "demo",
+      "heading": "Rust をビルド",
+      "lines": [
+        "cargo build で、Rust の道具もコンパイルするのだ。",
+        "部品の名前が並んで、最後の Finished の行で完成なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-pack",
+      "kind": "demo",
+      "heading": "2つの道具で詰める",
+      "lines": [
+        "同じフォルダを2つの道具で詰めたのだ。btih の行を見比べるのだ。",
+        "Go は v1 だけ、Rust はハイブリッド。値がまったく違うのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-check",
+      "kind": "demo",
+      "heading": "20回ずつ比べる",
+      "lines": [
+        "check.py で、2コピーを10回ずつ詰めて数えるのだ。",
+        "どちらも自分の中では20回とも同じ値。でも最後の行は2種類なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-golden",
+      "kind": "demo",
+      "heading": "テストベクタで不合格",
+      "lines": [
+        "golden.sh で、仕様のテストベクタと照合するのだ。",
+        "spec の行が正解。その下の2行は、どちらも FAIL なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "ビフォーのまとめ",
+      "lines": [
+        "ビフォーのまとめなのだ。最後の照合だけ終了コード1。想定どおりの失敗なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "アフターの準備",
+      "lines": [
+        "ここから後半のアフター。両方とも仕様どおりに直したのだ。",
+        "バージョン確認とフォルダ作りは、前半とまったく同じ手順なのだ。",
+        "出てくるファイルの一覧も、前半と同じ7つなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build",
+      "kind": "demo",
+      "heading": "もう一度ビルド",
+      "lines": [
+        "Go と Rust を、もう一度コンパイルするのだ。",
+        "Rust の変更は、パディングの名前を決める2行だけなのだ。",
+        "どちらも問題なくビルドが終わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pack",
+      "kind": "demo",
+      "heading": "値が一致した",
+      "lines": [
+        "同じフォルダを詰めると、btih も btmh も2つの道具で一致したのだ。",
+        "インフォの大きさも、どちらも6823バイトでそろったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check",
+      "kind": "demo",
+      "heading": "スウォームは1つ",
+      "lines": [
+        "20回ずつ詰めても、2つの道具の値は同じなのだ。",
+        "最後の行は1種類。スウォームが1つにまとまるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-golden",
+      "kind": "demo",
+      "heading": "テストベクタに合格",
+      "lines": [
+        "最後にテストベクタと照合。今度は2つとも PASS なのだ。",
+        "終了コードは0。仕様の文面だけで書いた実装が正解にそろったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "アフターのまとめ",
+      "lines": [
+        "アフターは7つの手順がすべて終了コード0なのだ。",
+        "かわりに Go は計算が増えて、時間は約1.8倍になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

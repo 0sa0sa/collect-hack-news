@@ -1,0 +1,230 @@
+{
+  "title": "同じフォルダから同じインフォハッシュを：GoとRustで仕様を試す",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "同じ名札を作れるか",
+      "lines": [
+        "同じモデルのフォルダから、同じインフォハッシュを作れるか試したのだ。",
+        "ゴーとラストで、ある仕様どおりの道具を書いて確かめたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-bittorrent",
+      "kind": "diagram",
+      "heading": "ビットトレントとは",
+      "lines": [
+        "ビットトレントは、大きなファイルをみんなで持ち寄って配る仕組みなのだ。",
+        "ファイルはピースという、同じ大きさの塊に分けられるのだ。",
+        "同じものを持つ人の集まりを、スウォーム、群れと呼ぶのだ。",
+        "その群れを見分ける名札が、インフォハッシュなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>BitTorrent：みんなで持ち寄って配る</text><rect x='80' y='170' width='300' height='120' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='230' y='240' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>モデルのフォルダ</text><line x1='390' y1='230' x2='475' y2='230' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='490' y='190' width='80' height='80' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='590' y='190' width='80' height='80' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='690' y='190' width='80' height='80' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='790' y='190' width='80' height='80' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='530' y='240' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>1</text><text x='630' y='240' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>2</text><text x='730' y='240' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>3</text><text x='830' y='240' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>4</text><text x='680' y='320' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>ピース（同じ大きさ）</text><line x1='680' y1='335' x2='680' y2='385' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='120' y='395' width='800' height='200' rx='20' fill='none' stroke='#2563eb' stroke-width='3' stroke-dasharray='10 8'/><circle cx='240' cy='470' r='50' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='420' cy='470' r='50' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='600' cy='470' r='50' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='780' cy='470' r='50' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='240' y='479' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>持つ人</text><text x='420' y='479' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>持つ人</text><text x='600' y='479' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>持つ人</text><text x='780' y='479' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>持つ人</text><text x='520' y='572' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>スウォーム（群れ）</text><line x1='930' y1='490' x2='1000' y2='490' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='1010' y='420' width='220' height='140' rx='12' fill='#2563eb'/><text x='1120' y='478' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#ffffff'>infohash</text><text x='1120' y='525' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#ffffff'>＝群れの名札</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "BitTorrent はピースに分けて配り、群れを infohash で見分ける",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "hash-and-swarm",
+      "kind": "diagram",
+      "heading": "1バイトで別の名札",
+      "lines": [
+        "名札は、ファイル名や大きさを書いた部分をハッシュ関数に通して作るのだ。",
+        "ハッシュ関数は、データから決まった長さの指紋を作る計算なのだ。",
+        "入力が1バイトでも違えば、指紋はまったく別物になるのだ。",
+        "名札が違うと別の群れになって、持っている人が二手に分かれるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>1 バイト違えば、別の名札</text><rect x='60' y='170' width='380' height='110' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='250' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>info（中身の説明）</text><line x1='445' y1='225' x2='512' y2='225' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='520' y='170' width='260' height='110' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='650' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>ハッシュ関数</text><line x1='785' y1='225' x2='852' y2='225' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='860' y='170' width='360' height='110' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='1040' y='236' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>指紋 A</text><rect x='60' y='360' width='380' height='110' rx='12' fill='#f8fafc' stroke='#dc2626' stroke-width='2'/><text x='250' y='425' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>info（1 バイト違い）</text><line x1='445' y1='415' x2='512' y2='415' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='520' y='360' width='260' height='110' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='650' y='425' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>ハッシュ関数</text><line x1='785' y1='415' x2='852' y2='415' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='860' y='360' width='360' height='110' rx='12' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='1040' y='426' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#dc2626'>指紋 B（まったく別）</text><text x='640' y='565' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#dc2626'>名札が違うと、群れが二つに分かれる</text><text x='640' y='625' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>v1 は SHA-1、v2 は SHA-256</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "info が 1 バイト違えば infohash も別になり、群れが分かれる",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "compile-first",
+      "kind": "diagram",
+      "heading": "先にビルドする言語",
+      "lines": [
+        "ゴーとラストは、先にコンパイルしてから動かす言語なのだ。",
+        "ソースを機械語のバイナリに変える作業で、ゴー・ビルドやカーゴ・ビルドがそれなのだ。",
+        "ラストは使う部品を先にダウンロードしてから、コンパイルするのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>Go と Rust は先にビルドする</text><rect x='60' y='200' width='240' height='120' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='180' y='270' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>ソースコード</text><line x1='305' y1='260' x2='352' y2='260' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='360' y='200' width='300' height='120' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='510' y='250' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>go build</text><text x='510' y='292' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>cargo build</text><line x1='665' y1='260' x2='712' y2='260' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='720' y='200' width='260' height='120' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='850' y='250' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>バイナリ</text><text x='850' y='292' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>（機械語）</text><line x1='985' y1='260' x2='1032' y2='260' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='1040' y='200' width='180' height='120' rx='12' fill='#2563eb'/><text x='1130' y='270' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#ffffff'>実行</text><line x1='510' y1='320' x2='510' y2='400' stroke='#64748b' stroke-width='2' stroke-dasharray='6 6'/><rect x='330' y='400' width='420' height='130' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='540' y='452' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Rust は部品（クレート）を</text><text x='540' y='495' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>先にダウンロード</text><text x='60' y='630' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Python：読みながらその場で実行</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-spec-fixes",
+      "kind": "diagram",
+      "heading": "仕様が決めること",
+      "lines": [
+        "今回の仕様は、オープンウェイトのモデルをビットトレントで配るためのものなのだ。",
+        "道具ごとに自由だった選び方を、全部ひとつに決めるのだ。",
+        "形、ファイルの順、ピースの大きさ、パディングの名前の4つなのだ。",
+        "出るべき答えが書かれた、テストベクタも付いているのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>仕様が決める 4 つのこと</text><rect x='80' y='140' width='540' height='150' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='110' y='200' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>形</text><text x='110' y='252' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>v1 と v2 のハイブリッド</text><rect x='660' y='140' width='540' height='150' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='690' y='200' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>ファイルの順</text><text x='690' y='252' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>区切りごとにバイトで比較</text><rect x='80' y='320' width='540' height='150' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='110' y='380' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>ピースの大きさ</text><text x='110' y='432' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>合計サイズだけで決める</text><rect x='660' y='320' width='540' height='150' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='690' y='380' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>パディングの名前</text><text x='690' y='432' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>.pad/番号-長さ</text><rect x='80' y='520' width='1120' height='110' rx='14' fill='#2563eb'/><text x='640' y='588' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#ffffff'>テストベクタ付き：答え合わせができる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Canonical Packing Standard v1 が固定する 4 つの選択",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "four-tools",
+      "kind": "diagram",
+      "heading": "書いた4つの道具",
+      "lines": [
+        "仕様を読んで、ゴーとラストで道具を4つ書いたのだ。",
+        "ゴーのビフォーは、昔ながらの v1 だけの形で、パディングもないのだ。",
+        "ラストのビフォーは、パディングの名前だけが仕様と違うのだ。",
+        "アフターはどちらも仕様どおりで、ラストの差はたった2行なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>書いた 4 つの道具</text><rect x='80' y='140' width='1120' height='70' fill='#0f172a'/><text x='510' y='187' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>Go（pack-go）</text><text x='970' y='187' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>Rust（pack-rs）</text><rect x='80' y='210' width='1120' height='370' fill='none' stroke='#cbd5e1' stroke-width='2'/><line x1='280' y1='210' x2='280' y2='580' stroke='#cbd5e1' stroke-width='2'/><line x1='740' y1='140' x2='740' y2='580' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='410' x2='1200' y2='410' stroke='#cbd5e1' stroke-width='2'/><text x='180' y='320' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#dc2626'>Before</text><text x='510' y='280' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>v1 だけの昔ながらの形</text><text x='510' y='325' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>パスを文字列で並べる</text><text x='510' y='370' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>パディングなし</text><text x='970' y='290' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>ほぼ仕様どおり</text><text x='970' y='335' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>パディング名だけ違う</text><text x='970' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#dc2626'>.pad/長さ</text><text x='180' y='505' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>After</text><text x='510' y='505' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>仕様どおり</text><text x='970' y='488' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>仕様どおり</text><text x='970' y='535' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Before との差は 2 行</text><text x='80' y='645' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>どれも数百行。仕様の文面だけから書いた</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before と After、Go と Rust で書いた 4 つの道具",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "sort-order",
+      "kind": "diagram",
+      "heading": "並び順のちがい",
+      "lines": [
+        "ゴーの大きな違いのひとつは、ファイルの並べ方なのだ。",
+        "ビフォーはパスを文字列のまま比べるので、点と斜線の比較になるのだ。",
+        "点のほうが小さいので、トークナイザー・ジェイソンが先に来るのだ。",
+        "アフターは区切りごとに比べるので、フォルダの中身が先になるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>並び順のちがい：「.」と「/」</text><rect x='60' y='140' width='560' height='400' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='340' y='195' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>Before：文字列のまま</text><rect x='90' y='230' width='500' height='70' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='115' y='275' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>1　tokenizer.json</text><rect x='90' y='320' width='500' height='70' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='115' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>2　tokenizer/special_….json</text><text x='340' y='465' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>「.」0x2E ＜「/」0x2F</text><rect x='660' y='140' width='560' height='400' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='940' y='195' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>After：区切りごと</text><rect x='690' y='230' width='500' height='70' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='715' y='275' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>1　tokenizer/special_….json</text><rect x='690' y='320' width='500' height='70' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='715' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>2　tokenizer.json</text><text x='940' y='465' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#2563eb'>短い「tokenizer」が先</text><text x='640' y='625' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#dc2626'>順が違えば infohash も変わる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before は文字列のまま、After は区切りごとに並べる",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "how-compared",
+      "kind": "diagram",
+      "heading": "比べ方",
+      "lines": [
+        "中身は同じで、書く順と更新時刻だけ違うフォルダを2つ用意したのだ。",
+        "それぞれの道具で10回ずつ、合わせて20回詰めるのだ。",
+        "出てきたインフォハッシュが何種類あるかを数えるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>比べ方：2 コピー × 10 回ずつ</text><rect x='60' y='160' width='280' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='200' y='220' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>コピー a</text><rect x='60' y='300' width='280' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='200' y='360' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>コピー b</text><text x='200' y='455' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>中身は同じ</text><text x='200' y='495' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>書く順・時刻だけ違う</text><line x1='345' y1='210' x2='432' y2='265' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='345' y1='350' x2='432' y2='295' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='440' y='200' width='340' height='160' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='610' y='268' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Go と Rust で詰める</text><text x='610' y='312' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>空回し 1 回のあと</text><text x='610' y='430' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>各 10 回 × 2 ＝ 20 回</text><line x1='785' y1='280' x2='852' y2='280' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='860' y='200' width='360' height='160' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='1040' y='268' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>infohash の</text><text x='1040' y='312' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>種類を数える</text><text x='1040' y='430' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>時間も参考に測る</text><text x='640' y='620' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>1 種類なら群れは 1 つ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "2 コピー × 10 回ずつ詰め、infohash の種類を数える",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "demo-build",
+      "kind": "demo",
+      "heading": "ビルドする",
+      "lines": [
+        "まずゴー・ビルドで、ゴーのバイナリができたのだ。",
+        "次にカーゴ・ビルドで、部品とラストの道具をコンパイルしているのだ。",
+        "どちらも2秒かからずに終わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "ビフォーの結果",
+      "lines": [
+        "ビフォーで、同じフォルダを2つの道具で詰めたのだ。",
+        "ゴーとラストで、出てきたインフォハッシュが違うのだ。",
+        "20回ずつ詰めると、道具ごとには毎回同じ値なのだ。",
+        "でも全体では2種類。テストベクタとも、2つとも合わないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "アフターの結果",
+      "lines": [
+        "アフターでは、ゴーとラストの出力が同じになったのだ。",
+        "v1 の名札も、v2 の名札も一致しているのだ。",
+        "20回ずつ詰めても、全体で1種類だけなのだ。",
+        "テストベクタとの照合も、2つともパスなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "result-count",
+      "kind": "diagram",
+      "heading": "2種類から1種類へ",
+      "lines": [
+        "まとめると、インフォハッシュの種類は2つから1つになったのだ。",
+        "割れていたのは、道具の中ではなく、道具と道具の間だったのだ。",
+        "ラストは、パディングの名前を変えただけで割れていたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>infohash の種類の数（両方の道具）</text><line x1='120' y1='580' x2='860' y2='580' stroke='#0f172a' stroke-width='2'/><rect x='200' y='280' width='200' height='300' fill='#dc2626'/><text x='300' y='258' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#dc2626'>2 種類</text><text x='300' y='440' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#ffffff'>群れが割れる</text><text x='300' y='625' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Before</text><rect x='560' y='430' width='200' height='150' fill='#2563eb'/><text x='660' y='408' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#2563eb'>1 種類</text><text x='660' y='515' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#ffffff'>群れは 1 つ</text><text x='660' y='625' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>After</text><rect x='920' y='180' width='300' height='340' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='1070' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>テストベクタ</text><text x='1070' y='300' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Before</text><text x='1070' y='345' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#dc2626'>2 つとも不一致</text><text x='1070' y='415' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>After</text><text x='1070' y='460' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>2 つとも一致</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "infohash は 2 種類から 1 種類に。テストベクタも一致",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "pack-time",
+      "kind": "diagram",
+      "heading": "詰める時間",
+      "lines": [
+        "時間は参考だけど、ゴーのアフターはビフォーの約1.8倍かかったのだ。",
+        "v2 用の計算が増えた分で、ラストは名前だけの違いなので同じ時間なのだ。",
+        "これは言語の速さ比べではなく、絶対値は環境しだいなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>1 回詰める時間（中央値）</text><line x1='300' y1='135' x2='300' y2='500' stroke='#0f172a' stroke-width='2'/><text x='280' y='188' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Go Before</text><rect x='300' y='150' width='196' height='56' fill='#94a3b8'/><text x='511' y='188' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.049 秒</text><text x='280' y='268' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Go After</text><rect x='300' y='230' width='360' height='56' fill='#2563eb'/><text x='675' y='268' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' fill='#2563eb'>0.090 秒</text><text x='280' y='378' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Rust Before</text><rect x='300' y='340' width='792' height='56' fill='#94a3b8'/><text x='1107' y='378' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.198 秒</text><text x='280' y='458' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Rust After</text><rect x='300' y='420' width='796' height='56' fill='#2563eb'/><text x='1111' y='458' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.199 秒</text><text x='80' y='565' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' fill='#0f172a'>Go の After は約 1.8 倍（v2 の計算が増えた）</text><text x='80' y='615' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>Rust は計算量が同じで、時間も同じ</text><text x='80' y='665' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>言語の速さ比べではない</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 回詰める時間の中央値。Go の After は約 1.8 倍",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "決めごとがないと、道具同士でインフォハッシュが割れるのだ。",
+        "仕様の文面だけで書いた2つの実装が、テストベクタにも一致したのだ。",
+        "そのかわり、計算は増えるのだ。",
+        "実在のモデルを使ったテストベクタは、まだ試していないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>まとめ：学びと限界</text><rect x='60' y='140' width='560' height='480' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='205' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#2563eb'>分かったこと</text><text x='95' y='295' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・決めごとなしでは道具間で割れる</text><text x='95' y='385' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・仕様だけで 2 言語が一致</text><text x='95' y='475' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・テストベクタで答え合わせ</text><rect x='660' y='140' width='560' height='480' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='205' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#dc2626'>限界</text><text x='695' y='295' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・計算は増える（Go 約 1.8 倍）</text><text x='695' y='385' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・実在モデルのベクタは未確認</text><text x='695' y='475' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・時間の絶対値は環境しだい</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "分かったことと、確かめていないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
