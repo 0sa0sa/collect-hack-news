@@ -1,0 +1,25 @@
+{
+ "id": "13f2e86ca15f",
+ "url": "https://www.m3tech.blog/entry/lean-api-verification",
+ "title": "LeanでAPIを検証する仕組み - エムスリーテックブログ",
+ "source": "x",
+ "discussion_url": "https://www.m3tech.blog/entry/lean-api-verification",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:46:54Z",
+ "status": "ok",
+ "reading_minutes": 26,
+ "summary": "エムスリーの検索APIを題材に、Lean（定理証明支援系。書いた証明が正しいかをコンピュータが検査する言語）で「APIが何を返してよいか」を仕様として書き、実際のAPIのレスポンスがその仕様を満たすかを自動で判定する仕組みを紹介した記事。このAPIはキーワードに合う商品を指定した範囲だけ返す。守るべき性質は2つで、非表示や掲載期間外の商品を返さないことと、ヒット件数にもそうした商品を数えないことである。\n\nキーワードの照合や並び順は、何が正しいかを定義しにくい。そのため仕様では具体的に決めず、外から受け取る関数として扱う。並べ方に求めるのは「商品を増やしも減らしもしない」ことだけだ。そのうえで「表示できない商品は返さない」などの性質を定理として証明する。さらに、レスポンスの合否を決める判定関数checkSpecが仕様と等価であることも証明する。この判定関数はlake build（Leanのビルドツール）で実行ファイルにし、テストオラクル（テストの合否を決めるもの）として使う。\n\nテストにはHypothesisを使う。これはproperty-based testing（入力を自動で大量に作り、どの入力でも成り立つべき条件を確かめる手法）のPythonライブラリで、商品データと検索クエリを生成する。そのうえで実際にElasticsearchとAPIを動かし、出力を判定にかける。CIでは、証明の検査、証明の省略が残っていないかの確認、このテストの実行を行う。同じ判定はPythonだけでも書ける。ただしその判定が仕様と一致するかは、人が読んで確かめるしかない。この一致を証明で保証できる点が、Leanを使う違いだとしている。",
+ "points": [
+  "検索APIが返してよいレスポンスの条件を、Leanで仕様として記述している",
+  "照合と並び順は外から受け取る関数とし、並べ方には商品を増減させないことだけを求める",
+  "判定関数が仕様と等価であることを証明し、実行ファイルにしてテストの合否判定に使う",
+  "Hypothesisで入力を大量に作り、実際のAPIの出力をLeanの判定にかけてCIで検査する",
+  "キーワード照合そのものの誤りは、この判定では検出できないと明記されている"
+ ],
+ "why_you": "仕様をどう書きテストで品質を守るかという関心と、形式検証で正しさを保証する関心の両方に当てはまる記事。証明済みの仕様をproperty-based testingの合否判定に使い、実プロダクトのCIに組み込んだ具体例として参考になる。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"72\" font-size=\"40\" fill=\"#17211b\">Leanの仕様でAPIを検証する流れ</text><rect x=\"60\" y=\"130\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"190\" font-size=\"30\" fill=\"#17211b\">仕様 Spec</text><text x=\"210\" y=\"275\" font-size=\"28\" fill=\"#5d6962\">性質を定理で証明</text><rect x=\"450\" y=\"130\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"620\" y=\"190\" font-size=\"30\" fill=\"#17211b\">判定関数 checkSpec</text><text x=\"620\" y=\"275\" font-size=\"28\" fill=\"#5d6962\">仕様と等価を証明</text><rect x=\"880\" y=\"130\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1010\" y=\"190\" font-size=\"30\" fill=\"#17211b\">実行ファイル</text><text x=\"1010\" y=\"275\" font-size=\"28\" fill=\"#5d6962\">lake buildで生成</text><line x1=\"360\" y1=\"180\" x2=\"445\" y2=\"180\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#arr)\"/><line x1=\"790\" y1=\"180\" x2=\"875\" y2=\"180\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#arr)\"/><rect x=\"60\" y=\"400\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"460\" font-size=\"28\" fill=\"#17211b\">Hypothesisで入力生成</text><rect x=\"450\" y=\"400\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"620\" y=\"460\" font-size=\"30\" fill=\"#17211b\">実際のAPIを実行</text><line x1=\"360\" y1=\"450\" x2=\"445\" y2=\"450\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#arr)\"/><line x1=\"790\" y1=\"420\" x2=\"900\" y2=\"238\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#arr)\"/><text x=\"845\" y=\"355\" font-size=\"28\" fill=\"#5d6962\">入出力</text><rect x=\"880\" y=\"400\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1010\" y=\"460\" font-size=\"30\" fill=\"#17211b\">合否をCIで判定</text><line x1=\"1010\" y1=\"300\" x2=\"1010\" y2=\"395\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#arr)\"/><text x=\"600\" y=\"600\" font-size=\"28\" fill=\"#5d6962\">照合と並び順は仕様の外から受け取る</text></g></svg>",
+ "diagram_caption": "証明済みの判定でPBTの出力を検査する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

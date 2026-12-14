@@ -1,0 +1,25 @@
+{
+ "id": "fe48422efb93",
+ "url": "https://optio.host/",
+ "title": "Optio — Coding agent orchestration for your software factory",
+ "source": "x",
+ "discussion_url": "https://optio.host/",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:48:22Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Optio は、AI のコーディングエージェント（コードを自動で書いて変更までこなす AI）を、まとめて動かして管理するためのオープンソースのツールです。MIT ライセンスで公開されていて、自分の Kubernetes（コンテナをまとめて管理する基盤）クラスタや手元のマシンに置いて使います。Web 版に加えて iOS・Android アプリもあり、スマートフォンから作業の状況を見たり、エージェントに返事をしたりできます。\n\n中心になる使い方は「課題からプルリクエストまで」です。リポジトリと範囲を決めた変更を渡すと、エージェントは git worktree（1 つのリポジトリで作業用ディレクトリを複数持てる仕組み）の中で作業し、PR（変更の取り込みを依頼するもの）を作ります。レビューで指摘が付けばそれを受けて作業を再開し、その間 Optio が CI（自動テスト）とマージの状態を追います。ほかにも、依存関係の更新や毎日のまとめ作成を定期実行したり、Webhook やチケットをきっかけに動かしたりできます。名前と受信箱を持つ常駐エージェント同士に、連携して仕事をさせることもできます。\n\n動かすには、制御部分のために Kubernetes・PostgreSQL・Redis が必要で、Docker Desktop を使ったローカル構築スクリプトが用意されています。どのエージェントの実行環境を使うかは作業ごとに選べます。ただし、エージェントとモデル提供元とのやり取りにかかる費用は、利用者自身が負担します。",
+ "points": [
+  "コーディングエージェントを自前の環境で動かして管理するオープンソースツール",
+  "git worktree で作業して PR を作り、レビューの指摘を受けて作業を再開できる",
+  "手動・定期実行・Webhook・チケットの4種類のきっかけで作業を始められる",
+  "名前と受信箱を持つ常駐エージェント同士が連携して動ける",
+  "Kubernetes・PostgreSQL・Redis が必要で、モバイルアプリもある"
+ ],
+ "why_you": "AI エージェントに開発作業を任せるとき、実行環境の用意やきっかけ作り、PR の後追いをどう仕組みにするかを示す例として、AIエージェント・LLM開発に関心のある読者の参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Optio：課題からPRまで</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"200\" width=\"230\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"155\" y=\"285\">課題・トリガー</text><rect x=\"340\" y=\"200\" width=\"230\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"455\" y=\"265\" fill=\"#2f6b12\">エージェント</text><text x=\"455\" y=\"310\">worktreeで作業</text><rect x=\"640\" y=\"200\" width=\"230\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"755\" y=\"285\">プルリクエスト</text><rect x=\"940\" y=\"200\" width=\"230\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1055\" y=\"285\">CI・マージ追跡</text><text x=\"605\" y=\"490\" fill=\"#c4501a\">レビュー指摘で再開</text><rect x=\"40\" y=\"550\" width=\"1130\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"605\" y=\"600\">実行先：Kubernetes／自分のマシン</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\"><line x1=\"270\" y1=\"275\" x2=\"335\" y2=\"275\" marker-end=\"url(#a)\"/><line x1=\"570\" y1=\"275\" x2=\"635\" y2=\"275\" marker-end=\"url(#a)\"/><line x1=\"870\" y1=\"275\" x2=\"935\" y2=\"275\" marker-end=\"url(#a)\"/><path d=\"M755,350 L755,440 L455,440 L455,356\" stroke=\"#c4501a\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "エージェントが課題をPRにし、レビューを受けて再開する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

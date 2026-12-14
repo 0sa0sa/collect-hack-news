@@ -1,0 +1,25 @@
+{
+ "id": "07cd8c8a7515",
+ "url": "https://github.com/posaune0423/pstack-orca",
+ "title": "GitHub - posaune0423/pstack-orca: Lauren Tan’s engineering skills and single-purpose bots, ready for Orca.",
+ "source": "x",
+ "discussion_url": "https://github.com/posaune0423/pstack-orca",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:47:26Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "「pstack-orca」は、Lauren Tan 氏が公開しているエンジニアリング向けワークフロー集「pstack」を、Orca 向けに移植した GitHub リポジトリです。README には、作者は Lauren Tan 氏とも Cursor とも関係がなく、公認も受けていないと書かれています。Orca がどんなサービスかは本文では詳しく説明されていません。ただ、ボットを登録して動かせる場所だと読み取れます。\n\n中身は大きく 2 つに分かれます。1 つ目はスキル（AI エージェントに特定の作業の進め方を教える手順書のようなものと思われる）で、全部で 121 個あります。変更の計画、複数の実装の比較、プルリクエスト（コード変更を取り込んでもらうための依頼）のレビューといった pstack のワークフローに加え、設計判断の原則、バグ報告の振り分けと再現、作業の記録を再利用できるメモにまとめるものなどが入っています。2 つ目はボットのテンプレート 15 種です。Slack に来たバグ報告を振り分けて修正の下書きを作るもの、Gmail から未払いの請求書を探すもの、決まった時刻にシャワーを促すものなど、用途はかなり幅広いです。\n\n導入方法もいくつか用意されています。Orca のコミュニティディレクトリから入れる方法、npx skills add コマンド、Claude Code のプラグインマーケットプレイスを使う方法があります。セットアップ手順書を読ませるプロンプトをエージェントに貼り付けるだけの方法もあります。ライセンスは MIT です。",
+ "points": [
+  "Lauren Tan 氏の pstack を Orca 向けに移植した非公式のパッケージ",
+  "スキルは計 121 個で、計画・実装比較・PR レビュー・バグ再現などを扱う",
+  "ボットのテンプレート 15 種を含み、Slack や Gmail と連携するものもある",
+  "Orca、npx、Claude Code のプラグインなど複数の方法で導入できる",
+  "定時実行や Webhook をきっかけに動く自動化の設定例も載っている"
+ ],
+ "why_you": "AI エージェントに渡す作業手順（スキル）やボットの雛形をまとめたパッケージなので、LLM を使った開発の進め方やエージェントの運用を考えるうえで具体的な参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>pstack-orca の構成</text><rect x='60' y='270' width='300' height='130' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='325' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>pstack</text><text x='210' y='368' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>元のワークフロー</text><line x1='360' y1='335' x2='450' y2='230' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='360' y1='335' x2='450' y2='445' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='455' y='160' width='330' height='130' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='620' y='215' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>スキル 121 個</text><text x='620' y='258' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>計画・比較・レビュー</text><rect x='455' y='380' width='330' height='130' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='620' y='435' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>ボット雛形 15 種</text><text x='620' y='478' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>Slack・Gmail 連携</text><line x1='785' y1='225' x2='870' y2='300' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='785' y1='445' x2='870' y2='375' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='875' y='230' width='280' height='210' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1015' y='280' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>導入先</text><text x='1015' y='330' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>Orca</text><text x='1015' y='372' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>Claude Code</text><text x='1015' y='414' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>Codex など</text><text x='600' y='600' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a' text-anchor='middle'>非公式の移植版（MIT ライセンス）</text></svg>",
+ "diagram_caption": "pstack をスキルとボット雛形に分けて各エージェントへ導入する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}

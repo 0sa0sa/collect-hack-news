@@ -1,0 +1,25 @@
+{
+ "id": "22d2a38f7044",
+ "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html",
+ "title": "バッチ設計ガイドライン",
+ "source": "x",
+ "discussion_url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T00:50:04Z",
+ "status": "ok",
+ "reading_minutes": 67,
+ "summary": "このガイドラインは、データをまとめて処理する「バッチ処理」を設計するときの判断基準をまとめた文書です。選択肢ごとに比較表を作り、どれを勧めるかを示す形で書かれています。扱う範囲は、ワークフローエンジン（複数のタスクを決めた順序や条件で自動実行・管理するツール）の選び方から、ジョブの実装、テスト、リリース、ドキュメントまでと幅広いです。例は主にAWSで、Step FunctionsとAirflowを比べています。原則はAirflowを勧め、タスク間の依存が単純でコストの制約が厳しい場合はStep Functionsも候補になる、という立場です。\n\n全体に通じる方針は「制御はワークフローエンジンに寄せ、アプリは単純に保つ」ことです。実行内容が動的に変わるフローや、ジョブ間のパラメータ受け渡しはエンジン側で扱います。受け渡しでは、実行ごとに一意のトランザクションIDを発行して各ジョブで共有します。独自の制御層（バッチコントローラ）は原則として置きません。一方で、まだ依存関係がないなら、将来に備えて重い構成にするのは早すぎる最適化だとしています。その場合は、スケジューラから直接ジョブを起動する軽い構成を勧めています。\n\n実装面の注意も挙げています。業務日付（暦日とは別のタイミングで日が替わる日付）をDBで管理し、オンラインとバッチで分けること。冪等性（何度実行しても結果のデータが同じになる性質）を持たせ、再実行（リラン）を楽にすること。ほかに、オンライン処理との排他制御や、まとめて書き込むバッチインサート、メモリを節約する逐次処理などの性能面です。依存関係のあるジョブを止めずにリリースする手順も示しています。後方互換を保ったまま、下流のジョブから順に入れる方法です。",
+ "points": [
+  "AWSのワークフローエンジンは原則Airflowを勧め、単純でコスト重視ならStep Functionsも候補とする。",
+  "依存関係のない単発ジョブはスケジューラから直接起動し、将来に備えた過剰な構成は避ける。",
+  "フロー制御やジョブ間のパラメータ受け渡しはエンジン側に寄せ、アプリのロジックを単純に保つ。",
+  "業務日付をDBで管理し、ジョブを冪等にして、リランや誤った実行に強くする。",
+  "依存のあるジョブを止めずにリリースするときは、後方互換を保って下流から順にデプロイする。"
+ ],
+ "why_you": "バッチ処理の構成をどう分け、責務をどこに置くかを、比較表と推奨の形で示した設計判断の資料です。設計・アーキテクチャに関心のある読者にとって、トレードオフの考え方の具体例になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' text-anchor='middle' fill='#17211b'>制御はエンジンへ、ジョブは単純に</text><rect x='150' y='125' width='900' height='145' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='185' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' text-anchor='middle' fill='#2f6b12'>ワークフローエンジン</text><text x='600' y='237' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#5d6962'>起動・順序・分岐・リラン</text><line x1='600' y1='272' x2='600' y2='322' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='250' y='330' width='700' height='130' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='3'/><text x='600' y='385' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' text-anchor='middle' fill='#17211b'>ジョブ（アプリ）</text><text x='600' y='432' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#5d6962'>冪等・業務日付を参照</text><line x1='600' y1='462' x2='600' y2='512' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='300' y='520' width='600' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='587' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' text-anchor='middle' fill='#17211b'>DB（業務日付・データ）</text></svg>",
+ "diagram_caption": "制御をエンジンに集め、ジョブとデータは単純に保つ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v1"
+}
