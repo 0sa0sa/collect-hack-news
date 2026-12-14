@@ -23,6 +23,11 @@ PICKS_N = 10
 TOP_N = 15
 SOURCE_LABEL = {"hn": "Hacker News", "lobsters": "Lobsters", "x": "X"}
 SOURCE_SHORT = {"hn": "HN", "lobsters": "Lobsters", "x": "X"}
+
+
+def sources_ja(scored) -> str:
+    present = {s.item.source for s in scored}
+    return " と ".join(SOURCE_LABEL[k] for k in SOURCE_LABEL if k in present) or "収集元"
 VOICE_CREDIT = "VOICEVOX:ずんだもん"  # required by the voice license wherever the voice is used
 WEEKDAYS = "月火水木金土日"
 FONT_CSS = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
@@ -231,7 +236,7 @@ class Site:
 <nav><a href="{self.u('archive/')}">アーカイブ</a><a href="{self.u('feed.xml')}">フィード</a></nav>
 </div></header>
 <main class="wrap">{body}</main>
-<footer class="site"><div class="wrap">Hacker News と Lobsters の公開データから自動で集めています。解説動画の音声は {VOICE_CREDIT}。</div></footer>
+<footer class="site"><div class="wrap">Hacker News・Lobsters の公開データと、X で見かけた技術記事のリンクから自動で集めています。解説動画の音声は {VOICE_CREDIT}。</div></footer>
 {self.compare_script(body)}</body></html>
 """
 
@@ -257,8 +262,9 @@ class Site:
             + f'<div class="meta"><span class="src src-{escape(i.source)}" title="{SOURCE_LABEL.get(i.source, i.source)}">'
             f"{SOURCE_SHORT.get(i.source, escape(i.source))}</span>"
             + (f'<a class="host" href="{escape(i.url)}">{escape(host)} ↗</a>' if sm else f'<span class="host">{escape(host)}</span>')
-            + f"<span>{i.points} ポイント</span>"
-            f'<a href="{escape(i.discussion_url)}">議論 {i.comments} 件</a></div>'
+            + (f"<span>{i.points} いいね・{i.comments} 件の投稿</span></div>" if i.source == "x" else
+               f"<span>{i.points} ポイント</span>"
+               f'<a href="{escape(i.discussion_url)}">議論 {i.comments} 件</a></div>')
             + (f'<ul class="topics">{tags}</ul>' if tags else "")
             + f"</div>{self.fit_html(s, top_fit)}</li>"
         )
@@ -408,7 +414,7 @@ class Site:
             by_points = sorted(scored, key=lambda s: -s.item.points)[:TOP_N]
             main = (
                 f'<header class="page-head"><h1>{ja_date(latest)}</h1>'
-                f'<p class="muted">Hacker News と Lobsters の {len(scored)} 件から、'
+                f'<p class="muted">{sources_ja(scored)} の {len(scored)} 件から、'
                 "興味との一致度（fit）で選びました。</p></header>"
                 '<section aria-labelledby="picks"><h2 id="picks">あなた向けピック</h2>'
                 + self.items_html(scored[:PICKS_N], top_fit)
