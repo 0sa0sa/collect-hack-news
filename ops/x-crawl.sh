@@ -1,6 +1,6 @@
 #!/bin/bash
 # The local job, run by launchd every 6 hours (ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
-# X crawl -> pull the CI-collected data -> summarize the latest day's picks -> commit and push data/x/ and
+# X ingest -> pull the CI-collected data -> summarize the latest day's picks -> commit and push data/x/ and
 # data/summaries/ only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -11,7 +11,8 @@ exec >>private/x-crawl.log 2>&1
 echo "== $(date -u +%Y-%m-%dT%H:%M:%SZ) local job"
 status=0
 
-uv run digest x crawl || { status=$?; echo "crawl failed (exit $status); summarizing anyway"; }
+# X posts arrive as snapshots taken in the operator's own Chrome (ops/x-snapshot.js); ingest whatever is waiting.
+uv run digest x ingest || { status=$?; echo "x ingest failed (exit $status); summarizing anyway"; }
 
 if [ "$(git branch --show-current)" != "main" ]; then
   echo "not on main; leaving data uncommitted"; exit "$status"

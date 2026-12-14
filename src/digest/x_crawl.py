@@ -136,7 +136,8 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def resolve_tco(url: str) -> str | None:
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": BROWSER_UA})
+    # t.co answers a browser User-Agent with a 200 HTML page instead of the redirect
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "tech-digest-bot/0.1"})
     try:
         urllib.request.build_opener(_NoRedirect).open(req, timeout=FETCH_TIMEOUT)
     except urllib.error.HTTPError as e:
@@ -192,8 +193,6 @@ def write_x(path: Path, items: list[Item]) -> None:
 def crawl(root: Path, headful: bool = False) -> int:
     from playwright.sync_api import sync_playwright
 
-    denylist = load_denylist(root / "config/x_denylist.txt")
-    topics = load_topics(root / "config/interests.toml")
     try:
         with sync_playwright() as pw:
             ctx = _launch(pw, root, headless=not headful, offscreen=headful)
@@ -214,6 +213,36 @@ def crawl(root: Path, headful: bool = False) -> int:
     if not posts:
         log.error("no posts seen (rate limited or X changed its layout); %s if it persists", LOGIN_HINT)
         return 3
+    return ingest(root, posts)
+
+
+def ingest_snapshots(root: Path, paths: list[Path]) -> int:
+    """Posts captured from the operator's own Chrome (ops/x-snapshot.js) -> data/x, then the snapshots are deleted.
+
+    A snapshot holds only reduced article HTML: external/t.co anchors and the like/repost buttons.
+    """
+    posts: list[Post] = []
+    for path in paths:
+        raw = path.read_text(encoding="utf-8")
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            data = raw
+        html = data.get("html", "") if isinstance(data, dict) else str(data)
+        posts += extract_posts(html)
+    if not posts:
+        log.error("no posts with links in %d snapshot(s)", len(paths))
+        return 3
+    status = ingest(root, posts)
+    if status == 0:
+        for path in paths:
+            path.unlink()
+    return status
+
+
+def ingest(root: Path, posts: list[Post]) -> int:
+    denylist = load_denylist(root / "config/x_denylist.txt")
+    topics = load_topics(root / "config/interests.toml")
     posts = _resolve_posts(posts, denylist)
     rows = aggregate(posts)
     log.info("posts with links: %d, distinct links: %d", len(posts), len(rows))

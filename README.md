@@ -26,7 +26,11 @@ python3 -m http.server -d _site   # ローカル確認
 
 ## X（ローカルの Chrome で巡回）
 
-X は CI からは取れないので、この Mac で専用の Chrome プロファイル（`private/x-profile/`、gitignore 済み）を使って巡回し、結果の `data/x/YYYY-MM-DD.json` だけをコミットします。CI の `collect` は `x` ソースとしてこのファイル（直近 48 時間に初めて見たもの）をネットワークなしで読み込みます。
+X は CI からは取れないので、この Mac で巡回し、結果の `data/x/YYYY-MM-DD.json` だけをコミットします。
+
+**普段使いの Chrome から（標準）**: Claude Code セッションが chrome-live MCP で既存の Chrome に接続し、ブックマーク・いいね・フォロー中タイムラインで `ops/x-snapshot.js` を `evaluate_script` して `private/x-snap/<page>.json` に保存します。スナップショットに残るのは外部リンク（t.co 含む）といいね・リポスト数だけで、本文・名前・ハンドルはページの外に出ません。広告（プロモーション表示、`twclid` 付きリンク）は除外します。`uv run digest x ingest` がそれを `data/x/` に取り込み、成功したらスナップショットを消します。Chrome の新しいリモートデバッグは接続のたびに許可ダイアログを出すため、launchd などの無人ジョブからは既存 Chrome に接続できません（2026-12-14 に確認）。セッション内の定期実行で回します。
+
+**専用プロファイルから（無人で回したい場合）**: `private/x-profile/`（gitignore 済み）に一度ログインしておけば `digest x crawl` が単独で巡回できます。CI の `collect` は `x` ソースとしてこのファイル（直近 48 時間に初めて見たもの）をネットワークなしで読み込みます。
 
 ```sh
 uv run digest x login     # 専用プロファイルで x.com/login を開き、ログインを待つ（最大 10 分）

@@ -137,8 +137,15 @@ def load_denylist(path: Path) -> list[str]:
     return [l.removeprefix("*.") for l in lines if l]
 
 
+def is_ad(url: str) -> bool:
+    """X appends twclid to links clicked from promoted posts."""
+    return any(k == "twclid" for k, _ in parse_qsl(urlsplit(url).query))
+
+
 def denied(url: str, denylist: list[str]) -> bool:
-    """Denylist entries are domains (suffix match) or domain/path-prefix."""
+    """Ads (twclid) and denylist entries: domains (suffix match) or domain/path-prefix."""
+    if is_ad(url):
+        return True
     p = urlsplit(url)
     host = p.netloc.lower().removeprefix("www.")
     for entry in denylist:

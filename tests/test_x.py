@@ -98,3 +98,22 @@ def test_x_source_reads_last_48h(tmp_path):
 def test_privacy_gate_scans_data_x(tmp_path):
     _write(tmp_path / "data/x", "2026-12-13", [Item("x", "1", "by @someone", "https://a.dev", "", 0, 1, "")])
     assert any("data/x" in l for l in find_leaks(tmp_path))
+
+
+def test_snapshot_format_from_own_chrome_parses():
+    from digest.x_links import extract_posts
+    html = ('<article data-testid="tweet"><a href="https://t.co/abc">example.com/post</a>'
+            '<a href="https://blog.example.org/x"></a>'
+            '<button data-testid="like" aria-label="1,204 Likes. Like"></button>'
+            '<button data-testid="retweet" aria-label="31 reposts. Repost"></button></article>\n'
+            '<article data-testid="tweet"><a href="https://x.com/someone"></a></article>')
+    posts = extract_posts(html)
+    assert len(posts) == 1
+    assert posts[0].likes == 1204 and posts[0].reposts == 31
+    assert "https://blog.example.org/x" in posts[0].links
+
+
+def test_links_from_promoted_posts_are_denied():
+    from digest.x_links import denied
+    assert denied("https://shop.example.com/p/1?twclid=2abc", [])
+    assert not denied("https://blog.example.org/post?id=3", [])

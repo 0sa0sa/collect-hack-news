@@ -87,9 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     m = sub.add_parser("media", help="videos are GitHub release assets (tag media), not git files")
     m.add_argument("step", choices=["publish", "check"], help="publish: upload content/media/*.mp4; check: every mp4 a post uses is in the release")
     x = sub.add_parser("x", help="crawl X with a dedicated Chrome profile (private/x-profile/) into data/x/")
-    x.add_argument("step", choices=["login", "crawl"],
+    x.add_argument("step", choices=["login", "crawl", "ingest"],
                    help="login: open the profile at x.com/login and wait; crawl: following, bookmarks, likes -> data/x/YYYY-MM-DD.json")
     x.add_argument("--headful", action="store_true", help="crawl in an off-screen window instead of headless")
+    x.add_argument("snapshots", nargs="*", type=Path, help="ingest: snapshot files from ops/x-snapshot.js (default private/x-snap/*.json)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     root = args.root.resolve()
@@ -103,6 +104,12 @@ def main(argv: list[str] | None = None) -> int:
         return media.publish(root) if args.step == "publish" else media.check(root)
     if args.cmd == "x":
         from digest import x_crawl
+        if args.step == "ingest":
+            snaps = args.snapshots or sorted((root / "private/x-snap").glob("*.json"))
+            if not snaps:
+                logging.getLogger("digest").info("no X snapshots to ingest")
+                return 0
+            return x_crawl.ingest_snapshots(root, snaps)
         return x_crawl.login(root) if args.step == "login" else x_crawl.crawl(root, headful=args.headful)
     if args.cmd == "video":
         return video_cmd(root, args.step, args.slug, args.kind)
