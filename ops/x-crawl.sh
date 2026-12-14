@@ -9,6 +9,10 @@ export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/u
 mkdir -p private
 exec >>private/x-crawl.log 2>&1
 echo "== $(date -u +%Y-%m-%dT%H:%M:%SZ) local job"
+# launchd and the Claude session's schedule both run this; only one at a time
+LOCK=private/local-job.lock
+if ! mkdir "$LOCK" 2>/dev/null; then echo "another run holds $LOCK; skipping"; exit 0; fi
+trap 'rmdir "$LOCK"' EXIT
 status=0
 
 # X posts arrive as snapshots taken in the operator's own Chrome (ops/x-snapshot.js); ingest whatever is waiting.
