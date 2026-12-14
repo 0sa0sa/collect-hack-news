@@ -61,6 +61,17 @@ def _str(v) -> bool:
     return isinstance(v, str) and v.strip() != ""
 
 
+def svg_problem(svg) -> str | None:
+    """Why `svg` is not one self-contained <svg> element with a viewBox, or None."""
+    if not (isinstance(svg, str) and svg.lstrip().startswith("<svg") and svg.rstrip().endswith("</svg>")):
+        return "must be one <svg>...</svg> element"
+    if "viewBox" not in svg:
+        return "needs a viewBox"
+    if m := EXTERNAL.search(svg):
+        return f"must be self-contained (found {m.group()!r})"
+    return None
+
+
 def parse_script(obj, kind: str, marks: set[str] | None = None, headings: set[str] | None = None) -> Script:
     """Validate a decoded script. `marks` are timeline marker ids and
     `headings` the post's headings; each is checked only when given."""
@@ -102,12 +113,8 @@ def parse_script(obj, kind: str, marks: set[str] | None = None, headings: set[st
                 errs.append(f"{where}: line longer than {MAX_LINE} chars: {l[:20]}...")
         svg, clip, fig = s.get("svg"), s.get("clip"), s.get("figure")
         if sk == "diagram":
-            if not (isinstance(svg, str) and svg.lstrip().startswith("<svg") and svg.rstrip().endswith("</svg>")):
-                errs.append(f"{where}.svg must be one <svg>...</svg> element")
-            elif "viewBox" not in svg:
-                errs.append(f"{where}.svg needs a viewBox")
-            elif m := EXTERNAL.search(svg):
-                errs.append(f"{where}.svg must be self-contained (found {m.group()!r})")
+            if problem := svg_problem(svg):
+                errs.append(f"{where}.svg {problem}")
         elif svg is not None:
             errs.append(f"{where}: only diagram scenes have svg")
         if sk == "demo":

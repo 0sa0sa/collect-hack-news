@@ -15,8 +15,16 @@ PATTERNS = {
     "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})"),
 }
 ALLOWED = {"noreply@anthropic.com"}
-SCANNED = ("content/posts", "content/scripts", "config", "sandbox/out", "data/x")
+SCANNED = ("content/posts", "content/scripts", "config", "sandbox/out", "data/x", "data/summaries")
 TEXT = {".md", ".toml", ".txt", ".html", ".json", ".log", ".svg"}
+
+
+def scan_text(text: str) -> list[tuple[int, str, str]]:
+    """(line number, kind, match) for every string that looks like personal information."""
+    return [(n, kind, m.group())
+            for n, line in enumerate(text.splitlines(), 1)
+            for kind, rx in PATTERNS.items()
+            for m in rx.finditer(line) if m.group() not in ALLOWED]
 
 
 def find_leaks(root: Path) -> list[str]:
@@ -25,9 +33,6 @@ def find_leaks(root: Path) -> list[str]:
         for path in sorted((root / base).rglob("*")):
             if path.suffix not in TEXT or not path.is_file():
                 continue
-            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                for kind, rx in PATTERNS.items():
-                    for m in rx.finditer(line):
-                        if m.group() not in ALLOWED:
-                            leaks.append(f"{path.relative_to(root)}:{n}: {kind}: {m.group()}")
+            for n, kind, hit in scan_text(path.read_text(encoding="utf-8", errors="replace")):
+                leaks.append(f"{path.relative_to(root)}:{n}: {kind}: {hit}")
     return leaks
