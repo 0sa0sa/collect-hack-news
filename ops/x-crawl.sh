@@ -1,24 +1,35 @@
 #!/bin/bash
-# One X crawl, then commit and push data/x/ only. Run by launchd every 6 hours
-# (ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
+# The local job, run by launchd every 6 hours (ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
+# X crawl -> pull the CI-collected data -> summarize the latest day's picks -> commit and push data/x/ and
+# data/summaries/ only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 mkdir -p private
 exec >>private/x-crawl.log 2>&1
-echo "== $(date -u +%Y-%m-%dT%H:%M:%SZ) x crawl"
+echo "== $(date -u +%Y-%m-%dT%H:%M:%SZ) local job"
+status=0
 
-uv run digest x crawl || { echo "crawl failed (exit $?)"; exit 1; }
+uv run digest x crawl || { status=$?; echo "crawl failed (exit $status); summarizing anyway"; }
 
 if [ "$(git branch --show-current)" != "main" ]; then
-  echo "not on main; leaving data/x uncommitted"; exit 0
+  echo "not on main; leaving data uncommitted"; exit "$status"
 fi
 git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
-git add data/x
-if git diff --cached --quiet -- data/x; then
-  echo "no data/x changes"; exit 0
+
+uv run digest summarize || { echo "summarize failed (exit $?)"; status=1; }
+
+paths=()
+for p in data/x data/summaries; do [ -e "$p" ] && paths+=("$p"); done
+[ ${#paths[@]} -gt 0 ] || { echo "no local data"; exit "$status"; }
+git add -- "${paths[@]}"
+if git diff --cached --quiet -- "${paths[@]}"; then
+  echo "no data changes"; exit "$status"
 fi
-# commit only data/x even if other paths are staged; author = the repo's git identity
-git commit -m "data: x crawl $(date -u +%Y-%m-%dT%H:%MZ)" -- data/x || exit 1
+# commit only these paths even if others are staged; author = the repo's git identity
+git commit -m "data: local job $(date -u +%Y-%m-%dT%H:%MZ)" -- "${paths[@]}" || exit 1
+# summarizing takes minutes; CI may have pushed meanwhile
+git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
 git push origin HEAD:main || { echo "push failed"; exit 1; }
+exit "$status"
