@@ -1,0 +1,26 @@
+{
+ "id": "73d8667db1b8",
+ "url": "https://www.stylewarning.com/posts/miser/",
+ "title": "Miser: an economical Common Lisp",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ya5mq2/miser_economical_common_lisp",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:27:23Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Miser は、ANSI Common Lisp（規格で定められた Lisp 方言）を実装した新しい処理系です。著者によると、Common Lisp には「重い」という印象がつきまとっています。最も普及している処理系では実行ファイルが数十〜数百MBになることがあり、使えるメモリの上限（ヒープサイズ）を前もって決めておく必要もあります。著者は、コマンドラインの小さなツールやサーバーに置くアプリを手軽に作れて、実用にも耐える処理系がないと感じ、Miser を開発したと説明しています。\n\nMiser は64ビットで動き、ヒープの上限が固定されていないため、必要に応じて控えめに広がります。Lisp のコードは、OS をまたいで使える小さなバイトコード（仮想マシンが実行する中間形式）に変換されます。ツリーシェイキング（使わないコードを削る処理）をかけると、Hello World の実行ファイルは約1MiBになります。処理系全体でも約3MiBで、REPL（対話実行環境）の起動に使うメモリも約3MiBです。SBCL のクロスコンパイルや、Coalton（Lisp 上の静的型付き言語）の読み込みにも対応しています。Coalton の読み込みは約3.5分で、CLISP の約5分、ECL の約35分より速いとしています。一方、実行速度は SBCL や CCL より2〜5倍遅いと著者自身が認めています。対応環境は Windows、macOS、Linux です。\n\n後半で著者は、Miser の開発に AI の助けを借りたことを明かしています。設計と最終的な責任は自分にあり、AI は「とても優秀なインターン」のような共同作業の相手だったと位置づけています。AI が生成したコードが他のプロジェクトのコードを写している可能性は否定しきれないとしつつ、確認に努めたと述べています。具体的な指摘があれば調べて対応するとしています。",
+ "points": [
+  "Common Lisp の「重さ」を解消するために作られた新しい処理系 Miser が発表された",
+  "ツリーシェイキングで Hello World の実行ファイルが約1MiB、REPL の使用メモリも約3MiB",
+  "可搬なバイトコード方式で、Windows・macOS・Linux に対応し、コード署名もできる",
+  "速度は SBCL より2〜5倍遅いが、ECL や CLISP には並ぶか上回るとしている",
+  "AI の支援を受けて開発したが、設計と責任は著者が持つと明言している"
+ ],
+ "why_you": "一致した興味トピックはありません。小さく配りやすい実行ファイルや、AI と協力して処理系を作る進め方に関心のある人には参考になる記事です。",
+ "discussion": "コメントは期待と疑問が混ざっています。あるコメントは、SBCL に使わないコードを削る仕組みを足すのではなく、なぜ新しい処理系を作ったのかと問いかけています。さらに、CLISP を今も使う人がいるのか、今後高速化する予定はあるのか、Clasp と比べないのはなぜか、という疑問も挙げています。別のコメントは、Miser の資料にある機能に驚いています。musl を使った静的バイナリ、`#!/usr/bin/env miser` で始めるスクリプト、ほかのプラットフォーム向けの実行ファイル生成などです。このコメントは「本当に動くなら大きな変化だ」と評価しています。ただ同時に、FFI（他言語のライブラリを呼ぶ仕組み）やソケットがまだない点も指摘しています。そもそも SBCL のバイナリサイズはそれほど問題なのか、と疑問視する声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Miser が小さな実行ファイルを作る流れ</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"200\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Lisp のコード</text><text x=\"210\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ANSI 準拠</text><line x1=\"360\" y1=\"275\" x2=\"440\" y2=\"275\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"200\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">可搬バイトコード</text><text x=\"600\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">OS をまたいで共通</text><line x1=\"750\" y1=\"275\" x2=\"830\" y2=\"275\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"200\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">ツリーシェイク</text><text x=\"990\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">約1MiB の実行物</text><rect x=\"150\" y=\"440\" width=\"400\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"350\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ヒープ上限なし</text><text x=\"350\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">REPL は約3MiB</text><rect x=\"650\" y=\"440\" width=\"400\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"850\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">代償: 速度</text><text x=\"850\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">SBCL の2〜5倍遅い</text></svg>",
+ "diagram_caption": "バイトコード化と不要コードの削除で小さな実行ファイルを作る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

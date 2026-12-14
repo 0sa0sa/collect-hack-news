@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="50" font-weight="700">Miser：軽量なCommon Lisp処理系</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">Hello Worldが約1MiB。小さく配れるLisp処理系が登場</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="232" width="340" height="220" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="234" y="282" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">従来の処理系</text>
+<text x="234" y="336" font-size="26" text-anchor="middle">実行ファイルが</text>
+<text x="234" y="372" font-size="26" text-anchor="middle">数十〜数百MB</text>
+<text x="234" y="420" font-size="26" fill="#5d6962" text-anchor="middle">メモリ上限を事前に固定</text>
+<line x1="420" y1="342" x2="490" y2="342" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="490,326 516,342 490,358" fill="#2f6b12"/>
+<rect x="532" y="232" width="340" height="220" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="702" y="282" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">Miser</text>
+<text x="702" y="336" font-size="26" text-anchor="middle">処理系全体でも</text>
+<text x="702" y="372" font-size="26" text-anchor="middle">約3MiB</text>
+<text x="702" y="420" font-size="26" fill="#5d6962" text-anchor="middle">メモリは必要に応じ拡大</text>
+<text x="468" y="500" font-size="26" fill="#5d6962" text-anchor="middle">ツリーシェイキング＝使わないコードを削る処理</text>
+<text x="1060" y="320" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">約1MiB</text>
+<text x="1060" y="380" font-size="26" fill="#5d6962" text-anchor="middle">Hello Worldの</text>
+<text x="1060" y="416" font-size="26" fill="#5d6962" text-anchor="middle">実行ファイル</text>
+<rect x="64" y="556" width="362" height="108" rx="14" fill="#e3eeda"/>
+<text x="245" y="620" font-size="26" text-anchor="middle">REPLの使用メモリ約3MiB</text>
+<rect x="459" y="556" width="362" height="108" rx="14" fill="#e3eeda"/>
+<text x="640" y="620" font-size="26" text-anchor="middle">Win・Mac・Linux対応</text>
+<rect x="854" y="556" width="362" height="108" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1035" y="620" font-size="26" fill="#c4501a" text-anchor="middle">速度はSBCL等の2〜5倍遅い</text>
+</g>
+</svg>

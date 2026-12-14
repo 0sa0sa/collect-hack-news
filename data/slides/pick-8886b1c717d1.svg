@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="104" font-size="52" font-weight="bold">WhatsApp企業APIに大きな障害</text>
+<text x="64" y="158" font-size="30" fill="#2f6b12" font-weight="bold">報告では、障害は企業向けAPI以外にも広がっていた</text>
+
+<rect x="70" y="225" width="420" height="214" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="280" y="285" font-size="34" font-weight="bold" text-anchor="middle">WhatsApp</text>
+<text x="280" y="330" font-size="34" font-weight="bold" text-anchor="middle">Business API</text>
+<text x="280" y="400" font-size="38" font-weight="bold" fill="#c4501a" text-anchor="middle">大きな障害</text>
+<text x="280" y="478" font-size="26" fill="#5d6962" text-anchor="middle">企業がやり取りを自動化するAPI</text>
+
+<text x="620" y="208" font-size="26" fill="#5d6962">コメントでの報告</text>
+<line x1="492" y1="332" x2="614" y2="257" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="492" y1="332" x2="614" y2="347" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="492" y1="332" x2="614" y2="437" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="620" y="225" width="590" height="64" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="644" y="267" font-size="28">WhatsApp：画像などが送れない</text>
+<rect x="620" y="315" width="590" height="64" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="644" y="357" font-size="28">Instagram：画像が読み込めない</text>
+<rect x="620" y="405" width="590" height="64" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="644" y="447" font-size="28">他社サービスや複数の国でも報告増</text>
+
+<rect x="48" y="520" width="373" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="520" width="10" height="150" fill="#2f6b12"/>
+<text x="80" y="582" font-size="28">本文は取得できず、</text>
+<text x="80" y="628" font-size="28">コメントからの推測</text>
+
+<rect x="453" y="520" width="373" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="453" y="520" width="10" height="150" fill="#2f6b12"/>
+<text x="485" y="582" font-size="28">WhatsAppや</text>
+<text x="485" y="628" font-size="28">Instagramも不調</text>
+
+<rect x="858" y="520" width="374" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="858" y="520" width="10" height="150" fill="#c4501a"/>
+<text x="890" y="582" font-size="28">Azure障害との関係は</text>
+<text x="890" y="628" font-size="28">確認できない</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "b0ee6fa0fc70",
+ "url": "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+ "title": "Cryptography for normies – A brief primer on keys, tactics, and threats",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50843049",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:27:23Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "12月2日、米国の政府機関（ONCD、NSA、CISA）が共同声明を出した。AI企業が、いま使われている暗号の一部に関わる発見を報告したという内容だが、詳しいことは明らかにされていない。この記事は、関連する報道を読み解くための基本用語を初心者向けにまとめた解説である。暗号は大きく2種類に分かれる。暗号化と復号に同じ鍵を使う「共通鍵暗号」（AESなど）と、公開鍵と秘密鍵の組を使う「公開鍵暗号」（RSA、DSA、楕円曲線暗号＝ECC）だ。今回懸念が向けられているのは、今のところ公開鍵暗号だけだとしている。\n\n公開鍵暗号は、暗号を破れるほど大規模な量子計算機（量子の性質を使って特定の計算を高速に行う計算機。この規模のものはまだ存在しない）があれば破られるとされている。そのため、ML-KEMやML-DSAといった耐量子暗号への切り替えがすでに進んでいる。声明は今回の発見を「即時かつ広範な脅威」ではないとした。専門家はこれについて、鍵1つを破るのに大きな計算が必要なら、狙われるのは一部の重要な鍵に限られると説明する。影響を受けるアルゴリズムはどれか、についても情報が食い違っている。ECCを挙げる報道もあるが、推測には根拠がないという専門家の声も紹介されている。\n\n記事はほかに、鍵の強さを表すビット強度（破るのに必要な計算回数の目安）の見方にも触れている。また、いま集めた暗号文を将来解読する「収穫して後で解読」という危険性も取り上げている。一般の利用者がすべきことは、ブラウザとOSを最新に保つことくらいだという。例としてCloudflareでは、人間による通信の72.9%がすでに耐量子暗号を使っていると紹介している。",
+ "points": [
+  "米政府機関は、AI企業が一部の暗号に関わる発見を報告したと発表したが、詳細は出ていない",
+  "懸念の対象は公開鍵暗号（RSA・ECCなど）で、共通鍵暗号のAESは量子攻撃にも比較的強い",
+  "声明は「即時かつ広範な脅威ではない」とし、狙われるのは一部の重要な鍵に限られるとの見方がある",
+  "影響するアルゴリズムは情報が食い違っており、専門家は推測に根拠がないと注意している",
+  "耐量子暗号への移行はすでに進んでおり、一般利用者はソフトを最新に保てばよい"
+ ],
+ "why_you": "セキュリティやネットワークに関心のある読者が、AIや量子計算機が暗号を破るといったニュースを冷静に評価するための基礎用語と判断材料がまとまっている。",
+ "discussion": "目立ったのは、「一般人向け」をうたっているのに初心者向けになっていないという批判だ。「耐量子」「鍵交換」などの用語を説明なしに使い、楕円曲線の式を示しても暗号との関係が分からないと指摘されている。鍵の強さの節も細かすぎて素人の役に立たない、という意見もあった。別のコメントは、一般の人が不安になる必要はないと主張する。銀行口座は補償があり、身分証は再発行でき、写真は手元にも保存しておけばよいので、仮に暗号が破られても世界は終わらないという。ほかに、記事中の斜線入りのゼロの書体が気になるという声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"12\" markerHeight=\"12\" refX=\"6\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"72\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">懸念されているのはどちらの暗号か</text><rect x=\"60\" y=\"120\" width=\"500\" height=\"340\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">共通鍵暗号</text><text x=\"310\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">同じ鍵で暗号化・復号</text><text x=\"310\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">例: AES</text><text x=\"310\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">量子攻撃にも比較的強い</text><rect x=\"640\" y=\"120\" width=\"500\" height=\"340\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#c4501a\">公開鍵暗号</text><text x=\"890\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">公開鍵と秘密鍵のペア</text><text x=\"890\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">例: RSA・DSA・ECC</text><text x=\"890\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">今回の懸念の対象</text><line x1=\"890\" y1=\"462\" x2=\"890\" y2=\"520\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><rect x=\"640\" y=\"530\" width=\"500\" height=\"110\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"575\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">耐量子暗号へ移行中</text><text x=\"890\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ML-KEM・ML-DSA</text></svg>",
+ "diagram_caption": "懸念は公開鍵暗号に向けられ、耐量子暗号への移行が進む",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "0d58ecbacf07",
+ "url": "https://aspiz.uk/goboscript/docs/getting-started/basic-examples.html",
+ "title": "goboscript is a text-based programming language that compiles to Scratch",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ylj6dt/goboscript_is_text_based_programming",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:27:48Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "goboscript は、Scratch（ブロックを並べてプログラムを組み立てる学習向けの環境）向けのプログラムを、ブロックではなくテキストで書けるようにする言語です。書いたコードは Scratch のプロジェクトにコンパイル（別の形式に変換）されます。今回の記事は公式ドキュメントの「基本的な例」のページで、スプライト（Scratch で動くキャラクター）ごとの .gs ファイルに、例を一つずつ試していく形で文法を紹介しています。\n\n扱う範囲は一般的なプログラミング言語とほぼ同じです。2 進数・16 進数・8 進数の数値、エスケープを含む文字列、真偽値（コンパイル後は 1 と 0 になる）があります。演算子は四則演算、切り捨て除算、剰余、`&` による文字列連結、`+=` などの複合代入、比較、and/or/not です。制御構文は if/elif/else、回数指定の repeat、条件が真になるまで回す until、無限ループの forever です。処理の開始は、旗が押されたときに動く `onflag` ブロックに書きます。\n\n処理のまとまりは、値を返さない `proc`（手続き）と値を返す `func`（関数）で書き分けます。引数は `$name` のように `$` を付けて参照し、`local` でローカル変数を宣言します。関数は画面の再描画なしで動く手続きの中から呼ぶ、という注意も書かれています。データ構造は、1 始まりのリスト（テキストファイルから読み込むこともできる）、構造体（複数の値を一つにまとめる型）、列挙型（名前付きの定数の集まり）を用意しています。",
+ "points": [
+  "goboscript はテキストで書いたコードを Scratch のプロジェクトに変換する言語",
+  "数値は 2・8・16 進数で書け、真偽値は 1 と 0 としてコンパイルされる",
+  "if/elif/else、repeat、until、forever などの制御構文がそろっている",
+  "値を返さない proc と値を返す func があり、引数は $ を付けて参照する",
+  "1 始まりのリスト、構造体、列挙型を使え、リストはファイルから読み込める"
+ ],
+ "why_you": "一致した興味トピックはありません。ビジュアルプログラミングとテキストのコードをつなぐ試みとして、言語設計や教育向けツールに関心のある人には参考になると思われます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">テキストから Scratch へ</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"240\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">.gs ファイル</text><text x=\"210\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">テキストで書く</text><text x=\"210\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">proc / func</text><line x1=\"370\" y1=\"320\" x2=\"440\" y2=\"320\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"200\" width=\"300\" height=\"240\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">goboscript</text><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">コンパイル</text><line x1=\"760\" y1=\"320\" x2=\"830\" y2=\"320\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"200\" width=\"300\" height=\"240\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">Scratch</text><text x=\"990\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">プロジェクト</text><text x=\"990\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ブロックで動く</text><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">リスト・構造体・列挙型も使える</text></svg>",
+ "diagram_caption": "テキストで書いたコードを Scratch のプロジェクトに変換する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

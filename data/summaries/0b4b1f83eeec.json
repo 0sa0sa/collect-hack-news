@@ -1,0 +1,26 @@
+{
+ "id": "0b4b1f83eeec",
+ "url": "https://bitrotlab.com/hdd-simulator/",
+ "title": "An Interactive HDD Simulator",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50853857",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T09:27:46Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "ハードディスク（HDD）の内部を断面で見せ、動作音まで再現するブラウザ上のシミュレーターの紹介ページです。モデルは10枚のプラッタ（データを記録する円盤）を持つ7,200回転のデータセンター向けドライブです。音は録音ではありません。シミュレーション中のドライブの動きから、その場で合成しています。利用者のファイルには一切触れないと説明されています。\n\nページの中心は、音と内部の動きの対応です。起動時のうなりは、モーターがプラッタを約12秒で定速まで回す音です。作業中のカチカチ音は、アクチュエータアーム（読み書きヘッドを動かす腕）が別のトラック（同心円状の記録帯）へ跳ぶ音です。静かになった後の1回のクリックは、ヘッドの退避（パーキング）で、正常な動作です。同じ箇所を何度も読み直す音は、不良セクタ（読めなくなった記録単位）を再読込しようとしている音です。クリックを繰り返して何も読めない「クリック・オブ・デス」になったら、電源を切って修理ツールは使わないよう勧めています。\n\nシーク時間などのタイミングは公表値に近づけたとしています。ただし音の形や故障の再現は、作者による推定・演出です。不良セクタは「4KiBの穴」として一部のファイルを壊しますが、ドライブ全体が故障すればすべてのファイルが失われます。そのため、別の場所にバックアップを置くことが大事だ、という話につなげています。",
+ "points": [
+  "10枚プラッタ・7,200回転のHDDを、断面図とその場で合成した音で再現している",
+  "作業中のカチカチ音はアームのトラック移動で、連続した読み出しではほぼ無音になる",
+  "退避時の1回のクリックは正常で、同じ箇所の反復は不良セクタの再読込を示す",
+  "クリックを繰り返して読めない状態では、電源を切って修理ツールを使わないよう勧めている",
+  "タイミングは公表値に近いが、音の形や故障の再現は推定・演出だと明記している"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、ストレージの仕組みやデータ保護、ブラウザでの音声合成に関心がある人には取っつきやすい内容です。",
+ "discussion": "多くのコメントは、子どもの頃に聞いたドライブ音を懐かしみ、高速で正確なアームの動きに改めて驚いています。HDDがないSSD世代として、音で故障を推測できないのが寂しいという声もあります。技術的な疑問としては、ヘッドとディスク面の極小の隙間についてや、機械式アームの代わりに読み取りヘッドを並べられないのかという問いが出ています。一方で、作業中にアームが動いていないように見えるという不具合らしき報告があります。配色がAIツールっぽいという指摘や、「Slop」（AIが量産した粗悪な生成物の意）と切り捨て、実物を開けて壊れるまで眺めるべきだという否定的な意見もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"72\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\" font-weight=\"bold\">HDDの音が意味すること</text><rect x=\"60\" y=\"125\" width=\"460\" height=\"85\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"290\" y=\"178\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">うなり音が上がる</text><line x1=\"530\" y1=\"167\" x2=\"610\" y2=\"167\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"125\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"178\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">回転を7,200RPMへ</text><rect x=\"60\" y=\"230\" width=\"460\" height=\"85\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"290\" y=\"283\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">作業中のカチカチ</text><line x1=\"530\" y1=\"272\" x2=\"610\" y2=\"272\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"230\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"283\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">アームがトラック移動</text><rect x=\"60\" y=\"335\" width=\"460\" height=\"85\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"290\" y=\"388\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">静かな後に1回カチッ</text><line x1=\"530\" y1=\"377\" x2=\"610\" y2=\"377\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"335\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"388\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">ヘッド退避（正常）</text><rect x=\"60\" y=\"440\" width=\"460\" height=\"85\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"290\" y=\"493\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">同じ小さな動きの反復</text><line x1=\"530\" y1=\"482\" x2=\"610\" y2=\"482\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"440\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"493\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">不良セクタの再読込</text><rect x=\"60\" y=\"545\" width=\"460\" height=\"85\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"290\" y=\"598\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">クリックと回転音の反復</text><line x1=\"530\" y1=\"587\" x2=\"610\" y2=\"587\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"545\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"598\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">クリック・オブ・デス</text></g></svg>",
+ "diagram_caption": "シミュレーターが示す、HDDの音とその意味の対応",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
