@@ -1,0 +1,25 @@
+{
+ "id": "ad4ea7f504f3",
+ "url": "https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/",
+ "title": "Be sure to clean up your SPF records when moving hosts",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883376",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:06:33Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "筆者は、実在する組織を名乗る偽のメールを受け取った。その組織は以前、メール送信もできるホスティング事業者を使っていた。そのため自分のドメインのSPFレコード（そのドメイン名でメールを送ってよいサーバーをDNSに登録しておく仕組み）に、事業者の送信サーバーを許可する include の記述を入れていた。\n\nその後、組織は別の事業者へ移ったが、古い include の記述を消し忘れていた。フィッシング詐欺の犯人がこれに気づき、旧事業者で自分のアカウントを作った。そこから組織のドメインを名乗るメールを送ると、SPFの検査を問題なく通ってしまったという。受け取る側からは、正規の送信元と区別しにくい状態だった。\n\n筆者の教訓は、ホスティングを移るときには、事業者がメールを送れるように追加したSPFの記述を必ず片付けることだ。事業者のメール送信機能を使っていた場合は、特に注意が必要だとしている。なお、旧事業者が新しいアカウントに対してドメインの持ち主かどうかを確認していたかは、本文からは分からない。",
+ "points": [
+  "移転前の事業者を許可するSPFの include が、移転後も残っていた",
+  "詐欺の犯人は旧事業者にアカウントを作り、組織のドメインを名乗ってメールを送った",
+  "その偽メールはSPFの検査をそのまま通過した",
+  "ホスティングを移るときは、不要になったSPFの記述を削除すべきだと筆者は勧めている"
+ ],
+ "why_you": "一致した興味トピックはないが、自分のドメインでメールやホスティングを運用している人なら誰でも当てはまる、DNS設定の見落としによるなりすましの実例である。",
+ "discussion": "多くのコメントは、SPFだけでなりすましが成立するほど単純ではないと指摘している。一般的な送信サービスは、SPFとは別に、ドメインがアカウントの持ち主のものかを確認するからだ。一方、SPFより DKIM（送信メールに電子署名を付ける仕組み）の記録を片付けるほうが重要だという意見もある。事業者が鍵をきちんと入れ替えるとは限らず、全顧客で同じ鍵を使い回す事業者がいても不思議ではないという懸念である。ほかに、メールを送らないドメインにも「-all」（すべて拒否）のSPFを設定しておくという助言や、DMARC（SPFとDKIMの結果をもとに受信側の扱いを決める仕組み）のないクラウド発のメールはすべて遮断しているという声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker><marker id=\"w\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">消し忘れたSPFが悪用される流れ</text><rect x=\"60\" y=\"150\" width=\"380\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"210\" font-size=\"30\" text-anchor=\"middle\">組織のドメイン</text><text x=\"250\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">SPFに旧事業者が残る</text><rect x=\"760\" y=\"150\" width=\"380\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"950\" y=\"210\" font-size=\"30\" text-anchor=\"middle\">旧ホスティング</text><text x=\"950\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">すでに移転済み</text><line x1=\"440\" y1=\"225\" x2=\"750\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"595\" y=\"205\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">送信を許可</text><rect x=\"760\" y=\"440\" width=\"380\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"950\" y=\"500\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">詐欺の犯人</text><text x=\"950\" y=\"550\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">旧事業者に新規登録</text><line x1=\"950\" y1=\"440\" x2=\"950\" y2=\"310\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#w)\"/><rect x=\"60\" y=\"440\" width=\"380\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"250\" y=\"500\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">偽メール</text><text x=\"250\" y=\"550\" font-size=\"28\" text-anchor=\"middle\">SPF検査を通過</text><line x1=\"760\" y1=\"515\" x2=\"450\" y2=\"515\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#w)\"/><text x=\"605\" y=\"495\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">組織を名乗る</text><text x=\"600\" y=\"640\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">移転時に include を削除する</text></g></svg>",
+ "diagram_caption": "旧事業者を許可したままのSPFが、なりすましに使われる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

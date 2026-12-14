@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="bold" fill="#17211b">Common Lisp データ構造の早見表</text>
+<text x="64" y="172" font-size="30" fill="#2f6b12" font-weight="bold">対応表は30件が目安：少なければalist、多ければハッシュ表</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="228" width="340" height="172" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="234" y="272" font-size="26" fill="#5d6962" text-anchor="middle">少数・先頭に追加</text>
+<text x="234" y="326" font-size="36" font-weight="bold" fill="#17211b" text-anchor="middle">リスト</text>
+<text x="234" y="374" font-size="26" fill="#5d6962" text-anchor="middle">コードを扱う場面にも</text>
+<line x1="410" y1="314" x2="462" y2="314" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="470" y="228" width="340" height="172" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="272" font-size="26" fill="#5d6962" text-anchor="middle">〜30件の対応表</text>
+<text x="640" y="326" font-size="36" font-weight="bold" fill="#17211b" text-anchor="middle">alist / plist</text>
+<text x="640" y="374" font-size="26" fill="#5d6962" text-anchor="middle">キーと値を並べたリスト</text>
+<line x1="816" y1="314" x2="868" y2="314" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="876" y="228" width="340" height="172" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1046" y="272" font-size="26" fill="#5d6962" text-anchor="middle">30件超・高速検索</text>
+<text x="1046" y="326" font-size="34" font-weight="bold" fill="#2f6b12" text-anchor="middle">ハッシュテーブル</text>
+<text x="1046" y="374" font-size="26" fill="#5d6962" text-anchor="middle">キーで素早く引ける表</text>
+<line x1="64" y1="430" x2="1210" y2="430" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<text x="1216" y="470" font-size="26" fill="#5d6962" text-anchor="end">要素の数が増える →</text>
+<circle cx="80" cy="536" r="7" fill="#2f6b12"/>
+<text x="100" y="545" font-size="28" fill="#17211b">7種の用途と基本操作を一覧</text>
+<circle cx="80" cy="592" r="7" fill="#2f6b12"/>
+<text x="100" y="601" font-size="28" fill="#17211b">伸長ベクタの末尾追加は通常O(1)</text>
+<circle cx="80" cy="648" r="7" fill="#c4501a"/>
+<text x="100" y="657" font-size="28" fill="#17211b">多次元配列はlengthやmapが使えない</text>
+<rect x="820" y="496" width="396" height="176" rx="12" fill="#e3eeda"/>
+<text x="1018" y="604" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">30件</text>
+<text x="1018" y="652" font-size="26" fill="#17211b" text-anchor="middle">超えたらハッシュ表へ</text>
+</g>
+</svg>

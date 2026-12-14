@@ -1,0 +1,26 @@
+{
+ "id": "8b595d50cefe",
+ "url": "https://scotto.me/blog/2026-12-12-common-lisp-data-structures-v2/",
+ "title": "Common Lisp data structures",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/3pawso/common_lisp_data_structures",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:03:17Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Common Lisp で使える主なデータ構造を、筆者が自分用の早見表としてまとめた記事です。リスト、alist（キーと値のペアを並べたリスト）、plist（キーと値を交互に並べた平たいリスト）、ベクタ、多次元配列、ハッシュテーブル、構造体（defstruct で定義する、項目が固定されたレコード型）の 7 種類を取り上げ、それぞれの向いている用途と作成・参照・変更・反復などの基本操作を項目ごとに整理しています。\n\n使い分けの目安として、要素が少なく先頭に追加していく場面やマクロでコードを扱う場面ではリスト、30 件程度までの小さな対応表では alist や plist、30 件を超えるキーと値の保存や高速な検索にはハッシュテーブルを勧めています。ベクタは添字で O(1)（データ量によらず一定時間）でアクセスでき、伸長可能なベクタなら末尾への追加も通常 O(1) です。一方、多次元配列は length や map などのシーケンス関数が使えず、サイズ変更にはコピーが伴うと説明しています。ハッシュテーブルでは、キーの型に合う最も狭い比較関数（:test）を選ぶよう勧めています。\n\n操作ごとの計算量の比較表もあり、ハッシュテーブルは平均 O(1) だが、再ハッシュやキーの衝突が起きると O(n) になりうるといった注意も添えています。最後に、cl-cookbook をもとにした型の階層図で、各型がどの型の下位型にあたるかを示しています。",
+ "points": [
+  "Common Lisp の主要データ構造 7 種の用途と基本操作をまとめた早見表",
+  "小さな対応表は alist・plist、30 件を超えるならハッシュテーブルが目安",
+  "伸長可能なベクタは容量に余裕があれば末尾への追加が O(1)",
+  "多次元配列はシーケンスではなく、length や map が使えない",
+  "操作ごとの計算量の比較表と、型の階層図が付いている"
+ ],
+ "why_you": "一致した興味トピックはありませんが、言語を問わず、データ構造を選ぶときの基準と計算量の考え方を復習できる記事です。",
+ "discussion": "渡されたコメントは 1 件だけです。そのコメントは本筋から外れると断ったうえで、リストや alist、plist が実装の細部や歴史的な話題としてではなく、今も本気で論じられていることに強い驚きを示しています。配列とハッシュマップを使えば十分だという立場です。さらに、Common Lisp の将来には期待しているとしつつ、コミュニティは機能を絞った標準のサブセットを既定にし、それ以外は非推奨扱いにして、高性能なデータ構造に共通の get・set で触れられる Clojure 風の API をそろえるべきだと主張しています。反対意見は渡されていないため、議論の広がりは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">用途で選ぶ Common Lisp のデータ構造</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"60\" y=\"120\" width=\"520\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"320\" y=\"170\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"32\">少量・先頭追加</text><text x=\"320\" y=\"220\" text-anchor=\"middle\">リスト</text><text x=\"320\" y=\"255\" text-anchor=\"middle\" fill=\"#5d6962\">小さな対応表は alist / plist</text><rect x=\"620\" y=\"120\" width=\"520\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"880\" y=\"170\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"32\">30件超のキーと値</text><text x=\"880\" y=\"220\" text-anchor=\"middle\">ハッシュテーブル</text><text x=\"880\" y=\"255\" text-anchor=\"middle\" fill=\"#5d6962\">検索・更新が平均 O(1)</text><rect x=\"60\" y=\"310\" width=\"520\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"320\" y=\"360\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"32\">添字で高速アクセス</text><text x=\"320\" y=\"410\" text-anchor=\"middle\">ベクタ</text><text x=\"320\" y=\"445\" text-anchor=\"middle\" fill=\"#5d6962\">伸長可能なら末尾追加 O(1)</text><rect x=\"620\" y=\"310\" width=\"520\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"880\" y=\"360\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"32\">行列・格子</text><text x=\"880\" y=\"410\" text-anchor=\"middle\">多次元配列</text><text x=\"880\" y=\"445\" text-anchor=\"middle\" fill=\"#c4501a\">シーケンス関数は不可</text><rect x=\"340\" y=\"500\" width=\"520\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"550\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"32\">項目が固定のレコード</text><text x=\"600\" y=\"600\" text-anchor=\"middle\">構造体</text><text x=\"600\" y=\"635\" text-anchor=\"middle\" fill=\"#5d6962\">速く省メモリ</text></g></svg>",
+ "diagram_caption": "用途別に見た主なデータ構造の選び方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

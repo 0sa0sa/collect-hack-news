@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">ファイルシステム比較：チェックサムが勝った</text>
+<text x="64" y="160" font-size="30" font-weight="700" fill="#2f6b12">データにもチェックサムを持つ方式は、壊れたデータを毎回見抜いた</text>
+<line x1="64" y1="188" x2="1216" y2="188" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="216" width="190" height="268" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="159" y="314" font-size="28" text-anchor="middle" fill="#17211b">ディスクが</text>
+<text x="159" y="352" font-size="28" text-anchor="middle" fill="#17211b">壊れた</text>
+<text x="159" y="390" font-size="28" text-anchor="middle" fill="#17211b">データを返す</text>
+
+<line x1="254" y1="300" x2="292" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="254" y1="400" x2="292" y2="425" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="298" y="216" width="250" height="118" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="423" y="256" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">XFS・ext4</text>
+<text x="423" y="291" font-size="26" text-anchor="middle" fill="#5d6962">通常RAID上</text>
+<text x="423" y="322" font-size="26" text-anchor="middle" fill="#5d6962">検査値なし</text>
+
+<rect x="298" y="366" width="250" height="118" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="423" y="404" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">ZFS・Btrfs・</text>
+<text x="423" y="438" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">bcachefs</text>
+<text x="423" y="472" font-size="26" text-anchor="middle" fill="#2f6b12">検査値で照合</text>
+
+<line x1="548" y1="275" x2="590" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="548" y1="425" x2="590" y2="425" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="596" y="216" width="210" height="118" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="701" y="266" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">エラーなしで</text>
+<text x="701" y="306" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">3回とも返した</text>
+
+<rect x="596" y="366" width="210" height="118" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="701" y="416" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">検出して</text>
+<text x="701" y="456" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">ファイル無事</text>
+
+<rect x="846" y="216" width="370" height="268" rx="12" fill="#e3eeda"/>
+<text x="1031" y="258" font-size="26" text-anchor="middle" fill="#5d6962">HDDのfsync付き</text>
+<text x="1031" y="292" font-size="26" text-anchor="middle" fill="#5d6962">ランダム書き込み</text>
+<text x="1031" y="388" font-size="84" font-weight="700" text-anchor="middle" fill="#2f6b12">3〜13倍</text>
+<text x="1031" y="432" font-size="26" text-anchor="middle" fill="#17211b">ZFS・bcachefsが</text>
+<text x="1031" y="466" font-size="26" text-anchor="middle" fill="#17211b">XFS・Btrfsより速い</text>
+
+<circle cx="76" cy="546" r="8" fill="#2f6b12"/>
+<text x="96" y="556" font-size="28" fill="#17211b">XFSは速いが破損に気づけない</text>
+<circle cx="76" cy="596" r="8" fill="#2f6b12"/>
+<text x="96" y="606" font-size="28" fill="#17211b">整合性検査の追加で防げるが最大97%遅く</text>
+<circle cx="76" cy="646" r="8" fill="#5d6962"/>
+<text x="96" y="656" font-size="28" fill="#17211b">NTFS・ReFSは未測定、推測にとどまる</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "a10299d630e4",
+ "url": "https://www.padoka.org/2026/09/25/checksums-won-btrfs-bcachefs-openzfs-xfs-ntfs-and-refs-in-late-2026/",
+ "title": "Checksums Won: Btrfs, Bcachefs, OpenZFS, XFS, NTFS and ReFS in Late 2026",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50880582",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:04:59Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "2026年9月時点で、Linux と Windows の主要なファイルシステム6種（Btrfs、bcachefs、OpenZFS、XFS、NTFS、ReFS）を比べた記事です。主な根拠は、公開ベンチマーク modern-fs-benchmark の実機測定です。測定は NVMe、SAS HDD、SSD と HDD の混在構成の3種類で行われています。速さだけでなく、冗長構成、スナップショット（ある時点の状態の保存）、圧縮、ディスク故障後の再構築も調べています。さらに、ディスクがエラーを出さずに壊れたデータを返す状況も試しています。NTFS と ReFS は測定の対象外で、筆者はそれらについての記述を設計からの推測だと断っています。\n\n中心の結論は「チェックサム（データが壊れていないか確かめるための検査値）が勝った」です。データにもチェックサムを持つコピーオンライト（上書きせず別の場所に書き込む方式）のファイルシステムは、壊れたデータを注入されても毎回ファイルを無事に保ちました。一方、通常の md/LVM RAID の上で動く XFS と ext4 は、HDD での3回の試行すべてで、壊れたデータをエラーなしで返しました。dm-integrity（ブロック単位で整合性を検査する仕組み）を足せば防げますが、書き込みは最大97%遅くなります。また HDD では、fsync（データを確実にディスクへ書き切る命令）を伴うランダム書き込みで、ZFS と bcachefs が XFS や Btrfs の約3〜13倍の性能を出しました。\n\nファイルシステムごとの評価は次のとおりです。OpenZFS は失えないデータの標準的な選択ですが、既定の 128K レコードサイズはスナップショットがある状態での小さな上書きに弱いとされます。Btrfs はスナップショットが速い反面、HDD では長く止まることがあり、RAID5/6 はまだ不安定です。bcachefs は最も野心的な設計ですが、Linux カーネル本体から外され、別配布になっています。XFS は速いものの、データの破損には気づけません。各構成の測定は3回ずつなので、20〜30%未満の差はノイズとみなすよう筆者は注意しています。",
+ "points": [
+  "データにもチェックサムを持つ方式は、壊れたデータを注入されても実機の全試行でファイルを守った",
+  "通常RAID上のXFSとext4は、HDDの3回すべてで壊れたデータをエラーなしで返した",
+  "HDDではZFSとbcachefsが、fsync付きランダム書き込みでXFS・Btrfsの約3〜13倍だった",
+  "ZFSは既定のレコードサイズだとスナップショット下の上書きが遅く、調整には別の代償がある",
+  "NTFSとReFSは測定していないため、それらの破損時の挙動は設計からの推測にとどまる"
+ ],
+ "why_you": "一致した興味トピックはありません。ストレージを選ぶとき、速さよりデータが壊れていないことを確かめられるかが大事だと、実測で示した記事として参考になります。",
+ "discussion": "コメントでは、チェックサムの評価が分かれています。チェックサムのないファイルシステムにデータを置くのはデータを大事にしていない証拠だ、という強い賛成があります。一方で、ディスク自体が正しいデータを返すか、何も返さないことを保証すべきで、ファイルシステムでの検査は応急処置にすぎない、という反論もあります。また、記事のあとにカーネルや各ファイルシステムの更新が続いたので、測定はもう古いという指摘もあります。この指摘には、bcachefs が Rust で書き直されたという主張も含まれますが、本文では確かめられません。ほかに、bcachefs のスナップショット削除が遅い理由を尋ねる声や、raidz1 よりも raidz2 を選ぶべきではないかという質問がありました。NTFS への書き込みが実用的になったことでデュアルブートが楽になるかという期待や、ページの文字が読みにくいという不満も見られます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='75' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>チェックサムの有無で結果が分かれた</text><rect x='50' y='270' width='340' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='220' y='328' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ディスクが</text><text x='220' y='368' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>壊れたデータを返す</text><rect x='480' y='140' width='360' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='660' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>チェックサムあり</text><text x='660' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Btrfs・bcachefs・ZFS</text><rect x='480' y='410' width='360' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='660' y='465' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>チェックサムなし</text><text x='660' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>XFS・ext4（通常RAID）</text><rect x='900' y='140' width='270' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1035' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>検出して</text><text x='1035' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>別コピーで修復</text><rect x='900' y='410' width='270' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1035' y='465' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>壊れたデータを</text><text x='1035' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>エラーなしで返す</text><line x1='390' y1='310' x2='474' y2='220' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='390' y1='370' x2='474' y2='460' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='840' y1='205' x2='894' y2='205' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='840' y1='475' x2='894' y2='475' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><text x='600' y='625' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>HDD実機3回：上は3回とも無事、下は3回とも破損</text></svg>",
+ "diagram_caption": "破損注入時、検査値の有無で返るデータが分かれた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

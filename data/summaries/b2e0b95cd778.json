@@ -1,0 +1,26 @@
+{
+ "id": "b2e0b95cd778",
+ "url": "https://github.com/igor-alexandrov/tabletist",
+ "title": "GitHub - igor-alexandrov/tabletist: A fast, native database client for PostgreSQL, MySQL and SQLite. Written in Rust with egui; runs on Linux, macOS and Windows.",
+ "source": "x",
+ "discussion_url": "https://github.com/igor-alexandrov/tabletist",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:55:26Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "Tabletist は、PostgreSQL・MySQL（MariaDB を含む）・SQLite などを扱うデータベースクライアント（データベースに接続して中身を見たり編集したりするアプリ）です。Rust と egui（Rust 製の GUI ライブラリ）で書かれたネイティブアプリで、Linux・macOS・Windows で動きます。BigQuery と Redis にもつながりますが、こちらは読み取り専用です。CSV・Parquet・JSON・Excel などのファイルが入ったフォルダーも、DuckDB（アプリ内で動く分析用データベース）を通して表として開けます。保存済みの PostgreSQL・MySQL・SQLite の接続を読み取り専用で結び付ければ、ファイルと稼働中のテーブルを 1 つのクエリで結合することもできます。\n\n誤操作を防ぐ仕組みが特に作り込まれています。接続には dev・staging・production といった環境の札を付けられ、本番は読み取り専用で開くのが既定です。表の編集は保存するまで保留され、保存時に 1 つのトランザクション（まとめて成功させるか、まとめて取り消す処理の単位）で書き込まれます。保存前に実行される SQL を確認でき、ほかの人がすでに変えた行は上書きせず、どちらの値を残すかを尋ねてきます。ほかにも、SSH トンネル、パスワードのシステムキーチェーン保存、補完と整形が付いた SQL エディタ、さまざまな形式へのエクスポートを備えています。\n\n作者は自分で測った比較表も載せています。1 台の Linux マシンでの計測では、最初の画面が出るまで 89 ms で、DBeaver の約 2 秒や Beekeeper Studio などより速かったとしています。メモリ使用量は軽い部類ですが、DB Browser for SQLite よりは多くなっています。いずれも作者自身の計測で、計測方法とスクリプトはリポジトリで公開されています。",
+ "points": [
+  "Rust と egui で書かれたネイティブのデータベースクライアントで、3 つの OS で動く",
+  "PostgreSQL・MySQL・SQLite に加え、BigQuery と Redis は読み取り専用で扱える",
+  "CSV や Parquet などのファイルを DuckDB 経由で表として開き、DB と結合できる",
+  "編集は 1 トランザクションで保存し、他人の変更と衝突すると上書きせずに尋ねる",
+  "作者の計測では起動の速さは比較した 9 アプリ中で最速、メモリも少ない部類"
+ ],
+ "why_you": "本番と開発の環境を分けて安全に扱う仕組みや SSH トンネル、TLS 接続など、インフラ運用でデータベースを触るときの実務に直結するツールです。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Tabletist がつなぐもの</text><rect x='40' y='140' width='360' height='110' rx='12' fill='#e3eeda'/><text x='220' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>PostgreSQL・MySQL</text><rect x='40' y='290' width='360' height='110' rx='12' fill='#e3eeda'/><text x='220' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>BigQuery・Redis</text><text x='220' y='380' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>読み取り専用</text><rect x='40' y='440' width='360' height='110' rx='12' fill='#e3eeda'/><text x='220' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>CSV・Parquet など</text><text x='220' y='530' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>DuckDB 経由</text><line x1='400' y1='195' x2='470' y2='300' stroke='#5d6962' stroke-width='4'/><line x1='400' y1='345' x2='470' y2='345' stroke='#5d6962' stroke-width='4'/><line x1='400' y1='495' x2='470' y2='390' stroke='#5d6962' stroke-width='4'/><rect x='470' y='250' width='280' height='190' rx='16' fill='#2f6b12'/><text x='610' y='335' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#ffffff'>Tabletist</text><text x='610' y='385' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>Rust + egui</text><line x1='750' y1='345' x2='800' y2='345' stroke='#5d6962' stroke-width='4'/><rect x='800' y='140' width='360' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='980' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>本番は読み取り専用</text><rect x='800' y='290' width='360' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='980' y='355' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>保存は1トランザクション</text><rect x='800' y='440' width='360' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='980' y='505' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>衝突した行は確認</text><text x='600' y='625' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Linux・macOS・Windows で動作</text></svg>",
+ "diagram_caption": "多様なデータ源を1つの安全なクライアントで扱う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "1f41864d8ea9",
+ "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
+ "title": "Native macOS on OnePlus Pad 2 Pro",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50881180",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:02:52Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "OnePlus Pad 2 Pro（OnePlusのAndroidタブレット）でmacOSを動かす、オープンソースのプロジェクトの紹介です。仮想化（別のOSの上で模擬的に動かす方式）は使っていません。macOSのカーネルであるXNUが、タブレットのハードウェアを直接動かします。チップはSnapdragon 8 Eliteです。8つのCPUコアがすべて有効で、作者はCPU性能をApple M2とM3の間としています。\n\nタッチ操作、筆圧と傾きに対応したスタイラス、キーボードカバーのトラックパッドでのジェスチャーが動きます。Wi‑Fi、Bluetooth、音声、充電、動画のハードウェアでの再生と書き出し、App StoreとiCloudも使えます。一方で、外部ディスプレイへの出力、オンラインでのシステム更新、FileVault（ディスク全体の暗号化）、x86アプリには対応していません。スリープからの復帰やカメラも一部だけの対応です。現在はプレビュー版です。\n\nインストールには、ブートローダー（起動を管理するプログラム）のロック解除と、x86_64のLinuxホストが必要です。Appleのファイルが含まれるため完成品は配布されず、利用者が自分でビルドします。インストールするとタブレットのデータはすべて消えます。純正の起動部分はそのまま残し、その後に独自の起動メニューを挟みます。この仕組みで、AndroidとUbuntuを同じ端末に共存させることもできます。",
+ "points": [
+  "仮想化を使わず、macOSのカーネルがOnePlus Pad 2 Proのハードを直接動かす",
+  "タッチ、筆圧スタイラス、トラックパッドのジェスチャー、iCloudなどが動作する",
+  "外部ディスプレイ、FileVault、x86アプリにはまだ対応していない",
+  "Appleのファイルを含むため配布できず、利用者が自分でビルドしてインストールする",
+  "インストールすると全データが消える。AndroidやUbuntuとの共存起動もできる"
+ ],
+ "why_you": "一致したトピックは設定されていません。OSの移植や、ハードウェアを独自に作り変える取り組みに関心のある人に向く記事です。",
+ "discussion": "コメントの反応はさまざまです。自分で手を動かして試行錯誤することが技術力を育てた、と懐かしむ声があります。テレビから余計な機能を取り除く動きとは逆に、好きなOSを想定外の機器に載せている、という指摘もありました。一方で、macOS自体が使い手に不親切だとして、移植先に選ぶ意味を疑う意見もあります。ほかには、OS立ち上げ中の実機テストをAIエージェントにどう自動化させたのかという質問、インストール手順にシェルコマンドではなくAIへのプロンプトが載っていることへの驚き、米国では端末自体が手に入らないという声、ブートローダーの解除方法が分からないという声が寄せられています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>起動の流れ（純正部分は残す）</text><rect x='40' y='260' width='240' height='110' rx='12' fill='#e3eeda' stroke='#5d6962'/><text x='160' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>XBL → ABL</text><text x='160' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>純正のまま</text><rect x='340' y='260' width='240' height='110' rx='12' fill='#e3eeda' stroke='#5d6962'/><text x='460' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Stage 0</text><text x='460' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>boot_aに配置</text><rect x='640' y='260' width='260' height='110' rx='12' fill='#e3eeda' stroke='#5d6962'/><text x='770' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>UniXNUメニュー</text><text x='770' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>OSを選ぶ</text><rect x='960' y='110' width='200' height='90' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='1060' y='165' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>macOS</text><rect x='960' y='270' width='200' height='90' rx='12' fill='#ffffff' stroke='#5d6962'/><text x='1060' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Android</text><rect x='960' y='430' width='200' height='90' rx='12' fill='#ffffff' stroke='#5d6962'/><text x='1060' y='485' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Ubuntu</text><line x1='280' y1='315' x2='335' y2='315' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='580' y1='315' x2='635' y2='315' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='900' y1='315' x2='955' y2='160' stroke='#2f6b12' stroke-width='3' marker-end='url(#a)'/><line x1='900' y1='315' x2='955' y2='315' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='900' y1='315' x2='955' y2='470' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>macOSは仮想化なしでハードを直接動かす</text></svg>",
+ "diagram_caption": "純正の起動部分の後に独自メニューを挟み3つのOSを切り替える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "4d247b627b4c",
+ "url": "https://github.com/slatedb/slatedb",
+ "title": "Slatedb, Etcd in Rust",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50788156",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:07:56Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "SlateDB は、Rust で書かれた組み込み型のストレージエンジン（アプリに組み込んで使うデータ保存の仕組み）です。LSM ツリー（書き込みをいったんメモリにためて、並べ替えたファイルとしてまとめて書き出す構造）を採用しています。普通の LSM 型エンジンはローカルディスクに保存しますが、SlateDB は S3 や GCS などのオブジェクトストレージ（クラウドの大容量ファイル置き場）に書きます。そのため容量の上限を気にせずに済み、耐久性が高く、複製も簡単です。一方で、ローカルディスクより遅く、API の呼び出しごとに料金がかかります。\n\nこの弱点への対策として、書き込みは put() のたびに送らず、メモリ上の MemTable にためて一定間隔で SST（キー順に並べたファイル）として書き出します。間隔は設定できます。書き込みはメモリ上の WAL（書き込み記録）を更新した時点で返り、永続化を待つかどうかは呼び出し側が選べます。読み込みについては、ブロックキャッシュ、圧縮、ブルームフィルタ（データがないことを素早く判定する仕組み）、ローカルディスクのキャッシュを使って、遅さと料金を抑えます。\n\nREADME によると、範囲検索、コンパクション（ファイルの統合）、トランザクション、変更データの取得（CDC）などがすでに使えます。Go、Java、Python などから使うためのバインディングもあり、利用者として Dropbox などが載っています。リリースはおおむね2か月ごとで、保存形式は前後のバージョンとの互換性が保たれますが、API の互換性はまだ保証されていません。なお、タイトルは「Rust 製の etcd」となっていますが、リンク先は SlateDB 本体のリポジトリで、etcd について本文には書かれていません。",
+ "points": [
+  "SlateDB は、データをオブジェクトストレージに書く Rust 製の組み込み LSM ストレージ",
+  "書き込みをメモリにためて定期的に SST として書き出し、PUT の料金を抑える",
+  "キャッシュ・圧縮・ブルームフィルタで、読み込みの遅さと GET の料金を軽くする",
+  "トランザクションや CDC などに対応し、多くの言語のバインディングがある",
+  "タイトルは etcd 実装を指すが、リンク先は SlateDB 本体で etcd の記述はない"
+ ],
+ "why_you": "一致した興味トピックはありません。クラウドのオブジェクトストレージをデータベースの土台に使う、新しいストレージ設計の例として読めます。",
+ "discussion": "あるコメントは、本来のリンク先は etcd 互換の別リポジトリ（slatedb-etcd）ではないかと指摘しています。そのベンチマーク結果を見ると、どの項目でも etcd を上回るわけではないとも述べています。別のコメントは、Rust の古い edition 指定を理由に、AI に書かせただけのプロジェクトではないかと皮肉っています。一方で、最初は乗り換えに否定的だったものの、etcd がメモリの問題で不安定になった経験から、代わりの選択肢があるのは良いと考え直したという声もあります。懐疑的な意見と、限定的に期待する意見に分かれています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">SlateDB の書き込みと読み込み</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><rect x=\"60\" y=\"230\" width=\"260\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">アプリ</text><rect x=\"440\" y=\"200\" width=\"320\" height=\"180\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">メモリ</text><text x=\"600\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">WAL・MemTable</text><rect x=\"880\" y=\"200\" width=\"280\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1020\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">オブジェクト</text><text x=\"1020\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ストレージ</text><text x=\"1020\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">S3・GCS など</text><line x1=\"320\" y1=\"290\" x2=\"432\" y2=\"290\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"376\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">put</text><line x1=\"760\" y1=\"290\" x2=\"872\" y2=\"290\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"816\" y=\"180\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">定期的に</text><text x=\"816\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">SST で書出し</text><rect x=\"300\" y=\"470\" width=\"600\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"520\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">読み込みの工夫</text><text x=\"600\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">キャッシュ・圧縮・ブルームフィルタ</text><text x=\"1020\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">遅い・API 料金</text></svg>",
+ "diagram_caption": "書き込みをメモリにため、まとめてクラウドへ書き出す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

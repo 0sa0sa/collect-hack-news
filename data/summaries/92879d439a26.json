@@ -1,0 +1,26 @@
+{
+ "id": "92879d439a26",
+ "url": "https://think-twice.me/public/rely/beta/",
+ "title": "Show HN: Factorio-Like with Unreliable Components",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50854081",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:55:08Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "ブラウザで遊べる工場づくりゲームのデモが、Show HN（Hacker News で自作物を見せる投稿）として公開された。工場の自動化をテーマにした Factorio 風の作品だが、部品がどれだけ信頼できるかが最初は分からない点が特徴になっている。ベルトコンベアで流れてくる貨物や設置済みの部品を選び、右側のパネルで信頼性を調べながら、最も良い部品だけを選り分ける工場を組み立てていく。\n\nページの説明によると、ゲームの肝は不完全な部品だけで完璧な仕分け工場を作ることにある。作者は、誰が信頼できるのか分からない状況で、推論を一歩ずつ重ねて真実にたどり着くことを題材にしたと書いている。チュートリアルでは、部品や貨物を選んで信頼性を判定する操作と、メモ欄に書いた文字の先頭3文字が部品にラベルとして表示される機能を説明している。\n\nこのゲームはコンピューターでのプレイを勧めている。デモを終えた人は Discord に参加すると、フィードバックと引き換えに完全版を無料でもらえる。作者はコーディングに AI を使ったことを明かしており、収益が出たら絵や音楽の担当者を雇いたいとしている。レベル選択やリプレイ、上位プレイヤーの一覧といった画面もある。",
+ "points": [
+  "信頼性が分からない部品から、良い部品だけを選り分ける工場を作るゲーム",
+  "不完全な部品で完璧な仕組みを組み立てることが核になっている",
+  "部品を選んで信頼性を判定し、メモで目印を付けながら進める",
+  "デモを終えると、Discord でフィードバックと引き換えに完全版を無料でもらえる",
+  "作者はコーディングに AI を使ったことを明かしている"
+ ],
+ "why_you": "開発者ツールやローカル実行と直接の関係は薄いものの、当てにならない部品から信頼できる仕組みを作るという考え方は、システム設計に通じる。AI を使って個人で作ったブラウザゲームの例としても参考になる。",
+ "discussion": "完全版を遊びたいという好意的な声がある一方、改善案が多く出ている。ある人は、Factorio と比べると期待値が上がりすぎるので「信頼できない部品の自動化ゲーム」と呼ぶほうがよいと提案した。この人は、チュートリアルは任意にして細かい仕組みはプレイヤーに見つけさせたいとも書いている。ゲームの設計については、信頼性 100% と 0% の部品だけを使えば前提が崩れるのではという指摘があった。流れてくる部品が完全にランダムで、条件がそろうまで延々と待たされるという不満も出ている。良い部品を判定の基準に回すか、実際の工程に使うかを選ぶ点が主な駆け引きだという感想があり、部品をクリックすると品質が分かることが説明されていないという指摘もあった。スマホを横向きにしないと PC 推奨の表示が見えない点への苦情もある。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">不確かな部品から確かな工場へ</text><rect x=\"60\" y=\"220\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">信頼性が不明</text><text x=\"210\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">な部品</text><rect x=\"450\" y=\"220\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">信頼性を判定</text><text x=\"600\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">メモで目印</text><rect x=\"840\" y=\"220\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">良い部品だけ</text><text x=\"990\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">選り分ける</text><line x1=\"365\" y1=\"305\" x2=\"440\" y2=\"305\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"755\" y1=\"305\" x2=\"830\" y2=\"305\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><rect x=\"300\" y=\"470\" width=\"600\" height=\"100\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"600\" y=\"532\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">仕分けに使う部品も不完全</text><line x1=\"600\" y1=\"465\" x2=\"600\" y2=\"400\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/></svg>",
+ "diagram_caption": "不完全な部品を使って、良い部品だけを選り分ける",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

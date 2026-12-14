@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="110" font-size="52" font-weight="bold" fill="#17211b">17歳が40年来の数学予想を覆す</text>
+<text x="64" y="170" font-size="30" fill="#2f6b12">40年未解決だった予想は誤り。反例となる関数を作った</text>
+<rect x="48" y="205" width="500" height="255" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="298" y="248" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">予想（Before）</text>
+<text x="298" y="290" font-size="26" fill="#17211b" text-anchor="middle">曲がった面上の波で</text>
+<text x="298" y="326" font-size="26" fill="#17211b" text-anchor="middle">作った関数のエネルギーは</text>
+<text x="298" y="362" font-size="26" fill="#17211b" text-anchor="middle">決まった形でしか集中しない</text>
+<ellipse cx="298" cy="412" rx="90" ry="26" fill="#f6dccf" stroke="#c4501a" stroke-width="2"/>
+<line x1="565" y1="332" x2="715" y2="332" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<text x="640" y="312" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">反例</text>
+<rect x="732" y="205" width="500" height="255" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="982" y="248" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">作った関数（After）</text>
+<text x="982" y="290" font-size="26" fill="#17211b" text-anchor="middle">波どうしが打ち消し合わず</text>
+<text x="982" y="326" font-size="26" fill="#17211b" text-anchor="middle">フラクタル状に集中する</text>
+<text x="982" y="362" font-size="26" fill="#5d6962" text-anchor="middle">（細部が全体に似た形）</text>
+<g fill="#2f6b12">
+<circle cx="900" cy="412" r="16"/><circle cx="932" cy="400" r="8"/><circle cx="932" cy="424" r="8"/><circle cx="950" cy="412" r="5"/>
+<circle cx="1000" cy="412" r="16"/><circle cx="1032" cy="400" r="8"/><circle cx="1032" cy="424" r="8"/><circle cx="1050" cy="412" r="5"/>
+<circle cx="1084" cy="404" r="5"/><circle cx="1084" cy="420" r="5"/><circle cx="1098" cy="412" r="3"/>
+</g>
+<line x1="48" y1="485" x2="1232" y2="485" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="70" cy="530" r="8" fill="#2f6b12"/>
+<text x="92" y="540" font-size="28" fill="#17211b">宿題の発展課題から考え続けた</text>
+<circle cx="70" cy="590" r="8" fill="#2f6b12"/>
+<text x="92" y="600" font-size="28" fill="#17211b">関連するスタイン予想も否定された</text>
+<circle cx="70" cy="650" r="8" fill="#2f6b12"/>
+<text x="92" y="660" font-size="28" fill="#17211b">学位なしで博士課程へ直接進学</text>
+<rect x="880" y="500" width="352" height="172" rx="16" fill="#e3eeda"/>
+<text x="1056" y="604" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">40年</text>
+<text x="1056" y="650" font-size="26" fill="#5d6962" text-anchor="middle">解かれなかった期間</text>
+</g>
+</svg>

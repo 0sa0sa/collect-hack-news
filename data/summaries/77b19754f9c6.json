@@ -1,0 +1,26 @@
+{
+ "id": "77b19754f9c6",
+ "url": "https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth",
+ "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50839932",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:59:48Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Android向けアプリ「SØPHIA」は、スマートフォンにもともと載っているWi-FiとBluetoothの電波を使い、周りで電波を出している機器をその場で一覧にする「無線の状況把握ツール」だ。既知の識別子（機器やメーカーを見分ける手がかり）と照らし合わせ、対応する機器やインフラを分類して目立たせる。気になる識別子やネットワーク名をウォッチリストに登録しておくと、再び現れたときに通知が出る。不要な信号のミュートや、観測結果のCSV・JSON書き出しもできる。価格は買い切りで39ドル。Android 8以降で動き、iOSでは電波の走査ができない。\n\n記事は、このアプリが覆面パトカーを見つける手段になり得るとみている。今のパトカーはボディカメラ、車載カメラ、車載ルーター、ノートPC、テレマティクス（車両の運行データを通信で送る仕組み）などを積んでいて、機器どうしをつなぐために常に電波を出している。見た目は普通の車でも、電波までは隠しにくいという理屈だ。ただし開発者自身は、一致しても持ち主や用途の証明にはならず、送信元の位置も特定しないと断っている。同じ種類のアプリとして、無料でオープンソースの「RF Sentinel」なども紹介されている。\n\n一方で警察の側も、通り過ぎる車の中の機器が出すBluetooth・Wi-Fi・RFID（無線タグ）の電波を拾う「SignalTrace」という製品を試している。記事はこれを、双方が互いの電波を聞き合う状況だと描く。合法性については、レーダー探知機が禁止されているのはバージニア州とワシントンD.C.、それに全米の商用車だけだとしている。レーダーを検知しないアプリにその法律が及ぶかははっきりせず、運転中のスマホ操作のほうが問題になりやすいと注意している。",
+ "points": [
+  "SØPHIAはスマホのWi-FiとBluetoothで周囲の機器の電波を観測し、分類して表示する",
+  "ウォッチリスト、通知、ミュート、CSV・JSONでの書き出しの機能があり、価格は買い切りで39ドル",
+  "パトカーは多くの機器を積んでいて常に電波を出すため、覆面車でも見分けられる可能性があると記事はみる",
+  "開発者は、一致は持ち主の証明ではなく、送信元の位置も特定しないとしている",
+  "警察も、車内の機器の電波を拾うSignalTraceを試しており、双方が電波を聞き合っている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、身の回りの機器が出す電波からどれだけのことが分かるかを知る例として、プライバシーや無線技術に関心がある人には参考になる記事です。",
+ "discussion": "コメント欄では、似た道具の紹介が多く集まった。警察無線を検知するハードウェア製品や、RF Sentinelなどの無料・オープンソースのアプリが挙がっている。警察側のSignalTraceについては、令状なしの捜索を禁じる合衆国憲法修正第4条の判例を挙げ、明らかに違憲だとする意見があった。タイヤ空気圧センサー（TPMS）が車ごとに固有のIDを出し続けるので、それでも車を追跡できるという指摘もあった。体験談としては、登録ステッカーのないナンバーをRaspberry Piで記録して覆面車を見分けた話や、警察車両が近くにいる間だけ家の防犯機器が電波干渉を訴えた話が出た。ほかに、OSの提供元がアプリを締め出すのではという懸念、名前の「Ø」が読みにくいという声、コウモリの追跡など動物研究への応用の話もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"72\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">電波を聞き合う警察と市民</text><rect x=\"60\" y=\"130\" width=\"380\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#17211b\">覆面パトカー</text><text x=\"250\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">カメラ・ルーター等</text><rect x=\"760\" y=\"130\" width=\"380\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#17211b\">SØPHIA（スマホ）</text><text x=\"950\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">照合して通知</text><line x1=\"450\" y1=\"215\" x2=\"750\" y2=\"215\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">Wi-Fi/BT</text><rect x=\"60\" y=\"360\" width=\"380\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"250\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#17211b\">一般の車</text><text x=\"250\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">車内の機器</text><rect x=\"760\" y=\"360\" width=\"380\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"950\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#17211b\">SignalTrace</text><text x=\"950\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">警察が受信</text><line x1=\"450\" y1=\"445\" x2=\"750\" y2=\"445\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#b)\"/><text x=\"600\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">BT/Wi-Fi/RFID</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">一致は所有者の証明ではない</text></svg>",
+ "diagram_caption": "警察の機器と市民の機器の電波を、互いに拾い合う構図",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

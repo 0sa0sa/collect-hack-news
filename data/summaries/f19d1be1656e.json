@@ -1,0 +1,26 @@
+{
+ "id": "f19d1be1656e",
+ "url": "https://risemsr.github.io/blog/2026-12-12-palcs/",
+ "title": "A Proof Annotation Language for C#",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/qaesxs/proof_annotation_language_for_c",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:54:33Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "PAL C#（Proof Annotation Language for C#）は、普通のC#コードに「何をすべきか」という仕様（契約）を書き添え、その仕様をコードが満たしているかを数学的に確かめるツールです。開発中で、オープンソースとして公開されています。入力の前提を書く Requires、結果の保証を書く Ensures、ループの性質を書く不変条件（ループを何回まわっても成り立つ条件）を注釈として書きます。これらはテストケースだけでなく、条件を満たすすべての入力について成り立つことが確かめられます。注釈は属性などで書かれ、通常のビルドでは取り除かれるため、実行時の動作は変わりません。検証は dotnet build とは別の手順で行います。\n\n仕組みとしては、Roslyn（C#のコンパイラ基盤）でコードを解析し、Pulse（F*という証明支援言語の上に作られた分離論理）に翻訳して、F*とZ3（SMTソルバー、論理式を自動で解く道具）が証明すべき条件を検査します。分離論理（メモリの所有や貸し出しを扱う論理）を使うことで、配列、借用した span、不変条件付きのクラスなども扱えます。F*で独自の数学モデルや補題を定義して契約に使う拡張の仕組みもあります。例として、ペットショップのWebアプリで在庫の売りすぎが起きないことを、データベースのモデルに対して示しています。ただし、SQLの実際の振る舞いがモデルと一致することは前提（信頼する仮定）として扱われます。\n\nこの検証器そのものの実装は、人間の詳しい設計指示とレビューのもとでエージェントが書いたとされています。リポジトリ内の証明はすべて、人間の指示やレビューなしにエージェントが書いたものです。著者は、証明の中身は機械が確認し、人間は最上位の仕様が意図どおりかを確かめる、という分担を強調しています。interface、async、並行処理などには未対応で、翻訳器が C# の意味を正しく保つことの一般的な証明もまだありません。",
+ "points": [
+  "C#に事前条件・事後条件・ループ不変条件を書き、すべての入力で正しいことを検証する",
+  "注釈は通常ビルドで消えるため、実行時の動作や速度は変わらない",
+  "Roslynで解析してPulseに翻訳し、F*とZ3で証明すべき条件を検査する",
+  "検証器の実装も証明もエージェントが書き、人間は最上位の仕様を確認する分担",
+  "interfaceやasyncは未対応で、翻訳器や外部モデルは信頼する前提に含まれる"
+ ],
+ "why_you": "広く使われている言語のC#で、契約と分離論理を使って正しさを型や証明で守る試みなので、形式検証に関心のある読者に直接関係します。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-size='40' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>PAL C#の検証の流れ</text><rect x='60' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='215' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>C#コード＋契約</text><rect x='450' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='600' y='215' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Roslynで解析</text><rect x='840' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='990' y='215' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Pulseへ翻訳</text><rect x='840' y='370' width='300' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='435' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>F*とZ3で検査</text><rect x='450' y='370' width='300' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='435' text-anchor='middle' font-size='30' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>C#の位置で報告</text><rect x='60' y='370' width='300' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='210' y='435' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>通常ビルド</text><text x='210' y='540' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>注釈は実行時に消える</text><text x='600' y='540' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>検証は別の手順</text><line x1='360' y1='205' x2='445' y2='205' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='750' y1='205' x2='835' y2='205' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='990' y1='260' x2='990' y2='365' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='840' y1='425' x2='755' y2='425' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='210' y1='260' x2='210' y2='365' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/></svg>",
+ "diagram_caption": "契約付きC#をPulseに翻訳しF*で検証する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

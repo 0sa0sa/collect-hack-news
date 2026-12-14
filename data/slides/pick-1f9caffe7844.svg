@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">AI生成コードを形式検証で収束</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">仕様を実装前に機械で検証し、反例で正しさへ収束させる</text>
+<line x1="48" y1="182" x2="1232" y2="182" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="220" width="200" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="148" y="298" font-size="30" font-weight="700" text-anchor="middle">要求</text>
+
+<rect x="460" y="220" width="300" height="136" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="610" y="262" font-size="30" font-weight="700" text-anchor="middle">Quint 仕様</text>
+<text x="610" y="302" font-size="26" text-anchor="middle">振る舞いのマスタ</text>
+<text x="610" y="338" font-size="26" fill="#5d6962" text-anchor="middle">反例を数秒で探す</text>
+
+<rect x="972" y="220" width="260" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1102" y="262" font-size="30" font-weight="700" text-anchor="middle">実装</text>
+<text x="1102" y="302" font-size="26" text-anchor="middle">核はLeanで証明</text>
+<text x="1102" y="338" font-size="26" text-anchor="middle">全体はMBTで確認</text>
+
+<line x1="256" y1="294" x2="450" y2="294" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<rect x="349" y="278" width="10" height="32" fill="#2f6b12"/>
+<text x="354" y="262" font-size="26" fill="#2f6b12" font-weight="700" text-anchor="middle">検証ゲート</text>
+
+<line x1="768" y1="294" x2="962" y2="294" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<rect x="861" y="278" width="10" height="32" fill="#2f6b12"/>
+<text x="866" y="262" font-size="26" fill="#2f6b12" font-weight="700" text-anchor="middle">検証ゲート</text>
+
+<path d="M1102,358 L1102,395 L148,395 L148,366" fill="none" stroke="#c4501a" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="610" y1="395" x2="610" y2="366" stroke="#c4501a" stroke-width="3" marker-end="url(#ar)"/>
+<text x="640" y="438" font-size="26" fill="#c4501a" font-weight="700" text-anchor="middle">反例を返し続けて正しさへ収束</text>
+
+<rect x="48" y="480" width="280" height="192" rx="12" fill="#e3eeda"/>
+<text x="188" y="572" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">5段階</text>
+<text x="188" y="626" font-size="26" text-anchor="middle">リスクに応じ導入</text>
+
+<rect x="352" y="480" width="280" height="192" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="352" y="480" width="8" height="192" fill="#c4501a"/>
+<text x="380" y="530" font-size="26">型検査やテストだけ</text>
+<text x="380" y="568" font-size="26">では仕様の矛盾は</text>
+<text x="380" y="606" font-size="26">防げない</text>
+
+<rect x="652" y="480" width="280" height="192" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="652" y="480" width="8" height="192" fill="#2f6b12"/>
+<text x="680" y="530" font-size="26">Quint仕様を</text>
+<text x="680" y="568" font-size="26">唯一の基準にし</text>
+<text x="680" y="606" font-size="26">実装前に検証</text>
+
+<rect x="952" y="480" width="280" height="192" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="952" y="480" width="8" height="192" fill="#2f6b12"/>
+<text x="980" y="530" font-size="26">検査器を目的と</text>
+<text x="980" y="568" font-size="26">コストで使い分け</text>
+<text x="980" y="606" font-size="26">証明の限界も認める</text>
+</g>
+</svg>

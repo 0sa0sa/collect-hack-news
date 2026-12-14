@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">jank が ClojureNative に改名</text>
+<text x="64" y="164" font-size="30" fill="#2f6b12">Clojure 側の申し出で、ネイティブ向けの公式な方言名に</text>
+<line x1="64" y1="192" x2="1216" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="340" y="232" font-size="26" fill="#c4501a" text-anchor="middle">旧</text>
+<text x="610" y="232" font-size="26" fill="#2f6b12" text-anchor="middle">新</text>
+<text x="64" y="285" font-size="26" fill="#17211b">コマンド</text>
+<rect x="250" y="248" width="180" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="340" y="286" font-size="28" fill="#c4501a" text-anchor="middle">jank</text>
+<line x1="442" y1="276" x2="492" y2="276" stroke="#5d6962" stroke-width="3"/>
+<polygon points="492,268 506,276 492,284" fill="#5d6962"/>
+<rect x="510" y="248" width="200" height="56" rx="8" fill="#e3eeda"/>
+<text x="610" y="286" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">cljn</text>
+<text x="64" y="360" font-size="26" fill="#17211b">拡張子</text>
+<rect x="250" y="323" width="180" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="340" y="361" font-size="28" fill="#c4501a" text-anchor="middle">.jank</text>
+<line x1="442" y1="351" x2="492" y2="351" stroke="#5d6962" stroke-width="3"/>
+<polygon points="492,343 506,351 492,359" fill="#5d6962"/>
+<rect x="510" y="323" width="200" height="56" rx="8" fill="#e3eeda"/>
+<text x="610" y="361" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">.cljn</text>
+<text x="64" y="435" font-size="26" fill="#17211b">リーダー条件</text>
+<rect x="250" y="398" width="180" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="340" y="436" font-size="28" fill="#c4501a" text-anchor="middle">:jank</text>
+<line x1="442" y1="426" x2="492" y2="426" stroke="#5d6962" stroke-width="3"/>
+<polygon points="492,418 506,426 492,434" fill="#5d6962"/>
+<rect x="510" y="398" width="200" height="56" rx="8" fill="#e3eeda"/>
+<text x="610" y="436" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">:cljn</text>
+<text x="64" y="506" font-size="26" fill="#5d6962">※リーダー条件＝処理系ごとの書き分け</text>
+<rect x="64" y="560" width="160" height="96" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="144" y="600" font-size="30" font-weight="700" fill="#5d6962" text-anchor="middle">CLJS</text>
+<text x="144" y="638" font-size="26" fill="#5d6962" text-anchor="middle">JS 向け</text>
+<rect x="240" y="560" width="160" height="96" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="320" y="600" font-size="30" font-weight="700" fill="#5d6962" text-anchor="middle">CLJR</text>
+<text x="320" y="638" font-size="26" fill="#5d6962" text-anchor="middle">.NET 向け</text>
+<rect x="416" y="560" width="160" height="96" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="496" y="600" font-size="30" font-weight="700" fill="#5d6962" text-anchor="middle">CLJD</text>
+<text x="496" y="638" font-size="26" fill="#5d6962" text-anchor="middle">Dart 向け</text>
+<rect x="592" y="560" width="160" height="96" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="672" y="600" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">CLJN</text>
+<text x="672" y="638" font-size="26" fill="#2f6b12" text-anchor="middle">ネイティブ</text>
+<rect x="780" y="222" width="436" height="434" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="812" y="282" font-size="30" font-weight="700" fill="#17211b">要点</text>
+<circle cx="818" cy="358" r="7" fill="#2f6b12"/>
+<text x="836" y="367" font-size="26" fill="#17211b">旧名はしばらく使え、</text>
+<text x="836" y="403" font-size="26" fill="#17211b">いずれ削除</text>
+<circle cx="818" cy="468" r="7" fill="#2f6b12"/>
+<text x="836" y="477" font-size="26" fill="#17211b">移行はベータ版の前に</text>
+<text x="836" y="513" font-size="26" fill="#17211b">済ませる</text>
+<circle cx="818" cy="578" r="7" fill="#2f6b12"/>
+<text x="836" y="587" font-size="26" fill="#17211b">成否は技術より人、</text>
+<text x="836" y="623" font-size="26" fill="#17211b">と作者</text>
+</g>
+</svg>

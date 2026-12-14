@@ -1,0 +1,26 @@
+{
+ "id": "ccc05e8c9ac9",
+ "url": "https://puzpuzpuz.dev/is-xsync-map-still-worth-it-after-go-s-sync-map-rewrite",
+ "title": "Is xsync.Map Still Worth It After Go's sync.Map Rewrite?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/cqd9nn/is_xsync_map_still_worth_it_after_go_s_sync",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:07:44Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "Go 1.24 で、標準ライブラリの sync.Map（複数のゴルーチン（Go の軽量スレッド）から同時に使ってもよいマップ）の中身が入れ替わった。新しい中身は HashTrieMap というハッシュトライ（キーのハッシュ値を少しずつ使い、木を下にたどって値を探す構造）である。これを受けて、外部ライブラリ xsync.Map の作者が比べ直した。環境は Go 1.27.5、12 コア 24 スレッドの CPU で、xsync.Map、sync.Map、RWMutex（読み書きロック）で守った通常のマップの 3 つを比べている。作者は、新しい sync.Map は書き込みが混じってもコアを増やすほど速くなり、以前より大きく良くなったと評価している。\n\nそれでも xsync.Map のほうが速かった。全ケースの幾何平均で、文字列キー 1,000 件では 1.57 倍、整数キーでは 1.89 倍である。作者は理由を 3 つ挙げる。1 つ目は、64 バイトのバケットに直接飛び、1 つのキャッシュライン（CPU がメモリから一度に読む単位）の中だけで探す平らな構造であること。2 つ目は、ジェネリクスで型を決めているので、any 型に値を包むための割り当てがいらないこと。3 つ目は、削除と挿入が混ざる負荷でも 24 コアまで速くなり続けることである。1,000 件以上を入れたときのメモリ使用量も 2.2〜3.2 倍少なかった。\n\n一方で、空のマップや 16 件ほどの小さなマップでは、sync.Map のほうがずっと省メモリだった。sync.Map は初期化しなくても使え、並行して全件を厳密に走査する Range も速い。作者は用途に合わせて使い分けるよう勧め、Compute などの xsync 独自の API も利点に挙げている。なお、この比較は xsync の作者自身が行ったものである。",
+ "points": [
+  "Go 1.24 で sync.Map の中身がハッシュトライ型の HashTrieMap に変わり、大きく改善した",
+  "Go 1.27.5 の計測で、xsync.Map は文字列キーで1.57倍、整数キーで1.89倍速かった（幾何平均）",
+  "速さの理由は、平らなバケット構造、ジェネリクスによる値の包み込みの回避、書き込みが混じっても伸びること",
+  "1,000件以上を入れるとメモリは xsync.Map が2.2〜3.2倍少ないが、空や小さなマップでは sync.Map が有利",
+  "sync.Map は初期化なしで使え、並行した厳密な全件走査も速いので、作者は用途で使い分けるよう勧めている"
+ ],
+ "why_you": "あなたの興味トピックには一致しませんでした。Go で並行処理を書き、標準ライブラリと外部ライブラリのどちらを使うか迷う人には判断の材料になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">値に届くまでの道のり</text><text x=\"60\" y=\"160\" font-size=\"30\" fill=\"#2f6b12\">xsync.Map：平らなバケット</text><rect x=\"60\" y=\"185\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"210\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">バケット配列</text><line x1=\"365\" y1=\"225\" x2=\"435\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"440\" y=\"185\" width=\"520\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"700\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">64Bバケット（最大5件）</text><text x=\"1000\" y=\"235\" font-size=\"28\" fill=\"#2f6b12\">1回で到達</text><text x=\"60\" y=\"370\" font-size=\"30\" fill=\"#c4501a\">sync.Map：木を何段もたどる</text><rect x=\"60\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"135\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">根</text><rect x=\"250\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"325\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">節</text><rect x=\"440\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"515\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">節</text><rect x=\"630\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"705\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">節</text><rect x=\"820\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"895\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">要素</text><rect x=\"1010\" y=\"395\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"1085\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">包んだ値</text><line x1=\"212\" y1=\"435\" x2=\"246\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"402\" y1=\"435\" x2=\"436\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"592\" y1=\"435\" x2=\"626\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"782\" y1=\"435\" x2=\"816\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"972\" y1=\"435\" x2=\"1006\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"60\" y=\"545\" font-size=\"28\" fill=\"#5d6962\">節を1段ずつポインタでたどる</text><text x=\"60\" y=\"600\" font-size=\"28\" fill=\"#5d6962\">値は any 型に包まれ、割り当てが増える</text></g></svg>",
+ "diagram_caption": "xsync.Mapは1回で、sync.Mapは木を数段たどって値に届く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

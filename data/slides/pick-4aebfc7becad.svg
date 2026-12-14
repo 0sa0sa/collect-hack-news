@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">WinExec に潜む hypertrm.exe 特例</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">OS が Claris Works 5.0 の引用符バグを肩代わりしていた</text>
+<text x="48" y="222" font-size="26" fill="#5d6962">アプリ側（Claris Works 5.0）</text>
+<text x="972" y="222" font-size="26" fill="#5d6962">OS 側（Windows）</text>
+<rect x="48" y="240" width="260" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="290" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">設定値</text>
+<text x="178" y="333" font-size="26" fill="#17211b" text-anchor="middle">パスが最初から</text>
+<text x="178" y="376" font-size="26" fill="#17211b" text-anchor="middle">引用符付き</text>
+<line x1="312" y1="325" x2="352" y2="325" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="356" y="240" width="260" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="290" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">splitpath</text>
+<text x="486" y="333" font-size="26" fill="#17211b" text-anchor="middle">パスを分解</text>
+<text x="486" y="376" font-size="26" fill="#17211b" text-anchor="middle">拡張子が .exe"</text>
+<line x1="620" y1="325" x2="660" y2="325" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="664" y="240" width="260" height="170" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="794" y="290" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">hypertrm.exe"</text>
+<text x="794" y="333" font-size="26" fill="#17211b" text-anchor="middle">末尾に引用符</text>
+<text x="794" y="376" font-size="26" fill="#c4501a" text-anchor="middle">→ 起動に失敗</text>
+<line x1="928" y1="325" x2="968" y2="325" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="972" y="240" width="260" height="170" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1102" y="290" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">WinExec の特例</text>
+<text x="1102" y="333" font-size="26" fill="#17211b" text-anchor="middle">引用符を外し</text>
+<text x="1102" y="376" font-size="26" fill="#17211b" text-anchor="middle">もう一度起動</text>
+<rect x="48" y="452" width="368" height="150" rx="12" fill="#e3eeda"/>
+<rect x="48" y="452" width="8" height="150" fill="#2f6b12"/>
+<text x="76" y="514" font-size="26" fill="#17211b">2000〜Vista の</text>
+<text x="76" y="556" font-size="26" fill="#17211b">WinExec に存在</text>
+<rect x="456" y="452" width="368" height="150" rx="12" fill="#e3eeda"/>
+<rect x="456" y="452" width="8" height="150" fill="#2f6b12"/>
+<text x="484" y="514" font-size="26" fill="#17211b">流出ソースの</text>
+<text x="484" y="556" font-size="26" fill="#17211b">コメントで判明</text>
+<rect x="864" y="452" width="368" height="150" rx="12" fill="#e3eeda"/>
+<rect x="864" y="452" width="8" height="150" fill="#2f6b12"/>
+<text x="892" y="514" font-size="26" fill="#17211b">古いアプリ向けの</text>
+<text x="892" y="556" font-size="26" fill="#17211b">互換処理はほかにも</text>
+<text x="48" y="656" font-size="26" fill="#5d6962">OS がアプリの不具合を肩代わりしてきた互換性の歴史</text>
+</g>
+</svg>

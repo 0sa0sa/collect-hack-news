@@ -1,0 +1,26 @@
+{
+ "id": "af5fc92e7e2b",
+ "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431",
+ "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883369",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:50:12Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事は、米国の脆弱性データベース NVD に登録された CVE-2026-146431 の項目です。本文は取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめています。タイトルによれば、Dropbear（組み込み機器でよく使われる軽量な SSH サーバー）にタイミング漏洩（処理にかかる時間の差から秘密の情報が推測されてしまう弱点）があります。これを使うと、ECDSA（楕円曲線を使う電子署名方式）の秘密鍵を取り出せるとされています。\n\nコメントから分かることは次のとおりです。あるコメントは、漏れるのはホスト秘密鍵（サーバーが自分の身元を証明するための鍵）だけのように見えると指摘しています。その場合、最悪でもサーバーのなりすましにとどまり、不正ログインには直結しないという読みです。また、ルーター向け OS の OpenWrt では、ごく最近の開発版を除いて ECDSA が既定で無効だったという報告がありました。修正を取り込む変更では、P-384 という曲線が既定で有効になったとも書かれています。\n\n一方で、Dropbear はファームウェア更新が届かない機器に多く入っているという懸念も出ています。影響の範囲や攻撃の具体的な条件は、本文が取得できなかったため分かりません。",
+ "points": [
+  "本文は未取得のため、タイトルと議論のコメントだけに基づく",
+  "Dropbear SSH の処理時間の差から ECDSA 秘密鍵を取り出せるとされる",
+  "コメントでは、漏れるのはホスト鍵で、なりすましまでにとどまるという読みがある",
+  "OpenWrt の安定版では ECDSA が既定で無効だったという報告がある",
+  "更新が届かない組み込み機器に残り続けることが懸念されている"
+ ],
+ "why_you": "SSH サーバーの暗号実装の弱点で、ルーターなどネットワーク機器の安全に直結します。セキュリティとネットワークの両方に関わる話題です。",
+ "discussion": "論点は大きく 3 つに分かれました。1 つ目は曲線や署名方式の選び方です。EdDSA はこの種のタイミングのバグを避けるように設計されているのに、最近は P-384 に移る動きが多いことを皮肉る声がありました。NSA が定めた曲線は安全性の基準 safecurves を満たしていなかった点を挙げる人もいます。2026 年にもなって定数時間（入力によらず処理時間が変わらない）の実装を使わないのかという苛立ちも見られました。2 つ目は実際の影響です。漏れるのはホスト鍵だけでなりすましにとどまるという冷静な見方や、OpenWrt では既定で無効だったという補足、WireGuard の内側に置いていてよかったという声がありました。3 つ目は、更新されない組み込み機器が長く残る問題を心配する意見です。冗談めいた投稿もいくつかありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">処理時間の差から秘密鍵が漏れる</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">Dropbear SSH</text><text x=\"210\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ECDSA 署名</text><rect x=\"450\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">処理時間の差</text><text x=\"600\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">外から観測</text><rect x=\"840\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">秘密鍵の取り出し</text><text x=\"990\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">なりすましの恐れ</text><line x1=\"365\" y1=\"325\" x2=\"440\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"325\" x2=\"830\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"540\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">対策: 定数時間の実装・更新の適用</text></svg>",
+ "diagram_caption": "署名処理の時間差から ECDSA 鍵が推測される流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

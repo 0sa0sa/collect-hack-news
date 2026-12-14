@@ -1,0 +1,26 @@
+{
+ "id": "e3cc9140c891",
+ "url": "https://free.law/justice-initiatives/litigant-portal/",
+ "title": "A guide through civil court for people who show up alone",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50872748",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:02:54Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "非営利団体の Free Law Project が、弁護士を付けずに民事裁判に臨む人（本人訴訟の当事者）を支援するウェブサービス「Litigant Portal」を試験運用している。州裁判所の民事事件の 75% 超では少なくとも一方に弁護士がいないとされ、立ち退きや債権回収、給与差し押さえといった生活に直結する問題を、規則や期限を知らないまま争う人が多い。期限を一度逃すだけで欠席判決（相手の言い分どおりに出る判決）になることもある。\n\nポータルは「状況を把握する」「書類と手続きを準備する」「期限と次の行動を管理する」の 3 段階で当事者を導く。案内に沿って自分で進めることも、AI アシスタントに状況を説明することもでき、どちらも裁判所が用意した同じ内容を元にしている。AI を使わなくてもすべての手順を終えられること、助言ではなく情報の提供にとどめること、スマートフォンでの利用とアクセシビリティ基準 WCAG 2.2 AA への準拠を設計方針としている。各ポータルは提携裁判所の名前を掲げ、内容は裁判所の担当者が作成・確認し、運営は Free Law Project が担う。\n\nノースダコタ、アリゾナ、オハイオ、バージニアの 4 州の裁判所と開発中で、立ち退き、民事交通違反、成人の改名の 3 種類の事件から、2026 年末〜2027 年初めの一般公開を予定している。ソースコードは AGPL-3.0（改変版を公開する義務を伴うオープンソースのライセンス）で GitHub に公開され、2025 年に AWS Imagine Grant に選ばれた。",
+ "points": [
+  "弁護士なしで民事裁判に臨む人向けの案内サービスで、現在は試験運用中",
+  "「把握・準備・行動」の 3 段階で、書類作成や期限管理まで導く",
+  "AI は任意で、AI なしでもすべての手順を進められるよう設計している",
+  "裁判所の名前で公開し、内容は裁判所の担当者が提供・確認する",
+  "4 州の裁判所と開発中で、2026 年末〜2027 年初めの一般公開を予定"
+ ],
+ "why_you": "一致した興味トピックはないが、AI を補助的に使いつつ、AI に頼り切らない設計で公共サービスを作る例として参考になる。",
+ "discussion": "評価は分かれている。肯定的なコメントは、一般の人にとって難しいのは手続きと証拠の規則であり、そこを支援できれば当事者が中身に集中でき、和解が進んで裁判官の負担も減ると期待している。一方で懐疑的な声も多い。法的支援がもともと手薄なのは弁護士への依頼を促すためだと見る人や、本人訴訟を素人の自己手術にたとえて無謀だとする人がいる。同様の問題は米国の外にもあると指摘するコメントもあった。また、ページの文章が AI で書かれたように見えて読みにくいという指摘や、「court's own experts」という言い回しを取り上げて AI が書いたことを揶揄するような反応もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">本人訴訟を導く 3 つの段階</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect x=\"60\" y=\"170\" width=\"310\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"215\" y=\"240\" text-anchor=\"middle\" font-size=\"36\" fill=\"#2f6b12\">1 把握</text><text x=\"215\" y=\"300\" text-anchor=\"middle\" font-size=\"28\" fill=\"#17211b\">事件の種類と権利</text><rect x=\"445\" y=\"170\" width=\"310\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"240\" text-anchor=\"middle\" font-size=\"36\" fill=\"#2f6b12\">2 準備</text><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-size=\"28\" fill=\"#17211b\">書類と手続き</text><rect x=\"830\" y=\"170\" width=\"310\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"985\" y=\"240\" text-anchor=\"middle\" font-size=\"36\" fill=\"#2f6b12\">3 行動</text><text x=\"985\" y=\"300\" text-anchor=\"middle\" font-size=\"28\" fill=\"#17211b\">期限と次の一手</text><line x1=\"375\" y1=\"270\" x2=\"432\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"440,270 426,261 426,279\" fill=\"#5d6962\"/><line x1=\"760\" y1=\"270\" x2=\"817\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"825,270 811,261 811,279\" fill=\"#5d6962\"/><rect x=\"60\" y=\"440\" width=\"1080\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"497\" text-anchor=\"middle\" font-size=\"30\" fill=\"#17211b\">裁判所が用意した内容（案内でも AI でも同じ）</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-size=\"28\" fill=\"#c4501a\">期限切れは欠席判決につながりうる</text></g></svg>",
+ "diagram_caption": "裁判所の内容を元に、把握から行動まで3段階で案内",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

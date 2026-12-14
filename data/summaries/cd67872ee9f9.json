@@ -1,0 +1,26 @@
+{
+ "id": "cd67872ee9f9",
+ "url": "https://blog.kuniwak.com/entry/2026/12/14/100222",
+ "title": "仕様の表現とAIが変えた生産性 〜形式手法ガチでやってみた〜 - 若くない何かの悩み",
+ "source": "x",
+ "discussion_url": "https://blog.kuniwak.com/entry/2026/12/14/100222",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:48:36Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "コインチェックのアドベントカレンダー記事です。筆者は、新規の Web サービス開発に形式手法（数学的に厳密な仕様記述と検証の技法）を本格的に適用しました。その結果、仕様の表現を工夫すると実装と検証の生産性が大きく上がった、と報告しています。AI で形式仕様は書きやすくなりましたが、Lean や TLA+ などで書かれた仕様を人間が読めないことが新たな課題になっています。そこで筆者は、比較的読みやすい表現として CSDF を採用しました。CSDF は筆者が開発する puml-parallel の状態遷移図記法で、矢印にイベント・ガード（遷移が有効になる条件）・事後条件を書きます。意味づけには CSP（並行システムの形式手法）の安定失敗意味論を使っています。\n\n仕様は日本語・Go・Isabelle の3言語で併記し、主に Claude Code が書きました。人間は仕様アニメーション（仕様を双六のように一歩ずつ動かして確かめる手法）や有界モデル検査（範囲を区切って状態を網羅的に調べる手法）、定理証明で検査しています。モデル検査では、返金額の制約が欠けている、といった問題を見つけました。この制約の欠けは証明では見つからなかったものです。成果として、プロトタイプは1〜2日で実装でき、自動 E2E テスト（画面から全体を通す試験）180件を一晩で書けました。従来なら約2人月かかる量です。手動テストケースの叩き台約2,500件も一晩で作れました（従来は約3.5人月）。\n\n一方で、仕様の記述には3〜6人月かかりました。また、講義後のアンケートでは検証者の1/4が「資料があっても読めない」と答えています。全体のコスト削減は見込みの段階で、効果は測定中です。筆者は、AI 任せにせず形式手法の基礎を学ぶことが重要だとまとめています。",
+ "points": [
+  "読みやすさを重視し、状態遷移図の記法 CSDF で仕様を書いた",
+  "仕様は日本語・Go・Isabelle の3言語で併記し、主に Claude Code が記述した",
+  "自動E2Eテスト180件を一晩で作成。従来は約2人月かかる規模",
+  "予算付き最大被覆問題を貪欲法で解き、約2,500件のテスト叩き台を作った",
+  "仕様記述に3〜6人月かかり、読む訓練も課題。全体の効果は測定中"
+ ],
+ "why_you": "形式仕様を正解の基準として、テストケースの自動生成、MC/DC や境界値の検証、E2E テストの設計までつなげた実例です。テスト・品質・仕様に関心のある読者に直接役立ちます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"80\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">1つの仕様から検証と実装へ</text><rect x=\"60\" y=\"220\" width=\"400\" height=\"260\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"295\" font-size=\"44\" fill=\"#2f6b12\" text-anchor=\"middle\">CSDF</text><text x=\"260\" y=\"350\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">状態遷移図の仕様</text><text x=\"260\" y=\"400\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">イベント／ガード</text><text x=\"260\" y=\"440\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">／事後条件</text><g stroke=\"#2f6b12\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#ah)\"><line x1=\"460\" y1=\"350\" x2=\"636\" y2=\"187\"/><line x1=\"460\" y1=\"350\" x2=\"636\" y2=\"312\"/><line x1=\"460\" y1=\"350\" x2=\"636\" y2=\"437\"/><line x1=\"460\" y1=\"350\" x2=\"636\" y2=\"562\"/></g><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"><rect x=\"640\" y=\"135\" width=\"500\" height=\"105\" rx=\"12\"/><rect x=\"640\" y=\"260\" width=\"500\" height=\"105\" rx=\"12\"/><rect x=\"640\" y=\"385\" width=\"500\" height=\"105\" rx=\"12\"/><rect x=\"640\" y=\"510\" width=\"500\" height=\"105\" rx=\"12\"/></g><text x=\"665\" y=\"178\" font-size=\"32\" fill=\"#17211b\">仕様の検証</text><text x=\"665\" y=\"222\" font-size=\"28\" fill=\"#5d6962\">アニメーション・検査・証明</text><text x=\"665\" y=\"303\" font-size=\"32\" fill=\"#17211b\">自動E2Eテスト</text><text x=\"665\" y=\"347\" font-size=\"28\" fill=\"#2f6b12\">2人月→1晩（180件）</text><text x=\"665\" y=\"428\" font-size=\"32\" fill=\"#17211b\">テストケース叩き台</text><text x=\"665\" y=\"472\" font-size=\"28\" fill=\"#2f6b12\">3.5人月→1晩（約2,500件）</text><text x=\"665\" y=\"553\" font-size=\"32\" fill=\"#17211b\">製品実装のガード</text><text x=\"665\" y=\"597\" font-size=\"28\" fill=\"#5d6962\">仕様の条件を辞書で取り込む</text></g></svg>",
+ "diagram_caption": "CSDFの仕様1つから、検証・テスト・実装へ展開した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

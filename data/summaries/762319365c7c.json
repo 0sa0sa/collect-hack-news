@@ -1,0 +1,26 @@
+{
+ "id": "762319365c7c",
+ "url": "https://modal.com/blog/reprogramming-rubin",
+ "title": "Reprogramming Kernels for Rubin",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50850086",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:09:08Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "AI向けクラウドを運営するModalが、NVIDIAの新GPU「Rubin」でカーネル（GPU上で動く計算プログラム）を最適化して得た知見をまとめた記事です。題材は、1兆パラメータ級のオープンウェイトモデルKimi K3.1 Proの推論です。筆者らによると、Rubinには新しいデータ型も新しい演算ユニットもありません。演算性能とメモリ帯域がともに約2.3〜2.4倍になったため、1バイト読むごとに必要な演算量（ルーフラインモデルの分岐点）はほぼ変わらず、電力あたりの演算数の改善は約10%にとどまります。要するに、大きく速くなったBlackwellだといいます。\n\nそれでも差が出る点が2つあります。1つ目はダイ局所性です。1つのGPUは2枚のダイ（チップ本体）でできていて、それぞれに近いHBM（積層メモリ）があります。反対側のHBMを読むとダイ間リンクを通ります。Rubinでは近いHBMからの読み出しが8.6TB/sなのに対し、反対側は3.6TB/sで、差が広がりました。その結果、メモリ待ちが律速のカーネルだけでなく、演算が律速のカーネルも遅くなりました。リンクを越える転送の電力が電力枠を食い、クロックが下がったためです。データをダイごとに分けて置き、各ダイの演算器に自分の側のデータを処理させる「局所化」を行うと、MoE（入力ごとに一部の専門家層だけを使う構造）カーネルの読み込み速度は12.5から15.2TB/sに上がりました。\n\n2つ目はTMA（メモリ転送を担う専用ユニット）のデータ有効性報告です。多数の処理を1つにまとめる「メガカーネル」では、前の処理がデータを書き終えたかを番兵値（未完成を示す目印の値）で確かめます。Rubinではコピーそのものがこの確認を行えるため、受け渡しが0.29µsから0.22µsに縮みました。筆者らは、今後は電力あたりの性能が鍵になるとみています。",
+ "points": [
+  "Rubinに新しいデータ型や演算ユニットはなく、筆者らは「大きく速いBlackwell」と評価している",
+  "反対側のダイのメモリを読むと遅く、Rubinではその差が以前の約1.5倍から2倍以上に広がった",
+  "リンクを越える転送は電力を食ってクロックを下げ、演算が律速のカーネルまで遅くする",
+  "データをダイごとに置く局所化で、MoEカーネルの読み込みは12.5から15.2TB/sに向上した",
+  "TMAのデータ有効性報告によって、メガカーネル内での受け渡しが0.29µsから0.22µsに短縮した"
+ ],
+ "why_you": "一致したトピックは指定されていません。GPUの性能チューニングやLLM推論の高速化に関心のある人に向く記事です。",
+ "discussion": "コメントは1件だけです。本文には、デバイスのタイムスタンプは32ns単位なので、この短い時間の測定は難しいと書かれています。これに対してそのコメントは、GPUのサイクルカウンタ（クロックの刻みを数える値）を使えばもっと細かく測れると補足しています。ただし、クロック周波数は動作中に変わるため、その変化を考慮して解釈する必要があり、扱いはやや難しいとも述べています。賛否が分かれるような議論にはなっておらず、測定方法についての技術的な補足にとどまっています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Rubinのダイ局所性</text><rect x='120' y='130' width='360' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='300' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>HBM（ダイ0側）</text><rect x='720' y='130' width='360' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='900' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>HBM（ダイ1側）</text><rect x='120' y='420' width='360' height='130' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='3'/><text x='300' y='495' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>ダイ0のSM</text><rect x='720' y='420' width='360' height='130' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='3'/><text x='900' y='495' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>ダイ1のSM</text><line x1='300' y1='240' x2='300' y2='420' stroke='#2f6b12' stroke-width='8'/><text x='320' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>局所 8.6TB/s</text><line x1='900' y1='240' x2='900' y2='420' stroke='#2f6b12' stroke-width='8'/><text x='920' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>局所 8.6TB/s</text><line x1='480' y1='240' x2='720' y2='440' stroke='#c4501a' stroke-width='4' stroke-dasharray='12 8'/><text x='600' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>非局所 3.6TB/s</text><text x='600' y='620' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>リンク越えは遅く、電力も約6pJ/bit余分</text></svg>",
+ "diagram_caption": "自分の側のHBMを読むと速く、反対側を読むと遅くて電力も食う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

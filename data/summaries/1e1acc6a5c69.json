@@ -1,0 +1,26 @@
+{
+ "id": "1e1acc6a5c69",
+ "url": "https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/",
+ "title": "SSL/TLSサーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い｜セコムトラストシステムズ",
+ "source": "x",
+ "discussion_url": "https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:49:38Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "セコムトラストシステムズは、同社が発行するSSL/TLSサーバー証明書（Webサイトとの通信を暗号化し、サイトの身元を示す電子的な証明書）「セコムパスポート for Web」の一部で、シリアル番号（証明書を1枚ずつ区別するための番号）を生成する処理に不備があったと発表した。同社は対応として、該当する証明書を2026年12月19日（土）に失効させるとしている。\n\n対象は「セコムパスポート for Web OV」と「同 SR3.0」のうち、2026年11月5日19時57分（日本時間）より前に発行された証明書。同社によると、この日時以降に発行した証明書では問題を解消済みだという。発行日時は、証明書に書かれた有効期間の開始日時で確認できる。「EV」と「EV2.0」は対象外。不備の具体的な中身や、なぜ見つかったのかは本文からは分からない。\n\n失効後もその証明書を使い続けると、ブラウザーにセキュリティ警告が出たり、HTTPS通信（暗号化されたWeb通信）ができなくなったりするおそれがある。失効処理の時刻は利用者側から指定できないため、同社は対象の利用者に個別に連絡し、失効予定日までに代替証明書へ切り替えるよう求めている。必要な対応は利用状況によって異なるとしている。",
+ "points": [
+  "セコムパスポート for Webの一部で、証明書のシリアル番号を生成する処理に不備が見つかった",
+  "対象はOVとSR3.0で、2026年11月5日19時57分より前に発行された証明書",
+  "EVとEV2.0は対象外で、問題の日時以降に発行された証明書は修正済みとされる",
+  "対象の証明書は2026年12月19日に失効し、時刻は指定できない",
+  "失効後はブラウザーの警告やHTTPS通信の失敗が起きうるため、事前の切り替えが必要"
+ ],
+ "why_you": "サーバー証明書は、Webの暗号化通信の信頼を支える基盤となるものです。認証局（証明書を発行する機関）側の不備で証明書が一斉に失効すると、運用中のサイトに直接影響が出ます。セキュリティ・ネットワークの運用を考える上で、身近な実例といえます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">対象の証明書と失効までの流れ</text><rect x=\"90\" y=\"150\" width=\"350\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"265\" y=\"198\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">この日時より前に発行</text><text x=\"265\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">→ 失効の対象</text><rect x=\"480\" y=\"150\" width=\"630\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"795\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">以降の発行分は問題解消済み</text><line x1=\"90\" y1=\"330\" x2=\"1110\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"460\" cy=\"330\" r=\"14\" fill=\"#2f6b12\"/><circle cx=\"930\" cy=\"330\" r=\"14\" fill=\"#c4501a\"/><text x=\"460\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2026/11/5 19:57</text><text x=\"930\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">2026/12/19 失効</text><rect x=\"90\" y=\"450\" width=\"480\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"330\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">対象: OV・SR3.0</text><text x=\"330\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">EV・EV2.0は対象外</text><rect x=\"630\" y=\"450\" width=\"480\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"870\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">失効日までに</text><text x=\"870\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">代替証明書へ切り替え</text></svg>",
+ "diagram_caption": "発行日時で対象が決まり、12月19日の失効までに切り替えが必要",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

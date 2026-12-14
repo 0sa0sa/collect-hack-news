@@ -1,0 +1,26 @@
+{
+ "id": "1f9caffe7844",
+ "url": "https://zenn.dev/j5ik2o/articles/42b724a8f7b533",
+ "title": "QuintとLeanで生成コードを決定論的に収束させる方法",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/j5ik2o/articles/42b724a8f7b533",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:53:24Z",
+ "status": "ok",
+ "reading_minutes": 32,
+ "summary": "AIエージェントが生成するコードは確率的で、同じ要件を渡しても解釈がぶれる。筆者は、型検査やユニットテストのような実装側の検証だけでは、仕様の矛盾や状態遷移の不具合は防げないと述べる。例として、キャンセル処理中の注文に決済完了通知が割り込むケースを挙げている。そこで、仕様そのものを実装前に機械で検証する工程を開発の前段に移し（シフトレフト）、決定論的な検証ゲートを要求・仕様・実装の間に置く。そのゲートで反例を返し続けて正しさへ収束させる、という開発全体の設計を示している。\n\n中心に置くのはQuint（TLA+を土台にした、実行できる型付きの形式仕様言語）で、これを振る舞いの唯一の基準（マスタ）にする。仕様の検証では、数秒で反例を探せる内蔵シミュレータを日常的に使う。重要な性質にはApalache（SMTソルバで一定ステップ内の全経路を調べるモデル検査器）を、時相性質にはTLC（到達しうる状態をすべて探索する検査器）を使い分ける。さらに一般化した証明が要る領域では、Veil経由でLean（定理証明支援系）へつなぐ。検査が「違反なし」と出ても、初期状態から一歩も進めない壊れた仕様の可能性がある。そのため、わざと壊した仕様で違反が出るかも確かめる。\n\n実装の検証では、I/Oを切り離した関数型コアを証明の対象にする。Charon/AeneasでRustのコードをLeanの純粋関数に変換し、Quint由来の性質を証明する。I/Oや並行処理を含むアプリケーション全体は、Quintが出力した実行履歴を実装に再生するMBT（モデルベーステスト）で確かめる。Rust以外の言語ではleanfranが選択肢になる。証明は前提の範囲内での正しさしか保証しないという限界も認めており、リスクに応じて5段階で導入することを勧めている。",
+ "points": [
+  "型検査やテストだけでは、仕様の矛盾やAIの解釈のぶれは防げないと指摘している",
+  "Quintを振る舞いのマスタにし、実装を見ずに要求だけから仕様を書く",
+  "シミュレータ、Apalache、TLC、Veil経由のLeanを、目的とコストで使い分ける",
+  "関数型コアはAeneasでLeanへ変換して証明し、全体はMBTで検証する",
+  "証明の限界を認めたうえで、Lv.0〜Lv.4の段階導入を勧めている"
+ ],
+ "why_you": "形式仕様とLeanの定理証明でAIの生成コードを型や証明で守るという、まさに「形式検証・型で守る」の実践的な全体設計を扱った記事です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">仕様をマスタに、検証ゲートで収束</text><rect x=\"30\" y=\"270\" width=\"280\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"170\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">要求</text><text x=\"170\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">EARS・Gherkin</text><line x1=\"310\" y1=\"335\" x2=\"355\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"360\" y=\"270\" width=\"340\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"530\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">Quint 仕様</text><text x=\"530\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">振る舞いのマスタ</text><line x1=\"700\" y1=\"320\" x2=\"765\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"700\" y1=\"350\" x2=\"765\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"770\" y=\"120\" width=\"400\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"172\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">仕様検証</text><text x=\"970\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Apalache・TLC</text><text x=\"970\" y=\"262\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Veil → Lean</text><rect x=\"770\" y=\"380\" width=\"400\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"432\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">実装検証</text><text x=\"970\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Aeneas → Lean</text><text x=\"970\" y=\"522\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">MBT・PBT</text><rect x=\"360\" y=\"480\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"530\" y=\"541\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">AIの生成コード</text><line x1=\"700\" y1=\"515\" x2=\"765\" y2=\"490\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M970,550 L970,630 L530,630 L530,586\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#a)\"/><text x=\"750\" y=\"618\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">反例を返して収束</text></svg>",
+ "diagram_caption": "Quint仕様を基準に、仕様と実装の両方を機械検証する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

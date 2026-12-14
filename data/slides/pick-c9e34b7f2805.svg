@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">ブラウザで動く Lisp マシン CADR</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">MIT の Lisp マシンを、元のソフトのままブラウザで動かす</text>
+<rect x="48" y="210" width="340" height="210" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="258" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">元のソフト</text>
+<text x="218" y="310" font-size="26" fill="#17211b" text-anchor="middle">PROM・マイクロコード</text>
+<text x="218" y="350" font-size="26" fill="#17211b" text-anchor="middle">ディスク</text>
+<text x="218" y="394" font-size="26" fill="#2f6b12" text-anchor="middle">（手を加えない）</text>
+<line x1="396" y1="315" x2="462" y2="315" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="470" y="210" width="340" height="210" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="258" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">C製エミュレータ</text>
+<text x="640" y="310" font-size="26" fill="#17211b" text-anchor="middle">資料から書き直し</text>
+<text x="640" y="350" font-size="26" fill="#17211b" text-anchor="middle">命令を1つずつ実行</text>
+<line x1="818" y1="315" x2="884" y2="315" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="892" y="210" width="340" height="210" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1062" y="258" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ブラウザ</text>
+<text x="1062" y="310" font-size="26" fill="#17211b" text-anchor="middle">WebAssembly</text>
+<text x="1062" y="350" font-size="26" fill="#5d6962" text-anchor="middle">（高速な実行形式）</text>
+<text x="1062" y="394" font-size="26" fill="#17211b" text-anchor="middle">ページの裏で実行</text>
+<rect x="48" y="500" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="518" font-size="28" fill="#17211b">OSまでLispで書かれた計算機</text>
+<rect x="48" y="562" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="580" font-size="28" fill="#17211b">当時のLispとエディタを操作できる</text>
+<rect x="48" y="624" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="642" font-size="28" fill="#17211b">書き込みは別層へ、元ディスク不変</text>
+<rect x="700" y="466" width="532" height="198" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="966" y="520" font-size="26" fill="#5d6962" text-anchor="middle">既存シミュレータ usim と照合</text>
+<text x="966" y="604" font-size="56" font-weight="700" fill="#2f6b12" text-anchor="middle">ビット単位で一致</text>
+<text x="966" y="644" font-size="26" fill="#5d6962" text-anchor="middle">変更のたびに状態を確認</text>
+</g>
+</svg>

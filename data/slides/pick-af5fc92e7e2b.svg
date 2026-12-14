@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Dropbear SSHの時間差で鍵が漏れる</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">ECDSA秘密鍵を取り出せるとされる。被害はなりすまし止まりとの見方も</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="220" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="276" font-size="26" fill="#17211b" text-anchor="middle">SSH接続で</text>
+<text x="178" y="314" font-size="26" fill="#17211b" text-anchor="middle">処理時間を測る</text>
+<rect x="356" y="220" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="276" font-size="26" fill="#17211b" text-anchor="middle">時間の差から</text>
+<text x="486" y="314" font-size="26" fill="#17211b" text-anchor="middle">秘密を推測</text>
+<rect x="664" y="220" width="260" height="130" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="794" y="276" font-size="26" fill="#c4501a" font-weight="700" text-anchor="middle">ECDSA秘密鍵</text>
+<text x="794" y="314" font-size="26" fill="#17211b" text-anchor="middle">（ホスト鍵）</text>
+<rect x="972" y="220" width="260" height="130" rx="12" fill="#c4501a"/>
+<text x="1102" y="276" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">サーバーの</text>
+<text x="1102" y="314" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">なりすまし</text>
+<g stroke="#5d6962" stroke-width="4" fill="#5d6962">
+<line x1="314" y1="285" x2="340" y2="285"/><polygon points="350,285 336,276 336,294" stroke="none"/>
+<line x1="622" y1="285" x2="648" y2="285"/><polygon points="658,285 644,276 644,294" stroke="none"/>
+<line x1="930" y1="285" x2="956" y2="285"/><polygon points="966,285 952,276 952,294" stroke="none"/>
+</g>
+<text x="640" y="398" font-size="26" fill="#5d6962" text-anchor="middle">タイミング漏洩＝処理時間の差から秘密が推測される弱点</text>
+<rect x="48" y="440" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="440" width="10" height="150" fill="#2f6b12"/>
+<text x="80" y="503" font-size="26" fill="#17211b">OpenWrt安定版は</text>
+<text x="80" y="543" font-size="26" fill="#17211b">ECDSAが既定で無効</text>
+<rect x="451" y="440" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="451" y="440" width="10" height="150" fill="#2f6b12"/>
+<text x="483" y="503" font-size="26" fill="#17211b">不正ログインには</text>
+<text x="483" y="543" font-size="26" fill="#17211b">直結しないとの見方</text>
+<rect x="854" y="440" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="854" y="440" width="10" height="150" fill="#c4501a"/>
+<text x="886" y="503" font-size="26" fill="#17211b">更新が届かない</text>
+<text x="886" y="543" font-size="26" fill="#17211b">組み込み機器に残る懸念</text>
+<text x="48" y="652" font-size="26" fill="#5d6962">※本文は未取得。タイトルと議論のコメントのみに基づく</text>
+</g>
+</svg>

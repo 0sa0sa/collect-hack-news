@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">写真で動く1994年のVR</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">魚眼写真を整数計算で補正し、90MHzのPCで滑らかなVRに</text>
+<rect x="48" y="225" width="320" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="290" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">魚眼写真</text>
+<text x="208" y="340" font-size="26" fill="#5d6962" text-anchor="middle">220度の広い視野</text>
+<line x1="378" y1="300" x2="418" y2="300" stroke="#5d6962" stroke-width="4"/>
+<polygon points="430,300 414,290 414,310" fill="#5d6962"/>
+<rect x="438" y="225" width="360" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="618" y="290" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">デワープ</text>
+<text x="618" y="340" font-size="26" fill="#17211b" text-anchor="middle">ゆがみを戻す変換</text>
+<line x1="808" y1="300" x2="848" y2="300" stroke="#5d6962" stroke-width="4"/>
+<polygon points="860,300 844,290 844,310" fill="#5d6962"/>
+<rect x="868" y="225" width="364" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1050" y="290" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">向いた方向の画像</text>
+<text x="1050" y="340" font-size="26" fill="#5d6962" text-anchor="middle">視線ごとに作り直す</text>
+<circle cx="62" cy="470" r="8" fill="#2f6b12"/>
+<text x="84" y="480" font-size="28" fill="#17211b">整数で小数を扱い計算を高速化</text>
+<circle cx="62" cy="545" r="8" fill="#2f6b12"/>
+<text x="84" y="555" font-size="28" fill="#17211b">11台のカメラで全周動画も制作</text>
+<circle cx="62" cy="620" r="8" fill="#2f6b12"/>
+<text x="84" y="630" font-size="28" fill="#17211b">当時のコードは誰でも使える公開</text>
+<rect x="760" y="415" width="472" height="257" rx="12" fill="#e3eeda"/>
+<text x="996" y="530" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">30fps</text>
+<text x="996" y="590" font-size="26" fill="#17211b" text-anchor="middle">90MHz Pentiumのノートで</text>
+<text x="996" y="635" font-size="26" fill="#5d6962" text-anchor="middle">640×480を表示（1994年）</text>
+</g>
+</svg>

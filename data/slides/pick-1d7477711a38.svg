@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="108" font-size="52" font-weight="bold">OpenDNS がベルギーで利用不可に</text>
+<text x="64" y="166" font-size="30" font-weight="bold" fill="#2f6b12">公開DNSが国ごとに使えなくなる動きが欧州で相次ぐ</text>
+<text x="64" y="212" font-size="26" fill="#5d6962">※本文は未取得、タイトルとコメントより</text>
+<line x1="64" y1="240" x2="1216" y2="240" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="290" width="220" height="110" rx="12" fill="#ffffff" stroke="#17211b" stroke-width="2"/>
+<text x="174" y="338" font-size="26" text-anchor="middle">ベルギーの</text>
+<text x="174" y="376" font-size="26" text-anchor="middle">利用者</text>
+<text x="64" y="470" font-size="26" fill="#5d6962">DNS：名前を</text>
+<text x="64" y="508" font-size="26" fill="#5d6962">IPアドレスに変換</text>
+
+<rect x="400" y="270" width="360" height="80" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="424" y="320" font-size="26">OpenDNS：<tspan fill="#c4501a" font-weight="bold">提供停止</tspan></text>
+<rect x="400" y="380" width="360" height="80" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="424" y="430" font-size="26">1.1.1.1：<tspan fill="#c4501a" font-weight="bold">撤退を迫られた</tspan></text>
+<rect x="400" y="500" width="360" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="424" y="548" font-size="26" font-weight="bold" fill="#2f6b12">対策案：自前のリゾルバー</text>
+<text x="424" y="590" font-size="26">ルートに直接問い合わせ</text>
+
+<line x1="284" y1="320" x2="394" y2="310" stroke="#c4501a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr)"/>
+<line x1="284" y1="370" x2="394" y2="418" stroke="#c4501a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr)"/>
+<line x1="284" y1="395" x2="394" y2="550" stroke="#2f6b12" stroke-width="3" marker-end="url(#ar)"/>
+
+<rect x="800" y="270" width="416" height="112" rx="12" fill="#e3eeda"/>
+<text x="824" y="316" font-size="26" font-weight="bold">OpenDNS が</text>
+<text x="824" y="356" font-size="26">ベルギーで提供停止</text>
+<rect x="800" y="398" width="416" height="112" rx="12" fill="#e3eeda"/>
+<text x="824" y="444" font-size="26" font-weight="bold">1.1.1.1 も</text>
+<text x="824" y="484" font-size="26">撤退を迫られた</text>
+<rect x="800" y="526" width="416" height="112" rx="12" fill="#e3eeda"/>
+<text x="824" y="572" font-size="26" font-weight="bold">欧州で規制が相次ぐ</text>
+<text x="824" y="612" font-size="26">（仏Quad9・伊ProtonVPN）</text>
+</g>
+</svg>

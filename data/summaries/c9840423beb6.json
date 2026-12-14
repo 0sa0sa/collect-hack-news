@@ -1,0 +1,26 @@
+{
+ "id": "c9840423beb6",
+ "url": "https://colo.to/vtv.html",
+ "title": "Photographic VR at 30 FPS on a 90 MHz Pentium in 1994",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883499",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:05:43Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "1990年、NASAエイムズ研究センターで、筆者は軍の担当者からこう言われた。テクスチャマッピング（立体の表面に画像を貼り付ける技術）があるので、フライトシミュレーターはPCより常にリアルな映像を出せる、と。VRソフトの会社Sense8を率いていた筆者は、これを挑戦と受け止めた。当時のPCでは、写実的な3D世界をその場で描くことはできなかった。そこで発想を変え、実際の風景を写真に撮っておき、利用者が向いた方向の見え方を画像の変形で作り直すことにした。この方式でVTV（Virtual TV）を1993年から開発し、まずは220度の魚眼写真を素材にした。\n\n本文によれば、難しかったのは撮影ではなく「デワープ」を速くすることだった。デワープとは、ゆがんだ魚眼画像を普通の遠近感のある画像に戻す処理である。表示する画素ごとに、元の画像のどこから来たかを計算する必要があり、視線が変わるたびにこれを繰り返す。筆者は、当時は浮動小数点より速かった固定小数点演算（小数を整数として扱う計算）で、双二次の写像（2次多項式による座標変換）を実装した。その結果、1994年には90MHzのPentiumを積んだノートPCで、640x480の画面を約30fpsで表示できた。レンズごとの放射状のゆがみにも対応していた。ソースコードはパブリックドメインで公開されている。\n\nその後、Dodeca社が作った11台のカメラを十二面体に並べた試作機の映像を、重なる部分をなじませてつなぎ、全周動画に仕上げた。筆者はこれを初の全周動画だと考えている。後にGoogleストリートビューは、同社の後継設計のカメラを使った。商用化は難しく、CES 1994では理解されにくかった。筆者によれば、Microsoftは自前で作って無料で配ると言ったが、特許の存在を伝えると計画を棚上げした。なお、AppleのQuickTime VR（1995年）は、計算の軽い円筒形の方式を採っていた。",
+ "points": [
+  "写真を素材にし、向いた方向の見え方を変形で作り直すことで、当時のPCでも写実的なVRを実現した",
+  "固定小数点の双二次変換で魚眼画像を補正し、90MHz Pentiumで約30fpsを出した",
+  "11台のカメラの映像を重なり部分でなじませてつなぎ、全周動画を作った",
+  "CESやMicrosoftなどに売り込んだが価値が伝わりにくく、商用化は限定的だった",
+  "当時のソースコードがパブリックドメインで公開されている"
+ ],
+ "why_you": "一致した興味トピックはありません。90年代の非力なPCで、計算の工夫によってリアルタイムのパノラマ表示を実現した開発史として、グラフィックスや最適化に関心のある人に向いています。",
+ "discussion": "MicrosoftでSurround Videoを担当していたと名乗る人が、当時の経緯を補足している。この人によれば、開発を始めたのはAppleのQuickTime VR発表（1994年6月）への対抗としてで、筆者のプロジェクトは知らなかったという。撮影や幾何の処理はAppleの特許が多くて手を出しにくかったため、スリット式の回転パノラマカメラで円筒形の画像を撮り、表示だけに集中した。最初の実装ではデワープもしていなかったそうだ。記事の「特許を示したら棚上げされた」という話とは見方が異なり、社内の別部署に話が行っていた可能性が指摘されている。ほかには、同じ時期に完全な360度魚眼画像の補正に取り組んでいた人が、当時のビット演算の工夫を懐かしむ声や、開発者たちの経歴への関心も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">魚眼写真から見たい方向の画像を作る</text><rect x=\"45\" y=\"230\" width=\"330\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"300\" r=\"40\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"210\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">220度の魚眼写真</text><rect x=\"435\" y=\"230\" width=\"330\" height=\"190\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">固定小数点デワープ</text><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">双二次の座標変換</text><rect x=\"825\" y=\"230\" width=\"330\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><rect x=\"930\" y=\"265\" width=\"120\" height=\"80\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">視線方向の透視画像</text><line x1=\"378\" y1=\"325\" x2=\"430\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"768\" y1=\"325\" x2=\"820\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><path d=\"M990,425 C990,520 600,520 600,428\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"795\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">視線が変わるたび再計算</text><text x=\"600\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">90MHz Pentiumで 640x480・約30fps</text></svg>",
+ "diagram_caption": "魚眼写真を視線に合わせて高速に補正する仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

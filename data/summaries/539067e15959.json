@@ -1,0 +1,26 @@
+{
+ "id": "539067e15959",
+ "url": "https://belkadan.com/blog/2026/12/realloc/",
+ "title": "We can do better than realloc",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/6cvngk/we_can_do_better_than_realloc",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:59:17Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "C の標準関数 realloc（確保済みメモリの大きさを変える関数）は、その場で領域を広げられないとき、新しい場所に確保し直して中身を全部コピーし、元の領域を解放します。筆者は、このコピーまで関数の決まりに含めたことが問題だと指摘しています。確保・コピー・解放だけなら自分で書けますし、そのほうが何をどれだけコピーするか細かく決められます。realloc をわざわざ使う理由は、その場で広げられる高速な経路にあるはずだ、というのが筆者の考えです。\n\nそこで筆者は、その場での拡張だけを試し、成否を返す「expand」型の API を勧めています。たとえばハッシュテーブル（キーから格納位置を計算する表）を広げるときは要素の並べ直しが必要なので、realloc によるコピーは無駄になります。また、その場で広がるならアドレスは変わらず、既存のポインタもそのまま使えます。そのため、移動に専用の処理が必要な C++ の型や、拡張に失敗したら鎖をつなぎ足すロープ（文字列を断片の連なりで持つ構造）にも使えます。筆者は、機能を減らすことでより強い保証ができると述べています。\n\n同様の機能は Windows の _expand、mimalloc、jemalloc、Zig にありますが、glibc と Apple にはありません。C 標準には 2004 年に提案されたものの入っていません。Rust の Allocator API にもまだなく、LLVM（コンパイラの基盤）の対応が課題とされています。筆者は各ライブラリの実装者に採用を呼びかけています。",
+ "points": [
+  "realloc はその場で拡張できないと、新しい領域に移して中身を全部コピーするという決まりがある",
+  "ハッシュテーブルの拡張では並べ直しが必要なので、このコピーは無駄な作業になる",
+  "その場での拡張だけを試す API なら、成功時にアドレスが変わらずポインタを保てる",
+  "Windows・mimalloc・jemalloc・Zig には同様の機能があるが、glibc・Apple・C 標準にはない",
+  "Rust の Allocator API では、LLVM の対応を待つ必要があるとして見送られている"
+ ],
+ "why_you": "一致したトピックはありませんが、低レベルのメモリ管理や API 設計に関心がある読者には、標準関数の決まりがどう最適化を妨げるかを考える材料になります。",
+ "discussion": "コメントは 2 件です。1 件は、現代の高速なメモリアロケータ（メモリ割り当ての仕組み）は決まった大きさの区分で領域を配るので、そもそも大きさを変える操作が生じないと指摘しています。そのため、実際に確保された容量を問い合わせ、その範囲まで使える API のほうが望ましいという立場です。もう 1 件は、Rust の標準ライブラリでその場拡張を使おうとした経験を紹介しています。アロケータ側の保証が足りず、未定義動作（言語仕様が結果を定めない危険な状態）になるおそれもあったため、すぐに取り消されたそうです。記事が述べた Rust 側の懸念を裏付ける内容です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"70\" font-size=\"40\" fill=\"#17211b\">realloc と expand の違い</text><line x1=\"600\" y1=\"110\" x2=\"600\" y2=\"560\" stroke=\"#5d6962\" stroke-width=\"2\"/><rect x=\"110\" y=\"120\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"172\" font-size=\"32\" fill=\"#17211b\">realloc</text><line x1=\"250\" y1=\"200\" x2=\"160\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"370\" y1=\"200\" x2=\"435\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"40\" y=\"260\" width=\"230\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"155\" y=\"310\" font-size=\"28\" fill=\"#17211b\">その場で拡張</text><rect x=\"290\" y=\"260\" width=\"290\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"435\" y=\"310\" font-size=\"28\" fill=\"#17211b\">新領域へ全コピー</text><text x=\"310\" y=\"440\" font-size=\"28\" fill=\"#c4501a\">不要なコピーが起きる</text><text x=\"310\" y=\"500\" font-size=\"28\" fill=\"#c4501a\">アドレスが変わりうる</text><rect x=\"640\" y=\"120\" width=\"500\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"890\" y=\"172\" font-size=\"32\" fill=\"#17211b\">expand（その場だけ）</text><line x1=\"830\" y1=\"200\" x2=\"760\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"950\" y1=\"200\" x2=\"1040\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"630\" y=\"260\" width=\"260\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"760\" y=\"310\" font-size=\"28\" fill=\"#17211b\">成功：その場拡張</text><rect x=\"910\" y=\"260\" width=\"260\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1040\" y=\"310\" font-size=\"28\" fill=\"#17211b\">失敗：呼び出し側</text><text x=\"760\" y=\"440\" font-size=\"28\" fill=\"#2f6b12\">ポインタは</text><text x=\"760\" y=\"480\" font-size=\"28\" fill=\"#2f6b12\">そのまま</text><text x=\"1040\" y=\"440\" font-size=\"28\" fill=\"#2f6b12\">再配置の方法を</text><text x=\"1040\" y=\"480\" font-size=\"28\" fill=\"#2f6b12\">自分で選べる</text><text x=\"600\" y=\"620\" font-size=\"30\" fill=\"#17211b\">することを減らせば、保証を強められる</text></g></svg>",
+ "diagram_caption": "realloc はコピーを強制し、expand は対処を呼び出し側に任せる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "1e36e9ea020b",
+ "url": "https://github.com/rokartur/rscode",
+ "title": "RScode: A VSCode Clone in Rust",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50872936",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:55:19Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "RSCodeは、Microsoftのコードエディタ「VS Code」1.150.0を、Rustのネイティブアプリとして作り直したプロジェクトです。画面の枠組み・エディタ・各種サービスをRustで書き、描画にはGPUI（Rust製のUI描画ライブラリ）を使います。拡張機能はVS Code自身の拡張ホスト（拡張を動かす実行環境）をBun（高速なJavaScript実行環境）の上で動かすので、手を加えずにそのまま動くとしています。VS Codeのフォークではありません。本家のソースはリリース版を取り出したものを読むだけで、改変はしません。拡張はOpen VSX（オープンな拡張配布所）から入手します。\n\n作者の計測では、VS Codeのソース（約2万1千ファイル）を開いたとき、操作できる状態になるまでVS Codeは12.6秒、RSCodeは1.9秒でした。最大メモリは1153MiBに対して199MiBで、Zedより軽い項目も多く出ています。ただし、計測したマシンでは他の作業も動いていたと明記されています。AI機能、Microsoftのサービス、テレメトリ（利用状況の送信）、リモート接続は意図的に外されており、UIの翻訳は約半分にとどまります。\n\nもう一つの特徴は、AIエージェントが約3週間・1,997セッションをかけてこの移植を書いたことです。費用はトークン（モデルが処理する文字の単位）の料金で約1万ドルで、その内訳も公開されています。macOS・Linux・Windows向けのビルドが配布されています。",
+ "points": [
+  "VS Code 1.150.0をRustとGPUIでネイティブアプリとして作り直した移植版",
+  "拡張はVS Code本来の拡張ホストをBun上で動かすため、改変なしで動くとしている",
+  "作者の計測では、起動完了までの時間とメモリ使用量がVS Codeより大幅に小さい",
+  "AI機能、Microsoftのサービス、テレメトリ、リモート接続は意図的に除外している",
+  "AIエージェントが約3週間で書き、費用は約1万ドルと公開されている"
+ ],
+ "why_you": "身近な開発ツールであるVS Codeを、拡張の互換性を保ったままローカルで軽く動かす試みです。手元の環境で使うエディタを選ぶ材料になります。",
+ "discussion": "反応は分かれています。自作の拡張がそのまま動いた、WSL2上でClaudeの拡張を使えているといった好意的な報告があり、本家と同じ拡張がそろう点を評価する声もあります。一方で多いのは「Zedで十分では」という疑問と、AIで作った大規模な移植を今後も本家の毎月のリリースに合わせて保守できるのかという懸念です。devcontainer（コンテナ内での開発環境）やリモート開発がないため、VS CodeやZedと比べるのは不公平だという指摘もあります。約1万ドルの開発費やAIによる移植そのものには、皮肉と関心の両方が寄せられています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">VS CodeをRustで作り直す構成</text><rect x=\"60\" y=\"120\" width=\"520\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"172\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">RSCode本体（Rust）</text><text x=\"320\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">画面とエディタをGPUIで描画</text><line x1=\"320\" y1=\"250\" x2=\"320\" y2=\"292\" stroke=\"#2f6b12\" stroke-width=\"3\"/><polygon points=\"308,288 332,288 320,302\" fill=\"#2f6b12\"/><rect x=\"60\" y=\"302\" width=\"520\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"354\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">拡張ホスト（Bun上）</text><text x=\"320\" y=\"402\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">VS Codeの拡張をそのまま実行</text><line x1=\"320\" y1=\"484\" x2=\"320\" y2=\"446\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"8,6\"/><polygon points=\"308,448 332,448 320,434\" fill=\"#5d6962\"/><rect x=\"60\" y=\"484\" width=\"520\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"8,6\"/><text x=\"320\" y=\"536\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#5d6962\">VS Code 1.150.0</text><text x=\"320\" y=\"584\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ソースは読むだけで改変なし</text><text x=\"660\" y=\"160\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">最大メモリ使用量</text><text x=\"660\" y=\"230\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">RSCode</text><rect x=\"660\" y=\"245\" width=\"62\" height=\"45\" fill=\"#2f6b12\"/><text x=\"737\" y=\"279\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">199 MiB</text><text x=\"660\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Zed</text><rect x=\"660\" y=\"355\" width=\"102\" height=\"45\" fill=\"#5d6962\"/><text x=\"777\" y=\"389\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">326 MiB</text><text x=\"660\" y=\"450\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">VS Code</text><rect x=\"660\" y=\"465\" width=\"360\" height=\"45\" fill=\"#5d6962\"/><text x=\"1035\" y=\"499\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">1153 MiB</text><text x=\"660\" y=\"580\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">全プロセス合計（作者計測）</text></svg>",
+ "diagram_caption": "Rust製の本体と本家の拡張ホストの構成、そしてメモリ使用量の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

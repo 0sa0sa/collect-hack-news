@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">タブレットで素のmacOSが動く</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">仮想化なしで、macOSのカーネルがタブレットのハードを直接動かす</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="222" y="252" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">よくある方式</text>
+<rect x="72" y="272" width="300" height="60" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="222" y="311" font-size="26" fill="#5d6962" text-anchor="middle">macOS</text>
+<rect x="72" y="342" width="300" height="60" fill="#ffffff" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="222" y="381" font-size="26" fill="#c4501a" text-anchor="middle">仮想化（模擬）</text>
+<rect x="72" y="412" width="300" height="60" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="222" y="451" font-size="26" fill="#5d6962" text-anchor="middle">Android</text>
+<rect x="72" y="482" width="300" height="60" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="222" y="521" font-size="26" fill="#5d6962" text-anchor="middle">ハード</text>
+<text x="222" y="600" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">× 使っていない</text>
+<line x1="392" y1="407" x2="438" y2="407" stroke="#5d6962" stroke-width="4"/>
+<polygon points="438,395 458,407 438,419" fill="#5d6962"/>
+<text x="625" y="252" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">この移植</text>
+<rect x="470" y="272" width="310" height="110" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="625" y="318" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">macOS</text>
+<text x="625" y="358" font-size="26" fill="#5d6962" text-anchor="middle">カーネル＝XNU</text>
+<line x1="625" y1="390" x2="625" y2="452" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="611,452 625,474 639,452" fill="#2f6b12"/>
+<text x="650" y="436" font-size="26" font-weight="bold" fill="#2f6b12">直接</text>
+<rect x="470" y="482" width="310" height="110" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="625" y="528" font-size="26" font-weight="bold" fill="#17211b" text-anchor="middle">タブレットのハード</text>
+<text x="625" y="568" font-size="26" fill="#5d6962" text-anchor="middle">Snapdragon 8 Elite</text>
+<line x1="816" y1="224" x2="816" y2="672" stroke="#d8ded9" stroke-width="2"/>
+<text x="848" y="340" font-size="120" font-weight="bold" fill="#2f6b12">8</text>
+<text x="926" y="330" font-size="40" font-weight="bold" fill="#2f6b12">コア全部有効</text>
+<text x="848" y="388" font-size="26" fill="#5d6962">性能はM2とM3の間</text>
+<line x1="848" y1="418" x2="1232" y2="418" stroke="#d8ded9" stroke-width="2"/>
+<rect x="848" y="448" width="16" height="16" fill="#2f6b12"/>
+<text x="878" y="466" font-size="26" fill="#17211b">タッチ・筆圧ペンが動く</text>
+<rect x="848" y="508" width="16" height="16" fill="#c4501a"/>
+<text x="878" y="526" font-size="26" fill="#17211b">外部画面・x86は未対応</text>
+<rect x="848" y="568" width="16" height="16" fill="#5d6962"/>
+<text x="878" y="586" font-size="26" fill="#17211b">自分でビルド・全消去</text>
+<text x="848" y="656" font-size="26" fill="#5d6962">現在はプレビュー版</text>
+</g>
+</svg>

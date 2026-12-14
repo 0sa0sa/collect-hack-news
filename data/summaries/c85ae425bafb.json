@@ -1,0 +1,26 @@
+{
+ "id": "c85ae425bafb",
+ "url": "https://zenn.dev/yohei/articles/2026-12-13-jp-de-dataspace-lean-plm-culture",
+ "title": "知識グラフの制約から読み解く日独の産業データ空間——Catena-X・SAP・Siemensと日本のODS・Lean PLM",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/yohei/articles/2026-12-13-jp-de-dataspace-lean-plm-culture",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:52:20Z",
+ "status": "ok",
+ "reading_minutes": 26,
+ "summary": "筆者は製造業の現場で知識グラフ（データ同士のつながりを点と線で表すデータベース）を使い、設計から試験、品質記録までをたどれる仕組みを作っています。その経験をもとに、ドイツの Catena-X（自動車業界の企業間データ連携基盤）や SAP・Siemens の製品の考え方を、日本の IPA が進める Open Data Spaces（ODS）や IVI の Lean PLM と比べています。結論は、どちらも中身を一つにそろえるのではなく、「境界の意味と契約だけを厳密に検証する」方向へ向かっているというものです。\n\nドイツ側は三つを組み合わせ、境界を先に文書として固めました。一つ目は、契約の交渉と実際のデータ転送を分けたコネクタ（EDC）です。二つ目は、機械が読める形で書いたデータの利用条件です。三つ目は、SHACL（データの形が仕様に合っているかを検査する言語）で検証する意味モデル SAMM です。日本側は二つを打ち出しました。Lean PLM は、他社と共通にする約8割だけをゆるやかに標準化し、残りは現場に任せます。ODS の DPQM は、長く変わらないデータの構造と、規制などで変わり続ける意味を分けて扱います。筆者はこの違いを、進み具合の差ではなく、ドイツはモジュールを組み合わせる産業、日本はすり合わせで作り込む産業、という構造の違いから生まれた設計の違いとみています。そのうえで、両者は一つの規格にまとまるのではなく、互いにつながりながら並び立つと考えています。\n\nさらに筆者は自作の OSS「Ontographia」で、LLM には質問の意図だけを出させ、オントロジー（語彙と関係の定義）と照らし合わせてからクエリを組み立てる仕組みを試しました。存在しない項目名は実行前に止められました。一方、実在するが文脈に合わない項目名は、語彙を200以上に増やすと40件すべてが検査を通ってしまいました。質問に関係する語彙だけを渡す工夫を加えると、最も大きい条件で評価値が0.65から0.95に上がったとしています。いずれも筆者自身の検証の結果です。",
+ "points": [
+  "日独とも、内部をそろえるのではなく、境界の意味と契約を厳密に検証する方向に向かっている",
+  "ドイツは EDC・DSP・SAMM で契約、転送、意味の検証を分け、境界を先に文書化した",
+  "日本は約8割だけを標準化する Lean PLM と、構造と意味を分ける ODS の DPQM を掲げる",
+  "筆者は、日独の違いは進み具合ではなく、産業構造の違いから生まれた設計の違いだとみる",
+  "筆者の検証では、実在するが誤った語彙は静的な検査を通り、語彙を絞り込むと改善した"
+ ],
+ "why_you": "LLM の出力をそのまま使わず、スキーマ（データの形の定義）による制約と決定論的なバリデータで実行前に止める設計は、「形式検証・型で守る」考え方を産業データに当てはめた例です。静的な検査では意味の誤りまでは止められないという限界の測定も、型で守る設計を考えるうえで参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle'><text x='600' y='80' font-size='40' fill='#17211b' font-weight='bold'>内部は多様なまま、境界だけを厳密に</text><rect x='60' y='130' width='340' height='200' rx='14' fill='#e3eeda'/><text x='230' y='185' font-size='32' font-weight='bold' fill='#17211b'>ドイツ</text><text x='230' y='245' font-size='28' fill='#17211b'>契約と転送を分離</text><text x='230' y='295' font-size='28' fill='#17211b'>SAMM＋SHACL</text><rect x='430' y='130' width='340' height='200' rx='14' fill='#e3eeda'/><text x='600' y='185' font-size='32' font-weight='bold' fill='#17211b'>日本</text><text x='600' y='245' font-size='28' fill='#17211b'>8割協調・2割現場</text><text x='600' y='295' font-size='28' fill='#17211b'>構造と意味を分離</text><rect x='800' y='130' width='340' height='200' rx='14' fill='#e3eeda'/><text x='970' y='185' font-size='32' font-weight='bold' fill='#17211b'>AI利用側</text><text x='970' y='245' font-size='28' fill='#17211b'>LLMは意図だけ</text><text x='970' y='295' font-size='28' fill='#17211b'>照合後にクエリ</text><line x1='230' y1='332' x2='230' y2='392' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='600' y1='332' x2='600' y2='392' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='970' y1='332' x2='970' y2='392' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='60' y='400' width='1080' height='90' rx='14' fill='#2f6b12'/><text x='600' y='457' font-size='34' font-weight='bold' fill='#ffffff'>境界の意味と契約を決定論的に検証</text><rect x='60' y='530' width='520' height='100' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='320' y='590' font-size='28' fill='#c4501a'>静的検証だけでは誤用が通る</text><line x1='585' y1='580' x2='612' y2='580' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='620' y='530' width='520' height='100' rx='14' fill='#e3eeda'/><text x='880' y='590' font-size='28' fill='#17211b'>目的ごとに語彙を絞って対にする</text></g></svg>",
+ "diagram_caption": "日独とAI利用側に共通する「境界での検証」の構造",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

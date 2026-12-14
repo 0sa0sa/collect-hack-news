@@ -1,0 +1,26 @@
+{
+ "id": "be4dd53d7567",
+ "url": "https://blood-lang.org/",
+ "title": "Blood: A memory-safe systems language",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883381",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:06:47Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Blood は「メモリ安全なシステム言語」として発表されたプログラミング言語です。メモリ安全とは、メモリの誤った扱いによる不具合を言語の仕組みで防ぐことを指します。システム言語は、OS や開発ツールのような土台に近いソフトを書くための言語です。公開されたページでは、この言語で書いたとされる bgrep、bfd、bdu、bjq、bawk の 5 つのツールが紹介されています。コンパイラ（ソースコードを実行できる形に変換するプログラム）と言語の仕様書は「来週」公開するとしています。\n\nページには性能比較の表もあります。M5 Max 上で、高速なテキスト検索ツール ripgrep 16.0.0 と bgrep 0.1.5 を比べたものです。表によると、文字列検索は 1.15 倍速く、ファイル一覧の出力（--files）は 1.99 倍、zstd で圧縮したファイル 40 個の検索は 3.26 倍速いとされています。実行ファイルの大きさは 1.87 倍小さいそうです。5 つのケースすべてで、並べ替えた後の出力がバイト単位で一致したとも書かれています。ページは Rust・C・Go の実装と比べたとうたっていますが、本文で確かめられるのはこの表だけです。測定の細かい条件は本文からは分かりません。\n\n言語の特徴として、関数ごとに、使う「サービス」（ファイルシステムや時計など、外とのやり取り）を宣言する仕組みが紹介されています。テストのときは、これをコンパイル時にメモリ上の代役へ差し替えられるそうです。一時ディレクトリが要らず、呼び出し先は静的に決まる（実行時ではなくコンパイル時に決まる）と説明されています。ただし今の時点では、ソースコードも詳しい資料も公開されていません。",
+ "points": [
+  "Blood はメモリ安全をうたうシステム言語で、コンパイラと仕様書は来週公開予定とされる",
+  "この言語で書いたとされる grep 系などのツール 5 つを先に公開した",
+  "bgrep は ripgrep より 1.15〜3.26 倍速く、バイナリは 1.87 倍小さいと主張している",
+  "関数が使うサービスを宣言し、テスト時にコンパイル時点で差し替えられる仕組みがある",
+  "現時点でソースや資料はなく、性能の主張は外部から検証できない"
+ ],
+ "why_you": "読者の興味トピックとは直接重なっていません。新しいプログラミング言語や、Rust 製ツールとの性能比較に関心がある人には参考になる発表です。",
+ "discussion": "否定的な反応が大半です。いちばん多いのは、コンパイラもドキュメントもソースもないのに発表したことへの批判です。「公開できる段階になってから発表すべきだ」「中身のないリポジトリなのに千を超えるスターが付いているのはおかしい」といった声が続きました。ページ下部の表記から、開発支援ツール OpenCode の作り手によるものだと指摘するコメントがありました。AI に作らせた話題作りで、自社製品を宣伝する戦略だと読む人もいます。言語名の不穏さに引っかかる人もいれば、目を引く名前だと面白がる人もいます。篩型（refinement types、値の条件まで型で表す仕組み）を実用的な形で取り入れた点は良いという評価もありました。一方で、AI で作ったらしい紹介ページがタブを押すたびに効果音を鳴らす点は不評でした。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5d6962'/></marker></defs><text x='600' y='85' text-anchor='middle' font-size='40' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>関数が使うサービスを宣言する</text><rect x='70' y='230' width='390' height='200' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='265' y='315' text-anchor='middle' font-size='34' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>関数</text><text x='265' y='370' text-anchor='middle' font-size='30' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>使うサービスを宣言</text><rect x='740' y='150' width='400' height='150' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='940' y='212' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>本番</text><text x='940' y='262' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>実際のファイル・時計</text><rect x='740' y='370' width='400' height='150' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='940' y='432' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>テスト</text><text x='940' y='482' text-anchor='middle' font-size='28' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>メモリ上の代役</text><line x1='460' y1='300' x2='735' y2='228' stroke='#5d6962' stroke-width='4' marker-end='url(#ah)'/><line x1='460' y1='360' x2='735' y2='442' stroke='#5d6962' stroke-width='4' marker-end='url(#ah)'/><text x='600' y='590' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>テスト時はコンパイル時に差し替え</text><text x='600' y='640' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>一時ディレクトリ不要・静的ディスパッチ</text></svg>",
+ "diagram_caption": "宣言したサービスを、テスト時にはメモリ上の代役へ差し替える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

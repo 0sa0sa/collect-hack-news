@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">FunboxでDHCPのDNSを変える</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="bold">画面にない DNSServers を setIPv4 に足すと通った</text>
+
+<rect x="48" y="210" width="500" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="260" font-size="28" font-weight="bold" fill="#17211b">DHCPの設定に直接書く</text>
+<text x="72" y="304" font-size="26" fill="#5d6962">DHCP＝機器に設定を配る仕組み</text>
+<line x1="562" y1="270" x2="656" y2="270" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="672" y="210" width="560" height="120" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="700" y="268" font-size="48" font-weight="bold" fill="#c4501a">✕ エラー 13</text>
+<text x="700" y="312" font-size="26" fill="#c4501a">権限なしで拒否された</text>
+
+<rect x="48" y="355" width="500" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="404" font-size="26" fill="#5d6962">画面のLAN設定（setIPv4）に</text>
+<text x="72" y="450" font-size="28" font-weight="bold" fill="#17211b">DNSServers を足して送る</text>
+<line x1="562" y1="415" x2="656" y2="415" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="672" y="355" width="560" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="700" y="408" font-size="32" font-weight="bold" fill="#2f6b12">✓ DNS を書き換えられた</text>
+<text x="700" y="452" font-size="26" fill="#17211b">画面にない項目を受け入れた</text>
+
+<line x1="48" y1="502" x2="1232" y2="502" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="525" width="14" height="14" fill="#2f6b12"/>
+<text x="80" y="545" font-size="28" fill="#17211b">ルーターは自分をDNSとして配る</text>
+<rect x="48" y="580" width="14" height="14" fill="#2f6b12"/>
+<text x="80" y="600" font-size="28" fill="#17211b">隠し機能か、項目確認漏れの欠陥か</text>
+<rect x="48" y="635" width="14" height="14" fill="#2f6b12"/>
+<text x="80" y="655" font-size="28" fill="#17211b">再起動・更新後も残るかは不明</text>
+</g>
+</svg>

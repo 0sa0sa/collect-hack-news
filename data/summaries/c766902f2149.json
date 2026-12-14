@@ -1,0 +1,26 @@
+{
+ "id": "c766902f2149",
+ "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+ "title": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50871734",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:00:32Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "米HDD大手のSeagateは、来年1年分の生産量をすでに顧客との契約で埋めたと明らかにしました。投資家向けカンファレンスで同社の最高財務責任者（CFO）が語ったもので、数量・納期・価格まで決まっているとしています。契約で埋めた分を超えて作れた量は四半期中に高めの価格で売り出し、その値上げを需要の強さを探る試しにも使っていますが、同社によると、買い手がつかなくなる上限価格にはまだ届いていません。\n\n同社の説明では、業界の需要が供給を上回る状態は14四半期続いており、その間に粗利益率（売上から製造原価を引いた利益の割合）は約20%から60%に上がりました。今後2〜3年の出荷容量（エクサバイト単位）は年20%台半ばの伸びを見込みます。伸びを支える柱はHAMR（熱で記録面を温めて高密度に書き込む方式）で、今四半期末にはデータセンター向け出荷容量の約半分を占める見通しです。ドライブ1台の容量は30TBの第1世代、40TB以上の第2世代を経て、第3世代では50TBまで広げる計画です。\n\n課題は工場の準備です。HAMRは製造に時間がかかり、設備も床面積も多く要ります。電子部品やメモリの値上がりで、1TBあたりのコストの下がり幅は以前の10%台半ばから直近は5〜6%に縮みました。記事はほかに、ヘッド（ディスクを読み書きする部品）を外部に供給する唯一のメーカーであるTDKのHDDヘッド事業の買収をSeagateと東芝が争っているとも伝えています。ただし東芝は否定しており、交渉はまだ初期段階です。",
+ "points": [
+  "Seagateは来年1年分のHDD生産量を、数量・納期・価格まで決めて契約済みとしている",
+  "契約分を超える生産分は高値で売り、需要の上限を探っているが、まだ上限は見えないという",
+  "需要超過が14四半期続き、粗利益率は約20%から60%に上がった",
+  "HAMR方式が成長の柱で、第3世代では1台50TBを目指す",
+  "製造設備の不足と部品高で、容量あたりのコスト低下が鈍っている"
+ ],
+ "why_you": "一致したトピックはありません。ただ、AI向けの設備投資が記憶装置の価格や供給にどう響いているかを知る材料になります。",
+ "discussion": "値上がりへの不満が大半です。自宅サーバーやPCの増強をあきらめた、AIブームが落ち着くまで買い替えを待つ、という声が目立ちます。Seagate製ドライブがすぐ壊れたという体験談がいくつかあり、信頼性を疑う人もいます。冷静な論点としては、「本当に全量の購入が約束されているのか」「再販業者の買いだめか、データセンターの実需か」で話の意味が変わる、という指摘がありました。AIで作ったという調査報告を引いて、SSDの価格はピークに近いがHDDの値下がりはまだ遠いと見るコメントもあります。競争が働いていない、市場が調整すれば業界の淘汰が進む、という批判的な見方もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">Seagateの値上げのしくみ</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">需要が供給を上回る</text><text x=\"210\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">14四半期連続</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">来年分は契約済み</text><text x=\"600\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">余った分は高値で</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">値上げで上限を探る</text><text x=\"990\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">上限はまだ見えない</text><line x1=\"365\" y1=\"280\" x2=\"440\" y2=\"280\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"440,268 450,280 440,292\" fill=\"#17211b\"/><line x1=\"755\" y1=\"280\" x2=\"830\" y2=\"280\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"830,268 840,280 830,292\" fill=\"#17211b\"/><rect x=\"300\" y=\"450\" width=\"600\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"505\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">粗利益率</text><text x=\"600\" y=\"560\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\" text-anchor=\"middle\">約20% → 60%</text><line x1=\"990\" y1=\"365\" x2=\"990\" y2=\"520\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"990\" y1=\"520\" x2=\"910\" y2=\"520\" stroke=\"#5d6962\" stroke-width=\"3\"/><polygon points=\"910,508 900,520 910,532\" fill=\"#5d6962\"/></svg>",
+ "diagram_caption": "需要超過が続き、値上げしても上限が見えず利益率が上昇",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

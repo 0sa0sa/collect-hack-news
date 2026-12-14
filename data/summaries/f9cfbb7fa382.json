@@ -1,0 +1,26 @@
+{
+ "id": "f9cfbb7fa382",
+ "url": "https://news.ycombinator.com/item?id=50880426",
+ "title": "Ask HN: What are you working on? (December 2026)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50880426",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:01:15Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメント（トップレベルの投稿）から分かることだけをまとめる。これは Hacker News で毎月立つ「いま何を作っているか」を報告し合うスレッドの2026年12月版で、個人や小さなチームの開発者が自分のプロジェクトを紹介している。\n\nAIエージェントとどう付き合うかに関わる報告が目立つ。Rust で作った SQL データベースは、削除やスキーマ（表の構造の定義）の変更を含むすべての変更を記録し、過去の任意の時点にさかのぼって問い合わせられる。作者は、AI が誤ってデータを消しても戻せるようにすることを動機に挙げている。Kviklet は、本番データベースへの SQL 実行をコードレビューのように複数人の承認制にする道具で、MCP（AI に外部ツールを使わせるための共通規格）のサーバーも追加された。Sugar は、複数のコーディングエージェントを一つの画面で管理する。\n\n一方で、ライブラリも AI も使わずに C 言語でゼロから Web ブラウザを作り、Hacker News のページを約16MiBのメモリで表示できるという報告もある。ほかにも、ログから問い合わせ時に数値を取り出す観測基盤、ネットラジオでいま流れている曲を探す検索、部屋の音響を補正するアプリ、ボードゲームの AI、難しい謎解きゲームなど、分野は幅広い。Web アプリを Swift でネイティブアプリに移植した人は、見た目をそのまま写すのは簡単でも、ネイティブらしさと独自の作風を両立させるのは難しいと述べている。",
+ "points": [
+  "本文は取得できず、内容はトップレベルのコメントから分かることに限られる",
+  "過去の任意の時点に戻せるSQLデータベースなど、AIの誤操作への備えが目立つ",
+  "本番DBへのSQL実行に承認と監査を入れるKvikletは、MCPサーバーに対応した",
+  "ライブラリもAIも使わずにC言語でWebブラウザを自作し、軽さを示す報告がある",
+  "観測基盤、音響補正、ボードゲームAI、謎解きゲームなど、題材は幅広い"
+ ],
+ "why_you": "この記事に一致した興味トピックはありません。ただ、個人開発の最新の傾向、特にAIエージェントを前提にした道具づくりの雰囲気を広く知るのに向いています。",
+ "discussion": "このスレッドは賛否を議論する場ではなく、それぞれが自分のプロジェクトを報告する形式なので、意見の対立はほとんど見られない。傾向として、AIエージェントを前提にした道具（誤操作から復旧できるデータベース、承認付きのDBアクセス、エージェントの管理画面）が多い。その一方で、AIを使わずにブラウザを自作するように、あえて手作業や低レイヤーにこだわる投稿もあり、対照的になっている。ネイティブアプリへの移植の苦労を書いたものや、運動習慣のような開発以外の取り組みもあり、使い道や利用者からの意見を募る投稿も多い。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='70' font-size='40' text-anchor='middle'>12月の「いま作っているもの」</text><rect x='420' y='290' width='360' height='100' rx='16' fill='#2f6b12'/><text x='600' y='352' font-size='30' text-anchor='middle' fill='#ffffff'>Ask HN 月例スレッド</text><rect x='60' y='130' width='420' height='130' rx='14' fill='#e3eeda'/><text x='270' y='185' font-size='30' text-anchor='middle'>AIエージェント周辺</text><text x='270' y='230' font-size='28' text-anchor='middle' fill='#5d6962'>履歴DB・承認付きSQL</text><rect x='720' y='130' width='420' height='130' rx='14' fill='#e3eeda'/><text x='930' y='185' font-size='30' text-anchor='middle'>ゼロから作る</text><text x='930' y='230' font-size='28' text-anchor='middle' fill='#5d6962'>C製の自作ブラウザ</text><rect x='60' y='430' width='420' height='130' rx='14' fill='#e3eeda'/><text x='270' y='485' font-size='30' text-anchor='middle'>インフラ・データ</text><text x='270' y='530' font-size='28' text-anchor='middle' fill='#5d6962'>ログ観測・画像検索</text><rect x='720' y='430' width='420' height='130' rx='14' fill='#e3eeda'/><text x='930' y='485' font-size='30' text-anchor='middle'>アプリ・ゲーム</text><text x='930' y='530' font-size='28' text-anchor='middle' fill='#5d6962'>音響補正・謎解き</text><g stroke='#5d6962' stroke-width='4'><line x1='480' y1='240' x2='520' y2='290'/><line x1='720' y1='240' x2='680' y2='290'/><line x1='480' y1='450' x2='520' y2='390'/><line x1='720' y1='450' x2='680' y2='390'/></g><text x='600' y='630' font-size='28' text-anchor='middle' fill='#5d6962'>コメントから分かる主な題材</text></g></svg>",
+ "diagram_caption": "コメントで報告された主な題材の分類",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

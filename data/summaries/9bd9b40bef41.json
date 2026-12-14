@@ -1,0 +1,26 @@
+{
+ "id": "9bd9b40bef41",
+ "url": "https://subjective.work/blog/saenguine/en.html",
+ "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/enevyf/saenguine_wifi_auth_bypass_more_on",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:52:52Z",
+ "status": "ok",
+ "reading_minutes": 36,
+ "summary": "セキュリティ研究者が、MediaTek 製の独自 Wi-Fi ドライバ「mt_wifi」に多数の深刻な欠陥があると報告した記事。このドライバは GL.iNet、ASUS、Xiaomi、TP-Link、Cudy などの一部ルーターに使われている。多くの Linux ルーターは、ログイン処理を hostapd（認証や鍵の交換を受け持つオープンソースのプログラム）に任せている。一方 mt_wifi はソースを公開しないまま、認証から鍵の生成までをカーネル（OS の中核）の中で自前で行っていて、外部の人が中身を確かめにくい。著者は自分の GL.iNet Flint 2（最新の安定版ファームウェア）を使い、実機で確かめている。\n\n最も重いのは、電波の届く範囲にいれば誰でも、パスワードを知らずに WPA3（現行で最も新しい Wi-Fi の暗号化方式）のネットワークに参加できてしまう問題だ。WPS（ボタンを押して接続する仕組み）の扱いの不備、鍵が設定されないまま進む接続手順、秘密の値を含まない独自の乱数生成などが重なって起きる、と著者は説明している。ほかにも、保護されているはずの端末を切断させる問題、細工したフレーム（無線で送るデータの単位）1 つでルーターを再起動させる問題、エミュレーション（実機を模した環境）で見つかったメモリ破壊の欠陥を多数挙げている。一部は既知の CVE（公開済み脆弱性の識別番号）と重なる。ただ、MediaTek のソースでは直っていても、各社の製品版ファームウェアには届いていない例が多いという。\n\n著者は、メーカーに先に知らせて修正を待つ通常の手順を取らずに公開した。理由は、LLM によって発見の敷居が下がり、すでに他の人も見つけている可能性が高いこと、待っても修正が届く保証がないことの 2 つ。発見にも執筆にも LLM の助けを借りたと明記している。勧めているのは、更新があれば適用したうえで、OpenWrt などオープンソースのドライバへ移ることだ。",
+ "points": [
+  "MediaTek の独自ドライバ mt_wifi に、深刻な欠陥が多数あると報告された",
+  "パスワードなしで WPA3 ネットワークに参加できることを、実機で確かめたとしている",
+  "細工したフレームでルーターを再起動させたり、他の端末を切断させたりできる",
+  "ソースで修正済みでも、各社の製品版ファームウェアに届いていない例が多い",
+  "著者は事前通知なしで公開し、OpenWrt などオープンソースのドライバへの移行を勧めている"
+ ],
+ "why_you": "家庭や職場で広く使われる Wi-Fi ルーターの認証の仕組みと、閉じたドライバがもたらすリスクを扱っており、セキュリティとネットワークの両方に直接関わる話題です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ログイン処理をどこで行うか</text><text x=\"310\" y=\"160\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">一般的な構成</text><rect x=\"90\" y=\"190\" width=\"440\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">hostapd</text><text x=\"310\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">認証・鍵交換（公開ソース）</text><rect x=\"90\" y=\"400\" width=\"440\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ドライバ</text><text x=\"310\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">フレームを運ぶだけ</text><line x1=\"310\" y1=\"345\" x2=\"310\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"890\" y=\"160\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">mt_wifi</text><rect x=\"670\" y=\"190\" width=\"440\" height=\"360\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">非公開のカーネル内で</text><text x=\"890\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">フレーム解析</text><text x=\"890\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">認証・鍵交換</text><text x=\"890\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">独自の乱数生成</text><text x=\"890\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">すべてを自前で処理</text><text x=\"600\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">外部の目が届かず、欠陥が残りやすい</text></svg>",
+ "diagram_caption": "一般的な構成と mt_wifi の役割分担の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

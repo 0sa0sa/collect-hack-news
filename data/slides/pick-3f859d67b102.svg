@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="52" y="108" font-size="52" font-weight="700" fill="#17211b">実測値のはずが乱数だった論文</text>
+<text x="52" y="164" font-size="30" fill="#2f6b12" font-weight="700">乱数の出力が実測データとして載った論文が500本見つかった</text>
+<line x1="52" y1="190" x2="1228" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<rect x="52" y="220" width="260" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="182" y="272" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">シード（初期値）</text>
+<text x="182" y="312" font-size="26" fill="#5d6962" text-anchor="middle">よく使われる値</text>
+<line x1="318" y1="280" x2="356" y2="280" stroke="#5d6962" stroke-width="4"/>
+<polygon points="366,280 352,270 352,290" fill="#5d6962"/>
+<rect x="372" y="220" width="250" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="497" y="272" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">乱数生成器</text>
+<text x="497" y="312" font-size="26" fill="#5d6962" text-anchor="middle">NumPy・MATLAB</text>
+<line x1="628" y1="280" x2="666" y2="280" stroke="#5d6962" stroke-width="4"/>
+<polygon points="676,280 662,270 662,290" fill="#5d6962"/>
+<rect x="682" y="220" width="230" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="797" y="272" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">決まった数列</text>
+<text x="797" y="312" font-size="26" fill="#5d6962" text-anchor="middle">再現できる</text>
+<text x="942" y="292" font-size="40" font-weight="700" fill="#17211b" text-anchor="middle">＝</text>
+<rect x="972" y="220" width="250" height="120" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1097" y="272" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">論文の実測値</text>
+<text x="1097" y="312" font-size="26" fill="#5d6962" text-anchor="middle">元データ</text>
+<polyline points="797,352 797,368 1097,368 1097,352" fill="none" stroke="#2f6b12" stroke-width="3"/>
+<text x="947" y="408" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">完全一致→乱数と判明</text>
+<text x="337" y="408" font-size="26" fill="#5d6962" text-anchor="middle">同じ初期値なら必ず同じ並び</text>
+<rect x="52" y="482" width="16" height="16" fill="#2f6b12"/>
+<text x="84" y="500" font-size="28" fill="#17211b">NatureでもMATLAB乱数と78個一致</text>
+<rect x="52" y="552" width="16" height="16" fill="#2f6b12"/>
+<text x="84" y="570" font-size="28" fill="#17211b">実際は実証研究の1%超と推計</text>
+<rect x="52" y="622" width="16" height="16" fill="#c4501a"/>
+<text x="84" y="640" font-size="28" fill="#17211b">意図は不明、結論の見直しが必要</text>
+<rect x="852" y="446" width="376" height="220" rx="16" fill="#e3eeda"/>
+<text x="1040" y="572" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">500本</text>
+<text x="1040" y="630" font-size="26" fill="#5d6962" text-anchor="middle">100万本超の論文から</text>
+</g>
+</svg>

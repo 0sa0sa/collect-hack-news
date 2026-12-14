@@ -1,0 +1,26 @@
+{
+ "id": "1eac1e6e6d4b",
+ "url": "https://joshua.hu/setting-dhcp-dns-server-funbox-softathome-router",
+ "title": "Setting the DHCP DNS server on a Funbox (SoftAtHome) router",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/igdxqf/setting_dhcp_dns_server_on_funbox",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:08:57Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "筆者が使っている Orange の「Funbox」ルーター（SoftAtHome 社の基盤を使った家庭用ルーター）は、DHCP（つないだ機器に IP アドレスなどの設定を自動で配る仕組み）で、DNS サーバー（ドメイン名を IP アドレスに変換するサーバー）としてルーター自身のアドレスを配ります。管理画面にはこれを変える項目がありません。ルーターの JSON-RPC API（/ws）で DHCP サーバーの設定に直接書き込もうとしても、エラー 13（Permission denied）で拒否されました。\n\nそこで筆者は、管理画面で LAN の設定を保存したときに送られる setIPv4 というリクエストに目を付けました。設定の中身は、ルーターのアドレス、サブネットマスク、配るアドレスの範囲です。このリクエストのパラメーターに、画面にはない DNSServers を足して送ると、ルーターはそのまま受け入れて DNS サーバーを書き換えたといいます。筆者はこれを、画面に出ていないだけの機能か、マスアサインメント脆弱性（送られた項目を確かめずにまとめて反映してしまう欠陥）のどちらかだとしています。\n\n記事には、curl と jq を使うシェルスクリプトが載っています。ログインしてトークン（コンテキスト ID）を受け取り、getIPv4 で今の設定を読み、DNS だけを差し替えて setIPv4 で書き戻す流れです。ただし、再起動やファームウェア更新、Orange 側からの更新のあとも設定が残るかは分からないとしています。そのため、定期的に設定し直すのもよいかもしれないと述べています。",
+ "points": [
+  "Funbox は DHCP でルーター自身を DNS サーバーとして配り、画面からは変えられない",
+  "DHCP サーバーの設定に API で直接書き込むと、エラー 13 で拒否される",
+  "画面の LAN 設定で送られる setIPv4 に DNSServers を足すと、受け入れられる",
+  "筆者は、隠された機能かマスアサインメント脆弱性のどちらかだと見ている",
+  "設定が再起動や更新のあとも残るかは不明で、定期的に設定し直す案も出している"
+ ],
+ "why_you": "一致したトピックはありませんが、家庭用ルーターの非公開 API を調べて、画面にない設定を変えるという実践的な事例です。",
+ "discussion": "コメントは 1 件だけです。その人は家庭用ルーターが DNS over HTTPS（DNS の問い合わせを暗号化して送る方式）に対応しているかを調べていて、結果にがっかりしたと書いています。多くの機種は暗号化しない DNS の設定ならできるのに、この機種はその画面すらない点に目を引かれたそうです。さらに筆者がそれを回避する方法を見つけた点を面白がっています。賛否が分かれるほどの議論はありません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Funbox の DNS 設定を変える 2 つの道</text><rect x=\"60\" y=\"150\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"280\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">DHCP 設定へ直接</text><text x=\"280\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">DHCPv4.Server</text><line x1=\"500\" y1=\"205\" x2=\"690\" y2=\"205\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#r)\"/><rect x=\"700\" y=\"150\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"920\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">エラー 13</text><text x=\"920\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">Permission denied</text><rect x=\"60\" y=\"340\" width=\"440\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"280\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">LAN 設定の setIPv4</text><text x=\"280\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">＋ DNSServers を追加</text><text x=\"280\" y=\"472\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（画面にない項目）</text><line x1=\"500\" y1=\"415\" x2=\"690\" y2=\"415\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#g)\"/><rect x=\"700\" y=\"360\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"920\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">受け入れられる</text><text x=\"920\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">DNS が書き換わる</text><text x=\"600\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">隠された機能か、マスアサインメント脆弱性か</text><defs><marker id=\"r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c4501a\"/></marker><marker id=\"g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#2f6b12\"/></marker></defs></svg>",
+ "diagram_caption": "直接書き込むと拒否され、setIPv4 に項目を足すと通る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

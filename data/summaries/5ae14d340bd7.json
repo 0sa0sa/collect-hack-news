@@ -1,0 +1,26 @@
+{
+ "id": "5ae14d340bd7",
+ "url": "https://lasergrid.app/?from=rd-hn2",
+ "title": "Show HN: A logic puzzle game where you guide lasers with mirrors and portals",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50854572",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:55:31Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "この記事は、Hacker News の「Show HN」（自作のものを紹介する投稿）に出された、ブラウザで遊べる論理パズルゲームです。タイトルによると、鏡やポータル（光を別の場所へ移す仕掛けと思われる）を使ってレーザーの光を導くゲームです。取得できた本文はゲーム画面の文言だけで、作者の説明文はありません。そのため、遊び方の細かな説明や開発の経緯は本文からは分かりません。\n\n画面の文言から分かる基本の遊び方は「鏡を回して、光をすべてのクリスタルに届ける」ことです。レベルは章に分かれていて、入門や中級といった段階があります。後の章は中級で出てくる部品を使うため、中級を先に遊ぶよう勧めています。星をすべて取り、しかも最も少ないタップ数で解くと「完璧なクリア」になります。\n\nゲームの外側の仕組みもいくつかあります。遊ぶとコインがたまり、ショップで盤面や光の見た目を変える「スキン」と交換できます。ほかにヒント、音とハプティクス（端末の振動による手ごたえ）の設定、レベルの評価機能があります。アカウント登録の代わりに「セーブ用リンク」を発行し、別の端末で開くと続きから遊べます。ただし、このリンクを知っている人なら誰でも本人として遊べると注意書きがあります。また、プレイ内容が記録されることも明記されています。",
+ "points": [
+  "鏡を回してレーザー光をすべてのクリスタルに届ける、ブラウザ向けの論理パズル",
+  "レベルは入門・中級などの章に分かれ、後の章は前の章で覚えた部品を使う",
+  "星をすべて取り、最少タップで解くと「完璧なクリア」になる",
+  "コイン、スキンのショップ、ヒント、ハプティクスなど遊びを続けさせる仕組みがある",
+  "セーブ用リンクで進み具合を引き継げるが、リンクを知る人は誰でも本人として遊べる"
+ ],
+ "why_you": "インストールもアカウントも要らず、ブラウザだけで動き、リンク 1 本で進み具合を持ち運べます。手軽に試せる個人開発のプロダクトとして、ローカル実行や軽い配布方法に関心がある読者の参考になります。",
+ "discussion": "好意的な感想が多く、「頭を使うゲームとして楽しい」「チェスで特定の駒の手順を考えるときの感覚に似ている」といった声がありました。一方で、昔からあるジャンルだと指摘する人が目立ちます。1990年代の DOS ゲームや 8 ビット機の作品、Steam で出ている同じ系統のパズルゲームがいくつも挙げられ、参考にするとよいという意見もありました。改善の提案としては、iOS アプリにしてはどうかという声がありました。批判としては、タップ数を数える仕組みはやめたほうがよいという意見や、見た目のデザインが課金（マイクロトランザクション）を強く連想させるという指摘がありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">鏡を回して光をクリスタルへ導く</text><rect x=\"80\" y=\"260\" width=\"220\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">光源</text><line x1=\"300\" y1=\"320\" x2=\"530\" y2=\"320\" stroke=\"#c4501a\" stroke-width=\"6\"/><rect x=\"530\" y=\"260\" width=\"160\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"560\" y1=\"360\" x2=\"660\" y2=\"280\" stroke=\"#17211b\" stroke-width=\"8\"/><text x=\"610\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">鏡（タップで回す）</text><line x1=\"610\" y1=\"260\" x2=\"610\" y2=\"170\" stroke=\"#c4501a\" stroke-width=\"6\"/><line x1=\"610\" y1=\"170\" x2=\"880\" y2=\"170\" stroke=\"#c4501a\" stroke-width=\"6\"/><rect x=\"880\" y=\"120\" width=\"240\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"182\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">クリスタル</text><rect x=\"160\" y=\"500\" width=\"880\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"568\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">完璧なクリア＝全部の星＋最少タップ</text></svg>",
+ "diagram_caption": "鏡で光の向きを変え、すべてのクリスタルに当てる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

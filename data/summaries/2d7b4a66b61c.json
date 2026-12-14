@@ -1,0 +1,26 @@
+{
+ "id": "2d7b4a66b61c",
+ "url": "https://github.com/TurkeyMan/tortilla",
+ "title": "TortoiseGit for Everyone",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50885546",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:09:12Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Tortilla（トルティーヤ）は、Windowsのエクスプローラーや Linux のファイルマネージャーに組み込んで使う git クライアント（git の操作を画面上で行うソフト）です。ファイルやフォルダを右クリックするだけで、コミット、差分の表示、blame（各行を誰がいつ変えたかの表示）、履歴の閲覧ができます。Windows 向けの定番ツール TortoiseGit と同じダイアログとメニューを採用しているため、その操作に慣れた人はそのまま使えます。今回それが Linux でも使えるようになりました。macOS 版はありません。\n\n各デスクトップの標準ツールキットで画面を描いています。Windows では Win32、Linux では GTK 4、GTK 3、Qt 6 から環境に合うものを起動時に選ぶので、テーマやダークモード、拡大率がそのまま反映されます。C++ で書かれ、リポジトリの読み取りには libgit2 を使います。長い履歴のコミットグラフも滑らかにスクロールでき、時間のかかる処理は画面の操作を止めないよう裏で動かす設計です。\n\n機能は一通りそろっています。対話的 rebase（コミットの並べ替えや統合）、bisect（不具合を入れたコミットの二分探索）、worktree などに対応します。さらに GitHub、GitLab、Gitea、Forgejo と連携し、プルリクエストの番号と CI（自動テスト）の結果をブランチのラベルに表示します。プルリクエストの作成、マージ、クローズもログ画面からできます。ライセンスは GPLv3 です。",
+ "points": [
+  "エクスプローラーや Linux の主なファイルマネージャーから右クリックで git を操作できる",
+  "TortoiseGit と同じ画面構成で、Windows と Linux の両方で使える（macOS 版はない）",
+  "各 OS 標準のツールキットで描くため、テーマやダークモードがそのまま反映される",
+  "GitHub などのプルリクエストと CI の結果をブランチの表示に重ねて出す",
+  "対話的 rebase、blame、bisect、worktree など主な履歴操作をそろえている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、普段 git を使っていて GUI ツールを探している人や、TortoiseGit を使っていて Linux に移りたい人には参考になる記事です。",
+ "discussion": "作者と思われる投稿によると、TortoiseGit がないことが長年 Linux への移行を妨げていたため、自分で作ったとのことです。これが最初の公開版で、使用感やバグ報告を求めています。ほかの反応は分かれました。ある人は CLI しか使わないので、GUI を選ぶ理由を知りたいと尋ねています。以前 Tortoise 系のツールでリポジトリが壊れた経験を挙げて、拒否感を示す人もいました。逆に、SVN 時代は TortoiseSVN なしでは開発がつらかったと懐かしむ声もあります。既存の Sourcegit で足りるのではという指摘や、AI で作ったものなら明示すべきだという根拠を示さないコメントもありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>右クリックから git のすべてへ</text><rect x='60' y='240' width='300' height='190' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>ファイル</text><text x='210' y='365' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>マネージャー</text><line x1='360' y1='335' x2='440' y2='335' stroke='#5d6962' stroke-width='4'/><polygon points='440,320 465,335 440,350' fill='#5d6962'/><rect x='470' y='240' width='260' height='190' rx='16' fill='#2f6b12'/><text x='600' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#ffffff'>Tortilla</text><line x1='730' y1='335' x2='810' y2='335' stroke='#5d6962' stroke-width='4'/><polygon points='810,320 835,335 810,350' fill='#5d6962'/><rect x='840' y='150' width='300' height='90' rx='12' fill='#e3eeda'/><text x='990' y='207' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>コミット・差分</text><rect x='840' y='290' width='300' height='90' rx='12' fill='#e3eeda'/><text x='990' y='347' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>履歴・rebase</text><rect x='840' y='430' width='300' height='90' rx='12' fill='#e3eeda'/><text x='990' y='487' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>PR と CI 表示</text><text x='600' y='560' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Windows と Linux、各 OS の標準 UI</text></svg>",
+ "diagram_caption": "ファイルマネージャーから git の主な操作につながる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

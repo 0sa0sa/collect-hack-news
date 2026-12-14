@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">realloc はもっと良くできる</text>
+<text x="48" y="164" font-size="30" font-weight="700" fill="#2f6b12">その場で広げるだけの expand 型 API を各実装に</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="248" font-size="26" font-weight="700" fill="#c4501a">Before: realloc（その場で広げられない時）</text>
+<rect x="48" y="268" width="210" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="153" y="312" font-size="28" text-anchor="middle" fill="#17211b">新しく確保</text>
+<line x1="262" y1="303" x2="292" y2="303" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="298" y="268" width="210" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="403" y="312" font-size="28" text-anchor="middle" fill="#c4501a" font-weight="700">全部コピー</text>
+<line x1="512" y1="303" x2="542" y2="303" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="548" y="268" width="210" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="653" y="312" font-size="28" text-anchor="middle" fill="#17211b">元を解放</text>
+<text x="48" y="410" font-size="26" font-weight="700" fill="#2f6b12">After: expand（その場だけ試す）</text>
+<rect x="48" y="430" width="310" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="203" y="474" font-size="28" text-anchor="middle" fill="#17211b">その場で拡張</text>
+<line x1="362" y1="465" x2="392" y2="465" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="398" y="430" width="360" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="578" y="474" font-size="28" text-anchor="middle" fill="#17211b">成否を返すだけ</text>
+<text x="48" y="560" font-size="26" fill="#17211b">成功ならアドレス不変 → ポインタもそのまま</text>
+<text x="48" y="620" font-size="26" fill="#5d6962">Rust は LLVM の対応待ちで見送り中</text>
+<rect x="800" y="224" width="432" height="436" rx="14" fill="#e3eeda"/>
+<text x="828" y="272" font-size="28" font-weight="700" fill="#2f6b12">要点</text>
+<circle cx="836" cy="320" r="7" fill="#2f6b12"/>
+<text x="856" y="330" font-size="26" fill="#17211b">ハッシュ表の拡張では</text>
+<text x="856" y="368" font-size="26" fill="#17211b">コピーが無駄になる</text>
+<circle cx="836" cy="436" r="7" fill="#2f6b12"/>
+<text x="856" y="446" font-size="26" fill="#17211b">成功時はアドレス不変</text>
+<text x="856" y="484" font-size="26" fill="#17211b">ポインタを保てる</text>
+<circle cx="836" cy="552" r="7" fill="#2f6b12"/>
+<text x="856" y="562" font-size="26" fill="#17211b">Zig・jemalloc 等は対応</text>
+<text x="856" y="600" font-size="26" fill="#17211b">glibc・C 標準は未対応</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "05d6d8b9000e",
+ "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+ "title": "A Language for Nobody",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50878383",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:04:59Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "筆者は今年初めに、エージェント（自律的にコードを書く AI）向けのプログラミング言語が生まれると予想した。それからわずか 10 か月で、人がエージェント向けの言語を設計する段階はもう過ぎ、エージェントがエージェント向けの言語を作る段階に入ったと述べている。\n\n最近は Go から Rust への移行が目立つ。Rust は型システムと借用チェッカー（メモリの使い方をコンパイル時に検査する仕組み）によって、実行する前に多くの誤りを見つけられるからだ。一方で、コンパイルが遅くディスクを大量に使うという Rust の昔からの弱点が、多数のエージェントを並行で動かす開発では大きな負担になっている。そのため、AI に作らせた Rust コンパイラの派生版（筆者は slopfork と呼ぶ）が次々に現れた。中には、コンパイルが 2 倍以上速く、ディスク使用量が約半分になったものもあるという。さらに Anomaly 社の Blood のように、エフェクト（副作用）を型で扱い、unsafe（安全検査を外す機能）を持たない言語が、エージェント主導で作られている。Blood はすでにコマンドラインツールの置き換えにも使われている。こうした開発を支えるのは、既存の実装やテストを正解の手本にして、改善を繰り返せることだ。人間には読みにくい AI のコードについても、筆者は不具合ではなく、エージェント向けに最適化された姿だと見ている。\n\n筆者が心配しているのは、言語コミュニティのこれからだ。Python や Rust では、長く使われる言語のまわりに、人のつながりや教え合いが育ってきた。機械が作った言語に、人が同じ熱意を注ぐとは考えにくいという。企業にとっても、2 年後も保守されているか分からない言語に賭けるのか、という問いが出てくる。筆者は結論を出さず、今は奇妙な分かれ目にいると締めくくっている。",
+ "points": [
+  "筆者は、人がエージェント向け言語を作る段階を越え、エージェント自身が言語を作る段階に来たと見る",
+  "検証の厚さから Go より Rust が選ばれるが、遅いコンパイルとディスク消費が問題になっている",
+  "AI で作った Rust コンパイラの派生版が乱立し、コンパイルが 2 倍以上速いものもあるという",
+  "既存の実装やテストを手本にできるので、エージェントは言語やツールを作り直せる",
+  "筆者は、機械が作る言語のもとで人の言語コミュニティが続くのかを案じている"
+ ],
+ "why_you": "一致した興味トピックはありません。AI にコードを書かせる開発が、言語選びやコミュニティをどう変えるかを考える材料になる記事です。",
+ "discussion": "ある言語研究者は、プログラムは考えを伝える手段だと述べた。この見方に立つと、AI 製の派生版には学ぶべき新しい発想がほとんどないという。オープンソースの「とりあえず作る」文化が AI で増幅されただけで、いずれ使われるものに絞られていくという冷めた見方もあった。実務面では、Rust のツールチェーンは重く、小さな道具なら Go の方が扱いやすいという体験談が出た。Java や C を推す声もあった。一方で、人間がコードを理解しなくてよいという考えには強い反発があった。料金計算や法令順守のような重要な部分は、人が読んで確かめられる言語で書くべきだという意見だ。AI で新しい言語を作っている人からは、誰にも使われない言語を作っているのではという不安も寄せられた。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>言語を作る主体の移り変わり</text><rect x='60' y='170' width='320' height='160' rx='16' fill='#e3eeda'/><text x='220' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>人が作る言語</text><text x='220' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Python・Rust</text><rect x='440' y='170' width='320' height='160' rx='16' fill='#e3eeda'/><text x='600' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>エージェントが使う</text><text x='600' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Go から Rust へ</text><rect x='820' y='170' width='320' height='160' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='980' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>エージェントが作る</text><text x='980' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Blood など</text><line x1='385' y1='250' x2='432' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='765' y1='250' x2='812' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='60' y='420' width='1080' height='180' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a'>失われるかもしれないもの</text><text x='600' y='550' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>長く続く言語と人のコミュニティ</text></svg>",
+ "diagram_caption": "言語を作る主体が人からエージェントへ移り、コミュニティが揺らぐ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "524ed445c7da",
+ "url": "https://dataswamp.org/~solene/2026-12-09-offline-computer-data-diode.html",
+ "title": "An offline computer fed through a webcam data diode",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/3uabp6/offline_computer_fed_through_webcam_data",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:00:50Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "筆者は、インターネットに一切つながない「オフラインのコンピューター」にデータを届けるため、物理的なデータダイオード（データが一方向にしか流れない経路）を自作した。送信側の画面に libcimbar（色付きの QR コードに似た模様を動画のように次々表示してデータを送るプログラム）を映し、オフライン側の Web カメラで読み取る。オフライン側は画面を相手に向けていないので、データが逆向きに漏れないことが物理的に保証される。手持ちの機材での実測は約 30 kB/s（理論上の上限は 110 kB/s）で、以前に試した方式の数 kB/s より大幅に速かった。筆者自身は、実用上の意味はまったくないと明言している。\n\n運用では、ネットワーク接続と USB メモリなどの記憶装置の使用を禁止し、ファイアウォールで全通信を遮断している。カメラはオートフォーカスとホワイトバランスを切ると読み取りが安定する。libcimbar は一度に 33 MB までしか送れないため、ファイルを分割し、サイズと試行錯誤で決めた係数から表示時間を計算して順に送るスクリプトを書いた。送信側は受信の状況を知れないので時間には余裕を持たせ、足りなければ再送して欠けた部分を補う。何を送ったかは手元に同じものを複製して把握し、受信側にはローカルの deb パッケージ置き場を作った。snap や Flatpak はデータが大きすぎて向かないという。\n\n用途としては、連絡先管理ソフト MonicaHQ をコンテナで導入した（200 MB に約 10 時間、多くは手順のデバッグ）ほか、エミュレーターでのゲームや長期保管用バックアップに使い、PKI（電子証明書の発行の仕組み）のルート証明書の置き場所にもする予定だという。速度が要るなら片方向の光ファイバー機材で数十 MB/s 出せると見ている。家庭では勧めないが、学びは多かったとまとめている。",
+ "points": [
+  "送信側の画面に映した模様を Web カメラで読む、一方向だけの経路を作った。",
+  "手持ちの機材で実測約 30 kB/s、理論上の上限は 110 kB/s だった。",
+  "一度に 33 MB までの制約は、分割と表示時間の自動計算で乗り越えた。",
+  "送信側は受信状況を知れないため、送った内容の複製を手元で管理する。",
+  "筆者は実用性はないと認めつつ、学びが多かったとしている。"
+ ],
+ "why_you": "一致したトピックはないが、ネットにつながない環境の運用やセキュリティ、機材の自作に関心がある人には具体的な実践例として参考になる。",
+ "discussion": "コメントは 2 件で、どちらもカメラ方式より速いか安い一方向経路の代案を出している。1 件は、送信と受信の口が分かれた SFP 光モジュール（光ファイバー用の差し替え式通信部品）を使い、オフライン側の送信の口を外せば 10G の片方向 Ethernet が作れるはずだと提案している。通常の IP や UDP を使うには、ARP（IP アドレスと機器のアドレスを対応付ける仕組み）のキャッシュを片側に前もって登録する必要がありそうだという。もう 1 件は、マイコン RP2040/RP2350 を 2 台と ADUM1200 という部品を組み合わせ、USB 経由で 12Mbps の片方向シリアル通信を安く作れると紹介している。カメラ方式そのものへの賛否は出ていない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#2f6b12\"/></marker><marker id=\"ahr\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#c4501a\"/></marker><marker id=\"ahg\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">画面とカメラで作る一方向のデータ経路</text><rect x=\"50\" y=\"140\" width=\"390\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"245\" y=\"215\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"bold\">送信側 PC</text><text x=\"245\" y=\"275\" font-size=\"28\" text-anchor=\"middle\">画面に libcimbar</text><rect x=\"760\" y=\"140\" width=\"390\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"955\" y=\"215\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"bold\">オフライン PC</text><text x=\"955\" y=\"275\" font-size=\"28\" text-anchor=\"middle\">Web カメラで読取</text><line x1=\"450\" y1=\"200\" x2=\"745\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"180\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">映像で一方向</text><line x1=\"745\" y1=\"280\" x2=\"455\" y2=\"280\" stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"12 10\" marker-end=\"url(#ahr)\"/><line x1=\"580\" y1=\"255\" x2=\"620\" y2=\"305\" stroke=\"#c4501a\" stroke-width=\"6\"/><line x1=\"620\" y1=\"255\" x2=\"580\" y2=\"305\" stroke=\"#c4501a\" stroke-width=\"6\"/><text x=\"600\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">戻る経路はない</text><rect x=\"50\" y=\"430\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"496\" font-size=\"28\" text-anchor=\"middle\">33 MB ずつ分割</text><rect x=\"440\" y=\"430\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"496\" font-size=\"28\" text-anchor=\"middle\">表示時間を自動計算</text><rect x=\"830\" y=\"430\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"496\" font-size=\"28\" text-anchor=\"middle\">受信側で結合</text><line x1=\"375\" y1=\"485\" x2=\"432\" y2=\"485\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ahg)\"/><line x1=\"765\" y1=\"485\" x2=\"822\" y2=\"485\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ahg)\"/><text x=\"600\" y=\"620\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">実測 約 30 kB/s（理論上の上限 110 kB/s）</text></g></svg>",
+ "diagram_caption": "画面の模様をカメラで読み、データを一方向にだけ送る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

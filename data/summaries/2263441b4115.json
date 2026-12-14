@@ -1,0 +1,26 @@
+{
+ "id": "2263441b4115",
+ "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+ "title": "Stop the STOP CSAM Act",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/uw6jqr/stop_stop_csam_act",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:57:21Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "暗号技術のブログを書く筆者は、米議会が「STOP CSAM法案」を2027会計年度の国防権限法（NDAA、国防関連の予算や政策をまとめた法案）にまるごと組み込んだと警告している。CSAMは児童性的虐待コンテンツのことだ。NDAAは超党派で成立の見込みが高いため、これまで何度も失敗してきた同種の法案が通ってしまうおそれがあるという。筆者は、この法案で暗号化されたクラウド上の写真まで実質的にスキャンさせられると見ている。\n\n筆者が指摘するのは法案の仕組みだ。米国では、政府が令状なしで事業者に利用者データの検査を命じることは憲法修正第4条（不当な捜索を禁じる条項）に反する。そこで法案は命令する代わりに、事業者の免責（利用者の投稿で訴えられない保護）を外す。スキャンしなければ第三者からの訴訟で事業が成り立たなくなるため、任意のはずのスキャンが事実上の義務になる。エンドツーエンド暗号化（事業者自身も中身を読めない暗号化）向けの例外はわずかで、共有していない個人のバックアップにも責任が及ぶとしている。\n\nその結果、事業者は非公開で後から変えられる基準を使い、AIで写真を一枚ずつ調べる仕組みを作ることになる。基準に一致すれば人が中身を確認し、NCMEC（米国の児童保護団体）に報告し、そこから警察に伝わる。2021年にAppleが同じようなスキャン計画を発表したときは強い反発を受けて撤回された。筆者は、議会がその民意を別の経路で覆そうとしていると批判する。法案は現在、FISA第702条（外国人を対象にした監視の根拠となる条文）の更新を巡って下院で止まっており、筆者は議員に意見を送るよう呼びかけている。",
+ "points": [
+  "STOP CSAM法案が、成立の見込みが高い国防権限法に丸ごと組み込まれた",
+  "法案はスキャンを命令せず、事業者の免責を外して訴訟リスクで事実上強制する",
+  "エンドツーエンド暗号化の例外は乏しく、個人のバックアップにも責任が及ぶ",
+  "非公開で更新できる基準のAIスキャンが端末やクラウドの写真に広がると筆者は懸念する",
+  "2021年のApple計画は反発で撤回された。筆者は議員への働きかけを呼びかけている"
+ ],
+ "why_you": "メタ情報に一致したトピックはない。それでも、暗号化とプライバシー、AIによる監視がどこに向かうかに関心がある人には重要な動きだ。",
+ "discussion": "渡されたコメントは1件だけで、議論の全体像は分からない。そのコメントは、筆者の主張は「二次的な悪影響があるからCSAM対策をやめよう」と受け取られ、世論の支持は得られないと批判している。子どもを守る代わりの案を示さないかぎり相手にされない、という指摘だ。プライバシーの観点から反対するなら、代わりの対策も合わせて示すべきだという、戦術面での異論といえる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">命令せずにスキャンさせる仕組み</text><rect x=\"60\" y=\"130\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"180\" font-size=\"28\" text-anchor=\"middle\">政府は令状なしに</text><text x=\"220\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">検査を命じられない</text><rect x=\"440\" y=\"130\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"180\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">法案：事業者の</text><text x=\"600\" y=\"220\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">免責を外す</text><rect x=\"820\" y=\"130\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"180\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">スキャンしないと</text><text x=\"980\" y=\"220\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">訴訟で潰される</text><line x1=\"380\" y1=\"190\" x2=\"432\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"190\" x2=\"812\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"250\" x2=\"980\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"820\" y=\"340\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"390\" font-size=\"28\" text-anchor=\"middle\">AIで全写真を</text><text x=\"980\" y=\"430\" font-size=\"28\" text-anchor=\"middle\">非公開基準で照合</text><rect x=\"440\" y=\"340\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"390\" font-size=\"28\" text-anchor=\"middle\">一致すれば</text><text x=\"600\" y=\"430\" font-size=\"28\" text-anchor=\"middle\">人が中身を確認</text><rect x=\"60\" y=\"340\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"390\" font-size=\"28\" text-anchor=\"middle\">NCMECへ報告</text><text x=\"220\" y=\"430\" font-size=\"28\" text-anchor=\"middle\">→ 警察へ</text><line x1=\"820\" y1=\"400\" x2=\"768\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"440\" y1=\"400\" x2=\"388\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"560\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">任意のスキャンが事実上の義務に</text><text x=\"600\" y=\"610\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">暗号化した個人バックアップも対象</text></g></svg>",
+ "diagram_caption": "免責を外し、訴訟リスクでスキャンを事実上義務にする流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

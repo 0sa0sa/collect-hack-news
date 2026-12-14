@@ -1,0 +1,26 @@
+{
+ "id": "b6d8d1325b96",
+ "url": "https://zellij.dev/news/rex-closed-source",
+ "title": "Zellij: Our position on Rex and Superlogical",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bmza6p/zellij_our_position_on_rex_superlogical",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:54:28Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "ターミナルマルチプレクサ（1つの端末で複数の画面やセッションを扱い、接続が切れても作業を残せる道具）Zellij の開発チームが、新しく登場した Rex について公式の立場を示した記事。Rex は、ベンチャーキャピタル（VC、大きなリターンを見込んで出資する投資会社）が出資する Superlogical 社の製品で、ソースコードを公開しない端末兼マルチプレクサだ。作り手が Zellij を名指しで比べ、既存ツールに取って代わる考えを語ってきたことが、表明のきっかけだとしている。\n\n技術面では、Zellij は Rex の良い点も認めている。端末上のプログラムが「対応が必要だ」と利用者に知らせる OSC 7501 という仕組みは、Zellij も全面的に取り入れた。一方で、複数人が同じセッションを使うマルチプレイヤー機能や、同じ出力を二度解析してしまう double-parsing 問題の解決は、Zellij や WezTerm などがすでに実現していると述べる。Rex にあるのは仕上げの良さや細かな改良で、根本的に新しい設計ではない、というのが Zellij 側の主張だ。\n\n事業面では、Rex のコードが公開されておらず、収益化の計画も示されていないことを問題にしている。利用者は中身の見えないアプリを自分のマシンで動かすことになるからだ。土台の libghostty は非営利団体のものだが、最終的な決定者は Rex を作る会社の創業者でもあると指摘する。さらに、VC の資金は市場を独占する方向への圧力を生むと論じる。最後に、組み込み端末、Web クライアント、WebAssembly を使ったプラグインといった Zellij の機能を紹介し、使ってもらうことと開発への参加を呼びかけている。",
+ "points": [
+  "Zellij チームが、VC 出資でコード非公開の端末 Rex に対する公式の立場を表明した。",
+  "Rex が提案した通知の仕組み OSC 7501 は評価しており、Zellij も全面採用した。",
+  "マルチプレイヤーや二重解析の解消は既存ツールが実現済みで、根本的な新しさはないと主張する。",
+  "コード非公開で収益化の計画もなく、手元で動かす道具としてはリスクがあると指摘する。",
+  "VC の資金は市場独占への圧力を生むとし、コミュニティ主導のソフトを選ぶよう呼びかける。"
+ ],
+ "why_you": "日常的に手元で動かす開発者ツールを、ライセンスや資金の出どころも含めてどう選ぶかを考える材料になる。ターミナル周りの最新の機能や設計の議論も追える。",
+ "discussion": "Rex 側の当事者と思われるコメントは、VC 出資という事実は認めた。そのうえで、既存ツールが「消える」という発言は「端末とマルチプレクサは最終的に一つにまとまる」という文脈で言ったもので、記事の切り取り方は不公平だと反論している。ほかにも、創業者の影響力や「自社製品が優れていると考えている」ことを批判するのは筋が通らず、VC 由来のリスクに論点を絞るべきだったという意見がある。一方で、使い勝手の良さとオープンさのどちらを重く見るかという価値観の違いだと整理し、Zellij に戻ったという声もある。ほかに、関係者の思想的なつながりに触れていないことへの不満や、「結局 tmux を使っている」という冷めた反応もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Zellij から見た Zellij と Rex</text><rect x=\"80\" y=\"130\" width=\"480\" height=\"440\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">Zellij</text><text x=\"320\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">オープンソース</text><text x=\"320\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">コミュニティの資金</text><text x=\"320\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">利用者に責任を持つ</text><text x=\"320\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">多様な道具と共存</text><rect x=\"640\" y=\"130\" width=\"480\" height=\"440\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#c4501a\">Rex</text><text x=\"880\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ソース非公開</text><text x=\"880\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">VC の出資</text><text x=\"880\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">投資家に応える</text><text x=\"880\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">市場独占への圧力</text><rect x=\"360\" y=\"595\" width=\"480\" height=\"56\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"633\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">共通点: OSC 7501 の通知</text></svg>",
+ "diagram_caption": "Zellij 側の主張による、開発の体制と資金のしくみの比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "7ebb953455fb",
+ "url": "https://speakerdeck.com/ntk221/unko-de-manabu-kubernetes",
+ "title": "うんこで学ぶKubernetes",
+ "source": "x",
+ "discussion_url": "https://speakerdeck.com/ntk221/unko-de-manabu-kubernetes",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:53:24Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Kubernetes（コンテナ化したアプリを複数のマシンで動かし管理する仕組み）で、ノード（Podを動かすマシン）をメンテナンスのために止めるときの用語を、「うんこ」のたとえで説明するスライドです。drain、cordon、taint、toleration、eviction、PDB といった言葉は数が多くて覚えにくいものです。著者はこれらを1つのたとえで整理できるとしています。ノードを「部屋」、Pod（アプリが動く最小の単位）を「住人」、Taint（ノードに付ける「近寄るな」という目印）を「うんこ」に見立てます。\n\nノードの保守では次の3つが求められます。新しいPodを入れない、今いるPodには穏やかに移ってもらう、移動中もサービスを止めない、の3つです。入口にうんこを置くと新しい住人は入ってきません。これが cordon で、NoSchedule のTaintが付きます。部屋の真ん中に置くと中の住人も出ていきます。ただし、Toleration（そのTaintを我慢できるという指定）を持つPodは出ていきません。\n\n追い出し方には2種類あります。Taintで一斉に追い出す方法と、APIで1つずつお願いする方法です。drain は入口をふさいだうえで、1つずつ丁寧に声をかけて回る操作として説明されます。DaemonSet（全ノードに置くログ収集などのPod）は最初から我慢でき、追い出しても戻ってくるので、声をかけません。PDB（同時に止めてよいPodの数の上限）は、このお願いを断る基準です。断られても drain は諦めずに待ちます。最後に uncordon を忘れると入口のうんこが残ったままになる、と注意して締めくくっています。",
+ "points": [
+  "ノードを部屋、Podを住人、Taintをうんこに見立てて保守の用語を整理している",
+  "cordon は入口にうんこを置く操作で、NoSchedule のTaintが付き新しいPodが来なくなる",
+  "Tolerationを持つPodはうんこを我慢でき、追い出されずに残る",
+  "drain は入口をふさいだうえでPodに1つずつ退去をお願いする操作",
+  "PDBは退去のお願いを断る基準で、作業後は uncordon を忘れないよう注意している"
+ ],
+ "why_you": "インフラ・クラウドの運用で欠かせないKubernetesのノード保守の手順を、たとえを使って整理した資料です。cordon や drain を使う場面の理解に役立ちます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>ノード保守の流れ（うんこ＝Taint）</text><rect x='40' y='200' width='250' height='200' rx='16' fill='#e3eeda'/><text x='165' y='270' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>cordon</text><text x='165' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>入口にうんこ</text><rect x='330' y='200' width='250' height='200' rx='16' fill='#e3eeda'/><text x='455' y='270' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>drain</text><text x='455' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>1つずつお願い</text><rect x='620' y='200' width='250' height='200' rx='16' fill='#e3eeda'/><text x='745' y='270' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#c4501a'>PDB</text><text x='745' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>断る基準</text><rect x='910' y='200' width='250' height='200' rx='16' fill='#e3eeda'/><text x='1035' y='270' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>uncordon</text><text x='1035' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>うんこを片付け</text><line x1='292' y1='300' x2='326' y2='300' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='582' y1='300' x2='616' y2='300' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='872' y1='300' x2='906' y2='300' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='520' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>Tolerationを持つPodは我慢して残る</text><text x='600' y='580' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>DaemonSetには声をかけない</text></svg>",
+ "diagram_caption": "cordon から uncordon までのノード保守の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

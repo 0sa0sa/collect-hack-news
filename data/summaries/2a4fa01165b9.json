@@ -1,0 +1,26 @@
+{
+ "id": "2a4fa01165b9",
+ "url": "https://news.ycombinator.com/item?id=50883318",
+ "title": "Ask HN: What IDE are you using?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883318",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:08:22Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は Hacker News の「Ask HN（利用者に質問を投げかける投稿）」に寄せられたコメントから分かることだけをまとめたものです。質問は、ふだんどの IDE（統合開発環境。コードの編集・実行・デバッグなどを一つにまとめたソフト）を使っているかを尋ねるものと思われます。\n\n答えはさまざまでした。JetBrains 製品（IntelliJ、PyCharm、Rider など）、VS Code とその派生の VSCodium、Zed、Vim／Neovim、Emacs、Helix、Sublime Text、Xcode などが挙がっています。言語やプラットフォームによって使い分ける人も多く、たとえば iOS 開発は Xcode、Java は IntelliJ、それ以外は Neovim といった組み合わせです。\n\n目立ったのは、AI のコーディングエージェント（指示を受けて自分でコードを書くプログラム）が広まって、IDE の役割が変わってきたという声です。自分でコードを書くことはほとんどなくなり、IDE はエージェントが書いた差分のレビューにしか使わない、あるいは IDE をまったく開かないという人が何人もいました。ターミナルのマルチプレクサ（一つの画面で複数の端末を並べて扱う道具）でエージェントを並行して動かす使い方や、エージェントを管理する道具を自作した例も挙がっています。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かることに限られる",
+  "JetBrains 製品、VS Code、Zed、Vim／Neovim、Emacs など回答は多様",
+  "AI エージェントの普及で、IDE は書くよりレビューに使う道具になったという声が多い",
+  "IDE を使わず、ターミナルとエージェントだけで作業する人もいる",
+  "言語ごとに IDE を使い分けたり、軽いエディタと併用したりする人が多い"
+ ],
+ "why_you": "一致したトピックはありませんが、AI エージェントが広まる中で開発者の道具選びがどう変わっているかを知る手がかりになります。",
+ "discussion": "賛否が割れる議論というより、それぞれが自分の環境を紹介する形のスレッドです。大きく分けると三つの流れがありました。一つは JetBrains 製品の支持者で、Git クライアントや検索の使いやすさ、Vim 風に操作できるプラグインを評価し、有料でも払う価値があるという声がありました。二つ目は Zed、Neovim、Helix、Emacs など軽いエディタやターミナル中心の環境を好む人たちで、速さや自由に設定できる点を理由に挙げています。ただし Zed は、起動の遅さや YAML の扱いで VS Code に劣るという指摘もありました。三つ目は、AI エージェントに書かせて自分は差分を見るだけなので IDE はいらない、という立場です。ほかに、周りと違う開発環境はチームで不便だから VS Code に移りたいが、Microsoft への不満で移れずにいるという本音もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">コメントに見る IDE の使い方</text><rect x=\"60\" y=\"170\" width=\"340\" height=\"360\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"230\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">多機能な IDE</text><text x=\"230\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">JetBrains 製品</text><text x=\"230\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">VS Code</text><text x=\"230\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Xcode</text><rect x=\"430\" y=\"170\" width=\"340\" height=\"360\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">軽量エディタ</text><text x=\"600\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Zed</text><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Vim／Neovim</text><text x=\"600\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Emacs・Helix</text><rect x=\"800\" y=\"170\" width=\"340\" height=\"360\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"970\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">IDE なし</text><text x=\"970\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">エージェントに</text><text x=\"970\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">書かせる</text><text x=\"970\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">差分だけ確認</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">どの立場でも「レビュー用途」が増えている</text></svg>",
+ "diagram_caption": "コメントに挙がった三つの使い方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

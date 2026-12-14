@@ -1,0 +1,26 @@
+{
+ "id": "63735fe670ae",
+ "url": "https://jpegxl.info/art/",
+ "title": "JXL Art Gallery – JPEG XL",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/sc7ltz/jxl_art_gallery_jpeg_xl",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:56:42Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "JPEG XL（次世代の画像フォーマット）の公式コミュニティサイトにある「JXL Art」のギャラリーを紹介するページです。JXL Art とは、JPEG XL の符号化の仕組みを逆手に取り、数十バイト程度のごく小さなファイルから見応えのある画像を手続き的に生み出す表現のことです。トップには、2022 年のデモパーティー（プログラムで作品を競うイベント）のコンテストで優勝した 34 バイトの作品「Iceberg」が掲げられています。ほかにも 98 バイトや 81 バイトの作品が並び、各作品は専用ツールで「ソースコード」を見たり、編集・ダウンロードしたりできます。\n\n中心になる技術は MA ツリー（画素ごとに周囲の値などで条件分岐し、予測の仕方を切り替える文脈モデル）です。ヘッダーが小さいことや強力なエントロピー符号化（出現しやすい値ほど短く表す圧縮）と組み合わさり、予測が完全に当たる画素はゼロビットで表せます。そのため、規則で描ける模様はとても小さなファイルに収まります。\n\nページでは成り立ちも紹介されています。ビットストリーム（ファイル形式の仕様）は 2021 年 1 月に確定し、同年 3 月に木構造から画像を作るユーティリティが作られ、オンラインツール化されたことで Discord 上での「アート運動」が始まりました。その後、アニメーションや合成モード、滑らかな曲線を描けるスプラインにも対応しました。2021 年 8 月には Discord 内で、2022 年 11 月にはデモパーティーでコンテストが開かれています。",
+ "points": [
+  "JXL Art は JPEG XL の符号化の仕組みを使い、ごく小さなファイルで画像を生成する表現",
+  "優勝作「Iceberg」はわずか 34 バイトのファイル",
+  "MA ツリーで予測が当たる画素はゼロビットで表せることが小ささの鍵",
+  "2021 年 3 月に変換ツールとオンライン版ができ、Discord で広まった",
+  "その後アニメーション、合成モード、スプラインにも対応した"
+ ],
+ "why_you": "一致したトピックはありませんが、画像圧縮の仕組みを創作に転用した例として、フォーマット技術やデモシーンに興味がある人には面白い題材です。",
+ "discussion": "コメントの多くは好意的で、「こういう投稿が見たかった」「JPEG XL でこんなことができるとは知らなかった」という驚きの声が中心です。34 バイトの Iceberg がデスクトップの幾何学的な壁紙のように見え、コメント自体よりずっと小さいことに感心する人もいました。一方で、作品を作れるツールのページについて、デザインがいかにも AI 生成っぽいと皮肉る指摘が 1 件ありました。ただし、作品そのものへの批判は見られません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">JXL Art が小さくて済むしくみ</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">MA ツリー</text><text x=\"210\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">画素ごとの条件分岐</text><rect x=\"450\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">予測が完全に当たる</text><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">残差はゼロビット</text><rect x=\"840\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">極小ファイルの画像</text><text x=\"990\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: 34 バイト</text><line x1=\"365\" y1=\"325\" x2=\"440\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"325\" x2=\"830\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">小さなヘッダー＋強力なエントロピー符号化</text></svg>",
+ "diagram_caption": "条件分岐の規則と完全な予測で、画像を極小ファイルに収める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "c9e34b7f2805",
+ "url": "https://stass.github.io/webcadr/",
+ "title": "MIT CADR Lisp Machine Emulator in the Browser",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883325",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:52:03Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "webcadr は、1970年代後半から80年代に MIT AI 研究所で作られた Lisp マシン「CADR」を、ブラウザ上で動かすエミュレータです。CADR は、OS、エディタ、ウィンドウシステム、ネットワークのソフトまですべて Lisp で書かれた計算機でした。Lisp をコンパイルしたマクロ命令は、プロセッサが直接は実行しません。マイクロコード（命令の実行を受け持つ、より低い層のプログラム）が処理します。\n\nこのページでは、2023年の LM-3 リリースの System 100.0 か System 304.0 を、マイクロコード 323 で動かします。元のブート PROM、マイクロコード、ディスクには手を加えていません。エミュレータは元のコードを参照せず、ハードウェアの資料をもとに C で書き直したものです。マイクロ命令を 1 つずつ実行し、WebAssembly（ブラウザで高速に動く実行形式）に変換して Web Worker（ページの裏で動く処理）の中で走らせます。変更のたびに既存のシミュレータ usim と照らし合わせ、両者の状態がビット単位で同じになることを確かめています。速くするため、マイクロコードをページの構築時に WebAssembly に変換しておく仕組みもあります。\n\n起動すると Lisp Listener（対話入力の画面）から始まり、Zetalisp（当時の Lisp の方言）を入力したり、Zmacs（Emacs 系のエディタ）で編集したりできます。ページ内には、Chaosnet（当時のネットワーク）の小さなファイルサーバがあり、時刻とソースを渡します。ディスクへの書き込みは別の層に保存されるので、元のディスクは変わりません。ほかに、セッションの保存と再開、実機と比べた速度の表示もあります。",
+ "points": [
+  "MIT の Lisp マシン CADR を、ブラウザで命令単位まで再現するエミュレータ",
+  "元の PROM、マイクロコード 323、ディスクには手を加えずに System 100/304 を動かす",
+  "資料から C で書き直したエミュレータを WebAssembly に変換し、Web Worker で動かす",
+  "既存のシミュレータ usim と、状態がビット単位で同じかを照合して確かめている",
+  "Chaosnet の擬似ファイルサーバ、書き込み用の層、セッションの保存も備える"
+ ],
+ "why_you": "1 ビットの画面を canvas に描き、キーボードやマウスの入力を中継して、重い処理を Web Worker と WebAssembly に任せています。ブラウザでの UI の作り方を学ぶ実例として参考になります。",
+ "discussion": "コメントは少なく、まとまった議論にはなっていません。あるコメントはデモで円を描いて楽しんだと報告しています。そして、初期の AI 研究から生まれたこの計算機の、ソフトとハードを一体にした設計は今でも参考になると評価しています。別のコメントは「エレベーターを呼ぶには？」と冗談めかして尋ねており、当時の研究所の環境を思わせる遊び心のある反応と思われます。以前の Show HN 投稿へのリンクも貼られていますが、技術的な賛否が分かれる論点は出ていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"62\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">webcadr の層構造</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"120\" y=\"100\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"480\" y=\"150\" text-anchor=\"middle\">Lisp の OS・Zmacs・画面</text><rect x=\"120\" y=\"192\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"480\" y=\"242\" text-anchor=\"middle\">マクロ命令（16ビット）</text><rect x=\"120\" y=\"284\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"480\" y=\"334\" text-anchor=\"middle\">マイクロコード 323・PROM</text><rect x=\"120\" y=\"376\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"480\" y=\"426\" text-anchor=\"middle\">CADR エミュレータ（C）</text><rect x=\"120\" y=\"468\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"480\" y=\"518\" text-anchor=\"middle\">WebAssembly・Web Worker</text><rect x=\"120\" y=\"560\" width=\"720\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"480\" y=\"610\" text-anchor=\"middle\">ブラウザ（canvas）</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\"><path d=\"M870 104 H890 V360 H870\"/></g><g stroke=\"#2f6b12\" stroke-width=\"3\" fill=\"none\"><path d=\"M870 380 H890 V636 H870\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\"><text x=\"910\" y=\"222\" fill=\"#5d6962\">元のものを</text><text x=\"910\" y=\"262\" fill=\"#5d6962\">そのまま使う</text><text x=\"910\" y=\"478\" fill=\"#2f6b12\">webcadr が</text><text x=\"910\" y=\"518\" fill=\"#2f6b12\">新たに実装</text><text x=\"910\" y=\"578\" fill=\"#c4501a\">usim と照合</text></g></svg>",
+ "diagram_caption": "元のソフトをそのまま、新しく作ったエミュレータの上で動かす",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

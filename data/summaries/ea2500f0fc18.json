@@ -1,0 +1,26 @@
+{
+ "id": "ea2500f0fc18",
+ "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+ "title": "First steps on a new server",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50876802",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:58:11Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Linux サーバーを長年いじってきた筆者が、新しいサーバーを手に入れたら最初にやることを、自分用のチェックリストとしてまとめた記事です。VPS でも Raspberry Pi でも同じ手順で使えるとしています。OS は、安定していてサポート期間が長い Debian を選びます。ディスクは大きなルート領域 1 つと大きめのスワップ（メモリが足りないときに使うディスク上の領域）に分けます。ドメインの A レコード（IPv4 用）と AAAA レコード（IPv6 用）をサーバーの IP に向け、dig コマンドで反映を確かめます。\n\nroot で入ってパスワードを変えて更新したら、sudo を使える一般ユーザーを作り、以後はそのユーザーで作業します。ホームディレクトリをそのまま Git リポジトリにして dotfiles（シェルなどの設定ファイル）を取り込み、zsh と starship を入れます。続いて SSH 鍵で入れるようにして、少なくとも root はパスワードでログインできないようにします。そのあとタイムゾーン、ロケール、ホスト名を設定します。\n\n守りの設定は 3 つです。ufw（簡単に使えるファイアウォール）で、外から入ってくる通信を原則すべて拒み、必要なポートだけを開けます。unattended-upgrades でセキュリティ更新を自動にします。fail2ban で、総当たりでログインを試す IP を一時的に締め出します。最後に nginx を入れ、Certbot で Let's Encrypt の無料証明書を取って HTTPS にし、外から最後までつながるかを確かめます。",
+ "points": [
+  "サーバー向けには、安定していてサポートの長い Debian を選ぶ",
+  "sudo を使える一般ユーザーを作り、SSH は鍵で入るようにする",
+  "ufw で入ってくる通信を原則拒み、必要なポートだけを開ける",
+  "セキュリティ更新は unattended-upgrades で自動にする",
+  "nginx と Certbot で HTTPS の Web サーバーまで動かして確かめる"
+ ],
+ "why_you": "一致したトピックはありません。VPS や自宅サーバーを初めて立てる人が、最低限そろえておくべき設定をざっと見渡すのに使える記事です。",
+ "discussion": "多くのコメントは、手順書を手で追うより Ansible や NixOS などの構成管理ツールで自動化するべきだと述べています。cloud-init、Caddy（証明書を自動で扱う Web サーバー）、nftables を代わりに勧める声もありました。セキュリティについては、SSH を WireGuard や Tailscale の内側に隠して外に開けないという意見が目立ちます。fail2ban は侵入検知の仕組みではないという指摘もありました。ほかに、ルートを 1 つの大きな領域にすると、ログが膨らんだときにシステム全体が影響を受けるという批判、システム時刻は UTC のままにするべきだという意見、自動更新がサービスを壊すことがあるという注意も出ています。一方で、こうした素朴な手順の記事を懐かしむ好意的な声もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">新しいサーバーの初期設定の流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"130\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"178\">1. OS と DNS</text><text x=\"220\" y=\"218\" font-size=\"24\" fill=\"#5d6962\">Debian・A/AAAA</text><rect x=\"440\" y=\"130\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"178\">2. 一般ユーザー</text><text x=\"600\" y=\"218\" font-size=\"24\" fill=\"#5d6962\">sudo・dotfiles</text><rect x=\"820\" y=\"130\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"178\">3. SSH 鍵</text><text x=\"980\" y=\"218\" font-size=\"24\" fill=\"#5d6962\">パスワード無効化</text><rect x=\"60\" y=\"330\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"378\">4. 基本設定</text><text x=\"220\" y=\"418\" font-size=\"24\" fill=\"#5d6962\">時刻・ロケール・名前</text><rect x=\"440\" y=\"330\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"378\" fill=\"#2f6b12\">5. 守り</text><text x=\"600\" y=\"418\" font-size=\"24\" fill=\"#5d6962\">ufw・自動更新・fail2ban</text><rect x=\"820\" y=\"330\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"378\">6. Web 公開</text><text x=\"980\" y=\"418\" font-size=\"24\" fill=\"#5d6962\">nginx・HTTPS</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><line x1=\"380\" y1=\"185\" x2=\"430\" y2=\"185\"/><line x1=\"760\" y1=\"185\" x2=\"810\" y2=\"185\"/><path d=\"M980 240 L980 285 L220 285 L220 320\"/><line x1=\"380\" y1=\"385\" x2=\"430\" y2=\"385\"/><line x1=\"760\" y1=\"385\" x2=\"810\" y2=\"385\"/></g><rect x=\"160\" y=\"510\" width=\"880\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"555\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">コメントの多くは「手順は自動化を」</text><text x=\"600\" y=\"592\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"24\" fill=\"#5d6962\" text-anchor=\"middle\">Ansible・NixOS・WireGuard の内側に SSH</text></svg>",
+ "diagram_caption": "記事の手順を 6 段階にまとめた流れと、議論の主な反応",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

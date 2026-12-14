@@ -1,0 +1,26 @@
+{
+ "id": "e5f508fdf1f5",
+ "url": "https://www.righto.com/2024/06/montreal-mifare-ultralight-nfc.html",
+ "title": "The Tiny Chip That Powers Montreal Subway Tickets (2024)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50798138",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:06:20Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "モントリオールの地下鉄で使われる使い捨ての紙の切符を分解し、中の極小チップを顕微鏡で調べた記事。このチップはNFC（近距離で磁界を使って通信する仕組み）で改札機とやりとりする。切符の芯は薄いプラスチックシートで、金属箔を渦巻き状にしたアンテナと、塩の粒ほどの大きさ（570×485µm）のチップが載っている。表面の金色の接点は印刷されただけの飾りで、その下にチップはない。チップはNXP社のMIFARE Ultralight EV1で、電池を持たない。改札機が出す磁界から、電力とデータの両方を受け取って動く。\n\nこのチップは暗号の機能を持たない。備えているのは48バイトのEEPROM（電源がなくてもデータを保持するメモリ）、偽造できないよう署名された固有ID、増やすことしかできないカウンターなどだけだ。そのため、同じ切符の使い回しを防ぐ役割は主に改札側のシステムが担う。チップから改札機へは、自分で電波を出すのではなく「負荷変調」で返事をする（アンテナにかかる負荷を切り替え、改札機の磁界から吸い取るエネルギーを変える）。著者は酸で表面の層を溶かしてシリコンをむき出しにし、製造プロセスを180nmと見積もった。論理回路は標準セル（決まった形の論理ゲートの部品を自動で並べる設計手法）で作られ、約8000ゲートあると推定している。そのうえで、マイコンではなく専用の回路で動いていると推測している。\n\n安く作れる理由として、著者は古い製造プロセスを使っていることと、チップをウェハー（チップを切り出す前の円盤）単位で売っていることを挙げる。8インチのウェハー1枚は9000ドルで約10万個のチップが取れ、1個あたり約9セントになるという。",
+ "points": [
+  "切符の芯には金属箔のアンテナと塩粒ほどの大きさのチップがあり、表面の金色の接点は飾りにすぎない",
+  "チップは電池を持たず、改札機の磁界から電力とデータを受け取って動く",
+  "暗号の機能はなく、不正利用を防ぐ役割は主に改札側のシステムが担う",
+  "チップは負荷変調という方法で改札機に返事をし、自分では電波を出さない",
+  "古い180nmの製造プロセスで作られ、ウェハー単位で買うと1個あたり約9セントになる"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、身近な交通ICチケットの仕組みを、チップの実物写真からハードウェアの基礎として学べる記事です。",
+ "discussion": "コメントはわずかで、記事の著者本人が「質問があればどうぞ」と書き込んでいる。あるコメントはアイルランドの交通カードと比べている。そのカードはより高機能なDESFire EV1チップを使い、残高や乗車記録をカード自体に保存していて、読み取り機は何も記録しない。利用者はスマートフォンからチャージできるという。一方で、いくら製造費が安くても使い捨ての切符がごみとして埋め立てられるのはもったいない、と環境面から批判する声もある。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\">改札機と使い捨て切符のやりとり</text><rect x=\"70\" y=\"150\" width=\"320\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"240\" font-size=\"34\" text-anchor=\"middle\">改札機</text><text x=\"230\" y=\"290\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">（リーダー）</text><rect x=\"810\" y=\"150\" width=\"320\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"240\" font-size=\"34\" text-anchor=\"middle\">切符のチップ</text><text x=\"970\" y=\"290\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">電池なし</text><line x1=\"400\" y1=\"205\" x2=\"795\" y2=\"205\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"185\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">磁界で電力とデータ</text><line x1=\"800\" y1=\"300\" x2=\"405\" y2=\"300\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#b)\"/><text x=\"600\" y=\"345\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">負荷変調で返事</text><text x=\"600\" y=\"440\" font-size=\"30\" text-anchor=\"middle\">チップの中身</text><rect x=\"110\" y=\"475\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"260\" y=\"540\" font-size=\"28\" text-anchor=\"middle\">アナログ回路</text><rect x=\"450\" y=\"475\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"540\" font-size=\"28\" text-anchor=\"middle\">デジタル論理</text><rect x=\"790\" y=\"475\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"940\" y=\"540\" font-size=\"28\" text-anchor=\"middle\">EEPROM</text><text x=\"260\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">電力と信号の取出し</text><text x=\"600\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">命令を処理</text><text x=\"940\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">切符のデータ保存</text></g></svg>",
+ "diagram_caption": "改札機の磁界で動くチップと、負荷変調による返事",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

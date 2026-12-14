@@ -1,43 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
 <rect width="1280" height="720" fill="#ffffff"/>
 <defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
 </defs>
 <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
-<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">コンパイル時に守る安全な C/C++</text>
-<text x="48" y="164" font-size="30" fill="#2f6b12">危険な書き方をコンパイル時に拒否し、安全な代替を示す</text>
-<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
-
-<rect x="48" y="240" width="236" height="190" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
-<text x="166" y="285" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">Before</text>
-<text x="166" y="340" font-size="26" fill="#17211b" text-anchor="middle">ポインタ＋長さ</text>
-<text x="166" y="392" font-size="26" fill="#17211b" text-anchor="middle">new / delete</text>
-
-<line x1="290" y1="335" x2="330" y2="335" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
-
-<rect x="336" y="240" width="236" height="190" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="454" y="285" font-size="26" font-weight="700" fill="#5d6962" text-anchor="middle">検査</text>
-<text x="454" y="340" font-size="26" fill="#17211b" text-anchor="middle">コンパイル時に</text>
-<text x="454" y="392" font-size="26" fill="#17211b" text-anchor="middle">エラーと直し方</text>
-
-<line x1="578" y1="335" x2="618" y2="335" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
-
-<rect x="624" y="240" width="236" height="190" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
-<text x="742" y="285" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">After</text>
-<text x="742" y="340" font-size="26" fill="#17211b" text-anchor="middle">std::span</text>
-<text x="742" y="392" font-size="26" fill="#17211b" text-anchor="middle">範囲付きの型</text>
-
-<rect x="900" y="240" width="332" height="190" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
-<text x="1066" y="282" font-size="26" fill="#5d6962" text-anchor="middle">実行時間の増加</text>
-<text x="1066" y="372" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">0〜9%</text>
-<text x="1066" y="414" font-size="26" fill="#5d6962" text-anchor="middle">移植例の多くで</text>
-
-<rect x="48" y="460" width="1184" height="212" rx="12" fill="#e3eeda"/>
-<circle cx="84" cy="501" r="9" fill="#2f6b12"/>
-<text x="110" y="511" font-size="28" fill="#17211b">解析だけを CI で回す使い方も選べる</text>
-<circle cx="84" cy="561" r="9" fill="#2f6b12"/>
-<text x="110" y="571" font-size="28" fill="#17211b">unsafe で囲めばファイル単位で段階導入</text>
-<circle cx="84" cy="621" r="9" fill="#2f6b12"/>
-<text x="110" y="631" font-size="28" fill="#17211b">中核は証明ツール Lean で検証したと主張</text>
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">C/C++のメモリ安全をコンパイル時に検査</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12">検査できる書き方だけ通し、危険な箇所は直し方付きでエラーに</text>
+<rect x="64" y="206" width="380" height="232" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="254" y="250" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">危険な書き方</text>
+<text x="254" y="294" font-size="26" fill="#17211b" text-anchor="middle">new / delete</text>
+<text x="254" y="334" font-size="26" fill="#17211b" text-anchor="middle">ポインタ演算</text>
+<text x="254" y="374" font-size="26" fill="#17211b" text-anchor="middle">ダングリング参照</text>
+<text x="254" y="414" font-size="26" fill="#5d6962" text-anchor="middle">（指し先が無効な参照）</text>
+<line x1="450" y1="322" x2="488" y2="322" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="494" y="206" width="280" height="232" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="634" y="276" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">Safe C/C++</text>
+<text x="634" y="334" font-size="26" fill="#17211b" text-anchor="middle">検査できる</text>
+<text x="634" y="374" font-size="26" fill="#17211b" text-anchor="middle">サブセットのみ受理</text>
+<line x1="780" y1="322" x2="818" y2="322" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="824" y="206" width="392" height="232" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1020" y="250" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">エラー＋直し方</text>
+<text x="1020" y="294" font-size="26" fill="#c4501a" text-anchor="middle">生ポインタ＋長さ</text>
+<text x="1020" y="334" font-size="26" fill="#5d6962" text-anchor="middle">↓</text>
+<text x="1020" y="374" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">std::span</text>
+<text x="1020" y="414" font-size="26" fill="#5d6962" text-anchor="middle">（長さ付きで配列を指す型）</text>
+<rect x="64" y="466" width="440" height="204" rx="12" fill="#e3eeda"/>
+<text x="284" y="510" font-size="26" fill="#17211b" text-anchor="middle">実行時の範囲チェック</text>
+<text x="284" y="606" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">0〜9%</text>
+<text x="284" y="652" font-size="26" fill="#5d6962" text-anchor="middle">実行時間の増加（作者の移植例）</text>
+<circle cx="560" cy="511" r="8" fill="#2f6b12"/>
+<text x="584" y="520" font-size="26" fill="#17211b">既存ビルドのまま解析だけCIで回せる</text>
+<circle cx="560" cy="576" r="8" fill="#2f6b12"/>
+<text x="584" y="585" font-size="26" fill="#17211b">ファイル単位で導入、unsafeで除外可</text>
+<circle cx="560" cy="641" r="8" fill="#2f6b12"/>
+<text x="584" y="650" font-size="26" fill="#17211b">中核をLean（証明支援系）で証明と主張</text>
 </g>
 </svg>

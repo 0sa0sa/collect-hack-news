@@ -1,0 +1,26 @@
+{
+ "id": "64152898effd",
+ "url": "https://jyn.dev/rust-needs-to-decentralize/",
+ "title": "Rust Needs to Decentralize",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50877748",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:01:43Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "4回シリーズの最終回で、筆者は Rust のツールチェーンを分散型にすべきだと主張している。筆者の見立てでは、いまの Rust プロジェクトは2000年ごろの GCC に似ており、中央集権的で一枚岩（全体が1つにまとまり、切り分けにくい状態）になっている。筆者は2019年から Rust を使ってきたが、build-std、安定 ABI（コンパイル済みコード同士をつなぐ取り決め）、特殊化、リフレクションといった既知の課題の多くは今も解決していないという。そのうえで筆者自身の調査結果を示す。RFC（言語やツールへの変更提案）に結論が出るまでの時間は、比較したどの言語よりも長かった。2023年に出された言語 RFC は、半数近くが3年以上も決定待ちのままだという。\n\n背景として、LLM を使って Rust コンパイラを作り直す試みが、筆者の知る限りすでに5つあることを挙げている。多くは借用検査（メモリ安全を保証する検査）が欠けているなど、まだ試作の段階だ。ただ、作られた動機はホットリロードがないことやビルドが遅いことへの不満だった。筆者はこれを、利用者の要望に応えきれていない兆しだとみている。\n\n筆者の提案は、言語そのものではなくツールチェーンのフォーク（派生版）を歓迎し、そこで試した成果を本体の設計に取り込むことだ。そのために必要なものとして、コンパイラ内部をライブラリとして切り出すこと、安定版で使える rustc_private、独自クエリやカスタム MIR（コンパイラの中間表現）変換を差し込む仕組み、Trustfall を使ったカスタム lint、本家との互換性を確かめられる実行可能な仕様を挙げている。",
+ "points": [
+  "筆者は、Rust プロジェクトが中央集権的すぎて変更が進まず、停滞していると主張する",
+  "筆者の調査では、RFC に結論が出るまでの時間は比較したどの言語よりも長い",
+  "LLM で作られた Rust コンパイラがすでに5つあり、利用者の不満の表れだとする",
+  "言語ではなく、ツールチェーンのフォークを歓迎して実験の場にしようと提案している",
+  "そのための土台として、コンパイラのライブラリ化と実行可能な仕様を求めている"
+ ],
+ "why_you": "読者の興味トピックと一致したものはありません。プログラミング言語の運営のしかたや、LLM がオープンソースの開発にどう影響するかに関心がある人には参考になる記事です。",
+ "discussion": "反対寄りの意見が目立つ。決定が遅いことはむしろ長所で、機能を足し続けた C++ のようになってほしくないという声が多い。言語が一つの実装にまとまっていることこそ Rust の強みで、分散すれば断片化するだけだという指摘もある。分析への疑問も出ている。Swift や Go も決定は速いがフォークは盛んではないので、分散が解決策だという結論は導けない、という意見だ。AI については、筆者が「3〜5年は無理」とした健全なコンパイラの自動構築は、もっと早く実現できるという反論が複数あった。ほかには、crates.io を使うのに GitHub アカウントが必要な点への不満や、財団の法人形態への注文も出ている。運営に関わった経験のある人からは、運営体制はもともと分権を目指して作り直されたが、遅さは今も続いているという声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"70\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">一枚岩から分散したツールチェーンへ</text><text x=\"315\" y=\"150\" font-size=\"32\" fill=\"#5d6962\">現状</text><rect x=\"90\" y=\"185\" width=\"450\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"315\" y=\"240\" font-size=\"28\" fill=\"#17211b\">変更はすべて RFC 経由</text><line x1=\"315\" y1=\"275\" x2=\"315\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"90\" y=\"335\" width=\"450\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"315\" y=\"390\" font-size=\"28\" fill=\"#17211b\">少数の担当者が判断</text><line x1=\"315\" y1=\"425\" x2=\"315\" y2=\"480\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"90\" y=\"485\" width=\"450\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"315\" y=\"540\" font-size=\"28\" fill=\"#c4501a\">決定まで何年もかかる</text><line x1=\"600\" y1=\"130\" x2=\"600\" y2=\"620\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"8 8\"/><text x=\"870\" y=\"150\" font-size=\"32\" fill=\"#2f6b12\">筆者の提案</text><rect x=\"660\" y=\"185\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"870\" y=\"240\" font-size=\"28\" fill=\"#17211b\">コンパイラをライブラリ化</text><line x1=\"870\" y1=\"275\" x2=\"870\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"660\" y=\"335\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"870\" y=\"390\" font-size=\"28\" fill=\"#17211b\">フォークで自由に実験</text><line x1=\"870\" y1=\"425\" x2=\"870\" y2=\"480\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"660\" y=\"485\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"870\" y=\"540\" font-size=\"28\" fill=\"#2f6b12\">成果を本体の設計へ</text><path d=\"M1080,530 C1150,530 1150,230 1088,230\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "変更がすべて本体経由で遅い現状と、フォークで実験する提案",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

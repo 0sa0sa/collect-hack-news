@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">detest：Go の並行バグを網羅で見つける</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">実行順をすべて試し、二重予約などの競合を再現できる形で見つける</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="215" width="340" height="230" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="265" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">① 境界で捕捉</text>
+<text x="218" y="330" font-size="26" fill="#17211b" text-anchor="middle">DB・HTTP・ロック</text>
+<text x="218" y="390" font-size="26" fill="#5d6962" text-anchor="middle">本番コードは無変更</text>
+
+<line x1="396" y1="330" x2="462" y2="330" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="470" y="215" width="340" height="230" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="265" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">② 実行順を全通り</text>
+<text x="640" y="330" font-size="26" fill="#17211b" text-anchor="middle">A→B と B→A …</text>
+<text x="640" y="390" font-size="26" fill="#5d6962" text-anchor="middle">同時に動く処理の順番</text>
+
+<line x1="818" y1="330" x2="884" y2="330" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="892" y="215" width="340" height="230" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1062" y="265" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">③ 違反を発見</text>
+<text x="1062" y="330" font-size="26" fill="#17211b" text-anchor="middle">違反した実行順と</text>
+<text x="1062" y="390" font-size="26" fill="#17211b" text-anchor="middle">再現用の値を出力</text>
+
+<text x="48" y="530" font-size="28" fill="#17211b"><tspan fill="#2f6b12" font-weight="700">●</tspan> 本番コードを変えずに検査できる</text>
+<text x="48" y="592" font-size="28" fill="#17211b"><tspan fill="#2f6b12" font-weight="700">●</tspan> DB のロックや制約をメモリ上で再現</text>
+<text x="48" y="654" font-size="28" fill="#17211b"><tspan fill="#2f6b12" font-weight="700">●</tspan> ロック外のメモリ共有の競合は対象外</text>
+
+<rect x="680" y="480" width="552" height="192" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="956" y="572" font-size="60" font-weight="700" fill="#c4501a" text-anchor="middle">在庫1 → 予約2</text>
+<text x="956" y="634" font-size="26" fill="#5d6962" text-anchor="middle">2人同時の予約で二重予約を検出</text>
+</g>
+</svg>

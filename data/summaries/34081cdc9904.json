@@ -1,0 +1,26 @@
+{
+ "id": "34081cdc9904",
+ "url": "https://github.com/k1LoW/detest",
+ "title": "GitHub - k1LoW/detest: In-Process Deterministic Simulation Testing for Go Applications, based on Stateless Model Checking (SMC)",
+ "source": "x",
+ "discussion_url": "https://github.com/k1LoW/detest",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:51:33Z",
+ "status": "ok",
+ "reading_minutes": 43,
+ "summary": "detest は、Go アプリケーションの競合状態（複数の処理が同時に動き、実行順によって結果が変わる不具合）やデッドロック（互いに相手を待って止まる状態）を見つけるためのテストフレームワークです。決定的シミュレーションテスト（実行順を制御して、同じ結果を何度でも再現できるようにする手法）を、ステートレスモデル検査で実現しています。ステートレスモデル検査とは、状態を保存せずに、実行順の候補を一つずつ試していく方法です。OS のスレッドやネットワークのパケットは扱いません。代わりに、database/sql、http.RoundTripper、sync.Mutex の代わりに差し込むロックといった「クライアントの境界」で操作を捉えます。testing/synctest の中でゴルーチンを動かし、設定した範囲で実行順をすべて試します。業務ロジックや ORM には手を入れません。\n\nREADME の例では、在庫が 1 個の商品を 2 人が同時に予約すると二重に予約できてしまう不具合を見つけています。違反が起きた実行順の一覧と、その順を再現する DETEST_REPLAY の値が出力されます。データベースはメモリ上で動き、PostgreSQL（Read Committed）や MySQL（InnoDB）の行ロック、制約、デッドロック検出などを再現します。対応していない SQL は近似せず、ErrUnsupportedSQL というエラーで失敗させる方針で、対応していない構文の一覧も細かく書かれています。\n\n推奨される使い方は、AI エージェント向けのスキルを通すことです。エージェントが調べる対象や不変条件（常に成り立つべき条件）を提案し、利用者が判断します。一方で、pgx を database/sql を通さずに使う接続、SQLite や Redis など未対応の保存先、ロックを介さないメモリ共有で起きる競合は探索の対象外です。最後のものは go test -race の役割とされています。",
+ "points": [
+  "Go の並行処理の不具合を、実行順を網羅的に試して見つけるテストフレームワーク",
+  "DB・HTTP・キュー・ロックといったクライアントの境界で操作を捉え、本番コードは変更しない",
+  "違反を見つけると実行順と再現用の値を出し、同じ失敗を回帰テストとして固定できる",
+  "PostgreSQL と MySQL のロックや制約をメモリ上で再現し、対応しない SQL は明示的に失敗させる",
+  "AI エージェント向けスキル経由での利用が推奨され、境界の外で起きる競合は対象外"
+ ],
+ "why_you": "テストや品質に関心のある読者にとって、再現しにくい並行処理のバグや不安定なテストを、決まった手順で再現できる形にする具体的な手法と道具の例になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"62\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">detest の仕組み</text><rect x=\"300\" y=\"100\" width=\"600\" height=\"80\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"150\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">本番のコード（変更なし）</text><line x1=\"600\" y1=\"180\" x2=\"600\" y2=\"232\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"240\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"180\" y=\"290\">database/sql</text><rect x=\"340\" y=\"240\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"460\" y=\"290\">HTTP 呼び出し</text><rect x=\"620\" y=\"240\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"740\" y=\"290\">キュー</text><rect x=\"900\" y=\"240\" width=\"240\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1020\" y=\"290\">ロック</text></g><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">境界で差し替えてシミュレーション</text><line x1=\"600\" y1=\"372\" x2=\"600\" y2=\"412\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"250\" y=\"420\" width=\"700\" height=\"80\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">実行順をすべて試す</text><line x1=\"450\" y1=\"500\" x2=\"330\" y2=\"552\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"500\" x2=\"870\" y2=\"552\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"130\" y=\"560\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"330\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">不変条件を満たす</text><rect x=\"620\" y=\"560\" width=\"500\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"870\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">違反→再現用の実行順</text></svg>",
+ "diagram_caption": "境界で操作を捉え、実行順を網羅して違反を再現する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

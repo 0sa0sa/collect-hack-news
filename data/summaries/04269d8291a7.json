@@ -1,0 +1,26 @@
+{
+ "id": "04269d8291a7",
+ "url": "https://www.quantamagazine.org/at-17-hannah-cairo-solved-a-major-math-mystery-20250801/",
+ "title": "At 17, Hannah Cairo Solved a Major Math Mystery (2025)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50883757",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:07:48Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "Quanta Magazineの記事（2025年）です。17歳のハンナ・カイロが、40年間解かれていなかった調和解析（関数を波の重ね合わせとして調べる数学の分野）の「水野-竹内予想」（Mizohata-Takeuchi予想）について、成り立たないことを示す論文を2月に公開した経緯を紹介しています。\n\nこの予想が扱うのは、球面のような曲がった面の上にある周波数の波だけで組み立てた関数です。予想は、そうした関数のエネルギー（関数がどれだけ大きくなるかの目安）が、決まったパターンでしか集中しないと述べていました。カイロは大学院の授業の宿題で、この予想を簡単にした問題に出会い、そこから考えを広げました。そして、波どうしが打ち消し合わず、エネルギーがフラクタル（細部が全体に似た形）のようにむらを持って集中する関数を作りました。これは予想が禁じていた振る舞いです。最初の構成は複雑でしたが、後に単純なものに置き換えられたそうです。この結果から、分野内の問題どうしをつなぐと期待されていた「スタイン予想」も成り立たないことが分かりました。\n\n記事は経歴にも多くの紙面を割いています。バハマで家庭学習を受け、11歳で微積分を修了しました。その後、バークレーの数学サークルや大学院の授業に参加しています。大学院には10校に出願しましたが、学位がないことを理由に多くの大学から断られました。博士課程への直接入学を認めたのはメリーランド大学とジョンズ・ホプキンス大学だけで、秋からメリーランド大学に進むとしています。",
+ "points": [
+  "17歳のハンナ・カイロが、40年来の水野-竹内予想に反例を示した。",
+  "曲がった面上の周波数の波から、エネルギーがフラクタル状に集中する関数を作った。",
+  "この結果から、調和解析の重要なつながりと期待されたスタイン予想も否定された。",
+  "出発点は大学院の授業の宿題で、任意の発展課題として考え続けたことだった。",
+  "高校も大学も卒業していないが、博士課程に直接進学する。"
+ ],
+ "why_you": "一致した興味トピックはありません。数学の未解決問題が否定的に解決された話であり、才能ある若者が教育制度の中でどう扱われるかという話として読めます。",
+ "discussion": "コメントは多くありません。家庭学習の利点を挙げる声がありました。カリキュラムに合わせて進度を落とす必要がなく、周りの雑音や、目立つ人が叩かれる風潮からも離れられる、という見方です。記事中にリンクされた別の十代による数学の成果を挙げて、見過ごされている若い才能が多いのではと指摘する人もいました。ほかに、LLMが同じ反例にたどり着けるか、たどり着けたとして同じくらい簡潔な解になるか、という問いも出ています。過去に同じ記事が投稿された際の議論へのリンクもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">予想はどう崩れたか</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"220\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">曲面上の周波数の</text><text x=\"220\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">波を重ねた関数</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">予想: エネルギーは</text><text x=\"600\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">決まった形にだけ集中</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"980\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">反例: フラクタル状</text><text x=\"980\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">に偏って集中する</text><line x1=\"380\" y1=\"235\" x2=\"430\" y2=\"235\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"430,225 440,235 430,245\" fill=\"#5d6962\"/><line x1=\"760\" y1=\"235\" x2=\"810\" y2=\"235\" stroke=\"#2f6b12\" stroke-width=\"4\"/><polygon points=\"810,225 820,235 810,245\" fill=\"#2f6b12\"/><rect x=\"200\" y=\"420\" width=\"360\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"380\" y=\"498\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">水野-竹内予想は偽</text><rect x=\"640\" y=\"420\" width=\"360\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"820\" y=\"498\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">スタイン予想も偽</text><line x1=\"980\" y1=\"320\" x2=\"420\" y2=\"410\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"560\" y1=\"485\" x2=\"630\" y2=\"485\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"630,475 640,485 630,495\" fill=\"#5d6962\"/></svg>",
+ "diagram_caption": "反例の関数が、予想とそれにつながるスタイン予想を崩した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

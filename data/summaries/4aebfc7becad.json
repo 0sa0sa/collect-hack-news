@@ -1,0 +1,26 @@
+{
+ "id": "4aebfc7becad",
+ "url": "http://joxeankoret.com/posts/the-winexec-hyperterminal-mystery/",
+ "title": "Software archaeology: a hard-coded check for Hyperterminal in WinExec",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/afw8j0/software_archaeology_hard_coded_check",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:06:05Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "筆者は、Windows 2000 から Vista までの kernel32.dll（Windows の基本機能を集めたシステムライブラリ）に入っている WinExec（プログラムを起動する古い API）を逆アセンブル（機械語を読める形に戻すこと）して、妙な特例処理を見つけた。起動に失敗したときに、コマンド文字列が末尾に二重引用符の付いた hypertrm.exe であれば、引用符を外してもう一度試すという処理だ。流出した Windows のソースコードに残るコメントから、これはオフィスソフト Claris Works 5.0 のための回避策だと分かった。\n\n筆者はさらに Claris Works 5.0 を手に入れ、IDA（逆アセンブラ）と LIEF（実行ファイルを解析するライブラリ）を使って原因を探った。HyperTerminal（Windows に付属していた通信ソフト）のパスを組み立てる処理が、引用符で囲まれたパスを C ランタイムの _splitpath（パスをドライブ・フォルダ・名前・拡張子に分ける関数）に渡していた。そのため拡張子が引用符付きで返り、それを名前につなげると末尾に引用符が残る。Wine（Windows のソフトを他の OS で動かす仕組み）でインストールして確かめると、レジストリ（Windows の設定データベース）の設定値そのものが引用符で囲まれていた。なぜその値が設定されたのか、なぜ Microsoft が OS 側で対処したのかは分からない、と筆者は書いている。\n\nおまけとして、Windows 9x 時代の API である UTUnRegister が Windows 2000 では何もしない関数として残されていたことも紹介している。流出ソースのコメントによれば、King's Quest など特定の古いアプリのためだという。Elmo's Preschool Deluxe 向けに、空きメモリ量として固定の値を返す関数があることにも触れている。",
+ "points": [
+  "Windows 2000〜Vista の WinExec には、hypertrm.exe だけを対象にした特例処理があった",
+  "流出ソースのコメントから、Claris Works 5.0 の不具合への回避策だと判明した",
+  "原因は、引用符付きのパスを _splitpath に渡し、拡張子に引用符が残ったことだった",
+  "Claris Works の設定値が、もともと引用符で囲まれたパスだったことも確かめた",
+  "UTUnRegister など、古いアプリのための互換処理がほかにもあったことを紹介している"
+ ],
+ "why_you": "登録された興味トピックとは一致していません。OS がアプリの不具合を肩代わりしてきた互換性の歴史や、リバースエンジニアリングの手順に興味がある人向けの記事です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\">引用符ひとつが OS の特例になるまで</text><rect x=\"60\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"192\" font-size=\"28\" text-anchor=\"middle\">レジストリ設定値</text><text x=\"220\" y=\"232\" font-size=\"28\" text-anchor=\"middle\">引用符付きのパス</text><rect x=\"440\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"192\" font-size=\"28\" text-anchor=\"middle\">_splitpath で分解</text><text x=\"600\" y=\"232\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">拡張子に引用符</text><rect x=\"820\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"192\" font-size=\"28\" text-anchor=\"middle\">名前に拡張子を連結</text><text x=\"980\" y=\"232\" font-size=\"28\" text-anchor=\"middle\">末尾に引用符が残る</text><rect x=\"820\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"452\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">WinExec が失敗</text><text x=\"980\" y=\"492\" font-size=\"28\" text-anchor=\"middle\">アプリ側の不具合</text><rect x=\"440\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"452\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">kernel32 の特例</text><text x=\"600\" y=\"492\" font-size=\"28\" text-anchor=\"middle\">引用符を外し再試行</text><rect x=\"60\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"452\" font-size=\"28\" text-anchor=\"middle\">HyperTerminal</text><text x=\"220\" y=\"492\" font-size=\"28\" text-anchor=\"middle\">起動に成功</text><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"382\" y1=\"200\" x2=\"436\" y2=\"200\"/><line x1=\"762\" y1=\"200\" x2=\"816\" y2=\"200\"/><line x1=\"980\" y1=\"262\" x2=\"980\" y2=\"396\"/><line x1=\"818\" y1=\"460\" x2=\"764\" y2=\"460\"/><line x1=\"438\" y1=\"460\" x2=\"384\" y2=\"460\"/></g><text x=\"600\" y=\"610\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Windows 2000〜Vista の WinExec に存在</text></g></svg>",
+ "diagram_caption": "Claris Works の不具合を OS が肩代わりした流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "d0fc6d7d9792",
+ "url": "https://jnkr.tech/blog/unboxed-multiple-returns",
+ "title": "Multiple Return Values, Without Boxing",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/gt11rp/multiple_return_values_without_boxing",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:04:47Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "関数から複数の値を返したいとき、多くの言語では値をオブジェクトなどにまとめて（ボックス化して）返す必要がある。この記事は TypeScript を例に、条件がそろえばこのまとめ直しを避けられる手法を紹介している。題材は unfold（種となる値から配列を一つずつ作っていく関数で、reduce の逆にあたる）。従来の実装では、毎ステップ「次の種」と「結果」を入れたオブジェクトを作り、すぐに捨てる。このため GC（不要になったメモリを自動で回収する仕組み）の負担になる。\n\n著者の案では、unfold が自分の内部状態を書き換える関数 step と end を用意し、渡された関数にそれを呼ばせる。これは継続渡しスタイル（値を返す代わりに、受け取った関数に結果を渡す書き方）への変換にあたる。step と end は一度作れば使い回せるので、ボックス化の費用は呼び出しのたびではなく一定になる。さらに戻り値を総称型 T にすると、どちらかの継続を必ず呼ぶことを型で強制できる。ただし step を何度も呼ぶことは防げない。また、この書き方には高ランク多相（引数の関数の型の中で新しい型変数を導入できる機能）が必要で、使える言語は限られる。\n\nNode.js での計測では、ボックス化版の平均が約148ミリ秒、継続版が約111ミリ秒だった。ボックス化版が約1.29倍遅く、継続版は時間のばらつきも小さかった。著者はこれを劇的ではないが無視できない改善としている。JavaScript は CPU に負荷のかかる処理には向かないと断ったうえで、他の言語での検証結果や先行例の情報を求めている。",
+ "points": [
+  "毎ステップの一時オブジェクト生成を、状態を書き換える継続関数の受け渡しに置き換える",
+  "継続関数は一度作れば使い回せるため、ボックス化の費用が呼び出し回数に比例しなくなる",
+  "戻り値を総称型 T にして継続の呼び忘れを型で防ぐが、二重呼び出しは防げない",
+  "高ランク多相が必要なため、この手法を使える言語は限られる",
+  "Node.js の計測ではボックス化版が約1.29倍遅く、継続版は時間のばらつきも小さかった"
+ ],
+ "why_you": "一致した興味トピックはありません。関数型プログラミングの技法を実行性能の改善に使う例なので、言語設計や型システム、JavaScript の最適化に関心がある人に参考になります。",
+ "discussion": "コメントは手法の賛否よりも、関連する知識の紹介が中心だった。偽造できない型をランク2多相で作る点は Haskell の ST モナドに似ているという指摘があった。step を何度も呼べてしまう問題は、可変な結果オブジェクトを渡すという別のメモリ確保なしの方法が抱える問題と表裏の関係だ、という見方もあった。Common Lisp や Scheme では多値返却が言語に組み込まれていて、Chez Scheme はスタック管理の工夫でほぼ費用なしにしているという紹介や、イテレータパターンに似ているという感想もあった。さらに、継続渡しの視点では多値返却は「継続が複数の引数を受け取ること」にすぎないという歴史的な動機が紹介された。これと対照的に、引数をリスト1つとみなして戻り値も1つに統一すべきだという考え方もあると紹介された。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"68\" font-size=\"40\" fill=\"#17211b\">unfold の2つの値の受け渡し方</text><rect x=\"60\" y=\"110\" width=\"520\" height=\"460\" rx=\"16\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"2\"/><rect x=\"620\" y=\"110\" width=\"520\" height=\"460\" rx=\"16\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"162\" font-size=\"32\" fill=\"#17211b\">従来: ボックス化</text><text x=\"880\" y=\"162\" font-size=\"32\" fill=\"#2f6b12\">継続渡しスタイル</text><rect x=\"100\" y=\"190\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"320\" y=\"235\" font-size=\"28\" fill=\"#17211b\">渡された関数</text><line x1=\"320\" y1=\"262\" x2=\"320\" y2=\"298\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"100\" y=\"300\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"345\" font-size=\"28\" fill=\"#c4501a\">{seed, result} を毎回生成</text><line x1=\"320\" y1=\"372\" x2=\"320\" y2=\"408\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"100\" y=\"410\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"320\" y=\"455\" font-size=\"28\" fill=\"#17211b\">unfold が取り出して捨てる</text><text x=\"320\" y=\"535\" font-size=\"30\" fill=\"#5d6962\">平均 147.9ms</text><rect x=\"660\" y=\"190\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"880\" y=\"235\" font-size=\"28\" fill=\"#17211b\">step・end を1回だけ作る</text><line x1=\"880\" y1=\"262\" x2=\"880\" y2=\"298\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"660\" y=\"300\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"880\" y=\"345\" font-size=\"28\" fill=\"#17211b\">渡された関数が step を呼ぶ</text><line x1=\"880\" y1=\"372\" x2=\"880\" y2=\"408\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"660\" y=\"410\" width=\"440\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"455\" font-size=\"28\" fill=\"#2f6b12\">状態を直接更新</text><text x=\"880\" y=\"535\" font-size=\"30\" fill=\"#2f6b12\">平均 111.4ms</text><text x=\"600\" y=\"628\" font-size=\"30\" fill=\"#17211b\">ボックス化版は約1.29倍遅い（Node.js）</text></g></svg>",
+ "diagram_caption": "毎回のオブジェクト生成を、使い回す継続関数に置き換える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="700" fill="#17211b">TortoiseGit流がLinuxへ</text>
+<text x="48" y="172" font-size="30" fill="#2f6b12" font-weight="700">TortoiseGitと同じ右クリック操作がLinuxでも使える</text>
+<line x1="48" y1="204" x2="1232" y2="204" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<rect x="48" y="236" width="320" height="204" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="300" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">右クリック</text>
+<text x="208" y="352" font-size="26" fill="#5d6962" text-anchor="middle">ファイル・フォルダ</text>
+<text x="208" y="398" font-size="26" fill="#5d6962" text-anchor="middle">コミット・差分・履歴</text>
+<line x1="372" y1="338" x2="422" y2="338" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="428" y="236" width="320" height="204" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="588" y="300" font-size="36" font-weight="700" fill="#2f6b12" text-anchor="middle">Tortilla</text>
+<text x="588" y="352" font-size="26" fill="#17211b" text-anchor="middle">TortoiseGitと</text>
+<text x="588" y="398" font-size="26" fill="#17211b" text-anchor="middle">同じ画面とメニュー</text>
+<line x1="752" y1="320" x2="802" y2="288" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="752" y1="356" x2="802" y2="390" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="808" y="236" width="424" height="94" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1020" y="294" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">Windows：Win32</text>
+<rect x="808" y="346" width="424" height="94" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1020" y="404" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">Linux：GTK 4/3・Qt 6</text>
+<text x="1232" y="478" font-size="26" fill="#c4501a" text-anchor="end">macOS版はない</text>
+<text x="808" y="478" font-size="26" fill="#5d6962">各OS標準の部品で描画</text>
+<rect x="48" y="512" width="376" height="152" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="512" width="8" height="152" fill="#2f6b12"/>
+<text x="76" y="574" font-size="26" fill="#17211b">右クリックでコミット・</text>
+<text x="76" y="618" font-size="26" fill="#17211b">差分・履歴を表示</text>
+<rect x="452" y="512" width="376" height="152" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="452" y="512" width="8" height="152" fill="#2f6b12"/>
+<text x="480" y="574" font-size="26" fill="#17211b">OS標準の見た目で描画、</text>
+<text x="480" y="618" font-size="26" fill="#17211b">ダークモードも反映</text>
+<rect x="856" y="512" width="376" height="152" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="856" y="512" width="8" height="152" fill="#2f6b12"/>
+<text x="884" y="574" font-size="26" fill="#17211b">PRと自動テスト結果を</text>
+<text x="884" y="618" font-size="26" fill="#17211b">ブランチ表示に重ねる</text>
+</g>
+</svg>

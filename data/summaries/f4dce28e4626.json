@@ -1,0 +1,26 @@
+{
+ "id": "f4dce28e4626",
+ "url": "https://speakerdeck.com/cryptopeg/red-team-recommended-architecture-ja",
+ "title": "Red Team推奨セキュリティ構成",
+ "source": "x",
+ "discussion_url": "https://speakerdeck.com/cryptopeg/red-team-recommended-architecture-ja",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:49:14Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Red Team（許可を得て、攻撃者役として実際に侵入を試す専門チーム）のコンサルタントによる講演スライドです。侵入を完全に防ぐ設計は Red Team の前ではほとんど成り立たない、というのが出発点です。そこで問いを「どうすれば入られないか」から「入られた後、攻撃者の通り道のどこで気づき、何分で止めるか」に変えるよう提案しています。報告書の個別の指摘を直しても、通り道が残っていれば攻撃者は同じ目標に届く、という点も強調しています。\n\n守りは 7 つの層に分けて説明されています。メール、端末、IdP（ログインを一元管理する認証基盤）と SaaS、ネットワークと VPN/SASE、Tier 0（ドメイン全体を支配できる最重要の管理基盤）、特権、最重要資産です。推奨構成は 2 つ示されています。1 つは Entra ID と AD を併用するハイブリッド型で、AD を残すなら Tier 0 として切り分けます。もう 1 つは Okta と Zscaler を例にしたフルクラウド型で、この場合は IdP と SASE が新しい Tier 0 になるとしています。\n\n検知については、EDR（端末の挙動を監視する製品）・IdP・VPN などのログを 1 か所に集め、製品ごとのアラートを攻撃の流れとしてつなぐことを勧めています。あわせて、自社の正常な業務の流れから異常を定義すること、おとりの認証情報を置くこと、検知を継続的に改善する仕組み（Detection Engineering）も挙げています。最初の一手としては、最重要資産を経営と一緒に決め、そこへ届く経路を正規のものも含めて書き出すことを勧めています。なお本文はスライドの抜粋で、各層の具体策の細部までは分かりません。",
+ "points": [
+  "侵入を前提に、攻撃者の通り道のどこで気づき、何分で止めるかを設計する。",
+  "個別の指摘を直しても、経路が残れば攻撃者は同じ目標に届く。",
+  "守りをメールから最重要資産まで 7 つの層に分けて考える。",
+  "ハイブリッド型とフルクラウド型の 2 つの推奨構成を示し、後者では IdP と SASE が Tier 0 になる。",
+  "各製品のログを集めて攻撃の流れとしてつなぎ、正常な業務の流れから異常を見つける。"
+ ],
+ "why_you": "セキュリティの対策を、製品単位ではなく攻撃者の経路に沿った層構造として組み立てる話です。設計・アーキテクチャとセキュリティ・ネットワークの両方の関心に直接つながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#c4501a'/></marker></defs><text x='600' y='90' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>入られる前提で、通り道の上で止める</text><text x='30' y='190' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>攻撃者の通り道</text><line x1='30' y1='220' x2='1164' y2='220' stroke='#c4501a' stroke-width='4' marker-end='url(#ah)'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='30' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='105' y='310'>メール</text><rect x='194' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='269' y='310'>端末</text><rect x='358' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='433' y='310'>IdP・SaaS</text><rect x='522' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='597' y='310'>NW・VPN</text><rect x='686' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='761' y='310'>Tier 0</text><rect x='850' y='250' width='150' height='100' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='925' y='310'>特権</text><rect x='1014' y='250' width='150' height='100' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1089' y='310'>最重要資産</text></g><rect x='30' y='420' width='1134' height='80' fill='#e3eeda'/><text x='597' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>全層のログを集めてつなぎ、気づく</text><rect x='30' y='530' width='1134' height='80' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='597' y='580' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>最重要資産に届く前に止める</text></svg>",
+ "diagram_caption": "7 つの層と、通り道の上で気づき止める考え方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

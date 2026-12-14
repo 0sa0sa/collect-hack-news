@@ -1,0 +1,26 @@
+{
+ "id": "1a2eea24891a",
+ "url": "https://www.linkedin.com/posts/tritlo_haskell-programsynthesis-functionalprogramming-share-7470176258899841025-FBz1/",
+ "title": "microecta: A lightweight library for enumerative program synthesis",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/kyod9r/microecta_lightweight_library_for",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:07:23Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "プログラム合成（欲しい動作の条件から、プログラムを自動で探し出す技術）では、候補となる式の数が組み合わせ的に爆発します。素朴に順番に作っていくと、型が合わない候補や重複した候補を何百万も作ってしまい、目的のプログラムになかなかたどり着けません。この投稿は、その対策として ECTA（等価制約付き木オートマトン。たくさんの式をまとめて表す小さな機械）を使う Haskell 用の小さなライブラリ microecta の公開を知らせるものです。\n\nECTA は、膨大な候補の集まりを、共通する部分を共有した小さなオートマトンとして表します。「この 2 つの部分式は同じでなければならない」という条件は、候補ごとに確かめるのではなく、構造に一度だけ書き込みます。そのうえで交差や制約の伝播を行い、1 つも列挙しないうちに候補の空間を小さくします。列挙を始める前に等しさの条件が分かっていなくても、生成しながら見つけた書き換えや同値関係をその場で取り込み、枝刈りできるとしています。\n\nmicroecta は、既存の ecta パッケージから中核を切り出したもので、作者らは microlens と lens の関係にたとえています。ハッシュコンシング（同じ構造を 1 つにまとめて使い回す仕組み）、メモ化、union-find（同じグループかを素早く判定するデータ構造）など難しい部分はそのまま残しています。目玉は枝刈りの API で、列挙の途中にある部分的な式を利用者が用意した判定役に渡し、禁止した形に当てはまった時点でその分岐ごと捨てられます。依存ライブラリを少なくして、ビルドを軽くしたとも述べています。なお、ページの後半には関係のない別の投稿が並んでいて、それらは今回の要約には含めていません。",
+ "points": [
+  "プログラム合成では候補の数が組み合わせ的に爆発し、素朴な列挙は無駄な候補だらけになる。",
+  "ECTA は共通部分を共有して候補全体を小さく表し、等しさの条件を構造そのものに書き込む。",
+  "交差や制約の伝播によって、1 つも列挙しないうちに候補の空間を縮められる。",
+  "列挙中の部分的な式を判定役に渡して、だめな分岐をまるごと早めに捨てられる。",
+  "microecta は ecta から中核だけを切り出した小さな Haskell ライブラリで、依存も少ない。"
+ ],
+ "why_you": "一致した興味トピックはありません。プログラム合成や型に沿ったコード補完、探索アルゴリズムに関心があれば参考になる話題です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle'><text x='600' y='75' font-size='40' fill='#17211b'>膨大な候補を列挙前に絞る</text><text x='270' y='155' font-size='30' fill='#5d6962'>素朴な列挙</text><rect x='60' y='180' width='420' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='270' y='240' font-size='28' fill='#17211b'>候補を全部生成</text><line x1='270' y1='280' x2='270' y2='326' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='60' y='330' width='420' height='100' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='270' y='390' font-size='28' fill='#c4501a'>無駄な候補が大量</text><line x1='270' y1='430' x2='270' y2='476' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='60' y='480' width='420' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='270' y='540' font-size='28' fill='#17211b'>後からふるい落とす</text><text x='890' y='155' font-size='30' fill='#2f6b12'>microecta（ECTA）</text><rect x='640' y='180' width='500' height='80' rx='12' fill='#e3eeda'/><text x='890' y='230' font-size='28' fill='#17211b'>共有構造で空間を圧縮</text><line x1='890' y1='260' x2='890' y2='296' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='640' y='300' width='500' height='80' rx='12' fill='#e3eeda'/><text x='890' y='350' font-size='28' fill='#17211b'>等価制約を構造に埋め込む</text><line x1='890' y1='380' x2='890' y2='416' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='640' y='420' width='500' height='80' rx='12' fill='#e3eeda'/><text x='890' y='470' font-size='28' fill='#17211b'>列挙中に分岐ごと枝刈り</text><line x1='890' y1='500' x2='890' y2='536' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='640' y='540' width='500' height='80' rx='12' fill='#2f6b12'/><text x='890' y='590' font-size='28' fill='#ffffff'>目的のプログラムへ</text></g></svg>",
+ "diagram_caption": "素朴な列挙と、ECTAで候補を先に絞るやり方の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

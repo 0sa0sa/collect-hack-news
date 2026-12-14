@@ -1,0 +1,26 @@
+{
+ "id": "4d4d23361339",
+ "url": "https://zenn.dev/suna/articles/03a1f79ae2d362",
+ "title": "Cloudflare の security-audit-skill が刷新された。前回、脆弱性か判断できなかった13件はどうなったか",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/suna/articles/03a1f79ae2d362",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:53:18Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "筆者は自作の防災備蓄アプリ「おすそぐら」を題材に、Cloudflare が公開するセキュリティ監査用の Skill（Claude Code などのコーディングエージェントに組み込んで使う追加機能）の新版を試した。10月に旧版を試したときと同じ時点のソースコードを使い、旧版で脆弱性かどうか判断できなかった13件が新版でどう扱われるかを確かめている。\n\n新版では、監査全体の進め方を AI 任せにせず、スクリプトで管理するようになった。コードを小さな単位に分けてレビュー担当のエージェントに割り当て、別のエージェントが指摘ごとに「脆弱性」「否定」「判断不能」などの判定を付ける。Cloudflare は、旧版では AI が実行していないことを実行したと報告する場合があったとしており、その対策と位置づけている。新版の監査結果は、脆弱性24件、判断不能0件だった。前回の13件のうち7件は脆弱性と判定されたが、判定の基準が変わっている。新版は、コードを読んで悪用できると判断すれば、再現していなくても脆弱性とし、前提となる条件を書き添える。前回の監査では、確定させるには再現が必要だった。\n\n報告書に出てくるファイルパスはすべて実在し、筆者が抜き取って確かめた行番号も説明と一致した。一方で、開発者が確認すべき事項は13項目残った。設計文書を読ませていない以上、権限の扱いが意図したものかどうかは判断しきれない点も、筆者は具体例を挙げて考察している。実行時間は約30分、API 料金に換算すると約34ドルだったが、定額プランの範囲で動かしたため追加の請求はなかった。",
+ "points": [
+  "Cloudflare の監査 Skill 新版は、監査の進め方をスクリプトで管理する方式に変わった",
+  "前回判断できなかった13件のうち7件が、新版で脆弱性と判定された",
+  "新版は再現せず、コードを読んで脆弱性と判断するため、単純に精度が上がったとは言えない",
+  "判断不能は0件だったが、開発者が確認すべき事項は13項目残った",
+  "約30分・換算約34ドルで完了し、新しく見つかった問題のうち2件を修正した"
+ ],
+ "why_you": "AI エージェントでコードの脆弱性を探す手法について、新版でどこまで信頼できるようになったのか、どこに限界が残るのかを、実際のアプリで比べた事例として読める。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"75\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">新版の監査の流れ（ユニットレビュー）</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\"><rect x=\"40\" y=\"200\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"165\" y=\"255\">スクリプトが</text><text x=\"165\" y=\"295\">コードを分割</text><rect x=\"330\" y=\"200\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"455\" y=\"255\">単位ごとに</text><text x=\"455\" y=\"295\">AI がレビュー</text><rect x=\"620\" y=\"200\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"745\" y=\"255\">別の AI が</text><text x=\"745\" y=\"295\">指摘を判定</text><rect x=\"910\" y=\"200\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1035\" y=\"255\">スクリプトが</text><text x=\"1035\" y=\"295\">報告書を作成</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"><line x1=\"292\" y1=\"265\" x2=\"326\" y2=\"265\"/><line x1=\"582\" y1=\"265\" x2=\"616\" y2=\"265\"/><line x1=\"872\" y1=\"265\" x2=\"906\" y2=\"265\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"120\" y=\"410\" width=\"440\" height=\"190\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"340\" y=\"460\" text-anchor=\"middle\" fill=\"#2f6b12\">前回の13件</text><text x=\"150\" y=\"510\">脆弱性と判定: 7件</text><text x=\"150\" y=\"555\">否定1・言及1・記述なし4</text><rect x=\"640\" y=\"410\" width=\"440\" height=\"190\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"860\" y=\"460\" text-anchor=\"middle\" fill=\"#c4501a\">注意点</text><text x=\"670\" y=\"510\">再現せずに判定</text><text x=\"670\" y=\"555\">開発者への確認 13項目</text></g></svg>",
+ "diagram_caption": "新版の監査の流れと、前回の13件の扱い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

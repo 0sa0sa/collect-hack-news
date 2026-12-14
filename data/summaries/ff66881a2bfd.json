@@ -1,0 +1,26 @@
+{
+ "id": "ff66881a2bfd",
+ "url": "https://github.com/physiclaw/PhysiClaw",
+ "title": "Show HN: A robot that physically operate an iPhone",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50884028",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T05:56:02Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "PhysiClaw は、カメラで画面を見て、スタイラス（タッチパネル用のペン）でタップやスワイプをし、人と同じようにスマートフォンを物理的に操作する AI エージェントです。スマホには何もインストールしません。ADB（端末をPCから操作するための仕組み）のケーブルも、アプリへの OAuth（外部サービスにアクセス権を委ねる仕組み）による連携も要りません。公開 API（外部から操作するための窓口）がないアプリや、自動化ツールからの入力を検知するアプリでも、人と同じボタンやメニュー、キーボードを使えるというのが狙いです。フードデリバリーの注文、食料品の買い物、配車の予約、支払い、メッセージへの返信などを頼めるとしています。\n\nPhysiClaw には専用の iPhone と専用の WhatsApp アカウントを持たせます。利用者はそのアカウントを連絡先に追加し、普段の言葉で依頼を送ります。ランタイム（常駐して全体を管理する部分）は、予定したタスクの時刻が来たときや、新着メッセージで画面が点いたときにエージェントを起こします。エージェントは端末のロックを解除し、依頼を読んで作業します。支払いなど慎重さが要る操作の前には確認を求めます。作業が終わると結果を返信し、記憶を保存して、次に起こされるまで終了します。\n\n必要なものは、PhysiClaw のアームとカメラ、それに操作対象の iPhone です。CLI は macOS・Windows・Linux で動きます。LLM の API キーと使うモデルを設定してサーバーを起動すると、ハードウェアの設定ウィザードのあとでエージェントが動き出します。ハードウェアの CAD データとエージェントのソフトウェアは、どちらも MIT ライセンスで公開されています。",
+ "points": [
+  "カメラで画面を読み、スタイラスで触ってスマホを操作する AI エージェント。",
+  "スマホ側へのインストールも ADB ケーブルも OAuth 連携も不要。",
+  "公開 API のないアプリや、自動化を検知するアプリも人と同じ操作で使える。",
+  "専用 iPhone と WhatsApp アカウントを持ち、メッセージで依頼を受けて結果を返す。",
+  "支払いなどの前には確認を求める。ハードとソフトは MIT ライセンスで公開。"
+ ],
+ "why_you": "LLM の API キーを設定し、手元の PC で CLI とサーバーを動かして使う開発者向けのツールです。ハードウェアも含めてオープンに公開されているので、ローカル実行に関心のある読者にはつながりやすい話題です。",
+ "discussion": "渡されたコメントは 2 件だけで、議論はほとんど広がっていません。1 件は「アナログホールは決して塞げない」という冗談めいた反応です。アナログホールとは、デジタル側でどれだけ制限をかけても、画面を見て物理的に操作するという抜け道は残る、という考え方を指します。API がなく自動化を検知するアプリでもロボットなら操作できる、という本作の発想を、この言葉で言い表したものと思われます。もう 1 件は、ロボット本体の写真をまとめたページへの直接リンクの紹介です。賛否が分かれるような議論は見られません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"90\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">PhysiClaw が依頼をこなす流れ</text><rect x=\"50\" y=\"190\" width=\"250\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"175\" y=\"255\" font-size=\"30\" fill=\"#17211b\">依頼を送る</text><text x=\"175\" y=\"300\" font-size=\"28\" fill=\"#5d6962\">（WhatsApp）</text><rect x=\"340\" y=\"190\" width=\"250\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"465\" y=\"255\" font-size=\"30\" fill=\"#17211b\">ランタイムが</text><text x=\"465\" y=\"300\" font-size=\"28\" fill=\"#17211b\">エージェント起動</text><rect x=\"630\" y=\"190\" width=\"250\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"755\" y=\"255\" font-size=\"30\" fill=\"#17211b\">カメラで</text><text x=\"755\" y=\"300\" font-size=\"28\" fill=\"#17211b\">画面を読む</text><rect x=\"920\" y=\"190\" width=\"250\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1045\" y=\"255\" font-size=\"30\" fill=\"#17211b\">スタイラスで</text><text x=\"1045\" y=\"300\" font-size=\"28\" fill=\"#17211b\">タップ・スワイプ</text><line x1=\"302\" y1=\"265\" x2=\"336\" y2=\"265\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"592\" y1=\"265\" x2=\"626\" y2=\"265\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"882\" y1=\"265\" x2=\"916\" y2=\"265\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><polyline points=\"1045,342 1045,420 175,420 175,348\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"610\" y=\"470\" font-size=\"30\" fill=\"#17211b\">結果を返信し、記憶を保存して終了</text><rect x=\"330\" y=\"530\" width=\"540\" height=\"80\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"581\" font-size=\"30\" fill=\"#c4501a\">支払いなどの前は確認を求める</text></g></svg>",
+ "diagram_caption": "メッセージで起動し、画面を見て物理的に操作する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

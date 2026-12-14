@@ -1,34 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
 <rect width="1280" height="720" fill="#ffffff"/>
-<defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
-</defs>
 <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
-<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">TLS設定、緊急度別チェックリスト</text>
-<text x="48" y="160" font-size="30" fill="#2f6b12">TLS（HTTPSの暗号化）設定で今やること・後でよいことを示す</text>
-<rect x="48" y="200" width="272" height="80" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
-<text x="184" y="251" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">すぐやる</text>
-<rect x="352" y="200" width="272" height="80" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="488" y="251" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">今四半期</text>
-<rect x="656" y="200" width="272" height="80" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="792" y="251" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">計画を立てる</text>
-<rect x="960" y="200" width="272" height="80" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="1096" y="251" font-size="30" font-weight="700" fill="#5d6962" text-anchor="middle">まだ待つ</text>
-<text x="48" y="331" font-size="26" fill="#5d6962">緊急度 高</text>
-<line x1="180" y1="322" x2="1170" y2="322" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
-<text x="1232" y="331" font-size="26" fill="#5d6962" text-anchor="end">低</text>
-<rect x="48" y="376" width="520" height="296" rx="12" fill="#e3eeda"/>
-<text x="80" y="428" font-size="26" fill="#5d6962">Chromeの大きな期限</text>
-<text x="80" y="520" font-size="76" font-weight="700" fill="#2f6b12">2027.3.15</text>
-<text x="80" y="588" font-size="26" fill="#17211b">P-256のCA鍵の証明書を拒否</text>
-<text x="80" y="634" font-size="26" fill="#17211b">証明書の最長有効期間は100日に</text>
-<rect x="616" y="420" width="16" height="16" fill="#2f6b12"/>
-<text x="648" y="438" font-size="28" fill="#17211b">emSign依存の証明書は差し替え</text>
-<line x1="616" y1="478" x2="1232" y2="478" stroke="#d8ded9" stroke-width="2"/>
-<rect x="616" y="512" width="16" height="16" fill="#2f6b12"/>
-<text x="648" y="530" font-size="28" fill="#17211b">更新の自動化とP-384鍵へ移行</text>
-<line x1="616" y1="570" x2="1232" y2="570" stroke="#d8ded9" stroke-width="2"/>
-<rect x="616" y="604" width="16" height="16" fill="#2f6b12"/>
-<text x="648" y="622" font-size="28" fill="#17211b">クラウドの既定設定にも落とし穴</text>
+<text x="64" y="108" font-size="52" font-weight="bold" fill="#17211b">TLS設定の緊急度別チェックリスト</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12">証明書の期限短縮と耐量子化に向け、今すぐ設定を見直そう</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="226" width="248" height="80" rx="10" fill="#c4501a"/>
+<text x="188" y="277" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">今すぐ</text>
+<rect x="365" y="226" width="248" height="80" rx="10" fill="#e3eeda"/>
+<text x="489" y="277" font-size="30" fill="#17211b" text-anchor="middle">今四半期中</text>
+<rect x="666" y="226" width="248" height="80" rx="10" fill="#e3eeda"/>
+<text x="790" y="277" font-size="30" fill="#17211b" text-anchor="middle">計画して</text>
+<rect x="967" y="226" width="248" height="80" rx="10" fill="#e3eeda"/>
+<text x="1091" y="277" font-size="30" fill="#17211b" text-anchor="middle">まだ様子見</text>
+<g stroke="#5d6962" stroke-width="3">
+<line x1="320" y1="266" x2="346" y2="266"/>
+<line x1="621" y1="266" x2="647" y2="266"/>
+<line x1="922" y1="266" x2="948" y2="266"/>
+</g>
+<g fill="#5d6962">
+<polygon points="346,258 358,266 346,274"/>
+<polygon points="647,258 659,266 647,274"/>
+<polygon points="948,258 960,266 948,274"/>
+</g>
+<line x1="188" y1="306" x2="188" y2="336" stroke="#c4501a" stroke-width="3"/>
+<rect x="64" y="336" width="1152" height="124" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="96" y="388" font-size="30" font-weight="bold" fill="#17211b">HSTS ／ TLS 1.3 を有効化 ／ ハイブリッド鍵交換</text>
+<text x="96" y="436" font-size="26" fill="#5d6962">ハイブリッド鍵交換 ＝ 従来方式と量子計算に強い方式を組み合わせた鍵の共有</text>
+<text x="64" y="532" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> TLS＝HTTPSの暗号化と本人確認</text>
+<text x="64" y="590" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> ChromeがP-256のCA鍵を拒否</text>
+<text x="64" y="648" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> 更新の自動化とクラウド既定値の確認</text>
+<rect x="700" y="486" width="516" height="186" rx="10" fill="#e3eeda"/>
+<text x="958" y="528" font-size="26" fill="#5d6962" text-anchor="middle">2027年3月15日から</text>
+<text x="958" y="616" font-size="88" font-weight="bold" fill="#2f6b12" text-anchor="middle">100日</text>
+<text x="958" y="656" font-size="26" fill="#17211b" text-anchor="middle">証明書の最大有効期間</text>
 </g>
 </svg>

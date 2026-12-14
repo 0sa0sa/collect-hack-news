@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="80" y="112" font-size="52" font-weight="700" fill="#17211b">Cloudflareで学ぶWeb開発の基本</text>
+<text x="80" y="168" font-size="30" font-weight="700" fill="#2f6b12">DNSから実行基盤まで、Cloudflareで基本を順に学べる</text>
+<text x="80" y="228" font-size="26" fill="#5d6962">Cloudflareの役割の広がり</text>
+<rect x="80" y="248" width="320" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="240" y="308" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">リバースプロキシ</text>
+<text x="240" y="356" font-size="26" fill="#5d6962" text-anchor="middle">不正な通信を止める</text>
+<line x1="412" y1="318" x2="452" y2="318" stroke="#5d6962" stroke-width="4"/>
+<polygon points="452,306 470,318 452,330" fill="#5d6962"/>
+<rect x="480" y="248" width="320" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="308" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">CDN</text>
+<text x="640" y="356" font-size="26" fill="#5d6962" text-anchor="middle">各地の拠点から速く配信</text>
+<line x1="812" y1="318" x2="852" y2="318" stroke="#5d6962" stroke-width="4"/>
+<polygon points="852,306 870,318 852,330" fill="#5d6962"/>
+<rect x="880" y="248" width="320" height="140" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1040" y="308" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">Workers</text>
+<text x="1040" y="356" font-size="26" fill="#5d6962" text-anchor="middle">プログラムを動かす</text>
+<line x1="80" y1="418" x2="1200" y2="418" stroke="#d8ded9" stroke-width="2"/>
+<rect x="80" y="466" width="16" height="16" fill="#2f6b12"/>
+<text x="112" y="484" font-size="28" fill="#17211b">SSL/TLSはFull (strict)を推奨</text>
+<rect x="80" y="536" width="16" height="16" fill="#2f6b12"/>
+<text x="112" y="554" font-size="28" fill="#17211b">新規はPagesよりWorkersで配信</text>
+<rect x="80" y="606" width="16" height="16" fill="#c4501a"/>
+<text x="112" y="624" font-size="28" fill="#17211b">Workersは軽いがCPU・メモリに上限</text>
+<rect x="900" y="446" width="300" height="200" rx="12" fill="#e3eeda"/>
+<text x="1050" y="560" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">2017</text>
+<text x="1050" y="614" font-size="26" fill="#17211b" text-anchor="middle">Workersが登場した年</text>
+</g>
+</svg>

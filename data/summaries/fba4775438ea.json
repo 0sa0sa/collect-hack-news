@@ -1,0 +1,26 @@
+{
+ "id": "fba4775438ea",
+ "url": "https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading",
+ "title": "The first week of 23/5 overnight trading",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50853917",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:06:58Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "米国株の取引が、2026年12月6日（日曜）の夜から平日23時間（23/5）に広がった。この記事は、市場データ提供会社のMassiveが、最初の1週間の夜間取引をデータで振り返ったもの。夜間の取引所での売買はこれまでも承認されていた。足りなかったのは、全取引所の気配値と約定をまとめて配信するSIP（統合配信の仕組み）だった。今回の変更で、夜間の売買もリアルタイムで統合テープ（全市場の約定記録）に載るようになった。新設の夜間セッションは東部時間の21時から翌4時まで。取引日は先物と同じく「終わる日」の日付で呼ぶ。\n\n5晩の売買代金は合計403.1億ドル、1晩あたり平均80.6億ドルで、1日全体の1%前後にとどまる。代金の約68%は取引所外で約定した。ダークプール（気配を公開しない私設の取引システム）や、ブローカーが自社で注文を付け合わせたものがこれにあたる。夜間に開いている取引所は5つで、中ではNYSE Arcaが最大だった。取引は夜の早い時間に偏っており、62%が深夜0時より前に集中した。銘柄も偏っていて、SOXLなどレバレッジ型ETF（指数の値動きを数倍にする投資信託）4本だけで夜間代金の23%を占めた。\n\n価格面では、朝の寄り付きで1%以上動いた銘柄のうち78%は、4時の時点ですでに同じ方向に動いていた。夜間の値動きが翌朝の始値を先取りしていたことになる。ビットコインETFのIBITは、夜通しビットコイン本体とほぼ連動した。一方、売値と買値の差（スプレッド）は全銘柄で日中より広かった。個別株では4〜8倍に広がったが、夜が更けるにつれて縮む傾向があった。記事は、1週間では傾向を判断できないとしている。",
+ "points": [
+  "2026年12月6日から、米国株の夜間の売買が統合テープにリアルタイムで載るようになった",
+  "初週の夜間売買代金は403.1億ドルで、1日全体の約0.9%にあたる",
+  "夜間代金の約68%は取引所外で約定し、取引所ではNYSE Arcaが最大だった",
+  "上位10銘柄が代金の53%を占め、特にレバレッジ型ETFが目立った",
+  "夜間の値動きは翌朝の始値の方向を先取りすることが多いが、スプレッドは日中より広い"
+ ],
+ "why_you": "一致したトピックは指定されていない。市場の仕組みや金融データの扱いに関心がある人には、取引時間の拡大がデータにどう表れるかを知る具体例になる。",
+ "discussion": "コメントは全体に冷ややか。数値を並べただけで洞察が少ないという批判が複数あり、AIが生成した大量の出力のようだと不快感を示す声もあった。個人投資家への影響を心配する人もいる。夜間のニュースに反応が遅れやすい個人に対して、プロがさらに有利になるという意見だ。逆に、取引時間はむしろ短くすべきだという極端な声もあった。実務面では、大手の個人向け証券会社がまだ対応していないこと、オプションも23/5で取引できればよいという要望、寄り付き直後の値幅を使う売買戦略（Opening Range Breakout）が通用しなくなるのではという関心が出ていた。注文を1分ごとにまとめ、ランダムな順で約定させるべきだという市場設計の提案もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">23/5取引の1日（米東部時間）</text><text x=\"82\" y=\"190\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">休止</text><line x1=\"82\" y1=\"200\" x2=\"82\" y2=\"225\" stroke=\"#c4501a\" stroke-width=\"3\"/><rect x=\"60\" y=\"230\" width=\"45\" height=\"110\" fill=\"#c4501a\"/><rect x=\"105\" y=\"230\" width=\"315\" height=\"110\" fill=\"#2f6b12\"/><text x=\"262\" y=\"296\" font-size=\"32\" text-anchor=\"middle\" fill=\"#ffffff\" font-weight=\"bold\">夜間（新設）</text><rect x=\"420\" y=\"230\" width=\"247\" height=\"110\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"543\" y=\"296\" font-size=\"30\" text-anchor=\"middle\">プレ</text><rect x=\"667\" y=\"230\" width=\"293\" height=\"110\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"813\" y=\"296\" font-size=\"30\" text-anchor=\"middle\">通常取引</text><rect x=\"960\" y=\"230\" width=\"180\" height=\"110\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1050\" y=\"296\" font-size=\"30\" text-anchor=\"middle\">アフター</text><g font-size=\"28\" fill=\"#5d6962\"><text x=\"105\" y=\"385\" text-anchor=\"middle\">21時</text><text x=\"420\" y=\"385\" text-anchor=\"middle\">4時</text><text x=\"667\" y=\"385\" text-anchor=\"middle\">9:30</text><text x=\"960\" y=\"385\" text-anchor=\"middle\">16時</text><text x=\"1140\" y=\"385\" text-anchor=\"end\">20時</text></g><text x=\"600\" y=\"445\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">取引日は終わる日の日付で呼ぶ</text><rect x=\"80\" y=\"490\" width=\"490\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"325\" y=\"545\" font-size=\"28\" text-anchor=\"middle\">初週の夜間売買代金</text><text x=\"325\" y=\"595\" font-size=\"34\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">403.1億ドル</text><rect x=\"630\" y=\"490\" width=\"490\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"875\" y=\"545\" font-size=\"28\" text-anchor=\"middle\">取引所外の割合</text><text x=\"875\" y=\"595\" font-size=\"34\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">約68%</text></g></svg>",
+ "diagram_caption": "新設の夜間セッションと既存の取引時間の並び",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

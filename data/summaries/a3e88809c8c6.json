@@ -1,0 +1,26 @@
+{
+ "id": "a3e88809c8c6",
+ "url": "https://blog.plover.com/math/two-kinds-of-theorems.html",
+ "title": "There are two kinds of theorems",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/lzmmd7/there_are_two_kinds_theorems",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T06:04:16Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "数学の学習に出てくる定理には、目的のまったく違う2種類がある、と筆者は主張している。数学では、現実の現象を単純にしたモデルを作る。たとえばユークリッド幾何は、太さのない線や完全な円を扱う。モデルの性質は公理（出発点として認める約束事）で決める。第1の種類の定理は、そのモデル自体を点検するためのものだ。誤った結論が出てこないか、誰でも知っている簡単な事実を証明できるだけの力があるかを確かめる。対頂角が等しいことは昔から誰もが知っていた。それでも証明するのは、その事実がこの単純なモデルの中にちゃんと含まれていると示すためだ。もし証明できなければ、問題があるのは対頂角ではなくモデルの方になる。\n\n第2の種類は、確かめ終えたモデルを使って、元の対象について新しいことを知るための定理だ。ユークリッドでは、底辺が等しく同じ平行線の間にある平行四辺形は面積が等しい、という命題がこれに当たる。Rudinの解析の教科書では、コーシー・シュワルツ不等式あたりから直観では分からない結果が出てくる。ペアノ算術（自然数を公理で定義する体系）で加法の交換法則を証明し、「よって加法は可換だ」と締めくくる教え方を、筆者は的外れだとしている。本当に言うべきなのは、ペアノの公理がでたらめではない、ということだという。デデキント切断（有理数を使って実数を作る方法）についても同じことが言える。\n\nモデルを作り、確かめ、使うという流れは、数学全体に共通する基本的な方法だ。それなのに高校や大学の授業ではほとんど説明されず、学生は「なぜ当たり前のことを証明するのか」と戸惑ったままになる。筆者は、教育の場でこそこの流れをはっきり伝えるべきだと訴えている。",
+ "points": [
+  "数学の定理には、モデルを確かめるものと、モデルを使って新しいことを知るものの2種類がある",
+  "当たり前に見える定理の証明は、モデルにその事実を導く力があることを示している",
+  "証明できなければ、おかしいのは現実ではなくモデルの方だと考える",
+  "ユークリッドやRudinの教科書では、途中から定理の性格が変わる",
+  "この方法は数学全体に共通するのに、授業ではほとんど説明されないと筆者は指摘する"
+ ],
+ "why_you": "登録された興味トピックとは一致していません。数学の学び方や、モデルを作って確かめるという考え方に関心がある人には参考になる記事です。",
+ "discussion": "コメントは少ないものの、筆者の問題意識に共感する声が目立ちます。あるコメントは、自分の大学の授業ではこうした確認用の証明は「命題」として区別されていたと書いています。数学を専攻しても説明を受けなかったという人もいます。この人は別の理由も挙げています。簡単な性質は、それ自体に興味がなくても、もっと大きな定理を証明するための部品（補題）として必要になるというものです。さらに、定理が分かりやすさではなく証明の依存順に並べられることも、数学教育の問題だと述べています。数学教育を批判したエッセイ『A Mathematician's Lament』を挙げ、理論と実践のずれという同じテーマだと紹介するコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">数学の定理は2種類ある</text><rect x=\"50\" y=\"270\" width=\"280\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"190\" y=\"325\" font-size=\"32\" text-anchor=\"middle\">現実の対象</text><text x=\"190\" y=\"370\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">図形・数など</text><rect x=\"460\" y=\"270\" width=\"280\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"600\" y=\"325\" font-size=\"32\" text-anchor=\"middle\">単純なモデル</text><text x=\"600\" y=\"370\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">公理・定義</text><line x1=\"330\" y1=\"335\" x2=\"455\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><text x=\"395\" y=\"255\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">単純化</text><rect x=\"850\" y=\"120\" width=\"310\" height=\"170\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1005\" y=\"175\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">第1種の定理</text><text x=\"1005\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">モデルを確かめる</text><text x=\"1005\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">（自明に見える事実）</text><rect x=\"850\" y=\"400\" width=\"310\" height=\"170\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1005\" y=\"455\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">第2種の定理</text><text x=\"1005\" y=\"500\" font-size=\"28\" text-anchor=\"middle\">モデルを使う</text><text x=\"1005\" y=\"540\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">（新しい知見）</text><line x1=\"740\" y1=\"320\" x2=\"845\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"740\" y1=\"350\" x2=\"845\" y2=\"470\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><path d=\"M1005,570 L1005,620 L190,620 L190,405\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"605\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">対象について学ぶ</text></g></svg>",
+ "diagram_caption": "モデルを作り、確かめ、使うという流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

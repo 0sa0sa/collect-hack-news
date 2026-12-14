@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="bold">汗をかいても冷える抗菌の布</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">電気なしで、肌を綿より最大12.3℃涼しく保つ布ができた</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="130" cy="262" r="34" fill="#c4501a"/>
+<line x1="152" y1="292" x2="206" y2="380" stroke="#c4501a" stroke-width="5" marker-end="url(#ah)"/>
+<line x1="214" y1="380" x2="282" y2="272" stroke="#2f6b12" stroke-width="5" marker-end="url(#ag)"/>
+<text x="310" y="262" font-size="28" fill="#2f6b12" font-weight="bold">日射を95.6%反射</text>
+<text x="310" y="330" font-size="26" fill="#5d6962">体の熱を赤外線で空へ逃がす</text>
+<line x1="690" y1="384" x2="690" y2="244" stroke="#2f6b12" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#ag)"/>
+<rect x="80" y="390" width="640" height="116" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="400" y="436" font-size="30" font-weight="bold" text-anchor="middle">冷却布 Anti-B</text>
+<text x="400" y="482" font-size="26" text-anchor="middle">水をはじく樹脂 POM ＋ 抗菌のキトサン</text>
+<rect x="80" y="556" width="640" height="76" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="400" y="604" font-size="26" text-anchor="middle" fill="#5d6962">肌（汗をかいても冷却効果を保つ）</text>
+<rect x="800" y="220" width="432" height="200" rx="12" fill="#e3eeda"/>
+<text x="1016" y="264" font-size="28" text-anchor="middle">綿と比べて最大</text>
+<text x="1016" y="358" font-size="88" font-weight="bold" fill="#2f6b12" text-anchor="middle">−12.3℃</text>
+<text x="1016" y="402" font-size="26" text-anchor="middle" fill="#5d6962">肌を模した装置で屋外測定</text>
+<rect x="800" y="458" width="14" height="14" fill="#2f6b12"/>
+<text x="830" y="475" font-size="28">日射を95.6%跳ね返す</text>
+<rect x="800" y="530" width="14" height="14" fill="#2f6b12"/>
+<text x="830" y="547" font-size="28">人が着ても肌が5.1℃低下</text>
+<rect x="800" y="602" width="14" height="14" fill="#2f6b12"/>
+<text x="830" y="619" font-size="28">細菌は綿の1.8〜7.6分の1</text>
+</g>
+</svg>
