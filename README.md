@@ -68,8 +68,10 @@ uv run digest summarize --date 2026-12-14 --top 5
 uv run digest narrate                    # 言葉が変わったページだけ読み上げ → リリース media へアップロード → data/narration.json に記録
 uv run digest narrate post/<slug> --force # 1 ページだけ作り直す
 uv run digest narrate --voice Haruto      # 声を変える（全ページが作り直しになる）
+uv run digest narrate --speed 1.0 --force # 音声そのものの話す速さを変える（0.7〜1.3、全ページ作り直し）
 ```
 
+- 聞く人はプレイヤーの下のボタン（0.8×〜2×）で再生速度を変えられます。選んだ速度はブラウザに保存され、ほかのページでも同じ速度で再生されます。音程は変わりません。
 - API キーは環境変数 `SONIOX_API_KEY` か、gitignore 済みの `.env`（`SONIOX_API_KEY=...`）から読みます。CI には渡していません。音声はこの Mac で作ります。
 - 読み上げるのは見出し・本文・箇条書きだけです。コード・図・表・動画は飛ばします。URL は読みません。「1280×800」は「1280かける800」、「1.8×」は「1.8倍」と読ませます。
 - 1 回の API 呼び出しで作れる音声は 2 分までです。そのため文の切れ目で 350 字ずつに分け、3 並列で作ってから ffmpeg でつなぎます。

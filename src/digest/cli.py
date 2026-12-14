@@ -87,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     n = sub.add_parser("narrate", help="read-aloud mp3 for each post and pick summary (Soniox TTS, key in SONIOX_API_KEY or .env)")
     n.add_argument("pages", nargs="*", help="only these keys, e.g. post/<slug> pick/<id>")
     n.add_argument("--voice", default=narrate.VOICE)
+    n.add_argument("--speed", type=float, default=narrate.SPEED, help="speaking rate baked into the audio, 0.7-1.3 (listeners can still change playback speed)")
     n.add_argument("--force", action="store_true", help="re-read even if the words did not change")
     n.add_argument("--no-publish", action="store_true", help="keep the mp3 local; do not upload it to the media release")
     m = sub.add_parser("media", help="videos are GitHub release assets (tag media), not git files")
@@ -106,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
     if args.cmd == "narrate":
-        return narrate.run(root, args.pages or None, args.voice, args.force, not args.no_publish)
+        return narrate.run(root, args.pages or None, args.voice, args.force, not args.no_publish, args.speed)
     if args.cmd == "media":
         return media.publish(root) if args.step == "publish" else media.check(root)
     if args.cmd == "x":

@@ -35,6 +35,20 @@ FONT_CSS = "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;70
 CSS = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
 MODEL_NAME = {"claude-opus-5-5": "Claude Opus 5.5"}
 EXCERPT_LEN = 140
+LISTEN_RATES = (0.8, 1, 1.25, 1.5, 1.75, 2)
+# speed buttons for the read-aloud player; the choice is remembered across pages
+LISTEN_JS = (
+    "(()=>{const f=document.currentScript.closest('.listen'),a=f.querySelector('audio'),"
+    "bs=f.querySelectorAll('[data-rate]'),d=f.querySelector('[data-secs]'),secs=+d.dataset.secs;"
+    "const set=r=>{a.defaultPlaybackRate=a.playbackRate=r;"
+    "bs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===r)));"
+    "d.textContent='約 '+Math.max(1,Math.round(secs/r/60))+' 分';"
+    "try{localStorage.setItem('listen-rate',r)}catch(e){}};"
+    "bs.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.rate)));"
+    "a.addEventListener('loadedmetadata',()=>{a.playbackRate=a.defaultPlaybackRate});"
+    "let r=1;try{r=+localStorage.getItem('listen-rate')||1}catch(e){}"
+    "set([...bs].some(b=>+b.dataset.rate===r)?r:1)})()"
+)
 # summaries are model output: no raw HTML, no links or images; everything else is plain Markdown
 UNSAFE_MD = ("html", "link", "image_link", "reference", "image_reference", "short_reference",
              "short_image_ref", "autolink", "automail")
@@ -334,9 +348,14 @@ class Site:
         n = self.narration.get(key)
         if not n:
             return ""
+        rates = "".join(f'<button type="button" data-rate="{r}" aria-pressed="{str(r == 1).lower()}">{r}×</button>'
+                        for r in LISTEN_RATES)
         return ('<figure class="listen"><figcaption><span class="listen-label">耳で聞く</span>'
-                f'<span class="muted">約 {max(1, round(n["seconds"] / 60))} 分・読み上げ: {escape(narrate.CREDIT)}（{escape(n["voice"])}）</span>'
-                f'</figcaption><audio controls preload="none" src="{escape(self.media_u(n["file"]))}"></audio></figure>')
+                f'<span class="muted"><span data-secs="{n["seconds"]}">約 {max(1, round(n["seconds"] / 60))} 分</span>'
+                f'・読み上げ: {escape(narrate.CREDIT)}（{escape(n["voice"])}）</span></figcaption>'
+                f'<audio controls preload="none" src="{escape(self.media_u(n["file"]))}"></audio>'
+                f'<div class="listen-speed" role="group" aria-label="再生速度">{rates}</div>'
+                f"<script>{LISTEN_JS}</script></figure>")
 
     def videos(self, html: str) -> str:
         """Point mp4 references at the release that hosts them; posts write them as ../../media/x.mp4."""

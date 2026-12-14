@@ -35,7 +35,7 @@ MODEL = "tts-rt-v2"
 # Chosen 2026-12-14 by reading one post paragraph with six Japanese voices and transcribing it back
 # (stt-async-v6): Kenji and Haruto had no content errors; Yuki and Sakura read ピース as "path".
 VOICE = "Kenji"
-SPEED = 0.9  # Kenji at 1.0 is ~430 characters a minute, brisk for listening
+SPEED = 0.9  # Soniox accepts 0.7-1.3; Kenji at 1.0 is ~430 characters a minute, brisk for listening
 CREDIT = "Soniox TTS"
 # one request may return at most 2 minutes of audio; ~350 Japanese characters is about 1 minute
 CHUNK = 350
@@ -127,9 +127,9 @@ def api_key() -> str:
     return key
 
 
-def tts(text: str, voice: str = VOICE, key: str | None = None) -> bytes:
+def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SPEED) -> bytes:
     body = json.dumps({"model": MODEL, "language": "ja", "voice": voice, "audio_format": "mp3",
-                       "sample_rate": 44100, "bitrate": 128000, "speed": SPEED, "text": text}).encode()
+                       "sample_rate": 44100, "bitrate": 128000, "speed": speed, "text": text}).encode()
     req = urllib.request.Request(TTS_URL, data=body, method="POST", headers={
         "Authorization": f"Bearer {key or api_key()}", "Content-Type": "application/json",
         "User-Agent": USER_AGENT})  # Cloudflare in front of Soniox answers Python's default agent with 403 (error 1010)
@@ -151,11 +151,11 @@ def seconds(path: Path) -> float:
     return round(float(r.stdout.strip()), 1)
 
 
-def synthesize(lines: list[str], out: Path, voice: str = VOICE) -> float:
+def synthesize(lines: list[str], out: Path, voice: str = VOICE, speed: float = SPEED) -> float:
     key = api_key()
     parts = chunks(lines)
     with ThreadPoolExecutor(WORKERS) as ex:
-        audio = list(ex.map(lambda t: tts(t, voice, key), parts))
+        audio = list(ex.map(lambda t: tts(t, voice, key, speed), parts))
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         for i, a in enumerate(audio):
@@ -201,7 +201,8 @@ def upload(path: Path) -> None:
         raise RuntimeError(f"upload to release {media.TAG} failed: {r.stderr.strip()}")
 
 
-def run(root: Path, only: list[str] | None = None, voice: str = VOICE, force: bool = False, publish: bool = True) -> int:
+def run(root: Path, only: list[str] | None = None, voice: str = VOICE, force: bool = False, publish: bool = True,
+        speed: float = SPEED) -> int:
     """Read every page whose words changed; with publish, a page enters the manifest only once its mp3 is in the release."""
     manifest = load_manifest(root)
     media = root / MEDIA
@@ -210,19 +211,19 @@ def run(root: Path, only: list[str] | None = None, voice: str = VOICE, force: bo
     for key, lines in pages(root).items():
         if only and key not in only:
             continue
-        sha = hashlib.sha1(json.dumps([voice, MODEL, SPEED, lines], ensure_ascii=False).encode()).hexdigest()
+        sha = hashlib.sha1(json.dumps([voice, MODEL, speed, lines], ensure_ascii=False).encode()).hexdigest()
         if not force and manifest.get(key, {}).get("sha") == sha:
             continue
         name = f"narr-{key.replace('/', '-')}-{sha[:8]}.mp3"
         try:
-            secs = synthesize(lines, media / name, voice)
+            secs = synthesize(lines, media / name, voice, speed)
             if publish:
                 upload(media / name)
         except Exception as e:  # one page failing must not lose the others
             log.error("%s: %s", key, e)
             failed += 1
             continue
-        manifest[key] = {"file": name, "seconds": secs, "voice": voice, "sha": sha}
+        manifest[key] = {"file": name, "seconds": secs, "voice": voice, "speed": speed, "sha": sha}
         log.info("%s: %s (%.0f s, %d chars)", key, name, secs, sum(map(len, lines)))
         (root / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 1 if failed else 0

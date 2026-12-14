@@ -43,6 +43,7 @@ def test_post_page_gets_a_player_served_from_the_release(tmp_path):
     html = (out / "posts/2026-12-14-video/index.html").read_text(encoding="utf-8")
     assert f'<audio controls preload="none" src="{rel}/narr-post-2026-12-14-video-abcd1234.mp3">' in html
     assert "約 5 分" in html and "Kenji" in html
+    assert '<button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>' in html
     assert not (out / "media/narr-post-2026-12-14-video-abcd1234.mp3").exists()
 
 

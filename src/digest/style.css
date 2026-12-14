@@ -235,3 +235,8 @@ figure.compare{min-width:0}
 .listen figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin:0 0 .5rem;font-size:.85rem}
 .listen-label{font-family:var(--display);font-weight:700;color:var(--zunda-deep)}
 .listen audio{display:block;width:100%;height:2.5rem}
+.listen-speed{display:flex;gap:.35rem;margin-top:.55rem;max-width:26rem}
+.listen-speed button{font:inherit;font-size:.8rem;font-variant-numeric:tabular-nums;flex:1 1 0;min-width:0;min-height:2.25rem;padding:.15rem .2rem;
+  border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);cursor:pointer}
+.listen-speed button:hover{border-color:var(--zunda)}
+.listen-speed button[aria-pressed="true"]{background:var(--zunda-deep);border-color:var(--zunda-deep);color:var(--surface)}
