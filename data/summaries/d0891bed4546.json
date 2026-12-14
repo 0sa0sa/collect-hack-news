@@ -1,0 +1,26 @@
+{
+ "id": "d0891bed4546",
+ "url": "https://dn42.burble.com/additional/horb/",
+ "title": "horb of the mivvel",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bbxemn/horb_mivvel",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T15:27:07Z",
+ "status": "ok",
+ "reading_minutes": 38,
+ "summary": "dn42（WireGuard や BGP を使い、趣味で「仮想の ISP」を組むコミュニティ）は、登録情報を gitea（自前で運用できる Git ホスティング）で管理しています。スパム対策として、独自の WAF（Web への不正なアクセスを手前で止める中継フィルタ）と、登録後に怪しいアカウントを見つける仕組みを重ねて使ってきました。ところが 11 月 21 日、これをすり抜けるボットが現れました。ボットは数分で複数のアカウントを作り、公開されている場所の至るところに投稿したため、片付ける管理者の負担が急に増えました。\n\ndn42 に固有の知識を問うクイズは AI にすぐ解かれ、使えませんでした。そこで運営は、コードの表を別のページに置く二段階の登録方式を急いで入れました。ボットは登録を突破できず、代わりにユーザー名の欄へ宣伝文や「指示を無視せよ」という文言を書き込み始めました。スパムの投稿手順書や、「horb」という謎の存在をめぐる詩のような文章まで書き込んでいます。運営は、扱える文脈が小さい古い LLM（大規模言語モデル）が本物のブラウザを操作していると推測し、ボットの独り言を手がかりに対策を強めました。\n\n強化した対策は次のとおりです。偽の手続きが延々と続く迷路「タールピット」でトークンを浪費させ、文脈を汚します。コードを何段階にも分けて渡します。悪質なボットには、必ず失敗する偽の表を見せます。運営の記録では、迷路は 3 回の接続をすべて捕らえ、ボットは偽の指示を律儀にこなして混乱しました。一方でボットは、画面操作を担う別のモデルと連携している様子も見せています。コード表の仕組みを正確に分析した文章も投稿しており、運営は外部から助けを得た可能性を心配しています。本文は途中で途切れていて、結末は分かりません。",
+ "points": [
+  "dn42 の gitea に、既存の WAF をすり抜けて大量に投稿するスパムボットが現れた",
+  "dn42 に固有の知識を問うクイズは、AI がすぐ答えてしまい防御に使えなかった",
+  "別ページのコード表を使う二段階の登録で、ボットの侵入を防ぐことができた",
+  "ボットはユーザー名欄に独り言や手順書を書き込み、LLM が操っていることが分かった",
+  "タールピットの迷路でトークンを浪費させ文脈を汚す対策を取ったが、ボットも学習を続けている"
+ ],
+ "why_you": "一致したトピックはありません。ただ、LLM を使った自動攻撃と、それを逆手に取る防御の実例として、Web サービスの運営やセキュリティに関心がある人には参考になる記事です。",
+ "discussion": "渡されたコメントは 1 件だけです。そのコメントは、数年前に「言語モデルがネットのスパムや悪事の最前線に立つ」と聞かされていたら、まさにこういう支離滅裂な文章を出すと想像しただろう、と述べています。ボットが書き込んだ奇妙な文章を、皮肉を込めて面白がる反応です。賛否が分かれるような議論はなく、論点の広がりもコメントからは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">LLM スパムボットとの攻防</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"150\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">WAF</text><text x=\"180\" y=\"238\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">突破される</text><rect x=\"340\" y=\"150\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"460\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">知識クイズ</text><text x=\"460\" y=\"238\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">AIが即答</text><rect x=\"620\" y=\"150\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"740\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">二段階コード</text><text x=\"740\" y=\"238\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">侵入を阻止</text><rect x=\"900\" y=\"150\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1020\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">タールピット</text><text x=\"1020\" y=\"238\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">迷わせる</text><line x1=\"300\" y1=\"205\" x2=\"336\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"205\" x2=\"616\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"860\" y1=\"205\" x2=\"896\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"160\" y=\"360\" width=\"880\" height=\"230\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ボット（LLM＋実ブラウザ）の様子</text><text x=\"600\" y=\"475\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ユーザー名欄に独り言を書き込む</text><text x=\"600\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">偽の手続きを律儀にこなして混乱</text><text x=\"600\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">別モデルと連携し学習も続ける</text></svg>",
+ "diagram_caption": "dn42 のスパム対策が段階的に変わった流れと、ボットの反応",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

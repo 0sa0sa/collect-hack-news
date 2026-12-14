@@ -1,0 +1,26 @@
+{
+ "id": "c74ce4be11de",
+ "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+ "title": "An Update from Woolworths Group",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50887013",
+ "picked_on": "2026-12-14",
+ "fetched_at": "2026-12-14T15:27:46Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "オーストラリアとニュージーランドで大手スーパーを展開する Woolworths Group が、犯罪的なサイバー攻撃を受けたことについて、自社サイトで最新の状況を公表しました。同社は顧客を守るために複数のシステムを自ら停止したとしています。両国の政府に報告し、オーストラリア信号局（国の情報・サイバー防衛機関）や情報コミッショナー事務局（個人情報保護の監督機関）、外部の専門家と協力して調査を進めているとのことです。\n\n同社によると、店舗はすべて営業を続けており、現金やカードで買い物ができます。一方、Woolworths、BIG W、MILKRUN のサイトとアプリは止まったままで、宅配や店頭受け取りは使えません。12月8日以降の注文は配達できず、返金を進めているとしています。会員ポイントやギフトカードは、段階的に店頭で使えるようになりました。ただし、8日午後から12日朝までに貯まったポイントは、システムが復旧してから反映されます。\n\n漏えいした可能性があるデータとして、同社は氏名、メールアドレス、電話番号、住所、生年月日、ポイントカード番号を挙げています。いちばんの危険は、同社を名乗るフィッシング（本物を装ってパスワードなどをだまし取る詐欺）だとして、二要素認証（パスワードに加えて別の手段でも本人確認する仕組み）を使うよう呼びかけています。",
+ "points": [
+  "Woolworths Group は攻撃を受け、顧客保護のため複数のシステムを自ら停止したとしている",
+  "店舗は営業を続けるが、Woolworths・BIG W などのオンライン購入と宅配は止まっている",
+  "12月8日以降のネット注文は配達できず、返金を進めていると説明している",
+  "漏えいした可能性があるのは氏名・連絡先・住所・生年月日・会員番号だという",
+  "同社を名乗るフィッシングに注意し、二要素認証を使うよう呼びかけている"
+ ],
+ "why_you": "一致したトピックはありません。大手小売のサイバー攻撃が、ネット販売だけでなく店舗の運営や会員サービスにまで広がった例として、セキュリティに関心がある人の参考になります。",
+ "discussion": "コメントの多くは、公式発表と現場の違いを指摘しています。「店舗は営業中」とあるのに、近所の店では生鮮食品がほとんどなかったという報告があり、物流のシステムまで影響を受けているという見方が出ています。また、同じ日にほかの組織も攻撃されたと書くコメントもありますが、本文では確かめられません。EU などから発表ページにアクセスできず、アーカイブや報道記事のリンクが共有されました。そのほか、子どもの顔認証データが漏れていないか心配する声、最安値で発注したり古いシステムを放置したりしてきたつけだという声、国内の二大スーパーによる寡占を規制すべきだという声も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>攻撃後の Woolworths の状況</text><rect x='60' y='260' width='300' height='120' rx='12' fill='#e3eeda' stroke='#c4501a' stroke-width='3'/><text x='210' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>サイバー攻撃</text><line x1='360' y1='320' x2='450' y2='320' stroke='#5d6962' stroke-width='4'/><polygon points='450,308 472,320 450,332' fill='#5d6962'/><rect x='475' y='260' width='280' height='120' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='615' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>システムを</text><text x='615' y='355' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>自ら停止</text><line x1='755' y1='300' x2='830' y2='200' stroke='#5d6962' stroke-width='4'/><line x1='755' y1='340' x2='830' y2='450' stroke='#5d6962' stroke-width='4'/><rect x='830' y='140' width='320' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>店舗: 営業継続</text><text x='990' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ポイント等も再開</text><rect x='830' y='390' width='320' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='990' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>ネット: 停止中</text><text x='990' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>宅配・アプリ不可</text><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>個人情報の漏えいを受け詐欺に注意を呼びかけ</text></svg>",
+ "diagram_caption": "攻撃を受けてシステムを止め、店舗は営業・ネットは停止",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
