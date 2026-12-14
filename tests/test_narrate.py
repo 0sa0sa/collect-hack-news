@@ -100,3 +100,16 @@ def test_slide_must_be_a_safe_16_9_svg():
     assert "viewBox" in slide_problem(ok.replace("1280 720", "1200 675"))
     assert slide_problem(ok.replace("<text>", '<text onclick="x()">'))
     assert slide_problem(ok.replace("<text>x", '<image href="https://e.com/a.png"/><text>x'))
+
+
+def test_slides_redraw_only_when_their_page_changes(tmp_path, monkeypatch):
+    from digest import slides
+    drawn = []
+    monkeypatch.setattr(slides, "make", lambda title, body: drawn.append(title) or "<svg viewBox=\"0 0 1280 720\"></svg>\n")
+    (tmp_path / "content/posts").mkdir(parents=True)
+    post = tmp_path / "content/posts/2026-12-14-video.md"
+    post.write_text(POST, encoding="utf-8")
+    assert slides.run(tmp_path) == 0 and len(drawn) == 1
+    assert slides.run(tmp_path) == 0 and len(drawn) == 1
+    post.write_text(POST.replace("本文の最初の段落。", "書き直した段落。"), encoding="utf-8")
+    assert slides.run(tmp_path) == 0 and len(drawn) == 2

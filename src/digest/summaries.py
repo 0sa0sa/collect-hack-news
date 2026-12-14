@@ -31,14 +31,16 @@ from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 
+from digest import origins
 from digest.models import ScoredItem
+from digest.origins import KIND_LABEL, Origin
 from digest.privacy import scan_text
 from digest.script import MODEL, ScriptError, ask_claude, extract_json, svg_problem
 from digest.sources import TIMEOUT, USER_AGENT
 from digest.store import url_key
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "pick-summary.v1"
+PROMPT_VERSION = "pick-summary.v2"
 PROMPT = Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md"
 STATUSES = ("ok", "unavailable")
 MAX_ARTICLE = 40_000
@@ -74,6 +76,7 @@ class Summary:
     diagram_caption: str | None
     model: str
     prompt_version: str
+    origin: dict | None = None  # asdict(Origin) when the article retells it and the summary was read from it
 
     @classmethod
     def from_dict(cls, d: dict) -> Summary:
@@ -110,14 +113,15 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def parse_output(obj, article: str | None, has_discussion: bool) -> dict:
-    """Validate the model's JSON. `article` is the text it was given (None when
-    unavailable); copied runs from it count as long quotes."""
+def parse_output(obj, article: str | None, has_discussion: bool, origin_text: str | None = None) -> dict:
+    """Validate the model's JSON. `article` and `origin_text` are the texts it was given
+    (None when absent); copied runs from either count as long quotes."""
     if not isinstance(obj, dict):
         raise SummaryError(["top level must be an object"])
     errs: list[str] = []
     summary, points, why = obj.get("summary"), obj.get("points"), obj.get("why_you")
     discussion, svg, caption = obj.get("discussion"), obj.get("diagram_svg"), obj.get("diagram_caption")
+    basis = obj.get("origin_is_basis")
     if not _str(summary):
         errs.append("summary must be a non-empty string")
     elif not SUMMARY_LEN[0] <= len(summary) <= SUMMARY_LEN[1]:
@@ -131,8 +135,12 @@ def parse_output(obj, article: str | None, has_discussion: bool) -> dict:
         errs.append("discussion must summarize the comments that were given")
     if not has_discussion and discussion is not None:
         errs.append("discussion must be null: no comments were given")
+    if origin_text is not None and not isinstance(basis, bool):
+        errs.append("origin_is_basis must be true or false: a primary source was given")
+    if origin_text is None and basis is not None:
+        errs.append("origin_is_basis must be null: no primary source was given")
     if svg is None:
-        if article is not None:
+        if article is not None or basis:
             errs.append("diagram_svg is required when the article text was given")
         if caption is not None:
             errs.append("diagram_caption must be null when diagram_svg is null")
@@ -148,8 +156,8 @@ def parse_output(obj, article: str | None, has_discussion: bool) -> dict:
         q = next(filter(None, q), "")
         if len(q) > MAX_QUOTE:
             errs.append(f"quote longer than {MAX_QUOTE} chars: {q[:20]}...")
-    if article:
-        src, mine = _squash(article), _squash(prose)
+    if article or origin_text:
+        src, mine = _squash(f"{article or ''}\n{origin_text or ''}"), _squash(prose)
         for i in range(0, max(0, len(mine) - VERBATIM) + 1, 10):
             chunk = mine[i:i + VERBATIM]
             if len(chunk) == VERBATIM and chunk in src:
@@ -161,7 +169,8 @@ def parse_output(obj, article: str | None, has_discussion: bool) -> dict:
         raise SummaryError(errs)
     return {"summary": summary.strip(), "points": [p.strip() for p in points], "why_you": why.strip(),
             "discussion": discussion.strip() if isinstance(discussion, str) else None,
-            "diagram_svg": svg, "diagram_caption": caption.strip() if isinstance(caption, str) else None}
+            "diagram_svg": svg, "diagram_caption": caption.strip() if isinstance(caption, str) else None,
+            "origin_is_basis": basis is True}
 
 
 # --- fetching ---------------------------------------------------------------
@@ -171,6 +180,8 @@ class Source:
     article: str | None   # main text, None when it could not be fetched
     discussion: str        # top-level comments, author names stripped; "" when none
     reading_minutes: int | None
+    origin: Origin | None = None    # the primary source the article points at, if one was found and read
+    origin_text: str | None = None
 
 
 def http_get(url: str, retries: int = 1) -> tuple[str, bytes]:
@@ -246,19 +257,31 @@ def fetch_source(item) -> Source:
     except Exception as e:
         log.warning("discussion for %s: %s", item.url, e)
         discussion, story_text = "", ""
+    html = ""
     if item.source != "x" and item.url == item.discussion_url:  # Ask HN etc.: the story text is the article
         text = story_text
     else:
         # a GitHub blob page wraps a PDF in a viewer; the raw URL serves the file
         url = re.sub(r"^(https://github\.com/[^/]+/[^/]+)/blob/(.+\.pdf)$", r"\1/raw/\2", item.url)
         try:
-            text = article_text(*http_get(url), url)
+            ctype, body = http_get(url)
+            text = article_text(ctype, body, url)
+            if "html" in ctype:
+                html = body.decode("utf-8", errors="replace")
         except Exception as e:
             log.warning("article %s: %s", item.url, e)
             text = ""
-    if len(text) < MIN_ARTICLE:
-        return Source(None, discussion, None)
-    return Source(text[:MAX_ARTICLE], discussion, reading_minutes(text))
+    origin = origin_text = None
+    if found := origins.find(item.url, html):
+        try:
+            origin, origin_text = origins.fetch(*found)
+            log.info("primary source for %s: %s", item.url, origin.url)
+        except Exception as e:  # no origin is not a failure; the article alone still gets summarized
+            log.warning("primary source %s: %s", found[1], e)
+    # a video page itself has no article text worth reading; its captions are the source
+    if len(text) < MIN_ARTICLE or (origin and origins.find(item.url, "")):
+        return Source(None, discussion, None, origin, origin_text)
+    return Source(text[:MAX_ARTICLE], discussion, reading_minutes(text), origin, origin_text)
 
 
 # --- generation -------------------------------------------------------------
@@ -269,8 +292,15 @@ def build_prompt(s: ScoredItem, src: Source) -> str:
             f"- 一致したトピック: {'、'.join(s.topics) or '（なし）'}")
     article = src.article or "本文は取得できませんでした（有料記事・ログインが必要・取得エラーなど）。"
     discussion = src.discussion or "（コメントは渡されていない）"
+    if o := src.origin:
+        captions = {"auto": "・字幕は自動生成（誤認識を含む）", "manual": "・字幕は投稿者が付けたもの"}.get(o.captions or "", "")
+        origin = (f"{KIND_LABEL[o.kind]}「{o.title}」（{o.publisher}"
+                  + (f"・約 {o.minutes} 分" if o.minutes else "") + f"{captions}）\n{o.url}\n\n{src.origin_text}")
+    else:
+        origin = "（見つからなかった。origin_is_basis は null）"
     return (f"{PROMPT.read_text(encoding='utf-8')}\n\n# 記事のメタ情報\n\n{meta}\n\n"
-            f"# 本文\n\n{article}\n\n# 議論のコメント（トップレベルのみ、投稿者名は除去済み）\n\n{discussion}")
+            f"# 本文\n\n{article}\n\n# 大元の情報源\n\n{origin}\n\n"
+            f"# 議論のコメント（トップレベルのみ、投稿者名は除去済み）\n\n{discussion}")
 
 
 def summarize_item(s: ScoredItem, day: str, src: Source, ask=ask_claude) -> Summary:
@@ -279,7 +309,7 @@ def summarize_item(s: ScoredItem, day: str, src: Source, ask=ask_claude) -> Summ
     has_discussion = bool(src.discussion)
 
     def attempt(p: str) -> dict:
-        return parse_output(extract_json(ask(p)), src.article, has_discussion)
+        return parse_output(extract_json(ask(p)), src.article, has_discussion, src.origin_text)
 
     try:
         out = attempt(prompt)
@@ -287,11 +317,12 @@ def summarize_item(s: ScoredItem, day: str, src: Source, ask=ask_claude) -> Summ
         out = attempt(f"{prompt}\n\n# 前回の出力は次の理由で不正だった。直した JSON だけを出力すること\n\n"
                       + "\n".join(f"- {p}" for p in e.problems))
     i = s.item
+    origin = asdict(src.origin) if out.pop("origin_is_basis") and src.origin else None
     return Summary(
         id=summary_id(i.url), url=i.url, title=i.title, source=i.source, discussion_url=i.discussion_url,
         picked_on=day, fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        status="ok" if src.article else "unavailable", reading_minutes=src.reading_minutes,
-        model=MODEL, prompt_version=PROMPT_VERSION, **out)
+        status="ok" if src.article or origin else "unavailable", reading_minutes=src.reading_minutes,
+        model=MODEL, prompt_version=PROMPT_VERSION, origin=origin, **out)
 
 
 def is_current(path: Path) -> bool:
@@ -311,7 +342,7 @@ def summarize(data_dir: Path, day: str, picks: list[ScoredItem], ask=ask_claude,
             continue
         try:
             src = fetch(s.item)
-            if src.article is None and not src.discussion:
+            if src.article is None and src.origin is None and not src.discussion:
                 raise SummaryError(["neither the article nor any comments could be fetched"])
             summary = summarize_item(s, day, src, ask)
             if leaks := scan_text(summary.to_json()):  # the build's privacy gate would refuse it

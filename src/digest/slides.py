@@ -1,10 +1,13 @@
 """One-page overview slide (16:9 SVG) at the top of every post and pick summary.
 
 data/slides/<post|pick>-<id>.svg, written by `digest slides` with claude -p.
-A page whose slide exists is skipped unless forced, so reruns only fill gaps.
+data/slides/index.json records a hash of what each slide was drawn from, so a
+rerun redraws exactly the slides whose page text (or the prompt) changed.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -69,15 +72,22 @@ def make(title: str, body: str, ask=ask_claude) -> str:
     raise RuntimeError(f"no valid slide: {problem}")
 
 
+def drawn_from(title: str, body: str) -> str:
+    return hashlib.sha1(json.dumps([PROMPT_VERSION, title, body], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def run(root: Path, only: list[str] | None = None, force: bool = False) -> int:
+    index_path = root / DIR / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
     todo = {k: v for k, v in sources(root).items()
-            if (not only or k in only) and (force or not path(root, k).exists())}
+            if (not only or k in only) and (force or not path(root, k).exists() or index.get(k) != drawn_from(*v))}
     (root / DIR).mkdir(parents=True, exist_ok=True)
 
     def one(item):
         key, (title, body) = item
         try:
             path(root, key).write_text(make(title, body), encoding="utf-8")
+            index[key] = drawn_from(title, body)
             log.info("%s: slide written", key)
             return True
         except Exception as e:  # one page failing must not lose the others
@@ -86,4 +96,5 @@ def run(root: Path, only: list[str] | None = None, force: bool = False) -> int:
 
     with ThreadPoolExecutor(WORKERS) as ex:
         ok = list(ex.map(one, todo.items()))
+    index_path.write_text(json.dumps(index, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 0 if all(ok) else 1

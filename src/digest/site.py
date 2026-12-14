@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 import markdown
 
 from digest import narrate, slides
+from digest.origins import KIND_LABEL
 from digest.models import ScoredItem, Topic
 from digest.scoring import rank
 from digest.store import day_path, list_days, load_day, url_key
@@ -303,12 +304,23 @@ class Site:
             tags = "".join(f"<li>{escape(t)}</li>" for t in scored.topics)
             fit = (f'<div class="pick-fit">{self.fit_html(scored, top_fit)}'
                    + (f'<ul class="topics">{tags}</ul>' if tags else "") + "</div>")
+        o = sm.origin
+        origin_box = (
+            f'<div class="pick-origin"><span class="pick-origin-label">大元の情報源</span>'
+            f'<a href="{escape(o["url"])}">{escape(o["title"])} ↗</a>'
+            f'<span class="muted">{KIND_LABEL.get(o["kind"], "")}・{escape(o["publisher"])}'
+            + (f'・約 {o["minutes"]} 分' if o.get("minutes") else "")
+            + "</span><p>この要約は、元記事だけでなく大元の"
+            + ("動画の字幕" if o["kind"] == "video" else "情報源")
+            + "も読んで書いています"
+            + ("（字幕は自動生成のため、固有名詞などに聞き取りの誤りが残ることがあります）" if o.get("captions") == "auto" else "")
+            + "。</p></div>") if o else ""
         source_box = (
             f'<div class="pick-source"><a class="pick-read" href="{escape(sm.url)}">元記事を読む ↗</a>'
             f'<span class="muted">{escape(host)}</span>'
             + (f'<a href="{escape(sm.discussion_url)}">{SOURCE_LABEL.get(sm.source, src)} の議論</a>'
                if sm.discussion_url and sm.discussion_url != sm.url else "")
-            + "</div>")
+            + "</div>" + origin_box)
         notice = ('<p class="notice"><strong>本文は取得できませんでした。</strong>'
                   "有料記事・アクセス制限・取得エラーなどで記事を読めなかったため、"
                   "下の要約は議論のコメントだけから書いています。記事の中身は元記事で確かめてください。</p>"
@@ -333,7 +345,8 @@ class Site:
             f"{self.slide_html(f'pick/{sm.id}', sm.title)}{diagram}{notice}"
             f'<div class="post-body">{body}</div>'
             f'<p class="pick-credit">要約: {escape(model)}（自動生成）。元記事と議論を読んで自動で書いた要約です。'
-            "誤りが含まれることがあるので、正確な内容は元記事で確かめてください。</p></article>"
+            "誤りが含まれることがあるので、正確な内容は"
+            + ("大元の情報源と元記事" if o else "元記事") + "で確かめてください。</p></article>"
         )
 
     def items_html(self, scored: list[ScoredItem], top_fit: float | None = None, cls: str = "") -> str:

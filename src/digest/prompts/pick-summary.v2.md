@@ -1,5 +1,14 @@
-<!-- pick-summary prompt, version 1. Bump the file name (and summaries.PROMPT_VERSION) when the contract changes; old summaries are then regenerated. -->
-あなたは技術ニュースのダイジェストブログの編集者です。下に続く「記事のメタ情報」「本文」「議論のコメント」だけを根拠に、この記事の日本語の要約を書いてください。読者には、この分野に初めて触れる人も含みます。
+<!-- pick-summary prompt, version 2 (adds the primary source). Bump the file name (and summaries.PROMPT_VERSION) when the contract changes; old summaries are then regenerated. -->
+あなたは技術ニュースのダイジェストブログの編集者です。下に続く「記事のメタ情報」「本文」「大元の情報源」「議論のコメント」だけを根拠に、この記事の日本語の要約を書いてください。読者には、この分野に初めて触れる人も含みます。
+
+# 大元の情報源
+
+記事が別のもの（YouTube の動画など）を紹介・書き起こしたものである場合に備えて、記事が指している「大元の情報源」の中身も渡すことがあります。
+
+- まず、記事が主にその情報源を紹介・要約・書き起こしたものかを判断し、`origin_is_basis` に書く。単に参考として貼られているだけ、関連動画として載っているだけなら false。
+- true のときは、大元の情報源を一次情報として要約する。記事は「どこを取り上げたか」の手がかりとして使い、記事と大元で食い違うところは大元に従い、食い違いがあったことを一言書く。記事が省いた大事な論点が大元にあれば入れる。
+- 動画の字幕が「自動生成」のときは音声認識の誤りを含む。字幕の文は引用しない。誤認識と確信できる語（例: 「平行で」→「並行で」）だけ正しい語に直して書き、確信できない語は使わない。
+- false のときは、大元の情報源の中身を要約に使わない。
 
 # 守ること
 
@@ -20,7 +29,8 @@ JSON オブジェクトを 1 つだけ出力する。前後に説明文やコー
  "why_you": str,          // 読者の興味トピック（メタ情報の「一致したトピック」）とこの記事がどうつながるかを 1〜2 文
  "discussion": str | null, // 議論の傾向。Markdown、150〜400 字。賛否や論点の分かれ方をまとめる。コメントが渡されていなければ null
  "diagram_svg": str | null, // 記事の核となる考えを 1 枚で説明する図。本文が取得できなかったときは null でもよい
- "diagram_caption": str | null} // 図の説明（40 字以内）。図が null なら null
+ "diagram_caption": str | null, // 図の説明（40 字以内）。図が null なら null
+ "origin_is_basis": bool | null} // 記事が大元の情報源を主に紹介したものなら true、そうでなければ false。大元の情報源が渡されていなければ null
 ```
 
 # SVG の規則（diagram_svg）

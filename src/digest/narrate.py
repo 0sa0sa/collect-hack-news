@@ -186,7 +186,9 @@ def pages(root: Path) -> dict[str, list[str]]:
     for sm in load_summaries(root / "data").values():
         host = re.sub(r"^www\.", "", sm.url.split("/")[2]) if "//" in sm.url else ""
         out[f"pick/{sm.id}"] = (
-            [speakable(sm.title), speakable(f"{host} の記事を、このブログが読んで要約しました")]
+            [speakable(sm.title), speakable(
+                f"{host} の記事と、その元になった{'動画' if sm.origin['kind'] == 'video' else '情報源'}を、このブログが読んで要約しました"
+                if sm.origin else f"{host} の記事を、このブログが読んで要約しました")]
             + [speakable(l) for l in sm.summary.split("\n") if l.strip()]
             + ["要点です。"] + [speakable(p) for p in sm.points]
             + [speakable(sm.why_you)]
