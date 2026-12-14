@@ -3,7 +3,7 @@ name = "digest"
 version = "0.1.0"
 description = "Tech news digest: collect, rank against interests, publish to GitHub Pages"
 requires-python = ">=3.11"
-dependencies = ["markdown>=3.5"]
+dependencies = ["markdown>=3.5", "playwright>=1.49"]
 
 [project.scripts]
 digest = "digest.cli:main"

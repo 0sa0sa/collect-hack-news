@@ -1,4 +1,4 @@
-"""CLI: `digest collect`, `digest build`, `digest term`, `digest video script|render|embed`."""
+"""CLI: `digest collect`, `digest build`, `digest term`, `digest video script|render|embed`, `digest x login|crawl`."""
 from __future__ import annotations
 
 import argparse
@@ -70,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--kind", choices=["explainer", "demo", "all"], default="all")
     m = sub.add_parser("media", help="videos are GitHub release assets (tag media), not git files")
     m.add_argument("step", choices=["publish", "check"], help="publish: upload content/media/*.mp4; check: every mp4 a post uses is in the release")
+    x = sub.add_parser("x", help="crawl X with a dedicated Chrome profile (private/x-profile/) into data/x/")
+    x.add_argument("step", choices=["login", "crawl"],
+                   help="login: open the profile at x.com/login and wait; crawl: following, bookmarks, likes -> data/x/YYYY-MM-DD.json")
+    x.add_argument("--headful", action="store_true", help="crawl in an off-screen window instead of headless")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     root = args.root.resolve()
@@ -79,6 +83,9 @@ def main(argv: list[str] | None = None) -> int:
         return term.term(root, args.slug, rerun=not args.no_run)
     if args.cmd == "media":
         return media.publish(root) if args.step == "publish" else media.check(root)
+    if args.cmd == "x":
+        from digest import x_crawl
+        return x_crawl.login(root) if args.step == "login" else x_crawl.crawl(root, headful=args.headful)
     if args.cmd == "video":
         return video_cmd(root, args.step, args.slug, args.kind)
     return build(root, args.out or root / "_site")
