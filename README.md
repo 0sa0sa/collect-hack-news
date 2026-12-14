@@ -23,6 +23,22 @@ python3 -m http.server -d _site   # ローカル確認
 - 取得に失敗したソースはログを出してスキップします（全ソース失敗時のみ終了コード 1）。
 - 環境変数: `BASE_URL`（既定 `/`）、`SITE_URL`（フィードの絶対 URL 用、任意）。
 
+## X（ローカルの Chrome で巡回）
+
+X は CI からは取れないので、この Mac で専用の Chrome プロファイル（`private/x-profile/`、gitignore 済み）を使って巡回し、結果の `data/x/YYYY-MM-DD.json` だけをコミットします。CI の `collect` は `x` ソースとしてこのファイル（直近 48 時間に初めて見たもの）をネットワークなしで読み込みます。
+
+```sh
+uv run digest x login     # 専用プロファイルで x.com/login を開き、ログインを待つ（最大 10 分）
+uv run digest x crawl     # フォロー中タイムライン・ブックマーク・いいねを各 8〜12 回スクロール → data/x/
+ops/install-launchd.sh    # 6 時間ごとに ops/x-crawl.sh（crawl → pull --rebase → data/x/ だけ commit → push）
+ops/uninstall-launchd.sh
+```
+
+- 投稿ごとに取るのは外部リンクの URL と、いいね数・リポスト数だけ。本文・投稿者名・ハンドルはメモリ上でも捨て、`private/` にも保存しません。
+- 各リンクのタイトル（og:title か `<title>`）を取得し、`config/interests.toml` のトピックに 1 つ以上当たり、`config/x_denylist.txt`（SNS・求人・行政・通販・金融・成人向けなど）に入っていないものだけを書きます。個人情報らしい文字列（プライバシーチェックのパターン）を含むものも捨てます。
+- 公開データにはブックマーク/いいね/タイムラインの区別はありません（`source` は `x`）。`points` = 共有した投稿のいいね合計、`comments` = 共有した投稿の数。同じ日に再実行すると URL ごとに大きいほうの値でマージします（冪等）。
+- ログインが切れると `crawl` は終了コード 2 で止まり、`private/x-crawl.log` に「run `uv run digest x login`」と出ます。
+
 ## ソースの追加
 
 `src/digest/sources.py` の `SOURCES` 辞書に `名前: fetch関数`（`list[Item]` を返す）を追加するだけです。
@@ -32,7 +48,7 @@ python3 -m http.server -d _site   # ローカル確認
 `fit = interest + 0.5 × popularity`（`src/digest/scoring.py`、純粋関数）
 
 - **interest**: タイトル + URL のホスト/パスに、トピックのキーワードが 1 つでも含まれれば、そのトピックの `weight` を加算（トピックごとに 1 回）。英数字キーワードは単語境界で照合、日本語などは部分一致。大文字小文字は無視。
-- **popularity**: `log1p(points) / log1p(基準値)` を 1 で頭打ち。基準値は HN 500、Lobsters 50（ソース間の規模差をならすため）。
+- **popularity**: `log1p(points) / log1p(基準値)` を 1 で頭打ち。基準値は HN 500、Lobsters 50、X 1000（いいね合計。ソース間の規模差をならすため）。
 
 トップページの「あなたへのおすすめ」は最新日の fit 上位 10 件です。`build` 時に現在の `interests.toml` で再スコアするので、プロファイル変更は次のビルドで反映されます。
 
@@ -116,7 +132,7 @@ Before/After は `figure.compare` で書くと、2 枚を重ねて境界線を�
 
 - 収集データに投稿者のユーザー名は保存しない（`Item` に author フィールドはない）。
 - User-Agent は汎用の `tech-digest-bot/0.1`。個人のメールや名前を入れない。
-- `private/`、`.env`、`*.zip` は `.gitignore` 済み。公開前チェック（`build` 時）は `content/posts`・`content/scripts`・`config`・`sandbox/out` を走査します。録画や下書きなど個人情報を含みうるものは `private/` に置き、公開前に必ず確認する。
+- `private/`、`.env`、`*.zip` は `.gitignore` 済み。公開前チェック（`build` 時）は `content/posts`・`content/scripts`・`config`・`sandbox/out`・`data/x` を走査します。録画や下書きなど個人情報を含みうるものは `private/` に置き、公開前に必ず確認する。
 - 実験ノートや動画に、氏名・メール・社内情報・画面に映った通知などが含まれていないか、コミット前に確認する。
 
 ## 動画の置き場所（GitHub Releases）
