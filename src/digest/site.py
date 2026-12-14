@@ -233,6 +233,8 @@ class Site:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{escape(full)}</title>
+<link rel="icon" href="{self.u('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{self.u('apple-touch-icon.png')}">
 <link rel="alternate" type="application/atom+xml" title="{SITE_TITLE}" href="{self.u('feed.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -399,7 +401,10 @@ class Site:
                 f'<audio controls preload="none" src="{escape(self.media_u(n["file"]))}"></audio>'
                 f'<div class="listen-controls"><div class="listen-speed" role="group" aria-label="再生速度">{rates}</div>'
                 + ('<button type="button" class="listen-follow" data-follow aria-pressed="true">文字を追う</button>' if cues else "")
-                + f"</div>{cues}<script>{LISTEN_JS}</script></figure>")
+                + "</div>"
+                + ('<p class="listen-keys muted">キー操作: <kbd>←</kbd> 前の文 <kbd>→</kbd> 次の文 '
+                   "<kbd>K</kbd> 再生・停止 <kbd>&lt;</kbd> <kbd>&gt;</kbd> 速度</p>" if cues else "")
+                + f"{cues}<script>{LISTEN_JS}</script></figure>")
 
     def videos(self, html: str) -> str:
         """Point mp4 references at the release that hosts them; posts write them as ../../media/x.mp4."""
@@ -455,6 +460,8 @@ class Site:
         if self.out.exists():
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True)
+        for icon in ("favicon.svg", "apple-touch-icon.png"):
+            shutil.copy(Path(__file__).parent / icon, self.out / icon)
         data_dir = self.root / "data"
         days = list_days(data_dir)
         ranked = {d: rank(load_day(day_path(data_dir, d)), self.topics) for d in days}

@@ -25,20 +25,34 @@ def test_a_run_on_sentence_is_cut_at_a_comma():
     assert all(len(x) <= MAX_SENTENCE for x in sentences(long))
 
 
-def test_cues_are_exact_sample_offsets(tmp_path, monkeypatch):
+def test_cues_are_exact_sample_offsets_with_a_time_for_every_character(tmp_path, monkeypatch):
     from digest import narrate
-    from digest.narrate import RATE, Segment
+    from digest.narrate import RATE, Segment, Speech
     monkeypatch.setattr(narrate, "api_key", lambda: "k")
-    monkeypatch.setattr(narrate, "tts", lambda text, voice, key, speed: bytes(2 * RATE))  # one second each
-    segs = [Segment("一。", "一", 0.5), Segment("読むだけ。", None, 0.25), Segment("三。", "三", 0.8)]
+    # one second each; the engine reports one character every 0.2 s
+    monkeypatch.setattr(narrate, "tts", lambda text, voice, key, speed: Speech(bytes(2 * RATE), text, [i * 0.2 for i in range(len(text))]))
+    segs = [Segment("一二。", "一二", 0.5), Segment("読むだけ。", None, 0.25), Segment("三。", "三", 0.8)]
     secs, cues = narrate.synthesize(segs, tmp_path / "x.mp3")
-    assert cues == [[0.0, "一"], [2.75, "三"]] and secs == 4.55
+    assert secs == 4.55
+    assert cues == [[0.0, 1.0, "一二", [0, 20]], [2.75, 3.75, "三", [0]]]
+
+
+def test_page_text_gets_the_time_of_what_was_said_for_it():
+    from digest.narrate import char_times
+    said = "PC（1280かける800）で遅い。"
+    starts = [i * 0.1 for i in range(len(said))]
+    t = char_times("PC（1280×800）で遅い。", said, starts, 2.0)
+    assert t[:7] == starts[:7]                      # PC（1280 read as written
+    assert starts[7] <= t[7] < starts[10]            # × spans かける
+    assert t[8:] == starts[10:]                      # the rest lines up again
+    t = char_times("詳しくは https://e.com を参照。", "詳しくは を参照。", [i * 0.1 for i in range(9)], 1.0)
+    assert t[5] == t[-5] == 0.5                      # the unread URL is passed at once
 
 
 def write_manifest(root: Path) -> None:
     (root / "data").mkdir(parents=True, exist_ok=True)
     entry = {"file": "narr-post-2026-12-14-video-abcd1234.mp3", "seconds": 312.4, "voice": "Kenji", "sha": "x",
-             "cues": [[0.0, "見出し"], [1.5, "本文</script>に続く"]]}
+             "cues": [[0.0, 1.2, "見出し", [0, 30, 60]], [1.5, 3.0, "本文</script>に続く", list(range(0, 130, 10))]]}
     (root / narrate.MANIFEST).write_text(json.dumps({"post/2026-12-14-video": entry}), encoding="utf-8")
 
 
@@ -55,10 +69,12 @@ def test_post_page_gets_a_player_served_from_the_release(tmp_path):
     assert f'<audio controls preload="none" src="{rel}/narr-post-2026-12-14-video-abcd1234.mp3">' in html
     assert "約 5 分" in html and "Kenji" in html
     assert '<button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>' in html
-    assert 'data-rate="3"' in html and "文字を追う" in html
+    assert 'data-rate="3"' in html and "文字を追う" in html and "前の文" in html
     cues = html.split('<script type="application/json" class="listen-cues">')[1].split("</script>")[0]
-    assert json.loads(cues) == [[0.0, "見出し"], [1.5, "本文</script>に続く"]]  # the cue cannot end the script early
+    assert json.loads(cues)[1][2] == "本文</script>に続く"  # the cue cannot end the script early
     assert not (out / "media/narr-post-2026-12-14-video-abcd1234.mp3").exists()
+    assert '<link rel="icon" href="/r/favicon.svg" type="image/svg+xml">' in html
+    assert (out / "favicon.svg").read_text().startswith("<svg") and (out / "apple-touch-icon.png").stat().st_size
 
 
 def test_page_without_a_reading_has_no_player(tmp_path):

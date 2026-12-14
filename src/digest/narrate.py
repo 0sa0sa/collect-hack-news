@@ -6,7 +6,7 @@ the `media` release, like the videos):
 
     {"post/<slug>" | "pick/<summary id>":
         {"file": "narr-<kind>-<id>-<sha8>.mp3", "seconds": float, "voice": str, "speed": float, "sha": str,
-         "cues": [[start seconds, sentence as it appears on the page], ...]}}
+         "cues": [[start s, end of speech s, sentence as the page shows it, [centiseconds from start, per character]], ...]}}
 
 Each sentence is synthesized on its own and the audio is joined with fixed pauses,
 so every cue time is exact (counted in samples), not estimated. `sha` hashes the
@@ -14,6 +14,7 @@ segments, voice and format, so a page is re-read only when one of them changes.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -22,13 +23,15 @@ import re
 import subprocess
 import tempfile
 import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+
+from websockets.exceptions import WebSocketException
+from websockets.sync.client import connect
 
 from digest.origins import KIND_LABEL
 from digest.sources import USER_AGENT
@@ -36,7 +39,7 @@ from digest.sources import USER_AGENT
 log = logging.getLogger(__name__)
 MANIFEST = "data/narration.json"
 MEDIA = "content/media"
-TTS_URL = "https://tts-rt.soniox.com/tts"
+TTS_URL = "wss://tts-rt.soniox.com/tts-websocket"
 MODEL = "tts-rt-v2"
 # Chosen 2026-12-14 by reading one post paragraph with six Japanese voices and transcribing it back
 # (stt-async-v6): Kenji and Haruto had no content errors; Yuki and Sakura read ピース as "path".
@@ -50,7 +53,7 @@ PAUSE_SENTENCE = 0.45
 PAUSE_BLOCK = 0.8
 MAX_SENTENCE = 300  # characters; one request may return at most 2 minutes of audio
 WORKERS = 3  # the REST API allows 3 concurrent requests
-FORMAT = 2  # bump when the audio layout changes, so every page is re-read
+FORMAT = 3  # bump when the audio layout changes, so every page is re-read
 
 SKIP = {"pre", "figure", "table", "video", "audio", "svg", "script", "style", "button", "nav"}
 BLOCK = {"h1", "h2", "h3", "h4", "p", "li", "blockquote", "dt", "dd", "figcaption"}
@@ -64,6 +67,19 @@ class Segment:
     spoken: str       # what the voice reads
     raw: str | None   # the same sentence as the page shows it (whitespace collapsed); None when only spoken
     pause: float      # silence after it, in seconds
+
+
+@dataclass(frozen=True)
+class Speech:
+    pcm: bytes          # 16-bit mono at RATE
+    said: str           # the text as the engine read it (whitespace normalized, unpronounceable dropped)
+    starts: list[float] # when each character of `said` begins, seconds from the start of `pcm`
+
+
+class _Refused(Exception):
+    def __init__(self, code: int, message: str):
+        super().__init__(f"{code} {message}")
+        self.code = code
 
 
 class _Blocks(HTMLParser):
@@ -152,22 +168,43 @@ def api_key() -> str:
     return key
 
 
-def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SPEED) -> bytes:
-    body = json.dumps({"model": MODEL, "language": "ja", "voice": voice, "audio_format": "pcm_s16le",
-                       "sample_rate": RATE, "speed": speed, "text": text}).encode()
-    req = urllib.request.Request(TTS_URL, data=body, method="POST", headers={
-        "Authorization": f"Bearer {key or api_key()}", "Content-Type": "application/json",
-        "User-Agent": USER_AGENT})  # Cloudflare in front of Soniox answers Python's default agent with 403 (error 1010)
+def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SPEED) -> Speech:
+    """One sentence over the WebSocket API, which also says when each character is spoken."""
+    config = {"stream_id": "s", "model": MODEL, "language": "ja", "voice": voice, "audio_format": "pcm_s16le",
+              "sample_rate": RATE, "speed": speed, "return_timestamps": True}
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code in (408, 429, 500, 503) and attempt < 3:
-                time.sleep(2 ** attempt * 3)
-                continue
-            raise RuntimeError(f"Soniox TTS {e.code}: {e.read()[:300].decode(errors='replace')}") from None
+            # Cloudflare in front of Soniox refuses Python's default agent (error 1010)
+            with connect(TTS_URL, additional_headers={"Authorization": f"Bearer {key or api_key()}"},
+                         user_agent_header=USER_AGENT, open_timeout=30) as ws:
+                ws.send(json.dumps(config))
+                ws.send(json.dumps({"stream_id": "s", "text": text, "text_end": True}))
+                pcm, chars, starts = bytearray(), [], []
+                while not (m := json.loads(ws.recv(timeout=120))).get("terminated"):
+                    if "error_code" in m:
+                        raise _Refused(m["error_code"], m.get("error_message", ""))
+                    if m.get("audio"):
+                        pcm += base64.b64decode(m["audio"])
+                    if ts := m.get("timestamps"):
+                        chars += ts["characters"]
+                        starts += ts["character_start_times_seconds"]
+            return Speech(bytes(pcm[: len(pcm) // 2 * 2]), "".join(chars), starts)
+        except (_Refused, OSError, WebSocketException) as e:
+            if attempt == 3 or (isinstance(e, _Refused) and e.code not in (408, 429, 500, 502, 503)):
+                raise RuntimeError(f"Soniox TTS: {e}") from None
+            time.sleep(2 ** attempt * 3)
     raise AssertionError("unreachable")
+
+
+def char_times(raw: str, spoken: str, starts: list[float], end: float) -> list[float]:
+    """When each character of `raw` (the page text) is reached, from the times of `spoken` (what was read).
+    Read-differently runs (1280×800 → 1280かける800) span their spoken run; unread ones (a URL) take the next time."""
+    at = starts + [end]
+    out = [0.0] * len(raw)
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, raw, spoken, autojunk=False).get_opcodes():
+        for n, i in enumerate(range(i1, i2)):
+            out[i] = at[j1 + n] if op == "equal" else at[j1] + (at[j2] - at[j1]) * n / (i2 - i1)
+    return out
 
 
 def seconds(path: Path) -> float:
@@ -180,15 +217,16 @@ def synthesize(segs: list[Segment], out: Path, voice: str = VOICE, speed: float 
     """Read each segment, join with its pause, encode once; return (seconds, cues)."""
     key = api_key()
     with ThreadPoolExecutor(WORKERS) as ex:
-        audio = list(ex.map(lambda seg: tts(seg.spoken, voice, key, speed), segs))
+        audio: list[Speech] = list(ex.map(lambda seg: tts(seg.spoken, voice, key, speed), segs))
     pcm, cues, samples = bytearray(), [], 0
-    for seg, a in zip(segs, audio):
+    for seg, sp in zip(segs, audio):
+        length = len(sp.pcm) // 2 / RATE
         if seg.raw:
-            cues.append([round(samples / RATE, 2), seg.raw])
-        a = a[: len(a) // 2 * 2]
+            t = char_times(seg.raw, sp.said, sp.starts, length)
+            cues.append([round(samples / RATE, 2), round(samples / RATE + length, 2), seg.raw, [round(x * 100) for x in t]])
         gap = int(seg.pause * RATE) * 2
-        pcm += a + bytes(gap)
-        samples += (len(a) + gap) // 2
+        pcm += sp.pcm + bytes(gap)
+        samples += (len(sp.pcm) + gap) // 2
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "all.pcm"
         raw.write_bytes(pcm)

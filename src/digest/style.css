@@ -265,4 +265,8 @@ figure.diagram[id]{scroll-margin-top:1.5rem}
 .listen-follow{font:inherit;font-size:.8rem;min-height:2.25rem;padding:.15rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);cursor:pointer}
 .listen-follow:hover{border-color:var(--zunda)}
 .listen-follow[aria-pressed="true"]{background:var(--zunda-deep);border-color:var(--zunda-deep);color:var(--surface)}
-::highlight(listen-now){background-color:color-mix(in srgb,var(--zunda) 42%,transparent);text-decoration:underline 2px var(--zunda);text-underline-offset:.3em}
+::highlight(listen-line){background-color:color-mix(in srgb,var(--zunda) 16%,transparent)}
+::highlight(listen-word){background-color:color-mix(in srgb,var(--zunda) 34%,transparent);text-decoration:underline 3px var(--zunda);text-underline-offset:.28em}
+.listen-keys{margin:.5rem 0 0;font-size:.75rem}
+.listen-keys kbd{font:inherit;font-size:.72rem;padding:0 .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;background:var(--paper)}
+@media (hover:none){.listen-keys{display:none}}
