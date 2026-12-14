@@ -1,56 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
 <rect width="1280" height="720" fill="#ffffff"/>
-<defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
-<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
-</defs>
 <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
-<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Optio：エージェントを束ねる基盤</text>
-<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">課題からPR・レビュー・マージまでエージェントに任せられる</text>
-
+<text x="64" y="108" font-size="52" font-weight="bold" fill="#17211b">Optio：AIエージェントを開発の流れへ</text>
+<text x="64" y="164" font-size="30" fill="#2f6b12" font-weight="bold">課題からPR・レビュー・CIまでをAIに任せる自前の基盤</text>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
 <g>
-<rect x="65" y="220" width="190" height="110" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="160" y="266" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">課題</text>
-<text x="160" y="306" font-size="26" fill="#5d6962" text-anchor="middle">変更を渡す</text>
-
-<rect x="305" y="220" width="190" height="110" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="400" y="266" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">作業</text>
-<text x="400" y="306" font-size="26" fill="#5d6962" text-anchor="middle">専用フォルダ</text>
-
-<rect x="545" y="220" width="190" height="110" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="640" y="266" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">PR作成</text>
-<text x="640" y="306" font-size="26" fill="#5d6962" text-anchor="middle">変更の提案</text>
-
-<rect x="785" y="220" width="190" height="110" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
-<text x="880" y="266" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">レビュー</text>
-<text x="880" y="306" font-size="26" fill="#5d6962" text-anchor="middle">人が確認</text>
-
-<rect x="1025" y="220" width="190" height="110" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
-<text x="1120" y="266" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">マージ</text>
-<text x="1120" y="306" font-size="26" fill="#5d6962" text-anchor="middle">取り込み</text>
-
-<line x1="257" y1="275" x2="301" y2="275" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
-<line x1="497" y1="275" x2="541" y2="275" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
-<line x1="737" y1="275" x2="781" y2="275" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
-<line x1="977" y1="275" x2="1021" y2="275" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
-
-<path d="M880,332 L880,378 L400,378 L400,336" fill="none" stroke="#c4501a" stroke-width="3" marker-end="url(#aw)"/>
-<text x="640" y="416" font-size="26" fill="#c4501a" text-anchor="middle">指摘を受けて再開</text>
-<text x="1120" y="372" font-size="26" fill="#5d6962" text-anchor="middle">CIの結果も</text>
-<text x="1120" y="408" font-size="26" fill="#5d6962" text-anchor="middle">追跡</text>
+<rect x="71" y="214" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="196" y="264" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">変更を依頼</text>
+<text x="196" y="306" font-size="26" fill="#5d6962" text-anchor="middle">リポジトリと範囲</text>
+<rect x="367" y="214" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="492" y="264" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">AIが作業</text>
+<text x="492" y="306" font-size="26" fill="#5d6962" text-anchor="middle">別の作業場所で</text>
+<rect x="663" y="214" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="788" y="264" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">PRを出す</text>
+<text x="788" y="306" font-size="26" fill="#5d6962" text-anchor="middle">＝取り込み依頼</text>
+<rect x="959" y="214" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1084" y="264" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">CIとマージ</text>
+<text x="1084" y="306" font-size="26" fill="#5d6962" text-anchor="middle">状況を追跡</text>
+<line x1="323" y1="274" x2="363" y2="274" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="619" y1="274" x2="659" y2="274" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="915" y1="274" x2="955" y2="274" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M788,336 L788,378 L492,378 L492,340" fill="none" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="640" y="420" font-size="26" fill="#2f6b12" font-weight="bold" text-anchor="middle">レビューの指摘を受けて作業を再開</text>
 </g>
-
-<line x1="64" y1="446" x2="1216" y2="446" stroke="#d8ded9" stroke-width="2"/>
-
-<rect x="72" y="486" width="14" height="14" fill="#2f6b12"/>
-<text x="102" y="503" font-size="28" fill="#17211b">定期実行やWebhookで自動化</text>
-<rect x="72" y="546" width="14" height="14" fill="#2f6b12"/>
-<text x="102" y="563" font-size="28" fill="#17211b">Kubernetesでも手元でも動く</text>
-<rect x="72" y="606" width="14" height="14" fill="#2f6b12"/>
-<text x="102" y="623" font-size="28" fill="#17211b">MITライセンスで自前運用</text>
-
-<rect x="800" y="476" width="416" height="164" rx="14" fill="#e3eeda"/>
-<text x="1008" y="536" font-size="28" fill="#5d6962" text-anchor="middle">1つの画面で操作</text>
-<text x="1008" y="596" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">Web・iOS・Android</text>
+<rect x="64" y="462" width="1152" height="56" rx="10" fill="#e3eeda"/>
+<rect x="84" y="480" width="20" height="20" fill="#2f6b12"/>
+<text x="124" y="500" font-size="26" fill="#17211b">手動・定期・Webhook・チケットで起動</text>
+<rect x="64" y="532" width="1152" height="56" rx="10" fill="#e3eeda"/>
+<rect x="84" y="550" width="20" height="20" fill="#2f6b12"/>
+<text x="124" y="570" font-size="26" fill="#17211b">名前と受信箱を持つ常駐エージェントが連携</text>
+<rect x="64" y="602" width="1152" height="56" rx="10" fill="#e3eeda"/>
+<rect x="84" y="620" width="20" height="20" fill="#2f6b12"/>
+<text x="124" y="640" font-size="26" fill="#17211b">MITライセンス、Kubernetesか手元PCで自前運用</text>
 </g>
 </svg>

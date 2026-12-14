@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#ffffff"/><g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b"><text x="64" y="104" font-size="52" font-weight="700">スキルの文章より機械チェック</text><text x="64" y="156" font-size="30" font-weight="700" fill="#2f6b12">守らせたい決まりは文章で頼まず、機械で確かめよう</text><line x1="64" y1="184" x2="1216" y2="184" stroke="#d8ded9" stroke-width="2"/><rect x="64" y="204" width="536" height="276" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/><text x="332" y="250" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">Before：スキルの文章で頼む</text><text x="332" y="350" font-size="84" font-weight="700" fill="#c4501a" text-anchor="middle">3,787</text><text x="332" y="408" font-size="28" text-anchor="middle">回ルールを破った（7週間）</text><text x="332" y="452" font-size="26" fill="#5d6962" text-anchor="middle">例：読む専用役がコードを変更</text><line x1="612" y1="342" x2="656" y2="342" stroke="#5d6962" stroke-width="4"/><polygon points="656,330 672,342 656,354" fill="#5d6962"/><rect x="680" y="204" width="536" height="276" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/><text x="948" y="250" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">After：機械のゲートで判定</text><text x="948" y="350" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle">869</text><text x="948" y="408" font-size="28" text-anchor="middle">回 人の承認なしで出荷</text><text x="948" y="452" font-size="26" fill="#5d6962" text-anchor="middle">テスト合否などを数値で判定</text><text x="64" y="536" font-size="26" fill="#5d6962">別の実験：実際の課題42件でスキル集あり／なしを比較</text><circle cx="78" cy="575" r="8" fill="#2f6b12"/><text x="100" y="585" font-size="28">最強モデルは解決率が65.5%→54.8%に低下</text><circle cx="78" cy="621" r="8" fill="#2f6b12"/><text x="100" y="631" font-size="28">1件あたり費用は約3倍、時間も増加</text><circle cx="78" cy="667" r="8" fill="#2f6b12"/><text x="100" y="672" font-size="28">成績が伸びたのは最も弱いモデルだけ</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">強いAIに手順書は逆効果？</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">手順を細かく指示すると、強いモデルほど成績が落ちた</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="240" width="240" height="220" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="168" y="300" font-size="26" fill="#5d6962" text-anchor="middle">Superpowers</text>
+<text x="168" y="356" font-size="26" fill="#17211b" text-anchor="middle" font-weight="700">手順を強制する</text>
+<text x="168" y="396" font-size="26" fill="#17211b" text-anchor="middle" font-weight="700">プラグインを追加</text>
+<line x1="298" y1="350" x2="336" y2="350" stroke="#5d6962" stroke-width="4"/>
+<polygon points="336,338 356,350 336,362" fill="#5d6962"/>
+<rect x="364" y="240" width="380" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="388" y="282" font-size="26" fill="#c4501a" font-weight="700">Sol：解決数が減った</text>
+<rect x="364" y="318" width="380" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="388" y="360" font-size="26" fill="#c4501a" font-weight="700">Terra：解決数が減った</text>
+<rect x="364" y="396" width="380" height="64" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="388" y="438" font-size="26" fill="#2f6b12" font-weight="700">Luna：解決数が増えた</text>
+<text x="48" y="512" font-size="26" fill="#5d6962">強いモデルほど逆効果、最も弱いLunaだけ改善</text>
+<rect x="800" y="240" width="432" height="280" rx="12" fill="#e3eeda"/>
+<text x="1016" y="288" font-size="26" fill="#17211b" text-anchor="middle">Solの1件あたり費用（中央値）</text>
+<text x="1016" y="346" font-size="40" fill="#5d6962" text-anchor="middle">$0.75 →</text>
+<text x="1016" y="448" font-size="96" fill="#c4501a" text-anchor="middle" font-weight="700">$2.19</text>
+<text x="1016" y="498" font-size="26" fill="#5d6962" text-anchor="middle">3モデルとも費用が増加</text>
+<rect x="48" y="552" width="376" height="112" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="598" font-size="26" fill="#17211b" text-anchor="middle">42件の実在issueで</text>
+<text x="236" y="638" font-size="26" fill="#17211b" text-anchor="middle">あり・なしを実測</text>
+<rect x="452" y="552" width="376" height="112" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="598" font-size="26" fill="#17211b" text-anchor="middle">手順より目的と</text>
+<text x="640" y="638" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">良い結果の条件を書く</text>
+<rect x="856" y="552" width="376" height="112" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="598" font-size="26" fill="#17211b" text-anchor="middle">規則は文章より</text>
+<text x="1044" y="638" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">自動チェックで強制</text>
+</g>
+</svg>
