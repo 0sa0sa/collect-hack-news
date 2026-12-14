@@ -153,3 +153,23 @@ def test_a_speakerdeck_deck_is_read_from_its_slide_transcript():
             '<div class="slide-transcript"><h3><a href="s1.jpg">入られる前提で <b>どこで</b> 気づくか</a></h3></div></body></html>')
     text = article_text("text/html", html.encode(), "https://speakerdeck.com/someone/deck")
     assert text == "スライド 1: 攻撃者を & 止める 構成\nスライド 2: 入られる前提で どこで 気づくか"
+
+
+def test_a_short_japanese_post_counts_as_an_article_but_a_short_english_teaser_does_not():
+    from digest.summaries import substantial
+    assert substantial("テストの生成プロセスを育てる話です。" * 20)  # 360 characters, about a minute to read
+    assert not substantial("Subscribe to keep reading this story. " * 10)  # 380 characters
+
+
+def test_a_gzipped_response_is_decompressed(monkeypatch):
+    import gzip
+    import io
+    from digest import summaries
+
+    class Resp(io.BytesIO):
+        headers = {"Content-Type": "text/html"}
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    monkeypatch.setattr(summaries.urllib.request, "urlopen", lambda req, timeout: Resp(gzip.compress(b"<p>hello</p>")))
+    assert summaries.http_get("https://example.com/") == ("text/html", b"<p>hello</p>")

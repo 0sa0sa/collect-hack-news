@@ -119,11 +119,11 @@ def fetch_paper(url: str) -> tuple[Origin, str]:
 # --- announcement (an official post, release notes, press release) -------------
 
 def _page(kind: str, url: str) -> tuple[Origin, str]:
-    from digest.summaries import MIN_ARTICLE, article_text, http_get, reading_minutes
+    from digest.summaries import article_text, http_get, reading_minutes, substantial
 
     ctype, body = http_get(url)
     text = article_text(ctype, body, url)
-    if len(text) < MIN_ARTICLE:
+    if not substantial(text):
         raise ValueError("too little text")
     html = body.decode("utf-8", "replace") if "html" in ctype else ""
     title = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', html) or re.search(r"<title[^>]*>(.*?)</title>", html, re.S)

@@ -18,6 +18,7 @@ trusts the Summary it loads.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import io
 import json
@@ -49,7 +50,7 @@ MAX_ARTICLE = 40_000
 MAX_DISCUSSION = 12_000
 MAX_COMMENT = 1_500
 WORKERS = 3  # claude -p runs at once
-MIN_ARTICLE = 600  # less than this after extraction is a paywall, a login wall or an error page
+MIN_ARTICLE = 600  # less than this after extraction is a paywall, a login wall or an error page (see substantial)
 PDF_PAGES = 15
 SUMMARY_LEN = (250, 1100)  # the prompt asks for 400-700
 MAX_QUOTE = 40
@@ -193,7 +194,9 @@ def http_get(url: str, retries: int = 1) -> tuple[str, bytes]:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-                return resp.headers.get("Content-Type", ""), resp.read(20_000_000)
+                body = resp.read(20_000_000)
+                # some servers gzip whatever the request asked for
+                return resp.headers.get("Content-Type", ""), gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body
         except urllib.error.HTTPError as e:
             if e.code < 500 or attempt == retries:
                 raise
@@ -222,6 +225,12 @@ def article_text(ctype: str, body: bytes, url: str) -> str:
     import trafilatura
     return (trafilatura.extract(body.decode("utf-8", errors="replace"), url=url,
                                 include_comments=False, include_tables=True) or "").strip()
+
+
+def substantial(text: str) -> bool:
+    """Enough text to be the article itself. A CJK character carries about two ASCII characters' worth,
+    so a short Japanese post is not mistaken for a paywall teaser."""
+    return sum(1 if c.isascii() else 2 for c in text) >= MIN_ARTICLE
 
 
 def reading_minutes(text: str) -> int:
@@ -280,7 +289,7 @@ def fetch_source(item) -> Source:
             text = ""
     origin = origin_text = None
     found = origins.find(item.url, html)
-    if not found and html and len(text) >= MIN_ARTICLE:
+    if not found and html and substantial(text):
         try:
             found = origins.choose(item.title, item.url, text, html)
         except Exception as e:
@@ -292,7 +301,7 @@ def fetch_source(item) -> Source:
         except Exception as e:  # no origin is not a failure; the article alone still gets summarized
             log.warning("primary source %s: %s", found[1], e)
     # a video or paper page itself: its captions or PDF are the source, not the page text
-    if len(text) < MIN_ARTICLE or (origin and origins.find(item.url, "")):
+    if not substantial(text) or (origin and origins.find(item.url, "")):
         return Source(None, discussion, None, origin, origin_text)
     return Source(text[:MAX_ARTICLE], discussion, reading_minutes(text), origin, origin_text)
 
