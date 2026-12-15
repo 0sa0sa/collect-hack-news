@@ -1,0 +1,26 @@
+{
+ "id": "28df4d470a8f",
+ "url": "https://no-slop-ui.dev/",
+ "title": "Show HN: No Slop UI",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50865101",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:16:37Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "「No Slop UI」は、Claude Code や Codex などのコーディングエージェント（指示を受けてコードを書く AI）に、画面設計の注意点を教えるスキル（再利用できる指示書）です。作者は「担当者をリリースの隣に置く」「フィルターは残す」「スマホ版も見せる」といった同じ修正を何度も頼んでいたため、その小言を指示書にまとめたと説明しています。\n\n例に使われているのは、止まっているリリースとその担当者を探す画面です。1280×800 の表示では、カード型だと全体が見えるのは 3 件だけで、目的の 5 件目は見えません。表に変えると 8 件すべてが収まります。スマホでは行をタップしてレビューのメモを読みます。見た目の派手さよりも、利用者が知りたい答えがすぐ目に入ることを重視した考え方といえます。通信の失敗と空の一覧には別々のメッセージが必要だ、といった判断を次のエージェントにも引き継ぐ狙いがあります。\n\n新規の下書きにも既存の画面にも使え、npx（Node.js のパッケージを実行するコマンド）などで導入できます。サイトには別のスキル「Taste Skill」との比較もあります。なお、掲載例には作者自身の手直しが含まれ、1 回の生成結果をそのまま比べているのは、スキル名を伏せた比較のほうだと断っています。",
+ "points": [
+  "エージェントに繰り返し頼んでいた UI の修正を、再利用できるスキルにまとめたもの。",
+  "例では、3 件しか見えないカード表示を、8 件すべてが収まる表に変えている。",
+  "依頼文の例は、使える部分を残し、最小の変更で答えを見える位置に出すよう求めている。",
+  "PC とスマホの両方の画面サイズで、同じデータを使って見比べることを勧めている。",
+  "掲載例には作者の手直しが含まれ、スキルだけの成果とは限らない。"
+ ],
+ "why_you": "AI に画面を作らせるときの情報配置やスマホ対応の指示を具体的に示しており、「フロントエンド・UI」に直結します。手元のプロジェクトに導入して Claude Code や Codex から使うため、「開発者ツール・ローカル実行」にも関わります。",
+ "discussion": "厳しい意見が目立ちます。改善後の画面やサイト自体も「slop（AI が量産した粗雑なもの）」に見える、宣伝文も AI 的だという指摘が多く、同じ件数の重複表示や、疑問形の見出しの分かりにくさも具体的に挙げられました。数文の指示で足りるのではないか、類似スキルと何が違うのか、という疑問もあります。\n\n一方、改善後のほうが好みに近いと歓迎する声や、小規模な案件で低いコントラストや余白の不統一が直ったという報告もあります。要素を削るのは得意だが、結果が単純になりがちだという見方も出ましたが、これは競合製品の作者によるものです。\n\n代わりの方法としては、shadcn や IBM Carbon など既存のデザインシステムを使う、先にユーザーストーリー（利用者の目的を書いた短い文）を作らせる、自分の様式を文書にして参照させる、といった案が共有されました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='68' font-size='40' font-weight='bold' text-anchor='middle'>知りたい答えを画面の中に置く</text><text x='300' y='140' font-size='30' text-anchor='middle'>カード：見えるのは3件</text><rect x='60' y='165' width='480' height='275' fill='none' stroke='#5d6962' stroke-width='3'/><rect x='85' y='182' width='430' height='70' rx='8' fill='#e3eeda'/><text x='110' y='227' font-size='28'>1件目</text><rect x='85' y='267' width='430' height='70' rx='8' fill='#e3eeda'/><text x='110' y='312' font-size='28'>2件目</text><rect x='85' y='352' width='430' height='70' rx='8' fill='#e3eeda'/><text x='110' y='397' font-size='28'>3件目</text><rect x='85' y='465' width='430' height='70' rx='8' fill='#ffffff' stroke='#c4501a' stroke-width='3' stroke-dasharray='10 7'/><text x='300' y='510' font-size='28' fill='#c4501a' text-anchor='middle'>5件目：停止中（画面外）</text><path d='M562 320 H622' stroke='#2f6b12' stroke-width='8' fill='none'/><path d='M618 300 L644 320 L618 340 Z' fill='#2f6b12'/><text x='900' y='140' font-size='30' text-anchor='middle'>表：8件すべて見える</text><rect x='660' y='165' width='480' height='370' fill='none' stroke='#5d6962' stroke-width='3'/><g fill='#e3eeda'><rect x='680' y='181' width='440' height='34'/><rect x='680' y='222' width='440' height='34'/><rect x='680' y='263' width='440' height='34'/><rect x='680' y='304' width='440' height='34'/><rect x='680' y='401' width='440' height='34'/><rect x='680' y='442' width='440' height='34'/><rect x='680' y='483' width='440' height='34'/></g><rect x='680' y='345' width='440' height='49' fill='#2f6b12'/><text x='900' y='380' font-size='28' fill='#ffffff' text-anchor='middle'>5件目：停止中と担当者</text><text x='600' y='615' font-size='30' fill='#5d6962' text-anchor='middle'>スマホ：行をタップして詳細</text></g></svg>",
+ "diagram_caption": "カードを表に変え、止まっている5件目を見える位置に出す例",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

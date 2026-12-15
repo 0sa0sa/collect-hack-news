@@ -1,0 +1,26 @@
+{
+ "id": "7d2d4266475d",
+ "url": "https://github.com/tuct/alpstuga-esphome",
+ "title": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50868134",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:19:17Z",
+ "status": "ok",
+ "reading_minutes": 20,
+ "summary": "IKEA の空気質モニター「ALPSTUGA」は、作者の個体では温度が基準の温度計より約 1.7 °C 高く、IKEA 側に補正手段がない。CO₂ が数百 ppm 高く出るという所有者もいる。このプロジェクトは、小型マイコン基板 XIAO ESP32-C3 をケース内に追加し、本体のマイコンとセンサー SEN63C をつなぐ I²C バス（部品同士が 2 本の信号線で通信する仕組み）に割り込ませて、この問題を直す。\n\nIKEA のファームウェアは書き換えない。追加基板は普段、約 10 秒ごとの通信を聞き取って測定値を Wi-Fi で Home Assistant（家庭内機器をまとめて管理するソフト）へ送る。バスが静かになると、センサーが持つ 5 つの温度補正枠のうち、IKEA が使っていない枠に補正値を書く。補正はセンサー内部で効くため、本体の画面にも Matter（スマートホーム機器の共通規格）にも反映される。電源断などで設定が消えるので、基板は常時つないだままにする。\n\nCO₂ は、換気して屋外並みにした空気を基準に校正できる。より高精度な SEN66 への交換にも対応し、読み出し命令の違いは追加基板が代わりに応答して埋める。ただし基板自体の発熱で温度はさらに上がり、作例の補正値は −5 °C になった。開封すると保証は無効になる。",
+ "points": [
+  "IKEA のファームウェアを残したまま、センサーの通信線に基板を足して誤差を直す。",
+  "補正値はセンサー内の空き枠に書くため、本体画面・Matter・Home Assistant のすべてに効く。",
+  "CO₂ は専用の基準器がなくても、十分に換気した外気並みの空気で校正できる。",
+  "SEN66 に替えると、追加基板が IKEA 側の読み出しに代理で応答し、画面表示も保たれる。",
+  "追加基板の発熱も誤差になるため、ケースを閉じた状態で補正値を確かめる必要がある。"
+ ],
+ "why_you": "メーカーが調整手段を用意していない機器を、ESPHome（設定ファイルからマイコン用ファームウェアを作るツール）で手元から補正し、測定値を Home Assistant に取り込む事例です。通信の記録を解析するスクリプトも公開されており、ローカルで動かす道具づくりの参考になります。",
+ "discussion": "工夫を評価する声がある一方、改造せず別の製品を選ぶという意見も目立つ。精度が高いとされる他社製モニターを買って満足している人や、価格は約 2 倍でも自由にプログラムできるキットを勧める人がいた。\n\nCO₂ の精度には実測に基づく不満が出ている。屋外で別の測定器と並べたところ 200〜800 ppm 高く、リセットして 7 日置いても約 150〜500 ppm 高かったという。ただし、この投稿者は不良品だった可能性も認めている。\n\n設計については、基板ごと交換する案や、Thread（省電力の無線通信規格）と Wi-Fi の中継役を作る方が簡単ではないかという疑問が出た。説明文が AI の書いた文章のようで読みにくいという批判もある。その後、作者とみられる投稿が、CO₂ 校正と SEN66 への対応を追加したと報告している。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='80' font-size='40' font-weight='bold'>通信線に相乗りして誤差を直す</text><rect x='50' y='150' width='320' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='210' font-size='30' font-weight='bold'>IKEAのMCU</text><text x='210' y='256' font-size='28' fill='#5d6962'>画面・Matter担当</text><rect x='830' y='150' width='320' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='210' font-size='30' font-weight='bold'>センサー SEN63C</text><text x='990' y='256' font-size='28' fill='#2f6b12'>内部で値を補正</text><line x1='370' y1='220' x2='830' y2='220' stroke='#17211b' stroke-width='6'/><text x='600' y='198' font-size='28'>I²Cバス</text><line x1='530' y1='223' x2='530' y2='378' stroke='#5d6962' stroke-width='4'/><polygon points='530,396 519,374 541,374' fill='#5d6962'/><text x='512' y='335' font-size='28' fill='#5d6962' text-anchor='end'>通信を聞く</text><line x1='630' y1='400' x2='630' y2='245' stroke='#c4501a' stroke-width='4'/><polygon points='630,226 619,248 641,248' fill='#c4501a'/><text x='648' y='335' font-size='28' fill='#c4501a' text-anchor='start'>補正を書く</text><rect x='400' y='400' width='360' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='580' y='460' font-size='30' font-weight='bold'>XIAO ESP32-C3</text><text x='580' y='506' font-size='28' fill='#5d6962'>後付けの小型基板</text><line x1='780' y1='470' x2='860' y2='470' stroke='#5d6962' stroke-width='4'/><polygon points='764,470 786,459 786,481' fill='#5d6962'/><polygon points='876,470 854,459 854,481' fill='#5d6962'/><text x='820' y='448' font-size='28' fill='#5d6962'>Wi-Fi</text><rect x='880' y='400' width='280' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='1020' y='460' font-size='28' font-weight='bold'>Home Assistant</text><text x='1020' y='506' font-size='28' fill='#5d6962'>設定と値の確認</text><text x='600' y='620' font-size='32' font-weight='bold' fill='#2f6b12'>どの表示先にも補正後の値が届く</text></g></svg>",
+ "diagram_caption": "追加基板が通信を聞き、センサーに補正値を書き込む仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

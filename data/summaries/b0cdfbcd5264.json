@@ -1,0 +1,26 @@
+{
+ "id": "b0cdfbcd5264",
+ "url": "https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/",
+ "title": "The CertiRocq Verified Compiler",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50805616",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:18:12Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "CertiRocqは、Rocq（プログラムを書き、その正しさを機械で検査できる証明支援系）のプログラムをC言語に変換するコンパイラです。2014年に始まったこのプロジェクトで、元のプログラムとCコードが同じ結果を返すという証明が、初めて全工程でつながりました。通常はRocqのプログラムをOCamlなどに変換（抽出）して動かしますが、変換器もOCamlコンパイラも未検証なので、そこにバグがあれば証明と違う動作になり得ます。CertiRocqはこの隙間を埋めるものです。検証済みCコンパイラCompCertの定理とつなぎ、アセンブリまで保証する第二の定理もあります。\n\n保証には条件があります。ガベージコレクタ（GC、不要なメモリを自動回収する仕組み）などの実行時部品は仕様どおりに動くと仮定しており、メモリ不足による中断も例外です。Cコードをファイルに書き出す処理なども未検証です。速度は予備的な測定で、clangを使うとOCaml（flambda最適化）の0.82〜1.28倍の実行時間でした。\n\n証明の完成にはAIエージェントが使われました。AIが書いた8つの最適化のうち3つは、証明の過程で誤りが見つかり、修正後に証明されています。著者は、証明を書くことはもう難所ではなく、何を証明すべきかを決める仕事が残ると述べています。",
+ "points": [
+  "RocqからCまでの全工程について、計算結果が変わらないことの機械検査済み証明が完成した。",
+  "CompCertの定理と合成し、一階のデータを扱う関数ではアセンブリまで保証が届く。",
+  "GCなど実行時部品の正しさは仮定で、GC自体の証明とはまだ接続されていない。",
+  "AIが書いた最適化8つのうち3つの誤りが証明の過程で判明し、修正後に全て証明された。",
+  "clang利用時の実行時間はOCaml（flambda）の0.82〜1.28倍で、勝敗は題材による。"
+ ],
+ "why_you": "「証明したプログラム」と「実際に動くコード」の間の隙間を、コンパイラ自体の証明で埋める、形式検証の中心的な話題です。AIが書いたコードの誤りを証明が見つけた実例としても参考になります。",
+ "discussion": "渡されたコメントは3件と少なく、全体としては好意的です。あるコメントは、検証済みのコード基盤を広げて他のあらゆるものの共通の土台にするなら、こうした取り組みこそ進むべき方向だと評価しています。成果を誇らしく思うという声もありました。\n\n一方で、実用面の課題を挙げるコメントもあります。MetaRocq（Rocq自体をRocqで形式化したもの）のバージョン固定が原因で、導入手順どおりには動かず、OPAM（OCaml系のパッケージ管理ツール）にあるパッケージではビルドできないという報告です。さらに、依存するCompCertのライセンスが非商用利用に限られるため、公開のオープンソースを含む多くの場面で使いにくいとの懸念も示されています。技術的な意義への反論は見られず、論点は導入のしやすさとライセンスに集まっています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">証明は実行コードまで届くか</text><text x=\"60\" y=\"145\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">通常の経路：変換は未検証</text><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"><rect x=\"60\" y=\"170\" width=\"250\" height=\"90\" rx=\"10\"/><rect x=\"475\" y=\"170\" width=\"250\" height=\"90\" rx=\"10\"/><rect x=\"890\" y=\"170\" width=\"250\" height=\"90\" rx=\"10\"/></g><g font-size=\"30\" text-anchor=\"middle\"><text x=\"185\" y=\"226\">Rocq</text><text x=\"600\" y=\"226\">OCaml</text><text x=\"1015\" y=\"226\">機械語</text></g><g stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"10 8\"><line x1=\"320\" y1=\"215\" x2=\"448\" y2=\"215\"/><line x1=\"735\" y1=\"215\" x2=\"863\" y2=\"215\"/></g><g fill=\"#c4501a\"><polygon points=\"446,204 466,215 446,226\"/><polygon points=\"861,204 881,215 861,226\"/></g><g font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\"><text x=\"392\" y=\"195\">抽出</text><text x=\"807\" y=\"195\">変換</text></g><text x=\"60\" y=\"345\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">CertiRocqの経路：変換を証明済み</text><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"60\" y=\"375\" width=\"250\" height=\"90\" rx=\"10\"/><rect x=\"475\" y=\"375\" width=\"250\" height=\"90\" rx=\"10\"/><rect x=\"890\" y=\"375\" width=\"250\" height=\"90\" rx=\"10\"/></g><g font-size=\"30\" text-anchor=\"middle\"><text x=\"185\" y=\"431\">Rocq</text><text x=\"600\" y=\"431\">Cコード</text><text x=\"1015\" y=\"431\">アセンブリ</text></g><g stroke=\"#2f6b12\" stroke-width=\"5\"><line x1=\"320\" y1=\"420\" x2=\"448\" y2=\"420\"/><line x1=\"735\" y1=\"420\" x2=\"863\" y2=\"420\"/></g><g fill=\"#2f6b12\"><polygon points=\"446,408 466,420 446,432\"/><polygon points=\"861,408 881,420 861,432\"/></g><g font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\"><text x=\"392\" y=\"400\">CertiRocq</text><text x=\"807\" y=\"400\">CompCert</text></g><rect x=\"60\" y=\"525\" width=\"1080\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"90\" y=\"586\" font-size=\"28\" fill=\"#5d6962\">残る前提</text><text x=\"260\" y=\"586\" font-size=\"28\">GCなど実行時部品が仕様どおりに動くこと</text></g></svg>",
+ "diagram_caption": "未検証の通常経路と、証明がつながるCertiRocqの経路の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

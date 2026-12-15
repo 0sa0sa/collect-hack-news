@@ -1,0 +1,26 @@
+{
+ "id": "eeba3e0acd50",
+ "url": "https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/",
+ "title": "Teaching distributed SQLite to agree on what time it is",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50825662",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:18:07Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "rqlite は、SQLite と Raft（複数台のサーバーで同じ記録順に合意する仕組み）を土台にした軽量な分散データベースである。受け取った SQL 文をそのまま記録し、各ノード（クラスタを構成するサーバー）が自分の SQLite で実行する方式のため、「現在時刻」を含む文ではノードごとに違う値が入りうる。従来は受信ノードが SQL を解析し、時刻関数を具体的な値に書き換えていた。しかし、解析できない構文が残り、列の既定値に CURRENT_TIMESTAMP を使う表にも対応できなかった。\n\nv10.9.0 では SQL の書き換えをやめ、SQLite が見る時計のほうを制御する。使うのは VFS（SQLite と OS の間をつなぐ抽象化層）で、時刻を返す 2 つの関数だけを差し替え、残りは標準の VFS に任せる。受信ノードは時刻を SQL と一緒に Raft ログへ記録し、各ノードは実行中だけその時刻に時計を固定する。再起動後にログを再実行するときも同じで、既定値やトリガー（更新時に自動で動く処理）、パラメータで渡された now も同じ時刻になる。\n\nただし限界も残る。タイムゾーンが異なるノードでの localtime 指定、時計を直接読む拡張機能、ノード間の時計のずれは解決されない。次の課題は random() などの乱数で、追記によれば、その対処は続編で説明されている。",
+ "points": [
+  "SQL 文を複製する方式では、現在時刻を含む文の結果がノードごとにずれうる",
+  "従来の SQL 書き換えは構文の網羅が難しく、列の既定値の現在時刻に対応できなかった",
+  "v10.9.0 は受信時の時刻を SQL と一緒に Raft ログへ記録する",
+  "各ノードは VFS の時刻関数を差し替え、書き込みの実行中だけ時計を記録時刻に固定する",
+  "localtime、時計を直接読む拡張機能、ノード間の時計のずれは課題として残る"
+ ],
+ "why_you": "複数のサーバーでデータを一致させる方法は、インフラ・クラウドの可用性設計の基本となるテーマです。処理内容を書き換えず、実行環境の側をそろえるという発想は、ほかの分散システムを考えるときの参考にもなります。",
+ "discussion": "渡されたコメントは 5 件と少なく、評価は分かれている。\n\n懐疑的な側では、分散 SQLite は製品をだめにするという強い批判があり、microk8s や LXD の関連ページへのリンクと、k3s が高可用構成で複製 SQLite の利用をやめたという主張が添えられている。分散システムで時刻を合わせようとすること自体、設計の誤りではないかと問うコメントもある。\n\n一方、自作の分散データベースにも似た対処が必要だと気づいた、と感謝する声もある。\n\n技術的な質問は 2 つ出ている。1 つは、ネットワーク分断などで時計がずれたとき、別々のノードが受けたメッセージの順序が食い違わないかというもの。もう 1 つは、localtime の問題に対し、書き込み接続のタイムゾーンも固定できないかというものだ。渡された範囲には、これらへの回答は見当たらない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"72\" font-size=\"40\" font-weight=\"bold\">時刻も一緒に記録し、時計を固定する</text><rect x=\"50\" y=\"140\" width=\"420\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"260\" y=\"200\" font-size=\"30\" font-weight=\"bold\">受信ノード</text><text x=\"260\" y=\"248\" font-size=\"28\">現在時刻を確認</text><rect x=\"650\" y=\"140\" width=\"500\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"900\" y=\"200\" font-size=\"30\" font-weight=\"bold\">Raft ログ</text><text x=\"900\" y=\"248\" font-size=\"28\" fill=\"#2f6b12\">SQL 文 ＋ 記録時刻</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M470 210 H642\" marker-end=\"url(#a)\"/><path d=\"M900 280 V335\"/><path d=\"M220 335 H980\"/><path d=\"M220 333 V382\" marker-end=\"url(#a)\"/><path d=\"M600 335 V382\" marker-end=\"url(#a)\"/><path d=\"M980 333 V382\" marker-end=\"url(#a)\"/></g><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"><rect x=\"50\" y=\"390\" width=\"340\" height=\"170\" rx=\"12\"/><rect x=\"430\" y=\"390\" width=\"340\" height=\"170\" rx=\"12\"/><rect x=\"810\" y=\"390\" width=\"340\" height=\"170\" rx=\"12\"/></g><g font-size=\"30\" font-weight=\"bold\"><text x=\"220\" y=\"438\">ノード 1</text><text x=\"600\" y=\"438\">ノード 2</text><text x=\"980\" y=\"438\">ノード 3</text></g><g font-size=\"28\"><text x=\"220\" y=\"486\">時計を記録時刻に</text><text x=\"600\" y=\"486\">時計を記録時刻に</text><text x=\"980\" y=\"486\">時計を記録時刻に</text><text x=\"220\" y=\"532\">SQLite で実行</text><text x=\"600\" y=\"532\">SQLite で実行</text><text x=\"980\" y=\"532\">SQLite で実行</text></g><text x=\"600\" y=\"628\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">どのノードでも同じ時刻になる</text></g></svg>",
+ "diagram_caption": "記録した時刻に各ノードの時計を固定する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

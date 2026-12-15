@@ -1,0 +1,26 @@
+{
+ "id": "a5f6d46e5a51",
+ "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+ "title": "Tracing PostgreSQL Production Builds with eBPF and Dwarf",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50874099",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:18:47Z",
+ "status": "ok",
+ "reading_minutes": 48,
+ "summary": "PostgreSQL のロックの動きをリアルタイムで追うツール群 pg-lock-tracer の作者が、配布版のような本番ビルドを追跡する方法を解説した記事です。土台は eBPF（Linux カーネル内で検証済みの小さなプログラムを安全に動かす仕組み）と、その実行のきっかけになる uprobe（実行中プログラムの命令に目印を埋め、通過時に処理を呼ぶ機能）です。従来はデバッグ用ビルドが必要でしたが、0.8.1 から本番ビルドにも実験的に対応しました。\n\n本番ビルドが難しい理由は主に 2 つあります。まず、容量削減のために関数名の表が取り除かれ、ファイル内だけで使う static 関数を名前で探せません。次に、コンパイラの最適化で関数の形が変わります。呼び出し元に中身を埋め込むインライン化では、元の関数に目印を置いても埋め込まれた側は素通りします。Ubuntu 版はさらに LTO（リンク時にプログラム全体を最適化する手法）を使うため、ファイルをまたぐ埋め込みや関数名の変更も起きます。引数の置き場所も埋め込み先ごとに変わります。\n\nそこで使うのが DWARF（デバッガが機械語とソースコードを対応づけるための情報）です。埋め込まれたコピーの位置や引数の場所を調べられ、問題の大半に対処できるとしています。ただし、同一コードの関数が統合される問題は一部しか解決せず、スタックトレースが途切れる問題は残ります。なお、渡された本文は DWARF の構造を説明する途中で切れており、具体的な探索手順の詳細は確認できません。",
+ "points": [
+  "pg-lock-tracer は 0.8.1 から、DWARF を使う本番ビルドの追跡に実験的に対応した",
+  "Debian 版の postgres では関数 18,427 個のうち static の 8,317 個を名前で探せない",
+  "GrantLock はソース上 7 か所で呼ばれるが、Debian 版で通常の呼び出しとして残るのは 2 か所だけ",
+  "LTO を使う Ubuntu 版では、table_close を直接呼び出すコードが本体から消えている",
+  "手法は PostgreSQL 専用ではなく、DWARF 情報付きでコンパイルしたプログラム全般に使える"
+ ],
+ "why_you": "「インフラ・クラウド」に関心があれば、配布パッケージの PostgreSQL をデバッグ用に作り直さず、ロックの動きを調べる手がかりになります。Debian と Ubuntu のビルド設定の違いが観測結果を左右する点も、運用時の参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#2f6b12\"/></marker><marker id=\"c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\" font-size=\"28\"><text x=\"600\" y=\"72\" font-size=\"40\" font-weight=\"bold\">関数名だけでは呼び出しを見逃す</text><g fill=\"#5d6962\"><text x=\"200\" y=\"150\">ソースコード</text><text x=\"600\" y=\"150\">本番ビルド</text><text x=\"1000\" y=\"150\">uprobe の探し方</text></g><rect x=\"40\" y=\"275\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"200\" y=\"335\" font-weight=\"bold\">GrantLock</text><text x=\"200\" y=\"381\">呼び出し 7 か所</text><rect x=\"440\" y=\"180\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"240\" font-weight=\"bold\">埋め込み済み</text><text x=\"600\" y=\"286\">5 か所</text><rect x=\"440\" y=\"380\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"440\" font-weight=\"bold\">通常の呼び出し</text><text x=\"600\" y=\"486\">2 か所</text><rect x=\"840\" y=\"180\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"240\" font-weight=\"bold\" fill=\"#2f6b12\">DWARF で探す</text><text x=\"1000\" y=\"286\">両方をたどれる</text><rect x=\"840\" y=\"380\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"440\" font-weight=\"bold\" fill=\"#c4501a\">関数名で探す</text><text x=\"1000\" y=\"486\">2 か所だけ捕捉</text><g fill=\"none\" stroke-width=\"4\"><path d=\"M364 325L434 260\" stroke=\"#5d6962\" marker-end=\"url(#a)\"/><path d=\"M364 365L434 440\" stroke=\"#5d6962\" marker-end=\"url(#a)\"/><path d=\"M836 245L766 245\" stroke=\"#2f6b12\" marker-end=\"url(#b)\"/><path d=\"M836 295L766 405\" stroke=\"#2f6b12\" marker-end=\"url(#b)\"/><path d=\"M836 465L766 465\" stroke=\"#c4501a\" marker-end=\"url(#c)\"/></g><text x=\"600\" y=\"605\" fill=\"#5d6962\">例: Debian 版 PostgreSQL 17</text></g></svg>",
+ "diagram_caption": "埋め込まれた関数は DWARF を使うと位置をたどれる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

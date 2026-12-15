@@ -1,0 +1,26 @@
+{
+ "id": "ea86a47b9314",
+ "url": "https://cryptography-letter.ai/",
+ "title": "A Statement from Cryptography Researchers",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/qtl2h5/statement_from_cryptography",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:17:11Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "暗号研究者らが、AI企業のAnthropicとOpenAIに対し、最先端モデルを暗号の安全性研究に使えるようにしてほしいと求める共同声明を出した。声明によると、両社はAIの進歩によって、デジタル基盤を守る暗号の一部に弱点が見つかったと説明している。そのうえで、広く使われる暗号の安全性を自社モデルで調べることに新たな制限を設けると発表した。どの暗号にどの程度の弱点があるのかは、声明の本文からは分からない。\n\n研究者側は、攻撃者による悪用を防ぐ必要性は認めている。一方で、脆弱性（攻撃に使われうる弱点）を探す作業は、安全な暗号を設計するうえでも、それに依存するシステムを守るうえでも欠かせないと主張する。攻撃者は別のモデルで同じ弱点を探せるため、防御側の手を縛る制限はかえって攻撃側を有利にしかねない、という論理だ。\n\n求めているのは制限の全廃ではなく、悪用防止策の範囲を狭く絞ったうえで、暗号の研究コミュニティに利用を認めることである。声明は、現在のインターネットを守る暗号も、政府が移行を急ぐよう勧める耐量子暗号（量子コンピューターでも破られにくいよう設計された暗号）も、このコミュニティが開発してきたと述べ、両社に協力を呼びかけた。署名欄には大学教員、企業の研究者、学生や博士研究員が並び、チューリング賞（計算機科学の代表的な賞）の受賞者も含まれる。",
+ "points": [
+  "暗号研究者らが、AnthropicとOpenAIに最先端モデルの利用を認めるよう求める声明を公表した。",
+  "両社はAIで一部の暗号の弱点が判明したとし、暗号の安全性を調べる用途に新たな制限を設けたとされる。",
+  "研究者側は、攻撃者は他のモデルを使えるため、制限は防御側だけを不利にしかねないと主張する。",
+  "要求は無制限の開放ではなく、範囲を絞った悪用防止策のもとでの研究者への提供である。",
+  "弱点が見つかった暗号の種類や深刻さは、声明には書かれていない。"
+ ],
+ "why_you": "通信やシステムを守る暗号の弱点を、誰がどのAIで調べられるのかという問題で、セキュリティ・ネットワークの土台に直結する。攻撃に使える技術を防御側にどう開放するかを考える材料にもなる。",
+ "discussion": "渡されたコメントは3件と少なく、全体の傾向とまでは言えないが、**情報公開の不足**と**情報機関の関与への疑い**が目立つ。\n\nあるコメントは、研究者への利用提供に加え、まず影響を受ける暗号方式の一覧と深刻度を示すべきだと主張する。まだ実際に悪用できる段階でないなら、攻撃手法と証明をすべて公開し、すぐ対策を取れるようにするのが最も責任ある対応ではないか、という意見だ。不安だけをあおる状態への不満もにじむ。\n\n同じコメントと別のコメントは、米国などの情報機関が成果を先に得ようとしている可能性に触れている。ただし、いずれも投稿者の推測で、根拠は示されていない。中国の研究所の動きが見えないことを気にする声もあった。残る1件は、署名者に著名な人物が多いことを紹介している。声明に正面から反対する意見は、渡された範囲には見当たらない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='75' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>AIで暗号の弱点を探せるのは誰か</text><rect x='50' y='120' width='530' height='500' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='315' y='175' font-size='32' font-weight='bold' fill='#c4501a' text-anchor='middle'>現在の制限（声明の見方）</text><rect x='90' y='210' width='450' height='110' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='315' y='255' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>防御側の研究者</text><text x='315' y='298' font-size='28' fill='#5d6962' text-anchor='middle'>弱点探しが妨げられる</text><rect x='90' y='350' width='450' height='110' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='315' y='395' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>攻撃者</text><text x='315' y='438' font-size='28' fill='#5d6962' text-anchor='middle'>他のモデルで探せる</text><path d='M315 475 V515 M303 503 L315 517 L327 503' fill='none' stroke='#c4501a' stroke-width='4'/><text x='315' y='575' font-size='32' font-weight='bold' fill='#c4501a' text-anchor='middle'>攻撃側が有利になりうる</text><rect x='620' y='120' width='530' height='500' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='885' y='175' font-size='32' font-weight='bold' fill='#2f6b12' text-anchor='middle'>声明が求める形</text><rect x='660' y='210' width='450' height='110' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='2'/><text x='885' y='255' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>防御側の研究者</text><text x='885' y='298' font-size='28' fill='#5d6962' text-anchor='middle'>最先端モデルを使える</text><rect x='660' y='350' width='450' height='110' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='2'/><text x='885' y='395' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>悪用の防止策</text><text x='885' y='438' font-size='28' fill='#5d6962' text-anchor='middle'>範囲を狭く絞って残す</text><path d='M885 475 V515 M873 503 L885 517 L897 503' fill='none' stroke='#2f6b12' stroke-width='4'/><text x='885' y='575' font-size='32' font-weight='bold' fill='#2f6b12' text-anchor='middle'>悪用される前に直せる</text></svg>",
+ "diagram_caption": "声明が指摘する現在の制限の問題と、求める形の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

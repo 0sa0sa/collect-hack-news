@@ -1,0 +1,26 @@
+{
+ "id": "c785a365ff16",
+ "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+ "title": "Ace Music V1 Flash: Local open weight text to song",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50874344",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:18:46Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "ACE Music v1 Flash は、文章の説明と任意の歌詞から歌入りの曲を丸ごと作る、手元の PC 向けの音楽生成モデルである。重み（学習済みのパラメータ）が公開されており、最長 10 分の 48kHz ステレオ音源を、30 言語の歌唱またはインストで出力できる。Apple silicon や NVIDIA、AMD のほか CPU でも動き、GPU メモリは 8GB からとされる。RTX 5090 では約 4.4 秒で音が出始め、生成の途中から聴ける。\n\n技術の核は looped transformer（同じ層を繰り返し通す構造）だ。Qwen3.5 2B の 24 層のうち中央の 8 層を標準で 2 回通し、32 層分として使う。重みとメモリを小さく保ったまま、より深いモデルに近い働きを狙う。この言語モデルが曲の計画と、必要なら ABC 記譜法（文字で書く楽譜）の譜面、続いて毎秒 25 個の音楽トークン（音を表す細かい単位）を書き、DiT（拡散モデルの一種）とデコーダーが音声に変換する。\n\n開発側は、WildSongBench の総合指標が 83.28 で、比較した公開モデルの中で最高だとしている。ただし開発元自身による測定で、非公開の Mureka 9（83.94）には届いていない。コードは Apache 2.0 だが、重みには独自のコミュニティライセンスが適用される。",
+ "points": [
+  "説明文と任意の歌詞から、最長 10 分の曲を手元の PC で生成できる",
+  "中央の 8 層を 2 回通す構造で、24 層のモデルを 32 層分として使う",
+  "RTX 5090 では約 4.4 秒で音が出始め、3 分 40 秒の曲が 55 秒で完成するという",
+  "総合指標は比較した公開モデルで最高とするが、開発元自身の測定である",
+  "コードは Apache 2.0、重みは独自のコミュニティライセンスで条件が異なる"
+ ],
+ "why_you": "小さな言語モデルの層を繰り返し使って性能を引き出す設計と、言語モデルと拡散モデルをつなぐ生成の流れは、ML のモデル設計や手元での推論の実例になる。画像ではなく音楽の話なので、コンピュータビジョンとの直接の関わりは薄い。",
+ "discussion": "否定的な反応が目立つ。**人の関与を減らすだけの音楽生成に価値はない**、人が作った曲はすでに聴ききれないほどある、といった批判が多く、出力が空虚に感じるという試用者の声もある。一方で、鼻歌や説明から曲ができる技術を素直に評価する意見や、コード生成の AI に比べて音楽だけ反発が強いのはなぜかという問いも出ている。\n\n実用面では、動画の仮の音楽や楽器の練習に使いたいという声がある。ただし、長さや構成の指示にどこまで従うかを気にするコメントもある。ほかに、楽器ごとに分かれた音源（ステム）や、きれいにつながるループ、音声から MIDI への変換など、**音楽家が制作の途中で使える道具**を求める意見が複数あった。完成した曲全体で学習しているため楽器を個別に扱いにくいのだろう、と分析するコメントも見られる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"68\" font-size=\"40\" font-weight=\"bold\">同じ層を2回通して曲を書く</text><rect x=\"290\" y=\"105\" width=\"870\" height=\"295\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"725\" y=\"155\" font-weight=\"bold\" fill=\"#2f6b12\">言語モデル：24層を32層分に</text><rect x=\"40\" y=\"185\" width=\"190\" height=\"105\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"135\" y=\"228\">説明文</text><text x=\"135\" y=\"268\">と歌詞</text><rect x=\"330\" y=\"185\" width=\"210\" height=\"105\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"435\" y=\"248\">前段 8層</text><rect x=\"620\" y=\"185\" width=\"210\" height=\"105\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"5\"/><text x=\"725\" y=\"248\">中段 8層</text><rect x=\"910\" y=\"185\" width=\"210\" height=\"105\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1015\" y=\"248\">後段 8層</text><g fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\"><path d=\"M232 238H326\" marker-end=\"url(#a)\"/><path d=\"M542 238H615\" marker-end=\"url(#a)\"/><path d=\"M833 238H906\" marker-end=\"url(#a)\"/><path d=\"M1015 402V466\" marker-end=\"url(#a)\"/><path d=\"M858 530H775\" marker-end=\"url(#a)\"/><path d=\"M468 530H385\" marker-end=\"url(#a)\"/></g><path d=\"M785 293V335H665V297\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#b)\"/><text x=\"725\" y=\"376\" font-weight=\"bold\" fill=\"#c4501a\">2回通す</text><rect x=\"860\" y=\"470\" width=\"300\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1010\" y=\"520\">音楽トークン</text><text x=\"1010\" y=\"562\" fill=\"#5d6962\">毎秒25個</text><rect x=\"470\" y=\"470\" width=\"300\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"620\" y=\"520\">DiTとデコーダー</text><text x=\"620\" y=\"562\" fill=\"#5d6962\">音声に変換</text><rect x=\"40\" y=\"470\" width=\"340\" height=\"120\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"520\" font-weight=\"bold\">曲を順次再生</text><text x=\"210\" y=\"562\" fill=\"#5d6962\">生成中から聴ける</text></g></svg>",
+ "diagram_caption": "中段の8層を2回通し、生成しながら音声に変換する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

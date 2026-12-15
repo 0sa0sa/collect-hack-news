@@ -1,0 +1,26 @@
+{
+ "id": "6829d38240c0",
+ "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+ "title": "Critical security update in Home Assistant 2026.12.2",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50867211",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:17:34Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "家庭の照明や家電などをまとめて操作するソフト「Home Assistant」が、重大な脆弱性（攻撃に悪用されうる欠陥）を修正した2026.12.2を公開し、すぐに更新するよう利用者に呼びかけた。欠陥があったのは本体のコードではなく、JSON（データをやり取りするための文字形式）の処理に使っているPythonライブラリ「orjson」である。セキュリティ企業のTrail of Bitsが2026年12月10日に公表した。信頼できないデータをJSONに変換すると任意のコードを実行されるおそれがあり、信頼できないJSONを読み込むと、アプリが受け取る内容を変えられるおそれがある。開発側は、Home Assistantで悪用された形跡はないとしている。\n\n修正版ではorjsonを、Trail of Bitsが修正を加えた派生版「meteorjson」に置き換えた。同じ対応は、本体を管理するSupervisorのほか、関連プロジェクトのMusic AssistantとESPHomeでも済んでおり、使っている人はそれぞれ更新が必要になる。\n\n予防策として、運営に関わるNabu Casaは、2026.12.1以前の環境で、外出先から接続するサービス「Home Assistant Link」（旧Home Assistant Cloud）の遠隔アクセスを停止した。2026.12.2に更新すれば元どおり使える。自宅を離れている人は、アカウントページから一時的に再有効化できるが、その場合は直ちに更新を始めるよう求めている。",
+ "points": [
+  "Home Assistant 2026.12.2は重大な脆弱性の修正版で、早急な更新が呼びかけられている。",
+  "原因は本体ではなく、JSON処理に使うPythonライブラリorjsonの脆弱性である。",
+  "任意のコード実行や、アプリが読み取る内容の改変につながるおそれがある。",
+  "対策として、orjsonを修正済みの派生版meteorjsonに置き換えた。",
+  "2026.12.1以前ではLink経由の遠隔アクセスが予防的に止められ、更新すると復旧する。"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関わる話題で、依存ライブラリの欠陥が家庭内の機器を操作するソフトにまで及んだ例です。修正版の配布と並行して遠隔アクセスを止めるという、被害を防ぐ初動の進め方も参考になります。",
+ "discussion": "更新のしやすさは評価が分かれた。ボタン一つでバックアップから更新まで済み、問題が起きたことはないという声がある一方、2026.9から上げたら機器名がすべて消えたという報告もある。\n\n安全面では、VPNの一種であるWireGuard経由でしか接続していないのでおおむね守られていたと思う、外部に直接公開しない構成がよい、といった意見が出た。詳しくない利用者が十分に確認せずプラグインを入れたり、AIに構築を任せたりすることで、家庭内ネットワークへの侵入口になりかねないと心配する声もある。\n\n多くのプロジェクトに影響する依存ライブラリの問題なのに、Home Assistantの欠陥のように書かれているのはなぜか、という疑問も出た。ほかに、プラグインの設計や互換性を壊す変更、要望の通りにくさなど、製品や運営への不満も目立つ。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='75' font-size='40' font-weight='bold'>JSON処理の部品を交換して修正</text><rect x='50' y='140' width='320' height='170' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='213' font-size='30' font-weight='bold'>2026.12.1</text><text x='210' y='260' font-size='30'>以前</text><rect x='440' y='140' width='320' height='170' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='600' y='213' font-size='34' font-weight='bold' fill='#c4501a'>orjson</text><text x='600' y='260' font-size='28'>脆弱性あり</text><rect x='830' y='140' width='320' height='170' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='990' y='200' font-size='28'>コード実行や</text><text x='990' y='240' font-size='28'>内容改変の恐れ</text><text x='990' y='284' font-size='28' fill='#c4501a'>遠隔接続は停止</text><rect x='50' y='440' width='320' height='170' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='513' font-size='30' font-weight='bold'>2026.12.2</text><text x='210' y='560' font-size='30'>修正版</text><rect x='440' y='440' width='320' height='170' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='600' y='513' font-size='34' font-weight='bold' fill='#2f6b12'>meteorjson</text><text x='600' y='560' font-size='28'>修正済みの派生版</text><rect x='830' y='440' width='320' height='170' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='513' font-size='28'>脆弱性を修正</text><text x='990' y='560' font-size='28' fill='#2f6b12'>遠隔接続も復旧</text><text x='290' y='387' font-size='30' font-weight='bold' fill='#2f6b12'>更新</text><text x='680' y='387' font-size='30' font-weight='bold' fill='#2f6b12'>交換</text></g><g stroke='#5d6962' stroke-width='5' fill='none'><path d='M380 225 H416'/><path d='M770 225 H806'/><path d='M380 525 H416'/><path d='M770 525 H806'/></g><g fill='#5d6962'><path d='M414 213 L432 225 L414 237 Z'/><path d='M804 213 L822 225 L804 237 Z'/><path d='M414 513 L432 525 L414 537 Z'/><path d='M804 513 L822 525 L804 537 Z'/></g><g stroke='#2f6b12' stroke-width='6' fill='none'><path d='M210 325 V408'/><path d='M600 325 V408'/></g><g fill='#2f6b12'><path d='M196 406 L224 406 L210 428 Z'/><path d='M586 406 L614 406 L600 428 Z'/></g></svg>",
+ "diagram_caption": "更新でorjsonが修正済みのmeteorjsonに置き換わる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

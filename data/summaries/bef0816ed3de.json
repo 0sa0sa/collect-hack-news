@@ -1,0 +1,26 @@
+{
+ "id": "bef0816ed3de",
+ "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+ "title": "The abc conjecture [pdf]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50867875",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:16:41Z",
+ "status": "ok",
+ "reading_minutes": 40,
+ "summary": "OpenAIが、整数論の有名な未解決問題「abc予想」を証明したとする論文です。a+b=cを満たし、互いに素（共通の素因数を持たない）な正の整数a、b、cを考えます。abcに現れる素因数を1回ずつ掛けた数を「根基」と呼び、rad(abc)と書きます。予想の内容は、cが根基の「1+ε乗」（εは好きなだけ小さく選べる正の数）の定数倍を超えない、というものです。足し算と素因数分解という別々の性質が、強く縛り合うことを意味します。\n\n論文は定数の存在だけでなく、具体的な上限も示したとしています。ただし、その値は2の累乗を6段重ねる形の巨大な数です。これとは独立した直接証明もあり、反例が長い列をなすと仮定して矛盾を導きます。反例を整数の行列に置き換え、「AIとともに発展させた」というテンソル（多方向に並ぶ数の表）の幾何で比較する流れです。結果は、有理数を広げた数の体系である数体や、曲線上の点にも拡張されています。\n\n論文は、Claudeを使った別の証明の発表が先にあったことに触れ、それを知らずに独立して進めた研究であり、先取権は主張しないと記しています。なお、渡された本文は途中までで、証明の細部や第三者による検証の状況はここからは分かりません。",
+ "points": [
+  "OpenAIが、整数論の未解決問題であるabc予想を証明したとする論文を公開した。",
+  "cが根基の1+ε乗以下になる境目を、巨大ながら具体的な式で示したとしている。",
+  "直接証明は、反例の長い列を整数行列に置き換え、テンソルの幾何で矛盾を導く。",
+  "有理数だけでなく、固定した任意の数体や曲線上の点にも結果を広げている。",
+  "Claudeを使った先行発表とは独立の研究で、先取権は主張しないと明記している。"
+ ],
+ "why_you": "AI企業が数学の難問の証明を発表し、証明の中でも「AIとともに発展させた」理論を使っているため、LLMが高度な推論でどこまで使えるかを考える材料になります。Claudeを使った発表との競争や、結果をどう検証するかという論点も、LLM開発の現在地を示しています。",
+ "discussion": "驚きや称賛がある一方、**証明をどこまで信じてよいか**で意見が分かれています。査読前なので「証明したと主張」と書くべきだという声や、OpenAIは過去に証明を撤回したことがあるという指摘が出ています。これに対し、Lean（証明を機械で検査する言語）による大規模な形式化が公開済みだという反論があります。検査の一部が失敗しているものの、簡単に直せる技術的な問題だとする情報も共有されました。\n\n**競争のあり方**も大きな話題です。Claudeによる成果を予告しながら証明を公開しなかった側が先を越されたと見る人が多く、研究所どうしで協力すべきではないかという問いもあります。\n\nほかに、実用上の意味や環境負荷を問う声、人間が証明を理解し説明できるのかという疑問、数学者の置かれた状況への配慮が足りないという批判も見られます。テンソルの幾何については、先行研究への言及が不十分だという指摘もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='72' font-size='40' font-weight='bold'>abc予想と直接証明の流れ</text><text x='60' y='138' font-size='30' text-anchor='start' fill='#2f6b12' font-weight='bold'>予想の内容</text><rect x='60' y='160' width='320' height='150' rx='12' fill='#e3eeda'/><text x='220' y='225' font-size='38' font-weight='bold'>a + b = c</text><text x='220' y='278' font-size='28'>互いに素な整数</text><rect x='440' y='160' width='320' height='150' rx='12' fill='#e3eeda'/><text x='600' y='225' font-size='38' font-weight='bold'>rad(abc)</text><text x='600' y='278' font-size='28'>素因数は1回だけ</text><rect x='820' y='160' width='320' height='150' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='980' y='225' font-size='38' font-weight='bold' fill='#2f6b12'>c に上限</text><text x='980' y='278' font-size='28'>根基の1+ε乗まで</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M388 235 H426'/><path d='M416 225 L428 235 L416 245'/><path d='M768 235 H806'/><path d='M796 225 L808 235 L796 245'/></g><text x='60' y='400' font-size='30' text-anchor='start' fill='#2f6b12' font-weight='bold'>直接証明の筋道（背理法）</text><rect x='60' y='425' width='240' height='150' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='180' y='490' font-size='28'>反例が長く</text><text x='180' y='532' font-size='28'>並ぶと仮定</text><rect x='340' y='425' width='240' height='150' rx='12' fill='#e3eeda'/><text x='460' y='490' font-size='28'>整数の行列に</text><text x='460' y='532' font-size='28'>置き換える</text><rect x='620' y='425' width='240' height='150' rx='12' fill='#e3eeda'/><text x='740' y='490' font-size='28'>テンソルの</text><text x='740' y='532' font-size='28'>幾何で比べる</text><rect x='900' y='425' width='240' height='150' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='1020' y='490' font-size='28' font-weight='bold' fill='#2f6b12'>矛盾が生じ</text><text x='1020' y='532' font-size='28' font-weight='bold' fill='#2f6b12'>予想が従う</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M306 500 H332'/><path d='M324 491 L334 500 L324 509'/><path d='M586 500 H612'/><path d='M604 491 L614 500 L604 509'/><path d='M866 500 H892'/><path d='M884 491 L894 500 L884 509'/></g><text x='600' y='635' font-size='28' fill='#5d6962'>根基 = rad(abc)</text></g></svg>",
+ "diagram_caption": "abc予想の内容と、反例の列から矛盾を導く直接証明の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

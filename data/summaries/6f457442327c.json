@@ -1,0 +1,26 @@
+{
+ "id": "6f457442327c",
+ "url": "https://oridomi.dmotz.net/",
+ "title": "OriDomi – fold the DOM like paper",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50873021",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:17:40Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "OriDomi は、Web ページの要素を紙のように折り曲げて見せる JavaScript ライブラリである。対象は DOM（ブラウザが扱うページの部品の木構造）の要素で、コンストラクタに要素かセレクタ文字列を渡すだけで使い始められる。内部では要素を複数のパネルに分け、CSS3 の 3D 変形で折り目を表現する。パネルの枚数や幅の比率、折る速さ、影の付け方、遠近感の強さなどはオプションで変えられる。\n\n操作は、折る角度を渡してメソッドを呼ぶ形が基本になる。じゃばら状にする `accordion()` や丸める `curl()`、全体を巻き上げて隠す `foldUp()` などがあり、折り始める辺も選べる。特徴的なのは内蔵のキュー（処理を順番待ちさせる仕組み）で、メソッドを続けて書けば前の動きが終わってから次が始まる。コールバック（完了時に呼ばれる関数）を何重にも入れ子にせずに、連続した動きを組み立てられる。\n\nマウスやタッチでの折り曲げは標準で有効で、無効にもできる。画面幅に応じたサイズ変更にも追従し、`map()` に関数を渡せばパネルごとに角度を決める独自の効果も作れる。一方、元の要素には裏側で多くの変更が加わるため、後から中身や見た目を変えるときは専用の `modifyContent()` を使う。動作には `preserve-3d`（子要素の立体配置を保つ CSS の指定）への対応が必要で、IE 10 以前では動かない。",
+ "points": [
+  "要素やセレクタを渡すだけで、ページの一部を紙のように折り曲げられるライブラリ。",
+  "要素を複数のパネルに分け、CSS3 の 3D 変形で折り目を表現している。",
+  "内蔵キューにより、メソッドをつなげて書くだけで連続したアニメーションになる。",
+  "パネル幅の比率指定や map() による独自の折り方など、細かな調整ができる。",
+  "preserve-3d に対応したブラウザが必要で、使えるかは isSupported で確認できる。"
+ ],
+ "why_you": "CSS の 3D 変形だけで独特な操作感を作る、フロントエンド・UI の表現例です。非同期のアニメーションをメソッドチェーンで順に書ける API 設計も参考になります。",
+ "discussion": "発想や見た目を好意的に受け止める声が多い一方、操作感には注文が付いている。MacBook のトラックパッドでドラッグすると少しぎこちないという感想や、デモが縦に続くためスマートフォンでは縦スクロールの妨げになるという指摘があった。\n\nまた、10 年以上前の作品なのでタイトルに年を入れるべきだという意見も出ており、IE や CSS3 への言及を懐かしむ様子も見られた。\n\n技術面では、DOM 要素を「砕く」表現を以前試したという人が、基本的なページ以外ではうまく動かなかったと振り返っている。この人は、HTML を canvas に描画して WebGL や WebGPU のシェーダー（GPU で画素を加工するプログラム）で変形する Chrome の新機能のほうが、画素を動かすような用途では可能性が大きいと見ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#17211b\">OriDomi が要素を折る仕組み</text><rect x=\"70\" y=\"180\" width=\"280\" height=\"220\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><rect x=\"100\" y=\"215\" width=\"160\" height=\"24\" fill=\"#2f6b12\"/><rect x=\"100\" y=\"270\" width=\"220\" height=\"12\" fill=\"#5d6962\"/><rect x=\"100\" y=\"305\" width=\"220\" height=\"12\" fill=\"#5d6962\"/><rect x=\"100\" y=\"340\" width=\"150\" height=\"12\" fill=\"#5d6962\"/><path d=\"M372 290 H416\" stroke=\"#5d6962\" stroke-width=\"6\"/><polygon points=\"412,275 436,290 412,305\" fill=\"#5d6962\"/><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"458\" y=\"180\" width=\"62\" height=\"220\"/><rect x=\"532\" y=\"180\" width=\"62\" height=\"220\"/><rect x=\"606\" y=\"180\" width=\"62\" height=\"220\"/><rect x=\"680\" y=\"180\" width=\"62\" height=\"220\"/></g><path d=\"M764 290 H808\" stroke=\"#5d6962\" stroke-width=\"6\"/><polygon points=\"804,275 828,290 804,305\" fill=\"#5d6962\"/><g stroke=\"#2f6b12\" stroke-width=\"3\" stroke-linejoin=\"round\"><polygon points=\"860,180 927,215 927,435 860,400\" fill=\"#e3eeda\"/><polygon points=\"927,215 994,180 994,400 927,435\" fill=\"#a9c497\"/><polygon points=\"994,180 1061,215 1061,435 994,400\" fill=\"#e3eeda\"/><polygon points=\"1061,215 1128,180 1128,400 1061,435\" fill=\"#a9c497\"/></g><g font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"210\" y=\"490\">普通の DOM 要素</text><text x=\"600\" y=\"490\">パネルに分割</text><text x=\"994\" y=\"490\">3D 変形で折る</text></g><rect x=\"150\" y=\"545\" width=\"900\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"595\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">続けて呼んだ動きは順番に実行</text></svg>",
+ "diagram_caption": "要素をパネルに分け、3D 変形で折り曲げる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

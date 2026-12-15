@@ -1,0 +1,25 @@
+{
+ "id": "4c5acce08463",
+ "url": "https://gowtham.dev/blog/1-111-class.html",
+ "title": "1.111B Class .xyz domains",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/w2b0wx/1_111b_class_xyz_domains",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:19:12Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "自宅サーバー（homelab）で動かすサービス用に新しいドメインを探していた筆者が、安く取得・維持できる選択肢として「1.111B Class」を紹介する短い記事です。これは .xyz という TLD（ドメイン名の末尾部分）のうち、名前が数字だけのものを対象にした区分で、000000.xyz から 999999999.xyz まで、つまり 6〜9 桁の数字ドメインがすべて含まれます。\n\n多くの TLD でレジストラ（ドメインの登録を受け付ける事業者）の値上げが続くなか、この区分は登録だけでなく更新も年 1 ドル前後とされています。筆者は Namecheap で 0.85 ドルで登録しました。ただし、価格が今後も維持されるかについては「そう願いたい」という含みを持たせた書き方で、保証の詳しい条件は本文からは分かりません。\n\n注意点は評判です。誰でも 1 ドル未満で取得できるため悪用する人も集まりやすく、Wikipedia には .xyz の評判を扱う節まであると筆者は述べています。筆者自身は、このドメインからメールを送る予定がないので影響はほぼないと見ており、内部向けサービス用のドメインを探す人に試すよう勧めています。",
+ "points": [
+  "1.111B Class は、6〜9 桁の数字だけで構成される .xyz ドメインの区分",
+  "登録だけでなく更新も年 1 ドル前後とされ、筆者は Namecheap で 0.85 ドルで登録した",
+  "安く取得できるぶん悪用もされやすく、.xyz には評判の問題がある",
+  "筆者はメールを送らない内部向けサービスの用途なら、影響はほぼないと見ている"
+ ],
+ "why_you": "一致した興味トピックはありません。自宅サーバーや内部向けサービスに使う独自ドメインを安く持ちたい人には、費用と評判の兼ね合いを考える材料になります。",
+ "discussion": "安さを歓迎する声と、.xyz の評判を警戒する声に分かれています。好意的な側では、こうした安いドメインの存在を初めて知ったという反応や、電話番号に見立てた使い方が面白いという感想、覚えやすい数字の並びを選んで数年前からサイトの公開に使っているという体験談がありました。\n\n一方、評判を知らずに .xyz を使って痛い目に遭い、手放したという人は、レジストラが注意書きなしで売ることに不満を述べています。広告ブロック用リストの EasyList に範囲の広すぎるルールが入り、自分のドメインが 2 日間遮断されたという報告や、.xyz は丸ごと拒否リストに入れればよいという厳しい意見もあります。\n\n別の選択肢として、TLS 証明書（通信の暗号化に使う証明書）が主な目的で固定 IP があるなら、Let's Encrypt の IP アドレス向け証明書も使えるという指摘がありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"76\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">数字だけの .xyz は安い</text><rect x=\"150\" y=\"120\" width=\"900\" height=\"170\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"185\" font-size=\"38\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">000000.xyz 〜 999999999.xyz</text><text x=\"600\" y=\"247\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">6〜9 桁の数字ドメインすべて</text><path d=\"M335 290 V350 M865 290 V350\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><path d=\"M323 346 H347 L335 366 Z M853 346 H877 L865 366 Z\" fill=\"#5d6962\"/><rect x=\"90\" y=\"375\" width=\"490\" height=\"230\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"335\" y=\"432\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">利点</text><text x=\"335\" y=\"497\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">登録も更新も年約 1 ドル</text><text x=\"335\" y=\"555\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">内部向けサービスに手頃</text><rect x=\"620\" y=\"375\" width=\"490\" height=\"230\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"865\" y=\"432\" font-size=\"34\" font-weight=\"bold\" fill=\"#c4501a\" text-anchor=\"middle\">注意点</text><text x=\"865\" y=\"497\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">悪用されやすく評判に難</text><text x=\"865\" y=\"555\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">メール送信には不安</text></svg>",
+ "diagram_caption": "数字だけの .xyz ドメインの範囲と利点・注意点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

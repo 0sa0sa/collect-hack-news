@@ -1,0 +1,26 @@
+{
+ "id": "77b7bdb60195",
+ "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+ "title": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50869920",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:17:05Z",
+ "status": "ok",
+ "reading_minutes": 42,
+ "summary": "OpenAI が公開したプレプリントで、数論の長年の未解決問題である Schanuel 予想を証明したと主張しています。予想の内容は、有理数上で一次独立な（有理数係数の足し算で互いに表せない）m 個の複素数 z1,…,zm をとると、それらと指数 e^z1,…,e^zm の計 2m 個の中に、Q 上代数的に独立（有理数係数の多項式で結ばれない）な数が m 個以上必ず含まれる、というものです。論文は本文中でこれを「z と e^z で生成される体の超越次数が、z の有理階数以上」という形に言い換えて示しています。\n\n帰結として、e、π、log π、e^π、π^e の 5 つが同時に代数的に独立であること、代数的数の対数どうしの独立性、四指数予想とその強形などが得られると述べています。さらに Macintyre–Wilkie の定理を経由して、指数関数を加えた実数体の一階理論が決定可能（機械的に真偽を判定できる）であるという、Tarski が提起した問題の解決も系として挙げています。\n\n証明は、z を 1 から e^z へ至る経路に沿った du/u の積分とみなし、「AI とともに発展させた」と書かれている arithmetic tensor geometry による周期の算術的評価を使う、という筋です。端点 e^z がすべて代数的な場合は経路へのガロア作用から矛盾を導き、超越的な端点があるときは端点を代数多様体上で動かし、留数と、拡大と平行移動からなるアフィン群を使って議論を閉じる、と説明されています。",
+ "points": [
+  "有理数上独立な m 個の数とその指数の中に、代数的に独立な数が m 個以上あると主張",
+  "系として e, π, log π, e^π, π^e の同時代数的独立性を導いている",
+  "四指数予想とその強形、代数的数の対数どうしの代数的独立性も帰結に挙げる",
+  "指数関数付き実数体の一階理論が決定可能という Tarski の問題の解決も系とする",
+  "証明は z を du/u の経路積分とみなし、周期の算術的評価とガロア作用を使う"
+ ],
+ "why_you": "「AI とともに発展させた」理論を証明の柱に据えた、AI 利用の数学研究の実例です。また、指数関数付き実数体の決定可能性という帰結は、機械的に真偽を判定する手続き、つまり形式検証や決定手続きの基礎と直接つながります。",
+ "discussion": "数学的な中身よりも、AI による証明ラッシュをどう受け止めるかに話題が集まっています。「土曜日に証明で DDoS してくる」といった冗談や、見出しだけでは専門外には何が起きたか分からないという戸惑いが目立ちます。実際的な問いとしては、この結果が生活に影響するのか、手法は他の問題にも使えるのか、人間が検証するのにどれだけかかるのか、が繰り返し挙がりました。Lean による検証結果の所在を示すコメントや、鍵となるのは別のモノドロミーの原稿で、そこから奇数での ζ(n) の超越性も出ると指摘するコメントもあります。受け止め方は分かれ、先人が積み上げた土台の証しだと肯定的に見る声や黄金時代への期待がある一方、商業的価値のない証明に資金を投じる動機への疑問や、雇用の問題こそが本当の課題だという意見も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"76\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Schanuel 予想が言っていること</text><rect x=\"80\" y=\"140\" width=\"420\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"290\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">有理数上で一次独立な</text><text x=\"290\" y=\"248\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">m 個の複素数</text><text x=\"290\" y=\"292\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">z1, ..., zm</text><rect x=\"700\" y=\"140\" width=\"420\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"910\" y=\"212\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">それぞれの指数</text><text x=\"910\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">e^z1, ..., e^zm</text><path d=\"M 500 225 L 690 225\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><path d=\"M 690 225 l -22 -12 l 0 24 z\" fill=\"#5d6962\"/><text x=\"595\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">exp</text><path d=\"M 290 310 L 290 400 L 600 400\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><path d=\"M 910 310 L 910 400 L 600 400\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><path d=\"M 600 400 L 600 452\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><path d=\"M 600 460 l -12 -22 l 24 0 z\" fill=\"#5d6962\"/><rect x=\"180\" y=\"465\" width=\"840\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"528\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">この 2m 個の中に</text><text x=\"600\" y=\"582\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">代数的に独立な数が m 個以上</text></svg>",
+ "diagram_caption": "2m 個のうち m 個以上が代数的に独立",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

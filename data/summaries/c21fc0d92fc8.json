@@ -1,0 +1,26 @@
+{
+ "id": "c21fc0d92fc8",
+ "url": "https://github.com/dadanobel/ptolemy",
+ "title": "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50866006",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:18:41Z",
+ "status": "ok",
+ "reading_minutes": 28,
+ "summary": "Ptolemyは、Appleシリコン搭載Macの上で、PowerPC（2000年代半ばまでのMacが使っていたCPU）向けのMac OS 9.2.2とMac OS X 10.0〜10.5を動かすエミュレーター（別の機械をソフトウェアで再現するプログラム）だ。OS本体やドライバーは改変せず、利用者が自分のインストールディスクから作ったイメージを使って導入する。人間1人と複数のAIモデルが作る趣味のプロジェクトで、現在は1.0 beta 6。大半のアプリやゲームは未検証だと断っている。\n\n速さの鍵は、仕事をMacの実際のハードウェアに任せる点にある。PowerPCの命令は「Epicycle」という翻訳器がARM64の命令に変換し、Hypervisor.framework（macOSの仮想化機能）の中でCPUが直接実行する。メモリの番地変換もMac側の回路が担う。3D描画では、Radeon 9700や9000、Voodoo 5といった当時のグラフィックスカードをレジスタの水準で再現する。そこへ当時の純正ドライバーが送る描画命令を、Metal（AppleのGPU用API）の処理に置き換えてGPUで描く。\n\n開発側の計測では、M4搭載MacBook AirでGeekbench 2が約6400となり、実機で最速のPower Mac G4の平均約1220を大きく上回る。Doom 3は1024×768で約73fpsだった。一方、FFT（信号処理の計算）の一部は実機並みの速さにとどまり、スリープやゲームコントローラーには対応していない。1.0で残りの課題を片付け、1.1でG5に対応する計画だ。",
+ "points": [
+  "Mac OS 9.2.2とMac OS X 10.0〜10.5を、OSのファイルを変えずにAppleシリコンMacで動かす。",
+  "PowerPCの命令をARM64に直接翻訳し、番地変換もMacの回路に任せて高速化している。",
+  "当時のGPUをレジスタの水準で再現し、純正ドライバーの3D描画をMetalでMacのGPUに渡す。",
+  "開発側の計測ではGeekbench 2が約6400で、最速の実機G4の平均約1220を上回る。",
+  "ベータ版で大半のソフトは未検証。OSのディスクイメージは利用者が自分で用意する。"
+ ],
+ "why_you": "固定機能の頂点処理やテクスチャ合成、シェーダーを備えた昔のGPUの動作を、現代のグラフィックスAPIであるMetalのシェーダーに移し替える実例です。描画パイプラインの移り変わりや、CPUとGPUの間の読み戻しを減らす工夫を知る手がかりになります。",
+ "discussion": "全体としては好意的で、長年Leopardを動かそうとしてきた人からの感謝や、OS 9のような分かりやすいデスクトップを現代でも使いたいという声がある。ただし、古いOSを実務に使うには、セキュリティの維持や現在のWeb、ファイル形式への対応が大変だという見方も出ている。\n\n意見が分かれるのはAIの利用だ。採算を求めない情熱のプロジェクトなのだから、釈明などせず楽しめばよいと擁護する人がいる。一方で、AIが書いたような長大なREADMEを誰が読むのかという皮肉や、AIには払うのに配布物の署名に必要な開発者登録には払わないのか、という指摘もある。\n\n技術面では、Hypervisor.frameworkを使う理由への疑問が挙がった。メモリ管理だけが目的なら別プロセスで足りるのではないか、という趣旨だ。G5ではなくG4から始めたことには、OS 9がG5に対応していなかったためだと納得するコメントがあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"68\" font-size=\"40\" font-weight=\"bold\">昔のMacの仕事を今のMacに渡す</text><rect x=\"60\" y=\"105\" width=\"1080\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"161\" font-size=\"32\">Mac OS 9 / Mac OS X（改変なし）</text><g stroke=\"#5d6962\" stroke-width=\"4\"><line x1=\"220\" y1=\"195\" x2=\"220\" y2=\"272\"/><line x1=\"600\" y1=\"195\" x2=\"600\" y2=\"272\"/><line x1=\"980\" y1=\"195\" x2=\"980\" y2=\"272\"/><line x1=\"220\" y1=\"415\" x2=\"220\" y2=\"477\"/><line x1=\"600\" y1=\"415\" x2=\"600\" y2=\"477\"/><line x1=\"980\" y1=\"415\" x2=\"980\" y2=\"477\"/></g><g fill=\"#5d6962\"><path d=\"M208 270 L232 270 L220 288 Z\"/><path d=\"M588 270 L612 270 L600 288 Z\"/><path d=\"M968 270 L992 270 L980 288 Z\"/><path d=\"M208 475 L232 475 L220 493 Z\"/><path d=\"M588 475 L612 475 L600 493 Z\"/><path d=\"M968 475 L992 475 L980 493 Z\"/></g><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"60\" y=\"290\" width=\"320\" height=\"125\" rx=\"12\"/><rect x=\"440\" y=\"290\" width=\"320\" height=\"125\" rx=\"12\"/><rect x=\"820\" y=\"290\" width=\"320\" height=\"125\" rx=\"12\"/></g><g font-size=\"28\"><text x=\"220\" y=\"342\" font-weight=\"bold\">PowerPCの命令</text><text x=\"220\" y=\"386\">ARM64に翻訳</text><text x=\"600\" y=\"342\" font-weight=\"bold\">メモリの番地</text><text x=\"600\" y=\"386\">ページ表を写す</text><text x=\"980\" y=\"342\" font-weight=\"bold\">3D描画の命令</text><text x=\"980\" y=\"386\">Metalに変換</text></g><g fill=\"#2f6b12\"><rect x=\"60\" y=\"495\" width=\"320\" height=\"85\" rx=\"12\"/><rect x=\"440\" y=\"495\" width=\"320\" height=\"85\" rx=\"12\"/><rect x=\"820\" y=\"495\" width=\"320\" height=\"85\" rx=\"12\"/></g><g font-size=\"32\" fill=\"#ffffff\" font-weight=\"bold\"><text x=\"220\" y=\"549\">MacのCPU</text><text x=\"600\" y=\"549\">MacのMMU</text><text x=\"980\" y=\"549\">MacのGPU</text></g><text x=\"600\" y=\"636\" font-size=\"28\" fill=\"#5d6962\">MMU：メモリの番地を変換する回路</text></g></svg>",
+ "diagram_caption": "命令・メモリ・3D描画を今のMacの回路に渡す仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

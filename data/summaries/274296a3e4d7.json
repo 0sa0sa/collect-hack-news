@@ -1,0 +1,26 @@
+{
+ "id": "274296a3e4d7",
+ "url": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+ "title": "Sony's Camera BootROM Backdoor",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ziszxd/sony_s_camera_bootrom_backdoor",
+ "picked_on": "2026-12-13",
+ "fetched_at": "2026-12-15T05:17:40Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "ソニーのミラーレスカメラ α7 IV を解析した研究者が、起動の仕組みに安全上の弱点が多いことを報告した記事です。きっかけは、写真の来歴を署名で証明する規格 C2PA の実装調査でした。著者はまず、IOMMU（周辺機器が触れるメモリ範囲を制限する仕組み）がないことに注目します。市販のアダプターと FPGA カード（回路を書き換えられる基板）でメモリカードを装い、メモリを直接書き換えて管理者権限を得ました。\n\nそこからファームウェア更新の復号鍵を導き出し、ブートROM（電源投入後に最初に動く、チップに焼き込まれたプログラム）も読み出しました。その結果、保存領域の大半は暗号化されているものの、署名の検証はなく、鍵も少なくとも同一機種で共通だと分かりました。さらに、外部アクセサリー端子から使える隠れたシリアル起動モードも見つかります。32ビットの認証コードで守られていますが、書き込み先を検査しない不具合があり、認証を回避して最高権限で任意のコードを動かせます。\n\n著者はこれを使い、内蔵ストレージの退避と復元ができるツールを用意し、改造や故障状態からの復旧を可能にしました。C2PA の署名鍵も難読化だけの保護で、実機に触れられれば取り出せるとしています。ソニーの脆弱性受付は、機器の所有や直接の操作を要する問題を対象外としています。作業では LLM を多用し、数週間分が数日に縮まったとも振り返っています。",
+ "points": [
+  "α7 IV には起動時の署名検証がなく、暗号鍵も少なくとも同一機種で共通だった。",
+  "IOMMU がないため、カードスロットにつないだ偽の機器からメモリを書き換えられた。",
+  "ブートROMに隠れたシリアル起動モードがあり、認証を回避して任意のコードを実行できる。",
+  "C2PA の署名鍵は難読化だけの保護で、実機に触れられる人なら取り出せる。",
+  "ブートROMの問題はチップに焼き込まれており、後継世代にも形を変えて残ると著者は聞いている。"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心のある人にとって、署名検証、IOMMU、鍵の保護が欠けると機器がどう破られるかを、実機の解析手順に沿って学べる記事です。",
+ "discussion": "「バックドア」という呼び方や、批判の向け方に疑問を示す意見が目立ちます。あるコメントは、所有者から機器を守ることが設計の想定に入っていないだけで、物理的に触れれば突破されるのは当然だと見ています。**自分の機器で独自のコードを動かせることを責めるべきではない**という声もありますが、その人もこうした機器で C2PA 準拠をうたうのはおかしいと述べています。\n\n一方、安全性の低さを問題視する声もあります。同じカメラを調べたという人は、FTP 機能の一覧処理にバッファオーバーフロー（領域を超えた書き込み）を見つけ、攻撃コードは試していないものの、無線経由で悪用される可能性もありうると指摘しました。高価な製品への失望に理解を示しつつ、いま安全なのは誰も調べていないか、常に全員が見ているシステムだけのようだ、という悲観的な感想もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 Z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"60\" y=\"75\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"start\">起動直後に開く「裏口」</text><rect x=\"60\" y=\"250\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"185\" y=\"305\">電源オン</text><text x=\"185\" y=\"348\">ブートROM</text><rect x=\"390\" y=\"250\" width=\"270\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"525\" y=\"305\">外部端子に</text><text x=\"525\" y=\"348\">合図の信号は？</text><rect x=\"780\" y=\"125\" width=\"360\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"960\" y=\"185\" font-weight=\"bold\" fill=\"#2f6b12\">通常の起動</text><text x=\"960\" y=\"235\">署名の検証はなし</text><rect x=\"780\" y=\"335\" width=\"360\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"960\" y=\"395\" font-weight=\"bold\" fill=\"#c4501a\">シリアル起動モード</text><text x=\"960\" y=\"445\">認証は回避できる</text><rect x=\"780\" y=\"545\" width=\"360\" height=\"85\" rx=\"12\" fill=\"#c4501a\"/><text x=\"960\" y=\"598\" font-weight=\"bold\" fill=\"#ffffff\">任意のコードを実行</text><g fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\"><path d=\"M310,315 H384\" marker-end=\"url(#a)\"/><path d=\"M660,315 H720 V200 H774\" marker-end=\"url(#a)\"/><path d=\"M660,315 H720 V410 H774\" marker-end=\"url(#a)\"/><path d=\"M960,485 V539\" marker-end=\"url(#a)\"/></g><text x=\"672\" y=\"215\" fill=\"#5d6962\">なし</text><text x=\"672\" y=\"430\" fill=\"#c4501a\">あり</text><text x=\"60\" y=\"560\" text-anchor=\"start\" fill=\"#5d6962\">裏口はチップに焼き込み済み</text><text x=\"60\" y=\"605\" text-anchor=\"start\" fill=\"#5d6962\">後から消すことはできない</text></g></svg>",
+ "diagram_caption": "外部端子の信号で分かれる起動の流れと、認証を回避できる裏口",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
