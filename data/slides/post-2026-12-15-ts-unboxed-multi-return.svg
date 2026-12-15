@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4501a"/></marker>
+</defs>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">2つの値は箱に入れず返すと速い</text>
+<text x="48" y="156" font-size="30" fill="#17211b">Node.js 24で、箱ありは箱なしの約1.47倍の時間がかかった</text>
+
+<rect x="48" y="190" width="812" height="142" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="234" font-size="28" font-weight="700" fill="#c4501a">箱あり</text>
+<text x="180" y="234" font-size="26" fill="#5d6962">毎回オブジェクトに詰めて返す</text>
+<rect x="72" y="254" width="140" height="58" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="142" y="292" font-size="26" text-anchor="middle" fill="#17211b">関数</text>
+<path d="M216 283H255" stroke="#c4501a" stroke-width="4" marker-end="url(#o)"/>
+<rect x="260" y="254" width="250" height="58" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="385" y="292" font-size="26" font-weight="700" text-anchor="middle" fill="#c4501a">箱 { 値1, 値2 }</text>
+<path d="M514 283H553" stroke="#c4501a" stroke-width="4" marker-end="url(#o)"/>
+<rect x="558" y="254" width="278" height="58" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="697" y="292" font-size="26" text-anchor="middle" fill="#17211b">取り出して捨てる</text>
+
+<rect x="48" y="348" width="812" height="142" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="392" font-size="28" font-weight="700" fill="#2f6b12">箱なし</text>
+<text x="180" y="392" font-size="26" fill="#5d6962">渡された関数を呼んで値を渡す</text>
+<rect x="72" y="412" width="140" height="58" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="142" y="450" font-size="26" text-anchor="middle" fill="#17211b">関数</text>
+<path d="M216 441H255" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="260" y="412" width="250" height="58" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="385" y="450" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">step(値1, 値2)</text>
+<path d="M514 441H553" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="558" y="412" width="278" height="58" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="697" y="450" font-size="26" text-anchor="middle" fill="#17211b">変数に直接書く</text>
+
+<rect x="884" y="190" width="348" height="300" rx="12" fill="#e3eeda"/>
+<text x="1058" y="242" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">かかった時間の比</text>
+<text x="1058" y="356" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">1.47<tspan font-size="48">倍</tspan></text>
+<text x="1058" y="416" font-size="26" text-anchor="middle" fill="#17211b">箱あり ÷ 箱なし</text>
+<text x="1058" y="458" font-size="26" text-anchor="middle" fill="#5d6962">記事と同じ入力</text>
+
+<rect x="48" y="514" width="378" height="158" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="530" width="8" height="126" fill="#2f6b12"/>
+<text x="76" y="583" font-size="28" fill="#17211b">差は1要素あたり</text>
+<text x="76" y="625" font-size="28" font-weight="700" fill="#17211b">箱1個ぶん、約40バイト</text>
+
+<rect x="451" y="514" width="378" height="158" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="451" y="530" width="8" height="126" fill="#2f6b12"/>
+<text x="479" y="583" font-size="28" fill="#17211b">GC(メモリ掃除)の時間は</text>
+<text x="479" y="625" font-size="28" font-weight="700" fill="#17211b">差の約3割だけ</text>
+
+<rect x="854" y="514" width="378" height="158" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="854" y="530" width="8" height="126" fill="#2f6b12"/>
+<text x="882" y="583" font-size="28" fill="#17211b">4種類の入力すべてで</text>
+<text x="882" y="625" font-size="28" font-weight="700" fill="#17211b">箱なしが速かった</text>
+</svg>

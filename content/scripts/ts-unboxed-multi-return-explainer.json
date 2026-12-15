@@ -1,0 +1,256 @@
+{
+  "title": "戻り値を箱に入れないと本当に速いのか、Node.jsで測ったのだ",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "箱なしの戻り値は速い？",
+      "lines": [
+        "関数から2つの値を返す方法を、2通りで比べたのだ。",
+        "箱に入れない書き方は本当に速いのか、測って確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "ts-and-node",
+      "kind": "diagram",
+      "heading": "TypeScriptが動くまで",
+      "lines": [
+        "TypeScriptは、JavaScriptに型を書き足した言語なのだ。",
+        "Node.js 24は型だけを取り除いて、そのまま動かせるのだ。",
+        "何度も呼ぶ関数は途中で機械語になるから、空回ししてから測るのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"80\" y=\"100\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">TypeScript が動くまで</text><g stroke-width=\"3\"><rect x=\"80\" y=\"180\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><rect x=\"490\" y=\"180\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><rect x=\"900\" y=\"180\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#64748b\"/></g><g font-size=\"34\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"230\" y=\"245\">TypeScript</text><text x=\"640\" y=\"245\">Node.js 24</text><text x=\"1050\" y=\"245\">V8 エンジン</text></g><g font-size=\"28\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"230\" y=\"295\">型つきのコード</text><text x=\"640\" y=\"295\">型だけ取り除く</text><text x=\"1050\" y=\"295\">コードを動かす</text></g><g stroke=\"#0f172a\" stroke-width=\"4\" fill=\"none\"><path d=\"M392 255H474M460 243L476 255L460 267\"/><path d=\"M802 255H884M870 243L886 255L870 267\"/></g><text x=\"80\" y=\"415\" font-size=\"30\" font-weight=\"bold\" fill=\"#64748b\">V8 の動き方</text><rect x=\"80\" y=\"440\" width=\"480\" height=\"120\" rx=\"12\" fill=\"#e2e8f0\"/><rect x=\"680\" y=\"440\" width=\"520\" height=\"120\" rx=\"12\" fill=\"#2563eb\"/><path d=\"M574 500H662M648 488L664 500L648 512\" stroke=\"#0f172a\" stroke-width=\"4\" fill=\"none\"/><g text-anchor=\"middle\"><text x=\"320\" y=\"490\" font-size=\"28\" fill=\"#0f172a\">最初</text><text x=\"320\" y=\"533\" font-size=\"30\" font-weight=\"bold\" fill=\"#0f172a\">解釈しながら実行</text><text x=\"940\" y=\"490\" font-size=\"28\" fill=\"#ffffff\">何度も呼ばれると</text><text x=\"940\" y=\"533\" font-size=\"30\" font-weight=\"bold\" fill=\"#ffffff\">機械語にして実行</text></g><text x=\"640\" y=\"645\" font-size=\"30\" fill=\"#2563eb\" text-anchor=\"middle\">だから空回ししてから測る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "TypeScript は型を取り除かれ、V8 の上で動く",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "heap-and-gc",
+      "kind": "diagram",
+      "heading": "メモリの掃除係、GC",
+      "lines": [
+        "オブジェクトを作るたびに、メモリが少し割り当てられるのだ。",
+        "使い終わったものは、GCという掃除係がまとめて回収するのだ。",
+        "作っては捨てるものが多いほど、掃除の回数も増えるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x=\"80\" y=\"100\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">使い終わったメモリは GC が回収</text><g fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"3\"><rect x=\"80\" y=\"180\" width=\"440\" height=\"300\" rx=\"12\"/><rect x=\"760\" y=\"180\" width=\"440\" height=\"300\" rx=\"12\"/></g><path fill=\"#cbd5e1\" d=\"M110 220h60v60h-60zM270 220h60v60h-60zM350 220h60v60h-60zM430 220h60v60h-60zM110 300h60v60h-60zM190 300h60v60h-60zM270 300h60v60h-60zM430 300h60v60h-60zM110 380h60v60h-60zM270 380h60v60h-60zM350 380h60v60h-60zM430 380h60v60h-60z\"/><path fill=\"#2563eb\" d=\"M190 220h60v60h-60zM350 300h60v60h-60zM190 380h60v60h-60zM790 220h60v60h-60zM870 220h60v60h-60zM950 220h60v60h-60z\"/><text x=\"640\" y=\"300\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">スカベンジ</text><path d=\"M550 335H724M708 321L726 335L708 349\" stroke=\"#dc2626\" stroke-width=\"5\" fill=\"none\"/><text x=\"640\" y=\"390\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">短い GC</text><g font-size=\"30\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"300\" y=\"535\">若い世代がいっぱい</text><text x=\"980\" y=\"535\">使うものだけ残る</text></g><rect x=\"360\" y=\"608\" width=\"36\" height=\"36\" fill=\"#2563eb\"/><text x=\"412\" y=\"636\" font-size=\"28\" fill=\"#0f172a\">まだ使う</text><rect x=\"680\" y=\"608\" width=\"36\" height=\"36\" fill=\"#cbd5e1\"/><text x=\"732\" y=\"636\" font-size=\"28\" fill=\"#0f172a\">もう使わない</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "若い世代がいっぱいになるとスカベンジが走る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "box-and-unfold",
+      "kind": "diagram",
+      "heading": "箱とunfold",
+      "lines": [
+        "unfoldは、種から次の種と結果を作り続ける関数なのだ。",
+        "2つの値をまとめて返す入れ物を、ここでは箱と呼ぶのだ。",
+        "箱は中身を出したらすぐ捨てるから、歩数の分だけゴミになるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"80\" y=\"100\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">unfold は 1 歩ごとに 2 つの値</text><text x=\"80\" y=\"165\" font-size=\"28\" fill=\"#dc2626\">点線の箱は、中身を出したら捨てる</text><g fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-dasharray=\"10 7\"><rect x=\"80\" y=\"200\" width=\"230\" height=\"160\" rx=\"12\"/><rect x=\"370\" y=\"200\" width=\"230\" height=\"160\" rx=\"12\"/><rect x=\"660\" y=\"200\" width=\"230\" height=\"160\" rx=\"12\"/><rect x=\"950\" y=\"200\" width=\"230\" height=\"160\" rx=\"12\"/></g><g font-size=\"30\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"195\" y=\"265\">次の種 3</text><text x=\"485\" y=\"265\">次の種 6</text><text x=\"775\" y=\"265\">次の種 9</text><text x=\"1065\" y=\"265\">次の種 12</text></g><g font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\"><text x=\"195\" y=\"320\">結果 0</text><text x=\"485\" y=\"320\">結果 3</text><text x=\"775\" y=\"320\">結果 6</text><text x=\"1065\" y=\"320\">結果 9</text></g><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M318 280H358M348 270L360 280L348 290\"/><path d=\"M608 280H648M638 270L650 280L638 290\"/><path d=\"M898 280H938M928 270L940 280L928 290\"/></g><g stroke=\"#2563eb\" stroke-width=\"4\" fill=\"none\"><path d=\"M195 372V456M183 442L195 458L207 442\"/><path d=\"M485 372V456M473 442L485 458L497 442\"/><path d=\"M775 372V456M763 442L775 458L787 442\"/><path d=\"M1065 372V456M1053 442L1065 458L1077 442\"/></g><g fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"><rect x=\"50\" y=\"475\" width=\"290\" height=\"90\"/><rect x=\"340\" y=\"475\" width=\"290\" height=\"90\"/><rect x=\"630\" y=\"475\" width=\"290\" height=\"90\"/><rect x=\"920\" y=\"475\" width=\"290\" height=\"90\"/></g><g font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"195\" y=\"534\">0</text><text x=\"485\" y=\"534\">3</text><text x=\"775\" y=\"534\">6</text><text x=\"1065\" y=\"534\">9</text></g><text x=\"640\" y=\"630\" font-size=\"30\" fill=\"#0f172a\" text-anchor=\"middle\">できあがる配列</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "why-test",
+      "kind": "diagram",
+      "heading": "なぜ試したのか",
+      "lines": [
+        "元の記事では、箱ありは1.29倍遅いと書かれていたのだ。",
+        "理由はGCだろうとあるけど、それは測っていない推測なのだ。",
+        "そこで別の環境で測り直して、GCの回数も数えることにしたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x=\"80\" y=\"100\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">元の記事と、確かめたいこと</text><g font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"330\" y=\"185\" fill=\"#64748b\">元の記事</text><text x=\"950\" y=\"185\" fill=\"#2563eb\">今回の問い</text></g><g fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"><rect x=\"80\" y=\"215\" width=\"500\" height=\"110\" rx=\"12\"/><rect x=\"80\" y=\"360\" width=\"500\" height=\"110\" rx=\"12\"/><rect x=\"80\" y=\"505\" width=\"500\" height=\"110\" rx=\"12\"/></g><g fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"><rect x=\"700\" y=\"215\" width=\"500\" height=\"110\" rx=\"12\"/><rect x=\"700\" y=\"360\" width=\"500\" height=\"110\" rx=\"12\"/><rect x=\"700\" y=\"505\" width=\"500\" height=\"110\" rx=\"12\"/></g><g font-size=\"30\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"330\" y=\"281\">箱ありは 1.29 倍遅い</text><text x=\"330\" y=\"426\">理由は GC だろう（推測）</text><text x=\"330\" y=\"571\">ランダムな 1,000 件</text><text x=\"950\" y=\"281\">別の環境でも速い？</text><text x=\"950\" y=\"426\">本当に割り当てと GC？</text><text x=\"950\" y=\"571\">大きさを変えると？</text></g><g stroke=\"#0f172a\" stroke-width=\"4\" fill=\"none\"><path d=\"M598 270H680M666 258L682 270L666 282\"/><path d=\"M598 415H680M666 403L682 415L666 427\"/><path d=\"M598 560H680M666 548L682 560L666 572\"/></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "元の記事の主張と、今回確かめた 3 つの問い",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "code-change",
+      "kind": "diagram",
+      "heading": "変えたのは渡し方",
+      "lines": [
+        "ビフォーは、種と結果を箱に詰めて毎回返しているのだ。",
+        "アフターは、stepとendという2つの関数を渡すのだ。",
+        "受け取った側はどちらかを呼ぶだけで、箱は作らないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"60\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">返すのをやめて、呼んでもらう</text><rect x=\"60\" y=\"140\" width=\"560\" height=\"520\" rx=\"16\" fill=\"#fef2f2\"/><rect x=\"660\" y=\"140\" width=\"560\" height=\"520\" rx=\"16\" fill=\"#eff6ff\"/><text x=\"90\" y=\"190\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\">Before：箱あり</text><text x=\"690\" y=\"190\" font-size=\"32\" font-weight=\"bold\" fill=\"#2563eb\">After：箱なし</text><g fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"3\"><rect x=\"200\" y=\"230\" width=\"260\" height=\"90\" rx=\"12\"/><rect x=\"200\" y=\"540\" width=\"260\" height=\"90\" rx=\"12\"/><rect x=\"810\" y=\"230\" width=\"260\" height=\"90\" rx=\"12\"/><rect x=\"810\" y=\"540\" width=\"260\" height=\"90\" rx=\"12\"/></g><g font-size=\"32\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"330\" y=\"286\">unfold</text><text x=\"330\" y=\"596\">コールバック</text><text x=\"940\" y=\"286\">unfold</text><text x=\"940\" y=\"596\">コールバック</text></g><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M270 332V524M258 510L270 526L282 510\"/><path d=\"M890 332V524M878 510L890 526L902 510\"/></g><path d=\"M390 528V336M378 350L390 334L402 350\" stroke=\"#dc2626\" stroke-width=\"5\" fill=\"none\"/><path d=\"M990 528V336M978 350L990 334L1002 350\" stroke=\"#2563eb\" stroke-width=\"5\" fill=\"none\"/><g font-size=\"28\"><text x=\"250\" y=\"438\" fill=\"#0f172a\" text-anchor=\"end\">種を渡す</text><text x=\"412\" y=\"415\" fill=\"#dc2626\" font-weight=\"bold\">箱を返す</text><text x=\"412\" y=\"460\" fill=\"#dc2626\">毎回作る</text><text x=\"870\" y=\"415\" fill=\"#0f172a\" text-anchor=\"end\">種と、step</text><text x=\"870\" y=\"460\" fill=\"#0f172a\" text-anchor=\"end\">end を渡す</text><text x=\"1012\" y=\"415\" fill=\"#2563eb\" font-weight=\"bold\">どちらか呼ぶ</text><text x=\"1012\" y=\"460\" fill=\"#2563eb\">箱は作らない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before は箱を返し、After は step か end を呼ぶ",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "how-measured",
+      "kind": "diagram",
+      "heading": "測り方",
+      "lines": [
+        "1つのプロセスで5回空回しして、そのあと10回測るのだ。",
+        "それを10プロセス分集めて、真ん中の値を見るのだ。",
+        "GCの記録は時間を食うから、別のプロセスで測るのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x=\"80\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">空回ししてから、10 回測る</text><text x=\"80\" y=\"170\" font-size=\"30\" fill=\"#64748b\">1 つのプロセスの中</text><path fill=\"#cbd5e1\" d=\"M80 195h60v70h-60zM154 195h60v70h-60zM228 195h60v70h-60zM302 195h60v70h-60zM376 195h60v70h-60z\"/><path fill=\"#2563eb\" d=\"M450 195h60v70h-60zM524 195h60v70h-60zM598 195h60v70h-60zM672 195h60v70h-60zM746 195h60v70h-60zM820 195h60v70h-60zM894 195h60v70h-60zM968 195h60v70h-60zM1042 195h60v70h-60zM1116 195h60v70h-60z\"/><g font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"258\" y=\"312\" fill=\"#64748b\">空回し 5 回</text><text x=\"813\" y=\"312\" fill=\"#2563eb\">本番 10 回の中央値</text></g><path d=\"M640 335V385M626 371L640 387L654 371\" stroke=\"#0f172a\" stroke-width=\"4\" fill=\"none\"/><text x=\"640\" y=\"432\" font-size=\"32\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">これを 10 プロセス分</text><g fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"3\"><rect x=\"80\" y=\"465\" width=\"520\" height=\"120\" rx=\"12\"/><rect x=\"680\" y=\"465\" width=\"520\" height=\"120\" rx=\"12\"/></g><g font-size=\"30\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"340\" y=\"536\">時間だけを測る</text><text x=\"940\" y=\"536\">GC と割り当てを測る</text></g><text x=\"640\" y=\"536\" font-size=\"30\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">別</text><text x=\"640\" y=\"650\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">実装の順番は毎周入れ替える</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "空回し 5 回と本番 10 回を、10 プロセス分集める",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "demo-prepare",
+      "kind": "demo",
+      "heading": "動作と入力を確かめる",
+      "lines": [
+        "まずバージョンを見て、tscで型の間違いがないか調べるのだ。",
+        "次に小さな入力で動かすと、箱ありも箱なしも同じ結果なのだ。",
+        "続いて、記事の入力1,000件の中身を数えてみたのだ。",
+        "514件は1歩目で終わって、何も作らない入力だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-boxed",
+      "kind": "demo",
+      "heading": "箱ありを計測",
+      "lines": [
+        "ここから箱ありの計測なのだ。約2分45秒を早送りするのだ。",
+        "表の1行目が、記事の入力での箱あり、74.70ミリ秒なのだ。",
+        "その下のタプルは配列を箱にした版で、95.92ミリ秒なのだ。",
+        "右のほうのGCsは掃除の回数で、26回と36回なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-unboxed",
+      "kind": "demo",
+      "heading": "箱なしと対照を計測",
+      "lines": [
+        "今度は箱なしと、対照の箱ありを交互に測るのだ。",
+        "1行目の箱なしは60.35ミリ秒、次の対照は88.45ミリ秒なのだ。",
+        "GCは13回と26回で、箱なしはちょうど半分なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-compare",
+      "kind": "demo",
+      "heading": "2つを比べる",
+      "lines": [
+        "最後に比べると、左のsame runの列が1.47倍なのだ。",
+        "右端は同じコード同士の比なのに、1.18倍もあるのだ。",
+        "一番下の行は0で、出力の食い違いはなかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "speed-result",
+      "kind": "diagram",
+      "heading": "どの入力でも箱なしが速い",
+      "lines": [
+        "4種類の入力すべてで、箱なしのほうが速かったのだ。",
+        "差は1.29倍から1.47倍で、記事の主張と同じ向きなのだ。",
+        "記事とは環境も測り方も違うから、倍率の優劣は言えないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"80\" y=\"90\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">箱ありは箱なしの何倍かかるか</text><text x=\"80\" y=\"143\" font-size=\"28\" fill=\"#64748b\">点線は箱なし（1 倍）・録画した回</text><g fill=\"#2563eb\"><rect x=\"150\" y=\"232\" width=\"170\" height=\"368\"/><rect x=\"420\" y=\"250\" width=\"170\" height=\"350\"/><rect x=\"690\" y=\"275\" width=\"170\" height=\"325\"/><rect x=\"960\" y=\"277\" width=\"170\" height=\"323\"/></g><line x1=\"100\" y1=\"350\" x2=\"1180\" y2=\"350\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/><line x1=\"100\" y1=\"600\" x2=\"1180\" y2=\"600\" stroke=\"#0f172a\" stroke-width=\"3\"/><g font-size=\"36\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"235\" y=\"216\">1.47 倍</text><text x=\"505\" y=\"234\">1.40 倍</text><text x=\"775\" y=\"259\">1.30 倍</text><text x=\"1045\" y=\"261\">1.29 倍</text></g><g font-size=\"28\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"235\" y=\"645\">記事の入力</text><text x=\"505\" y=\"645\">1,000 要素</text><text x=\"775\" y=\"645\">10 万要素</text><text x=\"1045\" y=\"645\">1,000 万要素</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じ時間帯に測った箱あり ÷ 箱なしの時間の比",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "allocation",
+      "kind": "diagram",
+      "heading": "差は箱1個ぶん",
+      "lines": [
+        "1要素あたり、箱なしは29.6バイト、箱ありは69.0バイトなのだ。",
+        "差の約40バイトは、オブジェクト1個とほぼ同じ大きさなのだ。",
+        "箱なしでもGCは13回。結果の配列を作るだけでも走るのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x=\"80\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">1 要素あたりの割り当て</text><text x=\"260\" y=\"170\" font-size=\"28\" fill=\"#64748b\">記事の入力・バイト数</text><text x=\"1130\" y=\"170\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">GC の回数</text><g font-size=\"32\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"end\"><text x=\"235\" y=\"252\">箱なし</text><text x=\"235\" y=\"382\">箱あり</text><text x=\"235\" y=\"512\">タプル</text></g><g fill=\"#2563eb\"><rect x=\"260\" y=\"200\" width=\"178\" height=\"80\"/><rect x=\"260\" y=\"330\" width=\"178\" height=\"80\"/><rect x=\"260\" y=\"460\" width=\"178\" height=\"80\"/></g><g fill=\"#dc2626\"><rect x=\"438\" y=\"330\" width=\"236\" height=\"80\"/><rect x=\"438\" y=\"460\" width=\"380\" height=\"80\"/></g><g font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"349\" y=\"250\">結果の配列</text><text x=\"349\" y=\"380\">結果の配列</text><text x=\"349\" y=\"510\">結果の配列</text><text x=\"556\" y=\"380\">箱 約 40</text><text x=\"628\" y=\"510\">配列の箱 約 63</text></g><g font-size=\"34\" font-weight=\"bold\" fill=\"#0f172a\"><text x=\"458\" y=\"252\">29.6</text><text x=\"694\" y=\"382\">69.0</text><text x=\"838\" y=\"512\">93.0</text></g><g font-size=\"36\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"1130\" y=\"253\">13 回</text><text x=\"1130\" y=\"383\">26 回</text><text x=\"1130\" y=\"513\">36 回</text></g><text x=\"640\" y=\"630\" font-size=\"30\" fill=\"#0f172a\" text-anchor=\"middle\">赤い部分が、すぐ捨てる箱のぶん</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 要素あたりの割り当てと、1 回の計測中の GC 回数",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "control",
+      "kind": "diagram",
+      "heading": "対照が見つけた揺れ",
+      "lines": [
+        "同じ箱ありのコードでも、後で測ると1.18倍遅かったのだ。",
+        "マシンの混み具合が、時間帯によって違ったからなのだ。",
+        "だから、同じ時間帯に交互に測った比を主な数字にしたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"80\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">測る時間帯がずれると揺れる</text><rect x=\"80\" y=\"280\" width=\"480\" height=\"210\" rx=\"14\" fill=\"#f1f5f9\"/><rect x=\"720\" y=\"280\" width=\"480\" height=\"210\" rx=\"14\" fill=\"#eff6ff\"/><g font-size=\"28\" fill=\"#64748b\" text-anchor=\"end\"><text x=\"560\" y=\"264\">Before の側</text><text x=\"1200\" y=\"264\">After の側</text></g><g fill=\"#ffffff\" stroke-width=\"3\"><rect x=\"105\" y=\"310\" width=\"205\" height=\"150\" rx=\"10\" stroke=\"#dc2626\"/><rect x=\"330\" y=\"310\" width=\"205\" height=\"150\" rx=\"10\" stroke=\"#64748b\"/><rect x=\"745\" y=\"310\" width=\"205\" height=\"150\" rx=\"10\" stroke=\"#dc2626\"/><rect x=\"970\" y=\"310\" width=\"205\" height=\"150\" rx=\"10\" stroke=\"#2563eb\"/></g><g font-size=\"26\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"207\" y=\"370\">箱あり</text><text x=\"432\" y=\"370\">タプル</text><text x=\"847\" y=\"370\">箱あり（対照）</text><text x=\"1072\" y=\"370\">箱なし</text></g><g font-size=\"32\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"207\" y=\"425\">74.70 ms</text><text x=\"432\" y=\"425\">95.92 ms</text><text x=\"847\" y=\"425\">88.45 ms</text><text x=\"1072\" y=\"425\">60.35 ms</text></g><path d=\"M207 306V205H847V306\" stroke=\"#dc2626\" stroke-width=\"4\" fill=\"none\"/><text x=\"527\" y=\"188\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">同じコードなのに 1.18 倍</text><path d=\"M847 464V525H1072V464\" stroke=\"#2563eb\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"570\" font-size=\"32\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">交互に測って 1.47 倍</text><path d=\"M80 625H1190M1174 611L1192 625L1174 639\" stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"/><text x=\"640\" y=\"672\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">時間の流れ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じ箱ありのコードでも、測る時間帯で値が動く",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "gc-share",
+      "kind": "diagram",
+      "heading": "GCだけが理由ではない",
+      "lines": [
+        "では、GCだけが遅い理由かというと、そうではないのだ。",
+        "GCの時間で説明できるのは、差の3割ほどだったのだ。",
+        "残りは箱を作る手間などが考えられるけど、測っていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x=\"80\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">GC で説明できるのは 3 割ほど</text><text x=\"640\" y=\"195\" font-size=\"32\" fill=\"#0f172a\" text-anchor=\"middle\">箱ありと箱なしの差 22.8〜28.1 ms</text><path d=\"M80 250V222H1200V250\" stroke=\"#0f172a\" stroke-width=\"3\" fill=\"none\"/><rect x=\"80\" y=\"265\" width=\"336\" height=\"150\" fill=\"#2563eb\"/><rect x=\"416\" y=\"265\" width=\"784\" height=\"150\" fill=\"#e2e8f0\"/><g text-anchor=\"middle\"><text x=\"248\" y=\"330\" font-size=\"34\" font-weight=\"bold\" fill=\"#ffffff\">GC の時間</text><text x=\"248\" y=\"378\" font-size=\"30\" fill=\"#ffffff\">6.5〜7.5 ms</text><text x=\"808\" y=\"330\" font-size=\"34\" font-weight=\"bold\" fill=\"#0f172a\">残りは測っていない</text><text x=\"808\" y=\"378\" font-size=\"28\" fill=\"#0f172a\">箱を作って書く手間など？</text></g><text x=\"80\" y=\"490\" font-size=\"30\" font-weight=\"bold\" fill=\"#dc2626\">読むときの注意</text><g fill=\"#dc2626\"><circle cx=\"95\" cy=\"537\" r=\"7\"/><circle cx=\"95\" cy=\"592\" r=\"7\"/></g><g font-size=\"30\" fill=\"#0f172a\"><text x=\"120\" y=\"548\">GC と時間は別のプロセスの値</text><text x=\"120\" y=\"603\">単純な引き算はできない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "時間の差のうち、GC の時間の差は 3 割ほど",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "箱に入れないほうが速いという話は、手元でも再現したのだ。",
+        "比べるもの同士は、同じ時間帯に交互に測るのが安全なのだ。",
+        "別の実行環境やCPUではまだ試していないから、そこは注意なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x=\"80\" y=\"95\" font-size=\"42\" font-weight=\"bold\" fill=\"#0f172a\">分かったことと、まだのこと</text><text x=\"80\" y=\"170\" font-size=\"32\" font-weight=\"bold\" fill=\"#2563eb\">分かったこと</text><g fill=\"#2563eb\"><circle cx=\"110\" cy=\"245\" r=\"30\"/><circle cx=\"110\" cy=\"385\" r=\"30\"/><circle cx=\"110\" cy=\"525\" r=\"30\"/></g><g font-size=\"32\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"110\" y=\"257\">1</text><text x=\"110\" y=\"397\">2</text><text x=\"110\" y=\"537\">3</text></g><g font-size=\"32\" font-weight=\"bold\" fill=\"#0f172a\"><text x=\"165\" y=\"243\">箱なしが速い</text><text x=\"165\" y=\"383\">割り当てが減る</text><text x=\"165\" y=\"523\">比べるなら交互に測る</text></g><g font-size=\"28\" fill=\"#64748b\"><text x=\"165\" y=\"287\">記事の入力で 1.46〜1.47 倍</text><text x=\"165\" y=\"427\">1 要素あたり約 40 バイト</text><text x=\"165\" y=\"567\">時間帯の揺れは 10〜20% 程度</text></g><rect x=\"720\" y=\"130\" width=\"480\" height=\"480\" rx=\"16\" fill=\"#f1f5f9\"/><text x=\"760\" y=\"195\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\">確かめていないこと</text><g font-size=\"30\" fill=\"#0f172a\"><text x=\"760\" y=\"275\">Node.js 26 や Bun</text><text x=\"760\" y=\"355\">x86 の CPU</text><text x=\"760\" y=\"435\">インライン化の影響</text><text x=\"760\" y=\"515\">箱を使い回す書き方</text></g><g stroke=\"#cbd5e1\" stroke-width=\"2\"><line x1=\"760\" y1=\"303\" x2=\"1160\" y2=\"303\"/><line x1=\"760\" y1=\"383\" x2=\"1160\" y2=\"383\"/><line x1=\"760\" y1=\"463\" x2=\"1160\" y2=\"463\"/></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "分かったことと、確かめていないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

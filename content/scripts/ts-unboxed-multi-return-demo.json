@@ -1,0 +1,149 @@
+{
+  "title": "箱あり・箱なしの unfold をターミナルで測る",
+  "scenes": [
+    {
+      "id": "before-intro",
+      "kind": "demo",
+      "heading": "箱ありの版から始める",
+      "lines": [
+        "まずは2つの値を箱、つまりオブジェクトで返す版なのだ。",
+        "最初のコマンドで、Node.js 24と型検査の道具の版を確認なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-typecheck",
+      "kind": "demo",
+      "heading": "型を検査する",
+      "lines": [
+        "次は型の検査だけをするコマンドなのだ。",
+        "ノー・タイプ・エラーズと出れば、型の間違いはないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-small-and-inputs",
+      "kind": "demo",
+      "heading": "小さく動かし入力を数える",
+      "lines": [
+        "小さな入力では、箱ありも箱なしも0、3、6、9で同じなのだ。",
+        "続いて記事の入力1,000件を数えるのだ。",
+        "514件は1歩目で終わり、要素を作らないと分かったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-measure",
+      "kind": "demo",
+      "heading": "箱ありを計測する",
+      "lines": [
+        "ここが本番、箱ありの2種類を10プロセスずつ測るのだ。",
+        "実際は166秒かかるので、待ち時間は早送りなのだ。",
+        "表が出たら、記事の入力を表すarticleの行を見るのだ。",
+        "オブジェクトの箱は中央値74.70ミリ秒なのだ。",
+        "配列に詰めるタプルは95.92ミリ秒で、もっと遅いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-recap",
+      "kind": "demo",
+      "heading": "箱ありのメモリとGC",
+      "lines": [
+        "箱ありは1要素68.9バイト、メモリ掃除のGCは26回なのだ。",
+        "次は箱なし、stepとendの関数を渡す版なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-prepare",
+      "kind": "demo",
+      "heading": "箱なしも同じ手順で確認",
+      "lines": [
+        "条件をそろえるため、同じ版かどうかを先に確かめるのだ。",
+        "型の検査も、もう一度動かすのだ。",
+        "こちらもエラーなしで通ったのだ。",
+        "小さな入力の結果も、さっきと同じ0、3、6、9なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-measure",
+      "kind": "demo",
+      "heading": "箱なしと対照を計測する",
+      "lines": [
+        "今度は箱なしと、対照の箱ありを交互に測るのだ。",
+        "対照は同じコードの測り直しで、測り方の揺れが分かるのだ。",
+        "表が出たら、またarticleの行を見るのだ。",
+        "箱なしは60.35ミリ秒、対照の箱ありは88.45ミリ秒なのだ。",
+        "箱なしは1要素29.6バイトで、GCも13回は走っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "2つの結果を比べる",
+      "lines": [
+        "最後に比を出すのだ。左のsame runの列が主役なのだ。",
+        "記事の入力では、箱ありが1.47倍遅かったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-recap",
+      "kind": "demo",
+      "heading": "揺れに注意してまとめ",
+      "lines": [
+        "同じコードの対照でも1.18倍ずれたので、同じ時間帯で比べるのだ。",
+        "出力の食い違いは0件、箱なしのほうが速かったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

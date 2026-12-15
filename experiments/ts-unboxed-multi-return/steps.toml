@@ -1,0 +1,67 @@
+# unfold with boxed returns (Before) vs step/end continuations (After), on
+# Node.js 24 with its built-in TypeScript type stripping.
+# `uv run digest term ts-unboxed-multi-return`.
+title = "戻り値を箱に入れない unfold は速いか"
+
+[fetch]  # the only phase with network: typescript + @types/node for tsc, pinned by package-lock.json
+cmd = ["mkdir -p /work/cache/npm && cp package.json package-lock.json /work/cache/npm/ && cd /work/cache/npm && npm ci --ignore-scripts --no-audit --no-fund"]
+
+[[side]]
+name = "before"
+title = "毎ステップ { seed, result } の箱を返す"
+show = ["before/unfold.mts#L1-L22", "shared/bench.mts#L36-L42"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "Node.js と TypeScript のバージョン"
+  cmd = "node --version && /work/cache/npm/node_modules/.bin/tsc --version"
+
+  [[side.step]]
+  title = "型を検査する（tsc --noEmit）"
+  cmd = "/work/cache/npm/node_modules/.bin/tsc -p . && echo 'tsc: no type errors'"
+  expect = "no type errors"
+
+  [[side.step]]
+  title = "小さな入力で unfold を動かす"
+  cmd = "node shared/demo.mts"
+  expect = "[0,3,6,9]"
+
+  [[side.step]]
+  title = "記事の入力 1,000 件を数える"
+  cmd = "node shared/inputs.mts"
+  expect = "inputs: 1000"
+
+  [[side.step]]
+  title = "箱あり（オブジェクトとタプル）を 10 プロセスずつ計測"
+  cmd = "node shared/driver.mts before/results 10 boxed tuple"
+  expect = "round 10/10"
+
+[[side]]
+name = "after"
+title = "step と end を渡して呼んでもらう"
+show = ["after/unfold.mts#L1-L26", "shared/bench.mts#L50-L56"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "Node.js と TypeScript のバージョン"
+  cmd = "node --version && /work/cache/npm/node_modules/.bin/tsc --version"
+
+  [[side.step]]
+  title = "型を検査する（tsc --noEmit）"
+  cmd = "/work/cache/npm/node_modules/.bin/tsc -p . && echo 'tsc: no type errors'"
+  expect = "no type errors"
+
+  [[side.step]]
+  title = "小さな入力で unfold を動かす"
+  cmd = "node shared/demo.mts"
+  expect = "[0,3,6,9]"
+
+  [[side.step]]
+  title = "箱なしと対照（箱ありをもう一度）を 10 プロセスずつ計測"
+  cmd = "node shared/driver.mts after/results 10 unboxed boxed-control"
+  expect = "round 10/10"
+
+  [[side.step]]
+  title = "Before と After を比べる"
+  cmd = "node shared/compare.mts /work/out/before/results/bench.json after/results/bench.json"
+  expect = "output mismatches across all implementations and workloads: 0"
