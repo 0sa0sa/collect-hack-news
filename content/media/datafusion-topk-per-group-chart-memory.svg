@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 回のクエリでのプロセスの最大メモリ（MB、5 回の中央値）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">新しいプロセスで 1 回だけ流したときの最大 RSS（Python と DataFusion 本体を含む）。コンテナの上限は 2 GB（2048 MB）</text>
+<circle cx="298" cy="134" r="7" fill="#257de0"/>
+<text x="314.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">Before（設定オフ・ソート）</text>
+<rect x="590" y="127" width="14" height="14" fill="#f47230"/>
+<text x="612.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">After（設定オン・PartitionedTopKExec）</text>
+<line x1="290.0" y1="175" x2="290.0" y2="565" stroke="#e5e5e5"/>
+<text x="290.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="438.0" y1="175" x2="438.0" y2="565" stroke="#e5e5e5"/>
+<text x="438.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<line x1="586.0" y1="175" x2="586.0" y2="565" stroke="#e5e5e5"/>
+<text x="586.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1000</text>
+<line x1="734.0" y1="175" x2="734.0" y2="565" stroke="#e5e5e5"/>
+<text x="734.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1500</text>
+<line x1="882.0" y1="175" x2="882.0" y2="565" stroke="#e5e5e5"/>
+<text x="882.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<line x1="1030.0" y1="175" x2="1030.0" y2="565" stroke="#e5e5e5"/>
+<text x="1030.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2500</text>
+<line x1="896.2" y1="175" x2="896.2" y2="565" stroke="#c0392b" stroke-dasharray="6 4"/>
+<text x="890.2" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#c0392b" text-anchor="end" font-weight="400">2 GB 上限</text>
+<text x="270.0" y="216.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">クエリなし（土台）</text>
+<rect x="290" y="187" width="36.3" height="18" fill="#257de0" opacity="0.85"><title>クエリなし（土台） before: 122.6 MB</title></rect>
+<text x="334.3" y="202.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">123</text>
+<rect x="290" y="215" width="30.8" height="18" fill="#f47230" opacity="0.85"><title>クエリなし（土台） after: 104.0 MB</title></rect>
+<text x="328.8" y="230.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">104</text>
+<text x="270.0" y="321.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">100 グループ</text>
+<rect x="290" y="292" width="160.0" height="18" fill="#257de0" opacity="0.85"><title>100 グループ before: 540.7 MB</title></rect>
+<text x="458.0" y="307.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">541</text>
+<rect x="290" y="320" width="49.3" height="18" fill="#f47230" opacity="0.85"><title>100 グループ after: 166.6 MB</title></rect>
+<text x="347.3" y="335.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">167</text>
+<text x="270.0" y="426.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">10,000 グループ</text>
+<rect x="290" y="397" width="153.1" height="18" fill="#257de0" opacity="0.85"><title>10,000 グループ before: 517.1 MB</title></rect>
+<text x="451.1" y="412.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">517</text>
+<rect x="290" y="425" width="56.9" height="18" fill="#f47230" opacity="0.85"><title>10,000 グループ after: 192.2 MB</title></rect>
+<text x="354.9" y="440.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">192</text>
+<text x="270.0" y="531.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">1,000,000 グループ</text>
+<rect x="290" y="502" width="173.1" height="18" fill="#257de0" opacity="0.85"><title>1,000,000 グループ before: 584.7 MB</title></rect>
+<text x="471.1" y="517.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">585</text>
+<rect x="290" y="530" width="594.7" height="18" fill="#f47230" opacity="0.85"><title>1,000,000 グループ after: 2009.0 MB</title></rect>
+<text x="892.7" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2009</text>
+</svg>

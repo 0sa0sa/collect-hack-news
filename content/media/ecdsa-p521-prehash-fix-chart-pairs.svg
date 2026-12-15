@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">違う入力 1,000 組で、署名の r が重なった数</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">ナンス k が同じなら r も同じになる。r が同じで s だけ違う組は、勧告が言う危険な状態</text>
+<rect x="60" y="124" width="20" height="20" rx="3" fill="#d03b3b"/>
+<text x="90" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">r が同じで s が違う（ナンスの使い回し）</text>
+<rect x="460" y="124" width="20" height="20" rx="3" fill="#9aa5b1"/>
+<text x="490" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">署名がまるごと同じ（同じ整数に署名）</text>
+<rect x="860" y="124" width="20" height="20" rx="3" fill="#00b894"/>
+<text x="890" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">r が違う（ふつう）</text>
+<text x="60" y="210" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">66 B・最後の 7 ビットだけ違う（勧告の条件）</text>
+<text x="406" y="262" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#f47230" text-anchor="end" font-weight="700">0.17.0（Before）</text>
+<rect x="420.0" y="240" width="780.0" height="32" fill="#d03b3b"/>
+<text x="810.0" y="263" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="406" y="302" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#257de0" text-anchor="end" font-weight="700">0.17.1（After）</text>
+<rect x="420.0" y="280" width="780.0" height="32" fill="#9aa5b1"/>
+<text x="810.0" y="303" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="60" y="360" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">72 B・67 バイト目以降だけ違う（対照）</text>
+<text x="406" y="412" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#f47230" text-anchor="end" font-weight="700">0.17.0（Before）</text>
+<rect x="420.0" y="390" width="780.0" height="32" fill="#9aa5b1"/>
+<text x="810.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="406" y="452" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#257de0" text-anchor="end" font-weight="700">0.17.1（After）</text>
+<rect x="420.0" y="430" width="780.0" height="32" fill="#9aa5b1"/>
+<text x="810.0" y="453" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="60" y="510" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">66 B・無関係な乱数どうし（対照）</text>
+<text x="406" y="562" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#f47230" text-anchor="end" font-weight="700">0.17.0（Before）</text>
+<rect x="420.0" y="540" width="780.0" height="32" fill="#00b894"/>
+<text x="810.0" y="563" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="406" y="602" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#257de0" text-anchor="end" font-weight="700">0.17.1（After）</text>
+<rect x="420.0" y="580" width="780.0" height="32" fill="#00b894"/>
+<text x="810.0" y="603" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">1,000</text>
+<text x="60" y="690" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">鍵を取り出す計算はしていない。数えたのは r と s が一致したかどうかだけ</text>
+</svg>

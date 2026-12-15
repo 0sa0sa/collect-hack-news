@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900">
+<rect width="1280" height="900" fill="#ffffff"/>
+<text x="50.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 回の計測にかかった時間（ミリ秒、短いほど速い）</text>
+<text x="50.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#666666" text-anchor="start" font-weight="400">点 = 1 プロセスの中央値（10 プロセス）、縦棒 = その中央値。軸は図ごとに 0 から</text>
+<text x="50.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">記事の入力 1,000 件 × 10 周</text>
+<text x="50.0" y="178.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ時間帯の箱あり ÷ 箱なし = 1.47 倍</text>
+<line x1="300.0" y1="190" x2="300.0" y2="440" stroke="#e5e5e5"/>
+<text x="300.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="411.7" y1="190" x2="411.7" y2="440" stroke="#e5e5e5"/>
+<text x="411.7" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="523.3" y1="190" x2="523.3" y2="440" stroke="#e5e5e5"/>
+<text x="523.3" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="635.0" y1="190" x2="635.0" y2="440" stroke="#e5e5e5"/>
+<text x="635.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">150</text>
+<text x="50.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<circle cx="471.6" cy="217" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 1: 76.82 ms</title></circle>
+<circle cx="473.1" cy="225" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 2: 77.49 ms</title></circle>
+<circle cx="486.0" cy="233" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 3: 83.28 ms</title></circle>
+<circle cx="468.3" cy="221" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 4: 75.34 ms</title></circle>
+<circle cx="484.4" cy="229" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 5: 82.55 ms</title></circle>
+<circle cx="462.7" cy="217" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 6: 72.86 ms</title></circle>
+<circle cx="459.8" cy="225" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 7: 71.53 ms</title></circle>
+<circle cx="465.4" cy="233" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 8: 74.06 ms</title></circle>
+<circle cx="464.1" cy="221" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 9: 73.47 ms</title></circle>
+<circle cx="460.5" cy="229" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 10: 71.87 ms</title></circle>
+<line x1="466.8" y1="205" x2="466.8" y2="245" stroke="#191919" stroke-width="3"/>
+<text x="474.8" y="210.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">74.7</text>
+<text x="50.0" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<circle cx="505.2" cy="275" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 1: 91.89 ms</title></circle>
+<circle cx="510.9" cy="283" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 2: 94.45 ms</title></circle>
+<circle cx="512.4" cy="291" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 3: 95.09 ms</title></circle>
+<circle cx="520.7" cy="279" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 4: 98.82 ms</title></circle>
+<circle cx="576.7" cy="287" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 5: 123.87 ms</title></circle>
+<circle cx="516.1" cy="275" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 6: 96.75 ms</title></circle>
+<circle cx="530.2" cy="283" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 7: 103.07 ms</title></circle>
+<circle cx="507.7" cy="291" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 8: 92.98 ms</title></circle>
+<circle cx="500.2" cy="279" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 9: 89.64 ms</title></circle>
+<circle cx="571.1" cy="287" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 10: 121.40 ms</title></circle>
+<line x1="514.2" y1="263" x2="514.2" y2="303" stroke="#191919" stroke-width="3"/>
+<text x="522.2" y="268.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">95.9</text>
+<text x="50.0" y="348.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<circle cx="448.7" cy="333" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 1: 66.58 ms</title></circle>
+<circle cx="412.8" cy="341" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 2: 50.49 ms</title></circle>
+<circle cx="460.8" cy="349" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 3: 71.99 ms</title></circle>
+<circle cx="455.8" cy="337" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 4: 69.77 ms</title></circle>
+<circle cx="458.8" cy="345" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 5: 71.12 ms</title></circle>
+<circle cx="464.0" cy="333" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 6: 73.43 ms</title></circle>
+<circle cx="413.3" cy="341" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 7: 50.72 ms</title></circle>
+<circle cx="413.1" cy="349" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 8: 50.63 ms</title></circle>
+<circle cx="420.9" cy="337" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 9: 54.13 ms</title></circle>
+<circle cx="409.2" cy="345" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 10: 48.89 ms</title></circle>
+<line x1="434.8" y1="321" x2="434.8" y2="361" stroke="#191919" stroke-width="3"/>
+<text x="442.8" y="326.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">60.4</text>
+<text x="50.0" y="406.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">対照: 箱ありをもう一度</text>
+<circle cx="516.4" cy="391" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 1: 96.88 ms</title></circle>
+<circle cx="476.0" cy="399" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 2: 78.80 ms</title></circle>
+<circle cx="542.2" cy="407" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 3: 108.43 ms</title></circle>
+<circle cx="539.6" cy="395" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 4: 107.29 ms</title></circle>
+<circle cx="549.2" cy="403" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 5: 111.60 ms</title></circle>
+<circle cx="551.7" cy="391" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 6: 112.72 ms</title></circle>
+<circle cx="478.7" cy="399" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 7: 80.02 ms</title></circle>
+<circle cx="465.6" cy="407" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 8: 74.16 ms</title></circle>
+<circle cx="466.0" cy="395" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 9: 74.31 ms</title></circle>
+<circle cx="464.7" cy="403" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 10: 73.76 ms</title></circle>
+<line x1="497.5" y1="379" x2="497.5" y2="419" stroke="#191919" stroke-width="3"/>
+<text x="505.5" y="384.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">88.4</text>
+<text x="665.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">1,000 要素 × 2,000 回</text>
+<text x="665.0" y="178.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ時間帯の箱あり ÷ 箱なし = 1.40 倍</text>
+<line x1="915.0" y1="190" x2="915.0" y2="440" stroke="#e5e5e5"/>
+<text x="915.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="998.8" y1="190" x2="998.8" y2="440" stroke="#e5e5e5"/>
+<text x="998.8" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="1082.5" y1="190" x2="1082.5" y2="440" stroke="#e5e5e5"/>
+<text x="1082.5" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="1166.2" y1="190" x2="1166.2" y2="440" stroke="#e5e5e5"/>
+<text x="1166.2" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="1250.0" y1="190" x2="1250.0" y2="440" stroke="#e5e5e5"/>
+<text x="1250.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="665.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<circle cx="1122.5" cy="217" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 1: 12.39 ms</title></circle>
+<circle cx="1143.5" cy="225" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 2: 13.64 ms</title></circle>
+<circle cx="1135.6" cy="233" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 3: 13.17 ms</title></circle>
+<circle cx="1123.2" cy="221" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 4: 12.43 ms</title></circle>
+<circle cx="1135.0" cy="229" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 5: 13.13 ms</title></circle>
+<circle cx="1124.7" cy="217" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 6: 12.52 ms</title></circle>
+<circle cx="1132.7" cy="225" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 7: 13.00 ms</title></circle>
+<circle cx="1120.4" cy="233" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 8: 12.26 ms</title></circle>
+<circle cx="1127.6" cy="221" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 9: 12.69 ms</title></circle>
+<circle cx="1181.6" cy="229" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 10: 15.92 ms</title></circle>
+<line x1="1130.2" y1="205" x2="1130.2" y2="245" stroke="#191919" stroke-width="3"/>
+<text x="1138.2" y="210.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">12.8</text>
+<text x="665.0" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<circle cx="1160.5" cy="275" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 1: 14.66 ms</title></circle>
+<circle cx="1171.5" cy="283" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 2: 15.31 ms</title></circle>
+<circle cx="1169.9" cy="291" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 3: 15.22 ms</title></circle>
+<circle cx="1172.1" cy="279" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 4: 15.35 ms</title></circle>
+<circle cx="1170.2" cy="287" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 5: 15.24 ms</title></circle>
+<circle cx="1178.6" cy="275" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 6: 15.74 ms</title></circle>
+<circle cx="1176.2" cy="283" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 7: 15.60 ms</title></circle>
+<circle cx="1141.8" cy="291" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 8: 13.54 ms</title></circle>
+<circle cx="1172.3" cy="279" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 9: 15.36 ms</title></circle>
+<circle cx="1246.4" cy="287" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 10: 19.79 ms</title></circle>
+<line x1="1171.8" y1="263" x2="1171.8" y2="303" stroke="#191919" stroke-width="3"/>
+<text x="1179.8" y="268.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">15.3</text>
+<text x="665.0" y="348.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<circle cx="1105.8" cy="333" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 1: 11.39 ms</title></circle>
+<circle cx="1104.9" cy="341" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 2: 11.33 ms</title></circle>
+<circle cx="1098.5" cy="349" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 3: 10.95 ms</title></circle>
+<circle cx="1119.3" cy="337" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 4: 12.20 ms</title></circle>
+<circle cx="1116.2" cy="345" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 5: 12.01 ms</title></circle>
+<circle cx="1127.5" cy="333" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 6: 12.69 ms</title></circle>
+<circle cx="1064.1" cy="341" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 7: 8.90 ms</title></circle>
+<circle cx="1058.0" cy="349" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 8: 8.54 ms</title></circle>
+<circle cx="1053.4" cy="337" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 9: 8.26 ms</title></circle>
+<circle cx="1059.1" cy="345" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 10: 8.60 ms</title></circle>
+<line x1="1101.7" y1="321" x2="1101.7" y2="361" stroke="#191919" stroke-width="3"/>
+<text x="1109.7" y="326.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">11.1</text>
+<text x="665.0" y="406.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">対照: 箱ありをもう一度</text>
+<circle cx="1194.0" cy="391" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 1: 16.66 ms</title></circle>
+<circle cx="1158.1" cy="399" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 2: 14.51 ms</title></circle>
+<circle cx="1197.5" cy="407" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 3: 16.87 ms</title></circle>
+<circle cx="1223.8" cy="395" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 4: 18.44 ms</title></circle>
+<circle cx="1231.8" cy="403" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 5: 18.91 ms</title></circle>
+<circle cx="1213.6" cy="391" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 6: 17.83 ms</title></circle>
+<circle cx="1134.1" cy="399" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 7: 13.08 ms</title></circle>
+<circle cx="1138.0" cy="407" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 8: 13.31 ms</title></circle>
+<circle cx="1129.5" cy="395" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 9: 12.81 ms</title></circle>
+<circle cx="1132.9" cy="403" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 10: 13.01 ms</title></circle>
+<line x1="1176.0" y1="379" x2="1176.0" y2="419" stroke="#191919" stroke-width="3"/>
+<text x="1184.0" y="384.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">15.6</text>
+<text x="50.0" y="525.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">10 万要素 × 20 回</text>
+<text x="50.0" y="553.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ時間帯の箱あり ÷ 箱なし = 1.30 倍</text>
+<line x1="300.0" y1="565" x2="300.0" y2="815" stroke="#e5e5e5"/>
+<text x="300.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="367.0" y1="565" x2="367.0" y2="815" stroke="#e5e5e5"/>
+<text x="367.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="434.0" y1="565" x2="434.0" y2="815" stroke="#e5e5e5"/>
+<text x="434.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="501.0" y1="565" x2="501.0" y2="815" stroke="#e5e5e5"/>
+<text x="501.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="568.0" y1="565" x2="568.0" y2="815" stroke="#e5e5e5"/>
+<text x="568.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="635.0" y1="565" x2="635.0" y2="815" stroke="#e5e5e5"/>
+<text x="635.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">25</text>
+<text x="50.0" y="607.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<circle cx="495.3" cy="592" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 1: 14.57 ms</title></circle>
+<circle cx="504.3" cy="600" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 2: 15.25 ms</title></circle>
+<circle cx="503.5" cy="608" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 3: 15.19 ms</title></circle>
+<circle cx="512.0" cy="596" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 4: 15.82 ms</title></circle>
+<circle cx="509.6" cy="604" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 5: 15.64 ms</title></circle>
+<circle cx="499.3" cy="592" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 6: 14.88 ms</title></circle>
+<circle cx="502.1" cy="600" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 7: 15.08 ms</title></circle>
+<circle cx="501.6" cy="608" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 8: 15.04 ms</title></circle>
+<circle cx="497.4" cy="596" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 9: 14.73 ms</title></circle>
+<circle cx="578.0" cy="604" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 10: 20.75 ms</title></circle>
+<line x1="502.8" y1="580" x2="502.8" y2="620" stroke="#191919" stroke-width="3"/>
+<text x="510.8" y="585.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">15.1</text>
+<text x="50.0" y="665.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<circle cx="541.4" cy="650" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 1: 18.02 ms</title></circle>
+<circle cx="542.5" cy="658" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 2: 18.09 ms</title></circle>
+<circle cx="551.3" cy="666" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 3: 18.75 ms</title></circle>
+<circle cx="560.9" cy="654" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 4: 19.47 ms</title></circle>
+<circle cx="545.6" cy="662" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 5: 18.33 ms</title></circle>
+<circle cx="528.8" cy="650" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 6: 17.08 ms</title></circle>
+<circle cx="530.4" cy="658" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 7: 17.20 ms</title></circle>
+<circle cx="526.0" cy="666" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 8: 16.87 ms</title></circle>
+<circle cx="528.6" cy="654" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 9: 17.06 ms</title></circle>
+<circle cx="583.5" cy="662" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 10: 21.16 ms</title></circle>
+<line x1="542.0" y1="638" x2="542.0" y2="678" stroke="#191919" stroke-width="3"/>
+<text x="550.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">18.1</text>
+<text x="50.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<circle cx="499.3" cy="708" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 1: 14.87 ms</title></circle>
+<circle cx="471.5" cy="716" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 2: 12.80 ms</title></circle>
+<circle cx="494.9" cy="724" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 3: 14.54 ms</title></circle>
+<circle cx="548.8" cy="712" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 4: 18.57 ms</title></circle>
+<circle cx="460.4" cy="720" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 5: 11.97 ms</title></circle>
+<circle cx="525.6" cy="708" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 6: 16.84 ms</title></circle>
+<circle cx="450.9" cy="716" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 7: 11.26 ms</title></circle>
+<circle cx="470.9" cy="724" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 8: 12.75 ms</title></circle>
+<circle cx="477.9" cy="712" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 9: 13.27 ms</title></circle>
+<circle cx="430.6" cy="720" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 10: 9.75 ms</title></circle>
+<line x1="474.7" y1="696" x2="474.7" y2="736" stroke="#191919" stroke-width="3"/>
+<text x="482.7" y="701.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">13.0</text>
+<text x="50.0" y="781.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">対照: 箱ありをもう一度</text>
+<circle cx="561.1" cy="766" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 1: 19.49 ms</title></circle>
+<circle cx="559.4" cy="774" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 2: 19.36 ms</title></circle>
+<circle cx="550.4" cy="782" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 3: 18.69 ms</title></circle>
+<circle cx="582.8" cy="770" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 4: 21.11 ms</title></circle>
+<circle cx="500.0" cy="778" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 5: 14.93 ms</title></circle>
+<circle cx="626.0" cy="766" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 6: 24.33 ms</title></circle>
+<circle cx="502.4" cy="774" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 7: 15.11 ms</title></circle>
+<circle cx="501.9" cy="782" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 8: 15.07 ms</title></circle>
+<circle cx="492.8" cy="770" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 9: 14.39 ms</title></circle>
+<circle cx="476.8" cy="778" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 10: 13.19 ms</title></circle>
+<line x1="526.4" y1="754" x2="526.4" y2="794" stroke="#191919" stroke-width="3"/>
+<text x="534.4" y="759.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">16.9</text>
+<text x="665.0" y="525.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">1,000 万要素 × 1 回</text>
+<text x="665.0" y="553.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ時間帯の箱あり ÷ 箱なし = 1.29 倍</text>
+<line x1="915.0" y1="565" x2="915.0" y2="815" stroke="#e5e5e5"/>
+<text x="915.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="1026.7" y1="565" x2="1026.7" y2="815" stroke="#e5e5e5"/>
+<text x="1026.7" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="1138.3" y1="565" x2="1138.3" y2="815" stroke="#e5e5e5"/>
+<text x="1138.3" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="1250.0" y1="565" x2="1250.0" y2="815" stroke="#e5e5e5"/>
+<text x="1250.0" y="841.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">150</text>
+<text x="665.0" y="607.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<circle cx="1104.0" cy="592" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 1: 84.61 ms</title></circle>
+<circle cx="1104.9" cy="600" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 2: 85.04 ms</title></circle>
+<circle cx="1113.8" cy="608" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 3: 89.00 ms</title></circle>
+<circle cx="1117.0" cy="596" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 4: 90.44 ms</title></circle>
+<circle cx="1114.8" cy="604" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 5: 89.47 ms</title></circle>
+<circle cx="1113.6" cy="592" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 6: 88.94 ms</title></circle>
+<circle cx="1117.7" cy="600" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 7: 90.78 ms</title></circle>
+<circle cx="1118.1" cy="608" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 8: 90.96 ms</title></circle>
+<circle cx="1110.2" cy="596" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 9: 87.42 ms</title></circle>
+<circle cx="1151.7" cy="604" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（オブジェクト） プロセス 10: 105.99 ms</title></circle>
+<line x1="1114.3" y1="580" x2="1114.3" y2="620" stroke="#191919" stroke-width="3"/>
+<text x="1122.3" y="585.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">89.2</text>
+<text x="665.0" y="665.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<circle cx="1139.9" cy="650" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 1: 100.72 ms</title></circle>
+<circle cx="1144.3" cy="658" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 2: 102.67 ms</title></circle>
+<circle cx="1138.0" cy="666" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 3: 99.87 ms</title></circle>
+<circle cx="1137.2" cy="654" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 4: 99.47 ms</title></circle>
+<circle cx="1153.4" cy="662" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 5: 106.72 ms</title></circle>
+<circle cx="1143.1" cy="650" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 6: 102.14 ms</title></circle>
+<circle cx="1140.4" cy="658" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 7: 100.93 ms</title></circle>
+<circle cx="1128.2" cy="666" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 8: 95.46 ms</title></circle>
+<circle cx="1121.2" cy="654" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 9: 92.31 ms</title></circle>
+<circle cx="1177.5" cy="662" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Before 箱あり（タプル） プロセス 10: 117.54 ms</title></circle>
+<line x1="1140.2" y1="638" x2="1140.2" y2="678" stroke="#191919" stroke-width="3"/>
+<text x="1148.2" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">100.8</text>
+<text x="665.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<circle cx="1092.4" cy="708" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 1: 79.42 ms</title></circle>
+<circle cx="1082.8" cy="716" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 2: 75.15 ms</title></circle>
+<circle cx="1095.8" cy="724" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 3: 80.95 ms</title></circle>
+<circle cx="1100.0" cy="712" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 4: 82.83 ms</title></circle>
+<circle cx="1106.8" cy="720" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 5: 85.90 ms</title></circle>
+<circle cx="1116.2" cy="708" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 6: 90.09 ms</title></circle>
+<circle cx="1060.5" cy="716" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 7: 65.14 ms</title></circle>
+<circle cx="1054.2" cy="724" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 8: 62.34 ms</title></circle>
+<circle cx="1052.0" cy="712" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 9: 61.36 ms</title></circle>
+<circle cx="1054.6" cy="720" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>After 箱なし（step / end） プロセス 10: 62.51 ms</title></circle>
+<line x1="1087.6" y1="696" x2="1087.6" y2="736" stroke="#191919" stroke-width="3"/>
+<text x="1095.6" y="701.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">77.3</text>
+<text x="665.0" y="781.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">対照: 箱ありをもう一度</text>
+<circle cx="1157.2" cy="766" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 1: 108.47 ms</title></circle>
+<circle cx="1149.1" cy="774" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 2: 104.82 ms</title></circle>
+<circle cx="1157.1" cy="782" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 3: 108.39 ms</title></circle>
+<circle cx="1187.4" cy="770" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 4: 121.97 ms</title></circle>
+<circle cx="1132.8" cy="778" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 5: 97.52 ms</title></circle>
+<circle cx="1143.1" cy="766" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 6: 102.13 ms</title></circle>
+<circle cx="1113.7" cy="774" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 7: 88.99 ms</title></circle>
+<circle cx="1114.9" cy="782" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 8: 89.52 ms</title></circle>
+<circle cx="1112.3" cy="770" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 9: 88.35 ms</title></circle>
+<circle cx="1112.4" cy="778" r="7" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>対照: 箱ありをもう一度 プロセス 10: 88.37 ms</title></circle>
+<line x1="1137.9" y1="754" x2="1137.9" y2="794" stroke="#191919" stroke-width="3"/>
+<text x="1145.9" y="759.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">99.8</text>
+</svg>

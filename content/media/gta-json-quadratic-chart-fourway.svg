@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="34" fill="#191919" text-anchor="start" font-weight="700">6 万 3 千件（10.7 MB）を読み込む時間、10 回ずつ</text>
+<text x="60" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">点 = 1 回、縦棒 = 中央値。横軸は対数（目盛り 1 つで 10 倍）</text>
+<circle cx="68" cy="138" r="8" fill="#257de0"/>
+<text x="84" y="145" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">sscanf に残り全部を渡す</text>
+<circle cx="398" cy="138" r="8" fill="#f47230"/>
+<text x="414" y="145" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">sscanf に短い写しを渡す</text>
+<line x1="400.0" y1="170" x2="400.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="400.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.01 秒</text>
+<line x1="546.0" y1="170" x2="546.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="546.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0.1 秒</text>
+<line x1="692.0" y1="170" x2="692.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="692.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">1 秒</text>
+<line x1="838.0" y1="170" x2="838.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="838.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">10 秒</text>
+<line x1="984.0" y1="170" x2="984.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="984.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">100 秒</text>
+<line x1="1130.0" y1="170" x2="1130.0" y2="640" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1130.0" y="672" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">1000 秒</text>
+<text x="60" y="225.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">Before（どちらも直さない）</text>
+<circle cx="968.1" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 1 回目: 77.830 秒</title></circle>
+<circle cx="986.9" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 2 回目: 104.748 秒</title></circle>
+<circle cx="978.3" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 3 回目: 91.381 秒</title></circle>
+<circle cx="968.0" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 4 回目: 77.721 秒</title></circle>
+<circle cx="968.2" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 5 回目: 77.895 秒</title></circle>
+<circle cx="968.4" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 6 回目: 78.226 秒</title></circle>
+<circle cx="968.2" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 7 回目: 77.986 秒</title></circle>
+<circle cx="968.3" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 8 回目: 78.099 秒</title></circle>
+<circle cx="968.4" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 9 回目: 78.193 秒</title></circle>
+<circle cx="968.4" cy="217.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before（どちらも直さない） 10 回目: 78.185 秒</title></circle>
+<line x1="968.4" y1="195.0" x2="968.4" y2="239.0" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="1150" y="225.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">78.1 秒</text>
+<text x="60" y="319.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">重複チェックだけ直す</text>
+<circle cx="968.1" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 1 回目: 77.846 秒</title></circle>
+<circle cx="967.9" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 2 回目: 77.611 秒</title></circle>
+<circle cx="967.7" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 3 回目: 77.350 秒</title></circle>
+<circle cx="967.8" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 4 回目: 77.449 秒</title></circle>
+<circle cx="967.9" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 5 回目: 77.528 秒</title></circle>
+<circle cx="967.6" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 6 回目: 77.263 秒</title></circle>
+<circle cx="967.8" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 7 回目: 77.438 秒</title></circle>
+<circle cx="967.6" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 8 回目: 77.239 秒</title></circle>
+<circle cx="967.8" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 9 回目: 77.471 秒</title></circle>
+<circle cx="967.8" cy="311.0" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>重複チェックだけ直す 10 回目: 77.486 秒</title></circle>
+<line x1="967.8" y1="289.0" x2="967.8" y2="333.0" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="1150" y="319.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">77.5 秒</text>
+<text x="60" y="413.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">sscanf の入力だけ直す</text>
+<circle cx="660.5" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 1 回目: 0.609 秒</title></circle>
+<circle cx="660.9" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 2 回目: 0.613 秒</title></circle>
+<circle cx="660.4" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 3 回目: 0.607 秒</title></circle>
+<circle cx="661.6" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 4 回目: 0.619 秒</title></circle>
+<circle cx="660.8" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 5 回目: 0.611 秒</title></circle>
+<circle cx="659.4" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 6 回目: 0.598 秒</title></circle>
+<circle cx="660.1" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 7 回目: 0.605 秒</title></circle>
+<circle cx="661.6" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 8 回目: 0.620 秒</title></circle>
+<circle cx="661.9" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 9 回目: 0.622 秒</title></circle>
+<circle cx="661.2" cy="405.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>sscanf の入力だけ直す 10 回目: 0.615 秒</title></circle>
+<line x1="660.9" y1="383.0" x2="660.9" y2="427.0" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="1150" y="413.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">0.61 秒</text>
+<text x="60" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">対照: 逆順に探すだけ</text>
+<circle cx="670.3" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 1 回目: 0.710 秒</title></circle>
+<circle cx="670.9" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 2 回目: 0.716 秒</title></circle>
+<circle cx="668.4" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 3 回目: 0.689 秒</title></circle>
+<circle cx="669.9" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 4 回目: 0.705 秒</title></circle>
+<circle cx="669.7" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 5 回目: 0.704 秒</title></circle>
+<circle cx="666.6" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 6 回目: 0.670 秒</title></circle>
+<circle cx="670.2" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 7 回目: 0.709 秒</title></circle>
+<circle cx="669.3" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 8 回目: 0.699 秒</title></circle>
+<circle cx="669.3" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 9 回目: 0.699 秒</title></circle>
+<circle cx="669.2" cy="499.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>対照: 逆順に探すだけ 10 回目: 0.698 秒</title></circle>
+<line x1="669.5" y1="477.0" x2="669.5" y2="521.0" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="1150" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">0.70 秒</text>
+<text x="60" y="601.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="400">After（両方直す）</text>
+<circle cx="523.0" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 1 回目: 0.070 秒</title></circle>
+<circle cx="523.4" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 2 回目: 0.070 秒</title></circle>
+<circle cx="524.3" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 3 回目: 0.071 秒</title></circle>
+<circle cx="524.1" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 4 回目: 0.071 秒</title></circle>
+<circle cx="522.8" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 5 回目: 0.069 秒</title></circle>
+<circle cx="523.2" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 6 回目: 0.070 秒</title></circle>
+<circle cx="524.7" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 7 回目: 0.071 秒</title></circle>
+<circle cx="525.3" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 8 回目: 0.072 秒</title></circle>
+<circle cx="523.4" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 9 回目: 0.070 秒</title></circle>
+<circle cx="522.5" cy="593.0" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After（両方直す） 10 回目: 0.069 秒</title></circle>
+<line x1="523.4" y1="571.0" x2="523.4" y2="615.0" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="1150" y="601.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">0.070 秒</text>
+</svg>

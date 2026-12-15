@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ゴルーチンを 1 個から 2 個にしたときの処理量の伸び（倍、幾何平均）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">2 CPU のコンテナ。理想は 2.0×、1.0× より下は 2 個にしてかえって遅くなったこと。線 = 6 条件（キー 2 種 × 件数 3 種）の最小〜最大</text>
+<circle cx="308" cy="124" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="324.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">sync.Map</text>
+<polygon points="436,114.9 445.1,124 436,133.1 426.9,124" fill="#f47230" stroke="#ffffff" stroke-width="2"></polygon>
+<text x="452.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">xsync.Map</text>
+<rect x="568" y="117" width="14" height="14" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="591.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">RWMutex+map</text>
+<line x1="300.0" y1="160" x2="300.0" y2="620" stroke="#e5e5e5" stroke-dasharray=""/>
+<text x="300.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.25×</text>
+<line x1="470.0" y1="160" x2="470.0" y2="620" stroke="#e5e5e5" stroke-dasharray=""/>
+<text x="470.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.5×</text>
+<line x1="640.0" y1="160" x2="640.0" y2="620" stroke="#666666" stroke-dasharray=""/>
+<text x="640.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1×</text>
+<line x1="810.0" y1="160" x2="810.0" y2="620" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="810.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2×</text>
+<line x1="980.0" y1="160" x2="980.0" y2="620" stroke="#e5e5e5" stroke-dasharray=""/>
+<text x="980.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4×</text>
+<line x1="1150.0" y1="160" x2="1150.0" y2="620" stroke="#e5e5e5" stroke-dasharray=""/>
+<text x="1150.0" y="648.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8×</text>
+<text x="50.0" y="194.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">読み取り 100%</text>
+<text x="280.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">sync.Map</text>
+<line x1="785.9" y1="226" x2="1117.2" y2="226" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="867.1205158080982" cy="226" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="1165.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.52×</text>
+<text x="280.0" y="268.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">xsync.Map</text>
+<line x1="785.2" y1="262" x2="850.1" y2="262" stroke="#f47230" stroke-width="2" opacity="0.6"/>
+<polygon points="815.4603902758262,252.9 824.5603902758262,262 815.4603902758262,271.1 806.3603902758261,262" fill="#f47230" stroke="#ffffff" stroke-width="2"></polygon>
+<text x="1165.0" y="268.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.05×</text>
+<text x="280.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">RWMutex+map</text>
+<line x1="300.0" y1="298" x2="591.5" y2="298" stroke="#00b894" stroke-width="2" opacity="0.6"/>
+<rect x="301.50319998544956" y="291" width="14" height="14" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="1165.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.26×</text>
+<text x="50.0" y="352.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">読み取り 99%</text>
+<text x="280.0" y="390.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">sync.Map</text>
+<line x1="704.3" y1="384" x2="915.2" y2="384" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="798.8101753454985" cy="384" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="1165.0" y="390.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.91×</text>
+<text x="280.0" y="426.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">xsync.Map</text>
+<line x1="765.7" y1="420" x2="849.6" y2="420" stroke="#f47230" stroke-width="2" opacity="0.6"/>
+<polygon points="790.2494786095242,410.9 799.3494786095242,420 790.2494786095242,429.1 781.1494786095242,420" fill="#f47230" stroke="#ffffff" stroke-width="2"></polygon>
+<text x="1165.0" y="426.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.85×</text>
+<text x="280.0" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">RWMutex+map</text>
+<line x1="621.9" y1="456" x2="645.1" y2="456" stroke="#00b894" stroke-width="2" opacity="0.6"/>
+<rect x="627.7699330374888" y="449" width="14" height="14" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="1165.0" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.98×</text>
+<text x="50.0" y="510.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">読み取り 75%</text>
+<text x="280.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">sync.Map</text>
+<line x1="600.0" y1="542" x2="928.0" y2="542" stroke="#257de0" stroke-width="2" opacity="0.6"/>
+<circle cx="732.1315825585102" cy="542" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="1165.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.46×</text>
+<text x="280.0" y="584.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">xsync.Map</text>
+<line x1="625.3" y1="578" x2="836.5" y2="578" stroke="#f47230" stroke-width="2" opacity="0.6"/>
+<polygon points="714.8274224148632,568.9 723.9274224148633,578 714.8274224148632,587.1 705.7274224148632,578" fill="#f47230" stroke="#ffffff" stroke-width="2"></polygon>
+<text x="1165.0" y="584.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.36×</text>
+<text x="280.0" y="620.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">RWMutex+map</text>
+<line x1="590.4" y1="614" x2="600.6" y2="614" stroke="#00b894" stroke-width="2" opacity="0.6"/>
+<rect x="588.0777218927722" y="607" width="14" height="14" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="1165.0" y="620.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.83×</text>
+</svg>

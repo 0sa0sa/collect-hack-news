@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">画像を大きくしたときのバイト数（両対数）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">横軸は一辺の画素数（256・1024・4096）。木の JXL はほとんど増えないが、普通の形式は画素数とともに増える</text>
+<circle cx="68.0" cy="124.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="82.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">PNG（oxipng）</text>
+<circle cx="268.5" cy="124.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="282.5" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">WebP 可逆</text>
+<circle cx="407.0" cy="124.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="421.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">JXL 可逆（cjxl）</text>
+<path d="M623.0,115.0 L632.0,124.0 L623.0,133.0 L614.0,124.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="637.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">JXL 木から（jxl_from_tree）</text>
+<text x="100.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">グラデーション</text>
+<line x1="100" x2="460" y1="380.0" y2="380.0" stroke="#e5e5e5"/>
+<text x="92.0" y="385.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">10 B</text>
+<line x1="100" x2="460" y1="325.7" y2="325.7" stroke="#e5e5e5"/>
+<text x="92.0" y="330.7" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">1.0 kB</text>
+<line x1="100" x2="460" y1="271.4" y2="271.4" stroke="#e5e5e5"/>
+<text x="92.0" y="276.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">100.0 kB</text>
+<line x1="100" x2="460" y1="217.1" y2="217.1" stroke="#e5e5e5"/>
+<text x="92.0" y="222.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">10.00 MB</text>
+<text x="100.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="280.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="460.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M100.0,332.3 L280.0,307.7 L460.0,278.0" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="100.0" cy="332.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="307.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="278.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,356.1 L280.0,335.3 L460.0,305.6" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="100.0" cy="356.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="335.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="305.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,350.8 L280.0,321.1 L460.0,288.6" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="100.0" cy="350.8" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="321.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="288.6" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,368.7 L280.0,368.3 L460.0,357.1" fill="none" stroke="#f2a600" stroke-width="2"/>
+<path d="M100.0,361.7 L107.0,368.7 L100.0,375.7 L93.0,368.7 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M280.0,361.3 L287.0,368.3 L280.0,375.3 L273.0,368.3 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M460.0,350.1 L467.0,357.1 L460.0,364.1 L453.0,357.1 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="456.0" y="345.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="end" font-weight="400">26→70 B</text>
+<text x="500.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">格子じま</text>
+<line x1="500" x2="860" y1="380.0" y2="380.0" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="325.7" y2="325.7" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="271.4" y2="271.4" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="217.1" y2="217.1" stroke="#e5e5e5"/>
+<text x="500.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="680.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="860.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M500.0,332.0 L680.0,307.2 L860.0,277.9" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="500.0" cy="332.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="307.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="277.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,347.8 L680.0,333.6 L860.0,304.7" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="500.0" cy="347.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="333.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="304.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,349.4 L680.0,315.2 L860.0,282.6" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="500.0" cy="349.4" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="315.2" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="282.6" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,361.3 L680.0,361.0 L860.0,353.7" fill="none" stroke="#f2a600" stroke-width="2"/>
+<path d="M500.0,354.3 L507.0,361.3 L500.0,368.3 L493.0,361.3 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M680.0,354.0 L687.0,361.0 L680.0,368.0 L673.0,361.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M860.0,346.7 L867.0,353.7 L860.0,360.7 L853.0,353.7 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="856.0" y="341.7" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="end" font-weight="400">49→93 B</text>
+<text x="900.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">シェルピンスキー</text>
+<line x1="900" x2="1260" y1="380.0" y2="380.0" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="325.7" y2="325.7" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="271.4" y2="271.4" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="217.1" y2="217.1" stroke="#e5e5e5"/>
+<text x="900.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="1080.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="1260.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M900.0,329.2 L1080.0,310.1 L1260.0,287.6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="900.0" cy="329.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="310.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="287.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M900.0,329.4 L1080.0,310.3 L1260.0,290.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="900.0" cy="329.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="310.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="290.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M900.0,360.3 L1080.0,332.2 L1260.0,300.0" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="900.0" cy="360.3" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="332.2" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="300.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M900.0,367.0 L1080.0,366.7 L1260.0,356.4" fill="none" stroke="#f2a600" stroke-width="2"/>
+<path d="M900.0,360.0 L907.0,367.0 L900.0,374.0 L893.0,367.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M1080.0,359.7 L1087.0,366.7 L1080.0,373.7 L1073.0,366.7 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M1260.0,349.4 L1267.0,356.4 L1260.0,363.4 L1253.0,356.4 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="1256.0" y="344.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="end" font-weight="400">30→74 B</text>
+<text x="100.0" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">斜めじま</text>
+<line x1="100" x2="460" y1="645.0" y2="645.0" stroke="#e5e5e5"/>
+<text x="92.0" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">10 B</text>
+<line x1="100" x2="460" y1="590.7" y2="590.7" stroke="#e5e5e5"/>
+<text x="92.0" y="595.7" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">1.0 kB</text>
+<line x1="100" x2="460" y1="536.4" y2="536.4" stroke="#e5e5e5"/>
+<text x="92.0" y="541.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">100.0 kB</text>
+<line x1="100" x2="460" y1="482.1" y2="482.1" stroke="#e5e5e5"/>
+<text x="92.0" y="487.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">10.00 MB</text>
+<text x="100.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="280.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="460.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M100.0,595.3 L280.0,572.1 L460.0,540.5" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="100.0" cy="595.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="572.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="540.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,600.9 L280.0,587.5 L460.0,567.7" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="100.0" cy="600.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="587.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="567.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,618.7 L280.0,587.6 L460.0,555.1" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="100.0" cy="618.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="280.0" cy="587.6" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="460.0" cy="555.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M100.0,630.9 L280.0,630.6 L460.0,620.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<path d="M100.0,623.9 L107.0,630.9 L100.0,637.9 L93.0,630.9 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M280.0,623.6 L287.0,630.6 L280.0,637.6 L273.0,630.6 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M460.0,613.9 L467.0,620.9 L460.0,627.9 L453.0,620.9 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="456.0" y="608.9" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="end" font-weight="400">33→77 B</text>
+<text x="500.0" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">模様</text>
+<line x1="500" x2="860" y1="645.0" y2="645.0" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="590.7" y2="590.7" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="536.4" y2="536.4" stroke="#e5e5e5"/>
+<line x1="500" x2="860" y1="482.1" y2="482.1" stroke="#e5e5e5"/>
+<text x="500.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="680.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="860.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M500.0,551.2 L680.0,519.8 L860.0,501.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="500.0" cy="551.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="519.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="501.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,552.2 L680.0,520.5 L860.0,503.4" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="500.0" cy="552.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="520.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="503.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,564.2 L680.0,532.0 L860.0,499.3" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="500.0" cy="564.2" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.0" cy="532.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="860.0" cy="499.3" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M500.0,632.0 L680.0,631.7 L860.0,621.4" fill="none" stroke="#f2a600" stroke-width="2"/>
+<path d="M500.0,625.0 L507.0,632.0 L500.0,639.0 L493.0,632.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M680.0,624.7 L687.0,631.7 L680.0,638.7 L673.0,631.7 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<path d="M860.0,614.4 L867.0,621.4 L860.0,628.4 L853.0,621.4 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="856.0" y="609.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="end" font-weight="400">30→74 B</text>
+<text x="900.0" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">ノイズ（対照）</text>
+<line x1="900" x2="1260" y1="645.0" y2="645.0" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="590.7" y2="590.7" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="536.4" y2="536.4" stroke="#e5e5e5"/>
+<line x1="900" x2="1260" y1="482.1" y2="482.1" stroke="#e5e5e5"/>
+<text x="900.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">256</text>
+<text x="1080.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">1024</text>
+<text x="1260.0" y="667.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">4096</text>
+<path d="M900.0,528.4 L1080.0,495.8 L1260.0,463.1" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="900.0" cy="528.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="495.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="463.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M900.0,528.5 L1080.0,495.8 L1260.0,463.1" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="900.0" cy="528.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="495.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="463.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M900.0,527.5 L1080.0,494.8 L1260.0,462.1" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="900.0" cy="527.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1080.0" cy="494.8" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1260.0" cy="462.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</svg>

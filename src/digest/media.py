@@ -56,7 +56,21 @@ def publish(root: Path) -> int:
     return check(root)
 
 
+IMAGE_REF = re.compile(r"media/([\w.-]+\.(?:svg|jpg|jpeg|png|webp|gif))\b")
+
+
+def untracked_images(root: Path) -> list[str]:
+    """Images posts reference that git does not hold. They exist in the working folder, so a local build shows
+    them, but the CI checkout does not have them and the live page shows a broken image."""
+    wanted = {m.group(1) for p in (root / "content/posts").glob("*.md") for m in IMAGE_REF.finditer(p.read_text(encoding="utf-8"))}
+    tracked = subprocess.run(["git", "ls-files", "content/media"], cwd=root, capture_output=True, text=True, check=True).stdout
+    return sorted(wanted - {Path(f).name for f in tracked.split()})
+
+
 def check(root: Path) -> int:
+    if missing := untracked_images(root):
+        log.error("images referenced by posts but not committed under content/media: %s", ", ".join(missing))
+        return 1
     have = release_assets()
     if have is None:
         log.error("release %s not found; run `digest media publish`", TAG)

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740">
+<rect width="1280" height="740" fill="#ffffff"/>
+<text x="50.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 要素あたりに割り当てたメモリ（バイト、見積もり）と GC の回数</text>
+<text x="50.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#666666" text-anchor="start" font-weight="400">V8 の GCProfiler で、ヒープの増加 + GC が回収した量 を要素数で割った値。10 プロセスの中央値</text>
+<line x1="420.0" y1="130" x2="420.0" y2="640" stroke="#e5e5e5"/>
+<text x="420.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="536.0" y1="130" x2="536.0" y2="640" stroke="#e5e5e5"/>
+<text x="536.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="652.0" y1="130" x2="652.0" y2="640" stroke="#e5e5e5"/>
+<text x="652.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="768.0" y1="130" x2="768.0" y2="640" stroke="#e5e5e5"/>
+<text x="768.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">60</text>
+<line x1="884.0" y1="130" x2="884.0" y2="640" stroke="#e5e5e5"/>
+<text x="884.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">80</text>
+<line x1="1000.0" y1="130" x2="1000.0" y2="640" stroke="#e5e5e5"/>
+<text x="1000.0" y="668.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="710.0" y="700.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="middle" font-weight="400">バイト / 要素</text>
+<text x="50.0" y="162.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">記事の入力 1,000 件 × 10 周</text>
+<text x="70.0" y="189.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<rect x="420" y="176" width="399.9" height="18" rx="4" fill="#f47230"><title>Before 箱あり（オブジェクト）: 68.9 B/要素、GC 26 回</title></rect>
+<text x="827.9" y="191.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">68.9 B ・ GC 26 回/計測</text>
+<text x="70.0" y="215.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<rect x="420" y="202" width="539.2" height="18" rx="4" fill="#00b894"><title>Before 箱あり（タプル）: 93.0 B/要素、GC 36 回</title></rect>
+<text x="967.2" y="217.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">93.0 B ・ GC 36 回/計測</text>
+<text x="70.0" y="241.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<rect x="420" y="228" width="171.6" height="18" rx="4" fill="#257de0"><title>After 箱なし（step / end）: 29.6 B/要素、GC 13 回</title></rect>
+<text x="599.6" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">29.6 B ・ GC 13 回/計測</text>
+<text x="50.0" y="280.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">1,000 要素 × 2,000 回</text>
+<text x="70.0" y="307.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<rect x="420" y="294" width="400.1" height="18" rx="4" fill="#f47230"><title>Before 箱あり（オブジェクト）: 69.0 B/要素、GC 4 回</title></rect>
+<text x="828.1" y="309.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">69.0 B ・ GC 4 回/計測</text>
+<text x="70.0" y="333.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<rect x="420" y="320" width="538.4" height="18" rx="4" fill="#00b894"><title>Before 箱あり（タプル）: 92.8 B/要素、GC 6 回</title></rect>
+<text x="966.4" y="335.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">92.8 B ・ GC 6 回/計測</text>
+<text x="70.0" y="359.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<rect x="420" y="346" width="169.1" height="18" rx="4" fill="#257de0"><title>After 箱なし（step / end）: 29.2 B/要素、GC 2 回</title></rect>
+<text x="597.1" y="361.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">29.2 B ・ GC 2 回/計測</text>
+<text x="50.0" y="398.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">10 万要素 × 20 回</text>
+<text x="70.0" y="425.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<rect x="420" y="412" width="392.3" height="18" rx="4" fill="#f47230"><title>Before 箱あり（オブジェクト）: 67.6 B/要素、GC 2 回</title></rect>
+<text x="820.3" y="427.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">67.6 B ・ GC 2 回/計測</text>
+<text x="70.0" y="451.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<rect x="420" y="438" width="530.5" height="18" rx="4" fill="#00b894"><title>Before 箱あり（タプル）: 91.5 B/要素、GC 4 回</title></rect>
+<text x="958.5" y="453.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">91.5 B ・ GC 4 回/計測</text>
+<text x="70.0" y="477.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<rect x="420" y="464" width="161.1" height="18" rx="4" fill="#257de0"><title>After 箱なし（step / end）: 27.8 B/要素、GC 1 回</title></rect>
+<text x="589.1" y="479.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">27.8 B ・ GC 1 回/計測</text>
+<text x="50.0" y="516.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">1,000 万要素 × 1 回</text>
+<text x="70.0" y="543.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（オブジェクト）</text>
+<rect x="420" y="530" width="438.9" height="18" rx="4" fill="#f47230"><title>Before 箱あり（オブジェクト）: 75.7 B/要素、GC 15 回</title></rect>
+<text x="866.9" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">75.7 B ・ GC 15 回/計測</text>
+<text x="70.0" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before 箱あり（タプル）</text>
+<rect x="420" y="556" width="578.1" height="18" rx="4" fill="#00b894"><title>Before 箱あり（タプル）: 99.7 B/要素、GC 22 回</title></rect>
+<text x="1006.1" y="571.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">99.7 B ・ GC 22 回/計測</text>
+<text x="70.0" y="595.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">After 箱なし（step / end）</text>
+<rect x="420" y="582" width="206.8" height="18" rx="4" fill="#257de0"><title>After 箱なし（step / end）: 35.7 B/要素、GC 4 回</title></rect>
+<text x="634.8" y="597.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">35.7 B ・ GC 4 回/計測</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">マップ 1 個が GC 後に持っているメモリ（バイト、10 回の中央値）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">対数目盛。キーの文字列そのものは数えない。空や 16 件では sync.Map が小さく、1,000 件からは xsync.Map が小さい</text>
+<circle cx="308" cy="124" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="324.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">sync.Map</text>
+<polygon points="436,114.9 445.1,124 436,133.1 426.9,124" fill="#f47230" stroke="#ffffff" stroke-width="2"></polygon>
+<text x="452.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">xsync.Map</text>
+<rect x="568" y="117" width="14" height="14" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="591.0" y="130.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">RWMutex+map</text>
+<text x="50.0" y="184.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">文字列キー</text>
+<text x="280.0" y="240.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">0 件</text>
+<line x1="300" y1="234" x2="1060" y2="234" stroke="#e5e5e5"/>
+<circle cx="373.9633343436352" cy="225" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map string 0: 48 B</title></circle>
+<polygon points="569.0701646084142,226.2 576.8701646084141,234 569.0701646084142,241.8 561.2701646084142,234" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map string 0: 3008 B</title></polygon>
+<rect x="392.04977001626816" y="237" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map string 0: 80 B</title></rect>
+<text x="1085.0" y="240.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.02×</text>
+<text x="280.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">16 件</text>
+<line x1="300" y1="278" x2="1060" y2="278" stroke="#e5e5e5"/>
+<circle cx="552.4133749710095" cy="269" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map string 16: 2113 B</title></circle>
+<polygon points="574.7352058749077,270.2 582.5352058749077,278 574.7352058749077,285.8 566.9352058749078,278" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map string 16: 3392 B</title></polygon>
+<rect x="511.8913168629149" y="281" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map string 16: 1016 B</title></rect>
+<text x="1085.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.62×</text>
+<text x="280.0" y="328.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1,000 件</text>
+<line x1="300" y1="322" x2="1060" y2="322" stroke="#e5e5e5"/>
+<circle cx="746.5079946234083" cy="313" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map string 1000: 129591 B</title></circle>
+<polygon points="708.5703063475685,314.2 716.3703063475684,322 708.5703063475685,329.8 700.7703063475685,322" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map string 1000: 57963 B</title></polygon>
+<rect x="699.8282787415556" y="325" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map string 1000: 54688 B</title></rect>
+<text x="1085.0" y="328.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.24×</text>
+<text x="280.0" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">100,000 件</text>
+<line x1="300" y1="366" x2="1060" y2="366" stroke="#e5e5e5"/>
+<circle cx="965.201404304266" cy="357" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map string 100000: 13392296 B</title></circle>
+<polygon points="915.6997417129548,358.2 923.4997417129548,366 915.6997417129548,373.8 907.8997417129549,366" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map string 100000: 4687256 B</title></polygon>
+<rect x="895.8615984757743" y="369" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map string 100000: 3495120 B</title></rect>
+<text x="1085.0" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.86×</text>
+<text x="50.0" y="420.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">整数キー</text>
+<text x="280.0" y="476.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">0 件</text>
+<line x1="300" y1="470" x2="1060" y2="470" stroke="#e5e5e5"/>
+<circle cx="373.9633343436352" cy="461" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map int 0: 48 B</title></circle>
+<polygon points="569.0701646084142,462.2 576.8701646084141,470 569.0701646084142,477.8 561.2701646084142,470" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map int 0: 3008 B</title></polygon>
+<rect x="392.04977001626816" y="473" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map int 0: 80 B</title></rect>
+<text x="1085.0" y="476.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.02×</text>
+<text x="280.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">16 件</text>
+<line x1="300" y1="514" x2="1060" y2="514" stroke="#e5e5e5"/>
+<circle cx="549.3426940436757" cy="505" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map int 16: 1980 B</title></circle>
+<polygon points="572.9216760025793,506.2 580.7216760025792,514 572.9216760025793,521.8 565.1216760025793,514" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map int 16: 3264 B</title></polygon>
+<rect x="494.0547174434324" y="517" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map int 16: 696 B</title></rect>
+<text x="1085.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.61×</text>
+<text x="280.0" y="564.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1,000 件</text>
+<line x1="300" y1="558" x2="1060" y2="558" stroke="#e5e5e5"/>
+<circle cx="743.5431065210099" cy="549" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map int 1000: 121693 B</title></circle>
+<polygon points="701.5677409847095,550.2 709.3677409847095,558 701.5677409847095,565.8 693.7677409847096,558" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map int 1000: 49963 B</title></polygon>
+<rect x="681.4353337609226" y="561" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map int 1000: 37024 B</title></rect>
+<text x="1085.0" y="564.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.44×</text>
+<text x="280.0" y="608.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">100,000 件</text>
+<line x1="300" y1="602" x2="1060" y2="602" stroke="#e5e5e5"/>
+<circle cx="962.2784321962974" cy="593" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sync.Map int 100000: 12587310 B</title></circle>
+<polygon points="906.8729210648665,594.2 914.6729210648665,602 906.8729210648665,609.8 899.0729210648666,602" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>xsync.Map int 100000: 3887040 B</title></polygon>
+<rect x="877.437027260535" y="605" width="12" height="12" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>RWMutex+map int 100000: 2364624 B</title></rect>
+<text x="1085.0" y="608.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">3.24×</text>
+<text x="300.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 B</text>
+<text x="408.6" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 B</text>
+<text x="517.1" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 KB</text>
+<text x="625.7" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 KB</text>
+<text x="734.3" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 KB</text>
+<text x="842.9" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 MB</text>
+<text x="951.4" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 MB</text>
+<text x="1060.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 MB</text>
+<text x="1085.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">sync.Map ÷</text>
+<text x="1085.0" y="180.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">xsync.Map</text>
+</svg>

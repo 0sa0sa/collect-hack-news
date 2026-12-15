@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">二重予約を見つけた（再現した）起動の割合</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">1 起動 = テストのバイナリを 1 回実行。棒の右の数字は「見つけた起動 / 起動の数」</text>
+<text x="50.0" y="158.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">バグ版</text>
+<text x="456.0" y="196.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1,000 回の試行 × 10 起動</text>
+<rect x="470" y="180" width="118.0" height="22" rx="4" fill="#257de0"><title>1,000 回の試行 × 10 起動: 2/10</title></rect>
+<text x="598.0" y="197.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2/10（20%）</text>
+<text x="456.0" y="233.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">10 万回の試行 × 10 起動</text>
+<rect x="470" y="217" width="590.0" height="22" rx="4" fill="#257de0"><title>10 万回の試行 × 10 起動: 10/10</title></rect>
+<text x="1070.0" y="234.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">10/10（100%）</text>
+<text x="456.0" y="270.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">同じテストを再実行（1 回ずつ × 100）</text>
+<rect x="470" y="254" width="3" height="22" fill="#257de0"/>
+<text x="480.0" y="271.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">0/100（0%）</text>
+<text x="456.0" y="307.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">mutex 版を探索 × 20 起動</text>
+<rect x="470" y="291" width="590.0" height="22" rx="4" fill="#f47230"><title>mutex 版を探索 × 20 起動: 20/20</title></rect>
+<text x="1070.0" y="308.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">20/20（100%）</text>
+<text x="456.0" y="344.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">SQL 版を探索 × 20 起動</text>
+<rect x="470" y="328" width="590.0" height="22" rx="4" fill="#f47230"><title>SQL 版を探索 × 20 起動: 20/20</title></rect>
+<text x="1070.0" y="345.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">20/20（100%）</text>
+<text x="456.0" y="381.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">mutex 版 DETEST_REPLAY × 100</text>
+<rect x="470" y="365" width="590.0" height="22" rx="4" fill="#f47230"><title>mutex 版 DETEST_REPLAY × 100: 100/100</title></rect>
+<text x="1070.0" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">100/100（100%）</text>
+<text x="456.0" y="418.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">SQL 版 DETEST_REPLAY × 100</text>
+<rect x="470" y="402" width="590.0" height="22" rx="4" fill="#f47230"><title>SQL 版 DETEST_REPLAY × 100: 100/100</title></rect>
+<text x="1070.0" y="419.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">100/100（100%）</text>
+<text x="50.0" y="453.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">修正版（対照: 0% であるべき）</text>
+<text x="456.0" y="491.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1,000 回の試行 × 10 起動</text>
+<rect x="470" y="475" width="3" height="22" fill="#257de0"/>
+<text x="480.0" y="492.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">0/10（0%）</text>
+<text x="456.0" y="528.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">10 万回の試行 × 10 起動</text>
+<rect x="470" y="512" width="3" height="22" fill="#257de0"/>
+<text x="480.0" y="529.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">0/10（0%）</text>
+<text x="456.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">mutex 版を探索 × 20 起動</text>
+<rect x="470" y="549" width="3" height="22" fill="#f47230"/>
+<text x="480.0" y="566.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">0/20（0%）</text>
+<text x="456.0" y="602.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">SQL 版（FOR UPDATE）を探索 × 20 起動</text>
+<rect x="470" y="586" width="3" height="22" fill="#f47230"/>
+<text x="480.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">0/20（0%）</text>
+<line x1="470" y1="140" x2="470" y2="619" stroke="#e5e5e5" stroke-width="1"/>
+<text x="470.0" y="641.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="765.0" y1="140" x2="765.0" y2="619" stroke="#e5e5e5" stroke-width="1"/>
+<text x="765.0" y="641.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="1060" y1="140" x2="1060" y2="619" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1060.0" y="641.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<rect x="50" y="684" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="74.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before: ふつうの並行テスト（go test -race）</text>
+<rect x="654" y="684" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="678.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After: detest</text>
+</svg>

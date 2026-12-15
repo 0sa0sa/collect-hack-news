@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">1024×1024 の同じ画素を保存したときのバイト数（対数目盛、左ほど小さい）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">画素は 4 形式とも 1 ビットも違わない（可逆）。生の RGB は 3,145,728 バイト</text>
+<circle cx="68.0" cy="129.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="82.0" y="135.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">PNG（oxipng）</text>
+<circle cx="268.5" cy="129.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="282.5" y="135.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">WebP 可逆</text>
+<circle cx="407.0" cy="129.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="421.0" y="135.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">JXL 可逆（cjxl）</text>
+<path d="M623.0,120.0 L632.0,129.0 L623.0,138.0 L614.0,129.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="637.0" y="135.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">JXL 木から（jxl_from_tree）</text>
+<line x1="270.0" x2="270.0" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="270.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 B</text>
+<line x1="421.7" x2="421.7" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="421.7" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 B</text>
+<line x1="573.3" x2="573.3" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="573.3" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1.0 kB</text>
+<line x1="725.0" x2="725.0" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="725.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10.0 kB</text>
+<line x1="876.7" x2="876.7" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="876.7" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100.0 kB</text>
+<line x1="1028.3" x2="1028.3" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="1028.3" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1.00 MB</text>
+<line x1="1180.0" x2="1180.0" y1="150" y2="600" stroke="#e5e5e5"/>
+<text x="1180.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10.00 MB</text>
+<line x1="1103.8" x2="1103.8" y1="150" y2="600" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="1097.8" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="end" font-weight="400">生の RGB</text>
+<text x="246.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">グラデーション</text>
+<line x1="270" x2="1180" y1="170" y2="170" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="674.1" cy="170.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="519.6" cy="170.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="599.0" cy="170.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M335.4,161.0 L344.4,170.0 L335.4,179.0 L326.4,170.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="335.4" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="400">27 B</text>
+<text x="519.6" y="198.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">最小 442 B</text>
+<text x="246.0" y="254.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">格子じま</text>
+<line x1="270" x2="1180" y1="248" y2="248" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="676.6" cy="248.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="529.2" cy="248.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="632.0" cy="248.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M376.0,239.0 L385.0,248.0 L376.0,257.0 L367.0,248.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="376.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="400">50 B</text>
+<text x="529.2" y="276.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">最小 512 B</text>
+<text x="246.0" y="332.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">シェルピンスキー</text>
+<line x1="270" x2="1180" y1="326" y2="326" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="660.7" cy="326.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="659.5" cy="326.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="537.2" cy="326.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M344.5,317.0 L353.5,326.0 L344.5,335.0 L335.5,326.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="344.5" y="310.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="400">31 B</text>
+<text x="537.2" y="354.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">最小 578 B</text>
+<text x="246.0" y="410.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">斜めじま</text>
+<line x1="270" x2="1180" y1="404" y2="404" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="677.2" cy="404.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="591.5" cy="404.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.8" cy="404.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M350.6,395.0 L359.6,404.0 L350.6,413.0 L341.6,404.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="350.6" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="400">34 B</text>
+<text x="590.8" y="432.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">最小 1,303 B</text>
+<text x="246.0" y="488.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">模様</text>
+<line x1="270" x2="1180" y1="482" y2="482" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="969.6" cy="482.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="965.6" cy="482.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="901.4" cy="482.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<path d="M344.5,473.0 L353.5,482.0 L344.5,491.0 L335.5,482.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="344.5" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="middle" font-weight="400">31 B</text>
+<text x="901.4" y="510.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">最小 145,538 B</text>
+<text x="246.0" y="566.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">ノイズ（対照）</text>
+<line x1="270" x2="1180" y1="560" y2="560" stroke="#e5e5e5" stroke-width="1"/>
+<circle cx="1103.8" cy="560.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1103.8" cy="560.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1109.2" cy="560.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="1089.8" y="588.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="end" font-weight="400">木で書けない画像。どの形式も生の RGB とほぼ同じ</text>
+</svg>

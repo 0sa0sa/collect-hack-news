@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">sync.Map に比べた xsync.Map の速さ（倍、中央値どうしの比）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">1 より右なら xsync.Map が速い。線 = 10 回ずつの最遅〜最速の組み合わせ。輪 = 対照（同じ sync.Map を Before と After で 2 回計った比）</text>
+<text x="470.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">ゴルーチン 1 個（GOMAXPROCS=1）</text>
+<line x1="250.0" y1="155" x2="250.0" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="250.0" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.25×</text>
+<line x1="312.85714285714283" y1="155" x2="312.85714285714283" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="375.7142857142857" y1="155" x2="375.7142857142857" y2="662" stroke="#666666" stroke-width="1.5"/>
+<text x="375.7" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1×</text>
+<line x1="438.57142857142856" y1="155" x2="438.57142857142856" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="501.42857142857144" y1="155" x2="501.42857142857144" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="501.4" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4×</text>
+<line x1="564.2857142857142" y1="155" x2="564.2857142857142" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="627.1428571428571" y1="155" x2="627.1428571428571" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="627.1" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">16×</text>
+<line x1="690.0" y1="155" x2="690.0" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="690.0" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">32×</text>
+<text x="225.0" y="178.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 16 件 読み100%</text>
+<line x1="444.5" y1="172" x2="504.1" y2="172" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="366.7" cy="172" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.91×</title></circle>
+<polygon points="486.09787653725044,164.2 493.89787653725045,172 486.09787653725044,179.8 478.29787653725043,172" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み100% 1 ゴルーチン: 3.38×</title></polygon>
+<text x="702.0" y="178.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">3.38</text>
+<text x="225.0" y="206.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 16 件 読み99%</text>
+<line x1="409.7" y1="200" x2="441.6" y2="200" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="371.1" cy="200" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.95×</title></circle>
+<polygon points="429.4012287437097,192.2 437.2012287437097,200 429.4012287437097,207.8 421.60122874370967,200" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み99% 1 ゴルーチン: 1.81×</title></polygon>
+<text x="702.0" y="206.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.81</text>
+<text x="225.0" y="234.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 16 件 読み75%</text>
+<line x1="422.0" y1="228" x2="436.8" y2="228" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="377.0" cy="228" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.01×</title></circle>
+<polygon points="431.86807212734635,220.2 439.66807212734636,228 431.86807212734635,235.8 424.06807212734634,228" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み75% 1 ゴルーチン: 1.86×</title></polygon>
+<text x="702.0" y="234.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.86</text>
+<text x="225.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 1,000 件 読み100%</text>
+<line x1="454.7" y1="256" x2="487.5" y2="256" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="358.0" cy="256" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.82×</title></circle>
+<polygon points="469.0770099814795,248.2 476.8770099814795,256 469.0770099814795,263.8 461.27700998147947,256" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み100% 1 ゴルーチン: 2.80×</title></polygon>
+<text x="702.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.80</text>
+<text x="225.0" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 1,000 件 読み99%</text>
+<line x1="414.3" y1="284" x2="432.6" y2="284" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="362.7" cy="284" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.87×</title></circle>
+<polygon points="424.47899924427173,276.2 432.27899924427174,284 424.47899924427173,291.8 416.6789992442717,284" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み99% 1 ゴルーチン: 1.71×</title></polygon>
+<text x="702.0" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.71</text>
+<text x="225.0" y="318.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 1,000 件 読み75%</text>
+<line x1="421.8" y1="312" x2="440.0" y2="312" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="363.8" cy="312" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.88×</title></circle>
+<polygon points="428.43540096652424,304.2 436.23540096652425,312 428.43540096652424,319.8 420.63540096652423,312" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み75% 1 ゴルーチン: 1.79×</title></polygon>
+<text x="702.0" y="318.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.79</text>
+<text x="225.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 100,000 件 読み100%</text>
+<line x1="628.1" y1="340" x2="680.7" y2="340" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="318.0" cy="340" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.53×</title></circle>
+<polygon points="655.5606012780195,332.2 663.3606012780194,340 655.5606012780195,347.8 647.7606012780195,340" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み100% 1 ゴルーチン: 21.89×</title></polygon>
+<text x="702.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">21.89</text>
+<text x="225.0" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 100,000 件 読み99%</text>
+<line x1="540.6" y1="368" x2="589.3" y2="368" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="403.7" cy="368" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.36×</title></circle>
+<polygon points="562.7343749798795,360.2 570.5343749798794,368 562.7343749798795,375.8 554.9343749798795,368" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み99% 1 ゴルーチン: 7.86×</title></polygon>
+<text x="702.0" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">7.86</text>
+<text x="225.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">整数 100,000 件 読み75%</text>
+<line x1="506.2" y1="396" x2="555.2" y2="396" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="401.4" cy="396" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.33×</title></circle>
+<polygon points="535.9544446854351,388.2 543.754444685435,396 535.9544446854351,403.8 528.1544446854351,396" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み75% 1 ゴルーチン: 5.85×</title></polygon>
+<text x="702.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">5.85</text>
+<text x="225.0" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 16 件 読み100%</text>
+<line x1="438.2" y1="424" x2="478.8" y2="424" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="372.6" cy="424" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.97×</title></circle>
+<polygon points="456.7587283894135,416.2 464.5587283894135,424 456.7587283894135,431.8 448.95872838941347,424" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み100% 1 ゴルーチン: 2.44×</title></polygon>
+<text x="702.0" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.44</text>
+<text x="225.0" y="458.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 16 件 読み99%</text>
+<line x1="396.7" y1="452" x2="421.2" y2="452" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="375.6" cy="452" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.00×</title></circle>
+<polygon points="410.08802200384315,444.2 417.88802200384316,452 410.08802200384315,459.8 402.28802200384314,452" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み99% 1 ゴルーチン: 1.46×</title></polygon>
+<text x="702.0" y="458.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.46</text>
+<text x="225.0" y="486.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 16 件 読み75%</text>
+<line x1="404.2" y1="480" x2="422.2" y2="480" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="378.5" cy="480" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.03×</title></circle>
+<polygon points="412.5973530401369,472.2 420.3973530401369,480 412.5973530401369,487.8 404.7973530401369,480" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み75% 1 ゴルーチン: 1.50×</title></polygon>
+<text x="702.0" y="486.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.50</text>
+<text x="225.0" y="514.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 1,000 件 読み100%</text>
+<line x1="434.9" y1="508" x2="451.9" y2="508" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="382.0" cy="508" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.07×</title></circle>
+<polygon points="441.30794579236897,500.2 449.107945792369,508 441.30794579236897,515.8 433.50794579236896,508" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み100% 1 ゴルーチン: 2.06×</title></polygon>
+<text x="702.0" y="514.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.06</text>
+<text x="225.0" y="542.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 1,000 件 読み99%</text>
+<line x1="397.0" y1="536" x2="414.9" y2="536" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="378.6" cy="536" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.03×</title></circle>
+<polygon points="405.6285981326574,528.2 413.4285981326574,536 405.6285981326574,543.8 397.82859813265736,536" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み99% 1 ゴルーチン: 1.39×</title></polygon>
+<text x="702.0" y="542.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.39</text>
+<text x="225.0" y="570.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 1,000 件 読み75%</text>
+<line x1="404.1" y1="564" x2="424.3" y2="564" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="381.7" cy="564" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.07×</title></circle>
+<polygon points="415.7141610600332,556.2 423.5141610600332,564 415.7141610600332,571.8 407.91416106003317,564" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み75% 1 ゴルーチン: 1.55×</title></polygon>
+<text x="702.0" y="570.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.55</text>
+<text x="225.0" y="598.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 100,000 件 読み100%</text>
+<line x1="456.0" y1="592" x2="556.1" y2="592" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="394.7" cy="592" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.23×</title></circle>
+<polygon points="532.1203382434946,584.2 539.9203382434946,592 532.1203382434946,599.8 524.3203382434947,592" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み100% 1 ゴルーチン: 5.61×</title></polygon>
+<text x="702.0" y="598.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">5.61</text>
+<text x="225.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 100,000 件 読み99%</text>
+<line x1="482.7" y1="620" x2="553.1" y2="620" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="398.8" cy="620" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.29×</title></circle>
+<polygon points="525.6956397196918,612.2 533.4956397196918,620 525.6956397196918,627.8 517.8956397196919,620" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み99% 1 ゴルーチン: 5.23×</title></polygon>
+<text x="702.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">5.23</text>
+<text x="225.0" y="654.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字列 100,000 件 読み75%</text>
+<line x1="486.0" y1="648" x2="556.2" y2="648" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="402.5" cy="648" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.34×</title></circle>
+<polygon points="504.6205712347529,640.2 512.4205712347529,648 504.6205712347529,655.8 496.8205712347529,648" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み75% 1 ゴルーチン: 4.14×</title></polygon>
+<text x="702.0" y="654.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">4.14</text>
+<text x="990.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">ゴルーチン 2 個（GOMAXPROCS=2）</text>
+<line x1="770.0" y1="155" x2="770.0" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="770.0" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.25×</text>
+<line x1="832.8571428571429" y1="155" x2="832.8571428571429" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="895.7142857142857" y1="155" x2="895.7142857142857" y2="662" stroke="#666666" stroke-width="1.5"/>
+<text x="895.7" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1×</text>
+<line x1="958.5714285714286" y1="155" x2="958.5714285714286" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1021.4285714285714" y1="155" x2="1021.4285714285714" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1021.4" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4×</text>
+<line x1="1084.2857142857142" y1="155" x2="1084.2857142857142" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<line x1="1147.142857142857" y1="155" x2="1147.142857142857" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1147.1" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">16×</text>
+<line x1="1210.0" y1="155" x2="1210.0" y2="662" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1210.0" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">32×</text>
+<line x1="978.7" y1="172" x2="1037.2" y2="172" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="884.5" cy="172" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.88×</title></circle>
+<polygon points="1017.2830892502786,164.2 1025.0830892502786,172 1017.2830892502786,179.8 1009.4830892502787,172" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み100% 2 ゴルーチン: 3.82×</title></polygon>
+<text x="1222.0" y="178.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">3.82</text>
+<line x1="957.2" y1="200" x2="993.6" y2="200" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="891.5" cy="200" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.96×</title></circle>
+<polygon points="973.806673651007,192.2 981.606673651007,200 973.806673651007,207.8 966.0066736510071,200" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み99% 2 ゴルーチン: 2.37×</title></polygon>
+<text x="1222.0" y="206.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.37</text>
+<line x1="943.5" y1="228" x2="969.3" y2="228" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="899.4" cy="228" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.04×</title></circle>
+<polygon points="957.6679232285308,220.2 965.4679232285307,228 957.6679232285308,235.8 949.8679232285308,228" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 16 件 読み75% 2 ゴルーチン: 1.98×</title></polygon>
+<text x="1222.0" y="234.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.98</text>
+<line x1="982.3" y1="256" x2="1031.3" y2="256" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="873.0" cy="256" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.78×</title></circle>
+<polygon points="997.6537004906677,248.2 1005.4537004906676,256 997.6537004906677,263.8 989.8537004906677,256" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み100% 2 ゴルーチン: 3.08×</title></polygon>
+<text x="1222.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">3.08</text>
+<line x1="936.4" y1="284" x2="957.3" y2="284" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="877.1" cy="284" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.81×</title></circle>
+<polygon points="944.4934414481434,276.2 952.2934414481433,284 944.4934414481434,291.8 936.6934414481434,284" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み99% 2 ゴルーチン: 1.71×</title></polygon>
+<text x="1222.0" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.71</text>
+<line x1="937.8" y1="312" x2="977.4" y2="312" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="877.0" cy="312" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.81×</title></circle>
+<polygon points="958.3332654547291,304.2 966.1332654547291,312 958.3332654547291,319.8 950.5332654547292,312" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 1000 件 読み75% 2 ゴルーチン: 1.99×</title></polygon>
+<text x="1222.0" y="318.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.99</text>
+<line x1="1043.8" y1="340" x2="1153.4" y2="340" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="908.0" cy="340" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.14×</title></circle>
+<polygon points="1071.6710212801863,332.2 1079.4710212801863,340 1071.6710212801863,347.8 1063.8710212801864,340" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み100% 2 ゴルーチン: 6.96×</title></polygon>
+<text x="1222.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">6.96</text>
+<line x1="1029.1" y1="368" x2="1102.7" y2="368" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="910.3" cy="368" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.17×</title></circle>
+<polygon points="1045.0491175591123,360.2 1052.8491175591123,368 1045.0491175591123,375.8 1037.2491175591124,368" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み99% 2 ゴルーチン: 5.19×</title></polygon>
+<text x="1222.0" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">5.19</text>
+<line x1="1002.1" y1="396" x2="1034.9" y2="396" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="908.6" cy="396" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.15×</title></circle>
+<polygon points="1012.3386208267549,388.2 1020.1386208267548,396 1012.3386208267549,403.8 1004.5386208267549,396" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>int 100000 件 読み75% 2 ゴルーチン: 3.62×</title></polygon>
+<text x="1222.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">3.62</text>
+<line x1="938.7" y1="424" x2="985.4" y2="424" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="897.4" cy="424" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.02×</title></circle>
+<polygon points="969.0434400800207,416.2 976.8434400800206,424 969.0434400800207,431.8 961.2434400800207,424" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み100% 2 ゴルーチン: 2.24×</title></polygon>
+<text x="1222.0" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.24</text>
+<line x1="929.2" y1="452" x2="961.9" y2="452" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="894.4" cy="452" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 0.99×</title></circle>
+<polygon points="953.1900260184261,444.2 960.9900260184261,452 953.1900260184261,459.8 945.3900260184262,452" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み99% 2 ゴルーチン: 1.88×</title></polygon>
+<text x="1222.0" y="458.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.88</text>
+<line x1="930.2" y1="480" x2="959.8" y2="480" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="901.0" cy="480" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.06×</title></circle>
+<polygon points="943.3907136451752,472.2 951.1907136451752,480 943.3907136451752,487.8 935.5907136451752,480" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 16 件 読み75% 2 ゴルーチン: 1.69×</title></polygon>
+<text x="1222.0" y="486.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.69</text>
+<line x1="948.0" y1="508" x2="968.9" y2="508" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="902.6" cy="508" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.08×</title></circle>
+<polygon points="961.7723320740332,500.2 969.5723320740332,508 961.7723320740332,515.8 953.9723320740333,508" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み100% 2 ゴルーチン: 2.07×</title></polygon>
+<text x="1222.0" y="514.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.07</text>
+<line x1="915.0" y1="536" x2="932.8" y2="536" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="900.6" cy="536" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.06×</title></circle>
+<polygon points="920.3931114338677,528.2 928.1931114338677,536 920.3931114338677,543.8 912.5931114338678,536" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み99% 2 ゴルーチン: 1.31×</title></polygon>
+<text x="1222.0" y="542.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.31</text>
+<line x1="923.5" y1="564" x2="964.4" y2="564" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="901.9" cy="564" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.07×</title></circle>
+<polygon points="946.4247514284823,556.2 954.2247514284823,564 946.4247514284823,571.8 938.6247514284823,564" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 1000 件 読み75% 2 ゴルーチン: 1.75×</title></polygon>
+<text x="1222.0" y="570.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.75</text>
+<line x1="1005.1" y1="592" x2="1066.9" y2="592" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="914.2" cy="592" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.23×</title></circle>
+<polygon points="1028.8915797315474,584.2 1036.6915797315473,592 1028.8915797315474,599.8 1021.0915797315474,592" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み100% 2 ゴルーチン: 4.34×</title></polygon>
+<text x="1222.0" y="598.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">4.34</text>
+<line x1="1009.2" y1="620" x2="1043.7" y2="620" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="920.0" cy="620" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.31×</title></circle>
+<polygon points="1022.1026949126795,612.2 1029.9026949126794,620 1022.1026949126795,627.8 1014.3026949126795,620" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み99% 2 ゴルーチン: 4.03×</title></polygon>
+<text x="1222.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">4.03</text>
+<line x1="967.0" y1="648" x2="1045.6" y2="648" stroke="#f47230" stroke-width="2" opacity="0.55"/>
+<circle cx="907.7" cy="648" r="6" fill="none" stroke="#666666" stroke-width="2"><title>対照 1.14×</title></circle>
+<polygon points="992.6456673715418,640.2 1000.4456673715417,648 992.6456673715418,655.8 984.8456673715418,648" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>string 100000 件 読み75% 2 ゴルーチン: 2.91×</title></polygon>
+<text x="1222.0" y="654.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.91</text>
+</svg>

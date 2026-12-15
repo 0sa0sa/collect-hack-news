@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">64 KiB のどこかに非 ASCII が 1 バイトあるときの時間（µs、対数目盛）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">途中で抜ける版は早く見つかるほど速い。OR でまとめる版は位置によらず全部読む。21 回の中央値、ひげは最小〜最大</text>
+<line x1="110" x2="900" y1="620.0" y2="620.0" stroke="#e5e5e5"/>
+<text x="98" y="627.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">0.001</text>
+<line x1="110" x2="900" y1="508.3988252851283" y2="508.3988252851283" stroke="#e5e5e5"/>
+<text x="98" y="515.3988252851283" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">0.01</text>
+<line x1="110" x2="900" y1="396.79765057025656" y2="396.79765057025656" stroke="#e5e5e5"/>
+<text x="98" y="403.79765057025656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">0.1</text>
+<line x1="110" x2="900" y1="285.1964758553848" y2="285.1964758553848" stroke="#e5e5e5"/>
+<text x="98" y="292.1964758553848" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<line x1="110" x2="900" y1="173.59530114051307" y2="173.59530114051307" stroke="#e5e5e5"/>
+<text x="98" y="180.59530114051307" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<text x="110.0" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<text x="197.77777777777777" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0.1%</text>
+<text x="285.55555555555554" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">1%</text>
+<text x="373.3333333333333" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<text x="461.1111111111111" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">5%</text>
+<text x="548.8888888888889" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<text x="636.6666666666666" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<text x="724.4444444444445" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<text x="812.2222222222222" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">最後</text>
+<text x="900.0" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">なし</text>
+<text x="505.0" y="682" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">非 ASCII の位置（入力の先頭からの割合）</text>
+<line x1="110.0" x2="110.0" y1="612.6937308469849" y2="597.3777469458568" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="197.77777777777777" x2="197.77777777777777" y1="506.57717560248994" y2="499.57341567778076" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="285.55555555555554" x2="285.55555555555554" y1="397.074950976609" y2="390.69858113482553" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="373.3333333333333" x2="373.3333333333333" y1="369.4378752402449" y2="360.0024426266618" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="461.1111111111111" x2="461.1111111111111" y1="327.332369765561" y2="318.67319551521774" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="548.8888888888889" x2="548.8888888888889" y1="293.3639247322469" y2="284.8887779220503" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="636.6666666666666" x2="636.6666666666666" y1="249.44919540055315" y2="242.30969912012335" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="724.4444444444445" x2="724.4444444444445" y1="214.49032502359154" y2="208.47180738722471" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="812.2222222222222" x2="812.2222222222222" y1="183.32877016161189" y2="176.9720712792929" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<line x1="900.0" x2="900.0" y1="181.79286614854732" y2="173.1462257444873" stroke="#f47230" stroke-width="2" opacity="0.5"/>
+<path d="M110.0,604.2 L197.8,502.4 L285.6,394.3 L373.3,365.2 L461.1,323.0 L548.9,290.2 L636.7,246.9 L724.4,213.1 L812.2,180.3 L900.0,179.5" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<circle cx="110.0" cy="604.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 0%: 0.001 µs</title></circle>
+<circle cx="197.8" cy="502.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 0.1%: 0.011 µs</title></circle>
+<circle cx="285.6" cy="394.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 1%: 0.105 µs</title></circle>
+<circle cx="373.3" cy="365.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 2%: 0.192 µs</title></circle>
+<circle cx="461.1" cy="323.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 5%: 0.458 µs</title></circle>
+<circle cx="548.9" cy="290.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 10%: 0.902 µs</title></circle>
+<circle cx="636.7" cy="246.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 25%: 2.203 µs</title></circle>
+<circle cx="724.4" cy="213.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 50%: 4.423 µs</title></circle>
+<circle cx="812.2" cy="180.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive end: 8.706 µs</title></circle>
+<circle cx="900.0" cy="179.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive none: 8.862 µs</title></circle>
+<line x1="110.0" x2="110.0" y1="588.4236567289215" y2="580.7197184151672" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="197.77777777777777" x2="197.77777777777777" y1="552.1546780580965" y2="539.3881000250408" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="285.55555555555554" x2="285.55555555555554" y1="476.721276359111" y2="469.00122865041556" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="373.3333333333333" x2="373.3333333333333" y1="452.57904729515167" y2="441.49429846128146" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="461.1111111111111" x2="461.1111111111111" y1="411.49008635064774" y2="405.77552026353584" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="548.8888888888889" x2="548.8888888888889" y1="384.48303147367716" y2="377.47360051670506" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="636.6666666666666" x2="636.6666666666666" y1="345.1194084829745" y2="337.953403091078" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="724.4444444444445" x2="724.4444444444445" y1="311.65989164473484" y2="293.1171329049486" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="812.2222222222222" x2="812.2222222222222" y1="279.7823982061118" y2="271.85665762705025" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<line x1="900.0" x2="900.0" y1="279.4431899729331" y2="260.17477788342774" stroke="#257de0" stroke-width="2" opacity="0.5"/>
+<path d="M110.0,584.0 L197.8,547.0 L285.6,472.1 L373.3,446.8 L461.1,409.0 L548.9,381.5 L636.7,341.8 L724.4,308.0 L812.2,276.7 L900.0,277.3" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="110.0" cy="584.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 0%: 0.002 µs</title></circle>
+<circle cx="197.8" cy="547.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 0.1%: 0.005 µs</title></circle>
+<circle cx="285.6" cy="472.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 1%: 0.021 µs</title></circle>
+<circle cx="373.3" cy="446.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 2%: 0.036 µs</title></circle>
+<circle cx="461.1" cy="409.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 5%: 0.078 µs</title></circle>
+<circle cx="548.9" cy="381.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 10%: 0.137 µs</title></circle>
+<circle cx="636.7" cy="341.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 25%: 0.311 µs</title></circle>
+<circle cx="724.4" cy="308.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 50%: 0.624 µs</title></circle>
+<circle cx="812.2" cy="276.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 end: 1.191 µs</title></circle>
+<circle cx="900.0" cy="277.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 none: 1.178 µs</title></circle>
+<line x1="110.0" x2="110.0" y1="281.0773590717337" y2="270.4241916583998" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="197.77777777777777" x2="197.77777777777777" y1="281.51921764488725" y2="274.4274454828516" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="285.55555555555554" x2="285.55555555555554" y1="280.46310164916406" y2="274.1688426615494" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="373.3333333333333" x2="373.3333333333333" y1="284.2742922047082" y2="279.4278691450288" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="461.1111111111111" x2="461.1111111111111" y1="285.39691138712016" y2="271.7813663228218" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="548.8888888888889" x2="548.8888888888889" y1="284.9279920608557" y2="277.15374444260084" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="636.6666666666666" x2="636.6666666666666" y1="284.5571367287936" y2="280.49888803035077" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="724.4444444444445" x2="724.4444444444445" y1="284.2202578428264" y2="278.7989215939246" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="812.2222222222222" x2="812.2222222222222" y1="285.07026544963304" y2="279.6830706519531" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<line x1="900.0" x2="900.0" y1="284.0059503607846" y2="273.89003995136596" stroke="#00b894" stroke-width="2" opacity="0.5"/>
+<path d="M110.0,276.9 L197.8,278.0 L285.6,277.7 L373.3,281.7 L461.1,283.1 L548.9,281.2 L636.7,283.0 L724.4,283.1 L812.2,282.9 L900.0,282.1" fill="none" stroke="#00b894" stroke-width="2.5"/>
+<circle cx="110.0" cy="276.9" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 0%: 1.188 µs</title></circle>
+<circle cx="197.8" cy="278.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 0.1%: 1.161 µs</title></circle>
+<circle cx="285.6" cy="277.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 1%: 1.168 µs</title></circle>
+<circle cx="373.3" cy="281.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 2%: 1.074 µs</title></circle>
+<circle cx="461.1" cy="283.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 5%: 1.044 µs</title></circle>
+<circle cx="548.9" cy="281.2" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 10%: 1.086 µs</title></circle>
+<circle cx="636.7" cy="283.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 25%: 1.047 µs</title></circle>
+<circle cx="724.4" cy="283.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 50%: 1.044 µs</title></circle>
+<circle cx="812.2" cy="282.9" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless end: 1.049 µs</title></circle>
+<circle cx="900.0" cy="282.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless none: 1.066 µs</title></circle>
+<line x1="110.0" x2="110.0" y1="312.2249267040503" y2="285.86828381039896" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="197.77777777777777" x2="197.77777777777777" y1="313.15180892070157" y2="302.76539732428057" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="285.55555555555554" x2="285.55555555555554" y1="311.81013905694715" y2="302.0994404694116" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="373.3333333333333" x2="373.3333333333333" y1="315.4404355894555" y2="304.09816153895986" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="461.1111111111111" x2="461.1111111111111" y1="317.14517536304663" y2="305.3649899911391" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="548.8888888888889" x2="548.8888888888889" y1="316.6874566364188" y2="305.55691132336005" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="636.6666666666666" x2="636.6666666666666" y1="316.13636365874555" y2="299.9653589914223" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="724.4444444444445" x2="724.4444444444445" y1="317.94499225278304" y2="299.3619663120124" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="812.2222222222222" x2="812.2222222222222" y1="318.8502061752475" y2="299.76982749612034" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<line x1="900.0" x2="900.0" y1="316.4060835431409" y2="308.66509539573497" stroke="#f2a600" stroke-width="2" opacity="0.5"/>
+<path d="M110.0,308.0 L197.8,308.0 L285.6,309.4 L373.3,312.9 L461.1,310.9 L548.9,314.6 L636.7,312.6 L724.4,314.7 L812.2,313.6 L900.0,313.0" fill="none" stroke="#f2a600" stroke-width="2.5"/>
+<circle cx="110.0" cy="308.0" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 0%: 0.625 µs</title></circle>
+<circle cx="197.8" cy="308.0" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 0.1%: 0.624 µs</title></circle>
+<circle cx="285.6" cy="309.4" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 1%: 0.607 µs</title></circle>
+<circle cx="373.3" cy="312.9" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 2%: 0.565 µs</title></circle>
+<circle cx="461.1" cy="310.9" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 5%: 0.589 µs</title></circle>
+<circle cx="548.9" cy="314.6" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 10%: 0.545 µs</title></circle>
+<circle cx="636.7" cy="312.6" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 25%: 0.568 µs</title></circle>
+<circle cx="724.4" cy="314.7" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 50%: 0.544 µs</title></circle>
+<circle cx="812.2" cy="313.6" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon end: 0.556 µs</title></circle>
+<circle cx="900.0" cy="313.0" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon none: 0.563 µs</title></circle>
+<circle cx="918" cy="173.45157033189838" r="6" fill="#f47230"/>
+<text x="930" y="179.45157033189838" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">1 バイトずつ  8.86 µs</text>
+<circle cx="918" cy="271.261408426112" r="6" fill="#257de0"/>
+<text x="930" y="277.261408426112" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">from_utf8  1.18 µs</text>
+<circle cx="918" cy="297.261408426112" r="6" fill="#00b894"/>
+<text x="930" y="303.261408426112" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">OR でまとめる  1.07 µs</text>
+<circle cx="918" cy="323.261408426112" r="6" fill="#f2a600"/>
+<text x="930" y="329.261408426112" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">NEON で明示  0.56 µs</text>
+</svg>

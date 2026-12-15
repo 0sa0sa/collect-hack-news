@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">短い入力での 1 回あたりの時間（ns、小さいほど速い）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">JSON のキーや 1 行のテキストくらいの長さ。点は 21 回の中央値、横棒は最小〜最大（関数呼び出しの手間も含む）</text>
+<text x="300" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">16 バイト</text>
+<line x1="300.0" x2="300.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="300.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="383.3333333333333" x2="383.3333333333333" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="383.3333333333333" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="466.66666666666663" x2="466.66666666666663" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="466.66666666666663" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="550.0" x2="550.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="550.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="60" y="237" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">1 バイトずつ</text>
+<line x1="361.5645833333333" x2="368.99375" y1="230" y2="230" stroke="#f47230" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="364.4" cy="230" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 16 B: 3.09 ns (2.96-3.31)</title></circle>
+<text x="380.99375" y="236" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">3.1</text>
+<text x="60" y="317" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">from_utf8</text>
+<line x1="350.03541666666666" x2="373.6541666666667" y1="310" y2="310" stroke="#257de0" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="363.3" cy="310" r="9" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 16 B: 3.04 ns (2.40-3.54)</title></circle>
+<text x="385.6541666666667" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">3.0</text>
+<text x="60" y="397" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">OR でまとめる</text>
+<line x1="334.44166666666666" x2="339.2125" y1="390" y2="390" stroke="#00b894" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="336.8" cy="390" r="9" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 16 B: 1.77 ns (1.65-1.88)</title></circle>
+<text x="351.2125" y="396" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.8</text>
+<text x="60" y="477" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">NEON で明示</text>
+<line x1="336.1479166666667" x2="345.47291666666666" y1="470" y2="470" stroke="#f2a600" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="341.5" cy="470" r="9" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 16 B: 1.99 ns (1.74-2.18)</title></circle>
+<text x="357.47291666666666" y="476" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.0</text>
+<text x="60" y="557" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">標準の is_ascii()</text>
+<line x1="326.8833333333333" x2="332.8020833333333" y1="550" y2="550" stroke="#ee7fac" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="329.7" cy="550" r="9" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>std_is_ascii 16 B: 1.43 ns (1.29-1.57)</title></circle>
+<text x="344.8020833333333" y="556" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.4</text>
+<text x="620" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">32 バイト</text>
+<line x1="620.0" x2="620.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="620.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="703.3333333333334" x2="703.3333333333334" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="703.3333333333334" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="786.6666666666666" x2="786.6666666666666" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="786.6666666666666" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="870.0" x2="870.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="870.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<line x1="728.2791666666667" x2="757.60625" y1="230" y2="230" stroke="#f47230" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="736.1" cy="230" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 32 B: 5.57 ns (5.20-6.61)</title></circle>
+<text x="769.60625" y="236" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">5.6</text>
+<line x1="681.29375" x2="695.0375" y1="310" y2="310" stroke="#257de0" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="689.6" cy="310" r="9" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 32 B: 3.34 ns (2.94-3.60)</title></circle>
+<text x="707.0375" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">3.3</text>
+<line x1="648.5520833333334" x2="658.5354166666666" y1="390" y2="390" stroke="#00b894" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="654.9" cy="390" r="9" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 32 B: 1.67 ns (1.37-1.85)</title></circle>
+<text x="670.5354166666666" y="396" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.7</text>
+<line x1="660.7583333333333" x2="668.7791666666667" y1="470" y2="470" stroke="#f2a600" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="664.7" cy="470" r="9" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 32 B: 2.14 ns (1.96-2.34)</title></circle>
+<text x="680.7791666666667" y="476" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.1</text>
+<line x1="659.6208333333333" x2="668.6208333333334" y1="550" y2="550" stroke="#ee7fac" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="662.4" cy="550" r="9" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>std_is_ascii 32 B: 2.04 ns (1.90-2.33)</title></circle>
+<text x="680.6208333333334" y="556" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.0</text>
+<text x="940" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">64 バイト</text>
+<line x1="940.0" x2="940.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="940.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="1023.3333333333334" x2="1023.3333333333334" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="1023.3333333333334" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="1106.6666666666667" x2="1106.6666666666667" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="1106.6666666666667" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="1190.0" x2="1190.0" y1="185" y2="600" stroke="#e5e5e5"/>
+<text x="1190.0" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<line x1="1132.8770833333333" x2="1175.9166666666667" y1="230" y2="230" stroke="#f47230" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="1160.4" cy="230" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>naive 64 B: 10.58 ns (9.26-11.32)</title></circle>
+<text x="1187.9166666666667" y="236" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">10.6</text>
+<line x1="1013.2395833333334" x2="1027.4145833333332" y1="310" y2="310" stroke="#257de0" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="1020.7" cy="310" r="9" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>from_utf8 64 B: 3.87 ns (3.52-4.20)</title></circle>
+<text x="1039.4145833333332" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">3.9</text>
+<line x1="977.6354166666666" x2="987.3166666666666" y1="390" y2="390" stroke="#00b894" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="982.1" cy="390" r="9" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>branchless 64 B: 2.02 ns (1.81-2.27)</title></circle>
+<text x="999.3166666666666" y="396" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.0</text>
+<line x1="965.1833333333334" x2="971.7666666666667" y1="470" y2="470" stroke="#f2a600" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="968.7" cy="470" r="9" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>neon 64 B: 1.38 ns (1.21-1.52)</title></circle>
+<text x="983.7666666666667" y="476" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.4</text>
+<line x1="969.7083333333334" x2="984.5583333333333" y1="550" y2="550" stroke="#ee7fac" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+<circle cx="977.4" cy="550" r="9" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>std_is_ascii 64 B: 1.79 ns (1.43-2.14)</title></circle>
+<text x="996.5583333333333" y="556" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.8</text>
+<text x="760.0" y="665" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">ns / 回</text>
+</svg>

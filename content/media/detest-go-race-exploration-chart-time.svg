@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 起動あたりの時間（ミリ秒、対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">点 = 中央値、線 = 最小〜最大（Before 10 起動、After 20 起動）。テストの中で計った時間で、プロセスの起動は含まない</text>
+<text x="506.0" y="156.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1,000 回の試行を回し終えるまで</text>
+<line x1="778.8" y1="150" x2="796.4" y2="150" stroke="#257de0" stroke-width="2"/>
+<circle cx="787.2" cy="150" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1,000 回の試行を回し終えるまで: 中央値 6.59 ms（5.66〜7.79）</title></circle>
+<text x="810.4" y="156.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">6.59 ms</text>
+<text x="506.0" y="218.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">10 万回の試行を回し終えるまで</text>
+<line x1="1042.1" y1="212" x2="1047.1" y2="212" stroke="#257de0" stroke-width="2"/>
+<circle cx="1045.1" cy="212" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>10 万回の試行を回し終えるまで: 中央値 733.92 ms（694.16〜760.83）</title></circle>
+<text x="1061.1" y="218.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">733.92 ms</text>
+<text x="506.0" y="280.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">10 万回のうち最初の二重予約まで</text>
+<line x1="769.0" y1="274" x2="938.0" y2="274" stroke="#257de0" stroke-width="2"/>
+<circle cx="826.7" cy="274" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>10 万回のうち最初の二重予約まで: 中央値 13.57 ms（4.72〜103.67）</title></circle>
+<text x="952.0" y="280.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">13.57 ms</text>
+<text x="506.0" y="342.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">mutex 版: 最初の違反の報告まで</text>
+<line x1="571.9" y1="336" x2="647.4" y2="336" stroke="#f47230" stroke-width="2"/>
+<circle cx="583.5" cy="336" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>mutex 版: 最初の違反の報告まで: 中央値 0.16 ms（0.13〜0.51）</title></circle>
+<text x="661.4" y="342.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.16 ms</text>
+<text x="506.0" y="404.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">mutex 版: 修正版を探索し終えるまで</text>
+<line x1="528.1" y1="398" x2="595.6" y2="398" stroke="#f47230" stroke-width="2"/>
+<circle cx="552.2" cy="398" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>mutex 版: 修正版を探索し終えるまで: 中央値 0.09 ms（0.06〜0.20）</title></circle>
+<text x="609.6" y="404.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.09 ms</text>
+<text x="506.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">SQL 版: 最初の違反の報告まで *</text>
+<line x1="1035.0" y1="460" x2="1042.2" y2="460" stroke="#f47230" stroke-width="2"/>
+<circle cx="1036.8" cy="460" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>SQL 版: 最初の違反の報告まで *: 中央値 630.29 ms（609.79〜696.21）</title></circle>
+<text x="1056.2" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">630.29 ms</text>
+<text x="506.0" y="528.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">SQL 版: FOR UPDATE 版を探索し終えるまで *</text>
+<line x1="1031.0" y1="522" x2="1039.7" y2="522" stroke="#f47230" stroke-width="2"/>
+<circle cx="1033.0" cy="522" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>SQL 版: FOR UPDATE 版を探索し終えるまで *: 中央値 588.00 ms（567.31〜664.29）</title></circle>
+<text x="1053.7" y="528.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">588.00 ms</text>
+<line x1="557.9389659878657" y1="125" x2="557.9389659878657" y2="554" stroke="#e5e5e5" stroke-width="1"/>
+<text x="557.9" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.1 ms</text>
+<line x1="683.9694829939328" y1="125" x2="683.9694829939328" y2="554" stroke="#e5e5e5" stroke-width="1"/>
+<text x="684.0" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 ms</text>
+<line x1="810.0" y1="125" x2="810.0" y2="554" stroke="#e5e5e5" stroke-width="1"/>
+<text x="810.0" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<line x1="936.0305170060672" y1="125" x2="936.0305170060672" y2="554" stroke="#e5e5e5" stroke-width="1"/>
+<text x="936.0" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<line x1="1062.0610340121343" y1="125" x2="1062.0610340121343" y2="554" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1062.1" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1000 ms</text>
+<text x="50.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">* SQL 版は、PostgreSQL の SQL パーサー（WebAssembly）の準備に毎回かかる時間を含む</text>
+<rect x="50" y="684" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="74.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Before: ふつうの並行テスト（go test -race）</text>
+<rect x="654" y="684" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="678.0" y="698.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">After: detest</text>
+</svg>

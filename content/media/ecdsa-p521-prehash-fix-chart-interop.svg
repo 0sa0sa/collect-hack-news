@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ほかの実装と話が通じるか（受け入れられた割合、各 1,000 件）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">左: Rust が署名 → Go の crypto/ecdsa が検証。右: Go が署名 → Rust が検証。長さはプリハッシュのバイト数</text>
+<rect x="60" y="124" width="20" height="20" rx="3" fill="#f47230"/>
+<text x="90" y="140" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0.17.0（Before）</text>
+<rect x="320" y="124" width="20" height="20" rx="3" fill="#257de0"/>
+<text x="350" y="140" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0.17.1（After）</text>
+<text x="340.0" y="200" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">Rust の署名を Go が検証</text>
+<line x1="120" x2="600" y1="600.0" y2="600.0" stroke="#e5e5e5"/>
+<text x="112" y="607.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="120" x2="600" y1="425.0" y2="425.0" stroke="#e5e5e5"/>
+<text x="112" y="432.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<line x1="120" x2="600" y1="250.0" y2="250.0" stroke="#e5e5e5"/>
+<text x="112" y="257.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<rect x="153.8" y="250.0" width="39.1" height="350.0" fill="#f47230"/>
+<text x="173.35000000000002" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<rect x="196.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="216.45000000000002" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="195.20000000000002" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">64 B</text>
+<rect x="268.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="288.35" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="311.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="331.45000000000005" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="310.2" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">66 B</text>
+<rect x="383.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="403.35" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="426.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="446.45000000000005" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="425.2" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">72 B</text>
+<rect x="498.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="518.35" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="541.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="561.4499999999999" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="540.2" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">128 B</text>
+<line x1="120" x2="600" y1="600" y2="600" stroke="#666666"/>
+<text x="940.0" y="200" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">Go の署名を Rust が検証</text>
+<line x1="720" x2="1200" y1="600.0" y2="600.0" stroke="#e5e5e5"/>
+<text x="712" y="607.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="720" x2="1200" y1="425.0" y2="425.0" stroke="#e5e5e5"/>
+<text x="712" y="432.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<line x1="720" x2="1200" y1="250.0" y2="250.0" stroke="#e5e5e5"/>
+<text x="712" y="257.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<rect x="753.8" y="250.0" width="39.1" height="350.0" fill="#f47230"/>
+<text x="773.3499999999999" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<rect x="796.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="816.4499999999999" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="795.1999999999999" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">64 B</text>
+<rect x="868.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="888.3499999999999" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="911.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="931.4499999999999" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="910.1999999999999" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">66 B</text>
+<rect x="983.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="1003.3499999999999" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="1026.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="1046.45" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="1025.2" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">72 B</text>
+<rect x="1098.8" y="600.0" width="39.1" height="0.0" fill="#f47230"/>
+<text x="1118.35" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">0%</text>
+<rect x="1141.9" y="250.0" width="39.1" height="350.0" fill="#257de0"/>
+<text x="1161.4499999999998" y="242.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">100%</text>
+<text x="1140.2" y="630" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">128 B</text>
+<line x1="720" x2="1200" y1="600" y2="600" stroke="#666666"/>
+<text x="60" y="680" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">64 B（SHA-512 の長さ）はどちらの版でも 100%。66 B 以上は 0.17.0 だけが 0% になる</text>
+</svg>
