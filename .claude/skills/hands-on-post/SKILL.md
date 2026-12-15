@@ -85,6 +85,15 @@ The explainer opens with newcomer-context diagrams (prompt v2). Read the scripts
 
 When the operator fans out one agent per slug, each agent owns only its own paths: `experiments/<slug>/`, `sandbox/out/<slug>/`, `content/posts/YYYY-MM-DD-<slug>.md`, `content/scripts/<slug>-*`, `content/media/<slug>-*`. It does not commit, push, run `digest slides`, `digest narrate` or `digest media publish` (they write shared files: the operator runs them once at the end), and builds into its own folder (`uv run digest build --out .cache/site-<slug>`). Measurements take a machine-wide lock (`digest term` and `sandbox/run.sh` wait for each other), so timings are not skewed by the other agents; building, fetching and video work run in parallel.
 
+## Daily batch (the 7:00 run)
+
+After `ops/x-crawl.sh` has summarized the day:
+
+1. `uv run digest handson` (latest day; only the day's published items, which never repeat an earlier day).
+2. Take up to 4 `run` items whose post does not exist yet (`content/posts/*-<slug>.md`, `experiments/<slug>/SKIPPED.md`), smallest `effort` first.
+3. One fresh agent per item, all at once. Brief: this skill, the item's slug and day, and the parallel rules above. Lessons that cost a rerun before: no `@` in result file names; keep the `digest term` run under ~15 minutes; a sanity-check step that fails loudly on a wrong workload or wrong output.
+4. When all are back, the operator alone: check each post's headline numbers against `sandbox/out/<slug>/` and look at a frame of every video; then, holding `private/local-job.lock`, `digest media publish`, `digest slides post/<date>-<slug> …`, `digest narrate post/<date>-<slug> …` (pass each key as its own argument); then commit per post (experiment, images, post, scripts, slide), then `data/narration.json` and `data/slides/index.json`; `digest media check`, gitleaks, push; check every image and one video on the live pages.
+
 ## 7. Commit
 
 Small ordered commits, staging only your own paths (`git add <paths>`, never `-A`): experiment → media → post/scripts. Media means every image the post uses (`content/media/<slug>-*.svg|jpg|png`): they are committed, only `.mp4`/`.mp3` live in the release. `digest media check` refuses a post whose image is not committed (a local build still shows it, the live page would not). Messages `type(scope): subject`, ending with the Co-Authored-By line the session asks for. Videos are not committed (`content/media/*.mp4` is gitignored): run `uv run digest media publish` to upload them to the `media` GitHub release before pushing. Then `uv run digest slides post/<slug>` draws the one-page overview slide that leads the post (look at it: every number must be in the post), and `uv run digest narrate post/<slug>` makes the read-aloud mp3 (Soniox TTS) and uploads it itself; commit `data/slides/` and the `data/narration.json` change with the post. CI runs `digest media check` and refuses to deploy a post whose video is missing from the release. Push only when asked; CI (`.github/workflows/digest.yml`) builds and deploys on push to main.
