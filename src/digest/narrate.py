@@ -190,7 +190,7 @@ def tts(text: str, voice: str = VOICE, key: str | None = None, speed: float = SP
                         starts += ts["character_start_times_seconds"]
             return Speech(bytes(pcm[: len(pcm) // 2 * 2]), "".join(chars), starts)
         except (_Refused, OSError, WebSocketException) as e:
-            if attempt == 3 or (isinstance(e, _Refused) and e.code not in (408, 429, 500, 502, 503)):
+            if attempt == 3 or (isinstance(e, _Refused) and e.code not in (408, 413, 429, 500, 502, 503)):  # 413: the engine ran past 2 min on a short sentence; a retry reads it right
                 raise RuntimeError(f"Soniox TTS: {e}") from None
             time.sleep(2 ** attempt * 3)
     raise AssertionError("unreachable")
@@ -217,7 +217,12 @@ def synthesize(segs: list[Segment], out: Path, voice: str = VOICE, speed: float 
     """Read each segment, join with its pause, encode once; return (seconds, cues)."""
     key = api_key()
     with ThreadPoolExecutor(WORKERS) as ex:
-        audio: list[Speech] = list(ex.map(lambda seg: tts(seg.spoken, voice, key, speed), segs))
+        def say(seg: Segment) -> Speech:
+            try:
+                return tts(seg.spoken, voice, key, speed)
+            except Exception as e:  # name the sentence, or a failure in a 150-sentence page cannot be found
+                raise RuntimeError(f"{e} (sentence: {seg.spoken[:80]!r})") from e
+        audio: list[Speech] = list(ex.map(say, segs))
     pcm, cues, samples = bytearray(), [], 0
     for seg, sp in zip(segs, audio):
         length = len(sp.pcm) // 2 / RATE
