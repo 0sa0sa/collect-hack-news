@@ -8,7 +8,8 @@ import re
 from pathlib import Path
 
 PATTERNS = {
-    "email": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b"),  # TLD is letters, so pkg@1.2.3 passes
+    # TLD is letters, so pkg@1.2.3 passes. name@openssh.com is an SSH algorithm name (RFC 4251 section 6), not a mailbox.
+    "email": re.compile(r"[\w.+-]+@(?!openssh\.com\b)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b"),
     "x handle": re.compile(r"(?<![\w/])@[A-Za-z0-9_]{2,15}\b(?!/)"),  # @scope/pkg is an npm package, not a handle
     "home path": re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+"),
     "phone": re.compile(r"\b0\d{1,4}-\d{1,4}-\d{3,4}\b"),

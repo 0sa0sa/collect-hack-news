@@ -27,3 +27,9 @@ def test_an_npm_package_scope_is_not_a_handle_but_a_handle_still_is():
     from digest.privacy import scan_text
     assert scan_text("型の検査に typescript と @types/node 24.10.1 を使った") == []
     assert [k for _, k, _ in scan_text("詳しくは @someone まで")] == ["x handle"]
+
+
+def test_an_ssh_algorithm_name_is_not_an_email_but_an_email_still_is():
+    from digest.privacy import scan_text
+    assert scan_text("Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com") == []
+    assert scan_text("mail someone@example.com") != []
