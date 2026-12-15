@@ -1,0 +1,9 @@
+Width 1024
+Height 1024
+if c > 0
+  - W + 0
+  if W-NW > 0
+    if N > 128
+      - AvgN+NE - 9
+      - Weighted + 5
+    - Select + 3

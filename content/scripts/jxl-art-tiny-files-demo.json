@@ -1,0 +1,194 @@
+{
+  "title": "30バイトの画像は本当か？JPEG XLの木を実演",
+  "scenes": [
+    {
+      "id": "intro-tools",
+      "kind": "demo",
+      "heading": "まず道具の版を確認",
+      "lines": [
+        "同じ画像を、普通の形式と「木」で保存して比べるのだ。",
+        "前半は普通の形式。まず使う道具の版を表示するのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "make-source",
+      "kind": "demo",
+      "heading": "元の画素を作る",
+      "lines": [
+        "次はソースの手順で、比べる元の画素を作るのだ。",
+        "5つの木の模様と、規則のないノイズを用意するのだ。",
+        "右端の列は、圧縮しないときの大きさなのだ。",
+        "1024四方なら、どれも約3.15メガバイトなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "encode-usual",
+      "kind": "demo",
+      "heading": "普通の3形式で保存",
+      "lines": [
+        "同じ画素を、画質の落ちない3つの形式で保存するのだ。",
+        "グラデーションは、WebPの442バイトが最小なのだ。",
+        "一番下のノイズは、どの形式でも縮まないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "verify-usual",
+      "kind": "demo",
+      "heading": "画素が同じか照合",
+      "lines": [
+        "全部を展開して、元の画素と同じか確かめるのだ。",
+        "最後の行を見ると、54件中、不一致は0件なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "decode-usual",
+      "kind": "demo",
+      "heading": "展開時間を測る",
+      "lines": [
+        "今度は、展開にかかる時間を30回ずつ測るのだ。",
+        "左の数字が中央値、かっこの中が最小と最大なのだ。",
+        "PNGとWebPは、どれも10ミリ秒を切っているのだ。",
+        "右端のJXLは遅めで、ノイズは約200ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-tree",
+      "kind": "demo",
+      "heading": "ここから木の出番",
+      "lines": [
+        "これで、普通の形式の数字がそろったのだ。",
+        "後半は、木の記述そのものをJXLファイルにするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "read-tree",
+      "kind": "demo",
+      "heading": "11行の木を見る",
+      "lines": [
+        "これが三角形の模様を描く木で、たった11行なのだ。",
+        "上と左上の画素が違えば明るく、同じなら暗くするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-tree-jxl",
+      "kind": "demo",
+      "heading": "木からJXLを作る",
+      "lines": [
+        "木からJXLを作ったら、バイツの列を見てほしいのだ。",
+        "1024四方の画像が、27から50バイトに収まったのだ。",
+        "4096四方にしても、70から93バイトなのだ。",
+        "右端のイエスは、3回とも同じファイルという印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "verify-tree",
+      "kind": "demo",
+      "heading": "2つの展開器で照合",
+      "lines": [
+        "小さすぎて心配なので、別々に作られた2つで展開するのだ。",
+        "30件中、不一致は0件。本当に同じ画素なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "decode-tree",
+      "kind": "demo",
+      "heading": "小さくても速くはない",
+      "lines": [
+        "木のJXLの展開は、中央値で約26から51ミリ秒なのだ。",
+        "全部の画素で木をたどるので、PNGより遅いのだ。",
+        "右の列は、前半と同じファイルを測り直した対照なのだ。",
+        "前半より33から44%遅く、時間の比較には幅があるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "compare-sizes",
+      "kind": "demo",
+      "heading": "バイト数を並べる",
+      "lines": [
+        "上の表で、左端の木と、普通の3形式を見比べるのだ。",
+        "1024四方では、10倍から4695倍も小さいのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "wrap-up",
+      "kind": "demo",
+      "heading": "小さいのは規則のおかげ",
+      "lines": [
+        "数十バイトの画像は、本当だったのだ。",
+        "ただし規則で書ける画像だけで、写真の話ではないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "title": "30 バイトの画像は本当か？ JPEG XL の「木」で描く",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "30 バイトの画像は本当か",
+      "lines": [
+        "たった数十バイトで、大きな画像が作れるらしいのだ。",
+        "同じ画素をふつうの形式で保存して、大きさを比べたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-pixel",
+      "kind": "diagram",
+      "heading": "画像は数の並び",
+      "lines": [
+        "画像は、画素という小さな点の並びなのだ。",
+        "1 画素は、赤と緑と青の 3 つの数で表すのだ。",
+        "縦横 1024 の画像は、そのままだと約 3 メガバイト。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>画像は「画素」という数の並び</text><g stroke='#ffffff' stroke-width='4'><rect x='100' y='180' width='70' height='70' fill='#93c5fd'/><rect x='170' y='180' width='70' height='70' fill='#60a5fa'/><rect x='240' y='180' width='70' height='70' fill='#3b82f6'/><rect x='310' y='180' width='70' height='70' fill='#2563eb'/><rect x='100' y='250' width='70' height='70' fill='#bfdbfe'/><rect x='170' y='250' width='70' height='70' fill='#93c5fd'/><rect x='240' y='250' width='70' height='70' fill='#60a5fa'/><rect x='310' y='250' width='70' height='70' fill='#3b82f6'/><rect x='100' y='320' width='70' height='70' fill='#dbeafe'/><rect x='170' y='320' width='70' height='70' fill='#bfdbfe'/><rect x='240' y='320' width='70' height='70' fill='#93c5fd'/><rect x='310' y='320' width='70' height='70' fill='#60a5fa'/></g><text x='240' y='440' font-size='28' text-anchor='middle' fill='#64748b'>小さな点の集まり</text><rect x='310' y='250' width='70' height='70' fill='none' stroke='#0f172a' stroke-width='5'/><path d='M390 285H600' stroke='#0f172a' stroke-width='4'/><path d='M600 273L622 285L600 297Z' fill='#0f172a'/><text x='500' y='262' font-size='28' text-anchor='middle' fill='#0f172a'>1 画素</text><g font-size='30' fill='#0f172a'><rect x='650' y='180' width='28' height='50' fill='#dc2626'/><text x='700' y='216'>赤　0〜255（1 バイト）</text><rect x='650' y='260' width='28' height='50' fill='#16a34a'/><text x='700' y='296'>緑　0〜255（1 バイト）</text><rect x='650' y='340' width='28' height='50' fill='#2563eb'/><text x='700' y='376'>青　0〜255（1 バイト）</text></g><rect x='100' y='510' width='1080' height='130' rx='12' fill='#eff6ff'/><text x='640' y='565' font-size='32' text-anchor='middle' fill='#0f172a'>1024 × 1024 × 3 = 3,145,728 バイト</text><text x='640' y='615' font-size='30' text-anchor='middle' fill='#2563eb'>そのまま書くと約 3 MB</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "prediction",
+      "kind": "diagram",
+      "heading": "予測して差だけを書く",
+      "lines": [
+        "今回比べるのは、元の画素に完全に戻せる可逆圧縮なのだ。",
+        "まず次の画素を予測して、外れた差だけを書くのだ。",
+        "この差を残差というのだ。",
+        "予測が当たれば残差は 0 で、とても短く書けるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>可逆圧縮: 予測との差だけを書く</text><text x='60' y='150' font-size='28' fill='#64748b'>例:「左の画素と同じはず」と予測する</text><text x='60' y='262' font-size='30' fill='#0f172a'>元の画素</text><text x='60' y='462' font-size='30' fill='#0f172a'>差（残差）</text><g stroke='#0f172a' stroke-width='3'><g fill='#ffffff'><rect x='280' y='200' width='130' height='100'/><rect x='430' y='200' width='130' height='100'/><rect x='580' y='200' width='130' height='100'/><rect x='730' y='200' width='130' height='100'/><rect x='880' y='200' width='130' height='100'/><rect x='1030' y='200' width='130' height='100'/></g><g fill='#dbeafe'><rect x='430' y='400' width='130' height='100'/><rect x='580' y='400' width='130' height='100'/><rect x='880' y='400' width='130' height='100'/><rect x='1030' y='400' width='130' height='100'/></g><rect x='730' y='400' width='130' height='100' fill='#fee2e2'/></g><g stroke='#64748b' stroke-width='3'><path d='M495 310V380'/><path d='M645 310V380'/><path d='M795 310V380'/><path d='M945 310V380'/><path d='M1095 310V380'/></g><g fill='#64748b'><path d='M485 376h20l-10 16z'/><path d='M635 376h20l-10 16z'/><path d='M785 376h20l-10 16z'/><path d='M935 376h20l-10 16z'/><path d='M1085 376h20l-10 16z'/></g><g font-size='36' text-anchor='middle' fill='#0f172a'><text x='345' y='263'>100</text><text x='495' y='263'>100</text><text x='645' y='263'>100</text><text x='795' y='263'>101</text><text x='945' y='263'>101</text><text x='1095' y='263'>101</text><text x='495' y='463'>0</text><text x='645' y='463'>0</text><text x='795' y='463'>1</text><text x='945' y='463'>0</text><text x='1095' y='463'>0</text></g><rect x='280' y='560' width='880' height='90' rx='12' fill='#2563eb'/><text x='720' y='617' font-size='32' text-anchor='middle' fill='#ffffff'>0 ばかりの並びは、とても短く書ける</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "可逆圧縮の考え方。予測が当たるほど差は 0 になり、短く書ける",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "ma-tree",
+      "kind": "diagram",
+      "heading": "木だけで画像を描く",
+      "lines": [
+        "JPEG XL は、予測のしかたを決定木で選べるのだ。",
+        "ふつうは圧縮ソフトが、画像に合う木を探すのだ。",
+        "逆に人が木を書いて、残差を全部 0 にしてみるのだ。",
+        "すると木だけで絵が決まる。これが JXL アートなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>MA ツリー: 予測のしかたを選ぶ木</text><g stroke='#64748b' stroke-width='4'><path d='M360 230L210 320'/><path d='M360 230L510 320'/><path d='M510 400L380 490'/><path d='M510 400L630 490'/></g><g fill='#eff6ff' stroke='#2563eb' stroke-width='3'><rect x='190' y='150' width='340' height='80' rx='10'/><rect x='390' y='320' width='240' height='80' rx='10'/></g><g fill='#f0fdf4' stroke='#16a34a' stroke-width='3'><rect x='70' y='320' width='260' height='80' rx='10'/><rect x='270' y='490' width='210' height='80' rx='10'/><rect x='520' y='490' width='220' height='80' rx='10'/></g><g font-size='28' text-anchor='middle' fill='#0f172a'><text x='360' y='200'>上の画素 &gt; 128 ?</text><text x='510' y='370'>x &gt; 0 ?</text><text x='200' y='370'>左の画素 + 5</text><text x='375' y='540'>左と同じ</text><text x='630' y='540'>0 にする</text></g><g font-size='26' fill='#64748b'><text x='245' y='270' text-anchor='end'>はい</text><text x='475' y='270'>いいえ</text><text x='405' y='450' text-anchor='end'>はい</text><text x='605' y='450'>いいえ</text><text x='70' y='640'>木の例（葉に予測のしかたを書く）</text></g><path d='M790 140V650' stroke='#cbd5e1' stroke-width='3'/><text x='840' y='190' font-size='30' font-weight='bold' fill='#64748b'>普通の圧縮</text><rect x='840' y='215' width='100' height='90' fill='#bfdbfe'/><text x='890' y='271' font-size='30' text-anchor='middle' fill='#0f172a'>木</text><rect x='940' y='215' width='280' height='90' fill='#e2e8f0'/><text x='1080' y='271' font-size='30' text-anchor='middle' fill='#0f172a'>残差</text><text x='840' y='420' font-size='30' font-weight='bold' fill='#2563eb'>JXL art</text><rect x='840' y='445' width='100' height='90' fill='#2563eb'/><text x='890' y='501' font-size='30' text-anchor='middle' fill='#ffffff'>木</text><text x='965' y='501' font-size='28' fill='#0f172a'>残差は全部 0</text><text x='840' y='595' font-size='28' fill='#0f172a'>木の規則だけで絵が決まる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "MA ツリーの例と、普通の圧縮と JXL art でファイルに入るものの違い",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "why-tried",
+      "kind": "diagram",
+      "heading": "なぜ試したか",
+      "lines": [
+        "公式コミュニティの作品集に、34 バイトの作品があるのだ。",
+        "でも、同じ画素をほかの形式で保存した値はないのだ。",
+        "比べる相手がないなら、自分で測ってみるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>「小さい」と言うには、比べる相手が要る</text><rect x='80' y='170' width='500' height='400' rx='16' fill='#ffffff' stroke='#2563eb' stroke-width='4'/><text x='330' y='230' font-size='32' text-anchor='middle' font-weight='bold' fill='#2563eb'>作品集にある数字</text><text x='330' y='335' font-size='60' text-anchor='middle' font-weight='bold' fill='#0f172a'>34 バイト</text><text x='330' y='430' font-size='40' text-anchor='middle' fill='#0f172a'>73 バイト</text><text x='330' y='505' font-size='40' text-anchor='middle' fill='#0f172a'>81 バイト</text><text x='640' y='390' font-size='48' text-anchor='middle' font-weight='bold' fill='#64748b'>対</text><rect x='700' y='170' width='500' height='400' rx='16' fill='#ffffff' stroke='#dc2626' stroke-width='4' stroke-dasharray='14 10'/><text x='950' y='230' font-size='32' text-anchor='middle' font-weight='bold' fill='#dc2626'>書かれていない数字</text><text x='950' y='335' font-size='36' text-anchor='middle' fill='#0f172a'>同じ画素の PNG は ?</text><text x='950' y='420' font-size='36' text-anchor='middle' fill='#0f172a'>WebP は ?</text><text x='950' y='505' font-size='36' text-anchor='middle' fill='#0f172a'>普通の JXL は ?</text><text x='640' y='645' font-size='30' text-anchor='middle' fill='#0f172a'>同じ画素を保存して、並べてみる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "作品集には作品のバイト数だけがあり、比べる相手がない",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "experiment-setup",
+      "kind": "diagram",
+      "heading": "試した手順",
+      "lines": [
+        "自分で 5 つの木を書いて、元の画素を作ったのだ。",
+        "それを PNG と WebP と、ふつうの JXL で保存するのだ。",
+        "最後に、木をそのままファイルにしたものと比べるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>同じ画素を、2 通りの方法で保存する</text><rect x='70' y='300' width='240' height='130' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='4'/><text x='190' y='355' font-size='32' text-anchor='middle' font-weight='bold' fill='#0f172a'>自作の木</text><text x='190' y='402' font-size='28' text-anchor='middle' fill='#0f172a'>5 種類</text><g stroke='#64748b' stroke-width='4' fill='none'><path d='M310 345H360V230H400'/><path d='M310 385H360V530H820'/><path d='M640 230H820'/></g><g fill='#64748b'><path d='M398 218L420 230L398 242Z'/><path d='M818 218L840 230L818 242Z'/><path d='M818 518L840 530L818 542Z'/></g><rect x='420' y='175' width='220' height='110' rx='14' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='530' y='241' font-size='32' text-anchor='middle' fill='#0f172a'>元の画素</text><text x='860' y='150' font-size='28' font-weight='bold' fill='#64748b'>Before: 普通の可逆圧縮</text><rect x='860' y='170' width='340' height='180' rx='14' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><g font-size='30' text-anchor='middle' fill='#0f172a'><text x='1030' y='218'>PNG</text><text x='1030' y='270'>可逆 WebP</text><text x='1030' y='322'>可逆 JXL</text></g><text x='860' y='450' font-size='28' font-weight='bold' fill='#2563eb'>After: 木をそのまま保存</text><rect x='860' y='470' width='340' height='120' rx='14' fill='#2563eb'/><text x='1030' y='541' font-size='32' text-anchor='middle' fill='#ffffff'>木の JXL</text><text x='70' y='655' font-size='28' fill='#0f172a'>一辺 256・1024・4096 の 3 通り。対照に乱数のノイズ画像</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "実験の流れ。同じ画素を普通の 3 形式と、木そのものの JXL で保存する",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "demo-encode",
+      "kind": "demo",
+      "heading": "普通の形式で保存する",
+      "lines": [
+        "まずは、同じ画素を 3 つの形式で保存するのだ。",
+        "一番上のグラデーションは、WebP で 442 バイトなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "sierpinski-rule",
+      "kind": "diagram",
+      "heading": "11 行の木が描く図形",
+      "lines": [
+        "次は木のほう。シェルピンスキーの三角形を見るのだ。",
+        "左上と上の画素が違えば明るく、同じなら暗くするのだ。",
+        "この規則のくり返しで、三角形の模様が現れるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>2 つの画素を見比べるだけの規則</text><g stroke='#0f172a' stroke-width='3'><rect x='100' y='180' width='130' height='110' fill='#dbeafe'/><rect x='230' y='180' width='130' height='110' fill='#dbeafe'/><rect x='230' y='290' width='130' height='110' fill='#2563eb'/></g><g font-size='30' text-anchor='middle'><text x='165' y='246' fill='#0f172a'>左上</text><text x='295' y='246' fill='#0f172a'>上</text><text x='295' y='356' fill='#ffffff'>ここ</text></g><rect x='100' y='460' width='60' height='60' fill='#fbbf24' stroke='#0f172a' stroke-width='2'/><text x='185' y='501' font-size='30' fill='#0f172a'>左上と上が違う → 220（明るく）</text><rect x='100' y='550' width='60' height='60' fill='#0f172a'/><text x='185' y='591' font-size='30' fill='#0f172a'>左上と上が同じ → 0（暗く）</text><path d='M460 300H760' stroke='#64748b' stroke-width='5'/><path d='M758 286L784 300L758 314Z' fill='#64748b'/><text x='610' y='275' font-size='28' text-anchor='middle' fill='#64748b'>全画素でくり返す</text><rect x='860' y='210' width='288' height='288' fill='#0f172a'/><path fill='#fbbf24' d='M860 210h36v36h-36z M860 246h72v36h-72z M860 282h36v36h-36z M932 282h36v36h-36z M860 318h144v36h-144z M860 354h36v36h-36z M1004 354h36v36h-36z M860 390h72v36h-72z M1004 390h72v36h-72z M860 426h36v36h-36z M932 426h36v36h-36z M1004 426h36v36h-36z M1076 426h36v36h-36z M860 462h288v36h-288z'/><text x='1004' y='550' font-size='28' text-anchor='middle' fill='#64748b'>現れる形（模式図）</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "シェルピンスキーの木の規則。左上と上の画素が違えば明るく、同じなら暗く",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-tree-text",
+      "kind": "demo",
+      "heading": "木の記述を見る",
+      "lines": [
+        "これが本物の木で、全部でたった 11 行なのだ。",
+        "イフの下が、はいの枝と、いいえの枝なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-make-jxl",
+      "kind": "demo",
+      "heading": "木からファイルを作る",
+      "lines": [
+        "木から JXL ファイルを作るコマンドを動かすのだ。",
+        "バイツの列を見ると、どれも 100 バイト未満なのだ。",
+        "右端のイエスは、3 回とも同じ中身だった印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "result-sizes",
+      "kind": "diagram",
+      "heading": "結果: 10〜4,695 倍の差",
+      "lines": [
+        "縦横 1024 の画像で、木は 27 から 50 バイトなのだ。",
+        "ふつうの形式の最小と比べて、10 倍以上も小さいのだ。",
+        "乱数のように見える「模様」では、4695 倍の差なのだ。",
+        "画素だけを見ても、元の規則は見つけにくいのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>1024×1024 のバイト数（対数目盛）</text><circle cx='75' cy='143' r='13' fill='#2563eb'/><text x='100' y='153' font-size='28' fill='#0f172a'>木の JXL</text><circle cx='285' cy='143' r='13' fill='#64748b'/><text x='310' y='153' font-size='28' fill='#0f172a'>普通の 3 形式の最小</text><text x='1220' y='153' font-size='28' text-anchor='end' fill='#dc2626'>何倍か</text><g stroke='#e2e8f0' stroke-width='2'><path d='M330 190V630'/><path d='M480 190V630'/><path d='M630 190V630'/><path d='M780 190V630'/><path d='M930 190V630'/></g><g font-size='26' text-anchor='middle' fill='#64748b'><text x='330' y='665'>10</text><text x='480' y='665'>100</text><text x='630' y='665'>1,000</text><text x='780' y='665'>1 万</text><text x='930' y='665'>10 万</text></g><g stroke='#94a3b8' stroke-width='5'><path d='M395 230H577'/><path d='M435 320H586'/><path d='M404 410H594'/><path d='M410 500H647'/><path d='M404 590H954'/></g><g fill='#2563eb'><circle cx='395' cy='230' r='14'/><circle cx='435' cy='320' r='14'/><circle cx='404' cy='410' r='14'/><circle cx='410' cy='500' r='14'/><circle cx='404' cy='590' r='14'/></g><g fill='#64748b'><circle cx='577' cy='230' r='14'/><circle cx='586' cy='320' r='14'/><circle cx='594' cy='410' r='14'/><circle cx='647' cy='500' r='14'/><circle cx='954' cy='590' r='14'/></g><g font-size='26' fill='#0f172a'><text x='50' y='240'>グラデーション</text><text x='50' y='330'>格子じま</text><text x='50' y='420'>シェルピンスキー</text><text x='50' y='510'>斜めじま</text><text x='50' y='600'>模様</text></g><g font-size='28' font-weight='bold' text-anchor='end' fill='#2563eb'><text x='371' y='240'>27</text><text x='411' y='330'>50</text><text x='380' y='420'>31</text><text x='386' y='510'>34</text><text x='380' y='600'>31</text></g><g font-size='28' fill='#0f172a'><text x='603' y='240'>442</text><text x='612' y='330'>512</text><text x='620' y='420'>578</text><text x='673' y='510'>1,303</text><text x='980' y='600'>145,538</text></g><g font-size='30' font-weight='bold' text-anchor='end' fill='#dc2626'><text x='1220' y='240'>16 倍</text><text x='1220' y='330'>10 倍</text><text x='1220' y='420'>19 倍</text><text x='1220' y='510'>38 倍</text><text x='1220' y='600'>4,695 倍</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "木の JXL と、普通の 3 形式で最小のものを比べたバイト数",
+        "after_heading": "バイト数（1024×1024）"
+      }
+    },
+    {
+      "id": "result-scaling",
+      "kind": "diagram",
+      "heading": "画像を大きくすると",
+      "lines": [
+        "一辺を 256 から 4096 にすると、画素は 256 倍なのだ。",
+        "それでも木のファイルは、44 バイトしか増えないのだ。",
+        "ただし 4096 の絵は、1024 の模様を並べた形なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='38' font-weight='bold' fill='#0f172a'>大きくしたときのバイト数（シェルピンスキー）</text><g stroke='#e2e8f0' stroke-width='2'><path d='M200 440H1000'/><path d='M200 300H1000'/><path d='M200 160H1000'/></g><path d='M200 130V580H1000' fill='none' stroke='#64748b' stroke-width='3'/><g font-size='26' text-anchor='end' fill='#64748b'><text x='185' y='589'>10</text><text x='185' y='449'>100</text><text x='185' y='309'>1,000</text><text x='185' y='169'>10,000</text></g><g font-size='28' text-anchor='middle' fill='#0f172a'><text x='300' y='622'>256</text><text x='620' y='622'>1024</text><text x='940' y='622'>4096</text><text x='620' y='672' fill='#64748b'>一辺の画素数（縦軸はバイト、両対数）</text></g><path d='M300 479L620 333L940 167' fill='none' stroke='#64748b' stroke-width='6'/><path d='M300 513L620 511L940 458' fill='none' stroke='#2563eb' stroke-width='6'/><g fill='#64748b'><circle cx='300' cy='479' r='11'/><circle cx='620' cy='333' r='11'/><circle cx='940' cy='167' r='11'/></g><g fill='#2563eb'><circle cx='300' cy='513' r='11'/><circle cx='620' cy='511' r='11'/><circle cx='940' cy='458' r='11'/></g><g font-size='30' font-weight='bold' text-anchor='middle'><g fill='#475569'><text x='300' y='455'>53</text><text x='610' y='308'>578</text><text x='915' y='142'>8,892</text></g><g fill='#2563eb'><text x='300' y='555'>30</text><text x='620' y='555'>31</text><text x='940' y='505'>74</text></g></g><text x='1020' y='177' font-size='28' fill='#475569'>普通の形式の最小</text><text x='1020' y='468' font-size='28' font-weight='bold' fill='#2563eb'>木の JXL</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "一辺を 256 から 4096 にしたときのバイト数（シェルピンスキー、両対数）",
+        "after_heading": "画像を大きくしたとき"
+      }
+    },
+    {
+      "id": "noise-control",
+      "kind": "diagram",
+      "heading": "対照: ノイズは縮まない",
+      "lines": [
+        "規則のないノイズは、どの形式でも縮まなかったのだ。",
+        "ふつうの JXL では、かえって約 8.6 パーセント増えたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>規則のないノイズは、どれでも縮まない</text><text x='60' y='145' font-size='28' fill='#64748b'>1024×1024、生の RGB を 1 としたときの大きさ</text><g font-size='30' fill='#0f172a'><text x='60' y='241'>生の RGB</text><text x='60' y='341'>PNG</text><text x='60' y='441'>可逆 WebP</text><text x='60' y='541'>可逆 JXL</text></g><rect x='280' y='200' width='700' height='60' fill='#cbd5e1'/><rect x='280' y='300' width='700' height='60' fill='#64748b'/><rect x='280' y='400' width='700' height='60' fill='#64748b'/><rect x='280' y='500' width='760' height='60' fill='#dc2626'/><path d='M980 180V580' stroke='#0f172a' stroke-width='3' stroke-dasharray='10 8'/><g font-size='30' font-weight='bold' fill='#0f172a'><text x='1060' y='241'>1</text><text x='1060' y='341'>1.0004 倍</text><text x='1060' y='441'>1.0000 倍</text><text x='1060' y='541' fill='#dc2626'>1.0857 倍</text></g><text x='640' y='650' font-size='30' text-anchor='middle' fill='#0f172a'>小さくなるのは、規則で書ける画像だけ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "対照のノイズ画像。どの形式でも生の RGB より小さくならない",
+        "after_heading": "規則のない画像（対照）"
+      }
+    },
+    {
+      "id": "demo-verify",
+      "kind": "demo",
+      "heading": "同じ画素か確かめる",
+      "lines": [
+        "別々に作られた 2 つの展開器で、画素に戻すのだ。",
+        "最後の行を見ると、30 件中、不一致は 0 件なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "decode-time",
+      "kind": "diagram",
+      "heading": "小さくても速くはない",
+      "lines": [
+        "でも、小さいファイルが速く開くわけではないのだ。",
+        "約 100 万画素のそれぞれで、木をたどって計算するからなのだ。",
+        "木の JXL は、PNG や WebP より遅かったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>1024×1024 を展開する時間（ミリ秒）</text><text x='60' y='143' font-size='28' fill='#64748b'>帯は、ノイズを除く 5 枚の中央値の範囲</text><g stroke='#e2e8f0' stroke-width='2'><path d='M330 180V570'/><path d='M490 180V570'/><path d='M650 180V570'/><path d='M810 180V570'/><path d='M970 180V570'/></g><g font-size='26' text-anchor='middle' fill='#64748b'><text x='330' y='605'>0</text><text x='490' y='605'>20</text><text x='650' y='605'>40</text><text x='810' y='605'>60</text><text x='970' y='605'>80</text></g><g font-size='30' fill='#0f172a'><text x='60' y='236'>PNG</text><text x='60' y='331'>可逆 WebP</text><text x='60' y='426' font-weight='bold' fill='#2563eb'>木の JXL</text><text x='60' y='521'>普通の JXL</text></g><rect x='342' y='205' width='51' height='42' rx='6' fill='#64748b'/><rect x='341' y='300' width='59' height='42' rx='6' fill='#64748b'/><rect x='535' y='395' width='200' height='42' rx='6' fill='#2563eb'/><rect x='696' y='490' width='328' height='42' rx='6' fill='#94a3b8'/><g font-size='28' fill='#0f172a'><text x='415' y='236'>1.5〜7.9</text><text x='422' y='331'>1.4〜8.7</text><text x='757' y='426'>25.6〜50.6</text><text x='1044' y='521'>45.7〜86.8</text></g><text x='60' y='665' font-size='26' fill='#64748b'>下の 2 つは After 側の測定。対照が Before 側より 33〜44% 遅く出た回</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "展開時間の範囲。木の JXL は PNG や WebP より遅く、普通の JXL より速い",
+        "after_heading": "展開にかかる時間"
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "数字が示すこと",
+      "lines": [
+        "写真が数十バイトになる、という話ではないのだ。",
+        "木で書きやすい絵を選んで、人が手で書いたからなのだ。",
+        "ふつうの形式も、最強の設定までは試していないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='150' width='560' height='490' rx='16' fill='#ffffff' stroke='#2563eb' stroke-width='4'/><rect x='660' y='150' width='560' height='490' rx='16' fill='#ffffff' stroke='#dc2626' stroke-width='4'/><text x='340' y='215' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>示すこと</text><text x='940' y='215' font-size='34' font-weight='bold' text-anchor='middle' fill='#dc2626'>示さないこと</text><g stroke='#e2e8f0' stroke-width='3'><path d='M90 245H590'/><path d='M690 245H1190'/></g><g font-size='28' fill='#0f172a'><text x='100' y='320'>規則で書ける画像は極小</text><text x='100' y='420'>大きくしてもほぼ増えない</text><text x='100' y='520'>ノイズには効かない</text><text x='700' y='320'>写真も小さくなる、ではない</text><text x='700' y='420'>木が自動で見つかる、ではない</text><text x='700' y='520'>最強の設定は試していない</text><text x='700' y='600'>ブラウザの速さは測っていない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の計測から言えることと、言えないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "数十バイトの画像は、本当に作れたのだ。",
+        "ただし、規則で書ける画像だけの特別な小ささなのだ。",
+        "軽いのは転送や保存で、展開の仕事は減らないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>まとめ: 数十バイトの画像は本当だった</text><rect x='60' y='150' width='12' height='120' fill='#2563eb'/><text x='100' y='228' font-size='50' font-weight='bold' fill='#2563eb'>27〜50 バイト</text><text x='580' y='222' font-size='30' fill='#0f172a'>1024×1024 の木の JXL</text><rect x='60' y='310' width='12' height='120' fill='#2563eb'/><text x='100' y='388' font-size='50' font-weight='bold' fill='#2563eb'>10〜4,695 倍</text><text x='580' y='382' font-size='30' fill='#0f172a'>普通の可逆圧縮の最小との差</text><rect x='60' y='470' width='12' height='120' fill='#dc2626'/><text x='100' y='548' font-size='50' font-weight='bold' fill='#dc2626'>規則が条件</text><text x='580' y='522' font-size='30' fill='#0f172a'>ノイズは縮まない</text><text x='580' y='570' font-size='30' fill='#0f172a'>展開は PNG や WebP より遅い</text><text x='60' y='665' font-size='28' fill='#64748b'>軽くなるのは、ファイルの転送と保存</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "実験のまとめ。小ささは規則で書ける画像に限られる",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

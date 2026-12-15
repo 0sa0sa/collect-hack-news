@@ -1,0 +1,11 @@
+Width 1024
+Height 1024
+if y > 0
+  - NE + 0
+  if W-WW > -1
+    if W > 250
+      - W - 6
+      - W + 6
+    if W > 5
+      - W - 6
+      - W + 6

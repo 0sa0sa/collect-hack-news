@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">30バイトの画像は本当か？JXL art検証</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">画素でなく描く規則だけを保存すれば、100万画素の絵が27〜50バイトになる</text>
+<line x1="48" y1="180" x2="1232" y2="180" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="204" width="330" height="136" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<g stroke="#ffffff" stroke-width="2">
+<rect x="68" y="230" width="28" height="28" fill="#c4501a"/>
+<rect x="96" y="230" width="28" height="28" fill="#d8ded9"/>
+<rect x="124" y="230" width="28" height="28" fill="#5d6962"/>
+<rect x="68" y="258" width="28" height="28" fill="#d8ded9"/>
+<rect x="96" y="258" width="28" height="28" fill="#5d6962"/>
+<rect x="124" y="258" width="28" height="28" fill="#c4501a"/>
+<rect x="68" y="286" width="28" height="28" fill="#5d6962"/>
+<rect x="96" y="286" width="28" height="28" fill="#c4501a"/>
+<rect x="124" y="286" width="28" height="28" fill="#d8ded9"/>
+</g>
+<text x="174" y="264" font-size="28" font-weight="700">画素の並び</text>
+<text x="174" y="304" font-size="26" fill="#5d6962">を普通に圧縮</text>
+<line x1="388" y1="272" x2="416" y2="272" stroke="#c4501a" stroke-width="5"/>
+<path d="M414 260 L432 272 L414 284 Z" fill="#c4501a"/>
+<rect x="440" y="204" width="346" height="136" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="613" y="250" font-size="26" fill="#5d6962" text-anchor="middle">PNG・WebP・JXLの最小</text>
+<text x="613" y="312" font-size="48" font-weight="700" fill="#c4501a" text-anchor="middle">145,538<tspan font-size="28" dx="6">バイト</tspan></text>
+
+<rect x="48" y="360" width="330" height="136" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<path d="M110 396 L84 430 M110 396 L136 430 M84 430 L70 464 M84 430 L98 464" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<g fill="#2f6b12">
+<circle cx="110" cy="394" r="11"/>
+<circle cx="84" cy="430" r="10"/>
+<circle cx="138" cy="432" r="10"/>
+<circle cx="70" cy="466" r="9"/>
+<circle cx="98" cy="466" r="9"/>
+</g>
+<text x="174" y="420" font-size="26" font-weight="700">描く規則（木）</text>
+<text x="174" y="460" font-size="26" fill="#5d6962">だけを書く</text>
+<line x1="388" y1="428" x2="416" y2="428" stroke="#2f6b12" stroke-width="5"/>
+<path d="M414 416 L432 428 L414 440 Z" fill="#2f6b12"/>
+<rect x="440" y="360" width="346" height="136" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="613" y="406" font-size="26" fill="#5d6962" text-anchor="middle">規則だけのJXLファイル</text>
+<text x="613" y="468" font-size="48" font-weight="700" fill="#2f6b12" text-anchor="middle">31<tspan font-size="28" dx="6">バイト</tspan></text>
+
+<rect x="818" y="204" width="414" height="292" rx="12" fill="#e3eeda"/>
+<text x="1025" y="266" font-size="28" font-weight="700" text-anchor="middle">同じ画素の絵で比べた差</text>
+<text x="1025" y="382" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">4,695<tspan font-size="48" dx="6">倍</tspan></text>
+<text x="1025" y="446" font-size="26" fill="#5d6962" text-anchor="middle">5枚中の最大。最小は10倍</text>
+
+<g fill="#ffffff" stroke="#d8ded9" stroke-width="3">
+<rect x="48" y="524" width="378" height="140" rx="12"/>
+<rect x="451" y="524" width="378" height="140" rx="12"/>
+<rect x="854" y="524" width="378" height="140" rx="12"/>
+</g>
+<g font-size="30" font-weight="700" text-anchor="middle">
+<text x="237" y="584">画素数が16倍でも</text>
+<text x="237" y="628" fill="#2f6b12">70〜93バイト</text>
+<text x="640" y="584">規則のないノイズは</text>
+<text x="640" y="628" fill="#c4501a">まったく縮まない</text>
+<text x="1043" y="584">小さくても展開は</text>
+<text x="1043" y="628" fill="#c4501a">PNGより遅い</text>
+</g>
+</g>
+</svg>

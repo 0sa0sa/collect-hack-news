@@ -1,0 +1,23 @@
+Width 1024
+Height 1024
+if c > 1
+  - Set 120
+  if c > 0
+    if x > 0
+      - W + 0
+      if N-NN > -1
+        if N > 250
+          - N - 3
+          - N + 3
+        if N > 5
+          - N - 3
+          - N + 3
+    if y > 0
+      - N + 0
+      if W-WW > -1
+        if W > 250
+          - W - 4
+          - W + 4
+        if W > 5
+          - W - 4
+          - W + 4

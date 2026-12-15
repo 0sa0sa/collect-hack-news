@@ -1,0 +1,69 @@
+# JXL art: an image described as an MA tree, stored as a tiny JPEG XL file.
+# before: the same pixels saved the usual lossless ways (PNG via oxipng, lossless WebP, cjxl -d 0).
+# after:  the tree itself as the file (jxl_from_tree), checked with two independent decoders.
+# Control: a noise image (no rule to find) goes through the same Before encoders.
+# `uv run digest term jxl-art-tiny-files`
+title = "同じ画素をどう保存するか: 普通の可逆圧縮 vs JPEG XL の木（JXL art）"
+
+[fetch]  # the only phase with network: builds pinned libjxl, libwebp, oxipng, jxl-oxide into .cache/term/
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "木から作った画素を、PNG・WebP・JXL の普通の可逆圧縮で保存する"
+show = ["bench.py#L152-L162"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "道具の版を確かめる（すべてソースからビルド済み）"
+  cmd = "python3 -I bench.py versions"
+  expect = "jxl-oxide"
+
+  [[side.step]]
+  title = "5 つの木と対照のノイズから、元の画素を作る（3 サイズ）"
+  cmd = "python3 -I bench.py source"
+  expect = "18 source images"
+
+  [[side.step]]
+  title = "同じ画素を PNG（oxipng）・可逆 WebP・可逆 JXL（cjxl）で保存する"
+  cmd = "python3 -I bench.py encode before/results/sizes.json"
+  expect = "noise"
+
+  [[side.step]]
+  title = "全ファイルを展開して、画素が元と 1 ビットも違わないか確かめる"
+  cmd = "python3 -I bench.py verify before before/results/verify.json"
+  expect = "mismatches against the source: 0 of"
+
+  [[side.step]]
+  title = "展開にかかる時間を 30 回ずつ測る（1024 px）"
+  cmd = "python3 -I bench.py decode before before/results/decode.json"
+
+[[side]]
+name = "after"
+title = "木の記述そのものを JPEG XL のファイルにする（jxl_from_tree）"
+show = ["trees/sierpinski.tree"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "木の記述を見る（シェルピンスキーの三角形）"
+  cmd = "cat trees/sierpinski.tree"
+  expect = "Set 220"
+
+  [[side.step]]
+  title = "木から JXL を作る。3 回作って同じバイト列になるか"
+  cmd = "python3 -I bench.py tree after/results/tree.json"
+  expect = "yes"
+
+  [[side.step]]
+  title = "djxl と jxl-oxide（別実装）で展開し、Before と同じ画素か確かめる"
+  cmd = "python3 -I bench.py verify after after/results/verify.json"
+  expect = "mismatches against the source: 0 of"
+
+  [[side.step]]
+  title = "展開にかかる時間を 30 回ずつ測る（cjxl の JXL は対照としてもう一度）"
+  cmd = "python3 -I bench.py decode after after/results/decode.json"
+
+  [[side.step]]
+  title = "Before と並べる: バイト数と、画像を大きくしたときの増え方"
+  cmd = "python3 -I bench.py summary after/results/summary.json"
+  expect = "control (noise)"

@@ -1,0 +1,11 @@
+Width 1024
+Height 1024
+if y > 0
+  if NW-N > 0
+    - Set 220
+    if NW-N > -1
+      - Set 0
+      - Set 220
+  if x > 0
+    - Set 0
+    - Set 220
