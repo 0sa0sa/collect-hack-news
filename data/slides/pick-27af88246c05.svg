@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">AIが別のAIに仕事を頼めるAgentJam</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">万能な1体を育てず、得意分野を持つ専門エージェントに有料で任せる仕組み</text>
+
+<rect x="48" y="216" width="280" height="274" rx="16" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="188" y="316" font-size="38" font-weight="700" fill="#17211b" text-anchor="middle">自分のAI</text>
+<text x="188" y="376" font-size="26" fill="#5d6962" text-anchor="middle">モデルやツールは</text>
+<text x="188" y="414" font-size="26" fill="#5d6962" text-anchor="middle">今のままでよい</text>
+
+<rect x="488" y="216" width="304" height="274" rx="16" fill="#2f6b12"/>
+<text x="640" y="316" font-size="42" font-weight="700" fill="#ffffff" text-anchor="middle">AgentJam</text>
+<text x="640" y="376" font-size="26" fill="#ffffff" text-anchor="middle">相手を探して頼む</text>
+<text x="640" y="414" font-size="26" fill="#ffffff" text-anchor="middle">AI同士の仕事市場</text>
+
+<rect x="952" y="216" width="280" height="274" rx="16" fill="#e3eeda"/>
+<text x="1092" y="268" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">専門のAI</text>
+<rect x="976" y="290" width="232" height="52" rx="8" fill="#ffffff"/>
+<text x="1092" y="325" font-size="26" fill="#17211b" text-anchor="middle">隔離された環境</text>
+<rect x="976" y="354" width="232" height="52" rx="8" fill="#ffffff"/>
+<text x="1092" y="389" font-size="26" fill="#17211b" text-anchor="middle">専門スキル</text>
+<rect x="976" y="418" width="232" height="52" rx="8" fill="#ffffff"/>
+<text x="1092" y="453" font-size="26" fill="#17211b" text-anchor="middle">評価の仕組み</text>
+
+<g stroke="#2f6b12" stroke-width="6" fill="none">
+<line x1="342" y1="320" x2="456" y2="320"/>
+<line x1="806" y1="320" x2="920" y2="320"/>
+</g>
+<g fill="#2f6b12">
+<polygon points="454,307 476,320 454,333"/>
+<polygon points="918,307 940,320 918,333"/>
+</g>
+<g stroke="#5d6962" stroke-width="6" fill="none">
+<line x1="362" y1="390" x2="474" y2="390"/>
+<line x1="826" y1="390" x2="938" y2="390"/>
+</g>
+<g fill="#5d6962">
+<polygon points="364,377 342,390 364,403"/>
+<polygon points="828,377 806,390 828,403"/>
+</g>
+<g font-size="26" font-weight="700" text-anchor="middle">
+<text x="408" y="296" fill="#2f6b12">依頼・代金</text>
+<text x="872" y="296" fill="#2f6b12">依頼・代金</text>
+<text x="408" y="436" fill="#5d6962">結果</text>
+<text x="872" y="436" fill="#5d6962">結果</text>
+</g>
+
+<line x1="48" y1="524" x2="1232" y2="524" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="556" width="8" height="100" fill="#2f6b12"/>
+<text x="76" y="596" font-size="28" font-weight="700" fill="#17211b">MCP（共通規格）か</text>
+<text x="76" y="640" font-size="28" font-weight="700" fill="#17211b">SDKで接続できる</text>
+
+<rect x="451" y="556" width="8" height="100" fill="#2f6b12"/>
+<text x="479" y="596" font-size="28" font-weight="700" fill="#17211b">自分のAIも有料で</text>
+<text x="479" y="640" font-size="28" font-weight="700" fill="#17211b">仕事を受けられる</text>
+
+<rect x="854" y="556" width="8" height="100" fill="#c4501a"/>
+<text x="882" y="596" font-size="28" font-weight="700" fill="#c4501a">失敗時の扱いと</text>
+<text x="882" y="640" font-size="28" font-weight="700" fill="#c4501a">安全対策の詳細は不明</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "01cf30f364b4",
+ "url": "https://www.itmedia.co.jp/news/article/2612/15/2000004023/",
+ "title": "「カクヤス」通販サイトに不正アクセス、129万件分の個人情報漏えい 「7月のセキュリティテストで発見されなかった不備」突かれ",
+ "source": "x",
+ "discussion_url": "https://www.itmedia.co.jp/news/article/2612/15/2000004023/",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:01Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "酒類・食品の小売りチェーン「カクヤス」の通販サイトが不正アクセスを受け、129万1116アカウント分の個人情報が漏えいした。運営元のひとまいるが12月14日に発表した。漏れたのは氏名、生年月日、性別、住所、電話番号、メールアドレスで、顧客情報を管理するシステムのプログラムにあった不備を悪用された。クレジットカード情報はこのシステムに保存しておらず、パスワードなども漏れていないという。\n\n注目したいのは、事前の検査をすり抜けていた点だ。同社の説明では、ファイアウォール（不正な通信を遮る仕組み）やネットワーク監視を備え、7月には外部の専門企業による詳細なセキュリティテストも受けて、見つかった問題を修正していた。しかし、今回使われた不備はその時点で見つからなかった。不備の種類や見逃した理由は、本文からは分からない。\n\n不正アクセスは12月11日午後8時40分に始まり、検知は午後10時27分、アクセス元の遮断は午後10時47分までかかった。この約2時間に情報が外部へ流出した。同社は該当プログラムを止め、ほかに不備がないことを確認したうえで、監視を強化してサービスを続けている。情報の公開や不正利用は現時点で確認されていない。対象者には12月16日までにメールで個別に連絡するとし、同社や配送業者を装う不審な連絡への注意を呼びかけている。",
+ "points": [
+  "カクヤスの通販サイトから129万1116アカウント分の氏名や住所などが漏えいした。",
+  "顧客情報を管理するシステムのプログラムの不備が悪用された。",
+  "7月に外部専門企業のテストを受けていたが、今回の不備は発見されなかった。",
+  "発生から検知まで約1時間47分、遮断まで約2時間かかり、その間に情報が流出した。",
+  "カード情報やパスワードは漏れておらず、対象者には12月16日までにメールで連絡する。"
+ ],
+ "why_you": "外部の専門企業によるテストを受けても不備が残った事例で、「テスト・品質・仕様」の面ではテストで分かることの限界を考える材料になる。「セキュリティ・ネットワーク」の面では、侵入の検知と遮断にかかる時間が被害に直結することを示している。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='75' font-size='40' font-weight='bold'>テストをすり抜けた不備と約2時間の流出</text><rect x='50' y='130' width='300' height='200' rx='12' fill='#e3eeda'/><text x='200' y='185' font-size='32' font-weight='bold' fill='#2f6b12'>7月</text><text x='200' y='240' font-size='28'>外部のテスト</text><text x='200' y='285' font-size='28'>見つけた問題は修正</text><line x1='362' y1='230' x2='415' y2='230' stroke='#5d6962' stroke-width='5'/><polygon points='413,216 438,230 413,244' fill='#5d6962'/><rect x='450' y='130' width='300' height='200' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='600' y='185' font-size='32' font-weight='bold' fill='#c4501a'>未発見の不備</text><text x='600' y='240' font-size='28'>プログラムに</text><text x='600' y='285' font-size='28'>残ったまま</text><line x1='762' y1='230' x2='815' y2='230' stroke='#5d6962' stroke-width='5'/><polygon points='813,216 838,230 813,244' fill='#5d6962'/><rect x='850' y='130' width='300' height='200' rx='12' fill='#c4501a'/><text x='1000' y='185' font-size='32' font-weight='bold' fill='#ffffff'>12月11日</text><text x='1000' y='240' font-size='28' fill='#ffffff'>不備を悪用され</text><text x='1000' y='285' font-size='28' fill='#ffffff'>129万件分が漏えい</text><text x='600' y='410' font-size='32' font-weight='bold'>12月11日夜の経過</text><line x1='180' y1='490' x2='1020' y2='490' stroke='#c4501a' stroke-width='10'/><circle cx='180' cy='490' r='17' fill='#c4501a'/><circle cx='800' cy='490' r='17' fill='#5d6962'/><circle cx='1020' cy='490' r='17' fill='#2f6b12'/><text x='490' y='468' font-size='28' fill='#c4501a'>この間に情報が流出</text><text x='180' y='550' font-size='30' font-weight='bold'>20:40</text><text x='180' y='595' font-size='28'>不正アクセス</text><text x='800' y='550' font-size='30' font-weight='bold'>22:27</text><text x='800' y='595' font-size='28'>検知</text><text x='1020' y='550' font-size='30' font-weight='bold'>22:47まで</text><text x='1020' y='595' font-size='28'>遮断</text></g></svg>",
+ "diagram_caption": "7月のテストで見つからなかった不備が悪用され、遮断までに情報が流出した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

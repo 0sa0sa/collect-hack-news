@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">小型AIを安く鍛える道具「grad」</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="700">用途特化の小型モデルを手元でも学習・配備できるが、まだベータ版。</text>
+<g fill="#e3eeda" stroke="#d8ded9" stroke-width="2">
+<rect x="48" y="196" width="260" height="136" rx="12"/>
+<rect x="356" y="196" width="260" height="136" rx="12"/>
+<rect x="664" y="196" width="260" height="136" rx="12"/>
+</g>
+<rect x="972" y="196" width="260" height="136" rx="12" fill="#2f6b12"/>
+<g fill="none" stroke="#2f6b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M318 264H344M335 254L345 264L335 274"/>
+<path d="M626 264H652M643 254L653 264L643 274"/>
+<path d="M934 264H960M951 254L961 264L951 274"/>
+</g>
+<g text-anchor="middle" font-size="34" font-weight="700" fill="#17211b">
+<text x="178" y="256">データ</text>
+<text x="486" y="256">レシピ</text>
+<text x="794" y="256">見積もり</text>
+<text x="1102" y="256" fill="#ffffff">学習・配備</text>
+</g>
+<g text-anchor="middle" font-size="26" fill="#17211b">
+<text x="178" y="304">学習材料を取り込む</text>
+<text x="486" y="304">設定のひな型を選ぶ</text>
+<text x="794" y="304">設定と費用を確認</text>
+<text x="1102" y="304" fill="#ffffff">コマンドで実行</text>
+</g>
+<rect x="48" y="356" width="1184" height="68" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="400" text-anchor="middle" font-size="26" fill="#17211b"><tspan font-weight="700" fill="#2f6b12">実行場所を選べる：</tspan>手元のPC／自前のサーバー群／開発元のクラウド</text>
+<rect x="48" y="456" width="400" height="216" rx="12" fill="#e3eeda"/>
+<text x="248" y="512" text-anchor="middle" font-size="26" fill="#17211b">学習費用の例</text>
+<text x="248" y="590" text-anchor="middle" font-size="62" font-weight="700" fill="#2f6b12">約0.02ドル</text>
+<text x="248" y="642" text-anchor="middle" font-size="26" fill="#5d6962">0.8Bの小型モデル</text>
+<circle cx="506" cy="492" r="9" fill="#2f6b12"/>
+<circle cx="506" cy="564" r="9" fill="#c4501a"/>
+<circle cx="506" cy="636" r="9" fill="#c4501a"/>
+<g font-size="28" font-weight="700" fill="#17211b">
+<text x="536" y="502">学習した重みは自分のGPUでも動く</text>
+<text x="536" y="574">「大型超え」は開発元の主張で測定値なし</text>
+<text x="536" y="646">使えるレシピは3種類、仕様変更もありうる</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "49836878ac79",
+ "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+ "title": "LLM Memory Calculator",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50891904",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:54:43Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "LLM を手元の GPU で動かすとき、どれだけメモリが要るかを見積もる計算ツールと、その計算方法の解説です。見積もりの柱は 2 つあります。1 つはモデルの重み（学習済みのパラメータ）で、パラメータ数×ビット数÷8 で求めます。もう 1 つは KV キャッシュ（処理済みトークンの計算結果を取っておく領域）で、1 トークンあたりの要素数にトークン数、バッチサイズ（同時に処理する本数）、ビット数を掛けて 8 で割ります。\n\n例の Qwen3 8B を BF16（1 値を 16 ビットで持つ形式）で動かすと、重みが 14.90 GiB、32K トークン分の KV キャッシュが 4.5 GiB で、計 19.40 GiB になります。重みだけを 4 ビットに量子化（値を少ないビット数で表す圧縮）すると重みは 3.73 GiB に縮み、KV キャッシュのほうが大きくなります。MoE（トークンごとに一部の専門家モデルだけを使う構造）では、次のトークンで別の専門家が使われうるため、全パラメータを計上します。\n\nGPU の容量を入力し、収まるモデルを指標のスコア順に最大 5 つ探す機能もあります。ただし結果は概算です。計算途中の一時領域や量子化の付加情報は含まれず、層ごとの窓幅が不明なモデルは全トークン分を数えるため、実際の使用量とずれることがあります。",
+ "points": [
+  "推論メモリは主に「重み」と「KV キャッシュ」の足し算で見積もれる。",
+  "KV キャッシュは文脈長×バッチサイズに比例し、4K を 8 本でも 32K を 1 本でも同じ量になる。",
+  "Qwen3 8B は BF16・32K トークンで計 19.40 GiB、うち重みが 14.90 GiB を占める。",
+  "重みを 4 ビットにすると、同じ条件でも KV キャッシュのほうが重みより大きくなる。",
+  "一時領域や量子化の付加情報は含まない概算なので、GPU の容量には余裕を残す必要がある。"
+ ],
+ "why_you": "LLM を使った開発で、モデル・量子化・文脈長・同時処理数をどう組み合わせれば手元の GPU に収まるかを、式で見通せるようになります。KV ヘッドの共有やスライディングウィンドウといった設計の違いが、メモリ量にどう響くかを知る手がかりにもなります。",
+ "discussion": "渡されたコメントは 2 件だけで、評価は分かれています。\n\n一方は便利だと認めつつ、最先端のオープンなモデルを動かすには個人向けハードウェアがまだ遠く及ばないと痛感させられる、という感想です。高性能モデルが今の一般的なマシンで動くのはいつ頃か、とも問いかけています。\n\nもう一方は精度への批判です。Gemma4:26b を 256K の文脈で動かしても 32GB 未満で済んでいるのに、ツールは 128K で 78.92GB と表示すると指摘しています。すべての層が文脈全体を使うわけではないことが原因で、ずれはモデルの構造によるのだろうという見方です。記事にも、層ごとの窓幅が分からない場合は全トークン分を数えるとの断りがありますが、この例がそれに当たるかは本文からは分かりません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='60' y='75' font-size='40' font-weight='bold'>推論メモリ＝重み＋KVキャッシュ</text><text x='60' y='125' font-size='28' fill='#5d6962'>Qwen3 8B・32Kトークン（GiB）</text><rect x='700' y='101' width='28' height='28' fill='#2f6b12'/><text x='740' y='125' font-size='28'>重み</text><rect x='850' y='101' width='28' height='28' fill='#c4501a'/><text x='890' y='125' font-size='28'>KVキャッシュ</text><text x='60' y='208' font-size='28'>重み16ビット</text><text x='60' y='246' font-size='28' fill='#5d6962'>KV 16ビット</text><rect x='320' y='175' width='596' height='80' fill='#2f6b12'/><rect x='916' y='175' width='180' height='80' fill='#c4501a'/><text x='618' y='225' font-size='30' text-anchor='middle' fill='#ffffff'>14.90</text><text x='1006' y='225' font-size='30' text-anchor='middle' fill='#ffffff'>4.5</text><text x='60' y='328' font-size='28'>重み4ビット</text><text x='60' y='366' font-size='28' fill='#5d6962'>KV 16ビット</text><rect x='320' y='295' width='149' height='80' fill='#2f6b12'/><rect x='469' y='295' width='180' height='80' fill='#c4501a'/><text x='394' y='345' font-size='30' text-anchor='middle' fill='#ffffff'>3.73</text><text x='559' y='345' font-size='30' text-anchor='middle' fill='#ffffff'>4.5</text><text x='680' y='345' font-size='28' fill='#c4501a'>KVのほうが大きい</text><text x='60' y='448' font-size='28'>重み4ビット</text><text x='60' y='486' font-size='28' fill='#5d6962'>KV 8ビット</text><rect x='320' y='415' width='149' height='80' fill='#2f6b12'/><rect x='469' y='415' width='90' height='80' fill='#c4501a'/><text x='394' y='465' font-size='30' text-anchor='middle' fill='#ffffff'>3.73</text><text x='514' y='465' font-size='30' text-anchor='middle' fill='#ffffff'>2.25</text><text x='590' y='465' font-size='28' fill='#2f6b12'>再び重みが大きい</text><rect x='60' y='545' width='520' height='85' rx='10' fill='#e3eeda'/><text x='320' y='598' font-size='28' text-anchor='middle'>重み：パラメータ数に比例</text><rect x='620' y='545' width='520' height='85' rx='10' fill='#e3eeda'/><text x='880' y='598' font-size='28' text-anchor='middle'>KV：文脈長×バッチ数に比例</text></g></svg>",
+ "diagram_caption": "ビット数で変わる重みとKVキャッシュの内訳",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

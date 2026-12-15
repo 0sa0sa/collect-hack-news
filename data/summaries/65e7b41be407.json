@@ -1,0 +1,26 @@
+{
+ "id": "65e7b41be407",
+ "url": "https://openai.com/index/meet-skydive/",
+ "title": "Skydive",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50895017",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:17Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "OpenAIは、話したり文字を打ったりして頼むとパソコンを代わりに操作する新機能「Skydive」を発表した。macOS版のChatGPTアプリで使え、クリックや入力、アプリ間の移動をその場で実行する。利用者は様子を見ながら途中で口を挟んだり、マウスを動かして操作を取り戻したりできる。画面に印や図を重ねて、ソフトの使い方を教えることもできるという。\n\n速さの理由として同社は、仕組みの作り直しを挙げる。従来は、画面を撮影してモデル（AIの本体）に送り、操作後にまた撮影するという往復を繰り返していた。Skydiveは画面の映像を流し続けるため、モデルは操作中も変化を見ていられる。声も音声のまま直接モデルに入る。同社の測定では、OSWorld 2.1（デスクトップ作業をAIに解かせる性能テスト）の1課題が約11分から約2分に縮み、正確さは同じモデルを使う従来機能と同程度だった。\n\n安全面では、発言や操作を実行前にリアルタイムで検査し、メッセージ送信やファイルの完全削除などの前には数秒止まって確認を求める。画面の映像や音声は保存しないが、検査で懸念が出た場合は、発話の文字起こしや画面内容の要約、操作記録を残すことがあるとしている。対象はProとBusiness Premiumの利用者で、欧州経済領域・英国・スイスのProとWindowsへの対応はこれからとなる。",
+ "points": [
+  "Skydiveは、声や文字の指示でMacのアプリをリアルタイムに操作するChatGPTの新機能。",
+  "画面を1枚ずつ撮って送る方式をやめ、映像を流し続ける方式に変えて高速化した。",
+  "OpenAIの測定では1課題が約11分から約2分になり、正確さは従来機能と同程度だった。",
+  "送信や完全削除などの前には数秒止まって確認を求め、人の操作が常に優先される。",
+  "利用枠をすべて充てた場合の目安は、Pro 100で週5時間、Pro 200で週10時間。"
+ ],
+ "why_you": "AIエージェント（指示を受けて自分で作業を進めるAI）に画面を操作させるときの遅さを、撮影の往復から映像の常時送信への変更で縮めた事例です。実行前の検査や人の操作の優先など、高速なエージェントの安全設計を考える材料にもなります。",
+ "discussion": "速さへの驚きと歓迎の声は多く、SF作品の音声アシスタントに近づいたという感想や、身体に障害のある人の助けになる、ソフトの使い方を習うのに向くという評価が見られる。なお、絶賛するコメントの中にはOpenAIの社員だと明かしたものもある。\n\n一方で、実用性には懐疑的な意見も目立つ。慣れた作業なら自分でクリックするほうが速い、声では細かい指示がしにくい、皆がパソコンに話しかけるオフィスは現実的でない、といった指摘だ。画面を丸ごとクラウドに送ることへのプライバシーの不安も根強く、手元で動く公開モデルを待つという人もいる。\n\nほかに、週あたりの利用時間が短く割高だという不満や、操作が速すぎてサイトのボット検知に引っかかるのではという懸念も出ている。速さより、送信や削除の前に止まる設計のほうが興味深いという見方もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='g' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#5d6962'/></marker><marker id='k' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='4' markerHeight='4' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#2f6b12'/></marker></defs><text x='600' y='70' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>画面の見せ方を変えて速くした</text><rect x='50' y='110' width='520' height='530' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><rect x='630' y='110' width='520' height='530' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='310' y='162' font-size='32' font-weight='bold' fill='#5d6962' text-anchor='middle'>従来の方式</text><text x='890' y='162' font-size='32' font-weight='bold' fill='#2f6b12' text-anchor='middle'>Skydive</text><g fill='#ffffff' stroke='#5d6962' stroke-width='2'><rect x='130' y='190' width='300' height='70' rx='10'/><rect x='130' y='300' width='300' height='70' rx='10'/><rect x='130' y='410' width='300' height='70' rx='10'/></g><g fill='#ffffff' stroke='#2f6b12' stroke-width='2'><rect x='740' y='190' width='300' height='70' rx='10'/><rect x='740' y='300' width='300' height='70' rx='10'/><rect x='740' y='410' width='300' height='70' rx='10'/></g><g font-size='28' fill='#17211b' text-anchor='middle'><text x='280' y='235'>画面を撮影</text><text x='280' y='345'>モデルに送る</text><text x='280' y='455'>操作する</text><text x='890' y='235'>画面の映像と声</text><text x='890' y='345'>モデルが見続ける</text><text x='890' y='455'>見ながら操作</text></g><g fill='none' stroke='#5d6962' stroke-width='4'><path d='M280 262V297' marker-end='url(#g)'/><path d='M280 372V407' marker-end='url(#g)'/><path d='M432 445H500V225H434' marker-end='url(#g)'/></g><g fill='none' stroke='#2f6b12' stroke-width='6'><path d='M890 262V297' marker-end='url(#k)'/><path d='M890 372V407' marker-end='url(#k)'/></g><text x='310' y='535' font-size='28' fill='#c4501a' text-anchor='middle'>操作のたびに撮り直す</text><text x='890' y='535' font-size='28' fill='#2f6b12' text-anchor='middle'>操作中も映像が届く</text><text x='310' y='605' font-size='38' font-weight='bold' fill='#17211b' text-anchor='middle'>1課題 約11分</text><text x='890' y='605' font-size='38' font-weight='bold' fill='#2f6b12' text-anchor='middle'>1課題 約2分</text></svg>",
+ "diagram_caption": "撮影の往復と映像の常時送信の違い（時間はOpenAIの測定）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

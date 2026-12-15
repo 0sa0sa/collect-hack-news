@@ -1,0 +1,26 @@
+{
+ "id": "fd885f35e26e",
+ "url": "https://emacsconf.org/2026/talks/canvas/",
+ "title": "Canvas: A New Foundation for Graphics in Emacs (EmacsConf 2026)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/fbk8hn/canvas_new_foundation_for_graphics_emacs",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:56:21Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "Emacs の次期版 32 に取り込まれた新しい画像タイプ「canvas」を、開発者の一人が紹介した EmacsConf 2026 の講演である。発端は、自作の文書リーダーの開発だった。PPM（ほぼ無圧縮の単純な画像形式）をバッファ内で書き換え続けると、メモリ使用量が数 GB に膨らんだ。画素データを Lisp の文字列として渡すため、更新のたびに新しい文字列ができ、ガベージコレクション（不要メモリの自動回収）が追いつかなかったという。PPM を小さなタイルに分けて動画を再生する回避策が注目され、別の著名な開発者との共同作業を経て、2026 年 8 月初めに本体へ入った。\n\ncanvas は特定の形式を持たない生のピクセルデータ（ARGB32）で、SVG のような専用ライブラリを必要としない。Lisp からは普通の画像として扱える。一方、動的モジュール（C などで書いた拡張を読み込む仕組み）からはメモリ上の画素へのポインタを受け取り、直接書き換えてから再描画を指示できる。開発中の議論を受けて、Lisp だけでも作れるようになった。\n\n実演では、開いているバッファを球で表すメタボール（溶け合うように動く球体の CG）を披露した。文字を打つと球が膨らみ、クリックするとそのバッファが開き、設定の変更も即座に反映される。講演者が重視するのは派手な描画そのものではなく、Emacs の他の機能と組み合わせられる図形表示だ。最適な設計はまだ議論中だとしている。",
+ "points": [
+  "Emacs 32 に、生のピクセルデータを扱う画像タイプ canvas が加わった。",
+  "従来は画素を Lisp の文字列で渡す必要があり、頻繁な更新でメモリを大量に消費していた。",
+  "C などの動的モジュールから画素を直接書き換えられ、既存の画像 API とも互換性がある。",
+  "実演のメタボールはバッファと連動し、入力やクリック、設定変更に即座に反応する。",
+  "Doom やグラフ描画、シェーダー表示などの応用が、すでに登場している。"
+ ],
+ "why_you": "手元で動くエディタの Emacs が、外部のブラウザ部品に頼らず対話的な図を表示できるようになる話で、「開発者ツール・ローカル実行」に直結する。文書リーダーやグラフ描画など、エディタ内で完結する道具の幅が広がりそうだ。",
+ "discussion": "渡されたコメントは 1 件だけで、全体の傾向や賛否の分かれ方までは分からない。\n\nそのコメントは好意的で、とくにメタボールの実演に驚いている。評価しているのは、文字と同じ扱いの要素の中で対話的な図が動く点と、それが Emacs とリアルタイムで自然に連動する点である。\n\n使い道としては、まずモードライン（画面下部の状態表示行）の装飾を思いついたという。ただし、講演者自身の文書リーダーへの応用のほうがずっと実用的だと見ており、今後さらに活用例が増えることを期待している。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">同じ画像を2つの層から扱う</text><rect x=\"60\" y=\"135\" width=\"480\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"300\" y=\"200\" font-size=\"32\" font-weight=\"bold\">Emacs Lisp 側</text><text x=\"300\" y=\"255\" font-size=\"28\" fill=\"#5d6962\">普通の画像として扱う</text><rect x=\"660\" y=\"135\" width=\"480\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"900\" y=\"200\" font-size=\"32\" font-weight=\"bold\">動的モジュール側</text><text x=\"900\" y=\"255\" font-size=\"28\" fill=\"#2f6b12\">画素を直接書き換える</text><g stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"><path d=\"M300 295L420 374\" marker-end=\"url(#a)\"/><path d=\"M900 295L780 374\" marker-end=\"url(#a)\"/><path d=\"M600 505L600 569\" marker-end=\"url(#a)\"/></g><rect x=\"300\" y=\"380\" width=\"600\" height=\"125\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"432\" font-size=\"34\" font-weight=\"bold\">canvas</text><text x=\"600\" y=\"480\" font-size=\"28\">生のピクセルデータ</text><text x=\"690\" y=\"548\" font-size=\"28\" fill=\"#5d6962\">再描画</text><rect x=\"300\" y=\"575\" width=\"600\" height=\"70\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"620\" font-size=\"28\">バッファ内の表示に反映</text></g></svg>",
+ "diagram_caption": "canvas は Lisp とモジュールの両方から扱える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

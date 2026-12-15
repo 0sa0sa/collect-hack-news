@@ -1,0 +1,26 @@
+{
+ "id": "a96f6d1f75f0",
+ "url": "https://rfd.shared.oxide.computer/rfd/0801",
+ "title": "Technical Review at Oxide",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50895419",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:57:20Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "Oxideが、社内の技術レビューの目的と進め方をまとめたRFD（意見を募りながら方針を固める文書）です。LLM（文章やコードを生成するAI）の普及で「成果物を人が読む必要はない」という声も出ていますが、同社はコードも回路図も重要だという立場を取ります。レビューの目的は誤りの発見だけではありません。顧客への責任、チームでの共有、厳密さ、相手への共感などの価値観の表れと位置づけ、責任とチームワークを厳密さより先に挙げています。\n\n最も重視するのは、作成者自身による自己レビューです。LLMを補助に使うのは有効でも、誰も読んでいないコードをレビューに出すことは認めません。見るべき点は、複雑さ、理解しやすさ、リスク、堅牢性、検証可能性の5つです。特に、避けられる複雑さを減らし、LLMに頼らなくても人が理解できる状態を保つことを求めています。また、コードとその検証の両方をLLMが生成すると、同じ誤解が双方に入り込み、検証が形だけになりかねないと警告します。\n\n方法は、各自の都合で読む非同期レビューが主流ですが、ペアでの確認や、作成者が順に説明するウォークスルーも選択肢に挙げます。避けるべき例は、LLMの指摘をそのまま貼ること、コード内のコメントやレビューへの返信をLLMに書かせることなどです。一律の手順は定めず、成果物の性質に応じて判断するとしています。",
+ "points": [
+  "レビューは誤り探しにとどまらず、成果物への責任をチームで分かち合う行為と位置づける。",
+  "自己レビューは常に必須で、人が一度も読んでいないコードをレビューに出してはならない。",
+  "避けられる複雑さを減らし、LLMなしでも人が理解できる成果物を保つことを重視する。",
+  "LLMの指摘は、レビュー担当者が理解・検証したうえで自分の言葉に直して伝える。",
+  "変更の全体像やリスクの高い箇所を先に示し、レビュー担当者を案内することを勧める。"
+ ],
+ "why_you": "一致した興味トピックはありませんが、AIが書いたコードを人がどこまで読み、どう責任を持つかという、開発チームに広く共通する問いを考える材料になります。",
+ "discussion": "人によるレビューをどこまで残すかで、意見や実践が分かれています。ある職場ではAIがPR（変更の取り込み依頼）のリスクを判定し、別の職場ではAIの評価が満点なら、重要なモジュールを除いて人の確認を省くとのことです。前者には、確認の詰まりを本番反映の段階へ先送りしているだけだという社内の批判もあるそうです。反対に、すべてが自動生成され誰も読まない職場を嘆き、Oxideの姿勢に共感する声もあります。\n\nコード内のコメントを人が書くべきかも論点です。LLMのコードは不要に複雑で、コメントも理解の助けにならないと賛同する人がいる一方、分かるまでAIに書き直させればよいという反論もあります。ほかに、意味の薄い単体テストの急増に悩む報告や、AI時代の具体的なレビュー手法が乏しいという不満も見られました。文書の関係者とみられる投稿は、社内で生じた摩擦が執筆のきっかけだったと説明しています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='75' font-size='40' font-weight='bold'>レビューは自己レビューから始まる</text><rect x='60' y='125' width='320' height='260' rx='14' fill='#2f6b12'/><text x='220' y='215' font-size='38' font-weight='bold' fill='#ffffff'>自己レビュー</text><text x='220' y='275' font-size='28' fill='#ffffff'>常に必須</text><text x='220' y='325' font-size='28' fill='#ffffff'>人の目で必ず読む</text><path d='M392 255 H430' stroke='#5d6962' stroke-width='6' fill='none'/><path d='M428 241 L450 255 L428 269 Z' fill='#5d6962'/><rect x='460' y='125' width='380' height='260' rx='14' fill='#e3eeda'/><text x='650' y='172' font-size='32' font-weight='bold' fill='#2f6b12'>他者のレビュー</text><text x='650' y='222' font-size='28'>RFD（設計の議論）</text><text x='650' y='267' font-size='28'>ペア</text><text x='650' y='312' font-size='28'>非同期（主流）</text><text x='650' y='357' font-size='28'>ウォークスルー</text><path d='M852 255 H890' stroke='#5d6962' stroke-width='6' fill='none'/><path d='M888 241 L910 255 L888 269 Z' fill='#5d6962'/><rect x='920' y='125' width='220' height='260' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='1030' y='245' font-size='32' font-weight='bold'>成果物を</text><text x='1030' y='292' font-size='32' font-weight='bold'>共に担う</text><text x='600' y='447' font-size='30' font-weight='bold' fill='#5d6962'>レビューで見る5つの観点</text><g fill='#e3eeda'><rect x='60' y='475' width='200' height='70' rx='12'/><rect x='280' y='475' width='200' height='70' rx='12'/><rect x='500' y='475' width='200' height='70' rx='12'/><rect x='720' y='475' width='200' height='70' rx='12'/><rect x='940' y='475' width='200' height='70' rx='12'/></g><g font-size='28'><text x='160' y='520'>複雑さ</text><text x='380' y='520'>理解しやすさ</text><text x='600' y='520'>リスク</text><text x='820' y='520'>堅牢性</text><text x='1040' y='520'>検証可能性</text></g><text x='600' y='615' font-size='30' font-weight='bold' fill='#c4501a'>避ける：LLMの指摘の丸写し</text></g></svg>",
+ "diagram_caption": "自己レビューを土台に、他者と成果物への責任を分かち合う流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

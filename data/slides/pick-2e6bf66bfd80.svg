@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">GTA Onlineの起動を7割短縮</text>
+<text x="48" y="154" font-size="30" fill="#17211b">原因は2つのムダな処理。直すと約6分の起動が1分50秒になった。</text>
+
+<rect x="48" y="190" width="250" height="310" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="173" y="236" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">修正前</text>
+<text x="173" y="320" font-size="64" font-weight="700" fill="#c4501a" text-anchor="middle">約6分</text>
+<text x="173" y="384" font-size="26" fill="#17211b" text-anchor="middle">うち約4分は</text>
+<text x="173" y="422" font-size="26" fill="#17211b" text-anchor="middle">CPUの1コア</text>
+<text x="173" y="460" font-size="26" fill="#17211b" text-anchor="middle">だけフル稼働</text>
+
+<path d="M308 345 H334" stroke="#5d6962" stroke-width="6" fill="none"/>
+<path d="M332 331 L350 345 L332 359 Z" fill="#5d6962"/>
+
+<rect x="360" y="190" width="520" height="310" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="620" y="234" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">ムダな処理を2つ直す</text>
+<rect x="380" y="256" width="480" height="104" rx="8" fill="#e3eeda"/>
+<text x="400" y="299" font-size="28" font-weight="700" fill="#17211b">文字の長さを何度も数え直す</text>
+<text x="400" y="340" font-size="26" fill="#5d6962">約10MBのデータを読むとき</text>
+<rect x="380" y="376" width="480" height="104" rx="8" fill="#e3eeda"/>
+<text x="400" y="419" font-size="28" font-weight="700" fill="#17211b">約6万3千件を総当たりで比較</text>
+<text x="400" y="460" font-size="26" fill="#5d6962">本来は不要な重複チェック</text>
+
+<path d="M890 345 H916" stroke="#5d6962" stroke-width="6" fill="none"/>
+<path d="M914 331 L932 345 L914 359 Z" fill="#5d6962"/>
+
+<rect x="942" y="190" width="290" height="310" rx="12" fill="#2f6b12"/>
+<text x="1087" y="236" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">修正後</text>
+<text x="1087" y="336" font-size="76" font-weight="700" fill="#ffffff" text-anchor="middle">約70%</text>
+<text x="1087" y="386" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">短縮</text>
+<text x="1087" y="456" font-size="40" font-weight="700" fill="#ffffff" text-anchor="middle">1分50秒</text>
+
+<circle cx="62" cy="556" r="8" fill="#2f6b12"/>
+<text x="88" y="566" font-size="28" fill="#17211b">ソースコードなしで、計測から原因を特定</text>
+<circle cx="62" cy="604" r="8" fill="#2f6b12"/>
+<text x="88" y="614" font-size="28" fill="#17211b">データが増えると急に遅くなる処理に注意</text>
+<circle cx="62" cy="652" r="8" fill="#2f6b12"/>
+<text x="88" y="662" font-size="28" fill="#17211b">開発元も公式に修正し、報奨金1万ドル</text>
+</svg>

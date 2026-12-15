@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<g id="ant">
+<path d="M-4 0L-14 -15M0 0L0 -16M4 0L14 -15M-4 0L-14 15M0 0L0 16M4 0L14 15M22 -3L33 -12M22 3L33 12" stroke="#17211b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="-17" cy="0" rx="13" ry="9" fill="#17211b"/>
+<ellipse cx="1" cy="0" rx="8" ry="6" fill="#17211b"/>
+<circle cx="17" cy="0" r="8" fill="#17211b"/>
+</g>
+</defs>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">単純な規則から育つアリの巣</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">筋書きなし。単純に動くアリの集まりから巣が育つ様子を、ブラウザで観察できる</text>
+<rect x="48" y="192" width="336" height="250" rx="16" fill="#e3eeda"/>
+<rect x="472" y="192" width="336" height="250" rx="16" fill="#e3eeda"/>
+<rect x="896" y="192" width="336" height="250" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="216" y="240" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">一匹ごとの規則</text>
+<text x="640" y="240" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">動きが積み重なる</text>
+<text x="1064" y="240" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">巣・部屋・通り道</text>
+<use href="#ant" transform="translate(118 300) rotate(-25)"/>
+<use href="#ant" transform="translate(216 345) rotate(15)"/>
+<use href="#ant" transform="translate(314 298) rotate(50)"/>
+<path d="M500 350Q570 270 640 320T780 290" stroke="#2f6b12" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round" fill="none"/>
+<use href="#ant" transform="translate(537 317) rotate(-32)"/>
+<use href="#ant" transform="translate(632 315) rotate(30)"/>
+<use href="#ant" transform="translate(727 330) rotate(-25)"/>
+<path d="M930 272H1198" stroke="#5d6962" stroke-width="4" stroke-linecap="round"/>
+<path d="M1064 272V350M1064 305L985 325M1064 312L1142 328" stroke="#2f6b12" stroke-width="12" stroke-linecap="round" fill="none"/>
+<ellipse cx="977" cy="330" rx="36" ry="18" fill="#2f6b12"/>
+<ellipse cx="1151" cy="332" rx="36" ry="18" fill="#2f6b12"/>
+<ellipse cx="1064" cy="362" rx="42" ry="18" fill="#2f6b12"/>
+<text x="216" y="420" font-size="26" fill="#5d6962" text-anchor="middle">各自が単純に動く</text>
+<text x="640" y="420" font-size="26" fill="#5d6962" text-anchor="middle">筋書きは用意しない</text>
+<text x="1064" y="420" font-size="26" fill="#5d6962" text-anchor="middle">全体の形が現れる</text>
+<path d="M402 317H446M434 303L450 317L434 331" stroke="#2f6b12" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M826 317H870M858 303L874 317L858 331" stroke="#2f6b12" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="488" font-size="26" fill="#17211b" text-anchor="middle"><tspan font-weight="700" fill="#2f6b12">創発</tspan>＝単純な動きの集まりから、複雑な全体が現れること</text>
+<path d="M48 514H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="556" r="9" fill="#2f6b12"/>
+<text x="90" y="566" font-size="26" fill="#17211b">クリックで、行動とその理由が分かる</text>
+<circle cx="62" cy="606" r="9" fill="#2f6b12"/>
+<text x="90" y="616" font-size="26" fill="#17211b">早送り・拡大・追跡で巣の成長を見られる</text>
+<circle cx="62" cy="656" r="9" fill="#c4501a"/>
+<text x="90" y="666" font-size="26" fill="#c4501a">規則の詳細と現実のアリへの忠実さは説明なし</text>
+<rect x="760" y="538" width="472" height="132" rx="16" fill="#e3eeda"/>
+<text x="996" y="590" font-size="26" fill="#5d6962" text-anchor="middle">こんな設定も選べる</text>
+<text x="996" y="638" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">練習で上達し、教え合うアリ</text>
+</svg>

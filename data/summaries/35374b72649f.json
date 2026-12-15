@@ -1,0 +1,26 @@
+{
+ "id": "35374b72649f",
+ "url": "https://gendx.dev/blog/2026/12/14/ascii-validation.html",
+ "title": "UTF-8 vs. ASCII validation in Rust",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bbdwwj/utf_8_vs_ascii_validation_rust",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:59:42Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "Rustの文字列型`str`は、中身が必ず正しいUTF-8（世界中の文字を表せる文字コード）であることを保証する。著者は、その一部であるASCII（英数字など128種の文字）だけを受け付ける`str::from_ascii()`があれば、検証をもっと速くできるのではないかと考え、2017年発売のIntel製CPUで実測した。1.8GHz固定でデータがL1キャッシュ（CPU直近の小さな高速メモリ）に収まる場合、1バイトずつ調べる素朴な実装は1.2GiB/s、ASCII向けの高速経路を持つ標準の`str::from_utf8()`は19GiB/sだった。\n\n効果が大きかったのは、途中で抜けるのをやめ、全バイトをOR演算でまとめて最後に最上位ビットだけを確かめる「分岐なし」の書き方である。コンパイラがSIMD（1命令で複数データを同時に処理する仕組み）の命令へ自動変換し、最大36GiB/sに達した。AVX2（32バイト幅のSIMD命令群）を有効にすると55GiB/s、実験的機能の`std::simd`で明示的に書くと70GiB/sになる。最大4GHzで動かすと、明示的SIMDと、著者自作の並列化ライブラリParalightによるマルチスレッド版が、それぞれ特定の入力サイズで145GiB/sに届いた。\n\nただし著者は、これらはデータがキャッシュに載った理想的な条件での値だと断っている。ディスクや通信から読んだ直後のデータには当てはまりにくく、小さな入力では並列化がかえって遅い。それでも単純な分岐なし版は全ての長さで`from_utf8()`より速かったため、標準ライブラリに加える価値があるとして、API変更提案を紹介している。",
+ "points": [
+  "全バイトをORでまとめ最後に1回だけ判定する分岐なしの書き方で、最大36GiB/sに達した。",
+  "AVX2を有効にすると、自動ベクトル化で55GiB/s、明示的なSIMDで70GiB/sまで伸びた。",
+  "RustのSIMD型はコンパイラへの誘導にすぎず、生成される命令と1対1には対応しない。",
+  "マルチスレッド化は1MiBを超える入力で有効だが、32KiB未満では素朴な実装より遅い。",
+  "最高値の145GiB/sはキャッシュに載った特定サイズでの値で、実用では届かない場合が多い。"
+ ],
+ "why_you": "一致した興味トピックはない。ただ、分岐をなくしてコンパイラの自動最適化を引き出す考え方や、ベンチマークの数値を実用に照らして疑う姿勢は、性能改善に関心があれば参考になる。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'><text x='60' y='80' font-size='40' font-weight='bold'>ASCII検証の速さ比べ</text><text x='60' y='128' fill='#5d6962'>1.8GHz固定・L1キャッシュ内の場合</text><line x1='470' y1='160' x2='470' y2='560' stroke='#5d6962' stroke-width='2'/><text x='60' y='210'>1バイトずつ判定</text><rect x='470' y='175' width='10' height='50' fill='#c4501a'/><text x='496' y='210'>1.2 GiB/s</text><text x='60' y='290'>標準のfrom_utf8</text><rect x='470' y='255' width='152' height='50' fill='#5d6962'/><text x='638' y='290'>19 GiB/s</text><text x='60' y='370'>分岐なし</text><rect x='470' y='335' width='288' height='50' fill='#2f6b12'/><text x='774' y='370'>36 GiB/s</text><text x='60' y='450'>分岐なし＋AVX2</text><rect x='470' y='415' width='440' height='50' fill='#2f6b12'/><text x='926' y='450'>55 GiB/s</text><text x='60' y='530'>明示的SIMD＋AVX2</text><rect x='470' y='495' width='560' height='50' fill='#2f6b12'/><text x='1046' y='530'>70 GiB/s</text><rect x='60' y='585' width='1080' height='60' rx='10' fill='#e3eeda'/><text x='600' y='625' text-anchor='middle'>全バイトをORでまとめ、最後に1回だけ判定</text></g></svg>",
+ "diagram_caption": "分岐をなくしSIMDを使うほど検証が速くなる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

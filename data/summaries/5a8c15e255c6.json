@@ -1,0 +1,26 @@
+{
+ "id": "5a8c15e255c6",
+ "url": "https://projectbullrun.org/statements/20261214-cuberoot.html",
+ "title": "Cube-root attacks",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ur8sep/cube_root_attacks",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:57:50Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "暗号研究者の Bernstein と Lange が、広まっている噂に対して出した声明である。噂は、楕円曲線暗号（曲線上の計算の難しさを安全性の根拠にする暗号）の標準的な方式 NIST P-256 について、AI が 2 の 86 乗回の計算で狙った鍵を破る装置の作り方を見つけた、というもの。両氏は、そのような装置の作り方は自分たちの 2012 年の論文ですでに説明していたと述べる。\n\nただし同じ論文は、この装置が攻撃者の役に立たない理由も示していた。事前の構築に 2 の 170 乗の演算、保存する表に 2 の 86 乗の容量が必要で、結果が出るまでの待ち時間も 2 の 86 乗に達し、どれも現実的ではない。従来型の攻撃装置のほうが構築も応答も速く、機材も少なくて済む。鍵 1 個あたりの計算回数だけを問うのは、問いの立て方が誤っているという。\n\n一方で両氏は、P-256 が安全だと保証しているわけではない。噂の正体が 2012 年の装置の再発見なのか、実行可能な攻撃なのかは見方が割れている。両氏は NSA（米国家安全保障局）の曖昧な情報の出し方が混乱を招いたと批判し、本当に攻撃があるなら、証拠を示さないことが必要な更新を遅らせていると指摘する。さらに、耐量子暗号（量子コンピューターでも破りにくい暗号）を追加の防御層として早くから組み込むよう 10 年以上前から勧めてきたとし、標準化まで待つよう求めた 2021 年の NSA の声明は謝罪に値すると主張している。",
+ "points": [
+  "2の86乗回の計算でP-256の鍵を破る装置の作り方は、2012年の論文で説明済みだった。",
+  "その装置は構築の計算量、表の容量、待ち時間のどれもが非現実的で、攻撃には使えない。",
+  "攻撃の脅威は、鍵1個あたりの計算回数だけでは判断できない。",
+  "両氏はP-256の安全性を保証しておらず、実行可能な攻撃の有無は声明からは分からない。",
+  "耐量子暗号は標準化を待たず、追加の防御層として並行して導入すべきだと訴えている。"
+ ],
+ "why_you": "一致した興味トピックはない。ただ、P-256 や SSH・TLS の耐量子暗号への移行に関する話なので、暗号の危険性を伝えるニュースを冷静に読み解く材料になる。",
+ "discussion": "評価は分かれている。あるコメントは、この 1 週間の不安をあおる論調に対し、専門家がようやく出したまともな見解だと歓迎した。同時に、この騒ぎが各プロジェクトを耐量子暗号へ動かした効果の大きさに驚いている。\n\n一方、噂への反論としては的を外しているという指摘が複数ある。2012 年の手法が実用的でないことは既知であり、不安の原因は、現代の機材で実行できる、あるいはそれに近い新しい攻撃が見つかったのではないかという点にある、という主張だ。事前計算などの障害を取り除いた攻撃の可能性を挙げる声もある。\n\nほかに、AI の数学的成果には既存研究の再現が多いように見えるとして、その知識が学習で得たものか、利用時に論文を読み込んだものかを問うコメントもあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='75' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>計算回数だけでは脅威を測れない</text><rect x='50' y='220' width='390' height='220' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='245' y='275' font-size='28' fill='#5d6962' text-anchor='middle'>噂が注目した数字</text><text x='245' y='340' font-size='40' font-weight='bold' fill='#2f6b12' text-anchor='middle'>2の86乗回</text><text x='245' y='400' font-size='28' fill='#17211b' text-anchor='middle'>鍵1個あたりの計算</text><path d='M460 330 H535' stroke='#5d6962' stroke-width='6' fill='none'/><path d='M530 312 L560 330 L530 348 Z' fill='#5d6962'/><text x='865' y='140' font-size='30' font-weight='bold' fill='#c4501a' text-anchor='middle'>見落とされた3つの壁</text><rect x='580' y='165' width='570' height='100' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='610' y='226' font-size='30' fill='#17211b'>装置の構築</text><text x='1120' y='226' font-size='30' font-weight='bold' fill='#c4501a' text-anchor='end'>2の170乗の演算</text><rect x='580' y='285' width='570' height='100' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='610' y='346' font-size='30' fill='#17211b'>表の保存</text><text x='1120' y='346' font-size='30' font-weight='bold' fill='#c4501a' text-anchor='end'>2の86乗の容量</text><rect x='580' y='405' width='570' height='100' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='610' y='466' font-size='30' fill='#17211b'>待ち時間</text><text x='1120' y='466' font-size='30' font-weight='bold' fill='#c4501a' text-anchor='end'>2の86乗の遅延</text><rect x='50' y='555' width='1100' height='80' rx='14' fill='#e3eeda'/><text x='600' y='606' font-size='32' font-weight='bold' fill='#17211b' text-anchor='middle'>2012年の装置は攻撃には使えない</text></svg>",
+ "diagram_caption": "2012年の攻撃装置が実用にならない3つの理由",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

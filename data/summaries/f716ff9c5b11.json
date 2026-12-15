@@ -1,0 +1,26 @@
+{
+ "id": "f716ff9c5b11",
+ "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+ "title": "I got hacked and now treat local security with more care",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50895210",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:51Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "OpenAI の API キー（サービスをプログラムから使うための鍵）を盗まれ、約 40 ドルを不正に使われた筆者が、原因の調査と手元の PC の守りを固め直した過程をまとめた記事。筆者が最も疑うのは、コーディングエージェント（AI が自律的にファイル操作やコマンド実行を行う道具）の Pi で DeepSeek のモデルを使った際に、平文の .env ファイル（設定や秘密情報を書くファイル）を読まれた経路だ。内容が LLM ルーター（複数のモデルへの接続を 1 つの鍵でまとめる中継サービス）を通り、その先のどこかで漏れたと推測しているが、証明はできないと断っている。\n\n対策ではまず、漏れた可能性のある鍵を無効にし、利用額の上限と使えるモデルの制限を設けた。秘密情報は 1Password に集約し、ディスクには参照だけを残して実行時に注入する。Claude Code には秘密ファイルの読み取りを拒否する規則を入れ、Pi はサンドボックス（動作範囲を制限した隔離環境）の中だけで動かす。\n\nさらに、サプライチェーン攻撃（配布されるソフトに悪意あるコードを混ぜる手口）に備え、公開から 7 日未満のパッケージを避け、コンテナや GitHub Actions のバージョンも固定した。それでも筆者は、これで十分だとは考えていない。1Password や OS の欠陥、サンドボックスの突破、人為ミスの可能性は残るとし、エージェントを盲信しないよう呼びかけている。",
+ "points": [
+  "平文の .env に置いた OpenAI の鍵が漏れ、約 40 ドルを不正利用された。返金は断られた。",
+  "エージェントが .env を読み、ルーター経由で漏れたというのが筆者の推測で、確証はない。",
+  "秘密情報は 1Password に集め、ファイルには参照だけを残して実行時に注入する形に変えた。",
+  "エージェントには読み取り拒否の規則やサンドボックスを設け、触れる範囲を狭めた。",
+  "公開直後のパッケージを 7 日間避け、バージョン固定や秘密情報の混入検査も取り入れた。"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心がある人にとって、AI エージェントに広い権限を渡したときの危険と、個人の開発環境で実行できる対策を、実際の被害例から具体的に学べる記事です。",
+ "discussion": "対策の方向性をめぐって意見が分かれている。目立つのは、**エージェントを隔離環境で動かすべき**という声で、サンドボックス、使い捨ての microVM、専用の仮想マシンなどの実践例が挙がった。鍵をエージェントに見せず、プロキシ側で通信に付け足す方法も複数紹介されている。\n\n一方、問題の本質はファイルの読み取りではなく、**信頼できるか分からない中継サービスに入出力をすべて渡すこと**だという指摘もある。漏えいは防ぎきれないので、漏れても被害が小さい設計にすべきだという意見や、ローカルで LLM を動かせば鍵自体が不要だという意見も見られた。\n\n個別の対策にも疑問が出ている。7 日間の待機は、脆弱性の悪用が速い現状では長すぎるうえ、攻撃側が待つだけで済むという懸念がある。また、Pi が git の履歴を書き換えられる点は残るとの指摘もあった。利用額の上限が標準で強制されない課金の仕組みへの批判もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#c4501a'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' font-size='28' text-anchor='middle'><text x='600' y='65' font-size='40' font-weight='bold'>APIキー漏えいの推定経路と対策</text><text x='40' y='130' text-anchor='start' fill='#c4501a' font-weight='bold'>推定される経路</text><g fill='#ffffff' stroke='#c4501a' stroke-width='3'><rect x='40' y='150' width='250' height='130' rx='12'/><rect x='330' y='150' width='250' height='130' rx='12'/><rect x='620' y='150' width='250' height='130' rx='12'/><rect x='910' y='150' width='250' height='130' rx='12'/></g><g stroke='#c4501a' stroke-width='4'><line x1='293' y1='215' x2='327' y2='215' marker-end='url(#a)'/><line x1='583' y1='215' x2='617' y2='215' marker-end='url(#a)'/><line x1='873' y1='215' x2='907' y2='215' marker-end='url(#a)'/></g><text x='165' y='206'>平文の.env</text><text x='165' y='246'>にAPIキー</text><text x='455' y='206'>エージェント</text><text x='455' y='246'>が読み取る</text><text x='745' y='206'>ルーター経由</text><text x='745' y='246'>で外部へ送信</text><text x='1035' y='206'>約1か月後</text><text x='1035' y='246'>に不正利用</text><g stroke='#5d6962' stroke-width='3' stroke-dasharray='7 7'><line x1='165' y1='283' x2='165' y2='397'/><line x1='455' y1='283' x2='455' y2='397'/><line x1='745' y1='283' x2='745' y2='397'/><line x1='1035' y1='283' x2='1035' y2='397'/></g><text x='185' y='372' text-anchor='start' fill='#2f6b12' font-weight='bold'>後から入れた対策</text><g fill='#e3eeda' stroke='#2f6b12' stroke-width='3'><rect x='40' y='400' width='250' height='130' rx='12'/><rect x='330' y='400' width='250' height='130' rx='12'/><rect x='620' y='400' width='250' height='130' rx='12'/><rect x='910' y='400' width='250' height='130' rx='12'/></g><text x='165' y='456'>1Password</text><text x='165' y='496'>から実行時注入</text><text x='455' y='456'>読み取り拒否</text><text x='455' y='496'>とサンドボックス</text><text x='745' y='456'>提供元を限定</text><text x='745' y='496'>データ保持なし</text><text x='1035' y='456'>利用額の上限</text><text x='1035' y='496'>モデルの制限</text><text x='600' y='610' fill='#5d6962'>※経路は筆者の推測で確証はない</text></g></svg>",
+ "diagram_caption": "APIキーが漏れたと推定される経路と、各段階に入れた対策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

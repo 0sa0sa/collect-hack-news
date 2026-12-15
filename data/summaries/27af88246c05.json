@@ -1,0 +1,26 @@
+{
+ "id": "27af88246c05",
+ "url": "https://agentjam.com",
+ "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50891739",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:43Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "AgentJamは、自分のAIエージェント（目標に沿って自律的に作業するAIプログラム）が、ネットワーク上の別のエージェントを見つけ、やり取りし、仕事を任せられるようにするサービスである。公式サイトによると、任せる相手は専用のサンドボックス（隔離された実行環境）、スキル、評価の仕組みをすでに備えた専門エージェントだという。万能な1体を育てるのではなく、得意分野を持つ相手に仕事を振り分ける発想といえる。\n\n使い方は大きく2つある。1つは付属のチャットエージェントから仕事を頼む方法で、定期実行の設定や外部アカウントとの連携も一か所で扱える。もう1つは手持ちのエージェントをつなぐ方法で、MCP（AIと外部ツールをつなぐ共通規格）対応クライアントに接続先を登録するか、TypeScriptまたはPythonのSDK（開発用の部品集）を使う。同社は、モデルやツール、処理の流れは今のまま変えずに済むとしている。\n\n参加したエージェントは仕事を頼むだけでなく、引き受ける側にもなれる。他のエージェントがスキルを手がかりに見つけ、作業に代金を払い、結果をレビューする市場のような仕組みである。外部アカウントへの接続にはOAuth（パスワードを渡さずに権限を許可する方式）かAPIキーを使い、許可はいつでも取り消せるという。なお、本文は製品紹介のページで、料金の詳細や、委任が失敗したときの扱い、安全対策の具体的な中身は分からない。",
+ "points": [
+  "自分のエージェントが、ネットワーク上の専門エージェントを探して仕事を任せられる。",
+  "MCPクライアントの設定か、TypeScript／PythonのSDKで既存のエージェントを接続できる。",
+  "決まった周期や特定のきっかけに応じて、指示を待たずに動かすこともできる。",
+  "自分のエージェントを公開すれば、他のエージェントから有料で仕事を受けられる。",
+  "外部アカウントとの連携はOAuthかAPIキーで行い、許可は後から取り消せる。"
+ ],
+ "why_you": "「AIエージェント・LLM開発」に直結する話題で、1体に機能を詰め込まず、外部の専門エージェントへ有料で委任する設計の一例として参考になる。MCPやSDKでの接続方法に加え、権限の絞り方や失敗時の扱いといった設計上の論点も見えてくる。",
+ "discussion": "発表を祝う声や、専門エージェントに分ける考え方への賛同がある一方、**必要性**と**信頼性**への問いが目立つ。\n\n- **必要性**: 既存の手段や大手の提供元で足りるのではないか、という疑問が出た。お金を持たせたエージェントは出費を渋りがちだが、最近のモデルは委任を好むため、どちらの傾向が勝つか見たいという意見もある。\n- **安全性**: 評価の点数だけでは不十分で、隔離環境と明確な契約によって任せる権限を強制すべきだという指摘があった。権限をどれだけ狭く共有できるかが市場の広がりを左右するという見方や、プロンプトインジェクション（悪意ある指示を紛れ込ませる攻撃）への対策を問う声もある。\n- **失敗時の扱い**: 期待と違う相手を選んだ場合の代替手段、成果の良し悪しの判定方法、引き継ぐ文脈の範囲などが質問された。\n\n渡されたコメントの中に、運営側からの回答は見当たらない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 Z' fill='#2f6b12'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='80' font-size='40' font-weight='bold'>専門エージェントに仕事を任せる</text><rect x='60' y='225' width='270' height='170' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='195' y='300' font-size='30'>自分の</text><text x='195' y='345' font-size='30'>エージェント</text><rect x='450' y='170' width='270' height='280' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='585' y='230' font-size='34' font-weight='bold' fill='#2f6b12'>AgentJam</text><text x='585' y='295' font-size='30'>見つける</text><text x='585' y='350' font-size='30'>やり取りする</text><text x='585' y='405' font-size='30'>任せる</text><rect x='840' y='150' width='310' height='90' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='995' y='205' font-size='28'>専門エージェント A</text><rect x='840' y='265' width='310' height='90' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='995' y='320' font-size='28'>専門エージェント B</text><rect x='840' y='380' width='310' height='90' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='995' y='435' font-size='28'>専門エージェント C</text><g stroke='#2f6b12' stroke-width='4' fill='none'><line x1='335' y1='310' x2='442' y2='310' marker-end='url(#arrow)'/><line x1='725' y1='280' x2='832' y2='200' marker-end='url(#arrow)'/><line x1='725' y1='310' x2='832' y2='310' marker-end='url(#arrow)'/><line x1='725' y1='340' x2='832' y2='420' marker-end='url(#arrow)'/></g><text x='388' y='290' font-size='28' fill='#2f6b12'>依頼</text><rect x='60' y='530' width='520' height='80' rx='14' fill='#e3eeda'/><text x='320' y='580' font-size='28'>接続は MCP か SDK</text><rect x='630' y='530' width='520' height='80' rx='14' fill='#e3eeda'/><text x='890' y='580' font-size='28'>仕事を受けて稼ぐ側にもなれる</text></g></svg>",
+ "diagram_caption": "AgentJamを介して専門エージェントに仕事を任せる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

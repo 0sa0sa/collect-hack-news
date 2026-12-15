@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">WebAssemblyの使いどころを見直す</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12">AI時代に、コードを隔離して素早く動かす軽い環境として価値が増す</text>
+
+<text x="208" y="212" font-size="26" font-weight="700" fill="#5d6962" text-anchor="middle">AIの影響</text>
+<rect x="48" y="230" width="320" height="120" rx="12" fill="#e3eeda"/>
+<text x="208" y="281" font-size="28" fill="#17211b" text-anchor="middle">開発の手間が</text>
+<text x="208" y="321" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">減る</text>
+<rect x="48" y="370" width="320" height="120" rx="12" fill="#e3eeda"/>
+<text x="208" y="421" font-size="28" fill="#17211b" text-anchor="middle">隔離して動かす</text>
+<text x="208" y="461" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">需要が増える</text>
+
+<line x1="378" y1="360" x2="408" y2="360" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="406,346 428,360 406,374" fill="#2f6b12"/>
+
+<rect x="436" y="186" width="440" height="304" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="656" y="226" font-size="26" fill="#5d6962" text-anchor="middle">OSや軽量な仮想マシンの壁</text>
+<rect x="460" y="246" width="392" height="224" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="656" y="289" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">WASM（小さな実行形式）</text>
+<rect x="484" y="310" width="344" height="74" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="656" y="357" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">AIが書いたコード</text>
+<text x="656" y="434" font-size="26" fill="#17211b" text-anchor="middle">渡された機能だけ使える</text>
+
+<rect x="908" y="186" width="324" height="304" rx="12" fill="#2f6b12"/>
+<text x="1070" y="240" font-size="28" fill="#ffffff" text-anchor="middle">サーバーでの起動</text>
+<text x="1070" y="338" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">約0.5</text>
+<text x="1070" y="392" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle">ミリ秒</text>
+<text x="1070" y="452" font-size="26" fill="#ffffff" text-anchor="middle">Fermyon社の報告</text>
+
+<rect x="48" y="530" width="378" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="84" y="612" font-size="40" font-weight="700" fill="#2f6b12" text-anchor="middle">1</text>
+<text x="116" y="588" font-size="26" fill="#17211b">AIで手間が減り、</text>
+<text x="116" y="628" font-size="26" fill="#17211b">隔離の需要が増えた</text>
+
+<rect x="451" y="530" width="378" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="487" y="612" font-size="40" font-weight="700" fill="#2f6b12" text-anchor="middle">2</text>
+<text x="519" y="588" font-size="26" fill="#17211b">起動が速く、要求ごとに</text>
+<text x="519" y="628" font-size="26" fill="#17211b">新しい環境を使える</text>
+
+<rect x="854" y="530" width="378" height="136" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="890" y="612" font-size="40" font-weight="700" fill="#c4501a" text-anchor="middle">3</text>
+<text x="922" y="588" font-size="26" font-weight="700" fill="#c4501a">隔離は万能でない。</text>
+<text x="922" y="628" font-size="26" fill="#17211b">OSなどの壁と重ねる</text>
+</svg>

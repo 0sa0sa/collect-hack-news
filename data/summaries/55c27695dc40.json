@@ -1,0 +1,26 @@
+{
+ "id": "55c27695dc40",
+ "url": "https://github.com/gradiated/grad",
+ "title": "Show HN: Grad – open-source post-training stack for developers",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50893397",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:56:16Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "gradは、用途を絞った小型の言語モデルを作るための、オープンソースの「ポストトレーニング」（事前学習を終えたモデルを追加で調整する工程）用ツール群である。開発元は、1億〜270億パラメータの小さなモデルでも、適切な文脈で訓練すれば大型の最先端モデルを上回り、費用は100〜1000分の1になることも多いとしている。ただし、本文にこれを裏づける測定結果は載っていない。想定用途は、質問ごとに使うモデルを選ぶルーティング、安全性の分類、判定、埋め込み（文章を数値の列に変換する処理）などだ。\n\n使い方は、データを取り込み、「レシピ」（学習設定のひな型）を選び、CLIで学習を実行して配備する流れになる。実行前に設定と費用の見積もりを確認でき、例示された0.8Bモデルの学習は約0.02ドルとされる。結果はLoRA（元のモデルに足す小さな差分の重み）として取り出し、自分のGPUでも動かせる。独自の学習手順を組みたい人には、手元でループを回し、重みの更新だけをクラウドのGPUに任せるTrainer APIもある。\n\n実行場所は、手元のPC、自前のKubernetes（多数のコンテナを管理する基盤）、開発元のクラウドから選べる。ライセンスはMIT。現在はベータ版で、DPOやGRPO、蒸留などのレシピは「近日公開」の段階にあり、APIやコマンドも変わる可能性がある。",
+ "points": [
+  "gradは、特定の用途に絞った小型モデルの学習と配備をCLIやSDKで行うオープンソースのツール群。",
+  "小型モデルが大型モデルを安く上回るというのは開発元の主張で、本文に測定結果は示されていない。",
+  "学習前に設定と費用の見積もりを確認でき、費用の上限も指定できる。",
+  "手元のPC、自前のKubernetes、開発元のクラウドで動かせ、学習した重みも取り出せる。",
+  "ベータ版のため仕様変更がありえ、現時点で使えるレシピはルーター、判定モデル、SFTの3種類。"
+ ],
+ "why_you": "「開発者ツール・ローカル実行」の関心に直結する内容で、`grad local up` で学習環境一式を手元に立ち上げられます。GPUがなくても、付属の極小テスト用モデルで一連の流れを試せます。",
+ "discussion": "全体としては好意的な反応が多く、小型モデルやローカルLLMの前進として歓迎する声や、次の学習で試す、社内の仕組みと比べてみたいという声がある。\n\n一方で、実用面の質問も目立つ。役立てるにはどれくらいの実行記録が必要か、匿名化はどうしているのか、手元のGPUで学習してから外部のクラウドへ展開できるのか、といった点だ。prime-rlやTinkerなど、既存の学習ツールやサービスとの違いを尋ねるコメントもある。\n\n技術面では、評価データの漏れや判定役のぶれに悩まされており、報酬の抜け穴を突く学習（reward hacking）は見つけにくいという経験談が寄せられた。また、「苦い教訓」（汎用的な手法と計算量の拡大が最後には勝つという見方）を持ち出し、事業の先行きを疑う短い意見もある。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\">自分のデータで小型の専用モデルを作る</text><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"60\" y=\"145\" width=\"240\" height=\"160\" rx=\"12\"/><rect x=\"340\" y=\"145\" width=\"240\" height=\"160\" rx=\"12\"/><rect x=\"620\" y=\"145\" width=\"240\" height=\"160\" rx=\"12\"/><rect x=\"900\" y=\"145\" width=\"240\" height=\"160\" rx=\"12\"/></g><g font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\"><text x=\"180\" y=\"215\">データ</text><text x=\"460\" y=\"215\">レシピ</text><text x=\"740\" y=\"215\">学習</text><text x=\"1020\" y=\"215\">配備</text></g><g font-size=\"28\"><text x=\"180\" y=\"267\">会話ログなど</text><text x=\"460\" y=\"267\">設定のひな型</text><text x=\"740\" y=\"267\">重みを調整</text><text x=\"1020\" y=\"267\">重みの取得も可</text></g><g fill=\"#5d6962\"><path d=\"M306 225 L320 225 L320 213 L336 229 L320 245 L320 233 L306 233 Z\"/><path d=\"M586 225 L600 225 L600 213 L616 229 L600 245 L600 233 L586 233 Z\"/><path d=\"M866 225 L880 225 L880 213 L896 229 L880 245 L880 233 L866 233 Z\"/></g><text x=\"600\" y=\"405\" font-size=\"34\" font-weight=\"bold\">動かす場所は3通りから選ぶ</text><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"><rect x=\"60\" y=\"445\" width=\"340\" height=\"150\" rx=\"12\"/><rect x=\"430\" y=\"445\" width=\"340\" height=\"150\" rx=\"12\"/><rect x=\"800\" y=\"445\" width=\"340\" height=\"150\" rx=\"12\"/></g><g font-size=\"32\" font-weight=\"bold\"><text x=\"230\" y=\"510\">手元のPC</text><text x=\"600\" y=\"510\">Kubernetes</text><text x=\"970\" y=\"510\">Gradiated</text></g><g font-size=\"28\" fill=\"#5d6962\"><text x=\"230\" y=\"560\">grad local up</text><text x=\"600\" y=\"560\">自前の基盤で運用</text><text x=\"970\" y=\"560\">開発元のクラウド</text></g></g></svg>",
+ "diagram_caption": "gradで小型モデルを作る流れと、選べる3つの実行場所",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "5975b5e8de57",
+ "url": "https://lobste.rs/s/qnpm6s/podcast_recommendations",
+ "title": "Podcast Recommendations?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/qnpm6s/podcast_recommendations",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:59:20Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。題名とコメントの内容から、おすすめのポッドキャスト（ネットで配信される音声番組）を尋ね、参加者がお気に入りを持ち寄る投稿と思われます。質問者がどんな条件を付けていたかは分かりません。\n\n技術系で目立つのは、Linux や自宅サーバーの話題を扱う番組です。Late Night Linux、LINUX Unplugged、システム管理者らが聴取者の質問にも答える 2.5 Admins などが挙がりました。組み込み開発（機器に内蔵されるコンピューター向けの開発）の Embedded.fm は複数の人が推し、専門外でも楽しめるという声もあります。ほかに、計算機の歴史をたどる Advent of Computing、サイバーセキュリティの実話を語る Darknet Diaries、計算機のあり方を論文や対談から考える Feeling of Computing も紹介されています。\n\n推薦は技術の外にも広がります。空港の書店に並ぶような自己啓発書などを批判的に読み解く If Books Could Kill は複数の人が挙げ、経済を短くかみ砕く Planet Money、映画制作の裏側を追う What Went Wrong、スペイン語の公開収録番組 La Ruina も登場しました。番組名だけでなく、出演者の掛け合いや更新頻度、広告の多さといった聴き心地に触れたコメントもあり、番組選びの手がかりになります。",
+ "points": [
+  "本文は取得できず、内容はコメントに寄せられた番組の推薦から読み取ったものである。",
+  "技術系では Linux、自宅サーバー、システム管理を扱う番組が複数挙がった。",
+  "組み込み開発の Embedded.fm は複数の人が推し、専門外の人も楽しんでいる。",
+  "本を批判的に読み解く If Books Could Kill も、複数のコメントで推薦された。",
+  "経済、映画、お笑い、車など、技術以外の番組も幅広く紹介されている。"
+ ],
+ "why_you": "一致したトピックはなく、特定の関心事に直接つながる記事ではありません。Linux、組み込み、セキュリティなどの技術の話題を耳から追う番組を探す人には、候補の一覧として役立ちます。",
+ "discussion": "賛否を争う議論ではなく、各自が好きな番組を理由とともに並べる形です。渡されたコメントには、他の人の推薦への反論は見当たりません。\n\n- **技術系が中心**: Linux、自宅サーバー、組み込み、計算機の歴史、AI などの番組が挙がっています。\n- **技術以外も多い**: 経済、書評、映画、お笑いなどを混ぜて紹介する人が目立ちます。\n- **評価の決め手**: 扱う題材に加え、司会者同士の相性やゲストの話の面白さを理由にする声が複数あります。\n\n推薦しつつ難点を添える人もいます。更新がまれ、広告が非常に多い、続編は期待外れだった、といった指摘です。新しい回の制作が終わった番組でも、過去の回に価値があるとして薦めるコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"78\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">コメントで挙がった番組の例</text><rect x=\"60\" y=\"125\" width=\"520\" height=\"230\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"95\" y=\"180\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">Linux・サーバー管理</text><text x=\"95\" y=\"235\" font-size=\"28\" fill=\"#17211b\">Late Night Linux</text><text x=\"95\" y=\"280\" font-size=\"28\" fill=\"#17211b\">LINUX Unplugged</text><text x=\"95\" y=\"325\" font-size=\"28\" fill=\"#17211b\">2.5 Admins</text><rect x=\"620\" y=\"125\" width=\"520\" height=\"230\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"655\" y=\"180\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">開発・計算機業界</text><text x=\"655\" y=\"235\" font-size=\"28\" fill=\"#17211b\">Embedded.fm</text><text x=\"655\" y=\"280\" font-size=\"28\" fill=\"#17211b\">Oxide and Friends</text><rect x=\"60\" y=\"390\" width=\"520\" height=\"230\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"95\" y=\"445\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">ニュース・セキュリティ</text><text x=\"95\" y=\"500\" font-size=\"28\" fill=\"#17211b\">404 Media Podcast</text><text x=\"95\" y=\"545\" font-size=\"28\" fill=\"#17211b\">Darknet Diaries</text><rect x=\"620\" y=\"390\" width=\"520\" height=\"230\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"655\" y=\"445\" font-size=\"32\" font-weight=\"bold\" fill=\"#5d6962\">技術以外</text><text x=\"655\" y=\"500\" font-size=\"28\" fill=\"#17211b\">Planet Money</text><text x=\"655\" y=\"545\" font-size=\"28\" fill=\"#17211b\">What Went Wrong</text><text x=\"655\" y=\"590\" font-size=\"28\" fill=\"#17211b\">Car Talk</text></g></svg>",
+ "diagram_caption": "コメントで薦められた番組を分野別に整理した例",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

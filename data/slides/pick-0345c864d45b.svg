@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">MacBookの揺れで打った文字が漏れる</text>
+<text x="48" y="150" font-size="30" fill="#2f6b12" font-weight="600">内蔵センサーの揺れだけでも、打った文字の約4割を推定できたとする研究</text>
+<g fill="#e3eeda">
+<rect x="48" y="184" width="340" height="186" rx="14"/>
+<rect x="470" y="184" width="340" height="186" rx="14"/>
+<rect x="892" y="184" width="340" height="186" rx="14"/>
+</g>
+<g fill="none" stroke="#2f6b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M406 277H450M436 262L451 277L436 292"/>
+<path d="M828 277H872M858 262L873 277L858 292"/>
+<path d="M540 232H572L586 210L606 254L626 206L646 256L664 216L678 232H740"/>
+</g>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="4">
+<rect x="126" y="206" width="52" height="52" rx="8"/>
+<rect x="192" y="212" width="52" height="52" rx="8" fill="#2f6b12"/>
+<rect x="258" y="206" width="52" height="52" rx="8"/>
+</g>
+<g text-anchor="middle">
+<text x="152" y="242" font-size="28" font-weight="700">A</text>
+<text x="218" y="248" font-size="28" font-weight="700" fill="#ffffff">S</text>
+<text x="284" y="242" font-size="28" font-weight="700">D</text>
+<text x="1062" y="248" font-size="44" font-weight="700" fill="#2f6b12">「S」？</text>
+<text x="218" y="310" font-size="32" font-weight="700">キーを打つ</text>
+<text x="218" y="350" font-size="26" fill="#5d6962">本体がわずかにねじれる</text>
+<text x="640" y="310" font-size="32" font-weight="700">内蔵センサーが記録</text>
+<text x="640" y="350" font-size="26" fill="#5d6962">揺れと回転を毎秒800回</text>
+<text x="1062" y="310" font-size="32" font-weight="700">AIが文字を推定</text>
+<text x="1062" y="350" font-size="26" fill="#5d6962">キーごとの揺れ方を学習</text>
+</g>
+<rect x="48" y="400" width="512" height="272" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="304" y="450" font-size="28" font-weight="600">センサーだけでの文字復元率</text>
+<text x="304" y="568" font-size="112" font-weight="700" fill="#c4501a">39.1%</text>
+<text x="304" y="636" font-size="26" fill="#5d6962">打鍵時刻を教えた場合は87.9%</text>
+</g>
+<g stroke="#d8ded9" stroke-width="3">
+<line x1="600" y1="488" x2="1232" y2="488"/>
+<line x1="600" y1="584" x2="1232" y2="584"/>
+</g>
+<g fill="#2f6b12">
+<circle cx="624" cy="440" r="22"/>
+<circle cx="624" cy="536" r="22"/>
+</g>
+<circle cx="624" cy="632" r="22" fill="#c4501a"/>
+<g font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">
+<text x="624" y="449">1</text>
+<text x="624" y="545">2</text>
+<text x="624" y="641">3</text>
+</g>
+<g font-size="30" font-weight="600">
+<text x="664" y="451">一般アプリが許可なしで読めると説明</text>
+<text x="664" y="547">回転を測るセンサーが精度向上の鍵</text>
+<text x="664" y="643">検証は1人・1台のみ、他では未確認</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">LLMに必要なGPUメモリの見積もり方</text>
+<text x="48" y="154" font-size="30" font-weight="700" fill="#2f6b12">必要量は「重み」と「KVキャッシュ」の足し算で概算できる</text>
+<rect x="48" y="182" width="1184" height="304" rx="12" fill="#e3eeda"/>
+<text x="72" y="226" font-size="26" font-weight="700">例：Qwen3 8Bで32Kトークンを扱う場合</text>
+<rect x="72" y="250" width="24" height="24" fill="#2f6b12"/>
+<text x="106" y="272" font-size="26">重み: 学習済みの値</text>
+<rect x="370" y="250" width="24" height="24" fill="#5d6962"/>
+<text x="404" y="272" font-size="26">KVキャッシュ: 処理済みトークンの計算結果</text>
+<text x="72" y="341" font-size="26" font-weight="700">16ビット</text>
+<rect x="220" y="300" width="536" height="64" fill="#2f6b12"/>
+<text x="488" y="342" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">重み 14.90 GiB</text>
+<rect x="756" y="300" width="162" height="64" fill="#5d6962"/>
+<text x="837" y="342" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">KV 4.5</text>
+<text x="72" y="433" font-size="26" font-weight="700">4ビット</text>
+<rect x="220" y="392" width="134" height="64" fill="#2f6b12"/>
+<text x="287" y="434" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">3.73</text>
+<rect x="354" y="392" width="162" height="64" fill="#5d6962"/>
+<text x="435" y="434" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">KV 4.5</text>
+<text x="536" y="433" font-size="26" font-weight="700" fill="#c4501a">KVのほうが大きくなる</text>
+<line x1="944" y1="206" x2="944" y2="462" stroke="#d8ded9" stroke-width="3"/>
+<text x="1088" y="272" font-size="26" text-anchor="middle">16ビットの合計</text>
+<text x="1088" y="364" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">19.40</text>
+<text x="1088" y="416" font-size="36" font-weight="700" fill="#2f6b12" text-anchor="middle">GiB</text>
+<circle cx="62" cy="532" r="9" fill="#2f6b12"/>
+<text x="88" y="543" font-size="30">KVは文脈の長さ×同時処理数に比例</text>
+<circle cx="62" cy="590" r="9" fill="#2f6b12"/>
+<text x="88" y="601" font-size="30">重みは4ビット化で3.73GiBに縮む</text>
+<circle cx="62" cy="648" r="9" fill="#c4501a"/>
+<text x="88" y="659" font-size="30">一時領域を含まない概算。容量に余裕を</text>
+</g>
+</svg>

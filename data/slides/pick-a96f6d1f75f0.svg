@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4501a"/></marker>
+</defs>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">AI時代のコードレビュー、Oxideの指針</text>
+<text x="48" y="158" font-size="30" font-weight="700" fill="#2f6b12">人が一度も読んでいないコードを、レビューに出してはならない。</text>
+<path d="M218 268V218H1062V262" fill="none" stroke="#c4501a" stroke-width="4" stroke-dasharray="12 8" marker-end="url(#r)"/>
+<rect x="446" y="198" width="388" height="42" fill="#ffffff"/>
+<text x="640" y="228" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">× 読まずに提出は認めない</text>
+<rect x="48" y="272" width="340" height="144" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="334" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">作る</text>
+<text x="218" y="384" font-size="26" fill="#5d6962" text-anchor="middle">人やAIがコードを書く</text>
+<rect x="470" y="272" width="340" height="144" rx="12" fill="#2f6b12"/>
+<text x="640" y="334" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">自己レビュー</text>
+<text x="640" y="384" font-size="26" fill="#ffffff" text-anchor="middle">作成者が必ず読む</text>
+<rect x="892" y="272" width="340" height="144" rx="12" fill="#e3eeda"/>
+<text x="1062" y="334" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">チームのレビュー</text>
+<text x="1062" y="384" font-size="26" fill="#17211b" text-anchor="middle">責任を分かち合う</text>
+<path d="M396 344H462" stroke="#2f6b12" stroke-width="5" marker-end="url(#g)"/>
+<path d="M818 344H884" stroke="#2f6b12" stroke-width="5" marker-end="url(#g)"/>
+<rect x="48" y="460" width="440" height="212" rx="12" fill="#e3eeda"/>
+<text x="72" y="558" font-size="100" font-weight="700" fill="#2f6b12">5</text>
+<text x="148" y="556" font-size="32" font-weight="700" fill="#17211b">つの見るべき点</text>
+<text x="72" y="606" font-size="26" fill="#17211b">複雑さ・理解しやすさ・リスク</text>
+<text x="72" y="646" font-size="26" fill="#17211b">壊れにくさ・検証しやすさ</text>
+<circle cx="538" cy="494" r="9" fill="#2f6b12"/>
+<text x="564" y="504" font-size="30" fill="#17211b">避けられる複雑さを減らす</text>
+<path d="M528 530H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="538" cy="566" r="9" fill="#2f6b12"/>
+<text x="564" y="576" font-size="30" fill="#17211b">AIなしでも人が理解できる状態に</text>
+<path d="M528 602H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="538" cy="638" r="9" fill="#2f6b12"/>
+<text x="564" y="648" font-size="30" fill="#17211b">AIの指摘は検証し自分の言葉で伝える</text>
+</svg>

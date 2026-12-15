@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+</defs>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">公開AIの入手に身元確認?米法案に反対</text>
+<text x="48" y="150" font-size="30" font-weight="700" fill="#2f6b12">反対団体は「入手者の登録でなく、有害な行為を規制すべき」と主張</text>
+<text x="48" y="196" font-size="26" fill="#5d6962">オープンモデル=学習済みデータが公開され、誰でも入手できるAI</text>
+<text x="48" y="276" font-size="30" font-weight="700" fill="#2f6b12">現在</text>
+<rect x="190" y="224" width="220" height="84" rx="10" fill="#e3eeda"/>
+<text x="300" y="276" font-size="28" text-anchor="middle" fill="#17211b">入手する人</text>
+<text x="675" y="252" font-size="26" text-anchor="middle" fill="#2f6b12">誰でも入手できる</text>
+<line x1="422" y1="272" x2="928" y2="272" stroke="#2f6b12" stroke-width="5" marker-end="url(#a)"/>
+<rect x="940" y="224" width="292" height="84" rx="10" fill="#e3eeda"/>
+<text x="1086" y="276" font-size="28" text-anchor="middle" fill="#17211b">オープンモデル</text>
+<text x="48" y="416" font-size="30" font-weight="700" fill="#c4501a">法案後</text>
+<rect x="190" y="364" width="220" height="84" rx="10" fill="#e3eeda"/>
+<text x="300" y="416" font-size="28" text-anchor="middle" fill="#17211b">入手する人</text>
+<line x1="422" y1="406" x2="488" y2="406" stroke="#c4501a" stroke-width="5" marker-end="url(#b)"/>
+<rect x="500" y="332" width="350" height="148" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="675" y="376" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">配布サイトが身元確認</text>
+<text x="675" y="418" font-size="26" text-anchor="middle" fill="#17211b">氏名・国・所属</text>
+<text x="675" y="458" font-size="26" text-anchor="middle" fill="#17211b">メール・電話番号</text>
+<line x1="862" y1="406" x2="928" y2="406" stroke="#c4501a" stroke-width="5" marker-end="url(#b)"/>
+<rect x="940" y="350" width="292" height="112" rx="10" fill="#e3eeda"/>
+<text x="1086" y="396" font-size="28" text-anchor="middle" fill="#17211b">対象モデル</text>
+<text x="1086" y="438" font-size="26" text-anchor="middle" fill="#5d6962">懸念ある外国組織製</text>
+<line x1="48" y1="500" x2="1232" y2="500" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="516" width="362" height="156" rx="10" fill="#e3eeda"/>
+<text x="229" y="580" font-size="60" font-weight="700" text-anchor="middle" fill="#2f6b12">12月9日</text>
+<text x="229" y="618" font-size="26" text-anchor="middle" fill="#17211b">2026年、米下院に提出</text>
+<text x="229" y="654" font-size="26" text-anchor="middle" fill="#17211b">委員会段階で未成立</text>
+<circle cx="458" cy="544" r="8" fill="#2f6b12"/>
+<text x="484" y="554" font-size="30" fill="#17211b">公開する個人には政府発行の身分証も必要</text>
+<circle cx="458" cy="596" r="8" fill="#2f6b12"/>
+<text x="484" y="606" font-size="30" fill="#17211b">調整・圧縮した派生版も対象になりうる</text>
+<circle cx="458" cy="648" r="8" fill="#2f6b12"/>
+<text x="484" y="658" font-size="30" fill="#17211b">商務省が後から対象を追加できる</text>
+</svg>

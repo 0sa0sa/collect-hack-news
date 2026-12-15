@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">声で頼むとMacを操作するSkydive</text>
+<text x="48" y="156" font-size="30" fill="#17211b">画面を映像で送り続け、1課題を約11分から約2分に縮めた。</text>
+
+<rect x="48" y="190" width="752" height="135" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="228" font-size="26" font-weight="700" fill="#c4501a">従来：画面を1枚ずつ撮って送る</text>
+<g fill="#ffffff" stroke="#c4501a" stroke-width="2">
+<rect x="72" y="246" width="110" height="60" rx="8"/>
+<rect x="222" y="246" width="170" height="60" rx="8"/>
+<rect x="432" y="246" width="110" height="60" rx="8"/>
+<rect x="582" y="246" width="170" height="60" rx="8"/>
+</g>
+<g font-size="26" fill="#17211b" text-anchor="middle">
+<text x="127" y="285">撮影</text>
+<text x="307" y="285">AIが判断</text>
+<text x="487" y="285">操作</text>
+<text x="667" y="285">また撮影</text>
+</g>
+<g stroke="#c4501a" stroke-width="4">
+<line x1="188" y1="276" x2="206" y2="276"/>
+<line x1="398" y1="276" x2="416" y2="276"/>
+<line x1="548" y1="276" x2="566" y2="276"/>
+</g>
+<g fill="#c4501a">
+<polygon points="204,267 218,276 204,285"/>
+<polygon points="414,267 428,276 414,285"/>
+<polygon points="564,267 578,276 564,285"/>
+</g>
+
+<rect x="48" y="341" width="752" height="170" rx="12" fill="#e3eeda"/>
+<text x="72" y="379" font-size="26" font-weight="700" fill="#2f6b12">Skydive：映像を流し続ける</text>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="2">
+<rect x="72" y="395" width="180" height="100" rx="8"/>
+<rect x="562" y="395" width="190" height="100" rx="8"/>
+</g>
+<g font-size="26" fill="#17211b" text-anchor="middle">
+<text x="162" y="454">Macの画面</text>
+<text x="657" y="454">AI</text>
+<text x="407" y="419">映像を常に送る</text>
+<text x="407" y="484">見ながら操作</text>
+</g>
+<g stroke="#2f6b12" stroke-width="4">
+<line x1="262" y1="432" x2="540" y2="432"/>
+<line x1="274" y1="452" x2="552" y2="452"/>
+</g>
+<g fill="#2f6b12">
+<polygon points="538,424 553,432 538,440"/>
+<polygon points="276,444 261,452 276,460"/>
+</g>
+
+<rect x="832" y="190" width="400" height="321" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="1032" y="236" font-size="26" fill="#17211b">1課題にかかる時間</text>
+<text x="1032" y="294" font-size="40" font-weight="700" fill="#c4501a">約11分</text>
+<polygon points="1012,314 1052,314 1032,338" fill="#5d6962"/>
+<text x="1032" y="436" font-size="96" font-weight="700" fill="#2f6b12">約2分</text>
+<text x="1032" y="486" font-size="26" fill="#5d6962">OpenAIの測定</text>
+</g>
+
+<g fill="#ffffff" stroke="#d8ded9" stroke-width="3">
+<rect x="48" y="535" width="384" height="136" rx="12"/>
+<rect x="448" y="535" width="384" height="136" rx="12"/>
+<rect x="848" y="535" width="384" height="136" rx="12"/>
+</g>
+<g fill="#2f6b12">
+<rect x="68" y="563" width="8" height="80"/>
+<rect x="468" y="563" width="8" height="80"/>
+</g>
+<rect x="868" y="563" width="8" height="80" fill="#c4501a"/>
+<g font-size="26" font-weight="700" fill="#17211b">
+<text x="94" y="594">正確さは同じモデルの</text>
+<text x="94" y="632">従来機能と同程度</text>
+<text x="494" y="594">送信や完全削除の前に</text>
+<text x="494" y="632">止まって確認を求める</text>
+<text x="894" y="594">画面をクラウドに送る</text>
+<text x="894" y="632">ことへの不安の声も</text>
+</g>
+</svg>

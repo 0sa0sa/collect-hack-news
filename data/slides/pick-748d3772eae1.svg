@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">360-JEPA：360度画像を学ぶAI</text>
+<text x="48" y="156" font-size="30" font-weight="700" fill="#2f6b12">幅広い課題に挑むが、効果の大きさは論文本体の確認が必要</text>
+<line x1="48" y1="182" x2="1232" y2="182" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="210" width="240" height="260" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<ellipse cx="168" cy="290" rx="50" ry="50" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<ellipse cx="168" cy="290" rx="20" ry="50" fill="none" stroke="#2f6b12" stroke-width="3"/>
+<line x1="118" y1="290" x2="218" y2="290" stroke="#2f6b12" stroke-width="3"/>
+<text x="168" y="392" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">360度画像</text>
+<text x="168" y="436" font-size="26" fill="#5d6962" text-anchor="middle">全方位の画像</text>
+
+<line x1="298" y1="340" x2="324" y2="340" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="322,326 342,340 322,354" fill="#2f6b12"/>
+
+<rect x="352" y="210" width="352" height="260" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="528" y="296" font-size="44" font-weight="700" fill="#2f6b12" text-anchor="middle">潜在予測</text>
+<text x="528" y="362" font-size="26" fill="#17211b" text-anchor="middle">画素そのものではなく</text>
+<text x="528" y="404" font-size="26" fill="#17211b" text-anchor="middle">AI内部の特徴を予測</text>
+
+<line x1="714" y1="340" x2="740" y2="340" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="738,326 758,340 738,354" fill="#2f6b12"/>
+
+<rect x="768" y="210" width="464" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="788" y="247" font-size="26" fill="#17211b"><tspan font-weight="700">場面理解</tspan>：物や人を見分ける</text>
+<rect x="768" y="278" width="464" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="788" y="315" font-size="26" fill="#17211b"><tspan font-weight="700">球面回転</tspan>：回転しても頑健に</text>
+<rect x="768" y="346" width="464" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="788" y="383" font-size="26" fill="#17211b"><tspan font-weight="700">画像復元</tspan>：雨やかすみを除く</text>
+<rect x="768" y="414" width="464" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="788" y="451" font-size="26" fill="#17211b"><tspan font-weight="700">幾何推定</tspan>：奥行きや面の向き</text>
+
+<rect x="48" y="498" width="400" height="174" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="248" y="536" font-size="26" fill="#17211b" text-anchor="middle">平均の改善幅</text>
+<text x="248" y="610" font-size="70" font-weight="700" fill="#c4501a" text-anchor="middle">0〜2%</text>
+<text x="248" y="654" font-size="26" fill="#5d6962" text-anchor="middle">コメントでの指摘</text>
+
+<circle cx="496" cy="526" r="8" fill="#2f6b12"/>
+<text x="522" y="537" font-size="30" fill="#17211b">場面理解など4分野の課題を掲げる</text>
+<circle cx="496" cy="585" r="8" fill="#2f6b12"/>
+<text x="522" y="596" font-size="30" fill="#17211b">取得できた本文に性能の数値はない</text>
+<circle cx="496" cy="644" r="8" fill="#c4501a"/>
+<text x="522" y="655" font-size="30" fill="#17211b">題名やJEPAの呼び名に疑問の声も</text>
+</g>
+</svg>

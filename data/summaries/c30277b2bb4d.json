@@ -1,0 +1,26 @@
+{
+ "id": "c30277b2bb4d",
+ "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+ "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50893491",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:57:20Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "米国のサイバーセキュリティ企業Kryptos Logicが、スパイウェア「Predator」を支える攻撃コードを開発元のIntellexaに供給していたと、Lighthouse Reportsや国際人権団体アムネスティなどの共同調査が報じた。同社は2017年、身代金要求型ウイルスWannaCryの拡散を止めた企業として称賛された。一方で、ゼロデイ（開発元がまだ知らず、修正が存在しない欠陥）を突くコードを売る事業は公にしていなかったという。\n\n発覚の糸口は、Intellexa側の関係者がイスラエルで起こした訴訟の文書である。それによると、Googleの修正で製品が使えなくなったIntellexaは2020年2月、ロサンゼルスでKryptos Logic側と会い、iOSとAndroidの脆弱性をめぐる長期提携をまとめた。Predatorはその後、エジプトの亡命政治家やギリシャの記者らの監視に使われた。調査側は、内部記録や技術分析から、悪用が公になった後も更新版のコードが使われ続けたとしている。\n\nKryptos Logicは過去の取引を認めたうえで、米財務省の制裁を知って取引をやめたと説明し、顧客の行為の責任を自社に帰す根拠も問うている。記事は、規制の目がスパイウェア企業に集中し、その手前で攻撃コードを作る供給元が見過ごされてきたと指摘する。",
+ "points": [
+  "WannaCryを止めた米企業が、Predator用の攻撃コードの供給元だったと報じられた。",
+  "訴訟文書によると、2020年2月の会合でiOSとAndroidの脆弱性をめぐる提携がまとまった。",
+  "調査側は、Intellexaが米商務省の規制対象になった後も供給コードが使われていたとする。",
+  "Kryptos Logicは取引の事実を認める一方、財務省の制裁を知って停止したと説明している。",
+  "最新の携帯端末を破れる研究者はごく少数で、供給元の規制が有効な手段になるとの指摘がある。"
+ ],
+ "why_you": "登録された興味トピックとの直接の一致はありません。ただ、スマートフォンの更新がなぜ重要か、見つかった欠陥がどう売買され監視に使われるのかを知る入り口になる記事です。",
+ "discussion": "コメントは少数で、賛否の対立よりも、疑問や補足、将来への懸念が中心である。\n\n- **規制の実効性**: 弁護士だという人が、未公開の脆弱性を突くソフトの販売に米国でどんな法的制限があり、どこまで執行されているのかを質問し、大きな抜け穴に見えると述べている。\n- **構造への批判**: 欠陥の損害に責任を負わず安く開発したい企業と、どんなシステムにも侵入したい情報機関の利害が一致してきた、という見方がある。\n- **AIの影響**: 攻撃コードを作れる人はごく少数だという記事の前提が、AIの進歩で崩れるのではないかと心配する声がある。自作ソフトの欠陥をAIで探して売ればよい、という冗談もあった。\n- **政治との関係**: NSO Groupの経営に米大統領の元弁護士が就いたことを懸念する意見がある。\n\nほかに、アムネスティの技術報告書の紹介や、WannaCry対応で知られる研究者の在籍時期を問う書き込みもあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='95' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>スパイウェアの供給網</text><rect x='45' y='180' width='240' height='160' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='5'/><text x='165' y='245' font-size='28' font-weight='bold' fill='#17211b' text-anchor='middle'>Kryptos Logic</text><text x='165' y='300' font-size='28' fill='#5d6962' text-anchor='middle'>攻撃コード供給</text><rect x='335' y='180' width='240' height='160' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='455' y='245' font-size='28' font-weight='bold' fill='#17211b' text-anchor='middle'>Intellexa</text><text x='455' y='300' font-size='28' fill='#5d6962' text-anchor='middle'>Predator販売</text><rect x='625' y='180' width='240' height='160' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='745' y='245' font-size='28' font-weight='bold' fill='#17211b' text-anchor='middle'>政府機関など</text><text x='745' y='300' font-size='28' fill='#5d6962' text-anchor='middle'>標的に使う</text><rect x='915' y='180' width='240' height='160' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1035' y='245' font-size='28' font-weight='bold' fill='#17211b' text-anchor='middle'>記者・政治家</text><text x='1035' y='300' font-size='28' fill='#5d6962' text-anchor='middle'>端末を監視</text><g fill='#17211b'><path d='M291 256 H311 V246 L329 260 L311 274 V264 H291 Z'/><path d='M581 256 H601 V246 L619 260 L601 274 V264 H581 Z'/><path d='M871 256 H891 V246 L909 260 L891 274 V264 H871 Z'/></g><line x1='165' y1='350' x2='165' y2='400' stroke='#c4501a' stroke-width='4'/><text x='165' y='440' font-size='28' font-weight='bold' fill='#c4501a' text-anchor='middle'>ほぼ注目されず</text><line x1='455' y1='350' x2='455' y2='400' stroke='#2f6b12' stroke-width='4'/><text x='455' y='440' font-size='28' font-weight='bold' fill='#2f6b12' text-anchor='middle'>制裁・規制の対象</text><rect x='200' y='515' width='800' height='90' rx='12' fill='#e3eeda'/><text x='600' y='571' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>供給元を断てば監視も止まる、との指摘</text></svg>",
+ "diagram_caption": "攻撃コードの供給元から監視の被害者までの流れと、規制の目が届く範囲",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "930042bfe300",
+ "url": "https://hexagonmath.org/2612.01919v1",
+ "title": "Vaught's Conjecture Is False",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50899414",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:59:57Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "数理論理学の有名な未解決問題「ヴォート予想」（一階論理の理論が持つ可算なモデルの個数は、可算個以下か、実数と同じだけあるかのどちらかだ、という予想）が偽だと主張する、17ページの文書が公開された。議論の中心は「移し替え」の定理である。無限論理（無限に長い論理式も許す論理）での予想に反例があれば、それを通常の一階論理（「すべての」「ある」を個々の対象についてだけ使う標準的な論理）の反例に変換できることを示す。\n\n無限論理での反例は、Ackerman、Freer、Knight の3氏が2026年の論文で先に示したとされる。今回の文書はこれに定理を当てはめ、一階論理でもヴォート予想は成り立たないと結論する。したがって、結論はこの先行論文の正しさにも依存している。\n\n特徴的なのは作られ方で、投稿者は ChatGPT が生み出した議論だと明記し、使用ツールとして ChatGPT 6.3 Astra を挙げている。Lean（証明の正しさを機械的に検査するソフト）による形式化も公開されているが、どこまでを検証したものかは本文からは分からない。投稿者は、LLM による文書の多くと同じくかなり読みにくいと認め、読みやすい版を近く書く予定だとしている。なお、ここで渡された本文は概要と投稿情報のみで、証明の詳細は含まれていない。",
+ "points": [
+  "一階論理のヴォート予想は偽だと主張する17ページの文書が公開された。",
+  "核心は、無限論理での反例を一階論理の反例に移し替えられるという定理である。",
+  "Ackerman、Freer、Knight の3氏による無限論理での反例を土台にしている。",
+  "議論は ChatGPT が生み出したものだと明記され、Lean による形式化も公開されている。",
+  "投稿者は文書が読みにくいと認め、読みやすい版を近く書く予定としている。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AI が作った証明を Lean で形式化して公開するという進め方は、AI の活用や検証の方法に関心がある人の参考になりそうです。",
+ "discussion": "渡されたコメントは2件だけで、賛否が分かれるような議論にはなっていない。\n\n一つは、有名な未解決問題が次々に倒れていることへの驚きである。1年後には有名な問題が残っていないかもしれず、AI が自分で新しい問題を見つける必要が出てくると予想する。あわせて、最新の AI を使って、より難しい数学の予想を新たに作る取り組みも考えられると述べている。\n\nもう一つは、背景を知るための資料として、土台となった無限論理の反例の論文を紹介するものである。証明の正しさや Lean による形式化の中身を検討するコメントは、渡された範囲には見当たらない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='85' font-size='40' font-weight='bold'>反例を別の論理へ移し替える</text><rect x='50' y='170' width='310' height='190' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='205' y='235' font-size='30' font-weight='bold'>無限論理</text><text x='205' y='285' font-size='28'>予想への反例</text><text x='205' y='328' font-size='28' fill='#5d6962'>先行論文の成果</text><rect x='445' y='170' width='310' height='190' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='5'/><text x='600' y='235' font-size='30' font-weight='bold' fill='#2f6b12'>移し替えの定理</text><text x='600' y='285' font-size='28'>反例を変換する</text><text x='600' y='328' font-size='28' fill='#5d6962'>今回の文書</text><rect x='840' y='170' width='310' height='190' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='995' y='235' font-size='30' font-weight='bold'>一階論理</text><text x='995' y='285' font-size='28'>予想への反例</text><text x='995' y='328' font-size='28' fill='#5d6962'>今回の結論</text><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M372 265 H428'/><path d='M414 251 L430 265 L414 279'/><path d='M767 265 H823'/><path d='M809 251 L825 265 L809 279'/></g><g stroke='#c4501a' stroke-width='5' fill='none'><path d='M995 374 V438'/><path d='M981 424 L995 440 L1009 424'/></g><rect x='780' y='455' width='370' height='100' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='965' y='516' font-size='30' font-weight='bold' fill='#c4501a'>ヴォート予想は偽</text><rect x='50' y='455' width='650' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='375' y='496' font-size='28'>議論の作成：ChatGPT</text><text x='375' y='537' font-size='28'>Lean による形式化も公開</text></g></svg>",
+ "diagram_caption": "無限論理の反例を一階論理へ移し、予想が偽だと導く流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

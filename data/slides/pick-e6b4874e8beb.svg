@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+</defs>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">社内網の「境目」を守る時代は終わり</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">VPNの窓口や公開サーバーを減らし、場所ではなく本人確認で接続先を決める</text>
+
+<rect x="48" y="186" width="552" height="274" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="324" y="234" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">これまで：場所で守る</text>
+<rect x="72" y="262" width="92" height="104" rx="8" fill="#c4501a"/>
+<text x="118" y="323" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">攻撃</text>
+<line x1="170" y1="314" x2="208" y2="314" stroke="#c4501a" stroke-width="5" marker-end="url(#ar)"/>
+<rect x="214" y="262" width="200" height="104" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="314" y="305" font-size="26" fill="#17211b" text-anchor="middle">VPN窓口</text>
+<text x="314" y="343" font-size="26" fill="#17211b" text-anchor="middle">公開サーバー</text>
+<line x1="420" y1="314" x2="458" y2="314" stroke="#c4501a" stroke-width="5" marker-end="url(#ar)"/>
+<rect x="464" y="262" width="112" height="104" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="520" y="323" font-size="26" fill="#17211b" text-anchor="middle">社内網</text>
+<text x="324" y="422" font-size="26" fill="#c4501a" text-anchor="middle">入口の欠陥を突かれると社内へ</text>
+
+<path d="M614 308h28v-18l30 33l-30 33v-18h-28z" fill="#2f6b12"/>
+
+<rect x="680" y="186" width="552" height="274" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="956" y="234" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">これから：本人で決める</text>
+<rect x="704" y="262" width="104" height="104" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="756" y="323" font-size="26" fill="#17211b" text-anchor="middle">利用者</text>
+<line x1="813" y1="314" x2="845" y2="314" stroke="#2f6b12" stroke-width="5" marker-end="url(#ag)"/>
+<rect x="850" y="262" width="212" height="104" rx="8" fill="#2f6b12"/>
+<text x="956" y="305" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">本人確認</text>
+<text x="956" y="343" font-size="26" fill="#ffffff" text-anchor="middle">鍵・多要素認証</text>
+<line x1="1067" y1="314" x2="1099" y2="314" stroke="#2f6b12" stroke-width="5" marker-end="url(#ag)"/>
+<rect x="1104" y="262" width="104" height="104" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1156" y="323" font-size="26" fill="#17211b" text-anchor="middle">許可先</text>
+<text x="956" y="422" font-size="26" fill="#17211b" text-anchor="middle">顧客向け公開基盤は完全に別に置く</text>
+
+<text x="48" y="504" font-size="26" fill="#5d6962">VPN＝外部から社内網へ暗号化してつなぐ仕組み</text>
+<line x1="48" y1="528" x2="1232" y2="528" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="60" cy="565" r="8" fill="#2f6b12"/>
+<text x="84" y="575" font-size="28" fill="#17211b">自動化された攻撃は、あらゆる隙間を突く</text>
+<circle cx="60" cy="610" r="8" fill="#2f6b12"/>
+<text x="84" y="620" font-size="28" fill="#17211b">公開サービスとVPNの窓口は最小限に減らす</text>
+<circle cx="60" cy="655" r="8" fill="#c4501a"/>
+<text x="84" y="665" font-size="28" fill="#17211b">難題は既存環境からの移行。明快な答えはない</text>
+</svg>

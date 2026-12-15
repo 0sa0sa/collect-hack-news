@@ -1,0 +1,26 @@
+{
+ "id": "4344ac6ae8be",
+ "url": "https://x2c-lang.dev/",
+ "title": "If Lisp and C made a super-baby",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50891104",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:58:52Z",
+ "status": "ok",
+ "reading_minutes": 26,
+ "summary": "x2c は、C の上位互換（C のコードをそのまま含む拡張）として作られ、C に変換してからコンパイルされる実験的なプログラミング言語です。公式サイトは、静的か動的か、可変か不変か、コンパイル時か実行時かといった選択を言語側で決めつけず、どれも 1 つの小さな言語の中で選べることを特徴に挙げています。C に近いデータ表現を保つため、既存の C ライブラリも利用できるとしています。\n\n機能は 3 段階で紹介されています。まず日常的な道具として、どんな型の値も入る 8 バイトの `Var`、文字列や連想配列のリテラル、`auto` による自動の後始末があります。次に、クラス、パターンマッチ（データの形で処理を分ける書き方）、遅延評価、例外、チャネルを使った並行処理が続きます。最後が Lisp 由来の部分で、実行時に Lisp の式を評価する機能や、マクロ（コードを生成・変形する仕組み）を備えます。コンパイル中に普通の x2c コードを動かして構造体の全フィールドを表示する処理を作る例や、関数から微分計算のコードを自動生成する例も載っています。\n\nSQLite、PCRE2、libtorch などを使うパッケージの実例もあります。対応環境は macOS 15 以降、glibc 2.38 以降の Linux、WSL2 経由の Windows です。リリース間で変更がありうると明記されており、安定性が必要な用途では注意が要ります。",
+ "points": [
+  "x2c は C の上位互換で、C に変換されるため既存の C ライブラリと組み合わせられる。",
+  "動的な値 `Var` やリスト、連想配列のリテラルで、C より手軽にデータを扱える。",
+  "`auto` を書く位置によって、変数、ブロック、関数などの単位で後始末を自動化できる。",
+  "マクロとメタ関数により、型情報を使ったコード生成や独自構文の追加ができる。",
+  "まだ実験段階で、リリース間の仕様変更が予告されている。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、C の資産を生かしながら動的な値やマクロを加える設計は、言語の作りやコード生成に関心がある人には参考になります。",
+ "discussion": "反応は大きく割れています。好意的な側は、C を快適に書けるようにする試みとして評価し、使いやすさや GUI の例に触れて「試してみる」とする声が複数あります。\n\n批判で目立つのは AI の利用です。コードの大半を LLM に書かせながらコードを書く愛を語るのは矛盾している、宣伝文が AI 風で読みづらい、といった指摘が並び、言語に興味を示しつつ紹介文の書き直しを求める人もいます。\n\n技術面では「Lisp らしさ」が争点です。S 式（括弧で書く Lisp の構文）がない、コードとデータが同じ形という性質を満たさない、構文が複雑すぎるという意見が出ています。C を経由する方式にも、C の文法に縛られるという批判と、生成された C を見れば挙動を予測しやすいという評価の両方があります。メモリ安全性や正しさへの懸念も見られます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='78' font-size='40' font-weight='bold'>x2c：C に Lisp の力を足す</text><rect x='60' y='130' width='300' height='120' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='210' y='201' font-size='32' font-weight='bold'>x2c のコード</text><rect x='450' y='130' width='300' height='120' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='201' font-size='32'>C のコード</text><rect x='840' y='130' width='300' height='120' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='990' y='201' font-size='32'>実行プログラム</text><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M372 190 H432'/><path d='M420 178 L434 190 L420 202'/><path d='M762 190 H822'/><path d='M810 178 L824 190 L810 202'/></g><text x='600' y='300' font-size='28' fill='#5d6962'>既存の C ライブラリも使える</text><text x='600' y='378' font-size='32' font-weight='bold' fill='#2f6b12'>C に加わる 3 つの層</text><rect x='60' y='410' width='340' height='200' rx='12' fill='#e3eeda'/><text x='230' y='465' font-size='32' font-weight='bold'>手軽さ</text><text x='230' y='520' font-size='28'>動的な値</text><text x='230' y='568' font-size='28'>自動の後始末</text><rect x='430' y='410' width='340' height='200' rx='12' fill='#e3eeda'/><text x='600' y='465' font-size='32' font-weight='bold'>組み合わせ</text><text x='600' y='520' font-size='28'>パターンマッチ</text><text x='600' y='568' font-size='28'>並行処理</text><rect x='800' y='410' width='340' height='200' rx='12' fill='#e3eeda' stroke='#c4501a' stroke-width='4'/><text x='970' y='465' font-size='32' font-weight='bold' fill='#c4501a'>Lisp 由来</text><text x='970' y='520' font-size='28'>マクロで構文追加</text><text x='970' y='568' font-size='28'>実行時に式を評価</text></g></svg>",
+ "diagram_caption": "x2c が C に変換される流れと、加わる機能の 3 層",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

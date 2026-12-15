@@ -1,0 +1,26 @@
+{
+ "id": "8790089413e5",
+ "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
+ "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/noud6m/rustsec_2026_0675_ecdsa_p_521_prehash",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T02:00:13Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Rust の暗号ライブラリ ecdsa（楕円曲線を使う電子署名 ECDSA の実装）に、秘密鍵が漏れうる脆弱性が報告された。深刻度は CVSS 7.4（HIGH）。実際に影響するのは主に P-521（521 ビットの位数を持つ楕円曲線）で、66 バイト以上のプリハッシュ（署名前に計算済みのハッシュ値）に決定的な方式で署名する場合である。\n\n原因は、入力から 521 ビットを切り出す位置の食い違いにある。ナンス（署名ごとに変わるべき秘密の値）は規格どおり左端の 521 ビットから作られるが、署名対象の数値は右側の 521 ビットから作られていた。このため、末尾 7 ビットだけが異なる 2 つの入力に署名すると、ナンスは同じで署名対象の数値だけが変わる。攻撃者は、既存の署名に合わせて作った入力に 1 回署名させれば、2 つの署名から簡単な計算で秘密鍵を求められる。規格に沿った他の実装と署名を検証し合えない問題も起きる。\n\n対象は ecdsa 0.17.0-rc.23 から 0.17.0 までで、0.17.1 で修正された。64 バイトの通常の SHA-512 ハッシュへの署名や、P-256 などの曲線は影響を受けない。該当する使い方をした鍵、またはその可能性を否定できない鍵は、更新に加えて交換が必要になる。更新の前後で同じ長いプリハッシュに同じ鍵で署名し直すと、それだけで鍵が露出するため注意したい。",
+ "points": [
+  "ecdsa 0.17.0 は P-521 で、ナンスと署名対象の数値を入力の別々の範囲から作っていた。",
+  "末尾 7 ビットだけ違う 2 つの入力に署名するとナンスが重複し、秘密鍵を復元できる。",
+  "影響するのは 66 バイト以上のプリハッシュで、通常の SHA-512 署名や P-256 などは対象外。",
+  "ecdsa 0.17.1 以降へ更新し、該当する使い方をした P-521 鍵は交換する必要がある。",
+  "修正の前後で同じ長いプリハッシュに署名し直すと、鍵が露出するおそれがある。"
+ ],
+ "why_you": "一致した興味トピックはない。ただし、Rust で暗号ライブラリを使う人には依存関係と鍵の点検が必要かを判断する材料になり、小さなビット処理の誤りが鍵の漏えいに直結する実例としても参考になる。",
+ "discussion": "渡されたコメントは 1 件だけで、議論の広がりや賛否の分布は分からない。\n\nそのコメントは、実害の範囲を限定的に見ている。ecdsa クレート（Rust のライブラリ配布単位）には、独立したセキュリティ監査を受けておらず、利用は自己責任だという大きな警告が約 4 年前から掲げられていたと指摘する。そのうえで、本格的な本番用ソフトウェアには採用されていないだろうと推測している。ただし、これは投稿者の見立てであり、実際の採用状況を示すデータは挙げられていない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'><text x='600' y='70' font-size='40' font-weight='bold' text-anchor='middle'>切り出す位置のずれが鍵を漏らす</text><text x='100' y='138'>ナンスk：左の521ビット</text><rect x='100' y='155' width='900' height='70' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><rect x='1000' y='155' width='100' height='70' fill='#ffffff' stroke='#5d6962' stroke-width='3' stroke-dasharray='8 6'/><text x='550' y='200' text-anchor='middle'>使う範囲</text><text x='1050' y='200' text-anchor='middle' fill='#5d6962'>無視</text><text x='100' y='283'>署名対象z：右の521ビット</text><rect x='100' y='300' width='100' height='70' fill='#ffffff' stroke='#5d6962' stroke-width='3' stroke-dasharray='8 6'/><rect x='200' y='300' width='900' height='70' fill='#e3eeda' stroke='#c4501a' stroke-width='3'/><text x='150' y='345' text-anchor='middle' fill='#5d6962'>無視</text><text x='650' y='345' text-anchor='middle'>使う範囲</text><rect x='60' y='435' width='290' height='120' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='205' y='485' text-anchor='middle'>末尾7ビットだけ</text><text x='205' y='525' text-anchor='middle'>違う2つの入力</text><path d='M362 495 H408' stroke='#5d6962' stroke-width='4' fill='none'/><path d='M406 484 L424 495 L406 506 Z' fill='#5d6962'/><rect x='435' y='435' width='310' height='120' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='590' y='485' text-anchor='middle'>kは同じ</text><text x='590' y='525' text-anchor='middle'>zは違う</text><path d='M757 495 H803' stroke='#5d6962' stroke-width='4' fill='none'/><path d='M801 484 L819 495 L801 506 Z' fill='#5d6962'/><rect x='830' y='435' width='310' height='120' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='985' y='505' text-anchor='middle' font-weight='bold' fill='#c4501a'>秘密鍵を計算できる</text><text x='600' y='625' text-anchor='middle' fill='#2f6b12'>修正版はzも左の521ビットを使う</text></g></svg>",
+ "diagram_caption": "ナンスと署名対象の切り出し位置がずれ、秘密鍵の復元につながる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "78d35d90564b",
+ "url": "https://peachsim.com/why",
+ "title": "Simulating iOS and Android",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50894740",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:57:57Z",
+ "status": "ok",
+ "reading_minutes": 27,
+ "summary": "Peachは、iOSとAndroidのアプリを本物のOSなしで動かすシミュレーターである。AppleのiOS Simulatorは本物の部品をMac向けに再コンパイルして使い、Android EmulatorはOS全体を起動する。これに対しPeachは、UIKitやSwiftUI（画面を作るためのAppleの部品群）など130超のフレームワークを、公開文書や動作の観察をもとに独自に作り直した。アプリは改変せずソースからコンパイルし、Mac、Linux、iOSのほか、WebAssembly（ブラウザで高速にコードを動かす形式）を使ってブラウザでも動く。\n\n再現度は、同じ操作を本物とPeachの両方で実行し、画面をピクセル単位で比べて測る。開発元によると、68アプリの305画面がiOS 27との差1%未満に収まり、平均の差は0.20%だった。見た目だけでなく、アニメーションの各コマやメモリの解放漏れも調べている。OSの起動を待たないためUIテストも速く、1回タップするだけのテストは11.0秒から1.53秒に縮んだという。\n\nコードの大半はAIのコーディングエージェントが書いた。本物のシミュレーターが正解を示すので、人を待たずに検証できることが向いていたと説明する。一方、Android対応は遅れており、従来型のViewで作られたアプリはまだ動かない。数値はいずれも開発元自身の計測である。",
+ "points": [
+  "OS全体ではなく、アプリが呼び出すフレームワーク層を独自実装で置き換える。",
+  "無改変の外部アプリ130本を動かした実績があり、TelegramやSignalも含むとしている。",
+  "毎フレームの処理をTypeScriptからC++へ移し、描画の遅れを減らした。",
+  "映像ではなく画面の変更情報を送るため、GPUのないサーバーからも配信できる。",
+  "コードの大半はAIエージェントが書き、本物との比較を正解判定に使った。"
+ ],
+ "why_you": "一致した興味トピックはない。ただし、モバイルアプリのテスト高速化や、AIエージェントに大規模開発を任せるときの検証方法を知る事例として読める。",
+ "discussion": "技術的な達成への称賛と、主張や運営への不信に分かれている。好意的な側は、仮想マシンやMacの費用をかけずに、AIエージェントが成果物を試せる軽い環境として期待する。オープンソース版を望む声や、Appleの囲い込みが緩むことへの期待もある。\n\n懐疑的な側では、約60万行でAppleのSDKを実装したという規模は小さすぎるとして、他の主張も疑うコメントがある。料金が明確でないことへの強い批判や、文章がAIの書いたものに見えるという不満、公開デモが重いという報告も出ている。ほかに、OS全体のエミュレーションに対する利点や、64ビット版WebAssemblyを選んだコストを問う声、保守の大変さを心配する声があった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"68\" font-size=\"40\" font-weight=\"bold\">アプリを動かす3つの方法</text><text x=\"210\" y=\"136\" font-weight=\"bold\" fill=\"#5d6962\">iOS Simulator</text><text x=\"600\" y=\"136\" font-weight=\"bold\" fill=\"#5d6962\">Android Emulator</text><text x=\"990\" y=\"136\" font-weight=\"bold\" fill=\"#2f6b12\">Peach</text><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"><rect x=\"40\" y=\"160\" width=\"340\" height=\"76\" rx=\"8\"/><rect x=\"430\" y=\"160\" width=\"340\" height=\"76\" rx=\"8\"/><rect x=\"820\" y=\"160\" width=\"340\" height=\"76\" rx=\"8\"/><rect x=\"40\" y=\"250\" width=\"340\" height=\"120\" rx=\"8\"/><rect x=\"430\" y=\"250\" width=\"340\" height=\"210\" rx=\"8\"/><rect x=\"40\" y=\"384\" width=\"340\" height=\"76\" rx=\"8\"/><rect x=\"820\" y=\"384\" width=\"340\" height=\"76\" rx=\"8\"/></g><rect x=\"820\" y=\"250\" width=\"340\" height=\"120\" rx=\"8\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"210\" y=\"208\">アプリ</text><text x=\"600\" y=\"208\">アプリ</text><text x=\"990\" y=\"208\">無改変のアプリ</text><text x=\"210\" y=\"300\">本物のiOS部品を</text><text x=\"210\" y=\"340\">再コンパイル</text><text x=\"600\" y=\"345\">Androidの</text><text x=\"600\" y=\"385\">OS全体を起動</text><text x=\"990\" y=\"300\" font-weight=\"bold\" fill=\"#2f6b12\">UIKitなどを</text><text x=\"990\" y=\"340\" font-weight=\"bold\" fill=\"#2f6b12\">独自に実装</text><text x=\"210\" y=\"432\">Mac</text><text x=\"990\" y=\"432\">C++描画エンジン</text><path d=\"M990 464 V502 M980 490 L990 504 L1000 490\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\"/><rect x=\"40\" y=\"512\" width=\"1120\" height=\"120\" rx=\"8\" fill=\"#e3eeda\"/><text x=\"600\" y=\"562\">本物と同じ操作をして画面を比較</text><text x=\"600\" y=\"606\" font-weight=\"bold\" fill=\"#2f6b12\">差が1%未満の画面を公開</text></g></svg>",
+ "diagram_caption": "既存の2方式とPeachの違い、および再現度の確かめ方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

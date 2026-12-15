@@ -1,0 +1,26 @@
+{
+ "id": "e6b4874e8beb",
+ "url": "https://taggart-tech.com/edge/",
+ "title": "Kill Your Darlings: Your Network Edge Needs to Go",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/6rpqex/kill_your_darlings_your_network_edge",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:58Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "企業ネットワークの「外との境目」を従来の形で守り続けるのはもう限界だ、と防御の実務者である筆者が主張する論考。生成AIによって脆弱性の発見と悪用が速まり、基本的な攻撃も自動化された。攻撃の腕前は新人の侵入テスト担当者ほどで、既存の検知ツールでも止められるという。ただし雨漏りのようにあらゆる隙間へ入り込むため、放置された古いサーバーが見逃される期待はできない。\n\n筆者は、必要であっても常にリスクを増やす部品を「リスクセンター」と呼ぶ。代表例が公開サービスと、VPN（外部から社内網へ暗号化してつなぐ仕組み）の接続窓口だ。VPN製品では未修正の欠陥を突く攻撃が繰り返されてきたが、ベンダーには改善する動機がないと批判する。顧客向けサービスは、社内網へたどり着けない完全に別の基盤に置くべきだとする。\n\n代案は、WireGuard（軽量なVPN技術）を土台にした網と、IDに基づくアクセス制御の組み合わせである。VLAN（網を論理的に区切る機能）は安全の境界とみなさず、ハードウェアキーや多要素認証で確かめた本人情報に応じて接続先を決める。管理が単純になり、設定ミスも減るという。一方、難しいのは既存環境からの移行で、技術面と人の面の課題に明快な答えはないと認めている。",
+ "points": [
+  "自動化された攻撃は高度ではないが、あらゆる隙間を突くため、対策の徹底が問われる",
+  "公開サービスやVPNの接続窓口は「リスクセンター」であり、最小限に減らすべきだ",
+  "顧客向けの公開基盤は、社内網へ横移動できない完全に別の基盤に分ける",
+  "WireGuard系の網とIDに基づく制御を組み合わせ、場所ではなく本人で権限を決める",
+  "新規構築は容易だが、既存環境からの移行には技術と人の両面で難しさが残る"
+ ],
+ "why_you": "VPN装置やDMZ（外部公開用の隔離区画）に頼る境界防御を見直し、IDを軸にネットワークを設計し直す提案で、「セキュリティ・ネットワーク」に直結します。自分の環境でどこが余計なリスクを生んでいるかを点検する視点が得られます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"64\" font-size=\"40\" font-weight=\"bold\">守り方を「場所」から「本人」へ</text><rect x=\"40\" y=\"100\" width=\"540\" height=\"470\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"620\" y=\"100\" width=\"540\" height=\"470\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"150\" font-size=\"32\" font-weight=\"bold\" fill=\"#5d6962\">従来の境界防御</text><text x=\"890\" y=\"150\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">筆者の提案</text><rect x=\"90\" y=\"178\" width=\"440\" height=\"76\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"226\">インターネット</text><rect x=\"90\" y=\"322\" width=\"440\" height=\"76\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"310\" y=\"370\" fill=\"#c4501a\">VPN窓口・公開サーバー</text><rect x=\"90\" y=\"466\" width=\"440\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"310\" y=\"514\">社内ネットワーク</text><g stroke=\"#c4501a\" stroke-width=\"4\" fill=\"none\"><path d=\"M150 258V314M138 302L150 314L162 302\"/><path d=\"M150 402V458M138 446L150 458L162 446\"/></g><text x=\"335\" y=\"298\" fill=\"#c4501a\">狙われやすい入口</text><text x=\"335\" y=\"442\" fill=\"#c4501a\">突破後に横移動</text><rect x=\"670\" y=\"178\" width=\"440\" height=\"76\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"890\" y=\"226\">利用者</text><rect x=\"670\" y=\"322\" width=\"440\" height=\"76\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"890\" y=\"370\">WireGuard網＋ID制御</text><rect x=\"670\" y=\"466\" width=\"210\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"775\" y=\"514\">許可した資産</text><rect x=\"900\" y=\"466\" width=\"210\" height=\"76\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1005\" y=\"514\" fill=\"#5d6962\">それ以外</text><g stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"><path d=\"M730 258V314M718 302L730 314L742 302\"/><path d=\"M730 402V458M718 446L730 458L742 446\"/></g><text x=\"915\" y=\"298\" fill=\"#2f6b12\">強い認証で本人確認</text><text x=\"808\" y=\"442\" fill=\"#2f6b12\">通す</text><path d=\"M942 420L966 444M966 420L942 444\" stroke=\"#c4501a\" stroke-width=\"5\" fill=\"none\"/><text x=\"1035\" y=\"442\" fill=\"#c4501a\">通さない</text><text x=\"600\" y=\"630\" font-size=\"30\">常にリスクを増やす部品を、できるだけ減らす</text></g></svg>",
+ "diagram_caption": "従来の境界防御と、IDを軸にした提案の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

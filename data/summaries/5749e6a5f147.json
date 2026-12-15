@@ -1,0 +1,26 @@
+{
+ "id": "5749e6a5f147",
+ "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+ "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50899093",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:54:42Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "MIT の研究者が、15 個の Lean プロジェクト（Lean は数学の証明をコンピュータで検査できる言語）を独立に検証した結果をまとめたページである。対象は 2026 年 12 月 12 日に受け取った証明で、同月 7 日に先に公開されていた 41 個の命題と照合している。命題には abc 不等式、拡張リーマン予想、Vojta 予想など、数論の大きな問題の名前が並ぶ。証明は Mathlib（Lean の標準的な数学ライブラリ）を除いて約 1,458 万行あり、検証の実行には Claude Code が使われた。\n\n検証では、各プロジェクトを隔離環境でビルドし、証明された定理が公開済みの命題と一致するかを比べ、複数の独立した検査プログラムで再確認した。結果は 41 件すべて合格で、証明が依存するのは Lean の標準的な 3 つの公理だけであり、カーネル（証明の正しさを最終判定する中核部分）も受理した。一部の検査プログラムは計算量や再帰の深さなど自身の上限に達したが、証明を否定したものはなかった。\n\nただしページは、確かめたのは「公開された命題の証明を Lean が受け入れること」までだと断っている。命題の書き方が本来の数学的な意図を正しく表しているかは別の問題で、ここでは決着していない。",
+ "points": [
+  "公開済みの 41 命題すべてに対応する証明があり、終了した検査で不合格は 1 件もなかった。",
+  "証明は 15 プロジェクト、約 10 万モジュール、約 1,458 万行に及ぶ。",
+  "命題との照合、依存する公理の確認、カーネルと複数の検査プログラムによる再確認を行った。",
+  "一部の検査プログラムは自身の上限に達したが、証明を拒否したわけではない。",
+  "命題が意図した数学的内容を正しく表しているかは、この検証の対象外である。"
+ ],
+ "why_you": "人が読み切れない規模の証明でも、機械検査で何を保証でき、何が保証の外に残るのかを示す、形式検証の実例です。検証の実行に Claude Code を使っている点で、AI エージェントの活用例としても参考になります。",
+ "discussion": "目立つのは、証明が難読化されている（名前などが意味の読み取れない形に置き換えられている）という指摘で、定理名だけでなく全体に及ぶという。誰も読めない証明を検査しても意味が薄い、という強い批判もある。\n\n一方で擁護する声もある。あるコメントは、以前の証明が冗長だと批判されたことや、他社が先に検証済みの証明を発表したことを背景に挙げ、解いた事実を示すための公開だろうと推測している。\n\nほかに、命題が意図どおりかは未決着だという但し書きへの落胆、約 1,400 万行の中身は本物の論理なのかデータなのかという疑問、多数の AI エージェントで難読化を解けるのではという意見が出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\">検証で分かること、残ること</text><rect x=\"50\" y=\"150\" width=\"290\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"195\" y=\"200\" font-size=\"28\">公開済みの命題</text><text x=\"195\" y=\"245\" font-size=\"30\" font-weight=\"bold\">41 個</text><rect x=\"50\" y=\"320\" width=\"290\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"195\" y=\"370\" font-size=\"28\">Lean の証明</text><text x=\"195\" y=\"415\" font-size=\"30\" font-weight=\"bold\">約 1,458 万行</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M345 210L425 250\" marker-end=\"url(#a)\"/><path d=\"M345 380L425 340\" marker-end=\"url(#a)\"/><path d=\"M775 295L855 295\" marker-end=\"url(#a)\"/></g><rect x=\"435\" y=\"150\" width=\"335\" height=\"290\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"602\" y=\"203\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">機械による検査</text><text x=\"602\" y=\"265\" font-size=\"28\">命題との一致</text><text x=\"602\" y=\"325\" font-size=\"28\">標準の公理だけか</text><text x=\"602\" y=\"385\" font-size=\"28\">カーネルの受理</text><rect x=\"865\" y=\"215\" width=\"285\" height=\"160\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1007\" y=\"282\" font-size=\"32\" font-weight=\"bold\" fill=\"#ffffff\">41 件すべて</text><text x=\"1007\" y=\"332\" font-size=\"32\" font-weight=\"bold\" fill=\"#ffffff\">合格</text><rect x=\"50\" y=\"500\" width=\"1100\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/><text x=\"600\" y=\"550\" font-size=\"28\" font-weight=\"bold\" fill=\"#c4501a\">この検証の対象外</text><text x=\"600\" y=\"595\" font-size=\"28\">命題は意図どおりの内容か</text></g></svg>",
+ "diagram_caption": "機械検査が保証する範囲と、対象外として残る問い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

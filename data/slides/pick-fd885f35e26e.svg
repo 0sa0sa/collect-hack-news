@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">エディタEmacsに直接描ける画像canvas</text>
+<text x="48" y="154" font-size="30" font-weight="600" fill="#2f6b12">次期版32では画素を直接書き換え、エディタ内で対話的な図を動かせる</text>
+
+<rect x="48" y="184" width="1184" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="259" font-size="28" font-weight="700" fill="#c4501a">これまで</text>
+<g fill="#ffffff" stroke="#c4501a" stroke-width="3">
+<rect x="216" y="200" width="290" height="98" rx="8"/>
+<rect x="562" y="200" width="290" height="98" rx="8"/>
+<rect x="908" y="200" width="300" height="98" rx="8"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="361" y="241">画素（画像の点）を</text>
+<text x="361" y="277">文字列で渡す</text>
+<text x="707" y="241">更新のたびに</text>
+<text x="707" y="277">新しい文字列</text>
+<g fill="#c4501a" font-weight="700">
+<text x="1058" y="241">不要分の回収が</text>
+<text x="1058" y="277">追いつかない</text>
+</g>
+</g>
+<g fill="#c4501a">
+<path d="M514 246H536V236L554 249L536 262V252H514Z"/>
+<path d="M860 246H882V236L900 249L882 262V252H860Z"/>
+</g>
+
+<rect x="48" y="330" width="1184" height="130" rx="12" fill="#e3eeda"/>
+<text x="72" y="405" font-size="28" font-weight="700" fill="#2f6b12">canvas</text>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="3">
+<rect x="216" y="346" width="290" height="98" rx="8"/>
+<rect x="562" y="346" width="290" height="98" rx="8"/>
+<rect x="908" y="346" width="300" height="98" rx="8"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="361" y="387">Cなどの拡張が</text>
+<text x="361" y="423">画素の場所を受取</text>
+<g fill="#2f6b12" font-weight="700">
+<text x="707" y="387">メモリ上の画素を</text>
+<text x="707" y="423">直接書き換え</text>
+</g>
+<text x="1058" y="387">再描画を指示して</text>
+<text x="1058" y="423">画面に反映</text>
+</g>
+<g fill="#2f6b12">
+<path d="M514 392H536V382L554 395L536 408V398H514Z"/>
+<path d="M860 392H882V382L900 395L882 408V398H860Z"/>
+</g>
+
+<rect x="48" y="484" width="350" height="184" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="223" y="582" font-size="80" font-weight="700" fill="#c4501a" text-anchor="middle">数GB</text>
+<text x="223" y="638" font-size="26" fill="#5d6962" text-anchor="middle">従来のメモリ使用例</text>
+
+<g fill="#2f6b12">
+<circle cx="450" cy="518" r="9"/>
+<circle cx="450" cy="578" r="9"/>
+<circle cx="450" cy="638" r="9"/>
+</g>
+<g font-size="30" font-weight="600">
+<text x="480" y="529">普通の画像としてLispからも扱える</text>
+<text x="480" y="589">入力やクリックに即反応する図を実演</text>
+<text x="480" y="649">応用は登場済み、最適な設計は議論中</text>
+</g>
+</g>
+</svg>

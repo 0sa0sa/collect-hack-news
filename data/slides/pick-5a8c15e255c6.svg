@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="56" y="104" font-size="52" font-weight="700" fill="#17211b">「AIがP-256暗号を破る」噂への反論</text>
+<text x="56" y="160" font-size="30" font-weight="600" fill="#2f6b12">噂と同じ計算量の装置は2012年に既知で実用にならないが、安全の保証もない</text>
+<rect x="56" y="196" width="340" height="286" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="226" y="244" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">噂：鍵1個を破る計算</text>
+<text x="226" y="352" font-size="80" font-weight="700" fill="#c4501a" text-anchor="middle">2<tspan font-size="46" dy="-34">86</tspan><tspan font-size="34" dy="34" dx="8">回</tspan></text>
+<text x="226" y="418" font-size="26" fill="#5d6962" text-anchor="middle">P-256＝楕円曲線暗号</text>
+<text x="226" y="454" font-size="26" fill="#5d6962" text-anchor="middle">の標準的な方式</text>
+<line x1="408" y1="339" x2="446" y2="339" stroke="#5d6962" stroke-width="6"/>
+<polygon points="444,323 466,339 444,355" fill="#5d6962"/>
+<rect x="476" y="196" width="748" height="286" rx="12" fill="#e3eeda"/>
+<text x="850" y="244" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">実際に必要なもの（2012年の論文）</text>
+<rect x="500" y="266" width="280" height="194" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="306" font-size="28" font-weight="600" fill="#17211b" text-anchor="middle">事前の構築</text>
+<text x="640" y="402" font-size="92" font-weight="700" fill="#2f6b12" text-anchor="middle">2<tspan font-size="52" dy="-36">170</tspan></text>
+<text x="640" y="444" font-size="28" fill="#5d6962" text-anchor="middle">回の演算</text>
+<rect x="796" y="266" width="194" height="194" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="893" y="306" font-size="28" font-weight="600" fill="#17211b" text-anchor="middle">保存する表</text>
+<text x="893" y="394" font-size="64" font-weight="700" fill="#17211b" text-anchor="middle">2<tspan font-size="38" dy="-26">86</tspan></text>
+<text x="893" y="444" font-size="28" fill="#5d6962" text-anchor="middle">の容量</text>
+<rect x="1006" y="266" width="194" height="194" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1103" y="306" font-size="28" font-weight="600" fill="#17211b" text-anchor="middle">待ち時間</text>
+<text x="1103" y="394" font-size="64" font-weight="700" fill="#17211b" text-anchor="middle">2<tspan font-size="38" dy="-26">86</tspan></text>
+<text x="1103" y="444" font-size="28" fill="#5d6962" text-anchor="middle">に達する</text>
+<rect x="56" y="502" width="1168" height="60" rx="10" fill="#2f6b12"/>
+<text x="640" y="543" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">どれも非現実的で、この装置は攻撃に使えない</text>
+<circle cx="78" cy="622" r="22" fill="#e3eeda"/>
+<text x="78" y="632" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">1</text>
+<text x="114" y="614" font-size="26" font-weight="600" fill="#17211b">計算回数だけでは</text>
+<text x="114" y="652" font-size="26" font-weight="600" fill="#17211b">脅威を判断できない</text>
+<circle cx="472" cy="622" r="22" fill="#e3eeda"/>
+<text x="472" y="632" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">2</text>
+<text x="508" y="614" font-size="26" font-weight="600" fill="#17211b">実行可能な攻撃の</text>
+<text x="508" y="652" font-size="26" font-weight="600" fill="#17211b">有無はまだ不明</text>
+<circle cx="866" cy="622" r="22" fill="#e3eeda"/>
+<text x="866" y="632" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">3</text>
+<text x="902" y="614" font-size="26" font-weight="600" fill="#17211b">量子計算機に強い暗号も</text>
+<text x="902" y="652" font-size="26" font-weight="600" fill="#17211b">早めに追加で導入を</text>
+</svg>

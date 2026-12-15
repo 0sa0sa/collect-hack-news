@@ -1,0 +1,26 @@
+{
+ "id": "2949f964c2d0",
+ "url": "https://gemini.google/overview/agent/",
+ "title": "Gemini Agent",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50893169",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:55:13Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "Google の個人向け AI エージェント（利用者に代わって作業を進める AI）「Gemini agent」の紹介ページとして投稿された記事です。ただし、取得できた本文は Gemini 全般の案内ページで、エージェントの説明は見当たりません。コメントによると、提供対象外の国からは一般ページが表示されるようです。\n\nコメントに転載された公式 FAQ によると、エージェントは 1 つの続いた会話でやり取りする専属アシスタントで、Gmail、Google カレンダー、Drive と追加設定なしでつながります。作業は裏側でも進みますが、メッセージの送信、予定の編集、予約、支払いの前には必ず利用者に確認するとしています。対象は米国、カナダ、オーストラリア、韓国の 18 歳以上の個人アカウントで、無料で順次提供されます。\n\n本文の一般ページでは、推論の質と応答の速さをうたう新モデル「Gemini 4 Neon」、画像の生成・編集を担う「Nano Banana 3」、会話しながら動画を作れる「Gemini Omni」などが紹介されています。「Gemini Spark」は「タスク」という機能になり、日々の細かな作業をチャットから引き継げるとのことです。このタスクと Gemini agent の関係は、本文からは分かりません。",
+ "points": [
+  "取得できた本文は Gemini の一般ページで、エージェントの詳細はコメントに転載された FAQ が頼りになる。",
+  "FAQ によると、Gmail・カレンダー・Drive と追加設定なしでつながり、裏側でも作業を進める。",
+  "送信、予定の編集、予約、支払いの前には、必ず利用者の確認を求めるとしている。",
+  "米国・カナダ・オーストラリア・韓国の 18 歳以上の個人アカウントに、無料で順次提供される。",
+  "一般ページでは、新モデル Gemini 4 Neon や、Spark から改称したタスク機能が紹介されている。"
+ ],
+ "why_you": "「AIエージェント・LLM開発」に関心があるなら、裏側で動くエージェントのどの操作に人の確認を挟むかという設計の実例として参考になります。特定企業への依存や権限の扱いをめぐる議論も、自分でエージェントを作る・選ぶときの判断材料になります。",
+ "discussion": "実際に使った人からは、近所の新しい店や配送の遅れを先回りして知らせてくれると評価する声があります。すでにメールを Google に預けているので任せやすい、という期待も見られます。\n\n一方で、目立つのは警戒する意見です。\n\n- **アカウント停止**: エージェントの誤動作などで Google アカウントごと失うことを恐れる声が複数ある。\n- **囲い込み**: 会話履歴や作業手順がたまるほど乗り換えにくくなるとして、オープンソースのエージェントを勧める意見がある。\n- **データの扱い**: 無料版では学習への利用を止められないという指摘や、広告企業に生活を預けることへの抵抗がある。\n- **使い勝手**: 複数アカウントに対応しない点や、度重なる改称による分かりにくさに不満が出ている。\n\nEU で使えないことへの戸惑いも多く、個人用エージェントを日常で何に使うのか分からないという声もあります。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='85' font-size='40' font-weight='bold'>Gemini agent の動き方</text><rect x='60' y='160' width='290' height='160' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='205' y='230' font-size='32' font-weight='bold'>利用者</text><text x='205' y='280' font-size='28' fill='#5d6962'>会話で頼む</text><rect x='455' y='160' width='290' height='160' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='600' y='230' font-size='32' font-weight='bold' fill='#2f6b12'>エージェント</text><text x='600' y='280' font-size='28'>裏側でも作業</text><rect x='850' y='160' width='290' height='160' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='995' y='215' font-size='28'>Gmail</text><text x='995' y='257' font-size='28'>カレンダー</text><text x='995' y='299' font-size='28'>Drive</text><path d='M360 240 H430' stroke='#2f6b12' stroke-width='5' fill='none'/><polygon points='428,228 448,240 428,252' fill='#2f6b12'/><path d='M755 240 H825' stroke='#2f6b12' stroke-width='5' fill='none'/><polygon points='823,228 843,240 823,252' fill='#2f6b12'/><path d='M600 330 V405' stroke='#c4501a' stroke-width='5' fill='none'/><polygon points='588,403 600,423 612,403' fill='#c4501a'/><rect x='250' y='430' width='700' height='160' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='600' y='495' font-size='32' font-weight='bold' fill='#c4501a'>実行前に利用者へ確認</text><text x='600' y='550' font-size='28'>送信・予定編集・予約・支払い</text></g></svg>",
+ "diagram_caption": "重要な操作の前に確認を挟む（コメント転載の FAQ による）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

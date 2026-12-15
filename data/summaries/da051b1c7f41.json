@@ -1,0 +1,26 @@
+{
+ "id": "da051b1c7f41",
+ "url": "https://www.haiku-os.org/blog/waddlesplash/2026-12-14-haiku_activity_contract_report_november_2026/",
+ "title": "Haiku Activity & Contract Report, November 2026",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/5ma13f/haiku_activity_contract_report_november",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:59:45Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "オープンソースOS「Haiku」（BeOSの流れをくむ個人向けOS）の2026年11月分の開発報告である。月初にポーランドで開かれた開発合宿の成果は別記事に譲り、それ以外の変更をアプリ、ドライバー、カーネル（OSの中核部分）などの分野別に並べている。メニューで非ASCII文字のショートカットが使えるようになったほか、受信データの長さを確かめずに読み進めて異常終了しうる古いAPIを非推奨にし、サイズを指定できる版へ置き換えた。x86_64では、シグナル（プログラムへの割り込み通知）処理の大半をカーネルの外へ移し、安全性と性能を高めたという。\n\n背景として目立つのが、LLM（文章やコードを生成するAI）の影響である。LLM活用に積極的なHaikuの派生版で直された、あるいは誤って直された問題に開発者が気づき、本家でも修正する例が増えた。ただし本家はLLM生成コードを受け入れず、変更はすべて手書きとしている。バグ報告や掲示板でも、LLMが書いた文章は認めない。\n\n筆者は直近30日で約300件のコミット（変更の記録）を行い、主な理由はLLMが見つけるバグの多さだと説明する。対応はやや遅れ気味だが、バグの数には限りがあり、いずれ落ち着くとみている。さらに、コードは人間の表現にもなりうるとして、AIの関与を厳しく制限するプロジェクトにも居場所は残ると述べている。",
+ "points": [
+  "LLM活用派の派生版で見つかった問題をきっかけに、Haiku本家での修正が増えている。",
+  "本家はLLM生成コードを受け入れず、バグ報告や掲示板でのLLM生成の文章も禁じている。",
+  "メッセージ復元用の古いAPIを非推奨にし、サイズを確認できる新しい版へ移行を進めた。",
+  "x86_64のシグナル処理の多くをカーネル外へ移し、不正なデータでカーネルが落ちる問題に対処した。",
+  "筆者の直近30日のコミットは約300件で、LLM発見のバグへの対応はやや遅れ気味だという。"
+ ],
+ "why_you": "メタ情報に一致した興味トピックはない。LLMが見つけたバグに、AI生成コードを受け入れないオープンソース開発がどう向き合うかを知る事例として読める。",
+ "discussion": "渡されたコメントは1件だけで、賛否の分かれ方や全体の傾向までは分からない。\n\nそのコメントは、記事の最後にある前向きで希望を感じさせる姿勢を高く評価し、書いてくれたことへの感謝を伝えている。取り上げているのは、時代に取り残されることを心配しすぎなくてよいという考えや、コードは人間の表現にもなりうるので、AIの関与を厳しく制限する開発にも居場所があるという主張の部分である。個々の修正内容や、LLMが見つけたバグへの対応方法といった技術面には触れておらず、反対意見も示されていない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\">LLM発のバグを人の手で直す</text><rect x=\"50\" y=\"160\" width=\"310\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"205\" y=\"237\" font-size=\"30\" font-weight=\"bold\">LLM活用派の</text><text x=\"205\" y=\"285\" font-size=\"30\" font-weight=\"bold\">派生版</text><rect x=\"445\" y=\"160\" width=\"310\" height=\"180\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"237\" font-size=\"30\" font-weight=\"bold\">開発者が分析し</text><text x=\"600\" y=\"285\" font-size=\"30\" font-weight=\"bold\">手書きで修正</text><rect x=\"840\" y=\"160\" width=\"310\" height=\"180\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"995\" y=\"260\" font-size=\"32\" font-weight=\"bold\">Haiku本家</text><g stroke=\"#2f6b12\" stroke-width=\"5\" fill=\"none\"><path d=\"M370 250 H430 M416 236 L432 250 L416 264\"/><path d=\"M765 250 H825 M811 236 L827 250 L811 264\"/></g><text x=\"400\" y=\"385\" font-size=\"28\" fill=\"#2f6b12\">問題への気づき</text><path d=\"M205 350 V480 H995 V357\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"12 10\"/><path d=\"M576 456 L624 504 M624 456 L576 504\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"8\"/><text x=\"600\" y=\"555\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">LLM生成コードは受け入れない</text><text x=\"600\" y=\"615\" font-size=\"28\" fill=\"#5d6962\">LLM生成の報告文も禁止</text></g></svg>",
+ "diagram_caption": "派生版で見つかった問題を、本家は手書きのコードで直す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

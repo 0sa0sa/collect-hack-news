@@ -1,0 +1,26 @@
+{
+ "id": "ecf709ace9c5",
+ "url": "https://www.windowslatest.com/2026/12/14/microsoft-says-windows-runs-on-winui-and-shows-off-apples-native-apps-but-its-own-outlook-teams-and-weather-apps-are-still-web-based/",
+ "title": "Microsoft says \"Windows runs on WinUI\" and shows off Apple's apps",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50891433",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-15T01:58:24Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Microsoftの開発者向けチームが、WinUI（Windows専用アプリの画面を作るための公式の枠組み）を宣伝する92秒の動画を公開した。「Windows runs on WinUI」と掲げるが、自社アプリで登場するのはペイント、フォト、メモ帳、新しいWindows検索だけだという。目立つのはApple Music、Apple TV、iCloud for Windowsなど他社製アプリで、筆者はWinUI自体を高く評価しつつ、この構図を偽善的だと批判している。\n\n批判の根拠は、OutlookやTeams、天気、Clipchamp、CopilotがWeb技術で作られている点にある。多くはWebView2（アプリの中にWebページを表示する部品）を使う。筆者側の計測では、新しいOutlookの待機時メモリは490〜636MBで、従来版の117〜148MBを大きく上回った。天気アプリは1.2GB超を使ったとされ、Copilotは一度WinUI版になった後、Edgeを同梱する版に置き換えられたという。\n\n一方で筆者は、1つのコードを複数のOSとWebで使い回せるというWeb方式の利点や、大規模アプリを書き直す難しさも認めている。「ファイル名を指定して実行」や検索、古いダイアログのWinUI化が進んでいることも評価する。それでも、Windowsの開発元であり、AIでネイティブアプリ（OS専用に作られたアプリ）が作りやすくなったと説く企業なら、まず自社の主力アプリで実践すべきだと主張している。全体として筆者の意見が強く出た記事である。",
+ "points": [
+  "MicrosoftのWinUI宣伝動画では、Apple MusicやApple TVなど他社製アプリが主役になっている。",
+  "Outlook、Teams、天気、Clipchamp、Copilotといった自社アプリはWeb技術に頼ったままである。",
+  "筆者側の計測では、新Outlookの待機時メモリは490〜636MBで、従来版の117〜148MBより多い。",
+  "Web方式には、1つのコードを複数の環境で使えて更新も速いという利点があり、筆者もそれは認めている。",
+  "「ファイル名を指定して実行」や検索など、Windows本体の部品ではWinUIへの移行が進んでいる。"
+ ],
+ "why_you": "登録された興味トピックとの一致はありません。ただ、アプリをOS専用に作るかWeb技術で作るかという選択が、メモリ使用量や開発の手間にどう響くかを知る材料になります。",
+ "discussion": "コメントは、WinUIを含むMicrosoftのUI技術への不信感が目立つ。**新しい枠組みが次々に現れては見捨てられてきた**として、採用を勧めない声が複数ある。C#を好むという人からも同じ警告が出ている。WinUI 3については、開発ツールが旧世代に追いついていない、不具合が多い、担当者の入れ替わりが激しいといった具体的な不満も挙がった。\n\n自社アプリがWinUIを使わない理由では見方が分かれる。macOSでも動かす必要があるからではないかという疑問がある一方、経営の軸がクラウドと定額課金に移り、ネイティブアプリへの関心が薄れたためだとする意見もある。ほかに、Appleが本気を出せばWindowsの個人向け市場を奪えるという見方や、ダークモードの流行への不満など、本題から離れた話題も見られた。WinUIを積極的に擁護する声は、渡されたコメントの中にはほぼない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='72' font-size='40' font-weight='bold'>宣伝と自社アプリのずれ</text><rect x='60' y='110' width='510' height='370' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='315' y='165' font-size='32' font-weight='bold' fill='#2f6b12'>WinUIの動画に登場</text><text x='315' y='232' font-size='30'>Apple Music</text><text x='315' y='284' font-size='30'>Apple TV</text><text x='315' y='336' font-size='30'>iCloud</text><text x='315' y='388' font-size='30'>ペイント・フォト</text><text x='315' y='440' font-size='30'>メモ帳・新しい検索</text><rect x='630' y='110' width='510' height='370' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='885' y='165' font-size='32' font-weight='bold' fill='#c4501a'>Web技術のまま</text><text x='885' y='232' font-size='30'>新しいOutlook</text><text x='885' y='284' font-size='30'>Teams</text><text x='885' y='336' font-size='30'>天気</text><text x='885' y='388' font-size='30'>Clipchamp</text><text x='885' y='440' font-size='30'>Copilot</text><text x='600' y='540' font-size='30' font-weight='bold' fill='#5d6962'>Outlookの待機時メモリ</text><text x='315' y='605' font-size='34' fill='#2f6b12'>従来版 117〜148MB</text><text x='885' y='605' font-size='34' fill='#c4501a'>新版 490〜636MB</text></g></svg>",
+ "diagram_caption": "動画に登場したアプリと、Web技術のままの自社アプリの対比",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

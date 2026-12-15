@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">Haiku、AIが見つけたバグと向き合う</text>
+<text x="48" y="152" font-size="30" font-weight="700" fill="#2f6b12">AI発見のバグで修正が増えても、本家は手書きのコードだけで直す</text>
+<text x="48" y="204" font-size="26" fill="#5d6962">Haiku＝BeOSの流れをくむ個人向けのオープンソースOS</text>
+<rect x="48" y="232" width="340" height="196" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<rect x="470" y="232" width="340" height="196" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="892" y="232" width="340" height="196" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="218" y="288" font-size="34" font-weight="700" fill="#c4501a">Haikuの派生版</text>
+<text x="218" y="344" font-size="26">AIを積極的に活用</text>
+<text x="218" y="388" font-size="26">バグが見つかる</text>
+<text x="640" y="288" font-size="34" font-weight="700">本家の開発者</text>
+<text x="640" y="344" font-size="26">派生版での修正や</text>
+<text x="640" y="388" font-size="26">誤修正から気づく</text>
+<text x="1062" y="288" font-size="34" font-weight="700" fill="#2f6b12">Haiku本家</text>
+<text x="1062" y="344" font-size="26">変更はすべて手書き</text>
+<text x="1062" y="388" font-size="26">AI生成コードは不可</text>
+</g>
+<g stroke="#5d6962" stroke-width="5" fill="none">
+<path d="M402 330H440"/>
+<path d="M824 330H862"/>
+</g>
+<path d="M438 316L458 330L438 344Z" fill="#5d6962"/>
+<path d="M860 316L880 330L860 344Z" fill="#5d6962"/>
+<rect x="48" y="464" width="440" height="208" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="268" y="510" font-size="26">筆者の直近30日のコミット</text>
+<text x="268" y="598" font-size="80" font-weight="700" fill="#2f6b12">約300件</text>
+<text x="268" y="648" font-size="26" fill="#5d6962">コミット＝変更の記録</text>
+</g>
+<g fill="#2f6b12">
+<circle cx="540" cy="500" r="8"/>
+<circle cx="540" cy="568" r="8"/>
+<circle cx="540" cy="636" r="8"/>
+</g>
+<g font-size="30">
+<text x="566" y="511">AI製の文章はバグ報告や掲示板でも禁止</text>
+<text x="566" y="579">長さを確認しない古いAPIを非推奨に</text>
+<text x="566" y="647">シグナル処理の大半をOS中核の外へ移動</text>
+</g>
+</g>
+</svg>

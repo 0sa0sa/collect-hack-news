@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">C を丸ごと含む新言語 x2c</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="600">C の資産を生かし動的な値やマクロを足せるが、まだ実験段階</text>
+
+<rect x="48" y="192" width="640" height="288" rx="12" fill="#e3eeda"/>
+<text x="72" y="236" font-size="28" font-weight="700">x2c のコード</text>
+<g fill="#ffffff" stroke="#d8ded9" stroke-width="2">
+<rect x="72" y="254" width="592" height="62" rx="8"/>
+<rect x="72" y="326" width="592" height="62" rx="8"/>
+<rect x="72" y="398" width="592" height="62" rx="8"/>
+</g>
+<g font-size="26">
+<text x="92" y="294"><tspan font-weight="700" fill="#2f6b12">Lisp 風</tspan></text>
+<text x="208" y="294">マクロ（コードを作る仕組み）</text>
+<text x="92" y="366"><tspan font-weight="700" fill="#2f6b12">道具</tspan></text>
+<text x="208" y="366">動的な値、自動の後始末</text>
+<text x="92" y="438"><tspan font-weight="700" fill="#2f6b12">土台</tspan></text>
+<text x="208" y="438">C のコードをそのまま含む</text>
+</g>
+
+<text x="734" y="264" font-size="26" text-anchor="middle" fill="#5d6962">変換</text>
+<g stroke="#2f6b12" stroke-width="5" fill="none">
+<path d="M698 286H760"/>
+<path d="M984 286H1026"/>
+<path d="M880 392V354"/>
+</g>
+<g fill="#2f6b12">
+<path d="M758 274L776 286L758 298Z"/>
+<path d="M1024 274L1042 286L1024 298Z"/>
+<path d="M868 356L880 338L892 356Z"/>
+</g>
+<rect x="784" y="238" width="192" height="96" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="880" y="296" font-size="28" font-weight="700" text-anchor="middle">C のコード</text>
+<rect x="1050" y="238" width="182" height="96" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1141" y="295" font-size="26" text-anchor="middle">コンパイル</text>
+<rect x="784" y="396" width="448" height="84" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1008" y="447" font-size="26" text-anchor="middle">既存の C ライブラリも使える</text>
+
+<rect x="48" y="508" width="360" height="164" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="228" y="592" font-size="68" font-weight="700" text-anchor="middle" fill="#2f6b12">8<tspan font-size="36" dx="10">バイト</tspan></text>
+<text x="228" y="644" font-size="26" text-anchor="middle">どんな型も入る値 Var</text>
+
+<g fill="#2f6b12">
+<circle cx="454" cy="536" r="8"/>
+<circle cx="454" cy="592" r="8"/>
+<circle cx="454" cy="648" r="8" fill="#c4501a"/>
+</g>
+<g font-size="28">
+<text x="480" y="546">auto で変数や関数ごとに後始末を自動化</text>
+<text x="480" y="602">反応は二分：AI 利用と Lisp らしさが争点</text>
+<text x="480" y="658" fill="#c4501a" font-weight="700">実験段階で、リリース間の仕様変更あり</text>
+</g>
+</g>
+</svg>

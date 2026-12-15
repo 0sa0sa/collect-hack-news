@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">OSなしでスマホアプリを動かすPeach</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="600">OS全体でなく、アプリが呼ぶ部品だけを作り直し、軽さと再現度を両立</text>
+
+<text x="228" y="222" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">Android Emulator</text>
+<rect x="48" y="240" width="360" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="228" y="278" font-size="28" fill="#17211b" text-anchor="middle">アプリ</text>
+<path d="M228 300V314M220 310L228 320L236 310" fill="none" stroke="#5d6962" stroke-width="3"/>
+<rect x="48" y="324" width="360" height="174" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="228" y="405" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">OS全体を起動</text>
+<text x="228" y="449" font-size="26" fill="#5d6962" text-anchor="middle">起動を待つ必要がある</text>
+
+<text x="628" y="222" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">Peach</text>
+<rect x="448" y="240" width="360" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="628" y="278" font-size="28" fill="#17211b" text-anchor="middle">アプリ（改変なし）</text>
+<path d="M628 300V314M620 310L628 320L636 310" fill="none" stroke="#5d6962" stroke-width="3"/>
+<rect x="448" y="324" width="360" height="98" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="628" y="366" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">独自に作った部品群</text>
+<text x="628" y="404" font-size="26" fill="#17211b" text-anchor="middle">画面用など130超</text>
+<rect x="448" y="442" width="360" height="56" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="628" y="480" font-size="28" fill="#5d6962" text-anchor="middle">OSの起動は不要</text>
+
+<rect x="848" y="190" width="384" height="482" rx="12" fill="#e3eeda"/>
+<text x="1040" y="246" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">1回タップのUIテスト</text>
+<text x="1040" y="286" font-size="26" fill="#5d6962" text-anchor="middle">画面操作の自動テスト</text>
+<text x="1040" y="374" font-size="54" font-weight="700" fill="#c4501a" text-anchor="middle">11.0秒</text>
+<path d="M1040 398V440M1024 426L1040 444L1056 426" fill="none" stroke="#2f6b12" stroke-width="6"/>
+<text x="1040" y="556" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">1.53<tspan font-size="50">秒</tspan></text>
+<text x="1040" y="634" font-size="26" fill="#5d6962" text-anchor="middle">数値は開発元の計測</text>
+
+<circle cx="60" cy="550" r="8" fill="#2f6b12"/>
+<text x="84" y="560" font-size="30" fill="#17211b">305画面で本物との差は平均0.20%</text>
+<circle cx="60" cy="602" r="8" fill="#2f6b12"/>
+<text x="84" y="612" font-size="30" fill="#17211b">コードの大半はAIが書き、本物と比べ検証</text>
+<circle cx="60" cy="654" r="8" fill="#c4501a"/>
+<text x="84" y="664" font-size="30" fill="#17211b">Android対応は遅れ、一部は動かず</text>
+</svg>
