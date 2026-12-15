@@ -1,0 +1,90 @@
+# RUSTSEC-2026-0675: ecdsa 0.17.0 turns a P-521 prehash of 66+ bytes into the
+# wrong integer (low bits instead of leftmost bits), while RFC 6979 derives the
+# nonce from the right one. before: ecdsa 0.17.0 + p521 0.14.0 (both yanked),
+# after: ecdsa 0.17.1 + p521 0.14.1. Same source (src/main.rs), same throwaway
+# key from a fixed seed, same inputs. Go's crypto/ecdsa is the reference.
+# Safety line: we count repeated r values; nothing derives a private key.
+# `uv run digest term ecdsa-p521-prehash-fix`
+title = "P-521 の署名: ecdsa 0.17.0 と修正版 0.17.1"
+
+[fetch]  # the only phase with network: crates pinned by Cargo.lock into .cache/term/
+cmd = ["cd before && cargo fetch --locked", "cd after && cargo fetch --locked"]
+
+[[side]]
+name = "before"
+title = "ecdsa 0.17.0 + p521 0.14.0（勧告の対象・取り下げ済み）"
+dir = "before"
+show = ["before/Cargo.toml#L12-L14"]
+artifacts = ["before/results/*.json", "before/results/*.hex"]
+
+  [[side.step]]
+  title = "道具と、固定したクレートの版を確かめる"
+  cmd = "cargo --version && go version && grep -A1 -E 'name = \"(ecdsa|p521|rfc6979)\"' Cargo.lock | grep -v -- --"
+  expect = "0.17.0"
+
+  [[side.step]]
+  title = "Rust と Go をコンパイルする"
+  cmd = "cargo build --release --offline --locked && (cd ../gocheck && go build -o bin/gocheck .) && ls ../gocheck/bin target/release/p521lab"
+
+  [[side.step]]
+  title = "健全性チェック（RFC 6979 のテストベクタなど）"
+  cmd = "target/release/p521lab sanity"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "4 つの長さ × 1,000 件に署名し、Go で検証する"
+  cmd = "target/release/p521lab sign results && ../gocheck/bin/gocheck verify results/pub.hex results/sigs.tsv results/go-verify.json"
+
+  [[side.step]]
+  title = "Go が署名したものを、Rust で検証する"
+  cmd = "../gocheck/bin/gocheck sign results/go-sigs.tsv && target/release/p521lab verify results/go-sigs.tsv results/rust-verify.json"
+
+  [[side.step]]
+  title = "違う入力 1,000 組で、署名の r が重なるか数える"
+  cmd = "target/release/p521lab pairs results/pairs.json"
+
+  [[side.step]]
+  title = "署名 1 回の時間を 100 回測る"
+  cmd = "target/release/p521lab bench results/bench.json"
+
+[[side]]
+name = "after"
+title = "ecdsa 0.17.1 + p521 0.14.1（修正版）"
+dir = "after"
+show = ["after/Cargo.toml#L12-L14"]
+artifacts = ["after/results/*.json", "after/results/*.hex"]
+
+  [[side.step]]
+  title = "道具と、固定したクレートの版を確かめる"
+  cmd = "cargo --version && go version && grep -A1 -E 'name = \"(ecdsa|p521|rfc6979)\"' Cargo.lock | grep -v -- --"
+  expect = "0.17.1"
+
+  [[side.step]]
+  title = "Rust と Go をコンパイルする"
+  cmd = "cargo build --release --offline --locked && (cd ../gocheck && go build -o bin/gocheck .) && ls ../gocheck/bin target/release/p521lab"
+
+  [[side.step]]
+  title = "健全性チェック（RFC 6979 のテストベクタなど）"
+  cmd = "target/release/p521lab sanity"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "4 つの長さ × 1,000 件に署名し、Go で検証する"
+  cmd = "target/release/p521lab sign results && ../gocheck/bin/gocheck verify results/pub.hex results/sigs.tsv results/go-verify.json"
+
+  [[side.step]]
+  title = "Go が署名したものを、Rust で検証する"
+  cmd = "../gocheck/bin/gocheck sign results/go-sigs.tsv && target/release/p521lab verify results/go-sigs.tsv results/rust-verify.json"
+
+  [[side.step]]
+  title = "違う入力 1,000 組で、署名の r が重なるか数える"
+  cmd = "target/release/p521lab pairs results/pairs.json"
+
+  [[side.step]]
+  title = "0.17.0 と同じ署名になるか、長さごとに比べる（と全体の健全性チェック）"
+  cmd = "python3 ../compare.py /tmp/ws-before/before/results results results/compare.json"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "署名 1 回の時間を 100 回測る"
+  cmd = "target/release/p521lab bench results/bench.json"

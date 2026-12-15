@@ -1,0 +1,17 @@
+[package]
+name = "p521lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Same source for both sides; only the pinned crate versions differ.
+[[bin]]
+name = "p521lab"
+path = "../src/main.rs"
+
+[dependencies]
+ecdsa = { version = "=0.17.1", default-features = false }
+p521 = { version = "=0.14.1", default-features = false, features = ["ecdsa"] }
+
+[profile.release]
+debug = false

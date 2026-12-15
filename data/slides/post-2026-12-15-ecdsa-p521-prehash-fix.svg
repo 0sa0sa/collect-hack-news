@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">P-521 署名でナンスが使い回される不具合</text>
+<text x="48" y="154" font-size="30" font-weight="600" fill="#2f6b12">Rust の ecdsa 0.17.0 で再現し、0.17.1 で解消を確認</text>
+
+<rect x="48" y="184" width="752" height="324" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="74" y="226" font-size="28" font-weight="700">66バイトの入力の、どこに署名するか</text>
+
+<text x="74" y="274" font-size="26" font-weight="600" fill="#c4501a">0.17.0：右寄りの521ビット（誤り）</text>
+<rect x="74" y="288" width="110" height="48" fill="#d8ded9"/>
+<rect x="184" y="288" width="590" height="48" fill="#c4501a"/>
+<text x="129" y="322" font-size="26" text-anchor="middle">7ビット</text>
+<text x="479" y="322" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">署名に使う</text>
+
+<text x="74" y="378" font-size="26" font-weight="600" fill="#2f6b12">0.17.1：左端の521ビット（規格どおり）</text>
+<rect x="74" y="392" width="590" height="48" fill="#2f6b12"/>
+<rect x="664" y="392" width="110" height="48" fill="#d8ded9"/>
+<text x="369" y="426" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">署名に使う</text>
+<text x="719" y="426" font-size="26" text-anchor="middle">7ビット</text>
+
+<text x="74" y="484" font-size="26" fill="#5d6962">ナンス（使い捨ての数）は両版とも左端から作る</text>
+
+<rect x="824" y="184" width="408" height="324" rx="12" fill="#e3eeda"/>
+<text x="1028" y="226" font-size="28" font-weight="700" text-anchor="middle">危険な使い回しの組</text>
+<text x="1028" y="264" font-size="26" text-anchor="middle" fill="#5d6962">1,000組中</text>
+<text x="954" y="354" font-size="84" font-weight="700" text-anchor="middle" fill="#c4501a">1000</text>
+<path d="M1078 324 H1112" stroke="#17211b" stroke-width="6" fill="none"/>
+<path d="M1108 310 L1130 324 L1108 338 Z" fill="#17211b"/>
+<text x="1180" y="354" font-size="84" font-weight="700" text-anchor="middle" fill="#2f6b12">0</text>
+<text x="954" y="396" font-size="26" text-anchor="middle" fill="#c4501a">0.17.0</text>
+<text x="1178" y="396" font-size="26" text-anchor="middle" fill="#2f6b12">0.17.1</text>
+<text x="1028" y="450" font-size="26" font-weight="600" text-anchor="middle">使い回しは秘密鍵の</text>
+<text x="1028" y="484" font-size="26" font-weight="600" text-anchor="middle">漏えいにつながる</text>
+
+<circle cx="66" cy="548" r="10" fill="#c4501a"/>
+<text x="92" y="558" font-size="30">旧版は66バイト以上でGoの検証に全敗</text>
+<circle cx="66" cy="602" r="10" fill="#2f6b12"/>
+<text x="92" y="612" font-size="30">SHA-512（64バイト）は影響なし</text>
+<circle cx="66" cy="656" r="10" fill="#2f6b12"/>
+<text x="92" y="666" font-size="30" font-weight="700">該当する鍵は更新に加えて交換が必要</text>
+</g>
+</svg>

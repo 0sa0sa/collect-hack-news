@@ -1,0 +1,211 @@
+{
+  "title": "P-521の署名で同じナンスが出る問題を、ecdsaの修正前と修正後で確かめる",
+  "scenes": [
+    {
+      "id": "before-versions",
+      "kind": "demo",
+      "heading": "修正前の版を確認",
+      "lines": [
+        "まずは問題のある版、ecdsa 0.17.0なのだ。",
+        "固定ファイルを検索して、使う版を確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-build-sanity",
+      "kind": "demo",
+      "heading": "ビルドと健全性チェック",
+      "lines": [
+        "次はcargo buildで、Rustを機械語にするのだ。",
+        "検証の相手役になるGoのプログラムも作るのだ。",
+        "Goの標準ライブラリを、規格どおりのお手本にするのだ。",
+        "健全性チェックは全部PASS。ここでは異常が見えないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-rust-to-go",
+      "kind": "demo",
+      "heading": "Rustの署名をGoで検証",
+      "lines": [
+        "4つの長さで千件ずつ署名し、Goで検証するのだ。",
+        "上の表は自分での検証で、全部成功しているのだ。",
+        "下の表、Go acceptedの列を見てほしいのだ。",
+        "64バイトは全部通るのに、66バイト以上は0件なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-go-to-rust",
+      "kind": "demo",
+      "heading": "Goの署名をRustで検証",
+      "lines": [
+        "今度は逆向きに、Goの署名をRustで検証するのだ。",
+        "こちらも66バイト以上は、千件中0件なのだ。",
+        "自分同士のテストだけでは気づけない誤りなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-pairs",
+      "kind": "demo",
+      "heading": "違う入力で同じrが出る",
+      "lines": [
+        "違う入力の組に署名し、rとsを比べるのだ。",
+        "最初の行は、千組すべてでrが同じ、sが違うのだ。",
+        "使い捨てのはずの数、ナンスの使い回しなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bench",
+      "kind": "demo",
+      "heading": "修正前の署名の速さ",
+      "lines": [
+        "署名1回の時間を、100回ずつ測るのだ。",
+        "中央値は、どちらの長さも約400マイクロ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-versions",
+      "kind": "demo",
+      "heading": "修正版に切り替え",
+      "lines": [
+        "ここからは修正版、ecdsa 0.17.1なのだ。",
+        "p521も0.14.1に上がり、ソースコードは同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build-sanity",
+      "kind": "demo",
+      "heading": "修正版のビルドと確認",
+      "lines": [
+        "さっきと同じコマンドでコンパイルするのだ。",
+        "修正版は、入力の左端521ビットを正しく取り出すのだ。",
+        "鍵も入力も同じなので、版の違いだけを比べられるのだ。",
+        "健全性チェックは、こちらも全部PASSなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-rust-to-go",
+      "kind": "demo",
+      "heading": "Goの検証に全部通る",
+      "lines": [
+        "同じ4千件の入力に署名して、Goに渡すのだ。",
+        "もう一度、下の表のGo acceptedを見るのだ。",
+        "今度は4つの長さすべてで、千件中千件が通ったのだ。",
+        "さっき0件だった66バイト以上も、直っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-go-to-rust",
+      "kind": "demo",
+      "heading": "逆向きも全部通る",
+      "lines": [
+        "逆向きに、Goの署名もRustで検証するのだ。",
+        "こちらも全部の長さで100%なのだ。",
+        "署名だけでなく、検証の側も直ったと分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pairs",
+      "kind": "demo",
+      "heading": "危ない組は0になった",
+      "lines": [
+        "最初の行で、rが同じでsが違う組は0になったのだ。",
+        "千組とも署名が丸ごと同じで、規格どおりなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "版の間で署名を比べる",
+      "lines": [
+        "64バイトの署名は、修正前と全部同じなのだ。",
+        "66バイト以上は、全部変わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "速さとまとめ",
+      "lines": [
+        "速さは約400マイクロ秒で、差は見えないのだ。",
+        "長い入力で署名していたら、更新と鍵の交換が必要なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

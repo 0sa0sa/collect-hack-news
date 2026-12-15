@@ -1,0 +1,256 @@
+{
+  "title": "P-521の署名で同じナンスが出る問題を確かめた",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "P-521署名の不具合を検証",
+      "lines": [
+        "Rustの署名ライブラリで見つかった不具合を試すのだ。",
+        "直す前と直した後の版で、同じ入力に署名して比べたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "signature-basics",
+      "kind": "diagram",
+      "heading": "電子署名とは",
+      "lines": [
+        "電子署名は、データが本物だと確かめる仕組みなのだ。",
+        "秘密鍵で署名して、対になる公開鍵で検証するのだ。",
+        "ECDSAの署名は、rとsという2つの整数の組なのだ。",
+        "データはハッシュという短い値にしてから署名するのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>電子署名のしくみ</text><rect x='60' y='170' width='320' height='220' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='220' y='245' font-size='32' font-weight='bold' text-anchor='middle'>署名する側</text><text x='220' y='310' font-size='30' text-anchor='middle' fill='#2563eb'>秘密鍵を使う</text><text x='220' y='355' font-size='26' text-anchor='middle' fill='#64748b'>持ち主だけの鍵</text><line x1='395' y1='280' x2='455' y2='280' stroke='#0f172a' stroke-width='5'/><polygon points='455,266 480,280 455,294' fill='#0f172a'/><rect x='495' y='190' width='290' height='180' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='640' y='260' font-size='32' font-weight='bold' text-anchor='middle'>署名</text><text x='640' y='320' font-size='30' text-anchor='middle'>整数 r と s の組</text><line x1='800' y1='280' x2='860' y2='280' stroke='#0f172a' stroke-width='5'/><polygon points='860,266 885,280 860,294' fill='#0f172a'/><rect x='900' y='170' width='320' height='220' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1060' y='245' font-size='32' font-weight='bold' text-anchor='middle'>確かめる側</text><text x='1060' y='310' font-size='30' text-anchor='middle' fill='#2563eb'>公開鍵を使う</text><text x='1060' y='355' font-size='26' text-anchor='middle' fill='#64748b'>誰でも持てる鍵</text><text x='60' y='485' font-size='28' fill='#64748b'>署名する前の準備</text><rect x='60' y='515' width='260' height='100' rx='10' fill='#f1f5f9'/><text x='190' y='575' font-size='30' text-anchor='middle'>元のデータ</text><line x1='335' y1='565' x2='415' y2='565' stroke='#64748b' stroke-width='4'/><polygon points='415,553 438,565 415,577' fill='#64748b'/><rect x='455' y='515' width='310' height='100' rx='10' fill='#f1f5f9'/><text x='610' y='575' font-size='30' text-anchor='middle'>ハッシュで短くする</text><line x1='780' y1='565' x2='860' y2='565' stroke='#64748b' stroke-width='4'/><polygon points='860,553 883,565 860,577' fill='#64748b'/><rect x='900' y='515' width='320' height='100' rx='10' fill='#f1f5f9'/><text x='1060' y='575' font-size='30' text-anchor='middle'>その値に署名する</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "秘密鍵で署名し、公開鍵で確かめる。署名は r と s の組",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "p521-extra-bits",
+      "kind": "diagram",
+      "heading": "521ビットの余り",
+      "lines": [
+        "P-521は、521ビットの整数を使う方式なのだ。",
+        "66バイトの入れ物に入れると、7ビット余るのだ。",
+        "長いハッシュは、左端の521ビットを使う決まりなのだ。",
+        "この余りの扱いが、今回の問題の原因なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>P-521 は 8 の倍数ではない</text><text x='60' y='190' font-size='30'>入れ物: 66 バイト = 528 ビット</text><rect x='60' y='220' width='1160' height='120' fill='#ffffff' stroke='#0f172a' stroke-width='3'/><rect x='62' y='222' width='996' height='116' fill='#2563eb'/><rect x='1058' y='222' width='160' height='116' fill='#fecaca'/><text x='560' y='293' font-size='36' font-weight='bold' text-anchor='middle' fill='#ffffff'>使う整数は 521 ビット</text><text x='1138' y='292' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>余り 7</text><text x='1220' y='385' font-size='26' text-anchor='end' fill='#64748b'>余りの幅は大きめに描いている</text><line x1='60' y1='430' x2='1220' y2='430' stroke='#cbd5e1' stroke-width='2'/><text x='60' y='495' font-size='30' font-weight='bold'>規格の決まり</text><text x='60' y='550' font-size='32'>長いハッシュは<tspan fill='#2563eb' font-weight='bold'>左端から 521 ビット</tspan>を使う</text><text x='60' y='630' font-size='28' fill='#64748b'>SHA-512 は 64 バイトなので、切り取りは不要</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "521 ビットを 66 バイトに入れると 7 ビット余る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "nonce-rule",
+      "kind": "diagram",
+      "heading": "ナンスは使い捨て",
+      "lines": [
+        "署名のたびに、ナンスという秘密の数を使うのだ。",
+        "ナンスが同じなら、署名のrも同じになるのだ。",
+        "違うデータで使い回すと、秘密鍵が漏れる危険があるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>ナンス k は使い回し禁止</text><text x='60' y='145' font-size='28' fill='#64748b'>k は署名ごとの秘密の数。r は k から決まる</text><rect x='60' y='190' width='560' height='450' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='340' y='250' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>正しい使い方</text><text x='100' y='330' font-size='30'>データ A</text><text x='270' y='330' font-size='30'>→ k1</text><text x='400' y='330' font-size='30'>→ r は 1 番</text><text x='100' y='410' font-size='30'>データ B</text><text x='270' y='410' font-size='30'>→ k2</text><text x='400' y='410' font-size='30'>→ r は 2 番</text><line x1='100' y1='470' x2='580' y2='470' stroke='#93c5fd' stroke-width='2'/><text x='340' y='550' font-size='32' font-weight='bold' text-anchor='middle'>r も別々になる</text><rect x='660' y='190' width='560' height='450' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='940' y='250' font-size='32' font-weight='bold' text-anchor='middle' fill='#dc2626'>使い回し</text><text x='700' y='330' font-size='30'>データ A</text><text x='870' y='330' font-size='30'>→ k1</text><text x='1000' y='330' font-size='30'>→ r は 1 番</text><text x='700' y='410' font-size='30'>データ B</text><text x='870' y='410' font-size='30'>→ k1</text><text x='1000' y='410' font-size='30'>→ r は 1 番</text><line x1='700' y1='470' x2='1180' y2='470' stroke='#fca5a5' stroke-width='2'/><text x='940' y='535' font-size='32' font-weight='bold' text-anchor='middle'>r が同じで s が違う</text><text x='940' y='595' font-size='30' text-anchor='middle' fill='#dc2626'>秘密鍵が漏れる危険</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "wrong-bits",
+      "kind": "diagram",
+      "heading": "取る場所がずれていた",
+      "lines": [
+        "問題の版は、ナンス作りでは左端を使っていたのだ。",
+        "でも署名する整数は、下位のビットで作っていたのだ。",
+        "最後の7ビットだけ違うと、ナンスは同じで整数が変わるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>0.17.0 は場所がちぐはぐ</text><text x='60' y='140' font-size='26' fill='#64748b'>66 バイトのうち、色の付いた部分を使う</text><text x='60' y='215' font-size='30' font-weight='bold'>規格の決まり</text><rect x='60' y='235' width='1160' height='80' fill='#e2e8f0'/><rect x='60' y='235' width='1020' height='80' fill='#2563eb'/><text x='570' y='286' font-size='30' text-anchor='middle' fill='#ffffff'>左端の 521 ビット</text><text x='1150' y='285' font-size='26' text-anchor='middle' fill='#64748b'>捨てる 7</text><text x='60' y='375' font-size='30' font-weight='bold'>0.17.0 のナンス作り</text><rect x='60' y='395' width='1160' height='80' fill='#e2e8f0'/><rect x='60' y='395' width='1020' height='80' fill='#2563eb'/><text x='570' y='446' font-size='30' text-anchor='middle' fill='#ffffff'>左端の 521 ビット（規格どおり）</text><text x='1150' y='445' font-size='26' text-anchor='middle' fill='#64748b'>捨てる 7</text><text x='60' y='535' font-size='30' font-weight='bold' fill='#dc2626'>0.17.0 の署名する整数</text><rect x='60' y='555' width='1160' height='80' fill='#e2e8f0'/><rect x='200' y='555' width='1020' height='80' fill='#dc2626'/><text x='710' y='606' font-size='30' text-anchor='middle' fill='#ffffff'>下位の 521 ビット（規格と違う）</text><text x='130' y='605' font-size='26' text-anchor='middle' fill='#64748b'>捨てる 7</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "0.17.0 はナンスと署名する整数で、使うビットの場所が違う",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "experiment-plan",
+      "kind": "diagram",
+      "heading": "試した手順",
+      "lines": [
+        "鍵も入力もソースも同じで、版だけを変えたのだ。",
+        "規格どおりの相手役は、Goの標準ライブラリなのだ。",
+        "鍵は使い捨てで、隔離したコンテナの中だけで動かすのだ。",
+        "秘密鍵を求める計算は、あえてしていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>変えたのはライブラリの版だけ</text><rect x='60' y='270' width='290' height='200' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='205' y='335' font-size='30' font-weight='bold' text-anchor='middle'>両側で同じ</text><text x='205' y='385' font-size='28' text-anchor='middle'>使い捨ての鍵</text><text x='205' y='430' font-size='28' text-anchor='middle'>入力とソース</text><path d='M350 340 L420 240' stroke='#0f172a' stroke-width='4' fill='none'/><polygon points='410,234 432,222 428,247' fill='#0f172a'/><path d='M350 400 L420 500' stroke='#0f172a' stroke-width='4' fill='none'/><polygon points='410,506 432,518 428,493' fill='#0f172a'/><rect x='445' y='160' width='300' height='140' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='595' y='220' font-size='34' font-weight='bold' text-anchor='middle' fill='#dc2626'>0.17.0</text><text x='595' y='268' font-size='28' text-anchor='middle'>問題のある版</text><rect x='445' y='440' width='300' height='140' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='595' y='500' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>0.17.1</text><text x='595' y='548' font-size='28' text-anchor='middle'>直った版</text><path d='M745 230 L800 310' stroke='#0f172a' stroke-width='4' fill='none'/><polygon points='790,315 812,328 809,302' fill='#0f172a'/><path d='M745 510 L800 430' stroke='#0f172a' stroke-width='4' fill='none'/><polygon points='790,425 812,412 809,438' fill='#0f172a'/><rect x='830' y='160' width='390' height='420' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='1025' y='220' font-size='32' font-weight='bold' text-anchor='middle'>調べること</text><text x='865' y='295' font-size='28'>1. Go と検証し合う</text><text x='865' y='370' font-size='28'>2. r と s の重なり</text><text x='865' y='445' font-size='28'>3. 版の間の違い</text><text x='865' y='520' font-size='28'>4. 署名の時間</text><text x='60' y='660' font-size='28' fill='#64748b'>隔離したコンテナの中だけ。鍵を求める計算はしない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じ鍵と入力で、版だけを変えて 4 つの点を比べる",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-before-interop",
+      "kind": "demo",
+      "heading": "修正前: Goと通じるか",
+      "lines": [
+        "まず問題の版で、長さごとに1000件ずつ署名するのだ。",
+        "自分で検証すると、全部の長さで1000件とも通るのだ。",
+        "でもGoで検証すると、66バイト以上は0件なのだ。",
+        "逆にGoの署名をRustで検証しても、同じ結果なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "interop-result",
+      "kind": "diagram",
+      "heading": "自分のテストでは見えない",
+      "lines": [
+        "署名と検証が同じ間違いをすると、自分同士では通るのだ。",
+        "別の実装と突き合わせて、初めて見える誤りなのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>検証に通った数（各 1,000 件）</text><text x='500' y='185' font-size='30' font-weight='bold' text-anchor='middle'>64 B</text><text x='710' y='185' font-size='30' font-weight='bold' text-anchor='middle'>66 B</text><text x='920' y='185' font-size='30' font-weight='bold' text-anchor='middle'>72 B</text><text x='1130' y='185' font-size='30' font-weight='bold' text-anchor='middle'>128 B</text><text x='60' y='260' font-size='30' font-weight='bold'>0.17.0</text><text x='60' y='300' font-size='28' fill='#64748b'>自分同士で検証</text><text x='60' y='390' font-size='30' font-weight='bold' fill='#dc2626'>0.17.0</text><text x='60' y='430' font-size='28' fill='#64748b'>Go と検証し合う</text><text x='60' y='520' font-size='30' font-weight='bold' fill='#2563eb'>0.17.1</text><text x='60' y='560' font-size='28' fill='#64748b'>Go と検証し合う</text><g fill='#dbeafe'><rect x='405' y='220' width='190' height='100' rx='8'/><rect x='615' y='220' width='190' height='100' rx='8'/><rect x='825' y='220' width='190' height='100' rx='8'/><rect x='1035' y='220' width='190' height='100' rx='8'/><rect x='405' y='350' width='190' height='100' rx='8'/><rect x='405' y='480' width='190' height='100' rx='8'/><rect x='615' y='480' width='190' height='100' rx='8'/><rect x='825' y='480' width='190' height='100' rx='8'/><rect x='1035' y='480' width='190' height='100' rx='8'/></g><g fill='#fecaca'><rect x='615' y='350' width='190' height='100' rx='8'/><rect x='825' y='350' width='190' height='100' rx='8'/><rect x='1035' y='350' width='190' height='100' rx='8'/></g><g font-size='36' font-weight='bold' text-anchor='middle'><text x='500' y='283'>1000</text><text x='710' y='283'>1000</text><text x='920' y='283'>1000</text><text x='1130' y='283'>1000</text><text x='500' y='413'>1000</text><text x='710' y='413' fill='#dc2626'>0</text><text x='920' y='413' fill='#dc2626'>0</text><text x='1130' y='413' fill='#dc2626'>0</text><text x='500' y='543'>1000</text><text x='710' y='543'>1000</text><text x='920' y='543'>1000</text><text x='1130' y='543'>1000</text></g><text x='60' y='660' font-size='28' fill='#64748b'>Go との結果は、どちら向きでも同じ数だった</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "自分同士では全部通り、Go と突き合わせて初めて差が出る",
+        "after_heading": "規格どおりの実装と通じるか（Rust → Go、Go → Rust）"
+      }
+    },
+    {
+      "id": "demo-before-pairs",
+      "kind": "demo",
+      "heading": "修正前: rの重なり",
+      "lines": [
+        "次は、違う入力1000組でrとsを比べるのだ。",
+        "一番上の行は、最後の7ビットだけ違う組なのだ。",
+        "1000組すべてで、rが同じなのにsが違ったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "the-fix",
+      "kind": "diagram",
+      "heading": "修正版で変えたこと",
+      "lines": [
+        "修正版は、66バイトを取って7ビット右にずらすのだ。",
+        "これで規格どおり、左端の521ビットが残るのだ。",
+        "検証する側も、同じ関数を使うようになったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>0.17.1 の整数の作り方</text><circle cx='90' cy='205' r='30' fill='#0f172a'/><text x='90' y='216' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>1</text><text x='140' y='216' font-size='30'>先頭の 66 バイトを取る</text><rect x='560' y='165' width='560' height='80' fill='#bfdbfe'/><rect x='1120' y='165' width='100' height='80' fill='#fecaca'/><text x='840' y='216' font-size='28' text-anchor='middle'>左端の 521 ビット</text><text x='1170' y='216' font-size='28' text-anchor='middle' fill='#dc2626'>7</text><line x1='890' y1='262' x2='890' y2='305' stroke='#64748b' stroke-width='4'/><polygon points='876,305 890,328 904,305' fill='#64748b'/><circle cx='90' cy='385' r='30' fill='#0f172a'/><text x='90' y='396' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>2</text><text x='140' y='396' font-size='30'>右に 7 ビットずらす</text><rect x='560' y='345' width='100' height='80' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><rect x='660' y='345' width='560' height='80' fill='#bfdbfe'/><text x='610' y='396' font-size='28' text-anchor='middle' fill='#64748b'>0</text><text x='940' y='396' font-size='28' text-anchor='middle'>左端の 521 ビット</text><line x1='890' y1='442' x2='890' y2='485' stroke='#64748b' stroke-width='4'/><polygon points='876,485 890,508 904,485' fill='#64748b'/><circle cx='90' cy='565' r='30' fill='#2563eb'/><text x='90' y='576' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>3</text><text x='140' y='576' font-size='30'>規格どおりの整数</text><rect x='660' y='525' width='560' height='80' fill='#2563eb'/><text x='940' y='576' font-size='28' font-weight='bold' text-anchor='middle' fill='#ffffff'>これに署名する</text><text x='60' y='670' font-size='28' fill='#64748b'>検証と公開鍵の復元にも、同じ関数を使う</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "0.17.1 は 7 ビット右にずらし、左端の 521 ビットを残す",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "demo-after-interop",
+      "kind": "demo",
+      "heading": "修正後: Goと通じるか",
+      "lines": [
+        "修正版でも、まったく同じ入力に署名するのだ。",
+        "今度はGoが、全部の長さで1000件とも受け入れたのだ。",
+        "Goの署名をRustで検証する向きも、全部通ったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-pairs",
+      "kind": "demo",
+      "heading": "修正後: rの重なり",
+      "lines": [
+        "さっきと同じ1000組を、もう一度数えるのだ。",
+        "rが同じでsが違う組は、0になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "pairs-meaning",
+      "kind": "diagram",
+      "heading": "rの一致が示すこと",
+      "lines": [
+        "修正版では、1000組とも署名がまるごと同じなのだ。",
+        "規格では同じ整数を表すから、これが正しい動きなのだ。",
+        "危ないのは、rが同じなのにsが違うときなのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>最後の 7 ビットだけ違う 1,000 組</text><text x='60' y='190' font-size='32' font-weight='bold' fill='#dc2626'>0.17.0</text><rect x='220' y='145' width='1000' height='76' fill='#dc2626'/><text x='720' y='194' font-size='32' font-weight='bold' text-anchor='middle' fill='#ffffff'>r が同じで s が違う: 1000</text><text x='220' y='275' font-size='28'>同じナンスで、違う整数に署名した</text><text x='60' y='375' font-size='32' font-weight='bold' fill='#2563eb'>0.17.1</text><rect x='220' y='330' width='1000' height='76' fill='#2563eb'/><text x='720' y='379' font-size='32' font-weight='bold' text-anchor='middle' fill='#ffffff'>署名がまるごと同じ: 1000</text><text x='220' y='460' font-size='28'>同じ整数に署名したので、正しい動き</text><line x1='60' y1='510' x2='1220' y2='510' stroke='#cbd5e1' stroke-width='2'/><text x='60' y='570' font-size='28' font-weight='bold'>対照の組は、両方の版で同じ内訳</text><text x='60' y='620' font-size='28' fill='#64748b'>67 バイト目以降だけ違う: 署名が同じ 1000</text><text x='60' y='665' font-size='28' fill='#64748b'>無関係な乱数どうし: r が違う 1000</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "危ないのは r の一致だけでなく、s が違うこと",
+        "after_heading": "違う入力で、同じ r が出るか"
+      }
+    },
+    {
+      "id": "compat-and-speed",
+      "kind": "diagram",
+      "heading": "更新の影響は?",
+      "lines": [
+        "64バイトの署名は、1000件とも前の版と同じなのだ。",
+        "66バイト以上の署名は、すべて変わったのだ。",
+        "署名の速さには、差が見えなかったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>更新すると何が変わるか</text><text x='60' y='165' font-size='30' font-weight='bold'>版の間で同じ署名になった数</text><rect x='60' y='195' width='560' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='90' y='272' font-size='30'>64 バイト</text><text x='590' y='274' font-size='40' font-weight='bold' text-anchor='end' fill='#2563eb'>1000/1000</text><rect x='660' y='195' width='560' height='130' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><text x='690' y='272' font-size='30'>66・72・128</text><text x='1190' y='274' font-size='40' font-weight='bold' text-anchor='end'>0/1000</text><text x='60' y='410' font-size='30' font-weight='bold'>署名 1 回の時間（64 バイト、中央値）</text><text x='60' y='483' font-size='30'>0.17.0</text><rect x='200' y='445' width='805' height='56' fill='#94a3b8'/><text x='1025' y='484' font-size='28'>402.5 µs</text><text x='60' y='563' font-size='30'>0.17.1</text><rect x='200' y='525' width='790' height='56' fill='#2563eb'/><text x='1025' y='564' font-size='28'>395.0 µs</text><text x='60' y='655' font-size='28' fill='#64748b'>100 回の広がりは大きく重なり、差は見えない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "64 バイトの署名は版が変わっても同じで、速さにも差は見えない",
+        "after_heading": "0.17.0 と 0.17.1 で、署名は同じか"
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "数字が示さないこと",
+      "lines": [
+        "確かめたのは、症状が出る件数までなのだ。",
+        "秘密鍵が漏れるという点は、勧告の説明に頼っているのだ。",
+        "65バイトの入力や、Go以外の実装は試していないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>分かったこと・試していないこと</text><rect x='60' y='150' width='1160' height='190' fill='#eff6ff'/><rect x='60' y='150' width='12' height='190' fill='#2563eb'/><text x='105' y='205' font-size='30' font-weight='bold' fill='#2563eb'>分かったこと</text><text x='105' y='260' font-size='30'>勧告どおりの 2 つの症状が出た</text><text x='105' y='310' font-size='30'>修正版ではどちらも消えた</text><rect x='60' y='380' width='1160' height='270' fill='#ffffff'/><rect x='60' y='380' width='12' height='270' fill='#64748b'/><text x='105' y='435' font-size='30' font-weight='bold' fill='#64748b'>試していないこと</text><text x='105' y='495' font-size='30'>秘密鍵が実際に求められるか</text><text x='105' y='550' font-size='30'>65 バイトの入力</text><text x='105' y='605' font-size='30'>乱数ナンスの署名</text><text x='680' y='550' font-size='30'>Go 以外の実装との比較</text><text x='680' y='605' font-size='30'>公開鍵の復元</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "確かめたのは症状の件数まで。鍵の漏えいは勧告に頼っている",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "SHA-512で使っているだけなら、この問題の影響はないのだ。",
+        "長い値に署名していたなら、更新と鍵の交換が必要なのだ。",
+        "別の実装とも突き合わせるのが、今回の学びなのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>P-521 を使っている人は</text><rect x='390' y='140' width='500' height='90' rx='45' fill='#0f172a'/><text x='640' y='196' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>署名に渡す値の長さは?</text><path d='M500 230 L340 305' stroke='#64748b' stroke-width='4' fill='none'/><polygon points='346,289 320,314 356,313' fill='#64748b'/><path d='M780 230 L940 305' stroke='#64748b' stroke-width='4' fill='none'/><polygon points='934,289 960,314 924,313' fill='#64748b'/><rect x='60' y='330' width='560' height='210' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='340' y='390' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>64 バイト（SHA-512）</text><text x='340' y='450' font-size='30' text-anchor='middle'>この問題の影響なし</text><text x='340' y='500' font-size='30' text-anchor='middle'>更新しても署名は同じ</text><rect x='660' y='330' width='560' height='210' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='940' y='390' font-size='32' font-weight='bold' text-anchor='middle' fill='#dc2626'>66 バイト以上</text><text x='940' y='450' font-size='30' text-anchor='middle'>0.17.1 に更新する</text><text x='940' y='500' font-size='30' text-anchor='middle'>勧告どおり鍵も交換する</text><text x='640' y='630' font-size='30' font-weight='bold' text-anchor='middle'>学び: 別の実装とも突き合わせてテストする</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "渡す値の長さで変わる対応。66 バイト以上は鍵の交換も必要",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
