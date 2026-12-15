@@ -1,0 +1,237 @@
+{
+  "title": "JSON の読み込みに 78 秒？ 2 つの原因を C で再現",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "78 秒が 0.07 秒になる",
+      "lines": [
+        "ゲームの読み込みが遅かった原因を、再現するのだ",
+        "小さな C のプログラムで、直す前後を測ったのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "c-and-json",
+      "kind": "diagram",
+      "heading": "C と JSON の前提",
+      "lines": [
+        "C は、実行の前に機械語へ変換する言語なのだ",
+        "JSON は、データを文字で表す形式なのだ",
+        "それを先頭から区切って読む処理がパーサなのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='a1' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>C のプログラムが JSON を読む</text><g text-anchor='middle'><rect x='80' y='150' width='300' height='130' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='230' y='208' font-size='30' font-weight='700'>ソースコード</text><text x='230' y='250' font-size='26' fill='#64748b'>人が書く</text><rect x='490' y='150' width='300' height='130' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='640' y='208' font-size='30' font-weight='700'>gcc</text><text x='640' y='250' font-size='26' fill='#64748b'>機械語に変換</text><rect x='900' y='150' width='300' height='130' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='1050' y='208' font-size='30' font-weight='700'>バイナリ</text><text x='1050' y='250' font-size='26' fill='#2563eb'>これを実行する</text></g><g stroke='#64748b' stroke-width='4' fill='none'><path d='M388 215 H480' marker-end='url(#a1)'/><path d='M798 215 H890' marker-end='url(#a1)'/><path d='M1050 288 V395' marker-end='url(#a1)'/></g><text x='1030' y='350' font-size='28' text-anchor='end'>先頭から区切って読む</text><g text-anchor='middle' font-size='38'><rect x='100' y='410' width='90' height='100' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='145' y='473'>{</text><rect x='200' y='410' width='330' height='100' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='365' y='473'>&quot;price&quot;</text><rect x='540' y='410' width='90' height='100' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='585' y='473'>:</text><rect x='640' y='410' width='330' height='100' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='805' y='473'>45000</text><rect x='980' y='410' width='90' height='100' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1025' y='473'>}</text></g><g text-anchor='middle' font-size='30' fill='#2563eb'><text x='365' y='560'>文字列</text><text x='805' y='560'>数</text></g><text x='100' y='640' font-size='30'>この区切る処理が「パーサ」</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "C はビルドしてから実行し、パーサが JSON を先頭から区切って読む",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "strlen-sscanf",
+      "kind": "diagram",
+      "heading": "文字列の長さの数え方",
+      "lines": [
+        "C の文字列は、終わりに目印があるだけなのだ",
+        "長さを知るには、終わりまで数えるしかないのだ",
+        "sscanf は、文字列から値を読み取る関数なのだ",
+        "先頭の数文字が欲しいだけでも、長さを数えうるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><defs><marker id='b1' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#2563eb'/></marker><marker id='b2' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#dc2626'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>C の文字列は自分の長さを知らない</text><rect x='80' y='280' width='200' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><rect x='280' y='280' width='800' height='110' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><rect x='1080' y='280' width='120' height='110' fill='#fee2e2' stroke='#dc2626' stroke-width='3'/><g text-anchor='middle'><text x='180' y='349' font-size='38'>45000</text><text x='680' y='347' font-size='32' fill='#475569'>残りの文字がずっと続く</text><text x='1140' y='350' font-size='40' font-weight='700' fill='#dc2626'>0</text><text x='1140' y='255' font-size='28' fill='#dc2626'>終端</text></g><path d='M80 235 H275' stroke='#2563eb' stroke-width='6' marker-end='url(#b1)'/><text x='80' y='205' font-size='30' fill='#2563eb'>読みたいのはここだけ</text><path d='M80 450 H1195' stroke='#dc2626' stroke-width='6' marker-end='url(#b2)'/><text x='80' y='510' font-size='30' fill='#dc2626'>長さを知るには終端まで数える</text><text x='80' y='620' font-size='30'>10 MB の文字列なら 10 MB 分を読む</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "先頭の数だけ欲しくても、長さを知るには終端まで数える",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "quadratic-and-hash",
+      "kind": "diagram",
+      "heading": "2 乗の処理とハッシュ表",
+      "lines": [
+        "件数が 2 倍で手間が 4 倍になるのが、2 乗の処理なのだ",
+        "小さなデータでは気づきにくいのが怖いのだ",
+        "ハッシュ表なら、番号の引き出しだけ見ればよいのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>2 乗の処理とハッシュ表</text><line x1='660' y1='140' x2='660' y2='650' stroke='#cbd5e1' stroke-width='3'/><text x='80' y='170' font-size='32' font-weight='700' fill='#dc2626'>2 乗の処理</text><rect x='100' y='390' width='120' height='120' fill='#fee2e2' stroke='#dc2626' stroke-width='3'/><g fill='#fee2e2' stroke='#dc2626' stroke-width='3'><rect x='330' y='270' width='120' height='120'/><rect x='450' y='270' width='120' height='120'/><rect x='330' y='390' width='120' height='120'/><rect x='450' y='390' width='120' height='120'/></g><g text-anchor='middle' font-size='30'><text x='160' y='560'>件数 1 倍</text><text x='160' y='605' fill='#dc2626'>手間 1 倍</text><text x='450' y='560'>件数 2 倍</text><text x='450' y='605' fill='#dc2626' font-weight='700'>手間 4 倍</text></g><text x='710' y='170' font-size='32' font-weight='700' fill='#2563eb'>ハッシュ表</text><g fill='#f1f5f9' stroke='#64748b' stroke-width='2'><rect x='960' y='230' width='220' height='60'/><rect x='960' y='300' width='220' height='60'/><rect x='960' y='440' width='220' height='60'/><rect x='960' y='510' width='220' height='60'/></g><rect x='960' y='370' width='220' height='60' fill='#dbeafe' stroke='#2563eb' stroke-width='4'/><g text-anchor='middle' font-size='28'><text x='1070' y='270'>引き出し 1</text><text x='1070' y='340'>引き出し 2</text><text x='1070' y='410' fill='#2563eb' font-weight='700'>引き出し 3</text><text x='1070' y='480'>引き出し 4</text><text x='1070' y='550'>引き出し 5</text></g><rect x='710' y='365' width='140' height='70' rx='10' fill='#ffffff' stroke='#0f172a' stroke-width='3'/><text x='780' y='411' font-size='30' text-anchor='middle'>商品</text><path d='M855 400 H935' stroke='#2563eb' stroke-width='6'/><path d='M932 388 L954 400 L932 412 z' fill='#2563eb'/><text x='710' y='630' font-size='30'>番号の場所だけ見ればよい</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "two-causes",
+      "kind": "diagram",
+      "heading": "遅さの原因は 2 つ",
+      "lines": [
+        "元の記事では、読み込みに約 6 分かかっていたのだ",
+        "1 つめは、値を読むたびに残り全部を渡すことなのだ",
+        "2 つめは、商品を登録済みの全件と比べることなのだ",
+        "どちらも、件数の 2 乗で手間が増えるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>Before で起きていること</text><rect x='60' y='130' width='560' height='520' rx='14' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><rect x='660' y='130' width='560' height='520' rx='14' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='95' y='190' font-size='32' font-weight='700'>原因 1：値の読み取り</text><g fill='#f87171'><rect x='95' y='230' width='490' height='28'/><rect x='145' y='274' width='440' height='28'/><rect x='195' y='318' width='390' height='28'/><rect x='245' y='362' width='340' height='28'/><rect x='295' y='406' width='290' height='28'/><rect x='345' y='450' width='240' height='28'/></g><text x='95' y='545' font-size='28'>毎回、残り全部の長さを数える</text><text x='95' y='605' font-size='36' font-weight='700' fill='#dc2626'>合計 約 4.8 TB</text><text x='695' y='190' font-size='32' font-weight='700'>原因 2：重複チェック</text><g fill='#f87171'><rect x='695' y='230' width='50' height='28'/><rect x='695' y='274' width='50' height='28'/><rect x='755' y='274' width='50' height='28'/><rect x='695' y='318' width='50' height='28'/><rect x='755' y='318' width='50' height='28'/><rect x='815' y='318' width='50' height='28'/><rect x='695' y='362' width='50' height='28'/><rect x='755' y='362' width='50' height='28'/><rect x='815' y='362' width='50' height='28'/><rect x='875' y='362' width='50' height='28'/><rect x='695' y='406' width='50' height='28'/><rect x='755' y='406' width='50' height='28'/><rect x='815' y='406' width='50' height='28'/><rect x='875' y='406' width='50' height='28'/><rect x='935' y='406' width='50' height='28'/><rect x='695' y='450' width='50' height='28'/><rect x='755' y='450' width='50' height='28'/><rect x='815' y='450' width='50' height='28'/><rect x='875' y='450' width='50' height='28'/><rect x='935' y='450' width='50' height='28'/><rect x='995' y='450' width='50' height='28'/></g><text x='695' y='545' font-size='28'>登録のたびに全件と比べる</text><text x='695' y='605' font-size='36' font-weight='700' fill='#dc2626'>約 20 億回の比較</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "2 つの原因。どちらも件数の 2 乗で手間が増える",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "five-binaries",
+      "kind": "diagram",
+      "heading": "5 つの版で比べる",
+      "lines": [
+        "ゲームは使わず、2 つの書き方だけを再現したのだ",
+        "データは 6 万 3 千件、10.7 メガバイトの合成なのだ",
+        "片方だけ直した版も作り、効き目を分けて測るのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>スイッチ 2 つで 5 つの版を作る</text><rect x='60' y='130' width='1160' height='70' fill='#0f172a'/><g font-size='28' font-weight='700' fill='#ffffff'><text x='90' y='175'>版</text><text x='500' y='175'>sscanf に渡すもの</text><text x='870' y='175'>重複チェック</text></g><rect x='60' y='200' width='1160' height='84' fill='#f1f5f9'/><rect x='60' y='368' width='1160' height='84' fill='#f1f5f9'/><rect x='60' y='536' width='1160' height='84' fill='#f1f5f9'/><g font-size='28'><text x='90' y='252' font-weight='700'>Before</text><text x='90' y='336'>重複チェックだけ直す</text><text x='90' y='420'>sscanf だけ直す</text><text x='90' y='504'>対照</text><text x='90' y='588' font-weight='700'>After</text><g fill='#dc2626'><text x='500' y='252'>残り全部</text><text x='500' y='336'>残り全部</text><text x='870' y='252'>先頭から全件</text><text x='870' y='420'>先頭から全件</text><text x='870' y='504'>新しい方から全件</text></g><g fill='#2563eb'><text x='500' y='420'>512 バイト</text><text x='500' y='504'>512 バイト</text><text x='500' y='588'>512 バイト</text><text x='870' y='336'>ハッシュ表</text><text x='870' y='588'>ハッシュ表</text></g></g><rect x='60' y='130' width='1160' height='490' fill='none' stroke='#64748b' stroke-width='2'/><text x='60' y='675' font-size='28' fill='#64748b'>赤は元の書き方、青は直した書き方</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 つのソースから作った 5 つの版と、それぞれの違い",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "what-changed",
+      "kind": "diagram",
+      "heading": "After で変えたこと",
+      "lines": [
+        "アフターでは、512 バイトだけ写して渡すのだ",
+        "これで、毎回残り全部を数えなくて済むのだ",
+        "重複チェックは、ハッシュ表に替えたのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='75' font-size='40' font-weight='700'>全部をなめる処理をやめる</text><g font-size='30' font-weight='700' text-anchor='middle'><text x='325' y='135' fill='#dc2626'>Before</text><text x='955' y='135' fill='#2563eb'>After</text></g><g fill='#ffffff' stroke-width='2'><rect x='60' y='155' width='530' height='220' rx='12' stroke='#dc2626'/><rect x='690' y='155' width='530' height='220' rx='12' stroke='#2563eb'/><rect x='60' y='430' width='530' height='220' rx='12' stroke='#dc2626'/><rect x='690' y='430' width='530' height='220' rx='12' stroke='#2563eb'/></g><g fill='#64748b'><path d='M605 258 H645 V244 L676 265 L645 286 V272 H605 z'/><path d='M605 533 H645 V519 L676 540 L645 561 V547 H605 z'/></g><g font-size='28'><text x='90' y='210'>読み取り：残り全部を渡す</text><text x='720' y='210'>512 バイトだけ写して渡す</text><text x='90' y='485'>重複：先頭から全件を見る</text><text x='720' y='485'>重複：番号の場所だけ見る</text></g><rect x='90' y='265' width='470' height='60' fill='#f87171'/><rect x='720' y='265' width='470' height='60' fill='#e2e8f0'/><rect x='720' y='265' width='60' height='60' fill='#2563eb'/><g fill='#f87171'><rect x='90' y='540' width='50' height='60'/><rect x='150' y='540' width='50' height='60'/><rect x='210' y='540' width='50' height='60'/><rect x='270' y='540' width='50' height='60'/><rect x='330' y='540' width='50' height='60'/><rect x='390' y='540' width='50' height='60'/><rect x='450' y='540' width='50' height='60'/><rect x='510' y='540' width='50' height='60'/></g><g fill='#e2e8f0'><rect x='720' y='540' width='50' height='60'/><rect x='780' y='540' width='50' height='60'/><rect x='840' y='540' width='50' height='60'/><rect x='900' y='540' width='50' height='60'/><rect x='1020' y='540' width='50' height='60'/><rect x='1080' y='540' width='50' height='60'/><rect x='1140' y='540' width='50' height='60'/></g><rect x='960' y='540' width='50' height='60' fill='#2563eb'/></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "直したのは、sscanf に渡す長さと重複の探し方の 2 か所",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-before-once",
+      "kind": "demo",
+      "heading": "Before を 1 回動かす",
+      "lines": [
+        "ビフォー版をコンパイルして、1 回読み込むのだ",
+        "待ちは早送りで、実際は約 80 秒かかったのだ",
+        "compares の値が、約 20 億回の比較なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-before-growth",
+      "kind": "demo",
+      "heading": "Before の伸び方",
+      "lines": [
+        "件数を変えて測った、まとめの表なのだ",
+        "1 万件は約 1.7 秒、6 万 3 千件は約 78 秒なのだ",
+        "最後の行の 2.07 は、ほぼ 2 乗という意味なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-9",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "After を動かす",
+      "lines": [
+        "次はアフター版で、同じデータを読むのだ",
+        "件数もチェックサムも、ビフォーと同じなのだ",
+        "それでも読み込みは、約 0.07 秒で終わるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "how-measured",
+      "kind": "diagram",
+      "heading": "計測の方法",
+      "lines": [
+        "起動から終了までの時間を、10 回ずつ測ったのだ",
+        "ビフォーでは 2 回だけ、大きく遅い回があったのだ",
+        "だから外れ値に強い、中央値で比べるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>10 回測って真ん中の値を見る</text><line x1='200' y1='180' x2='1080' y2='180' stroke='#cbd5e1' stroke-width='6'/><g fill='#2563eb'><circle cx='200' cy='180' r='34'/><circle cx='640' cy='180' r='34'/><circle cx='1080' cy='180' r='34'/></g><g font-size='32' font-weight='700' fill='#ffffff' text-anchor='middle'><text x='200' y='192'>1</text><text x='640' y='192'>2</text><text x='1080' y='192'>3</text></g><g font-size='28' text-anchor='middle'><text x='200' y='260'>起動から終了まで計る</text><text x='640' y='260'>10 回くり返す</text><text x='1080' y='260'>中央値をとる</text></g><text x='60' y='370' font-size='30' font-weight='700'>Before 6 万 3 千件の 10 回</text><line x1='120' y1='520' x2='1180' y2='520' stroke='#64748b' stroke-width='3'/><g fill='#2563eb' fill-opacity='0.45'><circle cx='214' cy='520' r='14'/><circle cx='211' cy='520' r='14'/><circle cx='216' cy='520' r='14'/><circle cx='227' cy='520' r='14'/><circle cx='220' cy='520' r='14'/><circle cx='223' cy='520' r='14'/><circle cx='226' cy='520' r='14'/><circle cx='226' cy='520' r='14'/></g><g fill='#dc2626'><circle cx='666' cy='520' r='14'/><circle cx='1112' cy='520' r='14'/></g><line x1='225' y1='465' x2='225' y2='575' stroke='#0f172a' stroke-width='4'/><g font-size='28'><text x='130' y='445' font-weight='700'>中央値 78.142 秒</text><text x='130' y='620' fill='#2563eb'>8 回はこの近く</text><g text-anchor='middle' fill='#dc2626'><text x='666' y='485'>91.381 秒</text><text x='1112' y='485'>104.748 秒</text></g></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "計測の手順と、Before 10 回のばらつき。外れ値が 2 回あった",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "result-fourway",
+      "kind": "diagram",
+      "heading": "どちらが重かったか",
+      "lines": [
+        "両方直すと、78.142 秒が 0.070 秒になったのだ",
+        "sscanf 側だけ直しても、0.612 秒まで縮むのだ",
+        "重複チェックだけ直しても、77.460 秒のままなのだ",
+        "探す向きを変えただけの対照版は、速くならないのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>6 万 3 千件の読み込み時間</text><g font-size='28'><text x='60' y='180'>Before</text><text x='60' y='270'>重複チェックだけ直す</text><text x='60' y='360'>sscanf だけ直す</text><text x='60' y='450'>対照（逆順に探す）</text><text x='60' y='540'>After</text></g><rect x='400' y='140' width='701' height='60' fill='#dc2626'/><rect x='400' y='230' width='700' height='60' fill='#dc2626'/><rect x='400' y='320' width='322' height='60' fill='#64748b'/><rect x='400' y='410' width='332' height='60' fill='#64748b'/><rect x='400' y='500' width='152' height='60' fill='#2563eb'/><g font-size='30' font-weight='700'><g fill='#ffffff' text-anchor='end'><text x='1080' y='181'>78.142 秒</text><text x='1080' y='271'>77.460 秒</text></g><text x='740' y='361'>0.612 秒</text><text x='750' y='451'>0.702 秒</text><text x='570' y='541' fill='#2563eb'>0.070 秒</text></g><path d='M400 590 H1120 M400 582 V598 M580 582 V598 M760 582 V598 M940 582 V598 M1120 582 V598' stroke='#64748b' stroke-width='3' fill='none'/><g font-size='26' fill='#64748b' text-anchor='middle'><text x='400' y='630'>0.01</text><text x='580' y='630'>0.1</text><text x='760' y='630'>1</text><text x='940' y='630'>10</text><text x='1120' y='630'>100 秒</text><text x='760' y='680'>中央値。1 目盛りで 10 倍</text></g></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "result-scaling",
+      "kind": "diagram",
+      "heading": "件数 2 倍で約 4 倍",
+      "lines": [
+        "ビフォーは、件数が 2 倍になると約 4 倍かかるのだ",
+        "アフターは 2 倍の件数で、時間も約 2 倍なのだ",
+        "1 万件なら 1.7 秒なので、見逃しやすいのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>件数を増やすと時間はどう伸びるか</text><line x1='230' y1='540' x2='1220' y2='540' stroke='#64748b' stroke-width='3'/><g fill='#dc2626'><rect x='280' y='532' width='140' height='8'/><rect x='520' y='505' width='140' height='35'/><rect x='760' y='394' width='140' height='146'/><rect x='1000' y='165' width='140' height='375'/></g><g font-size='28' text-anchor='middle'><g font-weight='700' fill='#dc2626'><text x='350' y='515'>1.729 秒</text><text x='590' y='488'>7.203 秒</text><text x='830' y='377'>30.356 秒</text><text x='1070' y='148'>78.142 秒</text></g><text x='350' y='585'>1 万件</text><text x='590' y='585'>2 万件</text><text x='830' y='585'>4 万件</text><text x='1070' y='585'>6 万 3 千件</text><g fill='#2563eb' font-weight='700'><text x='350' y='650'>0.011 秒</text><text x='590' y='650'>0.022 秒</text><text x='830' y='650'>0.044 秒</text><text x='1070' y='650'>0.070 秒</text></g></g><text x='60' y='500' font-size='30' font-weight='700' fill='#dc2626'>Before</text><text x='60' y='650' font-size='30' font-weight='700' fill='#2563eb'>After</text><g font-size='30' text-anchor='middle'><text x='470' y='420'>約 4 倍</text><text x='710' y='310'>約 4 倍</text></g><g stroke='#64748b' stroke-width='4' fill='none'><path d='M370 475 Q470 400 565 450'/><path d='M610 450 Q710 290 800 342'/></g></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "shows-and-not",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "これは、ゲーム本体を測った結果ではないのだ",
+        "長さを数えていることも、数字からの推定なのだ",
+        "記事の PC では、重複チェックも約 1 分半だったのだ",
+        "どちらの原因が重いかは、機械で変わるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>この数字から言えること</text><rect x='60' y='140' width='560' height='500' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><rect x='660' y='140' width='560' height='500' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='3' stroke-dasharray='12 8'/><text x='100' y='210' font-size='34' font-weight='700' fill='#2563eb'>示すこと</text><text x='700' y='210' font-size='34' font-weight='700' fill='#64748b'>示さないこと</text><g stroke='#2563eb' stroke-width='7' fill='none'><path d='M102 302 L116 318 L142 284'/><path d='M102 422 L116 438 L142 404'/><path d='M102 542 L116 558 L142 524'/></g><g stroke='#64748b' stroke-width='7'><path d='M704 286 L734 316 M734 286 L704 316'/><path d='M704 406 L734 436 M734 406 L704 436'/><path d='M704 526 L734 556 M734 526 L704 556'/></g><g font-size='30'><text x='170' y='312'>件数の 2 乗で遅くなる</text><text x='170' y='432'>2 つの原因の重さの差</text><text x='170' y='552'>探す向きでは直らない</text><text x='765' y='312'>ゲーム本体の読み込み時間</text><text x='765' y='432'>Windows での結果</text><text x='765' y='552'>ほかの機械での絶対値</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の計測が示すことと、示さないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "中央値で比べると、約 1115 倍の差になったのだ",
+        "効いたのは、毎回全部をなめるのをやめたことなのだ",
+        "合成データと自作コードでの結果、という限界もあるのだ",
+        "本番の大きさで、件数を変えて測ってみるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='700'>まとめ</text><rect x='60' y='125' width='1160' height='170' rx='14' fill='#f1f5f9'/><g text-anchor='middle' font-weight='700'><text x='300' y='232' font-size='62' fill='#dc2626'>78.142 秒</text><text x='980' y='232' font-size='62' fill='#2563eb'>0.070 秒</text><text x='640' y='185' font-size='30'>約 1115 倍</text></g><path d='M510 215 H735' stroke='#64748b' stroke-width='6'/><path d='M732 200 L762 215 L732 230 z' fill='#64748b'/><g fill='#2563eb'><rect x='60' y='345' width='12' height='70'/><rect x='60' y='445' width='12' height='70'/></g><rect x='60' y='545' width='12' height='70' fill='#64748b'/><g font-size='32'><text x='100' y='391'>毎回全部をなめる処理をやめる</text><text x='100' y='491'>本番の大きさで、件数を変えて測る</text><text x='100' y='591' fill='#64748b'>限界：合成データと自作コードの結果</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "学びと限界。全部をなめる処理をやめると約 1115 倍速くなった",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

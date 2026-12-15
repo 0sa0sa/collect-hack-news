@@ -1,0 +1,98 @@
+# GTA Online's slow loading, rebuilt in a small C program on a synthetic catalog
+# (63,000 items, ~10 MB, the sizes in the article). No game, no injection.
+# before: sscanf on the whole rest of the text + linear duplicate check.
+# after:  sscanf on a short copy + hash-table duplicate check, plus the two
+#         half-fixed variants and a control.   `uv run digest term gta-json-quadratic`
+title = "10 MB の JSON を読むのに、なぜ 1 分半かかるのか"
+
+[[side]]
+name = "before"
+title = "sscanf に残り全部を渡し、重複は先頭から探す"
+show = ["src/catalog.c#L86-L92", "src/catalog.c#L60-L70"]
+artifacts = ["results/*.json"]
+
+  [[side.step]]
+  title = "コンパイラと C ライブラリのバージョンを確かめる"
+  cmd = "gcc --version | head -1 && ldd --version | head -1"
+
+  [[side.step]]
+  title = "商品カタログの JSON を合成する（6 万 3 千件ほか）"
+  cmd = "mkdir -p data && for n in 63000 40000 20000 10000; do python3 gen.py $n data/c$n.json; done"
+  expect = "63000 items"
+
+  [[side.step]]
+  title = "Before 版をコンパイルする"
+  cmd = "bash build.sh before"
+  expect = "catalog-before"
+
+  [[side.step]]
+  title = "1 回読み込んでみる（時間と数えた回数）"
+  cmd = "time bin/catalog-before data/c63000.json"
+  expect = "\"items\":63000"
+
+  [[side.step]]
+  title = "6 万 3 千件を 5 回計る（前半）"
+  cmd = "python3 bench.py 'before@63000#1' bin/catalog-before data/c63000.json 5"
+
+  [[side.step]]
+  title = "6 万 3 千件を 5 回計る（後半）"
+  cmd = "python3 bench.py 'before@63000#2' bin/catalog-before data/c63000.json 5"
+
+  [[side.step]]
+  title = "件数を 1 万・2 万に減らして 10 回ずつ計る"
+  cmd = "for n in 10000 20000; do python3 bench.py \"before@$n\" bin/catalog-before data/c$n.json 10; done"
+
+  [[side.step]]
+  title = "4 万件で 10 回計る"
+  cmd = "python3 bench.py 'before@40000' bin/catalog-before data/c40000.json 10"
+
+  [[side.step]]
+  title = "まとめ：件数を 6.3 倍にすると時間は何倍か"
+  cmd = "python3 summary.py"
+  expect = "before: time grows"
+
+[[side]]
+name = "after"
+title = "sscanf には短い切れ端を渡し、重複はハッシュ表で調べる"
+show = ["src/catalog.c#L94-L105", "src/catalog.c#L46-L58"]
+artifacts = ["results/*.json"]
+
+  [[side.step]]
+  title = "コンパイラと C ライブラリのバージョンを確かめる"
+  cmd = "gcc --version | head -1 && ldd --version | head -1"
+
+  [[side.step]]
+  title = "同じ商品カタログを合成する"
+  cmd = "mkdir -p data && for n in 63000 40000 20000 10000; do python3 gen.py $n data/c$n.json; done"
+  expect = "63000 items"
+
+  [[side.step]]
+  title = "After 版と、片方だけ直した版・対照版をコンパイルする"
+  cmd = "bash build.sh after"
+  expect = "catalog-control"
+
+  [[side.step]]
+  title = "1 回読み込んでみる（Before と同じ件数・同じチェックサムか）"
+  cmd = "time bin/catalog-after data/c63000.json"
+  expect = "\"items\":63000"
+
+  [[side.step]]
+  title = "両方直した版を件数ごとに 10 回ずつ計る"
+  cmd = "for n in 10000 20000 40000 63000; do python3 bench.py \"after@$n\" bin/catalog-after data/c$n.json 10 --warmup; done"
+
+  [[side.step]]
+  title = "sscanf だけ直した版と、対照版（逆順に探すだけ）を 10 回ずつ"
+  cmd = "python3 bench.py 'parsefix@63000' bin/catalog-parsefix data/c63000.json 10 --warmup && python3 bench.py 'control@63000' bin/catalog-control data/c63000.json 10 --warmup"
+
+  [[side.step]]
+  title = "重複チェックだけ直した版を 5 回計る（前半）"
+  cmd = "python3 bench.py 'dedupfix@63000#1' bin/catalog-dedupfix data/c63000.json 5"
+
+  [[side.step]]
+  title = "重複チェックだけ直した版を 5 回計る（後半）"
+  cmd = "python3 bench.py 'dedupfix@63000#2' bin/catalog-dedupfix data/c63000.json 5"
+
+  [[side.step]]
+  title = "まとめ"
+  cmd = "python3 summary.py"
+  expect = "after: time grows"

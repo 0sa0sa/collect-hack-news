@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">GTA Onlineの遅い読み込みを再現</text>
+<text x="48" y="156" font-size="30">今のMacでは、遅さのほぼ全部が「データの長さの数え直し」だった</text>
+
+<rect x="49" y="190" width="570" height="316" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="76" y="238" font-size="28" font-weight="700" fill="#c4501a">Before：毎回、残り全部を数える</text>
+<rect x="76" y="262" width="516" height="24" fill="#c4501a"/>
+<rect x="76" y="298" width="44" height="24" fill="#d8ded9"/>
+<rect x="120" y="298" width="472" height="24" fill="#c4501a"/>
+<rect x="76" y="334" width="88" height="24" fill="#d8ded9"/>
+<rect x="164" y="334" width="428" height="24" fill="#c4501a"/>
+<text x="76" y="398" font-size="26" fill="#5d6962">橙＝値を1つ読むたびに数える範囲</text>
+<text x="76" y="476" font-size="60" font-weight="700" fill="#c4501a">78.1<tspan font-size="36">秒</tspan></text>
+<text x="290" y="474" font-size="26" fill="#5d6962">10回測った真ん中の値</text>
+
+<polygon points="628,328 652,348 628,368" fill="#2f6b12"/>
+
+<rect x="661" y="190" width="570" height="316" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="688" y="238" font-size="28" font-weight="700" fill="#2f6b12">After：先頭の少しだけを渡す</text>
+<rect x="688" y="262" width="516" height="24" fill="#ffffff"/>
+<rect x="688" y="262" width="28" height="24" fill="#2f6b12"/>
+<rect x="688" y="298" width="516" height="24" fill="#ffffff"/>
+<rect x="732" y="298" width="28" height="24" fill="#2f6b12"/>
+<rect x="688" y="334" width="516" height="24" fill="#ffffff"/>
+<rect x="776" y="334" width="28" height="24" fill="#2f6b12"/>
+<text x="688" y="398" font-size="26" fill="#5d6962">緑＝数える範囲（512バイト）</text>
+<text x="688" y="476" font-size="60" font-weight="700" fill="#2f6b12">0.070<tspan font-size="36">秒</tspan></text>
+<text x="936" y="474" font-size="26" fill="#5d6962">重複確認も改善</text>
+
+<circle cx="62" cy="558" r="9" fill="#2f6b12"/>
+<text x="88" y="569" font-size="30">件数が2倍で時間は約4倍に増える</text>
+<circle cx="62" cy="606" r="9" fill="#2f6b12"/>
+<text x="88" y="617" font-size="30">重複の総当たり確認は1秒未満だった</text>
+<circle cx="62" cy="654" r="9" fill="#2f6b12"/>
+<text x="88" y="665" font-size="30">小さなデータでは遅さに気づきにくい</text>
+
+<rect x="780" y="530" width="452" height="142" rx="12" fill="#e3eeda"/>
+<text x="1006" y="612" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle"><tspan font-size="44">約</tspan>1115<tspan font-size="44">倍</tspan></text>
+<text x="1006" y="654" font-size="26" text-anchor="middle">両方の原因を直した速さ</text>
+</g>
+</svg>
