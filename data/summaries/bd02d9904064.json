@@ -1,0 +1,26 @@
+{
+ "id": "bd02d9904064",
+ "url": "https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End",
+ "title": "The Apparent End Of The Road For Oracle VirtualBox",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/wmzyo6/apparent_end_road_for_oracle_virtualbox",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:06:04Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "PC の中で別の OS を動かす仮想化ソフト「VirtualBox」の開発が、事実上止まった可能性があると Phoronix が報じた。Oracle は終了を正式に発表しておらず、記事は複数の状況証拠からの見立てである。\n\nきっかけは、Flathub（Linux 向けアプリの配布サイト）に VirtualBox を追加する提案でのやり取りだった。長年の開発者が、提案の中で呼びかけられた人たちはもう誰も公式リポジトリ（ソースコードの保管場所）を更新できないと書き込んだ。数時間後には、作られたばかりのアカウントが、Oracle は開発チーム全員を解雇したと投稿した。ただし、後者の主張が正しいかどうかは本文からは確認できない。\n\n記事は裏付けとして、コードの更新が 9 月末から急減し、以後は同梱ライブラリの更新などの保守作業が中心で、その多くを 1 人が担っていることを挙げる。前身の会社の時代から 24 年関わった設計責任者や、Linux 向けカーネルモジュール（OS の中核に組み込む部品）の担当者も、この 2 か月ほどで Oracle を離れていた。背景として、KVM（Linux に組み込まれた仮想化機能）などが育ち、VirtualBox の優位性が薄れたことも指摘している。今後は完全に終了するか、Solaris のように企業顧客向けの長期保守だけが続くかのどちらかだと筆者はみている。",
+ "points": [
+  "VirtualBox の開発が事実上止まった可能性があるが、Oracle の正式発表はまだない",
+  "長年の開発者が、呼びかけられた担当者は誰も公式リポジトリを更新できないと書き込んだ",
+  "コードの更新は 9 月末から急減し、その後は主に 1 人による保守作業が中心になっている",
+  "24 年関わった設計責任者や Linux 向け部品の担当者が、相次いで Oracle を離れた",
+  "筆者は、完全な終了か、企業顧客向けの長期保守だけが残る形を予想している"
+ ],
+ "why_you": "登録された興味トピックとの直接の一致はない。ただ、手元の PC で別の OS を試す環境として VirtualBox を使っている人には、移行先を考えるきっかけになる。",
+ "discussion": "惜しむ声が大半を占める。初めて Linux を試したのが VirtualBox だったという思い出や、ゲスト OS のウィンドウをホスト側の画面に溶け込ませる「シームレスモード」、ドラッグ＆ドロップなどの使い勝手を評価する意見が多い。一方で、仮想ハードウェアの再現には不具合が多かったという指摘もある。\n\nもう一つの論点は代わりに何を使うかである。Linux では KVM を virt-manager（仮想マシンの管理画面）で操作しているという人がいる一方、KVM には使いやすい GUI がないと不満を述べる人もいる。Windows PC で気軽に試したい初心者の選択肢や、GPU を活用できる環境、信頼できないコードを隔離して動かす手段を問う声も出ており、Docker は隔離の用途には向かないという見方もあった。VMware も含め、かつての有力製品がそろって勢いを失ったことへの驚きも目立つ。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">VirtualBox 開発停止説の根拠</text><rect x=\"60\" y=\"140\" width=\"560\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"340\" y=\"205\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">公式コードを更新できない</text><rect x=\"60\" y=\"280\" width=\"560\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"340\" y=\"345\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">9月末から更新が急減</text><rect x=\"60\" y=\"420\" width=\"560\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"340\" y=\"485\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">中心的な開発者が退社</text><g stroke=\"#2f6b12\" stroke-width=\"5\" fill=\"none\"><path d=\"M620 195 H680 V475 H620\"/><path d=\"M620 335 H745\"/></g><path d=\"M742 320 L770 335 L742 350 Z\" fill=\"#2f6b12\"/><rect x=\"785\" y=\"235\" width=\"355\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"5\"/><text x=\"962\" y=\"325\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">開発は事実上</text><text x=\"962\" y=\"375\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">停止の可能性</text><text x=\"600\" y=\"610\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\" text-anchor=\"middle\">Oracle の正式発表はまだない</text></g></svg>",
+ "diagram_caption": "三つの状況証拠から開発停止が疑われるが、正式発表はない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

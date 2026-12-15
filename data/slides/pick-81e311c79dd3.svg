@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">Postgresだけでライブクエリ</text>
+<text x="48" y="154" font-size="30" font-weight="600" fill="#2f6b12">外部サーバーなしで、変わった行だけを即座に届ける拡張Kyber</text>
+<rect x="48" y="184" width="1184" height="266" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="72" y="226" font-size="26" font-weight="700" fill="#2f6b12">Postgresの内部</text>
+<text x="1208" y="226" font-size="26" text-anchor="end" fill="#5d6962">ライブクエリ＝データが変わると結果も自動更新</text>
+<rect x="72" y="250" width="336" height="176" rx="12" fill="#e3eeda"/>
+<text x="240" y="302" font-size="28" font-weight="700" text-anchor="middle">1 読んだ範囲を記録</text>
+<text x="240" y="352" font-size="26" text-anchor="middle">クエリが見た索引の</text>
+<text x="240" y="392" font-size="26" text-anchor="middle">範囲と行のキー</text>
+<path d="M418 338H446" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M444 324L464 338L444 352Z" fill="#2f6b12"/>
+<rect x="472" y="250" width="336" height="176" rx="12" fill="#e3eeda"/>
+<text x="640" y="302" font-size="28" font-weight="700" text-anchor="middle">2 書き込みと照合</text>
+<text x="640" y="352" font-size="26" text-anchor="middle">変更ログ(WAL)から</text>
+<text x="640" y="392" font-size="26" text-anchor="middle">関係するものを特定</text>
+<path d="M818 338H846" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M844 324L864 338L844 352Z" fill="#2f6b12"/>
+<rect x="872" y="250" width="336" height="176" rx="12" fill="#e3eeda"/>
+<text x="1040" y="302" font-size="28" font-weight="700" text-anchor="middle">3 変わった行を送信</text>
+<text x="1040" y="352" font-size="26" text-anchor="middle">関係するクエリだけ</text>
+<text x="1040" y="392" font-size="26" text-anchor="middle">再評価して届ける</text>
+<rect x="48" y="474" width="500" height="198" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="298" y="516" font-size="26" text-anchor="middle" fill="#5d6962">1,000行の一覧更新の通信量</text>
+<text x="298" y="597" font-size="76" font-weight="700" text-anchor="middle" fill="#2f6b12">0.40KB</text>
+<text x="298" y="648" font-size="26" font-weight="600" text-anchor="middle" fill="#c4501a">全件再取得だと75.2KB</text>
+<circle cx="600" cy="510" r="9" fill="#2f6b12"/>
+<text x="628" y="520" font-size="28">行単位のアクセス制御もそのまま効く</text>
+<circle cx="600" cy="573" r="9" fill="#c4501a"/>
+<text x="628" y="583" font-size="28">C拡張を入れられる環境が必要</text>
+<circle cx="600" cy="636" r="9" fill="#c4501a"/>
+<text x="628" y="646" font-size="28">拡張の異常終了はDB全体に及ぶ</text>
+</g>
+</svg>

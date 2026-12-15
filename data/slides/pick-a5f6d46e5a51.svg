@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">本番用PostgreSQLをそのまま追跡する</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">デバッグ情報DWARFを使えば、作り直さずロックの動きを追える（実験的）</text>
+
+<text x="48" y="212" font-size="26" font-weight="700" fill="#c4501a">関数名だけで探す場合</text>
+<g fill="#ffffff" stroke="#c4501a" stroke-width="3">
+<rect x="48" y="228" width="220" height="92" rx="10"/>
+<rect x="314" y="228" width="220" height="92" rx="10"/>
+<rect x="580" y="228" width="220" height="92" rx="10"/>
+</g>
+<g fill="none" stroke="#c4501a" stroke-width="4">
+<path d="M275 274H304M295 265L304 274L295 283"/>
+<path d="M541 274H570M561 265L570 274L561 283"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="158" y="265">本番ビルド</text>
+<text x="158" y="301">の関数</text>
+<text x="424" y="265">名前の削除や</text>
+<text x="424" y="301">埋め込み</text>
+<text x="690" y="265" fill="#c4501a" font-weight="700">見つからず</text>
+<text x="690" y="301" fill="#c4501a" font-weight="700">素通り</text>
+</g>
+
+<text x="48" y="370" font-size="26" font-weight="700" fill="#2f6b12">DWARF（機械語とソースの対応情報）で探す場合</text>
+<g fill="#e3eeda" stroke="#2f6b12" stroke-width="3">
+<rect x="48" y="386" width="220" height="92" rx="10"/>
+<rect x="314" y="386" width="220" height="92" rx="10"/>
+<rect x="580" y="386" width="220" height="92" rx="10"/>
+</g>
+<g fill="none" stroke="#2f6b12" stroke-width="4">
+<path d="M275 432H304M295 423L304 432L295 441"/>
+<path d="M541 432H570M561 423L570 432L561 441"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="158" y="423">本番ビルド</text>
+<text x="158" y="459">の関数</text>
+<text x="424" y="423">埋め込み先と</text>
+<text x="424" y="459">引数を特定</text>
+<text x="690" y="423" fill="#2f6b12" font-weight="700">eBPFで</text>
+<text x="690" y="459" fill="#2f6b12" font-weight="700">動きを追跡</text>
+</g>
+
+<rect x="848" y="190" width="384" height="288" rx="14" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="1040" y="242" font-size="28" font-weight="700">名前で探せない関数</text>
+<text x="1040" y="350" font-size="88" font-weight="700" fill="#c4501a">8,317<tspan font-size="40">個</tspan></text>
+<text x="1040" y="406" font-size="28">全18,427個のうち</text>
+<text x="1040" y="448" font-size="26" fill="#5d6962">Debian版の場合</text>
+</g>
+
+<line x1="48" y1="508" x2="1232" y2="508" stroke="#d8ded9" stroke-width="3"/>
+<g fill="#2f6b12">
+<circle cx="60" cy="552" r="8"/>
+<circle cx="60" cy="604" r="8"/>
+<circle cx="60" cy="656" r="8"/>
+</g>
+<g font-size="28">
+<text x="84" y="562">本番ビルドは関数名が消え中身も埋め込まれる</text>
+<text x="84" y="614">DWARF付きなら他のプログラムにも使える</text>
+<text x="84" y="666">呼び出し履歴が途切れる問題は残る</text>
+</g>
+
+<rect x="848" y="532" width="384" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<g font-size="26" text-anchor="middle">
+<text x="1040" y="572" font-weight="700" fill="#2f6b12">eBPFとは</text>
+<text x="1040" y="612">Linux内で小さな処理を</text>
+<text x="1040" y="650">安全に動かす仕組み</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">No Slop UI：画面の小言をAIの指示書に</text>
+<text x="48" y="152" font-size="30" font-weight="700" fill="#2f6b12">何度も頼むUIの修正を、AIが使い回せる指示書（スキル）にまとめた</text>
+<text x="48" y="204" font-size="26" fill="#5d6962">例：止まっているリリースと担当者を探す画面（1280×800）</text>
+
+<rect x="48" y="224" width="500" height="296" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="264" font-size="28" font-weight="700" fill="#c4501a">Before：カード型</text>
+<g fill="#ffffff" stroke="#5d6962" stroke-width="2">
+<rect x="72" y="284" width="220" height="64" rx="8"/>
+<rect x="72" y="360" width="220" height="64" rx="8"/>
+<rect x="72" y="436" width="220" height="64" rx="8"/>
+</g>
+<g font-size="26" fill="#17211b">
+<text x="88" y="325">1件目</text>
+<text x="88" y="401">2件目</text>
+<text x="88" y="477">3件目</text>
+</g>
+<g fill="#d8ded9">
+<rect x="184" y="302" width="92" height="10"/>
+<rect x="184" y="322" width="64" height="10"/>
+<rect x="184" y="378" width="92" height="10"/>
+<rect x="184" y="398" width="64" height="10"/>
+<rect x="184" y="454" width="92" height="10"/>
+<rect x="184" y="474" width="64" height="10"/>
+</g>
+<text x="316" y="384" font-size="88" font-weight="700" fill="#c4501a">3件</text>
+<text x="316" y="434" font-size="26" fill="#17211b">だけ見える</text>
+<text x="316" y="476" font-size="26" fill="#17211b">5件目は画面の外</text>
+
+<text x="640" y="350" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">表に変更</text>
+<path d="M576 384 H684" stroke="#2f6b12" stroke-width="8" fill="none"/>
+<path d="M680 364 L708 384 L680 404 Z" fill="#2f6b12"/>
+
+<rect x="732" y="224" width="500" height="296" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="756" y="264" font-size="28" font-weight="700" fill="#2f6b12">After：表</text>
+<rect x="756" y="284" width="224" height="216" fill="#ffffff"/>
+<rect x="756" y="392" width="224" height="27" fill="#2f6b12"/>
+<path d="M756 311 H980 M756 338 H980 M756 365 H980 M756 392 H980 M756 419 H980 M756 446 H980 M756 473 H980" stroke="#d8ded9" stroke-width="2" fill="none"/>
+<g fill="#5d6962">
+<rect x="770" y="293" width="84" height="9"/><rect x="882" y="293" width="70" height="9"/>
+<rect x="770" y="320" width="70" height="9"/><rect x="882" y="320" width="84" height="9"/>
+<rect x="770" y="347" width="92" height="9"/><rect x="882" y="347" width="62" height="9"/>
+<rect x="770" y="374" width="76" height="9"/><rect x="882" y="374" width="76" height="9"/>
+<rect x="770" y="428" width="88" height="9"/><rect x="882" y="428" width="66" height="9"/>
+<rect x="770" y="455" width="70" height="9"/><rect x="882" y="455" width="80" height="9"/>
+<rect x="770" y="482" width="84" height="9"/><rect x="882" y="482" width="70" height="9"/>
+</g>
+<rect x="770" y="401" width="84" height="9" fill="#ffffff"/>
+<rect x="882" y="401" width="84" height="9" fill="#ffffff"/>
+<rect x="756" y="284" width="224" height="216" fill="none" stroke="#5d6962" stroke-width="2"/>
+<text x="1004" y="384" font-size="88" font-weight="700" fill="#2f6b12">8件</text>
+<text x="1004" y="434" font-size="26" fill="#17211b">すべて見える</text>
+<text x="1004" y="476" font-size="26" fill="#17211b">5件目も見つかる</text>
+
+<g fill="#ffffff" stroke="#d8ded9" stroke-width="2">
+<rect x="48" y="544" width="378" height="128" rx="10"/>
+<rect x="451" y="544" width="378" height="128" rx="10"/>
+<rect x="854" y="544" width="378" height="128" rx="10"/>
+</g>
+<rect x="48" y="560" width="8" height="96" fill="#2f6b12"/>
+<rect x="451" y="560" width="8" height="96" fill="#2f6b12"/>
+<rect x="854" y="560" width="8" height="96" fill="#c4501a"/>
+<g font-size="26" font-weight="700" fill="#17211b">
+<text x="78" y="599">新規の画面にも</text>
+<text x="78" y="637">既存の画面にも使える</text>
+<text x="481" y="599">PCとスマホの両方で</text>
+<text x="481" y="637">見比べるよう勧める</text>
+<text x="884" y="599">掲載例には作者の</text>
+<text x="884" y="637">手直しも含まれる</text>
+</g>
+</svg>

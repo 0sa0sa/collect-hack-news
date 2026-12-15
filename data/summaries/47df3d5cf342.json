@@ -1,0 +1,26 @@
+{
+ "id": "47df3d5cf342",
+ "url": "https://twitter.com/ProtonVPN/status/2132843995231666445",
+ "title": "Spanish court has ordered Proton to comply with LaLiga's request and block sites",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50906352",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:07:14Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "VPN（通信を暗号化し、別の場所を経由させて接続するサービス）を提供するProton VPNが、スペインの裁判所から、サッカーリーグLaLigaの求めるサイト遮断にすべて応じるよう命じられたとXで公表した。目的は試合日の違法なライブ配信を止めることにある。同社によると、裁判所はリストに誤りが含まれうると認めたうえで遮断を命じており、同社は控訴するとしている。\n\n同社が問題にするのは、まず確認の時間がないことだ。10月17日の試合では、開始14分前に217,080件のリストが届き、1件あたり約4ミリ秒しか見る時間がなかったという。さらに、遮断しない場合はその理由をProton側が証明しなければならず、立証責任（正しさを示す義務）が命じられた側に移っているとする。リストの多くは試合後、ときには数日後に届くため、生配信を止める役に立たないとも訴え、受信記録を裁判所に提出したと説明している。\n\n無関係なサイトが巻き込まれる害も挙げる。2025年11月にはLaLigaによる遮断で、病院グループのサイトや、救急の現場で子どもの薬の量を計算するツールが使えなくなったという。なお、以上は当事者であるProtonの説明であり、渡された本文にはLaLiga側の反論や判決文そのものは含まれていない。",
+ "points": [
+  "スペインの裁判所が、LaLigaの求める遮断対象をすべて遮断するようProtonに命じた",
+  "裁判所はリストに誤りがありうると認めており、Protonは命令を不服として控訴するとしている",
+  "試合開始14分前に217,080件が届いた例があり、1件ごとの確認は事実上できなかったという",
+  "遮断を断るには、Proton側がその理由を証明しなければならないとされた",
+  "過去の遮断では、病院グループのサイトや小児の薬量計算ツールが巻き添えになったという"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、著作権保護のための遮断がVPN事業者にまで及び、無関係なサイトも止まりうるという点で、ネットを使う人やサイトを運営する人に広く関わる話題です。",
+ "discussion": "LaLigaと裁判所の判断に批判的な声が大半を占める。スペインで使っているとみられる人からは、**試合のたびに多くのサイトが見られなくなり、VPNで回避している**という体験談が寄せられた。正規の事業者や一般の利用者が困る一方で、海賊版の視聴は止まっていないという指摘も目立つ。\n\n論点はいくつかに分かれる。\n\n- **管轄**: スイス企業がなぜスペインの裁判所の命令に従う必要があるのかという疑問\n- **VPNの信頼性**: 裁判所の命令に従うVPNは使うべきでないという意見\n- **副作用**: 利用者が危険なプロキシ（通信の中継役）に流れ、かえって安全性が下がるという懸念\n- **背景**: 現行の知的財産法とサッカークラブの政治力を考えれば意外ではないという冷めた見方や、スペイン国内でほとんど報道されていないという指摘\n\nこのほか、人々が海賊版に向かう理由を調べるべきだという意見や、20万件を超えるリストの中身を検証したいという声もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2f6b12'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='75' font-size='40' font-weight='bold'>遮断命令の流れとProtonの主張</text><rect x='50' y='120' width='310' height='140' rx='12' fill='#e3eeda'/><text x='205' y='180' font-size='32' font-weight='bold'>LaLiga</text><text x='205' y='228' font-size='28'>サイト遮断を請求</text><rect x='445' y='120' width='310' height='140' rx='12' fill='#e3eeda'/><text x='600' y='180' font-size='32' font-weight='bold'>スペインの裁判所</text><text x='600' y='228' font-size='28'>誤りを認めつつ命令</text><rect x='840' y='120' width='310' height='140' rx='12' fill='#e3eeda'/><text x='995' y='180' font-size='32' font-weight='bold'>Proton VPN</text><text x='995' y='228' font-size='28'>命令を不服とし控訴</text><path d='M370 190H435' stroke='#2f6b12' stroke-width='6' fill='none' marker-end='url(#a)'/><path d='M765 190H830' stroke='#2f6b12' stroke-width='6' fill='none' marker-end='url(#a)'/><text x='600' y='340' font-size='34' font-weight='bold' fill='#c4501a'>Protonが訴える3つの問題</text><g fill='#ffffff' stroke='#c4501a' stroke-width='3'><rect x='50' y='380' width='310' height='220' rx='12'/><rect x='445' y='380' width='310' height='220' rx='12'/><rect x='840' y='380' width='310' height='220' rx='12'/></g><g font-size='28' font-weight='bold' fill='#c4501a'><text x='205' y='440'>確認が間に合わない</text><text x='600' y='440'>立証責任が逆転</text><text x='995' y='440'>無関係な被害</text></g><g font-size='28'><text x='205' y='505'>試合開始の14分前に</text><text x='205' y='552'>217,080件</text><text x='600' y='505'>遮断しない理由を</text><text x='600' y='552'>Protonが証明</text><text x='995' y='505'>病院のサイトや</text><text x='995' y='552'>薬量計算ツール</text></g></g></svg>",
+ "diagram_caption": "遮断命令の流れと、Protonが訴える3つの問題",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

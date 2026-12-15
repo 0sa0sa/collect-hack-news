@@ -1,0 +1,26 @@
+{
+ "id": "1698fc7e2a98",
+ "url": "https://luke8086.dev/neonterm/",
+ "title": "NeonTerm - A new terminal emulator for DOS, with support for Unicode",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/palqwk/neonterm_new_terminal_emulator_for_dos",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:05:27Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "NeonTerm は、DOS で動くシリアル端末エミュレータ（シリアルポートでつないだ別の機械を文字画面で操作するソフト）です。古い PC を、現代の UNIX 系マシンの端末として使えるようにします。必要なのは 286 以上の CPU を積んだ PC 互換機、VGA カード、シリアルポート、DOS です。ただし作者が動作を確かめたのは 386 以上だけです。画面は 640x480・16 色のモードで描き、80 桁×34 行の文字を表示します。絵文字を含む Unicode（世界中の文字を統一して扱う規格）も表示できます。\n\n端末としての中核部分は、小型の端末エミュレータ st のコードを土台にしています。作者は、一から書く時間と根気が足りないと感じて既存のものを調べ、コードが小さく、処理部と表示部がよく分かれていた st を選んだと説明しています。xterm（広く使われる標準的な端末）と互換になるよう調整してあるため、接続先に専用の設定ファイルを入れる必要はありません。\n\n記事の多くは接続の手引きです。ヌルモデムケーブル（送信と受信の線を交差させたケーブル）と USB 変換アダプタを用意し、接続先で付属の serve.sh を動かします。データ量の調整に RTS/CTS という信号線を使うので、3 本しか配線のない安価なケーブルは避けるよう勧めています。画面が乱れるときは、まず 9600bps まで速度を落とし、問題の出ない上限を探します。開発では LLM を調査と補助に使い、出力されたコードはすべて書き直すか大幅に整理し、理解してから取り込んだとしています。",
+ "points": [
+  "DOS 搭載の古い PC を、シリアル接続で現代の UNIX 系マシンの端末として使えるようにする。",
+  "一般的な VGA の 640x480・16 色モードで 80 桁×34 行を表示し、絵文字を含む Unicode に対応する。",
+  "小型の端末エミュレータ st を土台に xterm 互換へ調整し、接続先に専用の設定ファイルは要らない。",
+  "接続には RTS/CTS 線まで配線されたヌルモデムケーブルが必要で、3 線だけの安価な品は避ける。",
+  "スクロールバックやコピー＆ペーストには、接続先で tmux などを使うことを勧めている。"
+ ],
+ "why_you": "「開発者ツール・ローカル実行」のうち、開発者が日常的に使う端末そのものを扱う記事です。手元の古い PC を Linux や Mac の操作画面として活用する具体的な手順が分かります。",
+ "discussion": "渡されたコメントは 3 件と少なく、全体の傾向と言えるほどの材料はありませんが、関心の向きは三つに分かれています。\n\n- **LLM の利用への批判**: あるコメントは、ページ冒頭に人間が作ったプロジェクトだという趣旨の表示がありながら、末尾で LLM ツールの利用を認めている点に強い失望を示しています。作者は出力を書き直したと説明していますが、このコメントはその点には触れていません。\n- **画面写真への興味**: 写真に映っているリソース使用状況の表示アプリと、git のパッチを表示するアプリの名前を尋ねる声があります。\n- **機能への好意的な反応**: DOS の端末エミュレータが Unicode に対応していることを面白いと評価する声があります。\n\n性能や互換性など、技術面に踏み込んだ議論は見られません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">古い PC を現代の端末にする</text><rect x=\"60\" y=\"150\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"260\" y=\"205\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\">古い PC（DOS）</text><rect x=\"95\" y=\"235\" width=\"330\" height=\"180\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"285\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">NeonTerm</text><text x=\"260\" y=\"335\" font-size=\"28\" text-anchor=\"middle\">80 桁 × 34 行</text><text x=\"260\" y=\"383\" font-size=\"28\" text-anchor=\"middle\">Unicode・絵文字</text><rect x=\"740\" y=\"150\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"4\"/><text x=\"940\" y=\"205\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\">現代のマシン</text><rect x=\"775\" y=\"235\" width=\"330\" height=\"180\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"940\" y=\"285\" font-size=\"30\" text-anchor=\"middle\">Linux / Mac</text><text x=\"940\" y=\"335\" font-size=\"28\" text-anchor=\"middle\">serve.sh または</text><text x=\"940\" y=\"383\" font-size=\"28\" text-anchor=\"middle\">ログイン画面</text><text x=\"600\" y=\"240\" font-size=\"28\" text-anchor=\"middle\">キー入力</text><line x1=\"480\" y1=\"270\" x2=\"698\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"6\"/><polygon points=\"720,270 696,257 696,283\" fill=\"#2f6b12\"/><line x1=\"502\" y1=\"340\" x2=\"720\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"6\"/><polygon points=\"480,340 504,327 504,353\" fill=\"#5d6962\"/><text x=\"600\" y=\"390\" font-size=\"28\" text-anchor=\"middle\">画面の文字</text><rect x=\"60\" y=\"500\" width=\"1080\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"550\" font-size=\"28\" text-anchor=\"middle\">間をつなぐもの：ヌルモデムケーブル ＋ USB 変換</text><text x=\"600\" y=\"596\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">RTS/CTS 線のない 3 線品は避ける</text></g></svg>",
+ "diagram_caption": "DOS の PC と現代のマシンをシリアル接続でつなぐ構成",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

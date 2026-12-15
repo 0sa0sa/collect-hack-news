@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+</defs>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">手元のPCで歌入りの曲を丸ごと作るAI</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">小さなモデルの層を2回通し、最長10分の曲を手元で生成できる。</text>
+
+<rect x="48" y="190" width="220" height="260" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="158" y="234" font-size="26" fill="#5d6962" text-anchor="middle">入力</text>
+<text x="158" y="304" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">説明文</text>
+<text x="158" y="352" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">＋ 歌詞</text>
+<text x="158" y="418" font-size="26" fill="#5d6962" text-anchor="middle">歌詞は任意</text>
+
+<path d="M274 320H308" stroke="#2f6b12" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+
+<rect x="316" y="190" width="420" height="260" rx="12" fill="#e3eeda"/>
+<text x="526" y="232" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">言語モデルが曲を計画</text>
+<text x="526" y="274" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">2回通す</text>
+<path d="M580 322V288H472V318" stroke="#2f6b12" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<rect x="332" y="326" width="100" height="58" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="382" y="364" font-size="26" fill="#17211b" text-anchor="middle">前の層</text>
+<rect x="450" y="326" width="152" height="58" rx="8" fill="#2f6b12"/>
+<text x="526" y="365" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">中央8層</text>
+<rect x="620" y="326" width="100" height="58" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="670" y="364" font-size="26" fill="#17211b" text-anchor="middle">後の層</text>
+<text x="526" y="428" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">24層を32層分として使う</text>
+
+<path d="M742 320H776" stroke="#2f6b12" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+
+<rect x="784" y="190" width="220" height="260" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="894" y="234" font-size="26" fill="#5d6962" text-anchor="middle">変換</text>
+<text x="894" y="304" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">音の単位を</text>
+<text x="894" y="352" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">音声にする</text>
+<text x="894" y="418" font-size="26" fill="#5d6962" text-anchor="middle">拡散モデルなど</text>
+
+<path d="M1010 320H1044" stroke="#2f6b12" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+
+<rect x="1052" y="190" width="180" height="260" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="1142" y="234" font-size="26" fill="#5d6962" text-anchor="middle">完成</text>
+<text x="1142" y="304" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">歌入り</text>
+<text x="1142" y="352" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">の曲</text>
+<text x="1142" y="418" font-size="26" fill="#5d6962" text-anchor="middle">30言語対応</text>
+
+<rect x="48" y="480" width="400" height="192" rx="12" fill="#e3eeda"/>
+<text x="248" y="520" font-size="26" fill="#17211b" text-anchor="middle">音が出始めるまで</text>
+<text x="248" y="602" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">約4.4秒</text>
+<text x="248" y="650" font-size="26" fill="#5d6962" text-anchor="middle">GPUがRTX 5090の場合</text>
+
+<circle cx="500" cy="515" r="8" fill="#2f6b12"/>
+<text x="526" y="526" font-size="30" fill="#17211b">GPUメモリは8GBから、CPUでも動く</text>
+<circle cx="500" cy="575" r="8" fill="#c4501a"/>
+<text x="526" y="586" font-size="30" fill="#17211b">公開モデルで最高点、ただし自社測定</text>
+<circle cx="500" cy="635" r="8" fill="#c4501a"/>
+<text x="526" y="646" font-size="30" fill="#17211b">重み（学習結果）は独自ライセンス</text>
+</svg>

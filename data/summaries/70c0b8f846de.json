@@ -1,0 +1,26 @@
+{
+ "id": "70c0b8f846de",
+ "url": "https://spirali.github.io/blog/apfmt/",
+ "title": "apfmt: A Pretty Expressive Rust formatter",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/cj2gt3/apfmt_pretty_expressive_rust_formatter",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:06:58Z",
+ "status": "ok",
+ "reading_minutes": 27,
+ "summary": "apfmtは、Rustのコード整形ツール（書き方の見た目を自動でそろえる道具）を一から作った実験的なプロジェクトである。標準のrustfmtは多くの箇所を局所的なルールで決めるため、文全体では行数が増えることがある。apfmtは2023年の論文「A Pretty Expressive Printer」の考え方を土台に、文全体の配置の候補同士を比べて選ぶ。記事の例では、rustfmtで9行になる文が7行に収まる。\n\n仕組みは2段階に分かれる。まずRustの文法を知る部分が、ありうる配置をDocという小さな中間言語で表す。共通部分を使い回すので、候補が指数的に増えても表現は小さい。次に、Rustを知らないリゾルバ（最良の配置を選ぶ部分）が、はみ出し量と行数からなるコストと、最終行の長さを比べる。どちらの面でも他に劣る候補は捨て、パレートフロンティア（互いに優劣がつかない候補の集まり）だけを残す。著者はさらに、はみ出しの罰則を論文の2乗から「線形＋1行ごとの定数」に変え、Rust向けの演算子も加えた。\n\nrustfmtが黙って消すことのあるコメントも、著者の知る限りすべて残し、未対応の構文で整形を諦めた箇所は原則として警告する。著者の16コア機では、全スレッドを使うcargo apfmtはcargo fmtの2〜4倍速いが、1スレッドの整形処理そのものは1.3〜3倍遅い。著者は、選ぶ仕組みは単純に保てた一方、RustをDocに変換する規則、特にコメントの扱いは予想よりずっと複雑だったと振り返っている。",
+ "points": [
+  "apfmtは局所ルールではなく配置全体のコストを比べ、より行数の少ない整形を見つけられる。",
+  "Rustの規則を知る部分と最良の配置を選ぶ部分を分け、間を中間言語Docでつないでいる。",
+  "コストと最終行の長さの両面で劣る候補を捨てるため、残る候補は実用上ほぼ10未満に収まる。",
+  "rustfmtが消すことのあるコメントを残し、未対応構文で諦めた箇所は原則として警告する。",
+  "並列実行ではcargo fmtより2〜4倍速いが、1スレッドの整形処理は1.3〜3倍遅い。"
+ ],
+ "why_you": "メタ情報に一致したトピックはないため、登録済みの興味との直接のつながりは示せない。普段使うコード整形ツールが改行位置をどう決めているのかを、具体例で学べる記事である。",
+ "discussion": "渡されたコメントは3件で、いずれもおおむね好意的だった。配置全体を比べる方針や、コメントを消さない点が評価されている。あるコメントは、ツールの乱立に反対するつもりで読み始めたが、改善例を見て納得したと述べ、独立したツールのままにせず**rustfmt本体に取り込んでほしい**と望んでいる。\n\n一方、細部の好みでは異論もある。\n\n- **はみ出しの罰則**: 深い字下げは使える横幅を減らすので、もっと重く罰するべきだという意見がある。このコメントは、記事のpolarsの例では著者が退けた2乗方式の結果のほうがよいとしている。\n- **1要素のタプル**: 唯一の引数として渡すときの整形は、読みやすさがあまり増えないのに場所を取るという指摘がある。\n\nrustfmtが長い文字列などを含む行の整形を諦めてしまうことへの不満も挙がり、手を焼いているコードベースでapfmtを試したいという声があった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='70' font-size='40' font-weight='bold'>候補を全部表してから最良を選ぶ</text><rect x='50' y='120' width='310' height='190' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='205' y='180' font-size='32' font-weight='bold'>整形ルール</text><text x='205' y='232' font-size='28'>Rustを知る</text><text x='205' y='274' font-size='28'>候補を挙げる</text><rect x='445' y='120' width='310' height='190' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='600' y='180' font-size='32' font-weight='bold' fill='#2f6b12'>Doc</text><text x='600' y='232' font-size='28'>全候補を</text><text x='600' y='274' font-size='28'>小さく表す</text><rect x='840' y='120' width='310' height='190' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='995' y='180' font-size='32' font-weight='bold'>リゾルバ</text><text x='995' y='232' font-size='28'>Rustを知らない</text><text x='995' y='274' font-size='28'>最良を選ぶ</text><path d='M372 215 H418' stroke='#2f6b12' stroke-width='6' fill='none'/><polygon points='416,201 436,215 416,229' fill='#2f6b12'/><path d='M767 215 H813' stroke='#2f6b12' stroke-width='6' fill='none'/><polygon points='811,201 831,215 811,229' fill='#2f6b12'/><text x='600' y='385' font-size='32' font-weight='bold'>記事の例：同じ文の整形結果</text><rect x='50' y='420' width='530' height='200' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='315' y='475' font-size='32' font-weight='bold'>rustfmt</text><text x='315' y='525' font-size='28'>局所的なルールで決定</text><text x='315' y='588' font-size='40' font-weight='bold' fill='#c4501a'>9行</text><rect x='620' y='420' width='530' height='200' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='885' y='475' font-size='32' font-weight='bold'>apfmt</text><text x='885' y='525' font-size='28'>配置全体のコストを比較</text><text x='885' y='588' font-size='40' font-weight='bold' fill='#2f6b12'>7行</text></g></svg>",
+ "diagram_caption": "apfmtの2段階の仕組みと、rustfmtとの結果の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

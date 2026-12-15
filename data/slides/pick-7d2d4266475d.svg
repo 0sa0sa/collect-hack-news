@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">IKEAの空気質モニターを後付け基板で補正</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12">本体ソフトは変えず、センサーの空き枠に補正値を書いて温度のズレを直す</text>
+<rect x="48" y="210" width="300" height="240" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="198" y="256" font-size="26" fill="#c4501a" text-anchor="middle">補正前のズレ</text>
+<text x="198" y="338" font-size="62" font-weight="700" fill="#c4501a" text-anchor="middle">約1.7°C</text>
+<text x="198" y="388" font-size="28" fill="#17211b" text-anchor="middle">温度が高く出る</text>
+<text x="198" y="428" font-size="26" fill="#5d6962" text-anchor="middle">（作者の個体）</text>
+<rect x="388" y="210" width="240" height="106" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="508" y="254" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">本体マイコン</text>
+<text x="508" y="294" font-size="26" fill="#5d6962" text-anchor="middle">IKEAのまま</text>
+<rect x="932" y="210" width="300" height="106" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1082" y="254" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">センサー</text>
+<text x="1082" y="294" font-size="26" fill="#2f6b12" text-anchor="middle">内部で補正が効く</text>
+<line x1="630" y1="264" x2="930" y2="264" stroke="#5d6962" stroke-width="5"/>
+<text x="780" y="246" font-size="26" fill="#5d6962" text-anchor="middle">通信線（I²C）</text>
+<line x1="780" y1="348" x2="780" y2="284" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="780,268 769,288 791,288" fill="#2f6b12"/>
+<text x="800" y="322" font-size="26" font-weight="700" fill="#2f6b12">補正値</text>
+<rect x="650" y="350" width="260" height="100" rx="12" fill="#2f6b12"/>
+<text x="780" y="392" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">追加基板</text>
+<text x="780" y="430" font-size="26" fill="#ffffff" text-anchor="middle">小型マイコン</text>
+<line x1="508" y1="318" x2="508" y2="336" stroke="#5d6962" stroke-width="4"/>
+<polygon points="508,348 498,332 518,332" fill="#5d6962"/>
+<rect x="388" y="350" width="240" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="508" y="392" font-size="26" fill="#17211b" text-anchor="middle">本体の画面にも</text>
+<text x="508" y="430" font-size="26" fill="#17211b" text-anchor="middle">補正が反映</text>
+<line x1="912" y1="400" x2="954" y2="400" stroke="#2f6b12" stroke-width="4"/>
+<polygon points="968,400 950,390 950,410" fill="#2f6b12"/>
+<rect x="972" y="350" width="260" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1102" y="392" font-size="26" fill="#17211b" text-anchor="middle">測定値をWi-Fiで</text>
+<text x="1102" y="430" font-size="26" fill="#17211b" text-anchor="middle">家庭内の管理ソフトへ</text>
+<rect x="48" y="500" width="378" height="160" rx="12" fill="#e3eeda"/>
+<text x="237" y="570" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">IKEAのソフトは</text>
+<text x="237" y="616" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">書き換えない</text>
+<rect x="451" y="500" width="378" height="160" rx="12" fill="#e3eeda"/>
+<text x="640" y="570" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">CO₂は換気した</text>
+<text x="640" y="616" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">外気並みの空気で校正</text>
+<rect x="854" y="500" width="378" height="160" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1043" y="570" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">基板の発熱も誤差に</text>
+<text x="1043" y="616" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">開封で保証は無効</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "id": "d441898fcf28",
+ "url": "https://arxiv.org/abs/2612.19018",
+ "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50906326",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:04:35Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "LLM（大規模言語モデル）の答えの質は、モデル本体だけでなく「ハーネス」（何を記憶し、取り出し、モデルに見せるかを決める仕組み）にも左右される。この論文が提案するHarnessKGは、モデルの重みを変えず、外部の記憶を自動で改良する手法だ。記憶はハイパーグラフ（3つ以上の要素の関係も1本の線で表せるグラフ）で持ち、ラベルの手がかりや、紛らわしいラベルの見分け方などを収める。\n\n改良は進化的な探索で進む。作成役のLLMが記憶の仕様を書き、決まった手順のプログラムがグラフに変換し、固定したLLMが検証用の問題を解いて採点する。失敗例をもとに書き直し、成績の良い候補を残す。病名予測・化学の逆合成・罪名予測の3課題で、平均正答率は記憶なしの29.3%から54.0%に上がった。選ばれた記憶を別のモデルにそのまま渡しても、平均27.0ポイント改善したという。\n\nただし限界もある。比較手法のうちMCEに対する平均の優位について、著者は確かな差とは主張していない。グラフ構造そのものの効果がはっきり見えたのは主に罪名予測だった。検証は1問1回の呼び出しで答える予測課題に限られ、主要な比較の試行も3シードと少ない。なお、この要約は論文の先頭15ページ分のテキストに基づく。",
+ "points": [
+  "モデルの重みは固定し、外部記憶の中身と構造を探索で最適化する手法を提案した。",
+  "記憶の候補は検証データで採点し、成績が良くなったものだけを選び残す。",
+  "3課題の平均正答率は、記憶なしの29.3%から54.0%に向上した。",
+  "選んだ記憶は、作り直さず別のモデルに渡しても平均27.0ポイントの改善を示した。",
+  "MCEとの平均差は確定的でなく、探索の個々の操作の効果も切り分けられていない。"
+ ],
+ "why_you": "AIエージントやLLMアプリの開発では、モデルに何を覚えさせ、何を見せるかの設計が課題になる。この論文は、その記憶を手作業でなく採点と選抜で育てる方法を、比較実験と限界も含めて示している。",
+ "discussion": "渡されたコメントは2件だけで、賛否の大きな傾向までは読み取れない。\n\n- **近い使い方をしている人の声**: あるコメントは、別のツールでよく似たグラフ型の記憶を使っていると述べる。ただし、何をグラフに入れるかの合格基準は設けておらず、主な目的はモデルの提供元を切り替える際の手間や誤りを減らすことだという。\n- **用途への疑問**: 別のコメントは、コーディング向けの手法なのか、ベンチマークがコーディングの実態を表しているのかを問う。変化し続けるコードベースでは、記憶がかえって害になると感じる人が多いという指摘だ。\n\n論文が評価したのは医療・化学・法律の予測課題で、渡された範囲にコーディングでの評価は見当たらない。この疑問への答えは論文からは分からない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c4501a\"/></marker></defs><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#17211b\">採点と選抜で外部記憶を育てる</text><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"45\" y=\"140\" width=\"240\" height=\"140\" rx=\"12\"/><rect x=\"335\" y=\"140\" width=\"240\" height=\"140\" rx=\"12\"/><rect x=\"625\" y=\"140\" width=\"240\" height=\"140\" rx=\"12\"/><rect x=\"915\" y=\"140\" width=\"240\" height=\"140\" rx=\"12\"/></g><g font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\"><g font-weight=\"bold\"><text x=\"165\" y=\"198\">作成役のLLM</text><text x=\"455\" y=\"198\">変換プログラム</text><text x=\"745\" y=\"198\">固定したLLM</text><text x=\"1035\" y=\"198\">選抜</text></g><text x=\"165\" y=\"245\">記憶案を書く</text><text x=\"455\" y=\"245\">グラフにする</text><text x=\"745\" y=\"245\">検証問題で採点</text><text x=\"1035\" y=\"245\">良い案を残す</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#a)\"><path d=\"M289 210H331\"/><path d=\"M579 210H621\"/><path d=\"M869 210H911\"/><path d=\"M1035 284V466\"/><path d=\"M801 535H759\"/><path d=\"M421 535H379\"/></g><path d=\"M745 284V340H165V286\" stroke=\"#c4501a\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#b)\"/><text x=\"455\" y=\"385\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">失敗例をもとに書き直す</text><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"><rect x=\"45\" y=\"470\" width=\"330\" height=\"130\" rx=\"12\"/><rect x=\"425\" y=\"470\" width=\"330\" height=\"130\" rx=\"12\"/><rect x=\"805\" y=\"470\" width=\"350\" height=\"130\" rx=\"12\"/></g><g font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"980\" y=\"545\">選んだ記憶を固定</text><text x=\"590\" y=\"545\">関連部分を取り出す</text><text x=\"210\" y=\"545\">LLMが1回で回答</text></g><text x=\"45\" y=\"450\" font-size=\"28\" fill=\"#5d6962\">本番で使うとき</text></svg>",
+ "diagram_caption": "記憶案を作り、採点し、選んで固定するまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/2612.19018",
+  "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+  "publisher": "arXiv",
+  "minutes": 38,
+  "captions": null
+ }
+}

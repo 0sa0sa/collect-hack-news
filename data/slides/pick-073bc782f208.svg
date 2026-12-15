@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">Windowsの新しい隔離機能NtBasic</text>
+<text x="48" y="152" font-size="30" font-weight="700" fill="#2f6b12">安全性は要求の種類の数だけでなく、渡す権限の選び方にも左右される</text>
+
+<rect x="48" y="200" width="310" height="140" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="203" y="262" font-size="34" font-weight="700" text-anchor="middle">NtBasic</text>
+<text x="203" y="308" font-size="26" text-anchor="middle" fill="#5d6962">権限を絞ったアプリ</text>
+
+<rect x="548" y="200" width="270" height="140" rx="12" fill="#e3eeda"/>
+<text x="683" y="262" font-size="34" font-weight="700" text-anchor="middle">ブローカー</text>
+<text x="683" y="308" font-size="26" text-anchor="middle" fill="#5d6962">信頼された仲介役</text>
+
+<rect x="1012" y="200" width="220" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="4"/>
+<text x="1122" y="262" font-size="34" font-weight="700" text-anchor="middle">ファイル</text>
+<text x="1122" y="308" font-size="26" text-anchor="middle" fill="#5d6962">読み書きの対象</text>
+
+<line x1="830" y1="270" x2="984" y2="270" stroke="#2f6b12" stroke-width="5"/>
+<path d="M1002 270 L982 259 L982 281 Z" fill="#2f6b12"/>
+<text x="914" y="250" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">①開く</text>
+
+<line x1="536" y1="270" x2="386" y2="270" stroke="#2f6b12" stroke-width="5"/>
+<path d="M368 270 L388 259 L388 281 Z" fill="#2f6b12"/>
+<text x="453" y="250" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">②権限つきの</text>
+<text x="453" y="310" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">参照を渡す</text>
+
+<path d="M203 350 L203 400 L1122 400 L1122 370" fill="none" stroke="#c4501a" stroke-width="4" stroke-dasharray="12 8"/>
+<path d="M1122 350 L1111 370 L1133 370 Z" fill="#c4501a"/>
+<rect x="433" y="378" width="460" height="44" fill="#ffffff"/>
+<text x="663" y="409" font-size="26" font-weight="700" text-anchor="middle" fill="#c4501a">× 名前を指定して直接は開けない</text>
+
+<rect x="48" y="456" width="380" height="216" rx="12" fill="#e3eeda"/>
+<text x="238" y="574" font-size="108" font-weight="700" text-anchor="middle" fill="#2f6b12">29<tspan font-size="44" dx="8">種類</tspan></text>
+<text x="238" y="636" font-size="26" text-anchor="middle">OSの中核に出せる要求</text>
+
+<circle cx="484" cy="492" r="9" fill="#2f6b12"/>
+<text x="512" y="502" font-size="30">ファイルは仲介役が渡した参照で読み書き</text>
+<line x1="472" y1="528" x2="1232" y2="528" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="484" cy="564" r="9" fill="#2f6b12"/>
+<text x="512" y="574" font-size="30">プレビュー版の試験で脱出経路は見つからず</text>
+<line x1="472" y1="600" x2="1232" y2="600" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="484" cy="636" r="9" fill="#c4501a"/>
+<text x="512" y="646" font-size="30">別の新機能TrustedAppは動作未確認</text>
+</g>
+</svg>

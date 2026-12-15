@@ -1,0 +1,26 @@
+{
+ "id": "f71f6864eb0b",
+ "url": "https://maevyn.codes/open-source-inc",
+ "title": "Open Source, Inc: The World's Largest Company Doesn't Even Exist",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/l8tuyr/open_source_inc_world_s_largest_company",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:05:50Z",
+ "status": "ok",
+ "reading_minutes": 28,
+ "summary": "オープンソースソフトウェア（OSS、ソースコードが公開され誰でも使えるソフト）に、もし市販品並みの料金を付けたら年間いくらになるかを試算したエッセイ。著者は、OSSの価値は経済統計に表れにくい「暗黒物質」のようなものだとし、自由ソフトウェア運動が起きなかった世界を想定して請求額を見積もる。\n\n計算の軸はCPUコア数である。直近6年のサーバー出荷台数などから、対象を約36億コアと推定。OSにはWindows Server、データベースにはSQL Serverの価格を当てはめ、既存の売上を差し引くと、年間約9,613億〜3.28兆ドルになった。低い側でも、売上高でAmazonを上回り世界最大の企業になる計算だ。ライブラリやプログラミング言語などは含めていない。一方、維持に投じられている費用は、引用された推計で年約77億ドルまたは約378億ドルにとどまる。\n\nただし、これは市場が実際に払う額の予測ではない。定価を使い、有料なら利用が減るといった市場の変化も織り込んでいないため、著者自身も数字は現実離れしていると認める。1台あたりのコア数などにも粗い仮定がある。それでも著者は、営業担当や従来型の管理職なしに、分散した技術者の共同作業が世界の基盤を支えている点こそ注目すべきだと主張している。",
+ "points": [
+  "OSSのOSとデータベースを市販品の価格で換算すると、年間約9,613億〜3.28兆ドルになるという試算。",
+  "出荷台数から推定した約36億コアに、Windows ServerとSQL Serverの価格を掛けて算出した。",
+  "定価が前提で市場の適応も考慮しないため、実際の支払額の予測ではないと著者は断っている。",
+  "Microsoftの売上から逆算し、Windowsが動くサーバーコアは現実的には1割を大きく下回ると推定した。",
+  "OSSの維持費の推計は年約77億〜378億ドルで、試算上の価値に比べてごくわずかだとしている。"
+ ],
+ "why_you": "LinuxやPostgres、各種フレームワークなど、開発者が手元で無料で使っている道具の経済的な重みを考える材料になります。商用ライセンスだった場合の費用感や、少ない維持費で支えられている現状を知る手がかりにもなります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\">OSSに値札を付けたら（低めの試算）</text><rect x=\"50\" y=\"225\" width=\"270\" height=\"170\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"185\" y=\"295\" font-size=\"28\">対象のサーバー</text><text x=\"185\" y=\"350\" font-size=\"34\" font-weight=\"bold\">約36億コア</text><rect x=\"420\" y=\"150\" width=\"330\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"585\" y=\"205\" font-size=\"28\">OSの料金</text><text x=\"585\" y=\"257\" font-size=\"34\" font-weight=\"bold\">年6,336億ドル</text><rect x=\"420\" y=\"330\" width=\"330\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"585\" y=\"385\" font-size=\"28\">データベースの料金</text><text x=\"585\" y=\"437\" font-size=\"34\" font-weight=\"bold\">年5,250億ドル</text><rect x=\"850\" y=\"205\" width=\"300\" height=\"210\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1000\" y=\"262\" font-size=\"28\" fill=\"#ffffff\">既存の売上を引く</text><text x=\"1000\" y=\"308\" font-size=\"28\" fill=\"#ffffff\">−1,973億ドル</text><text x=\"1000\" y=\"372\" font-size=\"36\" font-weight=\"bold\" fill=\"#ffffff\">年9,613億ドル</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M325 290 L412 230\" marker-end=\"url(#arrow)\"/><path d=\"M325 330 L412 390\" marker-end=\"url(#arrow)\"/><path d=\"M755 225 L842 275\" marker-end=\"url(#arrow)\"/><path d=\"M755 395 L842 345\" marker-end=\"url(#arrow)\"/></g><text x=\"600\" y=\"560\" font-size=\"36\" font-weight=\"bold\" fill=\"#c4501a\">実際の請求額は 0ドル</text><text x=\"600\" y=\"615\" font-size=\"28\" fill=\"#5d6962\">ライブラリや言語などは未計上</text></g></svg>",
+ "diagram_caption": "コア数に市販品の価格を掛けてOSSの請求額を見積もる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

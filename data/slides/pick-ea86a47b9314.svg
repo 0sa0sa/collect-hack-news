@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5d6962"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4501a"/></marker>
+</defs>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">暗号研究者、AI企業に利用制限の緩和を要望</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="600">弱点探しの制限は、攻撃者より守る側を不利にしかねないと訴えた。</text>
+
+<rect x="48" y="196" width="320" height="114" rx="12" fill="#e3eeda"/>
+<text x="208" y="244" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">守る側</text>
+<text x="208" y="286" font-size="26" fill="#17211b" text-anchor="middle">暗号の研究者</text>
+<line x1="380" y1="253" x2="468" y2="253" stroke="#5d6962" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#g)"/>
+<rect x="480" y="196" width="320" height="114" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="640" y="244" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">最先端AIモデル</text>
+<text x="640" y="286" font-size="26" font-weight="600" fill="#c4501a" text-anchor="middle">2社が新たに制限</text>
+<line x1="812" y1="253" x2="900" y2="253" stroke="#5d6962" stroke-width="5" stroke-dasharray="12 8" marker-end="url(#g)"/>
+<rect x="912" y="196" width="320" height="114" rx="12" fill="#e3eeda"/>
+<text x="1072" y="244" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">弱点を調べにくい</text>
+<text x="1072" y="286" font-size="26" fill="#5d6962" text-anchor="middle">防御に必要な作業なのに</text>
+
+<rect x="48" y="334" width="320" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="382" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">攻撃する側</text>
+<text x="208" y="424" font-size="26" fill="#17211b" text-anchor="middle">弱点を悪用したい人</text>
+<line x1="380" y1="391" x2="468" y2="391" stroke="#c4501a" stroke-width="5" marker-end="url(#r)"/>
+<rect x="480" y="334" width="320" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="382" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">別のAIモデル</text>
+<text x="640" y="424" font-size="26" fill="#5d6962" text-anchor="middle">代わりに使える</text>
+<line x1="812" y1="391" x2="900" y2="391" stroke="#c4501a" stroke-width="5" marker-end="url(#r)"/>
+<rect x="912" y="334" width="320" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1072" y="382" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">同じ弱点を探せる</text>
+<text x="1072" y="424" font-size="26" fill="#c4501a" text-anchor="middle">攻撃側が有利になる恐れ</text>
+
+<rect x="48" y="488" width="400" height="184" rx="12" fill="#2f6b12"/>
+<text x="248" y="534" font-size="26" fill="#ffffff" text-anchor="middle">研究者側の要求</text>
+<text x="248" y="588" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">制限は狭く絞り</text>
+<text x="248" y="640" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">研究者に利用を</text>
+
+<circle cx="500" cy="518" r="8" fill="#2f6b12"/>
+<text x="526" y="528" font-size="28" fill="#17211b">2社は一部の暗号に弱点が判明したと説明</text>
+<line x1="492" y1="549" x2="1232" y2="549" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="500" cy="580" r="8" fill="#2f6b12"/>
+<text x="526" y="590" font-size="28" fill="#17211b">弱点探しは安全な暗号の設計に欠かせない</text>
+<line x1="492" y1="611" x2="1232" y2="611" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="500" cy="642" r="8" fill="#c4501a"/>
+<text x="526" y="652" font-size="28" fill="#17211b">弱点のある暗号の種類や深刻さは不明</text>
+</svg>

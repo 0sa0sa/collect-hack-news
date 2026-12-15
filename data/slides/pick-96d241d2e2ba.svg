@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="56" y="102" font-size="52" font-weight="700">GPUなしで動く3Dゲームエンジン</text>
+<text x="56" y="158" font-size="30" fill="#2f6b12" font-weight="700">無駄な描画を省けば、インタプリタ言語だけでも720p・60fpsで動く</text>
+
+<rect x="56" y="192" width="352" height="256" rx="12" fill="#e3eeda"/>
+<rect x="464" y="192" width="352" height="256" rx="12" fill="#e3eeda"/>
+<rect x="872" y="192" width="352" height="256" rx="12" fill="#e3eeda"/>
+
+<g fill="#2f6b12">
+<rect x="418" y="316" width="20" height="8"/>
+<path d="M436 304 L456 320 L436 336 Z"/>
+<rect x="826" y="316" width="20" height="8"/>
+<path d="M844 304 L864 320 L844 336 Z"/>
+</g>
+
+<g font-size="30" font-weight="700" text-anchor="middle">
+<text x="232" y="240">手前の面から処理</text>
+<text x="640" y="240">塗った所は飛ばす</text>
+<text x="1048" y="240">画素を計算して書く</text>
+</g>
+
+<g stroke="#2f6b12" stroke-width="3">
+<rect x="104" y="264" width="84" height="84" fill="#2f6b12"/>
+<rect x="208" y="274" width="64" height="64" fill="#ffffff"/>
+<rect x="292" y="282" width="48" height="48" fill="#ffffff"/>
+</g>
+<g font-size="28" font-weight="700" text-anchor="middle">
+<text x="146" y="316" fill="#ffffff">1</text>
+<text x="240" y="316">2</text>
+<text x="316" y="316">3</text>
+</g>
+
+<rect x="500" y="280" width="84" height="52" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<rect x="588" y="280" width="104" height="52" fill="#2f6b12" stroke="#2f6b12" stroke-width="3"/>
+<rect x="696" y="280" width="84" height="52" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<g font-size="26" font-weight="700" text-anchor="middle">
+<text x="542" y="315">塗る</text>
+<text x="640" y="315" fill="#ffffff">済み</text>
+<text x="738" y="315">塗る</text>
+</g>
+
+<g stroke="#2f6b12" stroke-width="2">
+<rect x="964" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="992" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="1020" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="1048" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="1076" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="1104" y="264" width="28" height="28" fill="#2f6b12"/>
+<rect x="964" y="292" width="28" height="28" fill="#2f6b12"/>
+<rect x="992" y="292" width="28" height="28" fill="#2f6b12"/>
+<rect x="1020" y="292" width="28" height="28" fill="#2f6b12"/>
+<rect x="1048" y="292" width="28" height="28" fill="#ffffff"/>
+<rect x="1076" y="292" width="28" height="28" fill="#ffffff"/>
+<rect x="1104" y="292" width="28" height="28" fill="#ffffff"/>
+<rect x="964" y="320" width="28" height="28" fill="#ffffff"/>
+<rect x="992" y="320" width="28" height="28" fill="#ffffff"/>
+<rect x="1020" y="320" width="28" height="28" fill="#ffffff"/>
+<rect x="1048" y="320" width="28" height="28" fill="#ffffff"/>
+<rect x="1076" y="320" width="28" height="28" fill="#ffffff"/>
+<rect x="1104" y="320" width="28" height="28" fill="#ffffff"/>
+</g>
+
+<g font-size="26" text-anchor="middle">
+<text x="232" y="390">BSP木：空間を分けて</text>
+<text x="232" y="426">面を前後順に並べる</text>
+<text x="640" y="390">Sバッファ：行ごとに</text>
+<text x="640" y="426">描画済み区間を記録</text>
+<text x="1048" y="390">Plush言語のコードで</text>
+<text x="1048" y="426">全画素の色を決める</text>
+</g>
+
+<rect x="57" y="481" width="406" height="182" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="260" y="584" font-size="92" font-weight="700" fill="#2f6b12" text-anchor="middle">60fps</text>
+<text x="260" y="636" font-size="26" fill="#5d6962" text-anchor="middle">720p・MacBook Air M5</text>
+
+<g fill="#2f6b12">
+<circle cx="516" cy="512" r="8"/>
+<circle cx="516" cy="574" r="8"/>
+<circle cx="516" cy="636" r="8"/>
+</g>
+<g font-size="28">
+<text x="542" y="522">中核の描画処理は毎秒約64メガピクセル</text>
+<text x="542" y="584">面を細かく分割し、事前計算なしで影も表現</text>
+<text x="542" y="646">手法の多くはPythonなどにも応用可</text>
+</g>
+</g>
+</svg>

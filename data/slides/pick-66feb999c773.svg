@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">Dedalus Machines：眠る仮想マシン</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12">放置すると眠り、ファイルを残したままミリ秒単位で復帰するとうたうVM</text>
+
+<rect x="48" y="185" width="480" height="145" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="226" font-size="28" font-weight="700" fill="#c4501a">Lambda（関数実行）</text>
+<text x="72" y="268" font-size="26" fill="#17211b">安いが root 権限なし</text>
+<text x="72" y="308" font-size="26" fill="#17211b">実行は 15 分まで</text>
+
+<rect x="48" y="350" width="480" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="391" font-size="28" font-weight="700" fill="#c4501a">EC2（仮想サーバー）</text>
+<text x="72" y="435" font-size="26" fill="#17211b">本物だがサイズ固定</text>
+<text x="72" y="475" font-size="26" fill="#17211b">起動にかかった時間</text>
+<text x="428" y="475" font-size="56" font-weight="700" fill="#c4501a" text-anchor="middle">約2分</text>
+
+<text x="578" y="318" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">両取り</text>
+<path d="M544 343 H592" stroke="#2f6b12" stroke-width="8" fill="none"/>
+<path d="M590 325 L614 343 L590 361 Z" fill="#2f6b12"/>
+
+<rect x="628" y="185" width="604" height="315" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="930" y="235" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">Dedalus Machines</text>
+
+<rect x="652" y="262" width="200" height="126" rx="10" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="752" y="315" font-size="34" font-weight="700" fill="#5d6962" text-anchor="middle">眠る</text>
+<text x="752" y="360" font-size="26" fill="#17211b" text-anchor="middle">計算を停止</text>
+
+<rect x="1008" y="262" width="200" height="126" rx="10" fill="#2f6b12"/>
+<text x="1108" y="315" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">動く</text>
+<text x="1108" y="360" font-size="26" fill="#ffffff" text-anchor="middle">増減も自由</text>
+
+<text x="930" y="287" font-size="26" fill="#17211b" text-anchor="middle">アクセス</text>
+<path d="M864 309 H982" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M980 298 L998 309 L980 320 Z" fill="#2f6b12"/>
+<path d="M996 341 H880" stroke="#5d6962" stroke-width="5" fill="none"/>
+<path d="M882 330 L864 341 L882 352 Z" fill="#5d6962"/>
+<text x="930" y="382" font-size="26" fill="#17211b" text-anchor="middle">放置</text>
+
+<rect x="652" y="412" width="556" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="930" y="454" font-size="28" fill="#17211b" text-anchor="middle">ファイルは保管サービス（S3など）へ</text>
+
+<circle cx="60" cy="551" r="8" fill="#2f6b12"/>
+<text x="84" y="560" font-size="28" fill="#17211b">root権限やDockerが使える本物のVM</text>
+<circle cx="60" cy="599" r="8" fill="#2f6b12"/>
+<text x="84" y="608" font-size="28" fill="#17211b">CPU・メモリ・容量を動かしたまま増減</text>
+<circle cx="60" cy="647" r="8" fill="#2f6b12"/>
+<text x="84" y="656" font-size="28" fill="#17211b">故障しても別のホストで自動復帰</text>
+
+<rect x="800" y="530" width="432" height="132" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1016" y="586" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">料金・性能の測定結果は</text>
+<text x="1016" y="630" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">本文に示されていない</text>
+</svg>

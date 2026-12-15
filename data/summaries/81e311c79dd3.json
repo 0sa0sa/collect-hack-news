@@ -1,0 +1,26 @@
+{
+ "id": "81e311c79dd3",
+ "url": "https://kybersql.com/whitepaper",
+ "title": "Kyber – An OSS in-database reactivity engine for live queries in Postgres",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50907117",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:04:59Z",
+ "status": "ok",
+ "reading_minutes": 20,
+ "summary": "Kyberは、Postgresに組み込む拡張機能で、結果が一意に定まるSELECT文を「ライブクエリ（データが変わると結果も自動で更新される問い合わせ）」に変える。従来は、定期的に問い合わせ直す方法や、別サーバーへデータを複製して差分を計算する方法が一般的だった。Kyberは外部サービスを置かず、処理をすべてPostgres内部で行う。\n\n仕組みの中心は、クエリが実際に読んだ索引の範囲と行のキーを実行時に記録することだ。書き込みが確定すると、WAL（変更を記録するログ）を読み取って記録と照合し、関係するクエリだけを再評価して、変わった行だけを送る。条件が合えば、変更された行のキーだけを調べるため、全体の再実行も避けられる。再評価は購読者の権限で行うので、RLS（行単位のアクセス制御）も保たれる。作者の測定では、静かな負荷での確定から通知までの中央値は0.3〜0.4ミリ秒だった。\n\n一方で制約もある。現在時刻や乱数に依存するクエリは拒否される。C拡張を導入できる環境が必要で、異常終了するとPostgres全体の復旧処理が走る。Postgres 14〜18ではWALの設定変更と再起動が必要で、更新時のログ量も増える。大規模な複数テーブルの連続分析は、専用の外部エンジンのほうが優位だとしている。",
+ "points": [
+  "KyberはPostgres 14〜19に対応するMITライセンスのC拡張で、外部サービスを必要としない。",
+  "クエリが実際に読んだ索引の範囲と行のキーを記録し、無関係な書き込みでは再実行しない。",
+  "1,000行の一覧の更新では、通信量が全件再取得の75.2KBから0.40KBに減ったという。",
+  "再評価は購読者の権限と設定で行われるため、行単位のアクセス制御がそのまま効く。",
+  "拡張の異常終了はDB全体に及ぶが、読み取り専用の待機系で動かせば主系から切り離せる。"
+ ],
+ "why_you": "データベースの変更をアプリへ即座に届ける基盤を、外部の同期サーバーなしで組めるかという、インフラ構成の選択に関わる記事です。マネージド環境で使えるか、障害がどこまで及ぶか、ログ量がどれだけ増えるかといった運用面の判断材料も得られます。",
+ "discussion": "試した人からは、とても速いという好意的な感想が出ている。作者も議論に参加し、主な弱点として、多くのマネージドPostgresでは任意のC拡張を入れられず、当面は自前運用が前提になると説明した。一部の事業者とは承認手続きを始めたばかりだという。\n\n実用面では、通知が確実に届く保証はあるのか、購読者ごとに更新頻度の上限を設定できるのかという質問が出た。後者は、大量の項目が動く画面では描画の更新頻度のほうが問題になりやすいという経験に基づく。既存のMaterializeとの違いを問う声もある。\n\n名前への指摘も複数あり、耐量子暗号（量子コンピューターでも破りにくい暗号）のアルゴリズムや、別のリアルタイム配信プロジェクトと紛らわしいとされている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><text x=\"600\" y=\"64\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">読んだ範囲を覚え、差分だけ届ける</text><rect x=\"40\" y=\"100\" width=\"1120\" height=\"420\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"70\" y=\"146\" fill=\"#5d6962\">Postgres の中</text><g fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"70\" y=\"170\" width=\"300\" height=\"100\" rx=\"10\"/><rect x=\"450\" y=\"170\" width=\"340\" height=\"100\" rx=\"10\"/><rect x=\"70\" y=\"360\" width=\"300\" height=\"100\" rx=\"10\"/><rect x=\"450\" y=\"360\" width=\"340\" height=\"100\" rx=\"10\"/><rect x=\"870\" y=\"360\" width=\"260\" height=\"100\" rx=\"10\"/><rect x=\"850\" y=\"565\" width=\"300\" height=\"80\" rx=\"10\"/></g><g text-anchor=\"middle\"><text x=\"220\" y=\"230\">SELECT を実行</text><text x=\"620\" y=\"230\">読んだ範囲と行を記録</text><text x=\"220\" y=\"420\">書き込みを確定</text><text x=\"620\" y=\"420\">ログを記録と照合</text><text x=\"1000\" y=\"420\">該当分だけ再評価</text><text x=\"1000\" y=\"615\">アプリへ差分を配信</text><text x=\"620\" y=\"500\" fill=\"#c4501a\">無関係なら再実行しない</text></g><text x=\"645\" y=\"325\" fill=\"#5d6962\">照合に使う</text><g stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"><line x1=\"370\" y1=\"220\" x2=\"446\" y2=\"220\" marker-end=\"url(#a)\"/><line x1=\"620\" y1=\"270\" x2=\"620\" y2=\"356\" marker-end=\"url(#a)\"/><line x1=\"370\" y1=\"410\" x2=\"446\" y2=\"410\" marker-end=\"url(#a)\"/><line x1=\"790\" y1=\"410\" x2=\"866\" y2=\"410\" marker-end=\"url(#a)\"/><line x1=\"1000\" y1=\"460\" x2=\"1000\" y2=\"561\" marker-end=\"url(#a)\"/></g></g></svg>",
+ "diagram_caption": "読んだ範囲の記録と変更ログを照合し、差分だけを届ける流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

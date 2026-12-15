@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">Schanuel 予想を「証明した」と主張</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">数論の長年の未解決問題を、OpenAI が AI を使って解いたと主張</text>
+
+<text x="48" y="216" font-size="26" fill="#5d6962">予想の中身</text>
+
+<rect x="48" y="236" width="330" height="206" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="213" y="304" font-size="38" font-weight="700" fill="#17211b" text-anchor="middle">m 個の数 z</text>
+<text x="213" y="362" font-size="26" fill="#5d6962" text-anchor="middle">足し算で互いに</text>
+<text x="213" y="400" font-size="26" fill="#5d6962" text-anchor="middle">表せない数を選ぶ</text>
+
+<line x1="388" y1="339" x2="414" y2="339" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="412,325 432,339 412,353" fill="#2f6b12"/>
+
+<rect x="442" y="236" width="330" height="206" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="607" y="304" font-size="38" font-weight="700" fill="#17211b" text-anchor="middle">合計 2m 個</text>
+<text x="607" y="362" font-size="26" fill="#5d6962" text-anchor="middle">それぞれの指数</text>
+<text x="607" y="400" font-size="26" fill="#5d6962" text-anchor="middle">「e の z 乗」を追加</text>
+
+<line x1="782" y1="339" x2="808" y2="339" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="806,325 826,339 806,353" fill="#2f6b12"/>
+
+<rect x="836" y="236" width="396" height="206" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1034" y="282" font-size="28" fill="#17211b" text-anchor="middle">その中に独立な数が必ず</text>
+<text x="1034" y="350" font-size="54" font-weight="700" fill="#2f6b12" text-anchor="middle">m 個以上</text>
+<text x="1034" y="394" font-size="26" fill="#17211b" text-anchor="middle">独立＝有理数係数の</text>
+<text x="1034" y="428" font-size="26" fill="#17211b" text-anchor="middle">多項式で結ばれない</text>
+
+<rect x="48" y="474" width="400" height="198" rx="12" fill="#e3eeda"/>
+<text x="248" y="554" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">5 つ</text>
+<text x="248" y="606" font-size="30" fill="#17211b" text-anchor="middle">e, π, log π, e<tspan dy="-10" font-size="26">π</tspan><tspan dy="10">, π</tspan><tspan dy="-10" font-size="26">e</tspan></text>
+<text x="248" y="650" font-size="26" fill="#17211b" text-anchor="middle">が同時に独立だと導く</text>
+
+<circle cx="506" cy="510" r="22" fill="#2f6b12"/>
+<text x="506" y="520" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="546" y="521" font-size="30" fill="#17211b">四指数予想なども帰結として導く</text>
+
+<line x1="484" y1="542" x2="1232" y2="542" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="506" cy="574" r="22" fill="#2f6b12"/>
+<text x="506" y="584" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="546" y="585" font-size="30" fill="#17211b">指数つき実数の真偽を機械で判定可能に</text>
+
+<line x1="484" y1="606" x2="1232" y2="606" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="506" cy="638" r="22" fill="#2f6b12"/>
+<text x="506" y="648" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="546" y="649" font-size="30" fill="#17211b">AI とともに発展させた理論が証明の柱</text>
+</svg>

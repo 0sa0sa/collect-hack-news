@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">カメラ α7 IV の起動に署名検証なし</text>
+<text x="48" y="152" font-size="30" font-weight="700" fill="#2f6b12">カメラに直接触れられる人なら、認証を回避して任意のコードを動かせる。</text>
+<g text-anchor="middle">
+<rect x="48" y="188" width="360" height="130" fill="#e3eeda"/>
+<rect x="460" y="188" width="360" height="130" fill="#e3eeda"/>
+<rect x="872" y="188" width="360" height="130" fill="#e3eeda"/>
+<g font-size="30" font-weight="700">
+<text x="228" y="242">偽のカードを挿す</text>
+<text x="640" y="242">起動プログラムを読む</text>
+<text x="1052" y="242">隠れた起動モード</text>
+</g>
+<g font-size="26">
+<text x="228" y="290">メモリを直接書き換え</text>
+<text x="640" y="290">更新の復号鍵も入手</text>
+<text x="1052" y="290">外部端子から認証を回避</text>
+</g>
+<g fill="#ffffff" stroke="#c4501a" stroke-width="3">
+<rect x="49.500" y="319.500" width="357" height="137"/>
+<rect x="461.500" y="319.500" width="357" height="137"/>
+<rect x="873.500" y="319.500" width="357" height="137"/>
+</g>
+<g font-size="26" fill="#5d6962">
+<text x="228" y="357">欠けていた守り</text>
+<text x="640" y="357">欠けていた守り</text>
+<text x="1052" y="357">欠けていた守り</text>
+</g>
+<g font-size="26" font-weight="700" fill="#c4501a">
+<text x="228" y="398">触れる範囲の制限</text>
+<text x="228" y="437">（IOMMU）</text>
+<text x="640" y="398">起動時の署名検証</text>
+<text x="640" y="437">機器ごとに違う鍵</text>
+<text x="1052" y="398">書き込み先の検査</text>
+<text x="1052" y="437">（不具合）</text>
+</g>
+</g>
+<g stroke="#2f6b12" stroke-width="6" fill="none">
+<path d="M416 253H436"/>
+<path d="M828 253H848"/>
+</g>
+<g fill="#2f6b12">
+<path d="M434 239L454 253L434 267Z"/>
+<path d="M846 239L866 253L846 267Z"/>
+</g>
+<rect x="49" y="487" width="770" height="184" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<g fill="#2f6b12">
+<circle cx="84" cy="526" r="8"/>
+<circle cx="84" cy="580" r="8"/>
+<circle cx="84" cy="634" r="8"/>
+</g>
+<g font-size="28">
+<text x="110" y="536">暗号鍵は少なくとも同一機種で共通</text>
+<text x="110" y="590">写真の来歴を示す署名鍵も取り出せる</text>
+<text x="110" y="644">チップの弱点は後継世代にも残るという</text>
+</g>
+<rect x="872" y="486" width="360" height="186" fill="#e3eeda"/>
+<text x="1052" y="580" font-size="68" font-weight="700" fill="#2f6b12" text-anchor="middle">32ビット</text>
+<text x="1052" y="636" font-size="28" text-anchor="middle">の認証コードも回避</text>
+</g>
+</svg>

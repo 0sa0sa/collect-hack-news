@@ -1,0 +1,26 @@
+{
+ "id": "4111c3e7ede6",
+ "url": "https://github.com/tenderlove/zruby",
+ "title": "ZRuby: A Ruby Implementation in Zig",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50906148",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:07:26Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "ZRuby は、プログラミング言語 Ruby の処理系(コードを実行するソフト)を Zig 言語で新しく書いたものです。構文解析には Prism、GC(不要になったメモリの自動回収)には MMTk を使えます。もとは、標準の処理系 CRuby 向けの ZJIT に入れる前にコンパイラ技術を試す場でした。今は、言語機能の一部を手放して速さや作りやすさを得る処理系を目指しています。\n\nCRuby との完全な互換は狙わず、よく使われる書き方では高い互換性を保ち、まれな機能は切り捨てる方針です。たとえば `Integer#+` など多くの組み込みメソッドは、モンキーパッチ(既存メソッドの後からの書き換え)ができません。書き換えられない前提があれば、定数の計算を事前に済ませるなどの最適化ができるからです。CRuby では無視される RBS コメント(型の注釈)も強制され、違反すると捕捉できない致命的エラーになります。\n\n現時点では CRuby より遅く、ネイティブコード生成もこれからの計画です。将来は、実行前に機械語へ変換する AOT と、実行中の情報をもとに変換する JIT を組み合わせ、大規模アプリでの高速化を狙います。パターンマッチなどは未実装で、ruby/spec は約 3,790 ファイル中約 2,970 を CI(自動テスト)で実行している段階です。",
+ "points": [
+  "ZRuby は Zig 製の Ruby 実装で、Ruby の開発版(現在 4.1)を対象にしている。",
+  "完全互換は目指さず、まれな機能を手放して最適化の余地を広げる設計である。",
+  "組み込みメソッドの多くは上書きできず、RBS の型コメントは実行時にも強制される。",
+  "GVL(全体ロック)はなく、CPU を並列に使う手段は Ractor だけである。",
+  "現状は CRuby より遅く、AOT と JIT による高速化は今後の目標である。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、言語の自由さをどこまで制限すれば最適化しやすくなるかという設計判断の実例として、言語処理系に詳しくない人にも参考になります。",
+ "discussion": "全体に好意的で、本番で使えるものに育ってほしいという期待の声があります。Ruby 界で知られた開発者の作品だと気づいて見方が変わったという反応もあり、そのコメントは貢献者欄に Claude のロゴがあることには当初難色を示していました。\n\n技術面では、Zig 製といいつつ構文解析器は C、GC は Rust という混成ぶりを面白がる声や、Zig から MMTk を使った感想を尋ねる質問が出ています。普及策として、遅い機能を省いて代替手段と移行手順を示し、AI エージェントに既存コードを移植させる案も挙がりました。\n\n一方、CRuby 並みに成熟したら何が利点になるのかという根本的な問いもあります。承認された人だけが変更を提案できる仕組みの行方にも関心が寄せられています。開発者本人とみられるコメントは、趣味のプロジェクトだと説明しています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='70' font-size='40' font-weight='bold'>自由を少し手放し、最適化の余地を得る</text><text x='300' y='140' font-size='30' font-weight='bold' fill='#c4501a'>制限すること</text><text x='900' y='140' font-size='30' font-weight='bold' fill='#2f6b12'>できるようになること</text><g fill='#ffffff' stroke='#c4501a' stroke-width='3'><rect x='60' y='165' width='480' height='90' rx='10'/><rect x='60' y='280' width='480' height='90' rx='10'/><rect x='60' y='395' width='480' height='90' rx='10'/></g><g fill='#e3eeda' stroke='#2f6b12' stroke-width='3'><rect x='660' y='165' width='480' height='90' rx='10'/><rect x='660' y='280' width='480' height='90' rx='10'/><rect x='660' y='395' width='480' height='90' rx='10'/></g><g font-size='28'><text x='300' y='220'>Integer#+ の上書き</text><text x='300' y='335'>eval の別名呼び出し</text><text x='300' y='450'>型コメントに反する値</text><text x='900' y='220'>定数の計算を先に済ませる</text><text x='900' y='335'>ローカル変数の最適化</text><text x='900' y='450'>型の誤りを確実に検出</text></g><g stroke='#5d6962' stroke-width='5'><line x1='555' y1='210' x2='625' y2='210'/><line x1='555' y1='325' x2='625' y2='325'/><line x1='555' y1='440' x2='625' y2='440'/><line x1='480' y1='585' x2='600' y2='585'/></g><g fill='#5d6962'><polygon points='622,198 646,210 622,222'/><polygon points='622,313 646,325 622,337'/><polygon points='622,428 646,440 622,452'/><polygon points='598,573 622,585 598,597'/></g><line x1='60' y1='520' x2='1140' y2='520' stroke='#5d6962' stroke-width='2'/><g font-size='28'><text x='265' y='595' fill='#5d6962'>現状: CRuby より遅い</text><text x='885' y='595' font-weight='bold' fill='#2f6b12'>目標: AOT と JIT で高速化</text></g></g></svg>",
+ "diagram_caption": "ZRuby が制限する機能と、それで得られるもの",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">管理画面は手持ちのSSHで開ける</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="700">公開ポートや道具を増やす前に、今あるOpenSSHで足りるか確かめよう</text>
+<rect x="48" y="200" width="250" height="260" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="173" y="250" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">手元のPC</text>
+<rect x="72" y="282" width="202" height="142" rx="8" fill="#e3eeda"/>
+<text x="173" y="343" font-size="26" fill="#17211b" text-anchor="middle">ブラウザで</text>
+<text x="173" y="383" font-size="26" fill="#17211b" text-anchor="middle">画面を見る</text>
+<text x="469" y="254" font-size="26" fill="#5d6962" text-anchor="middle">SSH＝暗号化した接続</text>
+<polygon points="312,294 586,294 586,272 628,330 586,388 586,366 312,366" fill="#2f6b12"/>
+<text x="454" y="341" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">ポート転送</text>
+<text x="469" y="434" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">公開ポートは増やさない</text>
+<rect x="642" y="200" width="300" height="260" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="792" y="250" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">サーバー</text>
+<rect x="666" y="282" width="252" height="142" rx="8" fill="#e3eeda"/>
+<text x="792" y="324" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">管理画面</text>
+<text x="792" y="363" font-size="26" fill="#17211b" text-anchor="middle">127.0.0.1のまま</text>
+<text x="792" y="402" font-size="26" fill="#5d6962" text-anchor="middle">（外に非公開）</text>
+<line x1="970" y1="200" x2="970" y2="460" stroke="#d8ded9" stroke-width="3"/>
+<text x="1110" y="336" font-size="140" font-weight="700" fill="#2f6b12" text-anchor="middle">10</text>
+<text x="1110" y="392" font-size="26" fill="#17211b" text-anchor="middle">対話シェルなしの</text>
+<text x="1110" y="430" font-size="26" fill="#17211b" text-anchor="middle">使い方を紹介</text>
+<rect x="48" y="496" width="378" height="160" rx="12" fill="#e3eeda"/>
+<text x="68" y="540" font-size="28" font-weight="700" fill="#2f6b12">中継</text>
+<text x="68" y="586" font-size="26" fill="#17211b">踏み台（中継サーバー）に</text>
+<text x="68" y="626" font-size="26" fill="#17211b">秘密鍵を置かず接続</text>
+<rect x="451" y="496" width="378" height="160" rx="12" fill="#e3eeda"/>
+<text x="471" y="540" font-size="28" font-weight="700" fill="#2f6b12">権限</text>
+<text x="471" y="586" font-size="26" fill="#17211b">バックアップ用の鍵は</text>
+<text x="471" y="626" font-size="26" fill="#17211b">実行コマンドを1つに限定</text>
+<rect x="854" y="496" width="378" height="160" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="874" y="540" font-size="28" font-weight="700" fill="#c4501a">注意</text>
+<text x="874" y="586" font-size="26" fill="#17211b">常用するVPNなら</text>
+<text x="874" y="626" font-size="26" fill="#17211b">WireGuardを選ぶ</text>
+</svg>

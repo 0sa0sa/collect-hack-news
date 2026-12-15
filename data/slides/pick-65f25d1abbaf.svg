@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">openpilot 1.0：人の運転に学ぶ</text>
+<text x="48" y="162" font-size="30">規則を書かず、人の運転からハンドルと加速の両方を学んだ運転支援ソフト</text>
+
+<rect x="48" y="198" width="400" height="248" rx="14" fill="#e3eeda"/>
+<text x="248" y="250" font-size="28" text-anchor="middle">お手本は人間の運転</text>
+<text x="248" y="346" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">1000万分</text>
+<text x="248" y="410" font-size="28" fill="#5d6962" text-anchor="middle">の運転から学習</text>
+
+<path d="M458 322H488" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M484 308L504 322L484 336Z" fill="#2f6b12"/>
+
+<rect x="514" y="200" width="328" height="244" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="678" y="258" font-size="36" font-weight="700" text-anchor="middle">1つのモデル</text>
+<text x="678" y="312" font-size="28" text-anchor="middle">映像から操作まで</text>
+<text x="678" y="352" font-size="28" text-anchor="middle">区切らずに学ぶ</text>
+<text x="678" y="412" font-size="26" fill="#5d6962" text-anchor="middle">（エンドツーエンド）</text>
+
+<path d="M852 322H882" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M878 308L898 322L878 336Z" fill="#2f6b12"/>
+
+<rect x="908" y="198" width="324" height="248" rx="14" fill="#e3eeda"/>
+<text x="1070" y="256" font-size="34" font-weight="700" text-anchor="middle">ハンドルと加速</text>
+<text x="1070" y="316" font-size="28" text-anchor="middle">赤信号で止まる</text>
+<text x="1070" y="362" font-size="28" text-anchor="middle">車線内を走る</text>
+<text x="1070" y="408" font-size="28" text-anchor="middle">カーブで減速</text>
+
+<path d="M48 478H1232" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="506" width="12" height="40" fill="#2f6b12"/>
+<text x="82" y="537" font-size="30" font-weight="700">手は離せるが、前方を見続けることが前提</text>
+<rect x="48" y="566" width="12" height="40" fill="#2f6b12"/>
+<text x="82" y="597" font-size="30" font-weight="700">26ブランドの335車種に対応、コードも公開</text>
+<rect x="48" y="626" width="12" height="40" fill="#c4501a"/>
+<text x="82" y="657" font-size="30" font-weight="700" fill="#c4501a">死亡事故への関与を指摘する声もある</text>
+</g>
+</svg>

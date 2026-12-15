@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">公式SDKでGoの実行ファイルが75MB増</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="600">使わないコードが省かれず残る。基本的な呼び出しならHTTP直接で避けられる</text>
+
+<rect x="48" y="190" width="360" height="300" rx="12" fill="#e3eeda"/>
+<text x="228" y="304" text-anchor="middle" font-weight="700" fill="#c4501a"><tspan font-size="44">約</tspan><tspan font-size="84">75MB</tspan></text>
+<rect x="78" y="338" width="300" height="28" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<rect x="78" y="338" width="222" height="28" fill="#c4501a"/>
+<text x="228" y="414" text-anchor="middle" font-size="28" fill="#17211b">100MB超のうち</text>
+<text x="228" y="456" text-anchor="middle" font-size="28" fill="#17211b">公式SDK 2社の分</text>
+
+<rect x="440" y="190" width="360" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="620" y="232" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">原因1：リンカー</text>
+<text x="620" y="272" text-anchor="middle" font-size="26" fill="#5d6962">（部品をつなぐ道具）</text>
+<text x="620" y="310" text-anchor="middle" font-size="26" fill="#17211b">除去が全体で止まる</text>
+
+<rect x="440" y="350" width="360" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="620" y="392" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">原因2：SDKの設計</text>
+<text x="620" y="432" text-anchor="middle" font-size="26" fill="#17211b">起動時に型を登録するため</text>
+<text x="620" y="470" text-anchor="middle" font-size="26" fill="#17211b">使わない型も残る</text>
+
+<path d="M808 420 H840 V255 M808 255 H862" fill="none" stroke="#5d6962" stroke-width="4"/>
+<path d="M860 244 L878 255 L860 266 Z" fill="#5d6962"/>
+
+<rect x="884" y="190" width="348" height="130" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="1058" y="246" text-anchor="middle" font-size="28" font-weight="700" fill="#17211b">使わないコードまで</text>
+<text x="1058" y="288" text-anchor="middle" font-size="28" font-weight="700" fill="#17211b">実行ファイルに残る</text>
+
+<path d="M1058 326 V346" stroke="#2f6b12" stroke-width="4"/>
+<path d="M1047 344 L1058 362 L1069 344 Z" fill="#2f6b12"/>
+
+<rect x="884" y="368" width="348" height="122" rx="12" fill="#2f6b12"/>
+<text x="1058" y="418" text-anchor="middle" font-size="26" fill="#ffffff">筆者の対策</text>
+<text x="1058" y="462" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">HTTPを直接呼ぶ</text>
+
+<path d="M48 514 H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="60" cy="546" r="8" fill="#2f6b12"/>
+<text x="84" y="556" font-size="28" fill="#17211b">標準のhtml/templateでも起きる</text>
+<circle cx="60" cy="596" r="8" fill="#2f6b12"/>
+<text x="84" y="606" font-size="28" fill="#17211b">OpenAI担当とする人は20%削減と説明</text>
+<circle cx="60" cy="646" r="8" fill="#2f6b12"/>
+<text x="84" y="656" font-size="28" fill="#17211b">複雑な処理ではSDKに価値との声も</text>
+</svg>

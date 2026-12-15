@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">「abc予想を証明」とOpenAIが論文公開</text>
+<text x="48" y="154" font-size="30" fill="#5d6962">整数論の難問を解いたと主張。ただし信じてよいかは意見が分かれる</text>
+
+<rect x="48" y="188" width="400" height="172" rx="12" fill="#e3eeda"/>
+<text x="248" y="228" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">足し算</text>
+<text x="248" y="287" font-size="46" font-weight="700" text-anchor="middle">a + b = c</text>
+<text x="248" y="336" font-size="26" text-anchor="middle">共通の素因数がない正の整数</text>
+
+<text x="640" y="250" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">強く縛り合う</text>
+<line x1="490" y1="284" x2="790" y2="284" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="468,284 494,270 494,298" fill="#2f6b12"/>
+<polygon points="812,284 786,270 786,298" fill="#2f6b12"/>
+
+<rect x="832" y="188" width="400" height="172" rx="12" fill="#e3eeda"/>
+<text x="1032" y="228" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">素因数分解</text>
+<text x="1032" y="285" font-size="42" font-weight="700" text-anchor="middle">abcの「根基」</text>
+<text x="1032" y="336" font-size="26" text-anchor="middle">素因数を1回ずつ掛けた数</text>
+
+<rect x="48" y="380" width="1184" height="76" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="428" font-size="28" text-anchor="middle"><tspan font-weight="700" fill="#2f6b12">予想：</tspan>c は「根基の 1+ε 乗 × 定数」を超えない（ε はごく小さい正の数）</text>
+
+<rect x="48" y="480" width="340" height="192" rx="12" fill="#e3eeda"/>
+<text x="218" y="570" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle">6段</text>
+<text x="218" y="614" font-size="26" text-anchor="middle">2の累乗を重ねた形の</text>
+<text x="218" y="650" font-size="26" text-anchor="middle">巨大な上限を明示</text>
+
+<circle cx="448" cy="512" r="22" fill="#2f6b12"/>
+<text x="448" y="522" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="490" y="524" font-size="34">反例が長く続くと仮定し、矛盾を導く</text>
+<line x1="426" y1="544" x2="1232" y2="544" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="448" cy="576" r="22" fill="#2f6b12"/>
+<text x="448" y="586" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="490" y="588" font-size="34">有理数より広い数の体系にも拡張</text>
+<line x1="426" y1="608" x2="1232" y2="608" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="448" cy="640" r="22" fill="#c4501a"/>
+<text x="448" y="650" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="490" y="652" font-size="34" fill="#c4501a" font-weight="700">査読前で、証明の信頼性には賛否</text>
+</g>
+</svg>

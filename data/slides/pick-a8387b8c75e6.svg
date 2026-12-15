@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">OpenAIが「ビール予想」を証明と発表</text>
+<text x="48" y="150" font-size="30" fill="#5d6962">数学の未解決問題を証明したとする論文を公開したが、検証の有無は不明</text>
+<rect x="48" y="180" width="1184" height="84" rx="12" fill="#e3eeda"/>
+<text x="76" y="237" font-size="42" font-weight="700" fill="#2f6b12">x<tspan font-size="28" dy="-16">i</tspan><tspan dy="16"> + y</tspan><tspan font-size="28" dy="-16">j</tspan><tspan dy="16"> = z</tspan><tspan font-size="28" dy="-16">k</tspan></text>
+<text x="370" y="232" font-size="26" fill="#5d6962">(指数は3以上)</text>
+<text x="610" y="232" font-size="28" font-weight="700" fill="#17211b">なら x, y, z は共通の素数で割り切れる</text>
+<rect x="48" y="288" width="250" height="212" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="173" y="366" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">反例を仮定</text>
+<text x="173" y="412" font-size="26" fill="#17211b" text-anchor="middle">共通の素数が</text>
+<text x="173" y="448" font-size="26" fill="#17211b" text-anchor="middle">ない解がある</text>
+<g stroke="#5d6962" stroke-width="4" fill="none">
+<path d="M304 337H334"/>
+<path d="M304 451H334"/>
+<path d="M976 337H1006"/>
+<path d="M976 451H1006"/>
+</g>
+<g fill="#5d6962">
+<path d="M332 327L346 337L332 347Z"/>
+<path d="M332 441L346 451L332 461Z"/>
+<path d="M1004 327L1018 337L1004 347Z"/>
+<path d="M1004 441L1018 451L1004 461Z"/>
+</g>
+<rect x="350" y="288" width="620" height="98" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="374" y="328" font-size="28" font-weight="700" fill="#2f6b12">3乗の項が1つ以下</text>
+<text x="374" y="367" font-size="26" fill="#17211b">各項は2の57乗未満 → 総当たりで該当なし</text>
+<rect x="350" y="402" width="620" height="98" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="374" y="442" font-size="28" font-weight="700" fill="#2f6b12">3乗の項が2つ以上</text>
+<text x="374" y="481" font-size="26" fill="#17211b">指数を38以下に絞り → 余りの計算等で排除</text>
+<rect x="1022" y="288" width="210" height="212" rx="12" fill="#2f6b12"/>
+<text x="1127" y="388" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle">反例なし</text>
+<text x="1127" y="434" font-size="26" fill="#ffffff" text-anchor="middle">予想は正しい</text>
+<rect x="48" y="524" width="360" height="148" rx="12" fill="#e3eeda"/>
+<text x="228" y="602" font-size="68" font-weight="700" fill="#2f6b12" text-anchor="middle">2<tspan font-size="40" dy="-26">57</tspan><tspan font-size="40" dy="26"> 未満</tspan></text>
+<text x="228" y="648" font-size="26" fill="#17211b" text-anchor="middle">総当たりした項の範囲</text>
+<g fill="#2f6b12">
+<circle cx="452" cy="551" r="8"/>
+<circle cx="452" cy="601" r="8"/>
+<circle cx="452" cy="651" r="8"/>
+</g>
+<g font-size="28" fill="#17211b">
+<text x="476" y="561">フェルマーの最終定理の新証明も得たと主張</text>
+<text x="476" y="611">上限の導出は別文献の不等式の正しさに依存</text>
+<text x="476" y="661">AIの関わり方は本文からは分からない</text>
+</g>
+</svg>

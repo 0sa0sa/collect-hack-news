@@ -1,0 +1,26 @@
+{
+ "id": "96d241d2e2ba",
+ "url": "https://pointersgonewild.com/2026-12-15-fast-software-rendered-3d-graphics-in-an-interpreted-language/",
+ "title": "Fast Software Rendered 3D Graphics in an Interpreted Language",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/byaiiw/fast_software_rendered_3d_graphics",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:04:59Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "著者が趣味で開発している動的型付けのインタプリタ言語「Plush」だけで、Quake 風の 3D ゲームエンジン「Tremor」を動かした記録。GPU も OpenGL などのグラフィックス API も使わず、全ピクセルを Plush のコードで計算してフレームバッファ（画面 1 枚分の色を置くメモリ）に書き込む。それでも MacBook Air M5 上で、720p・60fps で動くという。\n\n速さの土台は 2 つある。1 つは言語側の工夫で、命令数を減らせるレジスタ方式のインタプリタ、バイト配列への 32 ビット単位の読み書き、シフトとマスクを 1 命令で行う専用命令などを備える。もう 1 つは無駄な描画を省く古典的な手法だ。BSP 木（空間を分割して面を前後順に並べるデータ構造）で手前の面から処理し、S バッファ（行ごとに描画済みの区間を記録する仕組み）で同じ画素の塗り重ねを防ぐ。S バッファは隠れた区画の探索を早めに打ち切る判定にも使い、Quake で必要だった事前のマップ変換を不要にした。\n\n光の表現には、頂点ごとに色を持たせて間を補間する方式を採用した。明るさの変化が大きい面を細かく分割して影も出す。半透明の面は計算が重いため照明を省き、描画を複数のアクター（メモリを共有せず並行に動く処理単位）に分担させて速度を確保した。著者は、こうした手法の多くは Python や Ruby、JavaScript にも応用できると述べている。",
+ "points": [
+  "インタプリタ言語 Plush だけで書いた 3D エンジンが、GPU なしで 720p・60fps で動く。",
+  "テクスチャ描画の中核処理は毎秒約 64 メガピクセルで、塗り重ねがなければ 720p・60fps を満たせる。",
+  "BSP 木と S バッファを組み合わせ、隠れた面の描画と塗り重ねを省いている。",
+  "頂点単位の照明と面の適応的な分割により、事前計算なしで影のある光を表現する。",
+  "Tremor のエンジンと素材は CC0 で公開され、自由に改変できる。"
+ ],
+ "why_you": "「3D・Webグラフィックス」の根本にある、画素を塗る処理や隠れた面の省き方を、GPU に頼らない形で学べる記事です。著者は、JavaScript の Uint32Array に描いて canvas に写す方法を、WebGL の互換性が心配な場合の選択肢として挙げています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">GPUなしで3Dを速く描く流れ</text><rect x=\"50\" y=\"150\" width=\"320\" height=\"210\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"205\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">1. BSP木</text><text x=\"210\" y=\"265\" font-size=\"28\">手前の面から並べる</text><text x=\"210\" y=\"315\" font-size=\"28\">視界の外は省く</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"210\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"205\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">2. Sバッファ</text><text x=\"600\" y=\"265\" font-size=\"28\">埋まった区間を記録</text><text x=\"600\" y=\"315\" font-size=\"28\">塗り重ねを防ぐ</text><rect x=\"830\" y=\"150\" width=\"320\" height=\"210\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"205\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">3. 並列で塗る</text><text x=\"990\" y=\"265\" font-size=\"28\">行を分担して計算</text><text x=\"990\" y=\"315\" font-size=\"28\">画面用メモリへ書く</text><g stroke=\"#5d6962\" stroke-width=\"5\" fill=\"none\"><path d=\"M380 255 H424\"/><path d=\"M412 243 L426 255 L412 267\"/><path d=\"M770 255 H814\"/><path d=\"M802 243 L816 255 L802 267\"/><path d=\"M600 372 V418\"/><path d=\"M588 406 L600 420 L612 406\"/></g><text x=\"800\" y=\"408\" font-size=\"28\" fill=\"#c4501a\">隠れた区画は打ち切り</text><rect x=\"50\" y=\"440\" width=\"1100\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"495\" font-size=\"32\" font-weight=\"bold\">土台：高速なインタプリタ Plush</text><text x=\"230\" y=\"560\" font-size=\"28\" fill=\"#5d6962\">レジスタ方式</text><text x=\"600\" y=\"560\" font-size=\"28\" fill=\"#5d6962\">32ビット単位の読み書き</text><text x=\"970\" y=\"560\" font-size=\"28\" fill=\"#5d6962\">画素処理向けの命令</text></g></svg>",
+ "diagram_caption": "描く画素を減らし、速い言語処理系で塗る仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

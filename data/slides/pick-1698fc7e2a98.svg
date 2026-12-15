@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="102" font-size="52" font-weight="700">古いDOS機を端末に変えるNeonTerm</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="600">DOSの古いPCから、今のUNIX系マシンを文字画面で操作できる</text>
+
+<rect x="48" y="200" width="380" height="264" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="238" y="250" font-size="32" font-weight="700" text-anchor="middle">古いPC（DOS）</text>
+<rect x="98" y="274" width="280" height="110" rx="8" fill="#17211b"/>
+<text x="238" y="322" font-size="32" font-weight="700" text-anchor="middle" fill="#ffffff">NeonTerm</text>
+<text x="238" y="363" font-size="26" text-anchor="middle" fill="#e3eeda">操作画面になる</text>
+<text x="238" y="434" font-size="26" text-anchor="middle" fill="#5d6962">386以上で動作確認</text>
+
+<text x="640" y="250" font-size="28" font-weight="700" text-anchor="middle">シリアル接続</text>
+<text x="640" y="290" font-size="26" text-anchor="middle">ヌルモデムケーブル</text>
+<line x1="466" y1="332" x2="814" y2="332" stroke="#2f6b12" stroke-width="8"/>
+<polygon points="444,332 470,316 470,348" fill="#2f6b12"/>
+<polygon points="836,332 810,316 810,348" fill="#2f6b12"/>
+<text x="640" y="388" font-size="26" text-anchor="middle" fill="#5d6962">送信と受信の線を</text>
+<text x="640" y="424" font-size="26" text-anchor="middle" fill="#5d6962">交差させたケーブル</text>
+
+<rect x="852" y="200" width="380" height="264" rx="14" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="1042" y="250" font-size="32" font-weight="700" text-anchor="middle">UNIX系マシン</text>
+<rect x="882" y="274" width="320" height="110" rx="8" fill="#e3eeda"/>
+<text x="1042" y="322" font-size="28" font-weight="700" text-anchor="middle">付属の serve.sh</text>
+<text x="1042" y="363" font-size="26" text-anchor="middle">を動かして待つ</text>
+<text x="1042" y="434" font-size="26" text-anchor="middle" fill="#5d6962">Linux や Mac など</text>
+
+<rect x="48" y="496" width="400" height="176" rx="14" fill="#e3eeda"/>
+<text x="248" y="588" font-size="62" font-weight="700" text-anchor="middle" fill="#2f6b12">80桁×34行</text>
+<text x="248" y="640" font-size="26" text-anchor="middle">640×480・16色で表示</text>
+
+<circle cx="498" cy="523" r="8" fill="#2f6b12"/>
+<text x="524" y="534" font-size="30">絵文字など世界の文字(Unicode)に対応</text>
+<line x1="488" y1="556" x2="1232" y2="556" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="498" cy="584" r="8" fill="#2f6b12"/>
+<text x="524" y="595" font-size="30">標準的な端末xtermと互換、専用設定は不要</text>
+<line x1="488" y1="617" x2="1232" y2="617" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="498" cy="645" r="8" fill="#c4501a"/>
+<text x="524" y="656" font-size="30" fill="#c4501a">3線だけの安価なケーブルは避ける</text>
+</g>
+</svg>

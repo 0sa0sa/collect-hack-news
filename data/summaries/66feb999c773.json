@@ -1,0 +1,26 @@
+{
+ "id": "66feb999c773",
+ "url": "https://news.ycombinator.com/item?id=50905886",
+ "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50905886",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:05:20Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "AWS の使いにくさに不満を持った開発者が、自作の仮想マシンサービス「Dedalus Machines(DM)」を紹介した投稿です。Lambda(使った分だけ課金される関数実行サービス)は安い反面、root 権限がなく、実行は 15 分までといった制約があります。一方の EC2(AWS の仮想サーバー)は本物のコンピューターとして使えますが、サイズが固定で、ディスクは縮小できず、起動にも約 2 分かかったと筆者は述べています。\n\nそこで目指したのが、使っていない間は Lambda のように、使っている間は EC2 のように振る舞うマシンです。DM は放置すると眠って CPU とメモリの使用を止め、アクセスがあるとファイルを残したままミリ秒単位で復帰するとされます。CPU・メモリ・ストレージは再起動なしで増減でき、独自のカーネル(OS の中核)と root 権限を持つ本物の VM なので、Docker や VM の入れ子も動くといいます。\n\n仕組みの核は、計算とストレージの分離です。書き込みはまず手元のジャーナル(変更の記録)に高速で残し、その後 S3 などのオブジェクトストレージ(大容量の保管サービス)へ移します。このために独自のファイルシステム dedalusfs も開発しました。ホストが故障しても、最後に確定した状態から別のホストで復帰するとしています。いずれも開発者自身の説明で、料金や性能の測定結果は本文に示されていません。",
+ "points": [
+  "Dedalus Machines は、使わない間は眠り、必要なときにミリ秒単位で復帰するとうたう仮想マシン",
+  "CPU・メモリ・ストレージを、再起動せずに動作中のまま増減できるとしている",
+  "独自カーネル、root 権限、Docker、/dev/kvm を備え、VM の中で VM も動かせる",
+  "計算とストレージを分離し、書き込みは手元のジャーナルを経てオブジェクトストレージに保存する",
+  "ホストが故障しても、最後に確定したファイルの状態から別のホストで自動復帰するという"
+ ],
+ "why_you": "root 権限や Docker が使え、ファイルも残る Linux 環境を必要なときだけ起こせるという、開発者ツールの話題です。ローカル実行そのものではありませんが、手元のマシンに近い使い勝手の開発環境やエージェントの実行場所を探す人の参考になります。",
+ "discussion": "コメントは賛否の対立よりも、**既存サービスとの違い**を問う質問が中心です。cua.ai、Lambda の microVM、fly.io の Sprites、Sail Research、exe.dev などが挙がり、状態が残る他のサンドボックス(隔離された実行環境)と機能面で何が違うのかという疑問が目立ちます。\n\n技術面では、ゼロまで縮小できることと本物のカーネルや /dev/kvm の両立に関心を示す声がありました。そのコメントは、SQLite やブラウザのプロファイルのような細かいランダム書き込みが多い用途で、S3 へ反映される前に休止と復帰を素早く繰り返した場合の扱いを尋ねています。ほかに、大手クラウド上で動かしているのか自前の機材なのか、GPU に対応するのかという質問も出ています。\n\nまた、サーバーを使い捨てにする「家畜」型から、手をかけて長く使う「ペット」型へ戻る流れが興味深いという感想もありました。渡されたコメントの範囲には、これらの質問への回答は含まれていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">計算とストレージを切り離す</text><text x=\"60\" y=\"150\" font-size=\"28\" fill=\"#5d6962\">計算の層(VM)</text><rect x=\"60\" y=\"170\" width=\"430\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"275\" y=\"232\" font-size=\"32\" font-weight=\"bold\" fill=\"#5d6962\" text-anchor=\"middle\">休止中</text><text x=\"275\" y=\"282\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">CPU・メモリを使わない</text><rect x=\"710\" y=\"170\" width=\"430\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"925\" y=\"232\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"middle\">稼働中</text><text x=\"925\" y=\"282\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">再起動なしで増減</text><line x1=\"505\" y1=\"220\" x2=\"695\" y2=\"220\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"200\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">復帰</text><line x1=\"695\" y1=\"275\" x2=\"505\" y2=\"275\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"315\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">放置</text><line x1=\"925\" y1=\"332\" x2=\"925\" y2=\"448\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"895\" y=\"400\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"end\">手元のジャーナル経由で保存</text><text x=\"60\" y=\"440\" font-size=\"28\" fill=\"#5d6962\">ストレージの層</text><rect x=\"60\" y=\"460\" width=\"1080\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"522\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">オブジェクトストレージ</text><text x=\"600\" y=\"574\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">VM が休止してもファイルは残る</text></svg>",
+ "diagram_caption": "VM が眠ってもファイルは別の層に残る仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

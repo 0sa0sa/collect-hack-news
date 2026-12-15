@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">全体を比べて選ぶRust整形ツールapfmt</text>
+<text x="48" y="154" font-size="30" font-weight="600" fill="#2f6b12">改行の候補を文全体で比べ、標準のrustfmtより少ない行数に整えられる</text>
+
+<rect x="48" y="184" width="500" height="300" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="230" font-size="30" font-weight="700" fill="#c4501a">rustfmt（標準）</text>
+<text x="76" y="268" font-size="26">部分ごとの規則で決める</text>
+<g fill="#c4501a">
+<rect x="76" y="292" width="150" height="10" rx="3"/>
+<rect x="100" y="311" width="110" height="10" rx="3"/>
+<rect x="100" y="330" width="170" height="10" rx="3"/>
+<rect x="124" y="349" width="90" height="10" rx="3"/>
+<rect x="124" y="368" width="130" height="10" rx="3"/>
+<rect x="124" y="387" width="80" height="10" rx="3"/>
+<rect x="100" y="406" width="60" height="10" rx="3"/>
+<rect x="100" y="425" width="120" height="10" rx="3"/>
+<rect x="76" y="444" width="40" height="10" rx="3"/>
+</g>
+<text x="425" y="428" text-anchor="middle" font-weight="700" fill="#c4501a"><tspan font-size="130">9</tspan><tspan font-size="44" dx="8">行</tspan></text>
+
+<text x="640" y="306" text-anchor="middle" font-size="26" fill="#5d6962">記事の例</text>
+<path d="M576 340H676" stroke="#2f6b12" stroke-width="10" fill="none"/>
+<path d="M674 318L708 340L674 362Z" fill="#2f6b12"/>
+
+<rect x="732" y="184" width="500" height="300" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="760" y="230" font-size="30" font-weight="700" fill="#2f6b12">apfmt（実験作）</text>
+<text x="760" y="268" font-size="26">文全体の候補を比べて選ぶ</text>
+<g fill="#2f6b12">
+<rect x="760" y="292" width="190" height="10" rx="3"/>
+<rect x="784" y="311" width="170" height="10" rx="3"/>
+<rect x="784" y="330" width="200" height="10" rx="3"/>
+<rect x="808" y="349" width="150" height="10" rx="3"/>
+<rect x="808" y="368" width="130" height="10" rx="3"/>
+<rect x="784" y="387" width="160" height="10" rx="3"/>
+<rect x="760" y="406" width="40" height="10" rx="3"/>
+</g>
+<text x="1109" y="428" text-anchor="middle" font-weight="700" fill="#2f6b12"><tspan font-size="130">7</tspan><tspan font-size="44" dx="8">行</tspan></text>
+
+<g fill="#2f6b12">
+<circle cx="62" cy="538" r="8"/>
+<circle cx="62" cy="590" r="8"/>
+<circle cx="62" cy="642" r="8"/>
+</g>
+<g font-size="28" font-weight="600">
+<text x="86" y="548">はみ出し量と行数で採点し最良を選ぶ</text>
+<text x="86" y="600">コメントを消さず残す（著者の知る限り）</text>
+<text x="86" y="652">並列なら2〜4倍速、1スレッドでは遅い</text>
+</g>
+
+<rect x="732" y="512" width="500" height="156" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="760" y="556" font-size="26" font-weight="700" fill="#5d6962">整形ツールとは</text>
+<text x="760" y="600" font-size="26">コードの見た目を自動で</text>
+<text x="760" y="638" font-size="26">そろえる道具</text>
+</g>
+</svg>

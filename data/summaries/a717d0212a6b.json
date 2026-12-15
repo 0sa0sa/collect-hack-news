@@ -1,0 +1,26 @@
+{
+ "id": "a717d0212a6b",
+ "url": "https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html",
+ "title": "MNT Research: AI Policy",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/jtfdpl/mnt_research_ai_policy",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:06:14Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "オープンソースのハードウェアとソフトウェアを手がけるMNT Researchが、生成AI（文章・画像・コードなどを自動で作る技術）の扱いについて方針を公開した。自社のリポジトリ（ソースコードなどの保管場所）に送る貢献には、一部であっても生成AIやLLM（大量の文章を学習した言語モデル）の出力を使わないよう求め、疑わしいコードは却下するとしている。公式サイトやコミュニティでも、生成AIによる文章や画像の投稿を禁止し、削除の対象とする。違反を繰り返す人は追放する。\n\n背景には、同社の看板製品MNT Reformの成り立ちがある。巨大IT企業が個人のコンピュータ利用の自由を狭めていく流れからの出口として構想された製品で、同社は現在の生成AIブームにも同じ構図を見ている。取り残される不安に流されず、技術の仕組みを仲間と理解することや人同士の信頼を、生産性の加速より重んじるという立場だ。\n\n一方で、完全な排除が難しいことも認めている。Linuxカーネル（OSの中核部分）や各種ライブラリなど、他者が作って同社が製品に組み込むソフトには、すでにLLM製のコードが入り込んでいるという。また、職場で利用を強いられている人は責めず、同社の場やコードの外で各自がどう使うかも本人の責任に任せるとしている。批判の矛先は、利用を強制する経営者や、周囲に使うよう圧力をかける人に向いている。",
+ "points": [
+  "MNT Researchは、自社リポジトリへの貢献に生成AIやLLMを一切使わないよう求めた",
+  "公式サイトとコミュニティでの生成AIによる文章・画像の投稿は削除対象で、違反を繰り返せば追放となる",
+  "理由は、生産性の加速よりも技術への理解と人同士の信頼を重んじるため",
+  "Linuxカーネルなど外部のソフトには、すでにLLM製コードが含まれていると認めている",
+  "同社の場の外での個人の利用は裁かず、職場などでの利用の強制を批判している"
+ ],
+ "why_you": "一致したトピックは特にない。オープンソースの開発元がAI製の貢献をどう線引きし、その理由をどう説明するかを知る一例として読める。",
+ "discussion": "渡されたコメントは3件と少なく、うち2件は方針を歓迎している。倫理的なオープンソースを掲げる組織として期待どおりだという声と、Appleより価値観が合うと感じて今年MNT Pocket Reformを購入した人が、方針を読んで喜び、今後の貢献に意欲を示す声である。\n\n残る1件は、全面禁止に異を唱えている。禁止すると、貢献者がLLMの使用を隠して嘘をつく方向に追い込まれやすい、という懸念だ。代わりに別プロジェクトmyceliumの方針を好ましい例として挙げている。どのAIツールを使ってもよいが、変更を取り込んでもらうには、人間が書いたと管理者に信じさせるだけの出来でなければならない、という考え方である。論点は、使ったかどうかという過程で線を引くか、成果物の質で判断するかの違いにあると読める。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='75' font-size='40' font-weight='bold'>MNTが生成AIに引いた線</text><rect x='60' y='120' width='520' height='360' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='320' y='175' font-size='32' font-weight='bold' fill='#2f6b12'>MNTの場の中：禁止</text><rect x='95' y='210' width='450' height='110' rx='10' fill='#ffffff'/><text x='320' y='255' font-size='28'>コードなどの貢献</text><text x='320' y='298' font-size='28' fill='#c4501a'>疑わしければ却下</text><rect x='95' y='340' width='450' height='110' rx='10' fill='#ffffff'/><text x='320' y='385' font-size='28'>サイトなどへの投稿</text><text x='320' y='428' font-size='28' fill='#c4501a'>削除・繰り返せば追放</text><rect x='620' y='120' width='520' height='360' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='4' stroke-dasharray='12 8'/><text x='880' y='175' font-size='32' font-weight='bold' fill='#5d6962'>MNTの場の外</text><text x='880' y='255' font-size='28'>個人の利用</text><text x='880' y='298' font-size='28' fill='#5d6962'>本人の責任で、裁かない</text><line x1='670' y1='330' x2='1090' y2='330' stroke='#5d6962' stroke-width='2'/><text x='880' y='385' font-size='28'>外部のソフト</text><text x='880' y='428' font-size='28' fill='#5d6962'>AI製コードがすでに混在</text><rect x='60' y='520' width='1080' height='110' rx='16' fill='#2f6b12'/><text x='600' y='587' font-size='32' font-weight='bold' fill='#ffffff'>生産性の加速より、理解と人の信頼を重視</text></g></svg>",
+ "diagram_caption": "MNTの場の中では禁止し、外での利用は本人に任せる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

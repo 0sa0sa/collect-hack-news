@@ -1,0 +1,26 @@
+{
+ "id": "4e99b650354e",
+ "url": "https://it-notes.dragas.net/2026/12/14/i-already-had-openssh/",
+ "title": "I Already Had OpenSSH",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ag8brs/i_already_had_openssh",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:07:27Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "サーバーの管理画面をたまに使うためだけに、公開用のホスト名やポートを増やしたくない。この記事は、そんなときに別の道具を探す前に、すでに入っているOpenSSH（暗号化した接続で遠隔のマシンを操作するソフト）で足りるかを確かめようと勧める。前半では、悪用できると証明されていない問題も直すOpenBSDチームの姿勢を評価し、2024年に報告された重大なバグregreSSHionの影響をOpenBSDが受けなかったのは2001年の作業のおかげだった、という例を挙げる。\n\n中心は、対話シェルを開かずにできる10の使い方である。手元のポートからサーバー内の画面へつなぐ転送、踏み台（中継用サーバー）経由の接続、接続の使い回し、ZFS（スナップショットを送受信できるファイルシステム）のデータ転送などを、コマンド例つきで示す。権限を絞る方法も多く、バックアップ専用の鍵、SFTP（SSH上のファイル転送）だけの利用者、1時間で失効する証明書、ファイルへの署名、実際に効く設定の確認を扱う。例はOpenSSH 10.6を前提とし、従来方式と耐量子方式を組み合わせた署名鍵を使う。\n\n番外編として、SSHで2台をつなぐ簡易VPNも紹介する。ただし、土台のTCP接続が滞ると中の通信も待たされるため、常用するならWireGuard（VPNソフト）を選ぶとしている。",
+ "points": [
+  "管理画面は127.0.0.1で待ち受けたまま、SSHのポート転送で手元のブラウザから開ける。",
+  "踏み台経由の接続では、秘密鍵を踏み台にコピーせずに目的のマシンへ認証できる。",
+  "自動バックアップ用の鍵は、実行できるコマンドを1つに固定して権限を絞れる。",
+  "期限付き証明書は新規ログインを止めるが、失効時に接続中のセッションは切らない。",
+  "ssh -Gやsshd -Tを使うと、接続を試さずに実際に効く設定を確認できる。"
+ ],
+ "why_you": "一致した興味トピックはありませんが、サーバーを扱う人なら、公開ポートや追加ツールを増やさずに済ませる具体策として役立ちます。普段ログインにしか使っていないSSHの機能を見直すきっかけにもなります。",
+ "discussion": "渡されたコメントは1件だけで、賛否の分かれ方までは分からない。\n\nそのコメントは、SSHの転送を使えばブラウザ側がUnixソケット（同じマシン内のプログラム同士が通信する窓口）に対応していなくてもよい、という記事の説明に触れたもの。OpenSSHの話題からは外れると断ったうえで、Unixソケット越しのHTTPに対応したブラウザを1つも知らず、以前から残念に思っていたと述べている。対応するブラウザがあれば、かなり強力な手法になり得るという意見で、記事の内容への反論ではない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\">公開せずに、SSHで届ける</text><rect x=\"60\" y=\"130\" width=\"340\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"230\" y=\"185\" font-size=\"30\" font-weight=\"bold\">手元のPC</text><text x=\"230\" y=\"245\" font-size=\"28\">ブラウザ</text><text x=\"230\" y=\"300\" font-size=\"28\">127.0.0.1:18080</text><rect x=\"800\" y=\"130\" width=\"340\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"970\" y=\"185\" font-size=\"30\" font-weight=\"bold\">サーバー</text><text x=\"970\" y=\"245\" font-size=\"28\">管理画面</text><text x=\"970\" y=\"300\" font-size=\"28\">127.0.0.1:8080</text><line x1=\"410\" y1=\"250\" x2=\"788\" y2=\"250\" stroke=\"#2f6b12\" stroke-width=\"8\" marker-end=\"url(#arrow)\"/><text x=\"600\" y=\"215\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">SSH接続</text><text x=\"600\" y=\"305\" font-size=\"28\" fill=\"#c4501a\">公開ポートは増やさない</text><text x=\"600\" y=\"430\" font-size=\"30\" font-weight=\"bold\" fill=\"#5d6962\">同じOpenSSHでできること</text><g fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"60\" y=\"470\" width=\"340\" height=\"140\" rx=\"12\"/><rect x=\"430\" y=\"470\" width=\"340\" height=\"140\" rx=\"12\"/><rect x=\"800\" y=\"470\" width=\"340\" height=\"140\" rx=\"12\"/></g><text x=\"230\" y=\"527\" font-size=\"30\" font-weight=\"bold\">運ぶ</text><text x=\"230\" y=\"577\" font-size=\"28\">ZFSのデータ転送</text><text x=\"600\" y=\"527\" font-size=\"30\" font-weight=\"bold\">絞る</text><text x=\"600\" y=\"577\" font-size=\"28\">専用鍵・期限付き</text><text x=\"970\" y=\"527\" font-size=\"30\" font-weight=\"bold\">確かめる</text><text x=\"970\" y=\"577\" font-size=\"28\">署名・設定の確認</text></g></svg>",
+ "diagram_caption": "SSH転送で非公開の画面に届く仕組みと他の用途",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

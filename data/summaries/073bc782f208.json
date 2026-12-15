@@ -1,0 +1,26 @@
+{
+ "id": "073bc782f208",
+ "url": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/",
+ "title": "Windows testing 2 new sub system NtBasic and TrustedApp",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50907564",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:04:56Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "Windows 11 のプレビュー版（29716.1001）で見つかった新しい仕組み「NtBasic（Basic Process）」を、筆者が仮想マシン上で調べた記事です。これはサンドボックス（プログラムの権限を絞り、乗っ取られたときの被害を抑える仕組み）の一種で、カーネル（OS の中核）に出せる要求が 29 種類に限られます。その中にファイルの読み書きはありますが、名前を指定して開く操作はありません。信頼された別のプログラム「ブローカー」がファイルを開き、ハンドル（開いたものへの参照。読み取り専用などの権限が付く）を渡して初めて読めます。\n\n筆者の試験では脱出経路は見つかりませんでした。ただし、要求の種類が同じでも、渡すハンドルの権限しだいで子プロセスにできることは変わります。そのため筆者は、29 という数よりも「何を、どの権限で渡したか」を見るほうが理解に役立つと述べています。Chromium でも、この仕組みを使うサンドボックスが提案されていますが、現行の Chrome や Edge のタブがこの方式で動いていることを示すものではありません。\n\nもう一つの新しい名前「TrustedApp」は、VBS（仮想化を使って重要な処理を隔離する仕組み）との関連が推測されています。しかし筆者は実物を動かせておらず、結論を保留しています。",
+ "points": [
+  "NtBasic のプロセスは、カーネルに出せる要求が 29 種類に制限される。",
+  "ファイルを名前で開く手段はなく、ブローカーが渡したハンドルを通じて読み書きする。",
+  "制限に使う表はカーネルが選び、追加したスレッドにも同じ制限がかかっていた。",
+  "筆者の試験で脱出は確認されなかったが、安全性は渡す権限の選び方にも左右される。",
+  "TrustedApp は VBS との関連が推測される段階で、実際の動作は確認できていない。"
+ ],
+ "why_you": "通常のプロセスと並べて同じ検査を行い、OS の制限と自分のテストの誤りを見分ける進め方は、テスト設計の参考になります。試行回数の多さを誇張せず、確認できたことと推測を分けて書く姿勢も、品質や仕様の検証に通じます。",
+ "discussion": "技術面では、多くの用途に良い設計だと評価しつつ、ファイルの表示処理などは GPU も使いたがるという指摘がありました。USB 機器やマイク、温度センサーなど、ファイル以外のものを個別に許可できるのかという疑問も出ています。\n\n一方、こっそり進めているわけではなく、Ignite（Microsoft のイベント）でアプリの安全性強化として発表済みだという反論もあります。「Trusted」という語には、誰にとっての信頼なのか、利用者ではないだろうという不信感が示され、新機能より更新の不具合を直すべきだという不満も見られました。\n\n記事の文章が AI の書いたもののようで読みづらいという声も複数あり、内容は面白いとしながら文体に苦言を呈する人もいました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='g' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2f6b12'/></marker></defs><text x='600' y='80' font-size='40' font-weight='bold' text-anchor='middle' fill='#17211b'>開けないが、渡されれば読める</text><rect x='60' y='150' width='380' height='160' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='250' y='218' font-size='34' font-weight='bold' text-anchor='middle' fill='#17211b'>ブローカー</text><text x='250' y='268' font-size='28' text-anchor='middle' fill='#5d6962'>ファイルを開く係</text><rect x='760' y='150' width='380' height='160' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='3'/><text x='950' y='218' font-size='34' font-weight='bold' text-anchor='middle' fill='#17211b'>Basic プロセス</text><text x='950' y='268' font-size='28' text-anchor='middle' fill='#5d6962'>要求は29種類だけ</text><line x1='450' y1='230' x2='748' y2='230' stroke='#2f6b12' stroke-width='5' marker-end='url(#g)'/><text x='600' y='205' font-size='28' text-anchor='middle' fill='#2f6b12'>ハンドルを渡す</text><text x='600' y='275' font-size='28' text-anchor='middle' fill='#5d6962'>例：読み取り専用</text><line x1='250' y1='320' x2='250' y2='488' stroke='#2f6b12' stroke-width='5' marker-end='url(#g)'/><text x='275' y='415' font-size='28' fill='#2f6b12'>名前で開く</text><line x1='840' y1='320' x2='840' y2='488' stroke='#2f6b12' stroke-width='5' marker-end='url(#g)'/><text x='820' y='415' font-size='28' text-anchor='end' fill='#2f6b12'>読む</text><line x1='1060' y1='320' x2='1060' y2='385' stroke='#c4501a' stroke-width='5' stroke-dasharray='10 8'/><path d='M1040 390L1080 430M1080 390L1040 430' stroke='#c4501a' stroke-width='7' fill='none'/><text x='1025' y='415' font-size='28' text-anchor='end' fill='#c4501a'>名前で開く</text><rect x='60' y='500' width='1080' height='115' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='600' y='550' font-size='34' font-weight='bold' text-anchor='middle' fill='#17211b'>Windows カーネル</text><text x='600' y='593' font-size='28' text-anchor='middle' fill='#5d6962'>権限を確かめてファイルを扱う</text></svg>",
+ "diagram_caption": "ブローカーが開いたファイルだけを Basic プロセスが読める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

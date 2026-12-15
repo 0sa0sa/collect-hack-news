@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">昔のMac OSを今のMacで動かす</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">処理を今のMacの回路に任せ、最速の実機G4を超えた（開発側の計測）</text>
+
+<rect x="48" y="190" width="260" height="286" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="178" y="248" font-size="30" font-weight="700">昔のMac OS</text>
+<text x="178" y="308" font-size="26">9.2.2と</text>
+<text x="178" y="348" font-size="26">10.0〜10.5</text>
+<text x="178" y="428" font-size="28" font-weight="700" fill="#2f6b12">OSは改変なし</text>
+</g>
+
+<line x1="314" y1="333" x2="366" y2="333" stroke="#2f6b12" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="372" y="190" width="536" height="286" rx="12" fill="#e3eeda"/>
+<rect x="392" y="250" width="496" height="100" rx="8" fill="#ffffff"/>
+<rect x="392" y="364" width="496" height="100" rx="8" fill="#ffffff"/>
+<g text-anchor="middle" font-size="26">
+<text x="640" y="230" font-weight="700">Ptolemy＝昔のMacを再現するソフト</text>
+<text x="640" y="292" font-weight="700" fill="#2f6b12">CPUの命令をARM64に翻訳</text>
+<text x="640" y="332" fill="#5d6962">ARM64＝今のMacのCPUの言葉</text>
+<text x="640" y="406" font-weight="700" fill="#2f6b12">昔の3D描画をMetalに変換</text>
+<text x="640" y="446" fill="#5d6962">Metal＝AppleのGPU用の窓口</text>
+</g>
+
+<line x1="914" y1="300" x2="966" y2="300" stroke="#2f6b12" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="914" y1="414" x2="966" y2="414" stroke="#2f6b12" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="972" y="190" width="260" height="286" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<rect x="992" y="250" width="220" height="100" rx="8" fill="#e3eeda"/>
+<rect x="992" y="364" width="220" height="100" rx="8" fill="#e3eeda"/>
+<g text-anchor="middle" font-size="26" font-weight="700">
+<text x="1102" y="230" font-size="28">今のMac</text>
+<text x="1102" y="310">CPUが直接実行</text>
+<text x="1102" y="424">GPUが描く</text>
+</g>
+
+<rect x="48" y="504" width="540" height="168" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="550" font-size="26" fill="#5d6962">性能計測 Geekbench 2（M4搭載機）</text>
+<text x="72" y="640" font-size="72" font-weight="700" fill="#2f6b12">約6400</text>
+<text x="346" y="602" font-size="26" fill="#5d6962">最速の実機G4は</text>
+<text x="346" y="640" font-size="26" fill="#5d6962">平均約1220</text>
+
+<circle cx="632" cy="533" r="7" fill="#2f6b12"/>
+<circle cx="632" cy="589" r="7" fill="#2f6b12"/>
+<circle cx="632" cy="645" r="7" fill="#c4501a"/>
+<g font-size="28">
+<text x="656" y="543">Doom 3は毎秒約73コマで動作</text>
+<text x="656" y="599">OSのディスクは利用者が自分で用意</text>
+<text x="656" y="655" fill="#c4501a" font-weight="700">ベータ版で、大半のソフトは未検証</text>
+</g>
+</g>
+</svg>

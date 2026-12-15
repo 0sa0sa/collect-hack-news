@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">AI文章の判定器を低予算で自作し公開</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">有料版には及ばないが、基本的な手法でノートPCでも動く判定器ができた</text>
+
+<rect x="48" y="190" width="400" height="108" rx="12" fill="#e3eeda"/>
+<text x="248" y="236" font-size="32" font-weight="700" text-anchor="middle">人間の文</text>
+<text x="248" y="276" font-size="26" fill="#5d6962" text-anchor="middle">2022年より前の文書</text>
+
+<path d="M110 302 V338" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M98 334 L122 334 L110 350 Z" fill="#2f6b12"/>
+<text x="140" y="335" font-size="26" fill="#5d6962">題名や要約を渡す</text>
+
+<rect x="48" y="354" width="400" height="108" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="248" y="400" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">AIの文</text>
+<text x="248" y="440" font-size="26" fill="#5d6962" text-anchor="middle">似た題材で書かせる</text>
+
+<path d="M456 244 H492 V408 H456 M492 326 H520" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M518 312 L538 326 L518 340 Z" fill="#2f6b12"/>
+
+<rect x="546" y="226" width="300" height="200" rx="12" fill="#e3eeda"/>
+<text x="696" y="282" font-size="32" font-weight="700" text-anchor="middle">違いを学習</text>
+<text x="696" y="334" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">約7万件</text>
+<text x="696" y="384" font-size="26" fill="#5d6962" text-anchor="middle">小型の言語モデル</text>
+
+<path d="M854 326 H906" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M904 312 L924 326 L904 340 Z" fill="#2f6b12"/>
+
+<rect x="932" y="226" width="300" height="200" rx="12" fill="#2f6b12"/>
+<text x="1082" y="282" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">人間かAIか判定</text>
+<text x="1082" y="334" font-size="28" fill="#ffffff" text-anchor="middle">ノートPCで動く</text>
+<text x="1082" y="384" font-size="26" fill="#ffffff" text-anchor="middle">文章を外に送らない</text>
+
+<path d="M48 484 H1232" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="248" y="572" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">0.110%</text>
+<text x="248" y="616" font-size="26" font-weight="700" text-anchor="middle">人間の文をAIと誤る率</text>
+<text x="248" y="654" font-size="26" fill="#5d6962" text-anchor="middle">著者の測定</text>
+
+<path d="M484 508 V664" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="532" cy="530" r="8" fill="#2f6b12"/>
+<text x="558" y="540" font-size="30">2026年のAI文を約96〜99%検出</text>
+<circle cx="532" cy="586" r="8" fill="#c4501a"/>
+<text x="558" y="596" font-size="30">厳しい設定なら誤り0.01%、検出は低下</text>
+<circle cx="532" cy="642" r="8" fill="#2f6b12"/>
+<text x="558" y="652" font-size="30">AI文の生成費は36.71ドル、データ公開</text>
+</g>
+</svg>

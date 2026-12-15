@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">分散SQLiteの時刻を全台でそろえる</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">SQL文は書き換えず、各サーバーの時計を記録した時刻に固定する</text>
+
+<rect x="48" y="184" width="420" height="316" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="228" font-size="28" font-weight="700" fill="#c4501a">以前：SQLを書き換え</text>
+<rect x="72" y="248" width="372" height="96" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="258" y="287" font-size="26" text-anchor="middle" fill="#17211b">SQL内の時刻関数を</text>
+<text x="258" y="325" font-size="26" text-anchor="middle" fill="#17211b">具体的な値に変換</text>
+<path d="M258 348V368" stroke="#5d6962" stroke-width="4" fill="none"/>
+<path d="M248 366H268L258 380Z" fill="#5d6962"/>
+<rect x="72" y="384" width="372" height="96" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="258" y="423" font-size="26" text-anchor="middle" fill="#c4501a">表の既定値に使う</text>
+<text x="258" y="461" font-size="26" text-anchor="middle" fill="#c4501a">現在時刻に対応できず</text>
+
+<rect x="492" y="184" width="740" height="316" rx="12" fill="#e3eeda"/>
+<text x="516" y="228" font-size="28" font-weight="700" fill="#2f6b12">今回：時計のほうを固定</text>
+<rect x="516" y="248" width="196" height="140" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="614" y="304" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">受信サーバー</text>
+<text x="614" y="350" font-size="26" text-anchor="middle" fill="#17211b">時刻を添える</text>
+<path d="M718 318H744" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M742 307V329L758 318Z" fill="#2f6b12"/>
+<rect x="764" y="248" width="196" height="140" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="862" y="304" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">Raftログ</text>
+<text x="862" y="350" font-size="26" text-anchor="middle" fill="#17211b">SQLと時刻</text>
+<path d="M966 318H992" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M990 307V329L1006 318Z" fill="#2f6b12"/>
+<rect x="1012" y="248" width="196" height="140" rx="8" fill="#2f6b12"/>
+<text x="1110" y="290" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">各サーバー</text>
+<text x="1110" y="330" font-size="26" text-anchor="middle" fill="#ffffff">時計を固定</text>
+<text x="1110" y="368" font-size="26" text-anchor="middle" fill="#ffffff">して実行</text>
+<text x="862" y="430" font-size="26" text-anchor="middle" fill="#5d6962">Raftログ＝全台が同じ順番で持つ記録</text>
+<text x="862" y="474" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">実行中だけ、時計が記録した時刻を返す</text>
+
+<rect x="48" y="524" width="420" height="148" rx="12" fill="#e3eeda"/>
+<text x="258" y="602" font-size="68" font-weight="700" text-anchor="middle" fill="#2f6b12">v10.9.0</text>
+<text x="258" y="646" font-size="26" text-anchor="middle" fill="#17211b">rqliteが方式を変更した版</text>
+
+<circle cx="510" cy="550" r="8" fill="#2f6b12"/>
+<text x="534" y="560" font-size="28" fill="#17211b">既定値や自動処理の現在時刻も一致</text>
+<circle cx="510" cy="598" r="8" fill="#2f6b12"/>
+<text x="534" y="608" font-size="28" fill="#17211b">再起動後の再実行でも同じ時刻になる</text>
+<circle cx="510" cy="646" r="8" fill="#c4501a"/>
+<text x="534" y="656" font-size="28" fill="#c4501a">サーバー間の時計のずれは未解決</text>
+</svg>

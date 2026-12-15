@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="56" y="102" font-size="52" font-weight="700" fill="#17211b">Home Assistantに緊急の更新</text>
+<text x="56" y="154" font-size="30" fill="#17211b">家電操作ソフトが重大な欠陥を修正。2026.12.2へすぐ更新を</text>
+<rect x="56" y="186" width="510" height="280" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="311" y="232" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">2026.12.1以前</text>
+<rect x="86" y="254" width="450" height="126" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="311" y="296" font-size="26" fill="#5d6962" text-anchor="middle">データ形式JSONの処理部品</text>
+<text x="311" y="352" font-size="44" font-weight="700" fill="#17211b" text-anchor="middle">orjson</text>
+<text x="311" y="432" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">不正なコード実行のおそれ</text>
+<text x="640" y="294" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">交換</text>
+<path d="M588 326 H656" stroke="#2f6b12" stroke-width="10" fill="none"/>
+<path d="M654 304 L692 326 L654 348 Z" fill="#2f6b12"/>
+<rect x="714" y="186" width="510" height="280" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="969" y="232" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">更新後</text>
+<rect x="744" y="254" width="450" height="126" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="969" y="296" font-size="26" fill="#5d6962" text-anchor="middle">orjsonの修正済み派生版</text>
+<text x="969" y="352" font-size="44" font-weight="700" fill="#17211b" text-anchor="middle">meteorjson</text>
+<text x="969" y="432" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">部品を置き換えて欠陥を修正</text>
+<text x="56" y="536" font-size="26" fill="#5d6962">更新先のバージョン</text>
+<text x="56" y="624" font-size="76" font-weight="700" fill="#2f6b12">2026.12.2</text>
+<path d="M510 500 V664" stroke="#d8ded9" stroke-width="3"/>
+<circle cx="556" cy="522" r="8" fill="#2f6b12"/>
+<text x="582" y="532" font-size="28" fill="#17211b">原因は本体でなく外部の部品orjson</text>
+<circle cx="556" cy="580" r="8" fill="#2f6b12"/>
+<text x="582" y="590" font-size="28" fill="#17211b">外出先からの接続サービスは旧版で停止</text>
+<circle cx="556" cy="638" r="8" fill="#2f6b12"/>
+<text x="582" y="648" font-size="28" fill="#17211b">悪用の形跡はないと開発側は説明</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "b454b095e322",
+ "url": "https://jo3-l.dev/posts/chonky-sdk/",
+ "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50906767",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:04:01Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "LLM の API を呼ぶ小さな Go 製プログラムが 100 MB を超え、そのうち約 75 MB が Anthropic と OpenAI の公式 SDK（API を呼ぶための開発キット）によるものだった、という体験をもとにした技術解説です。筆者が使うのは基本的な呼び出しだけなのに、なぜデッドコード除去（使われないコードを実行ファイルから省く仕組み）が効かないのかを調べています。\n\n原因は 2 つあります。1 つ目は Go のリンカー（部品をつないで実行ファイルを作る道具）の制限です。リフレクション（実行時に型やメソッドを調べる機能）で、事前に決まらない名前のメソッドを探すコードが 1 か所でもあると、公開メソッドの除去が全体で止まります。筆者の場合は標準の html/template が引き金で、呼ぶのは 1 つなのに約 500 のメソッドが残りました。これを外すと、Anthropic 分は 25 MB から 8 MB、OpenAI 分は 51 MB から 25 MB に減ったとしています（直後の文では残りを 12 MB と 29 MB と書いており、数値に揺れがあります）。\n\n2 つ目は SDK 側の設計です。複数の形を取りうる型の情報を、起動時に必ず動く init 関数で登録するため、使わない型も参照扱いになります。筆者は、リンカーやコードの自動生成に原因があっても、両社には既知の問題を避ける責任があると主張します。自身は SDK をやめて HTTP の直接呼び出しに替え、ビルドも軽快になったそうです。",
+ "points": [
+  "100 MB 超の Go バイナリのうち、約 75 MB が Anthropic と OpenAI の SDK だった",
+  "名前が事前に決まらない MethodByName があると、公開メソッドの除去が全体で止まる",
+  "自分でリフレクションを書かなくても、標準の html/template を使うだけで影響を受ける",
+  "SDK が init 関数で型を登録するため、使わない型まで実行ファイルに残る",
+  "基本的な呼び出しだけなら、HTTP を直接呼ぶ方法で問題を避けられた"
+ ],
+ "why_you": "LLM を使うアプリやエージェントを Go で作るとき、公式 SDK を入れるか API を直接呼ぶかを決める判断材料になります。配布サイズやビルドの重さの原因を探る手がかりにもなります。",
+ "discussion": "最も多いのは「SDK を使わず HTTP を直接呼べばよい」という意見です。必要な部分だけ AI に書かせればよいという声も目立ち、7 社分の API を直接呼ぶ実装が約 4,300 行、増加は 0.2 MB ほどで済んだという報告もありました。\n\n一方、OpenAI の API 担当だとする人は指摘を認め、記事の後すぐにバイナリサイズを 20% 削ったと説明しています。単純な呼び出しなら直接でもよいが、途中で切れたストリームの処理や、並行するツール呼び出しの組み立てなど、複雑な処理では SDK に価値があるという立場です。\n\n技術面では、html/template 以外の依存ライブラリも除去を妨げており、それらを取り除いて 120 MB 超から 80 MB に減らした例が紹介されました。ほかに、Go チームの対応の遅さへの不満や、Azure と AWS の SDK も巨大だという声、AI 企業の製品全般が肥大化しているという批判もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><text x=\"40\" y=\"68\" font-size=\"40\" font-weight=\"bold\">使わないコードが残る 2 つの原因</text><text x=\"40\" y=\"138\" fill=\"#2f6b12\" font-weight=\"bold\">原因 1: Go リンカーの制限</text><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"><rect x=\"40\" y=\"158\" width=\"300\" height=\"114\" rx=\"10\"/><rect x=\"420\" y=\"158\" width=\"300\" height=\"114\" rx=\"10\"/><rect x=\"800\" y=\"158\" width=\"300\" height=\"114\" rx=\"10\"/><rect x=\"40\" y=\"348\" width=\"300\" height=\"114\" rx=\"10\"/><rect x=\"420\" y=\"348\" width=\"300\" height=\"114\" rx=\"10\"/><rect x=\"800\" y=\"348\" width=\"300\" height=\"114\" rx=\"10\"/></g><g text-anchor=\"middle\"><text x=\"190\" y=\"206\">html/template</text><text x=\"190\" y=\"246\">を使う</text><text x=\"570\" y=\"206\">呼ぶメソッドが</text><text x=\"570\" y=\"246\">事前に不明</text><text x=\"950\" y=\"206\">公開メソッドを</text><text x=\"950\" y=\"246\">除去できない</text><text x=\"190\" y=\"396\">SDK の</text><text x=\"190\" y=\"436\">init 関数</text><text x=\"570\" y=\"396\">起動時に</text><text x=\"570\" y=\"436\">型を登録</text><text x=\"950\" y=\"396\">使わない型も</text><text x=\"950\" y=\"436\">参照扱い</text></g><text x=\"40\" y=\"328\" fill=\"#2f6b12\" font-weight=\"bold\">原因 2: SDK 側の設計</text><g fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\"><path d=\"M346 215 H412\" marker-end=\"url(#a)\"/><path d=\"M726 215 H792\" marker-end=\"url(#a)\"/><path d=\"M346 405 H412\" marker-end=\"url(#a)\"/><path d=\"M726 405 H792\" marker-end=\"url(#a)\"/><path d=\"M1104 405 H1150\"/><path d=\"M1104 215 H1150 V577 H1108\" marker-end=\"url(#a)\"/><path d=\"M614 577 H548\" marker-end=\"url(#a)\"/></g><rect x=\"620\" y=\"520\" width=\"480\" height=\"114\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><rect x=\"40\" y=\"520\" width=\"500\" height=\"114\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><g text-anchor=\"middle\"><text x=\"860\" y=\"568\">基本の呼び出しだけでも</text><text x=\"860\" y=\"610\" fill=\"#c4501a\" font-weight=\"bold\">SDK が約 75 MB</text><text x=\"290\" y=\"568\">筆者の対処</text><text x=\"290\" y=\"610\" fill=\"#2f6b12\" font-weight=\"bold\">HTTP を直接呼ぶ</text></g></g></svg>",
+ "diagram_caption": "SDK の未使用コードが残る 2 つの経路と筆者の対処",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

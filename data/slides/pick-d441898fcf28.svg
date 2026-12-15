@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">LLMの記憶を自動で育てるHarnessKG</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="600">モデルを変えず外部の記憶を改良し、平均正答率が29.3%から54.0%に上昇</text>
+<text x="48" y="222" font-size="26" fill="#5d6962">記憶＝モデルに見せる手がかり集（グラフ形式）</text>
+<g fill="#e3eeda" stroke="#2f6b12" stroke-width="3">
+<rect x="50" y="248" width="212" height="128" rx="12"/>
+<rect x="318" y="248" width="212" height="128" rx="12"/>
+<rect x="586" y="248" width="212" height="128" rx="12"/>
+</g>
+<g text-anchor="middle">
+<text x="156" y="302" font-size="28" font-weight="700" fill="#17211b">記憶を書く</text>
+<text x="156" y="348" font-size="26" fill="#5d6962">作成役のLLM</text>
+<text x="424" y="302" font-size="28" font-weight="700" fill="#17211b">解いて採点</text>
+<text x="424" y="348" font-size="26" fill="#5d6962">固定したLLM</text>
+<text x="692" y="302" font-size="28" font-weight="700" fill="#17211b">良い案を残す</text>
+<text x="692" y="348" font-size="26" fill="#5d6962">成績で選抜</text>
+</g>
+<g fill="none" stroke="#2f6b12" stroke-width="4">
+<path d="M270 312H298"/>
+<path d="M538 312H566"/>
+<path d="M692 384V424H156V398"/>
+</g>
+<g fill="#2f6b12">
+<path d="M296 302L312 312L296 322Z"/>
+<path d="M564 302L580 312L564 322Z"/>
+<path d="M146 400L156 384L166 400Z"/>
+</g>
+<text x="424" y="464" font-size="26" font-weight="600" text-anchor="middle" fill="#2f6b12">失敗例をもとに書き直す</text>
+<rect x="848" y="190" width="384" height="286" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="1040" y="234" font-size="28" font-weight="600" fill="#17211b">3課題の平均正答率</text>
+<text x="1040" y="290" font-size="36" font-weight="700" fill="#c4501a">記憶なし 29.3%</text>
+<text x="1040" y="418" font-size="88" font-weight="700" fill="#2f6b12">54.0%</text>
+<text x="1040" y="458" font-size="26" fill="#5d6962">育てた記憶あり</text>
+</g>
+<path d="M1022 308H1058L1040 332Z" fill="#5d6962"/>
+<rect x="48" y="500" width="1184" height="172" rx="12" fill="#e3eeda"/>
+<g fill="#2f6b12">
+<circle cx="84" cy="536" r="8"/>
+<circle cx="84" cy="586" r="8"/>
+</g>
+<circle cx="84" cy="636" r="8" fill="#c4501a"/>
+<g font-size="30" font-weight="600" fill="#17211b">
+<text x="112" y="547">別モデルに渡しても平均27.0ポイント改善</text>
+<text x="112" y="597">病名・化学・罪名の3つの予測課題で検証</text>
+<text x="112" y="647">限界：一部の既存手法との差は不確か</text>
+</g>
+</svg>

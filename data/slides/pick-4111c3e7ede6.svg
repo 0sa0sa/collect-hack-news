@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">ZRuby：Zigで作る新しいRuby</text>
+<text x="48" y="160" font-size="30" fill="#17211b">まれな機能を手放して速さを狙うが、今はまだ標準のRubyより遅い</text>
+<rect x="48" y="204" width="352" height="204" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="224" y="258" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">手放す</text>
+<text x="224" y="318" font-size="27" fill="#17211b" text-anchor="middle">組み込みメソッドの</text>
+<text x="224" y="360" font-size="27" fill="#17211b" text-anchor="middle">後からの書き換え</text>
+<path d="M412 306 H442" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M440 292 L456 306 L440 320 Z" fill="#2f6b12"/>
+<rect x="464" y="204" width="352" height="204" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="258" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">最適化しやすい</text>
+<text x="640" y="318" font-size="27" fill="#17211b" text-anchor="middle">定数の計算などを</text>
+<text x="640" y="360" font-size="27" fill="#17211b" text-anchor="middle">事前に済ませる</text>
+<path d="M828 306 H858" stroke="#2f6b12" stroke-width="6" fill="none" stroke-dasharray="8 5"/>
+<path d="M856 292 L872 306 L856 320 Z" fill="#2f6b12"/>
+<rect x="880" y="204" width="352" height="204" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1056" y="258" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">将来の狙い</text>
+<text x="1056" y="318" font-size="27" fill="#17211b" text-anchor="middle">機械語への変換で</text>
+<text x="1056" y="360" font-size="27" fill="#17211b" text-anchor="middle">大規模アプリを速く</text>
+<rect x="48" y="448" width="420" height="224" rx="12" fill="#e3eeda"/>
+<text x="258" y="498" font-size="26" fill="#17211b" text-anchor="middle">約3,790ファイル中</text>
+<text x="258" y="582" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">約2,970</text>
+<text x="258" y="640" font-size="26" fill="#17211b" text-anchor="middle">ruby/specを自動テスト中</text>
+<circle cx="522" cy="488" r="9" fill="#2f6b12"/>
+<text x="550" y="498" font-size="28" fill="#17211b">よく使う書き方では高い互換性を保つ</text>
+<path d="M512 524 H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="522" cy="560" r="9" fill="#2f6b12"/>
+<text x="550" y="570" font-size="28" fill="#17211b">型の注釈は実行時も強制、違反は致命的エラー</text>
+<path d="M512 596 H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="522" cy="632" r="9" fill="#c4501a"/>
+<text x="550" y="642" font-size="28" fill="#17211b">機械語への変換による高速化はこれから</text>
+</svg>

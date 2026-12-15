@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">AIに任せるループの設計原則</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">測れるゴールと、後退を検知して戻せる備えが前提になる</text>
+
+<g text-anchor="middle">
+<rect x="48" y="200" width="210" height="130" rx="12" fill="#e3eeda"/>
+<text x="153" y="256" font-size="36" font-weight="700">作業</text>
+<text x="153" y="302" font-size="26" fill="#5d6962">AIが変更</text>
+<rect x="308" y="200" width="210" height="130" rx="12" fill="#e3eeda"/>
+<text x="413" y="256" font-size="36" font-weight="700">評価</text>
+<text x="413" y="302" font-size="26" fill="#5d6962">数値で測る</text>
+<rect x="568" y="200" width="210" height="130" rx="12" fill="#e3eeda"/>
+<text x="673" y="256" font-size="36" font-weight="700">修正</text>
+<text x="673" y="302" font-size="26" fill="#5d6962">悪化なら戻す</text>
+<text x="413" y="376" font-size="26" fill="#2f6b12" font-weight="700">自律的に繰り返す</text>
+</g>
+<g fill="none" stroke="#2f6b12" stroke-width="5">
+<path d="M264 265H302" marker-end="url(#a)"/>
+<path d="M524 265H562" marker-end="url(#a)"/>
+<path d="M673 336V394H153V338" marker-end="url(#a)"/>
+</g>
+
+<rect x="48" y="422" width="730" height="70" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<rect x="72" y="443" width="28" height="28" rx="4" fill="#c4501a"/>
+<text x="120" y="467" font-size="28" font-weight="700" fill="#c4501a">未処理の変更が上限に達したら止める</text>
+
+<rect x="830" y="200" width="402" height="292" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="1031" y="250" font-size="26" fill="#5d6962">取り込んだ変更100件中</text>
+<text x="1031" y="372" font-size="116" font-weight="700" fill="#2f6b12">23<tspan font-size="48">件が自動</tspan></text>
+<text x="1031" y="424" font-size="28">残る77件は手作業</text>
+<text x="1031" y="466" font-size="26" fill="#5d6962">筆者のある1日の実績</text>
+</g>
+
+<g fill="#e3eeda">
+<rect x="48" y="524" width="384" height="136" rx="12"/>
+<rect x="448" y="524" width="384" height="136" rx="12"/>
+<rect x="848" y="524" width="384" height="136" rx="12"/>
+</g>
+<g fill="#2f6b12">
+<circle cx="86" cy="592" r="22"/>
+<circle cx="486" cy="592" r="22"/>
+<circle cx="886" cy="592" r="22"/>
+</g>
+<g fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">
+<text x="86" y="601">1</text>
+<text x="486" y="601">2</text>
+<text x="886" y="601">3</text>
+</g>
+<g font-size="28" font-weight="700">
+<text x="124" y="582">目的は1つに絞り、</text>
+<text x="124" y="622">測れる形にする</text>
+<text x="524" y="582">指示の書き換えは</text>
+<text x="524" y="622">別のループに任せる</text>
+<text x="924" y="582">設計とセキュリティは</text>
+<text x="924" y="622">人の確認を残す</text>
+</g>
+</g>
+</svg>

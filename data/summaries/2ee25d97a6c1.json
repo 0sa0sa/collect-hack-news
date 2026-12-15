@@ -1,0 +1,26 @@
+{
+ "id": "2ee25d97a6c1",
+ "url": "https://github.com/lostfnm/hotd0g",
+ "title": "Researcher releases iOS zero-day after no response from Apple",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50906571",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:06:05Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "iOS 15.0〜27.3（RC）に影響するとされるサンドボックス（アプリを互いに隔離する仕組み）脱出の手法「Hotd0g」を、発見者が修正前のゼロデイ（修正プログラムがまだない脆弱性）として公開した。他のアプリの保存データ、メディア、Library 配下のうち、mobile ユーザーが所有するファイルを読み書きできるという。Keychain（パスワードなどの保管庫）、TCC（プライバシー許可の管理）、ヘルスケアの稼働中データは対象外としている。\n\n手法は複数の不備の組み合わせだ。まず、ショートカット機能を支える常駐プロセス siriactionsd は、ブックマーク（ファイルの場所を示すデータ）を受け取り、アクセス権付きの URL を返す。似た処理にはある呼び出し元の権限確認が、この処理では抜けていた。さらに識別子の改ざんも検出されず、参照先を差し替えられる。そこで写真用の PhotosFileProvider を指定し、「../」で上の階層へさかのぼるパストラバーサルを使うと、他アプリの領域に届く。LocalStorage 側では、inode（ファイルの内部番号）の指定で Library にも届くと説明している。\n\n発見者は 2026 年 7 月 24 日に Apple へ報告したが、約 5 か月進展がなく、秋とされた修正予定の表示も消えたと主張する。少なくとも別の 2 人が同じ手法を持っており、先に公開されると報奨金も功績の認知も得られないことを公開の理由に挙げた。Apple 側の説明は本文にない。",
+ "points": [
+  "iOS 15.0〜27.3（RC）が対象とされるサンドボックス脱出手法が、未修正のまま公開された。",
+  "siriactionsd のブックマーク解決処理に、呼び出し元の権限確認が抜けていた。",
+  "識別子の差し替えとパストラバーサルの連鎖で、他アプリのデータを読み書きできるという。",
+  "Keychain、TCC、ヘルスケアの稼働中データは対象外とされている。",
+  "発見者は報告から約 5 か月進展がなかったことと、報奨制度への不満を公開理由に挙げた。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、権限確認の漏れと入力検証の不足が重なって被害が広がる例として、アプリやシステムの設計に関心がある人の参考になります。",
+ "discussion": "Apple の対応の遅さを批判する声が目立つ。報告が放置されがちだという不満や、資金のある企業が体制を強化しなかった経営判断の問題だとする意見がある。一方、AI の普及で報告が急増し、埋もれやすくなっているとの見方も出ている。\n\n公開の是非は割れている。5 か月待ったのだから責められないという擁護に対し、期日を予告してから公開すべきだった、途中で何度問い合わせたのかが不明だ、という指摘がある。利用者を危険にさらす「人質」のような行為だとする批判もある。\n\n影響については、悪意あるアプリがメッセージなどを読み、2 要素認証のコードを盗むおそれを心配する声がある。WebKit の別の脆弱性と組み合わせれば、アプリの導入なしでも攻撃できるのではという推測もあるが、記事本文にその記述はない。ほかに、古典的なパストラバーサルが今も残ることへのあきれや、報奨金の仕組みが AI 時代に合わなくなったという議論も見られる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">隔離を抜け出すまでの流れ</text><rect x=\"40\" y=\"250\" width=\"200\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"140\" y=\"305\">攻撃側の</text><text x=\"140\" y=\"345\">アプリ</text><rect x=\"290\" y=\"250\" width=\"260\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"420\" y=\"305\">siriactionsd</text><text x=\"420\" y=\"345\" fill=\"#c4501a\">権限確認が抜け</text><rect x=\"600\" y=\"150\" width=\"290\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"745\" y=\"205\">写真の提供機能</text><text x=\"745\" y=\"245\" fill=\"#c4501a\">../ でさかのぼる</text><rect x=\"600\" y=\"350\" width=\"290\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"745\" y=\"405\">LocalStorage</text><text x=\"745\" y=\"445\" fill=\"#c4501a\">内部番号で指定</text><rect x=\"940\" y=\"150\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1050\" y=\"205\">他アプリの</text><text x=\"1050\" y=\"245\">データ</text><rect x=\"940\" y=\"350\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1050\" y=\"405\">Library</text><text x=\"1050\" y=\"445\">配下</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M240 315H276\"/><path d=\"M550 315H572V215H586\"/><path d=\"M572 315V415H586\"/><path d=\"M890 215H926\"/><path d=\"M890 415H926\"/></g><g fill=\"#5d6962\"><path d=\"M274 305L290 315L274 325Z\"/><path d=\"M584 205L600 215L584 225Z\"/><path d=\"M584 405L600 415L584 425Z\"/><path d=\"M924 205L940 215L924 225Z\"/><path d=\"M924 405L940 415L924 425Z\"/></g><text x=\"600\" y=\"570\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">本来は届かない場所を読み書き</text><text x=\"600\" y=\"620\" fill=\"#5d6962\">Keychain と TCC などは対象外</text></g></svg>",
+ "diagram_caption": "権限確認の漏れと経路の細工が連鎖し、隔離の外へ届く流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

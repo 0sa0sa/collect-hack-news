@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">VirtualBox の開発が事実上停止か</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">Oracle の発表はないが、状況証拠は開発の終わりを示す</text>
+
+<g font-size="26" fill="#5d6962" text-anchor="middle">
+<text x="248" y="212">状況証拠</text>
+<text x="660" y="212">いまの状態</text>
+<text x="1053" y="212">筆者の予想</text>
+</g>
+
+<g fill="#ffffff" stroke="#d8ded9" stroke-width="3">
+<rect x="48" y="228" width="400" height="80" rx="10"/>
+<rect x="48" y="322" width="400" height="80" rx="10"/>
+<rect x="48" y="416" width="400" height="80" rx="10"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="248" y="277">担当者がコードを更新できない</text>
+<text x="248" y="371">更新が 9 月末から急減</text>
+<text x="248" y="465">中心の開発者が相次ぎ離脱</text>
+</g>
+
+<rect x="500" y="228" width="320" height="268" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<g text-anchor="middle">
+<text x="660" y="286" font-size="38" font-weight="700">VirtualBox</text>
+<text x="660" y="332" font-size="26" fill="#5d6962">PC の中で別の OS を</text>
+<text x="660" y="368" font-size="26" fill="#5d6962">動かすソフト</text>
+<text x="660" y="448" font-size="42" font-weight="700" fill="#c4501a">開発停止か</text>
+</g>
+
+<g fill="#2f6b12">
+<path d="M456 356H476V344L494 362L476 380V368H456Z"/>
+<path d="M828 356H848V344L866 362L848 380V368H828Z"/>
+</g>
+
+<rect x="874" y="228" width="358" height="127" rx="10" fill="#e3eeda"/>
+<rect x="874" y="369" width="358" height="127" rx="10" fill="#e3eeda"/>
+<g text-anchor="middle" font-size="30" font-weight="700">
+<text x="1053" y="302">完全に終了</text>
+<text x="1053" y="423">企業顧客向けの</text>
+<text x="1053" y="465">長期保守だけ続く</text>
+</g>
+
+<rect x="48" y="524" width="400" height="148" rx="10" fill="#e3eeda"/>
+<text x="68" y="628" font-size="84" font-weight="700" fill="#2f6b12">24</text>
+<text x="180" y="628" font-size="40" font-weight="700" fill="#2f6b12">年</text>
+<text x="238" y="590" font-size="26">関わった設計</text>
+<text x="238" y="628" font-size="26">責任者も離脱</text>
+
+<g fill="#2f6b12">
+<circle cx="510" cy="548" r="8"/>
+<circle cx="510" cy="598" r="8"/>
+<circle cx="510" cy="648" r="8"/>
+</g>
+<g font-size="28">
+<text x="534" y="558">Oracle の正式発表はまだない</text>
+<text x="534" y="608">残る更新は主に 1 人の保守作業</text>
+<text x="534" y="658">利用者は移行先を考えるきっかけに</text>
+</g>
+</g>
+</svg>

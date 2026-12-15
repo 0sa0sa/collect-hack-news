@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">CertiRocq:証明済みコンパイラ</text>
+<text x="48" y="152" font-size="30" font-weight="600" fill="#2f6b12">証明用言語RocqからCへの変換で、結果が変わらないことを全工程で証明した</text>
+
+<text x="48" y="202" font-size="26" font-weight="700" fill="#c4501a">従来の動かし方</text>
+<g fill="#ffffff" stroke-width="3">
+<rect x="48" y="214" width="200" height="88" rx="10" stroke="#d8ded9"/>
+<rect x="291" y="214" width="433" height="88" rx="10" stroke="#c4501a" stroke-dasharray="10 7"/>
+<rect x="767" y="214" width="465" height="88" rx="10" stroke="#d8ded9"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="148" y="250">Rocqの</text>
+<text x="148" y="284">プログラム</text>
+<text x="507" y="250">変換器・OCamlコンパイラ</text>
+<text x="507" y="284" font-weight="700" fill="#c4501a">どちらも未検証</text>
+<text x="999" y="250">動くコード</text>
+<text x="999" y="284" font-weight="700" fill="#c4501a">証明とずれる恐れ</text>
+</g>
+<g stroke="#5d6962" stroke-width="4" fill="none">
+<path d="M254 258H283M273 248L283 258L273 268"/>
+<path d="M730 258H759M749 248L759 258L749 268"/>
+</g>
+
+<text x="48" y="348" font-size="26" font-weight="700" fill="#2f6b12">CertiRocqを使う場合</text>
+<g stroke-width="3">
+<rect x="48" y="360" width="200" height="100" rx="10" fill="#ffffff" stroke="#d8ded9"/>
+<rect x="291" y="360" width="240" height="100" rx="10" fill="#2f6b12" stroke="#2f6b12"/>
+<rect x="574" y="360" width="150" height="100" rx="10" fill="#ffffff" stroke="#d8ded9"/>
+<rect x="767" y="360" width="230" height="100" rx="10" fill="#e3eeda" stroke="#2f6b12"/>
+<rect x="1040" y="360" width="192" height="100" rx="10" fill="#ffffff" stroke="#d8ded9"/>
+</g>
+<g font-size="26" text-anchor="middle">
+<text x="148" y="402">Rocqの</text>
+<text x="148" y="438">プログラム</text>
+<text x="411" y="402" font-size="30" font-weight="700" fill="#ffffff">CertiRocq</text>
+<text x="411" y="440" fill="#ffffff">全工程を証明済み</text>
+<text x="649" y="420" font-size="28" font-weight="700">Cコード</text>
+<text x="882" y="402" font-size="28" font-weight="700">CompCert</text>
+<text x="882" y="440">検証済みC変換</text>
+<text x="1136" y="402" font-size="28" font-weight="700">アセンブリ</text>
+<text x="1136" y="440" fill="#5d6962">一部の関数</text>
+</g>
+<g stroke="#2f6b12" stroke-width="4" fill="none">
+<path d="M254 410H283M273 400L283 410L273 420"/>
+<path d="M537 410H566M556 400L566 410L556 420"/>
+<path d="M730 410H759M749 400L759 410L749 420"/>
+<path d="M1003 410H1032M1022 400L1032 410L1022 420"/>
+</g>
+
+<rect x="48" y="492" width="410" height="180" rx="12" fill="#e3eeda"/>
+<text x="253" y="566" font-size="62" font-weight="700" fill="#2f6b12" text-anchor="middle">8つ中3つ</text>
+<text x="253" y="614" font-size="26" text-anchor="middle">AIが書いた最適化の誤りを</text>
+<text x="253" y="650" font-size="26" text-anchor="middle">証明の過程で発見し修正</text>
+
+<g fill="#2f6b12">
+<circle cx="506" cy="520" r="8"/>
+<circle cx="506" cy="582" r="8"/>
+</g>
+<circle cx="506" cy="644" r="8" fill="#c4501a"/>
+<g font-size="30" font-weight="600">
+<text x="532" y="531">証明と実際に動くコードの隙間を埋める</text>
+<text x="532" y="593">実行時間はOCamlの0.82〜1.28倍</text>
+<text x="532" y="655">メモリ回収部品などの正しさは仮定</text>
+</g>
+</g>
+</svg>

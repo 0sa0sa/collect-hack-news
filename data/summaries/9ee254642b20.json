@@ -1,0 +1,26 @@
+{
+ "id": "9ee254642b20",
+ "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
+ "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50865383",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-15T22:05:36Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "AIが書いた文章を見分ける判定ツールを、個人が低予算で自作し、オープンソースで公開したという記事です。著者は、有料の判定サービスPangramはよく機能しており、その手法も機械学習の基本の範囲だと見ています。そこで複製版の「Wizard Boxer」を作りました。まず、ほぼ確実に人間が書いたといえる2022年より前の文書を集めます。次に、その題名や要約をもとに、オープンウェイトモデル（中身のデータが公開されたAI）に似た題材の文章を書かせます。最後に、両者を見分ける分類器を学習させます。学習データは約7万件、AI文の生成にかかったAPI費用は36.71ドルでした。\n\n本体は、1.5億パラメータのBERT（文章理解向けの比較的小さな言語モデル）を追加学習したもので、ノートPCで動きます。著者の測定では、人間の文をAIと誤る偽陽性率が0.110%、2026年の非公開モデルの文を検出できた割合は約96〜99%でした。判定のしきい値を厳しくすると、偽陽性率はPangramがうたう0.01%に届きますが、検出率は92〜96%に下がります。単語の使われ方などを数える39MBの軽量版もあり、CPUだけで数秒で動きます。\n\n公開の狙いは、仕組みを誰でも検証できるようにし、公平性や誤判定の害を具体的に議論することです。大学が高額な判定サービスと契約することへの批判も込められています。著者は、現状の性能がPangramに及ばないことや、英語以外のデータがないことも認めています。",
+ "points": [
+  "AI文章の判定器は、人間の文とAIの文を集めて二値分類器を学習させる基本的な手法で作れる。",
+  "人間の文の題名や要約からAIに似た題材の文を書かせ、対になる学習データを約7万件用意した。",
+  "BERT版は偽陽性率0.110%、2026年の非公開モデルの文の検出率は約96〜99%と著者は報告している。",
+  "しきい値を変えると偽陽性率は0.01%まで下がるが、検出率も92〜96%に落ちる。",
+  "単純な分類器でもかなり当たることから、判定の多くは語の選び方の癖に頼っていると著者は見る。"
+ ],
+ "why_you": "外部サービスに文章を送らず、ノートPC上で動かせるAI文章判定ツールなので、「開発者ツール・ローカル実行」にそのまま当てはまります。学習データも公開され、フォークして改良できるため、小型モデルを自作する実例としても参考になります。",
+ "discussion": "渡されたコメントは6件と少ないものの、**ローカルで動くこと**を歓迎する声が目立ちます。ブラウザに組み込み、読む前にAIらしい文章へ印を付けたいという案が複数あり、似た仕組みをブラウザ拡張で開発中だという人もいました。読んだものをすべて外部の有料サービスに送りたくない、という理由も挙がっています。この用途なら多少の誤検出は構わないという意見もありました。\n\n一方で、**誤判定への不満**もあります。あるコメントは、長年かけて身に付けた学術的な文体が、今ではほとんどAI扱いされると嘆いています。AIの文章は強調のために三つ並べる言い回しや否定の繰り返しが多く、気に障るという指摘もありました。判定の手法そのものを技術的に批判するコメントは見当たりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" font-weight=\"bold\">AI文章判定器の作り方</text><rect x=\"60\" y=\"120\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"175\" font-size=\"32\" font-weight=\"bold\">人間の文章</text><text x=\"220\" y=\"220\" font-size=\"28\" fill=\"#5d6962\">2022年より前</text><rect x=\"440\" y=\"120\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"175\" font-size=\"32\" font-weight=\"bold\">題名・要約</text><text x=\"600\" y=\"220\" font-size=\"28\" fill=\"#5d6962\">AIへの指示にする</text><rect x=\"820\" y=\"120\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"175\" font-size=\"32\" font-weight=\"bold\">AIの文章</text><text x=\"980\" y=\"220\" font-size=\"28\" fill=\"#5d6962\">似た題材で生成</text><rect x=\"320\" y=\"315\" width=\"560\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"371\" font-size=\"32\" font-weight=\"bold\">ラベル付き学習データ</text><rect x=\"400\" y=\"475\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"531\" font-size=\"32\" font-weight=\"bold\" fill=\"#ffffff\">分類器を学習</text><rect x=\"60\" y=\"475\" width=\"220\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"170\" y=\"531\" font-size=\"30\" fill=\"#2f6b12\">人間と判定</text><rect x=\"920\" y=\"475\" width=\"220\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1030\" y=\"531\" font-size=\"30\" fill=\"#c4501a\">AIと判定</text><text x=\"600\" y=\"630\" font-size=\"28\" fill=\"#5d6962\">誤検出を減らすと見逃しが増える</text></g><g fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"><path d=\"M380 185 H436\"/><path d=\"M760 185 H816\"/><path d=\"M220 250 V360 H316\"/><path d=\"M980 250 V360 H884\"/><path d=\"M600 405 V471\"/><path d=\"M400 520 H284\"/><path d=\"M800 520 H916\"/></g></svg>",
+ "diagram_caption": "人間の文からAIの文を作り、両者で分類器を学習させる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
