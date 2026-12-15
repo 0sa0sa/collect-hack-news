@@ -1,0 +1,350 @@
+{
+ "day": "2026-12-16",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v1",
+ "items": [
+  {
+   "id": "7db16338073d",
+   "url": "https://threedollarqrcode.com/qr-print-lab/",
+   "title": "Show HN: QR Torture Lab – 112 simulated QR code stress tests",
+   "verdict": "run",
+   "reason": "使われているデコーダーは npm で入手でき、CPU だけで動く。画像の劣化処理も自作でき、読み取りの成否を数字で比べられる。",
+   "safety": "自作の QR 画像を手元で読むだけで、第三者のサイトには接続しない。QR の中身は無害な文字列にするため問題ない。",
+   "slug": "qr-damage-limits",
+   "kind": "library",
+   "experiment": "7種類×16段階の劣化処理を Node で自作し、同じ文字列の QR 画像に適用する。Before は誤り訂正レベル L で長い URL を入れた QR、After は短い URL をレベル H で入れた QR とし、印刷寸法にあたる画像サイズは揃える。両方を jsQR と ZXing JS に読ませ、元の文字列との完全一致で合否を判定する。記事の実装そのものではなく、記事の条件に沿った再現実験として扱う。",
+   "metrics": [
+    "112 条件の読み取り成功率（%）。ノイズなどの乱数シードを変えて 20 回繰り返す",
+    "劣化の種類ごとの、最初に失敗した段階（1〜16）の中央値。20 シードで集計する",
+    "最初の失敗より強い段階で再び読めた件数（件）。デコーダー別に 20 シードで集計する",
+    "1 枚あたりのデコード時間（ミリ秒）の中央値。各画像 30 回測る"
+   ],
+   "fetch": [
+    "npm: jsqr@1.4.0",
+    "npm: @zxing/library@0.21.3",
+    "npm: qrcode（版は取得時に固定）",
+    "npm: sharp（版は取得時に固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "b454b095e322",
+   "url": "https://jo3-l.dev/posts/chonky-sdk/",
+   "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+   "verdict": "run",
+   "reason": "Go のビルドだけで再現でき、バイナリの大きさという明確な数字で主張を確かめられる。記事内の数値の揺れも検証できる。",
+   "safety": "公式 SDK を取得してビルドするだけで、API は呼ばず、キーも要らない。応答が必要な確認は手元の模擬サーバーで行うため問題ない。",
+   "slug": "go-llm-sdk-binary-size",
+   "kind": "library",
+   "experiment": "Before は Anthropic と OpenAI の公式 Go SDK で基本的な呼び出しを 1 つ行うプログラム、After は同じリクエストを net/http で直接送るプログラムとする。それぞれに html/template を使う版と使わない版を作り、デッドコード除去が止まる影響を切り分ける。同じ Go の版とビルドフラグでビルドし、localhost の模擬サーバーに同じ入力を送って動作が同じことも確かめる。",
+   "metrics": [
+    "バイナリの大きさ（MB）。通常ビルドと -ldflags='-s -w' の 2 条件で、全構成を各 1 回測り、再ビルドで一致を確認する",
+    "go tool nm で数えた SDK 由来のシンボル数（個）。構成ごとに 1 回",
+    "キャッシュなしのビルド時間（秒）の中央値。各 5 回",
+    "起動から終了までの時間（ミリ秒）の中央値。各 50 回"
+   ],
+   "fetch": [
+    "Go ツールチェーンの Docker イメージ（版は取得時に固定）",
+    "github.com/anthropics/anthropic-sdk-go（版は取得時に固定）",
+    "github.com/openai/openai-go（版は取得時に固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "243febb104e9",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "title": "ChatGPT: Chat, Work and Codex now share usage limits",
+   "verdict": "skip",
+   "reason": "商用サービスの利用枠と画面構成の変更を伝える告知で、手元で動かすものがない。",
+   "safety": "確認には ChatGPT のアカウントと有料プランが必要になる。動かす対象がないため、実行上の危険は生じない。"
+  },
+  {
+   "id": "a8387b8c75e6",
+   "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+   "title": "Beal's Conjecture has been solved by OpenAI [pdf]",
+   "verdict": "skip",
+   "reason": "数学の証明を主張する論文で、正しさは小さな計算実験では確かめられない。2の57乗までの総当たりも、30 分の枠で再現できる見込みが立たない。",
+   "safety": "計算自体に危険はない。ただし、一部の計算だけで証明を裏付けたように見せる誤解のおそれがある。"
+  },
+  {
+   "id": "d441898fcf28",
+   "url": "https://arxiv.org/abs/2612.19018",
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "verdict": "skip",
+   "reason": "論文の手法で、探索にも評価にも LLM の大量の呼び出しが要る。CPU のみ、メモリ 4 GB、30 分の枠では再現できない。",
+   "safety": "攻撃性はないが、外部の LLM API を使うなら API キーと課金が必要になり、条件を外れる。"
+  },
+  {
+   "id": "073bc782f208",
+   "url": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/",
+   "title": "Windows testing 2 new sub system NtBasic and TrustedApp",
+   "verdict": "skip",
+   "reason": "Windows 11 のプレビュー版カーネルの機能で、Linux の Docker コンテナでは動かない。",
+   "safety": "サンドボックスの調査記事で、脱出手順は示されていない。ただし実行環境を用意できないため対象外とする。"
+  },
+  {
+   "id": "81e311c79dd3",
+   "url": "https://kybersql.com/whitepaper",
+   "title": "Kyber – An OSS in-database reactivity engine for live queries in Postgres",
+   "verdict": "run",
+   "reason": "MIT ライセンスの Postgres 拡張で、コンテナ内で完結する。通信量や通知の遅れといった主張を、定期的な再取得と比べて確かめられる。",
+   "safety": "C 拡張は DB サーバーの権限で動くため、ソースを確認してからビルドし、使い捨てのコンテナと合成データだけで試す。外部への接続は不要で、問題ない。",
+   "slug": "postgres-live-query-kyber",
+   "kind": "library",
+   "experiment": "拡張をソースからビルドし、1,000 行の一覧を返す同じ SELECT 文を Postgres 上で使う。Before は一定間隔で全件を再取得する方式、After は Kyber のライブクエリで差分を受け取る方式とする。関係する行の更新と無関係な行の更新を同じ順序で流し、両方式の結果が最終的に一致することも確かめる。",
+   "metrics": [
+    "更新 1 回あたりにクライアントが受け取るデータ量（KB）。1,000 回の更新を 5 セット",
+    "コミットから変更を受け取るまでの時間（ミリ秒）の中央値と p99。1,000 回の更新を 5 セット",
+    "無関係な更新 1,000 回の間に起きたクエリの再実行回数（回）。5 セット",
+    "拡張の有無による書き込み性能の差（pgbench の TPS）。60 秒を各 5 回"
+   ],
+   "fetch": [
+    "Kyber のソースリポジトリ（kybersql.com から辿れる公式 URL を確認し、コミットを固定）",
+    "PostgreSQL 18 の Docker イメージと、同じ版のサーバー開発用パッケージ",
+    "Postgres クライアントのライブラリ（Python の psycopg。版は取得時に固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "fd885f35e26e",
+   "url": "https://emacsconf.org/2026/talks/canvas/",
+   "title": "Canvas: A New Foundation for Graphics in Emacs (EmacsConf 2026)",
+   "verdict": "run",
+   "reason": "canvas は Emacs 本体に入っており、ソースビルドと仮想ディスプレイで動かせる見込みがある。PPM の更新でメモリが膨らむという主張を、同じ描画で比べられる。",
+   "safety": "GNU の公式ソースからビルドし、自作の描画コードだけを動かす。第三者への接続も個人情報の扱いもないため問題ない。",
+   "slug": "emacs-canvas-memory",
+   "kind": "library",
+   "experiment": "Emacs の開発版をソースからビルドし、Xvfb 上で GUI を起動する。Before は毎フレーム新しい PPM 文字列を作って画像を差し替える方式、After は canvas の画素を動的モジュールから直接書き換えて再描画する方式とする。どちらも同じ解像度、同じ計算式のアニメーションを同じフレーム数だけ描く。",
+   "metrics": [
+    "最大常駐メモリ（MB）。600 フレームの描画を各 10 回",
+    "1 フレームの更新から再描画までの時間（ミリ秒）の中央値と p95。600 フレームを各 10 回",
+    "ガベージコレクションの回数（回）と合計時間（秒）。gcs-done と gc-elapsed の差分を各 10 回"
+   ],
+   "fetch": [
+    "https://git.savannah.gnu.org/git/emacs.git（canvas を含むコミットに固定した浅いクローン）",
+    "Debian パッケージ: ビルド用ツール一式、GTK または X11 の開発用ライブラリ、xvfb"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "96d241d2e2ba",
+   "url": "https://pointersgonewild.com/2026-12-15-fast-software-rendered-3d-graphics-in-an-interpreted-language/",
+   "title": "Fast Software Rendered 3D Graphics in an Interpreted Language",
+   "verdict": "run",
+   "reason": "BSP 木と S バッファで塗り重ねを省く手法は CPU だけで動く。著者が応用できると述べる Python で実装し、効果を描画時間と画素数で確かめられる。",
+   "safety": "自作コードと合成したシーンによる描画だけで、外部への接続や個人情報の扱いはない。",
+   "slug": "s-buffer-software-3d",
+   "kind": "algorithm",
+   "experiment": "壁と部屋からなる同じ合成シーンと同じカメラ経路を、純粋な Python のソフトウェア描画で動かす。Before は面を奥から順に塗り重ねる方式、After は BSP 木で手前から処理し、S バッファで描画済みの区間を飛ばす方式とする。出力画像が一致することを確かめ、部屋の数を変えて隠れた面が増えたときの差も見る。Tremor 本体の速度ではなく、手法の効果を測る実験として扱う。",
+   "metrics": [
+    "1 フレームの描画時間（ミリ秒）の中央値。320×180 で 100 フレームを各 5 回",
+    "塗り重ね率（書き込んだ画素数÷画面の画素数）。部屋数 4 段階で各 100 フレーム",
+    "両方式の出力画像で異なる画素の割合（%）。全フレームで確認する",
+    "S バッファの管理にかかった時間の割合（%）。100 フレームを各 5 回"
+   ],
+   "fetch": [
+    "Python の Docker イメージ（版は取得時に固定）",
+    "pip: pillow（画像と動画フレームの書き出し用。版は取得時に固定）",
+    "参照用: 記事からリンクされた Plush と Tremor のソースリポジトリ（コミットを固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "66feb999c773",
+   "url": "https://news.ycombinator.com/item?id=50905886",
+   "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+   "verdict": "skip",
+   "reason": "クラウドの仮想マシンサービスの紹介で、試すにはアカウント登録が要る。手元で同じ仕組みを再現することもできない。",
+   "safety": "外部の商用サービスへの登録と接続が前提になり、サンドボックスの条件を外れる。"
+  },
+  {
+   "id": "9ee254642b20",
+   "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
+   "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
+   "verdict": "run",
+   "reason": "39 MB の軽量版は CPU だけで動き、BERT 版も約 1.5 億パラメータで 4 GB に収まる見込みがある。誤判定率という主張を、別の公開データで確かめられる。",
+   "safety": "ライセンスの明確な公開データだけを判定し、実在の個人の文章を名指しで判定しない。モデルは任意コードを実行しうる pickle 形式かどうかを確認し、ネットワークを切ったコンテナ内で読み込む。",
+   "slug": "ai-text-detector-fpr",
+   "kind": "library",
+   "experiment": "公開データセットから、人間の文と AI の文を同じ件数、同じ長さの範囲で抜き出す。Before は語の使われ方を数える軽量版、After は BERT 版とし、同じ文章を同じ CPU で判定する。どちらも既定のしきい値と厳しいしきい値の 2 通りで測る。データセットの AI 文は生成モデルが古いため、2026 年のモデルに対する検出率の検証にはならないことを明記する。",
+   "metrics": [
+    "人間の文を AI と誤る偽陽性率（%）。2,000 件を判定し、ブートストラップ 1,000 回で 95% 信頼区間を出す",
+    "AI の文の検出率（%）。2,000 件を判定し、同じ方法で信頼区間を出す",
+    "1 件あたりの判定時間（ミリ秒）の中央値。200 件を各 5 回",
+    "最大常駐メモリ（MB）。各 5 回"
+   ],
+   "fetch": [
+    "Wizard Boxer のソースと学習済みモデル（記事からリンクされた公式 URL を確認し、版を固定）",
+    "Hugging Face のデータセット Hello-SimpleAI/HC3（英語部分のみ）",
+    "pip: CPU 版の torch、transformers、scikit-learn（版は取得時に固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "1698fc7e2a98",
+   "url": "https://luke8086.dev/neonterm/",
+   "title": "NeonTerm - A new terminal emulator for DOS, with support for Unicode",
+   "verdict": "skip",
+   "reason": "DOS の実機とシリアル接続を前提にした端末ソフトである。エミュレーターで動かせても速度は実機を反映せず、意味のある Before/After の指標を立てにくい。",
+   "safety": "端末ソフト自体に攻撃性は見当たらない。実機とケーブルが要る点で条件を外れる。"
+  },
+  {
+   "id": "f71f6864eb0b",
+   "url": "https://maevyn.codes/open-source-inc",
+   "title": "Open Source, Inc: The World's Largest Company Doesn't Even Exist",
+   "verdict": "skip",
+   "reason": "オープンソースの価値を市販品の価格で試算したエッセイで、動かすものがない。",
+   "safety": "実行対象がなく、セキュリティ上の懸念はない。"
+  },
+  {
+   "id": "2ee25d97a6c1",
+   "url": "https://github.com/lostfnm/hotd0g",
+   "title": "Researcher releases iOS zero-day after no response from Apple",
+   "verdict": "skip",
+   "reason": "未修正の iOS の脆弱性を突く手法で、実機が必要なうえ、検証記事が悪用手順の公開につながる。",
+   "safety": "他アプリのデータを読み書きできるゼロデイの攻撃コードであり、修正版もない。危険が大きいため扱わない。"
+  },
+  {
+   "id": "826863dd77d8",
+   "url": "https://ethanmarcotte.com/wrote/no-home/",
+   "title": "No home",
+   "verdict": "skip",
+   "reason": "AI 機能と監視への違和感を述べたエッセイで、動かす技術や検証できる主張がない。",
+   "safety": "実行対象がなく、セキュリティ上の懸念はない。"
+  },
+  {
+   "id": "877e4742b16f",
+   "url": "https://www.htmhell.dev/adventcalendar/2026/11/",
+   "title": "Let's Code Like It's 1995",
+   "verdict": "skip",
+   "reason": "手書き HTML への回帰を勧める読み物で、特定の技法や道具の紹介ではない。比較相手のフレームワークの選び方しだいで結果が決まり、公平な計測になりにくい。",
+   "safety": "静的な HTML の話で、セキュリティ上の懸念はない。"
+  },
+  {
+   "id": "bd02d9904064",
+   "url": "https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End",
+   "title": "The Apparent End Of The Road For Oracle VirtualBox",
+   "verdict": "skip",
+   "reason": "VirtualBox の開発停止の可能性を伝えるニュースで、動かして確かめる技術的な主張がない。",
+   "safety": "実行対象がなく、懸念はない。なお VirtualBox 自体もカーネルモジュールが要り、コンテナでは動かせない。"
+  },
+  {
+   "id": "a717d0212a6b",
+   "url": "https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html",
+   "title": "MNT Research: AI Policy",
+   "verdict": "skip",
+   "reason": "生成 AI の扱いに関する企業の方針表明で、動かすものがない。",
+   "safety": "実行対象がなく、セキュリティ上の懸念はない。"
+  },
+  {
+   "id": "a96f6d1f75f0",
+   "url": "https://rfd.shared.oxide.computer/rfd/0801",
+   "title": "Technical Review at Oxide",
+   "verdict": "skip",
+   "reason": "技術レビューの目的と進め方をまとめた文書で、動かすものも数字で比べられる主張もない。",
+   "safety": "実行対象がなく、セキュリティ上の懸念はない。"
+  },
+  {
+   "id": "51056dcfcf54",
+   "url": "https://jonathannen.com/principles-of-loop-engineering/",
+   "title": "Principles of Loop Engineering",
+   "verdict": "skip",
+   "reason": "AI の自律ループを運用する際の原則をまとめた経験談で、配布物がない。検証には LLM の API と長期の運用が要る。",
+   "safety": "攻撃性はないが、再現には API キーと課金が必要になり、条件を外れる。"
+  },
+  {
+   "id": "65f25d1abbaf",
+   "url": "https://blog.comma.ai/openpilot1.0/",
+   "title": "OpenPilot 1.0",
+   "verdict": "skip",
+   "reason": "運転支援ソフトの発表で、主張の確認には対応車種と専用機器が要る。",
+   "safety": "車両の制御に関わり、誤った検証は人身の危険につながる。実機が必要な点でも対象外とする。"
+  },
+  {
+   "id": "5a8c15e255c6",
+   "url": "https://projectbullrun.org/statements/20261214-cuberoot.html",
+   "title": "Cube-root attacks",
+   "verdict": "skip",
+   "reason": "P-256 への攻撃の噂に対する声明である。論点は 2 の 86 乗規模の計算量で、手元で動かして確かめられるものではない。",
+   "safety": "声明に実行可能な攻撃手順は含まれない。ただし、暗号解読の小規模な実演は P-256 の安全性を誤解させるおそれがある。"
+  },
+  {
+   "id": "70c0b8f846de",
+   "url": "https://spirali.github.io/blog/apfmt/",
+   "title": "apfmt: A Pretty Expressive Rust formatter",
+   "verdict": "run",
+   "reason": "Rust の CLI で CPU だけで動く。行数、コメントの保持、速度という主張を、同じソースに rustfmt をかけて比べられる。",
+   "safety": "整形ツールをソースからビルドし、公開クレートの複製に対して使うだけである。外部への接続は取得段階に限られ、問題ない。",
+   "slug": "apfmt-vs-rustfmt",
+   "kind": "cli",
+   "experiment": "apfmt をソースからビルドする。Before は cargo fmt、After は cargo apfmt とし、版を固定した同じ公開クレートの複製を、同じ行幅の設定で整形する。あわせて、コメントを変わった位置に置いた自作の Rust ファイルも両方に通し、消えたコメントを調べる。",
+   "metrics": [
+    "整形後の総行数（行）と、行幅を超えた行の数（行）。3 クレートで各 1 回測り、再整形して結果が変わらないことも確認する",
+    "コメントの保持率（%）。自作の 50 例と 3 クレートで、整形前後のコメントを照合する",
+    "整形時間（ミリ秒）の中央値。1 スレッドと全スレッドで各 20 回",
+    "整形を諦めて警告した箇所の数（件）。3 クレートで各 1 回"
+   ],
+   "fetch": [
+    "apfmt のソースリポジトリ（記事からリンクされた公式 URL を確認し、コミットを固定）",
+    "Rust ツールチェーンと rustfmt（版は取得時に固定）",
+    "整形対象: ripgrep、serde、tokio のソース（タグを固定）",
+    "hyperfine（版は取得時に固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "4e99b650354e",
+   "url": "https://it-notes.dragas.net/2026/12/14/i-already-had-openssh/",
+   "title": "I Already Had OpenSSH",
+   "verdict": "run",
+   "reason": "OpenSSH はコンテナ内の localhost だけで動かせる。接続の使い回しの効果を時間で測れ、鍵の権限の絞り込みも成否で確かめられる。",
+   "safety": "自分で立てた sshd に、その場で作った使い捨ての鍵で接続するだけで、第三者のサーバーには触れない。内容も権限を絞る防御側の設定であり、問題ない。",
+   "slug": "openssh-multiplexing",
+   "kind": "cli",
+   "experiment": "1 つのコンテナ内で sshd を起動し、localhost に接続する。Before は毎回新しく接続して短いコマンドを実行する方式、After は ControlMaster と ControlPersist で接続を使い回す方式とし、同じコマンド列を流す。さらに、制限なしの鍵と、実行コマンドを 1 つに固定した鍵で同じ操作の一覧を試し、拒否される操作を比べる。localhost には通信の遅れがないため、実際の回線での短縮幅とは異なることを明記する。",
+   "metrics": [
+    "コマンド 1 回あたりの所要時間（ミリ秒）の中央値と p95。各方式 200 回",
+    "100 個の小さなファイルを 1 つずつ scp で送る合計時間（秒）の中央値。各方式 10 回",
+    "シェル起動、ポート転送、ファイル取得など 10 種の操作のうち拒否された数（件）。鍵の種類ごとに 3 回"
+   ],
+   "fetch": [
+    "OpenSSH 10.6 portable のソース（公式配布元から取得し、署名を確認）",
+    "Debian パッケージ: build-essential、libssl-dev、zlib1g-dev",
+    "hyperfine（版は取得時に固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "47df3d5cf342",
+   "url": "https://twitter.com/ProtonVPN/status/2132843995231666445",
+   "title": "Spanish court has ordered Proton to comply with LaLiga's request and block sites",
+   "verdict": "skip",
+   "reason": "裁判所のサイト遮断命令をめぐるニュースと当事者の主張で、動かすものがない。",
+   "safety": "実行対象はない。遮断の回避を試す内容にすると、法的な問題や第三者のサービスへの接続が生じる。"
+  },
+  {
+   "id": "4111c3e7ede6",
+   "url": "https://github.com/tenderlove/zruby",
+   "title": "ZRuby: A Ruby Implementation in Zig",
+   "verdict": "run",
+   "reason": "公開リポジトリからビルドでき、CPU だけで動く。CRuby より遅いという現状の幅と、全体ロックのない Ractor の並列性能を、同じスクリプトで測れる。",
+   "safety": "公開されたソースからビルドし、自作のベンチマークだけを動かす。外部への接続は取得段階に限られ、問題ない。",
+   "slug": "zruby-vs-cruby",
+   "kind": "cli",
+   "experiment": "ZRuby をソースからビルドする。Before は CRuby の開発版（JIT なし）、After は ZRuby とし、フィボナッチ、配列とハッシュの操作、文字列の連結、Ractor による並列計算の同じ Ruby スクリプトを動かす。出力が一致したものだけを速度の比較に使い、未対応で動かなかったものは別に数える。",
+   "metrics": [
+    "スクリプトごとの実行時間（秒）の中央値。各 20 回",
+    "Ractor を 1、2、4 個にしたときの速度向上率（倍）。各 10 回",
+    "最大常駐メモリ（MB）の中央値。各 10 回",
+    "自作の小さな構文例 50 個のうち、CRuby と出力が一致した割合（%）。1 回"
+   ],
+   "fetch": [
+    "https://github.com/tenderlove/zruby（コミットを固定。サブモジュールと Zig の依存を含む）",
+    "Zig ツールチェーン（リポジトリが指定する版）",
+    "Rust ツールチェーン（MMTk のビルドに必要な場合のみ）",
+    "https://github.com/ruby/ruby（開発版のコミットを固定）"
+   ],
+   "effort": "large"
+  }
+ ]
+}
