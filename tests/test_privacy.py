@@ -21,3 +21,9 @@ def test_versioned_package_is_not_an_email(tmp_path):
     posts.mkdir(parents=True)
     (posts / "a.md").write_text("npx skills@1.10.1 add x; mail me at dev@mail.example.org\n")
     assert [l.split(": ")[2] for l in find_leaks(tmp_path)] == ["dev@mail.example.org"]
+
+
+def test_an_npm_package_scope_is_not_a_handle_but_a_handle_still_is():
+    from digest.privacy import scan_text
+    assert scan_text("型の検査に typescript と @types/node 24.10.1 を使った") == []
+    assert [k for _, k, _ in scan_text("詳しくは @someone まで")] == ["x handle"]

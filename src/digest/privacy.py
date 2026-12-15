@@ -9,7 +9,7 @@ from pathlib import Path
 
 PATTERNS = {
     "email": re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b"),  # TLD is letters, so pkg@1.2.3 passes
-    "x handle": re.compile(r"(?<![\w/])@[A-Za-z0-9_]{2,15}\b"),
+    "x handle": re.compile(r"(?<![\w/])@[A-Za-z0-9_]{2,15}\b(?!/)"),  # @scope/pkg is an npm package, not a handle
     "home path": re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+"),
     "phone": re.compile(r"\b0\d{1,4}-\d{1,4}-\d{3,4}\b"),
     "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})"),
