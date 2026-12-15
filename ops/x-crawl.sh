@@ -1,6 +1,6 @@
 #!/bin/bash
-# The local job, run by launchd every 6 hours (ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
-# X ingest -> pull the CI-collected data -> summarize the latest day's picks -> overview slides -> read them aloud -> commit and
+# The local job, run every morning at 7:00 (the Claude session's schedule, or launchd: ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
+# X ingest -> have CI collect now and pull its data -> summarize the latest day's picks -> overview slides -> read them aloud -> commit and
 # push data/x/, data/summaries/, data/slides/ and data/narration.json only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,6 +20,20 @@ uv run digest x ingest || { status=$?; echo "x ingest failed (exit $status); sum
 
 if [ "$(git branch --show-current)" != "main" ]; then
   echo "not on main; leaving data uncommitted"; exit "$status"
+fi
+# fresh items first: CI is the only writer of data/daily, so ask it to collect now and wait (GitHub's schedule runs late or not at all)
+since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+if gh workflow run digest.yml >/dev/null; then
+  run=""
+  for _ in $(seq 1 12); do
+    sleep 5
+    run=$(gh run list --workflow digest.yml --event workflow_dispatch -L 1 --json databaseId,createdAt -q ".[] | select(.createdAt >= \"$since\") | .databaseId")
+    [ -n "$run" ] && break
+  done
+  if [ -n "$run" ]; then gh run watch "$run" --exit-status >/dev/null || echo "collect run $run failed; summarizing what is there"
+  else echo "collect run did not start; summarizing what is there"; fi
+else
+  echo "could not start the collect run; summarizing what is there"
 fi
 git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
 

@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-from datetime import datetime, timezone
 from pathlib import Path
 
 from digest import embed, media, narrate, script, slides, term, video
@@ -11,13 +10,13 @@ from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
 from digest.sources import fetch_all
-from digest.store import day_path, list_days, load_day, merge, write_day
+from digest.store import today, day_path, list_days, load_day, merge, write_day
 
 log = logging.getLogger("digest")
 
 
 def collect(root: Path) -> int:
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    day = today()
     path = day_path(root / "data", day)
     fresh = fetch_all()
     if not fresh:

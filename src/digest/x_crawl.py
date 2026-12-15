@@ -13,12 +13,11 @@ import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from pathlib import Path
 
 from digest.models import Item
 from digest.scoring import load_topics
-from digest.store import url_key
+from digest.store import today, url_key
 from digest.x_links import (Post, aggregate, clean_url, denied, extract_posts, is_internal,
                             load_denylist, merge_day, needs_resolve, parse_title, to_items)
 
@@ -258,7 +257,7 @@ def ingest(root: Path, posts: list[Post]) -> int:
         final[k] = (final_url, l0 + likes, n0 + n)
         titles[k] = titles.get(k) or title
     items = to_items(final, titles, topics, denylist)
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    day = today()
     path = x_path(root, day)
     merged = merge_day(load_x(path), items)
     write_x(path, merged)

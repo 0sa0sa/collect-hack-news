@@ -13,7 +13,7 @@ Hacker News / Lobsters の公開データを定期収集し、興味プロファ
 ## コマンド
 
 ```sh
-uv run digest collect   # 全ソース取得 → URL で重複排除 → スコア → data/daily/YYYY-MM-DD.json (UTC)
+uv run digest collect   # 全ソース取得 → URL で重複排除 → スコア → data/daily/YYYY-MM-DD.json（日付は日本時間）
 uv run digest summarize # 最新日の全項目を読んで日本語の要約 → data/summaries/（この Mac だけ）
 uv run digest build     # _site/ を生成（index, daily, archive, posts, picks, feed.xml, media/）
 uv run --with pytest pytest
@@ -28,14 +28,14 @@ python3 -m http.server -d _site   # ローカル確認
 
 X は CI からは取れないので、この Mac で巡回し、結果の `data/x/YYYY-MM-DD.json` だけをコミットします。
 
-**普段使いの Chrome から（標準）**: Claude Code セッションが chrome-live MCP で既存の Chrome に接続し、ブックマーク・いいね・フォロー中タイムラインで `ops/x-snapshot.js` を `evaluate_script` して `private/x-snap/<page>.json` に保存します。スナップショットに残るのは外部リンク（t.co 含む）といいね・リポスト数だけで、本文・名前・ハンドルはページの外に出ません。広告（プロモーション表示、`twclid` 付きリンク）は除外します。`uv run digest x ingest` がそれを `data/x/` に取り込み、成功したらスナップショットを消します。Chrome の新しいリモートデバッグは接続のたびに許可ダイアログを出すため、launchd などの無人ジョブからは既存 Chrome に接続できません（2026-12-14 に確認）。セッション内の定期実行で回します。
+**普段使いの Chrome から（標準）**: Claude Code セッションが chrome-live MCP で既存の Chrome に接続し、ブックマーク・いいね・フォロー中タイムラインで `ops/x-snapshot.js` を `evaluate_script` して `private/x-snap/<page>.json` に保存します。スナップショットに残るのは外部リンク（t.co 含む）といいね・リポスト数だけで、本文・名前・ハンドルはページの外に出ません。広告（プロモーション表示、`twclid` 付きリンク）は除外します。`uv run digest x ingest` がそれを `data/x/` に取り込み、成功したらスナップショットを消します。Chrome の新しいリモートデバッグは接続のたびに許可ダイアログを出すため、launchd などの無人ジョブからは既存 Chrome に接続できません（2026-12-14 に確認）。セッション内の定期実行で、毎朝 7:00 に回します。ローカルのジョブはまず CI の収集（`digest` ワークフロー）を起動して終わるのを待つので、その朝に集めた項目まで要約されます。GitHub の定期実行は遅れたり抜けたりするためです。日付は日本時間で区切るので、朝の実行はその日のページを作ります。
 
 **専用プロファイルから（無人で回したい場合）**: `private/x-profile/`（gitignore 済み）に一度ログインしておけば `digest x crawl` が単独で巡回できます。CI の `collect` は `x` ソースとしてこのファイル（直近 48 時間に初めて見たもの）をネットワークなしで読み込みます。
 
 ```sh
 uv run digest x login     # 専用プロファイルで x.com/login を開き、ログインを待つ（最大 10 分）
 uv run digest x crawl     # フォロー中タイムライン・ブックマーク・いいねを各 8〜12 回スクロール → data/x/
-ops/install-launchd.sh    # 6 時間ごとに ops/x-crawl.sh（crawl → pull --rebase → summarize → data/x/ と data/summaries/ だけ commit → push）
+ops/install-launchd.sh    # 毎朝 7:00 に ops/x-crawl.sh（crawl → CI に収集させて待つ → pull --rebase → summarize → data/x/ と data/summaries/ だけ commit → push）
 ops/uninstall-launchd.sh
 ```
 

@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 
 from digest.models import Item, ScoredItem
@@ -28,6 +30,11 @@ def merge(existing: list[Item], fresh: list[Item]) -> list[Item]:
         if old is None or (old.source, old.id) == (item.source, item.id):
             by_key[key] = item
     return list(by_key.values())
+
+
+def today() -> str:
+    """The digest's day. Days turn over at midnight in Japan, where it is read, so the morning run fills today's page."""
+    return datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y-%m-%d")
 
 
 def day_path(data_dir: Path, day: str) -> Path:
