@@ -1,0 +1,79 @@
+# UTF-8 vs. ASCII validation in Rust, on arm64 (NEON) instead of x86 (AVX2).
+# before: str::from_utf8 and a byte-at-a-time early-exit check.
+# after: branchless OR-fold (auto-vectorized), explicit NEON, and std's is_ascii.
+# No dependencies, no [fetch]: every step runs with --network none.
+# `uv run digest term rust-ascii-validation`
+title = "ASCII かどうかを調べる速さ: 1 バイトずつ vs まとめて OR"
+
+[[side]]
+name = "before"
+title = "標準の from_utf8 と、1 バイトずつ調べて途中で抜ける版"
+dir = "crate"
+show = ["crate/src/lib.rs#L6-L20"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "道具と CPU を確かめる"
+  cmd = "rustc --version && uname -m && nproc && rustc --print cfg | grep target_feature"
+  expect = "aarch64"
+
+  [[side.step]]
+  title = "Rust をコンパイルする（依存クレートなし）"
+  cmd = "cargo build --release --offline"
+
+  [[side.step]]
+  title = "1 バイトずつ版の機械語のループを見る"
+  cmd = "cargo rustc --release --lib -q -- --emit asm=/tmp/lib.s && python3 ../asm.py /tmp/lib.s from_ascii_bytes_naive"
+  expect = "ldrsb"
+
+  [[side.step]]
+  title = "ランダムな入力 100 万件で is_ascii() と答え合わせ"
+  cmd = "target/release/check from_utf8,naive ../before/results/check.json"
+  expect = "(all but from_utf8): 0"
+
+  [[side.step]]
+  title = "16 B〜16 MiB の ASCII を 21 回ずつ測る"
+  cmd = "target/release/bench sweep from_utf8,naive ../before/results/sweep.json"
+
+  [[side.step]]
+  title = "64 KiB の途中に非 ASCII を 1 バイト置いて測る"
+  cmd = "target/release/bench early from_utf8,naive ../before/results/early.json"
+
+[[side]]
+name = "after"
+title = "全バイトを OR でまとめて最後に 1 回だけ判定（自動ベクトル化と NEON）"
+dir = "crate"
+show = ["crate/src/lib.rs#L22-L58"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "道具と CPU を確かめる"
+  cmd = "rustc --version && uname -m && nproc && rustc --print cfg | grep target_feature"
+  expect = "aarch64"
+
+  [[side.step]]
+  title = "Rust をコンパイルする（依存クレートなし）"
+  cmd = "cargo build --release --offline"
+
+  [[side.step]]
+  title = "OR でまとめる版と NEON 版の機械語のループを見る"
+  cmd = "cargo rustc --release --lib -q -- --emit asm=/tmp/lib.s && python3 ../asm.py /tmp/lib.s from_ascii_bytes_branchless from_ascii_bytes_neon"
+  expect = "v0.16b"
+
+  [[side.step]]
+  title = "target-cpu=native でビルドし直しても機械語は同じか"
+  cmd = "rustc --print cfg -C target-cpu=native | grep target_feature | tr '\\n' ' '; echo; RUSTFLAGS='-C target-cpu=native' cargo rustc --release --lib -q --target-dir target-native -- --emit asm=/tmp/native.s && python3 ../asm.py --diff /tmp/lib.s /tmp/native.s"
+  expect = "identical machine code: 5 of 5"
+
+  [[side.step]]
+  title = "ランダムな入力 100 万件で is_ascii() と答え合わせ"
+  cmd = "target/release/check from_utf8,branchless,neon,std_is_ascii ../after/results/check.json"
+  expect = "(all but from_utf8): 0"
+
+  [[side.step]]
+  title = "16 B〜16 MiB の ASCII を 21 回ずつ測る（from_utf8 は対照）"
+  cmd = "target/release/bench sweep from_utf8,branchless,neon,std_is_ascii ../after/results/sweep.json"
+
+  [[side.step]]
+  title = "64 KiB の途中に非 ASCII を 1 バイト置いて測る"
+  cmd = "target/release/bench early from_utf8,naive,branchless,neon ../after/results/early.json"

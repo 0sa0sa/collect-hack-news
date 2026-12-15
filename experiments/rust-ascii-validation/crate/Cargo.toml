@@ -1,0 +1,12 @@
+[package]
+name = "asciival"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# No dependencies: timing, RNG and JSON are written by hand so nothing is
+# fetched and every step runs with --network none.
+
+[profile.release]
+codegen-units = 1
+debug = false

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+</defs>
+<text x="56" y="98" font-size="52" font-weight="700" fill="#17211b">ASCII判定は「途中で抜けない」が速い</text>
+<text x="56" y="148" font-size="30" font-weight="700" fill="#2f6b12">全部ASCIIなら、まとめて最後に1回判定が標準のUTF-8検証より速い</text>
+<text x="56" y="194" font-size="26" fill="#5d6962">ASCII＝英数字や記号など、値が128未満のバイト</text>
+
+<rect x="56" y="216" width="570" height="264" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="80" y="256" font-size="28" font-weight="700" fill="#c4501a">1バイトずつ判定</text>
+<g fill="#ffffff" stroke="#5d6962" stroke-width="2">
+<rect x="107" y="276" width="72" height="46" rx="6"/>
+<rect x="239" y="276" width="72" height="46" rx="6"/>
+<rect x="371" y="276" width="72" height="46" rx="6"/>
+<rect x="503" y="276" width="72" height="46" rx="6"/>
+</g>
+<g font-size="26" fill="#17211b" text-anchor="middle">
+<text x="143" y="308">A</text><text x="275" y="308">b</text><text x="407" y="308">7</text><text x="539" y="308">!</text>
+</g>
+<g stroke="#c4501a" stroke-width="3" fill="none" marker-end="url(#ao)">
+<path d="M143 324V350"/><path d="M275 324V350"/><path d="M407 324V350"/><path d="M539 324V350"/>
+<path d="M181 375H237"/><path d="M313 375H369"/><path d="M445 375H501"/>
+</g>
+<g fill="#c4501a">
+<rect x="107" y="352" width="72" height="46" rx="6"/>
+<rect x="239" y="352" width="72" height="46" rx="6"/>
+<rect x="371" y="352" width="72" height="46" rx="6"/>
+<rect x="503" y="352" width="72" height="46" rx="6"/>
+</g>
+<g font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">
+<text x="143" y="384">判定</text><text x="275" y="384">判定</text><text x="407" y="384">判定</text><text x="539" y="384">判定</text>
+</g>
+<text x="341" y="450" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">毎秒 5.8 GiB（1 KiB入力）</text>
+
+<rect x="654" y="216" width="570" height="264" rx="12" fill="#e3eeda"/>
+<text x="678" y="256" font-size="28" font-weight="700" fill="#2f6b12">まとめて最後に1回判定</text>
+<g fill="#ffffff" stroke="#5d6962" stroke-width="2">
+<rect x="678" y="276" width="72" height="46" rx="6"/>
+<rect x="761" y="276" width="72" height="46" rx="6"/>
+<rect x="845" y="276" width="72" height="46" rx="6"/>
+<rect x="928" y="276" width="72" height="46" rx="6"/>
+</g>
+<g font-size="26" fill="#17211b" text-anchor="middle">
+<text x="714" y="308">A</text><text x="797" y="308">b</text><text x="881" y="308">7</text><text x="964" y="308">!</text>
+</g>
+<g stroke="#2f6b12" stroke-width="3" fill="none" marker-end="url(#ag)">
+<path d="M714 324V350"/><path d="M797 324V350"/><path d="M881 324V350"/><path d="M964 324V350"/>
+<path d="M1002 375H1048"/>
+</g>
+<rect x="678" y="352" width="322" height="46" rx="6" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="839" y="384" font-size="26" fill="#17211b" text-anchor="middle">全部をORで重ねる</text>
+<rect x="1050" y="352" width="150" height="46" rx="6" fill="#2f6b12"/>
+<text x="1125" y="384" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">判定1回</text>
+<text x="939" y="450" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">毎秒 78.5 GiB（1 KiB入力）</text>
+
+<text x="56" y="562" font-size="60" font-weight="700" fill="#2f6b12">1.11〜2.00倍</text>
+<text x="56" y="610" font-size="26" fill="#17211b">標準のfrom_utf8()比の速さ</text>
+<text x="56" y="650" font-size="26" fill="#5d6962">13サイズすべてで上回る</text>
+
+<path d="M540 508V660" stroke="#d8ded9" stroke-width="3"/>
+<g fill="#2f6b12">
+<circle cx="580" cy="531" r="7"/><circle cx="580" cy="587" r="7"/>
+</g>
+<circle cx="580" cy="643" r="7" fill="#c4501a"/>
+<g font-size="26" fill="#17211b">
+<text x="604" y="540">専用命令(NEON)で最高128GiB/s</text>
+<text x="604" y="596">標準のis_ascii()はすでに十分速い</text>
+<text x="604" y="652">途中に非ASCIIがあると標準検証が有利</text>
+</g>
+</svg>

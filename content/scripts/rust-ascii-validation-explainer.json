@@ -1,0 +1,261 @@
+{
+ "title": "ASCII 判定の速さを arm64 で測り直した",
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "title",
+   "heading": "ASCII 判定を arm64 で測る",
+   "lines": [
+    "文字データが ASCII だけかを調べる速さを測ったのだ。",
+    "Rust の書き方を5つ用意して、arm64 で比べるのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "what-is-ascii",
+   "kind": "diagram",
+   "heading": "ASCII と UTF-8",
+   "lines": [
+    "コンピュータは、文字をバイトという数値で持つのだ。",
+    "ASCII は英数字や記号を1バイトで表す決まりなのだ。",
+    "UTF-8 は世界中の文字を表せて、ASCII も含むのだ。",
+    "ASCII なら最上位ビットが必ず0、が目印なのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>ASCII は最上位ビットが必ず 0</text><text x='80' y='215' font-size='30' font-weight='bold'>ASCII の文字</text><text x='80' y='255' font-size='26' fill='#64748b'>英数字や記号</text><rect x='380' y='180' width='80' height='80' fill='#2563eb'/><text x='420' y='234' font-size='40' text-anchor='middle' fill='#ffffff'>0</text><rect x='460' y='180' width='290' height='80' fill='#e2e8f0'/><text x='605' y='230' font-size='26' text-anchor='middle'>残り 7 ビット</text><text x='565' y='305' font-size='26' text-anchor='middle' fill='#64748b'>1 文字 = 1 バイト</text><text x='80' y='425' font-size='30' font-weight='bold'>それ以外の文字</text><text x='80' y='465' font-size='26' fill='#64748b'>é や日本語など</text><rect x='380' y='390' width='80' height='80' fill='#dc2626'/><text x='420' y='444' font-size='40' text-anchor='middle' fill='#ffffff'>1</text><rect x='460' y='390' width='290' height='80' fill='#fee2e2'/><text x='605' y='440' font-size='26' text-anchor='middle'>残り 7 ビット</text><rect x='790' y='390' width='80' height='80' fill='#dc2626'/><text x='830' y='444' font-size='40' text-anchor='middle' fill='#ffffff'>1</text><rect x='870' y='390' width='290' height='80' fill='#fee2e2'/><text x='1015' y='440' font-size='26' text-anchor='middle'>残り 7 ビット</text><text x='770' y='515' font-size='26' text-anchor='middle' fill='#64748b'>1 文字 = 2〜4 バイト（図は 2 バイト）</text><text x='640' y='630' font-size='32' text-anchor='middle' fill='#2563eb' font-weight='bold'>先頭が 1 のバイトがなければ全部 ASCII</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "ASCII と、それ以外の UTF-8 文字の見分け方",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "rust-and-check",
+   "kind": "diagram",
+   "heading": "Rust と文字列の検証",
+   "lines": [
+    "Rust は、実行前に機械語へ変換する言語なのだ。",
+    "文字列の中身は、必ず正しい UTF-8 という約束なのだ。",
+    "だから外から来たデータは、全部調べてから使うのだ。",
+    "ASCII だけなら、この検証を軽くできそうなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>ビルドの流れと、実行時の検証</text><text x='80' y='165' font-size='28' fill='#64748b'>実行する前</text><rect x='80' y='190' width='290' height='110' rx='10' fill='#ffffff' stroke='#0f172a' stroke-width='3'/><text x='225' y='255' font-size='28' text-anchor='middle'>ソースコード</text><path d='M380 245H465' stroke='#64748b' stroke-width='5'/><path d='M460 231L486 245L460 259Z' fill='#64748b'/><rect x='495' y='190' width='290' height='110' rx='10' fill='#e2e8f0' stroke='#0f172a' stroke-width='3'/><text x='640' y='255' font-size='28' text-anchor='middle'>cargo build</text><path d='M795 245H880' stroke='#64748b' stroke-width='5'/><path d='M875 231L901 245L875 259Z' fill='#64748b'/><rect x='910' y='190' width='290' height='110' rx='10' fill='#ffffff' stroke='#0f172a' stroke-width='3'/><text x='1055' y='255' font-size='28' text-anchor='middle'>機械語</text><path d='M80 360H1200' stroke='#cbd5e1' stroke-width='3' stroke-dasharray='12 10'/><text x='80' y='425' font-size='28' fill='#64748b'>実行しているとき</text><rect x='80' y='450' width='290' height='110' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='225' y='515' font-size='28' text-anchor='middle'>バイト列</text><path d='M380 505H465' stroke='#2563eb' stroke-width='5'/><path d='M460 491L486 505L460 519Z' fill='#2563eb'/><rect x='495' y='450' width='290' height='110' rx='10' fill='#2563eb'/><text x='640' y='495' font-size='28' text-anchor='middle' fill='#ffffff'>全部調べる</text><text x='640' y='535' font-size='26' text-anchor='middle' fill='#ffffff'>from_utf8()</text><path d='M795 505H880' stroke='#2563eb' stroke-width='5'/><path d='M875 491L901 505L875 519Z' fill='#2563eb'/><rect x='910' y='450' width='290' height='110' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='1055' y='515' font-size='28' text-anchor='middle'>文字列 str</text><text x='640' y='635' font-size='30' text-anchor='middle' font-weight='bold' fill='#2563eb'>ASCII だけなら検証はもっと簡単なはず</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Rust のビルドと、文字列を作るときの検証",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "branch-and-simd",
+   "kind": "diagram",
+   "heading": "分岐と SIMD",
+   "lines": [
+    "1バイトごとに判断すると、分岐が何度も挟まるのだ。",
+    "SIMD は、1命令でまとめて処理する CPU の機能なのだ。",
+    "荷物を1個ずつでなく、箱ごと見る感じなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>1 個ずつ見るか、まとめて見るか</text><text x='160' y='175' font-size='30' font-weight='bold' fill='#dc2626'>分岐：1 バイトごとに判断</text><rect x='160' y='200' width='960' height='70' fill='#fee2e2' stroke='#dc2626' stroke-width='3'/><path d='M220 200v70M280 200v70M340 200v70M400 200v70M460 200v70M520 200v70M580 200v70M640 200v70M700 200v70M760 200v70M820 200v70M880 200v70M940 200v70M1000 200v70M1060 200v70' stroke='#dc2626' stroke-width='3'/><g fill='#dc2626'><path d='M178 315h24l-12-28z'/><path d='M238 315h24l-12-28z'/><path d='M298 315h24l-12-28z'/><path d='M358 315h24l-12-28z'/></g><text x='410' y='314' font-size='28' fill='#dc2626'>… 判断を 16 回</text><text x='160' y='435' font-size='30' font-weight='bold' fill='#2563eb'>SIMD：1 命令でまとめて処理</text><rect x='160' y='460' width='960' height='70' fill='#dbeafe' stroke='#2563eb' stroke-width='6'/><path d='M220 460v70M280 460v70M340 460v70M400 460v70M460 460v70M520 460v70M580 460v70M640 460v70M700 460v70M760 460v70M820 460v70M880 460v70M940 460v70M1000 460v70M1060 460v70' stroke='#93c5fd' stroke-width='2'/><path d='M160 548v22H1120v-22M640 570v20' fill='none' stroke='#2563eb' stroke-width='4'/><text x='640' y='630' font-size='30' text-anchor='middle' fill='#2563eb'>NEON は 16 バイト幅</text></g></svg>",
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "why-retest",
+   "kind": "diagram",
+   "heading": "なぜ測り直したか",
+   "lines": [
+    "元の記事は、x86 の CPU 1台で測っていたのだ。",
+    "別の種類の CPU でも、同じ順位になるか気になるのだ。",
+    "そこで Mac 上の Docker の中で測り直したのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>別の CPU でも同じ順位になる？</text><rect x='80' y='150' width='1120' height='80' fill='#0f172a'/><g fill='#ffffff' font-size='30' font-weight='bold' text-anchor='middle'><text x='540' y='201'>元の記事</text><text x='970' y='201'>今回</text></g><rect x='80' y='230' width='1120' height='330' fill='#ffffff' stroke='#cbd5e1' stroke-width='3'/><path d='M80 340H1200M80 450H1200M320 230V560M750 230V560' stroke='#cbd5e1' stroke-width='3'/><g font-size='28' fill='#64748b' text-anchor='middle'><text x='200' y='295'>CPU</text><text x='200' y='405'>SIMD</text><text x='200' y='515'>周波数</text></g><g font-size='28' text-anchor='middle'><text x='535' y='295'>x86（Intel）</text><text x='535' y='405'>SSE2 / AVX2</text><text x='535' y='515'>1.8 GHz に固定</text></g><g font-size='28' text-anchor='middle' fill='#2563eb' font-weight='bold'><text x='975' y='295'>arm64</text><text x='975' y='405'>NEON</text><text x='975' y='515'>固定していない</text></g><text x='640' y='640' font-size='30' text-anchor='middle'>比べるのは絶対値ではなく「順位」</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "元の記事と今回の測定環境の違い",
+    "after_heading": "なぜ選んだか"
+   }
+  },
+  {
+   "id": "five-functions",
+   "kind": "diagram",
+   "heading": "比べた5つの書き方",
+   "lines": [
+    "ビフォーは、標準の検証と1バイトずつ調べる版なのだ。",
+    "アフターは、OR でまとめる版と NEON 版なのだ。",
+    "標準の is_ascii も、参考として並べたのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>5 つの書き方を 4 つの面から測る</text><g font-size='28'><rect x='60' y='140' width='14' height='170' fill='#64748b'/><text x='95' y='170' fill='#64748b' font-weight='bold'>Before</text><text x='95' y='225'>標準の from_utf8()</text><text x='95' y='285'>1 バイトずつ調べる</text><rect x='60' y='340' width='14' height='170' fill='#2563eb'/><text x='95' y='370' fill='#2563eb' font-weight='bold'>After</text><text x='95' y='425'>OR でまとめる</text><text x='95' y='485'>NEON で明示する</text><rect x='60' y='540' width='14' height='110' fill='#0f172a'/><text x='95' y='570' font-weight='bold'>参考</text><text x='95' y='630'>標準の is_ascii()</text></g><path d='M480 395H590' stroke='#64748b' stroke-width='6'/><path d='M585 375L620 395L585 415Z' fill='#64748b'/><g fill='#dbeafe'><rect x='660' y='150' width='270' height='220' rx='12'/><rect x='950' y='150' width='270' height='220' rx='12'/><rect x='660' y='400' width='270' height='220' rx='12'/><rect x='950' y='400' width='270' height='220' rx='12'/></g><g text-anchor='middle' font-size='30' font-weight='bold'><text x='795' y='245'>処理量</text><text x='1085' y='245'>短い入力</text><text x='795' y='495'>途中に非 ASCII</text><text x='1085' y='495'>答え合わせ</text></g><g text-anchor='middle' font-size='26' fill='#64748b'><text x='795' y='300'>16 B〜16 MiB</text><text x='1085' y='300'>16〜64 バイト</text><text x='795' y='550'>64 KiB</text><text x='1085' y='550'>100 万件</text></g></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "用意した 5 つの書き方と 4 つの測定",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "or-fold",
+   "kind": "diagram",
+   "heading": "途中で抜けない書き方",
+   "lines": [
+    "1バイトずつ版は、毎回「ASCII か」を判断するのだ。",
+    "アフターでは、全バイトを OR で重ねるのだ。",
+    "1つでも目印の1があれば、結果にも1が残るのだ。",
+    "だから判定は、最後の1回だけで済むのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>全部重ねて、最後に 1 回だけ見る</text><text x='80' y='165' font-size='28' fill='#64748b'>各バイトの最上位ビット</text><g stroke='#0f172a' stroke-width='3' fill='#ffffff'><rect x='100' y='195' width='180' height='80'/><rect x='100' y='295' width='180' height='80'/><rect x='100' y='395' width='180' height='80' fill='#fee2e2' stroke='#dc2626'/><rect x='100' y='495' width='180' height='80'/></g><g font-size='40' text-anchor='middle'><text x='190' y='249'>0</text><text x='190' y='349'>0</text><text x='190' y='449' fill='#dc2626' font-weight='bold'>1</text><text x='190' y='549'>0</text></g><path d='M280 235L500 365M280 335L500 378M280 435L500 392M280 535L500 405' stroke='#64748b' stroke-width='4' fill='none'/><circle cx='570' cy='385' r='78' fill='#2563eb'/><text x='570' y='400' font-size='42' font-weight='bold' text-anchor='middle' fill='#ffffff'>OR</text><path d='M650 385H740' stroke='#2563eb' stroke-width='6'/><path d='M735 367L768 385L735 403Z' fill='#2563eb'/><rect x='780' y='335' width='110' height='100' fill='#fee2e2' stroke='#dc2626' stroke-width='4'/><text x='835' y='402' font-size='46' font-weight='bold' text-anchor='middle' fill='#dc2626'>1</text><text x='920' y='375' font-size='28' font-weight='bold'>1 が残ったら</text><text x='920' y='415' font-size='28' font-weight='bold' fill='#dc2626'>非 ASCII がある</text><text x='640' y='655' font-size='30' text-anchor='middle'>ループの中に「もし〜なら」がない</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "全バイトを OR で重ねて最後に 1 回だけ判定",
+    "after_heading": "コードの Before / After"
+   }
+  },
+  {
+   "id": "demo-naive-loop",
+   "kind": "demo",
+   "heading": "Before の機械語",
+   "lines": [
+    "1バイトずつ版の、いちばん内側のループなのだ。",
+    "1バイト読むたびに、tbnz という分岐が出てくるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-simd-loop",
+   "kind": "demo",
+   "heading": "After の機械語",
+   "lines": [
+    "こちらは OR 版で、1周に32バイト進むのだ。",
+    "コンパイラが自動で SIMD を使ってくれたのだ。",
+    "NEON 版は、1周に64バイト進むのだ。",
+    "CPU に合わせて再ビルドしても、機械語は同じなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "how-measured",
+   "kind": "diagram",
+   "heading": "計測の方法",
+   "lines": [
+    "関数を交互に動かして、それぞれ21回測ったのだ。",
+    "マシンの調子の変化を、公平にならすためなのだ。",
+    "同じ関数でも、実行が違うと1割ほど動いたのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>交互に 21 回測って中央値を取る</text><g font-size='28' text-anchor='middle' font-weight='bold'><text x='240' y='175'>1 周目</text><text x='590' y='175'>2 周目</text><text x='1060' y='175'>21 周目</text></g><g><rect x='90' y='200' width='75' height='110' fill='#64748b'/><rect x='165' y='200' width='75' height='110' fill='#2563eb'/><rect x='240' y='200' width='75' height='110' fill='#93c5fd'/><rect x='315' y='200' width='75' height='110' fill='#0f172a'/><rect x='440' y='200' width='75' height='110' fill='#64748b'/><rect x='515' y='200' width='75' height='110' fill='#2563eb'/><rect x='590' y='200' width='75' height='110' fill='#93c5fd'/><rect x='665' y='200' width='75' height='110' fill='#0f172a'/><rect x='910' y='200' width='75' height='110' fill='#64748b'/><rect x='985' y='200' width='75' height='110' fill='#2563eb'/><rect x='1060' y='200' width='75' height='110' fill='#93c5fd'/><rect x='1135' y='200' width='75' height='110' fill='#0f172a'/></g><text x='825' y='268' font-size='44' text-anchor='middle' fill='#64748b'>…</text><path d='M90 340H1190' stroke='#64748b' stroke-width='4'/><path d='M1185 326L1212 340L1185 354Z' fill='#64748b'/><text x='1210' y='390' font-size='26' text-anchor='end' fill='#64748b'>時間</text><g font-size='26'><rect x='90' y='420' width='30' height='30' fill='#64748b'/><text x='132' y='445'>from_utf8</text><rect x='330' y='420' width='30' height='30' fill='#2563eb'/><text x='372' y='445'>OR 版</text><rect x='520' y='420' width='30' height='30' fill='#93c5fd'/><text x='562' y='445'>NEON 版</text><rect x='740' y='420' width='30' height='30' fill='#0f172a'/><text x='782' y='445'>is_ascii</text></g><rect x='90' y='510' width='1120' height='130' rx='12' fill='#f1f5f9'/><text x='650' y='565' font-size='28' text-anchor='middle'>from_utf8 は Before と After の両方で測る</text><text x='650' y='612' font-size='28' text-anchor='middle' font-weight='bold' fill='#dc2626'>同じ機械語でも −12%〜+5% 動いた</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "関数を交互に 21 回測る方法と対照の差",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "demo-sweep",
+   "kind": "demo",
+   "heading": "大きさごとに測る",
+   "lines": [
+    "16バイトから16メビバイトまで、13通り測るのだ。",
+    "左端の列が標準の検証、その隣が OR 版なのだ。",
+    "どの行でも、OR 版の中央値のほうが大きいのだ。",
+    "右の2列、NEON 版と is_ascii はさらに速いのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-6",
+    "to": "after-7"
+   },
+   "figure": null
+  },
+  {
+   "id": "throughput-result",
+   "kind": "diagram",
+   "heading": "1 KiB での処理量",
+   "lines": [
+    "1キビバイトの入力で、結果を並べたのだ。",
+    "OR 版は78.5で、標準の検証は39.6だったのだ。",
+    "NEON 版は128.4まで伸びたのだ。",
+    "でも標準の is_ascii も121.5で、ほぼ並ぶのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>1 KiB の入力での処理量</text><text x='60' y='130' font-size='26' fill='#64748b'>GiB/s・中央値（長いほど速い）</text><g font-size='28' text-anchor='end'><text x='350' y='208'>1 バイトずつ</text><text x='350' y='298'>from_utf8</text><text x='350' y='388'>OR でまとめる</text><text x='350' y='478'>標準の is_ascii</text><text x='350' y='568'>NEON で明示</text></g><path d='M375 160V600' stroke='#0f172a' stroke-width='3'/><rect x='377' y='170' width='35' height='56' fill='#dc2626'/><rect x='377' y='260' width='238' height='56' fill='#64748b'/><rect x='377' y='350' width='471' height='56' fill='#2563eb'/><rect x='377' y='440' width='729' height='56' fill='#0f172a'/><rect x='377' y='530' width='770' height='56' fill='#2563eb'/><g font-size='30' font-weight='bold'><text x='424' y='209'>5.8</text><text x='627' y='299'>39.6</text><text x='860' y='389'>78.5</text><text x='1118' y='479'>121.5</text><text x='1159' y='569'>128.4</text></g><text x='60' y='665' font-size='26' fill='#64748b'>1 バイトずつは Before 側、ほかは After 側の実行</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "1 KiB の ASCII 入力での処理量（中央値）",
+    "after_heading": "入力の大きさごとの処理量"
+   }
+  },
+  {
+   "id": "demo-early",
+   "kind": "demo",
+   "heading": "途中に非 ASCII を置く",
+   "lines": [
+    "次は途中に1バイトだけ、非 ASCII を置くのだ。",
+    "行が下がるほど、その位置が後ろになるのだ。",
+    "左の2列は、見つけたらすぐ抜けるので前だと速いのだ。",
+    "右の2列は全部読むので、時間がほぼ一定なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-7",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "early-exit-result",
+   "kind": "diagram",
+   "heading": "途中で抜けない弱点",
+   "lines": [
+    "1バイトずつ版は、位置が後ろほど急に遅くなるのだ。",
+    "OR 版が追い抜くのは、10%と25%の間なのだ。",
+    "非 ASCII が途中にあると、標準の検証のほうが速いのだ。",
+    "不正な入力が多いなら、途中で抜けるほうが得なのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>早く見つかるなら、抜けるほうが得</text><text x='60' y='132' font-size='26' fill='#64748b'>64 KiB を調べる時間（µs・低いほど速い）</text><path d='M160 420H960M160 240H960' stroke='#e2e8f0' stroke-width='3'/><path d='M160 170V600H970' fill='none' stroke='#0f172a' stroke-width='3'/><g font-size='26' fill='#64748b' text-anchor='end'><text x='145' y='609'>0</text><text x='145' y='429'>1</text><text x='145' y='249'>2</text></g><g font-size='26' fill='#64748b' text-anchor='middle'><text x='160' y='638'>0%</text><text x='360' y='638'>25%</text><text x='560' y='638'>50%</text><text x='960' y='638'>最後</text><text x='560' y='685'>非 ASCII がある位置</text></g><g fill='none' stroke-width='6'><polyline points='160,600 240,438 360,204' stroke='#dc2626'/><polyline points='160,600 240,575 360,544 560,488 960,386' stroke='#64748b'/><polyline points='160,386 240,404 360,411 560,413 960,411' stroke='#2563eb'/><polyline points='160,488 240,501 360,497 560,503 960,499' stroke='#0f172a' stroke-dasharray='14 8'/></g><g font-size='28' font-weight='bold'><text x='385' y='205' fill='#dc2626'>1 バイトずつ（この先は枠外）</text><text x='985' y='375' fill='#64748b'>from_utf8</text><text x='985' y='430' fill='#2563eb'>OR でまとめる</text><text x='985' y='510'>NEON で明示</text></g></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "非 ASCII の位置と、調べ終わるまでの時間",
+    "after_heading": "途中に非 ASCII があるとき（途中で抜けない書き方の弱点）"
+   }
+  },
+  {
+   "id": "what-numbers-say",
+   "kind": "diagram",
+   "heading": "数字が示すこと",
+   "lines": [
+    "OR 版は標準の検証の、1.11倍から2.00倍だったのだ。",
+    "ただし2つの大きさでは、ばらつきが重なっているのだ。",
+    "仮想マシン1台の値なので、記事と直接は比べないのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>言えること・言えないこと</text><rect x='60' y='130' width='1160' height='230' rx='12' fill='#dbeafe'/><text x='100' y='185' font-size='32' font-weight='bold' fill='#2563eb'>示すこと</text><g font-size='28'><circle cx='115' cy='231' r='8' fill='#2563eb'/><text x='140' y='241'>OR 版は 13 通りすべてで from_utf8 より速い</text><circle cx='115' cy='296' r='8' fill='#2563eb'/><text x='140' y='306'>標準の is_ascii は NEON 版と同じくらい速い</text></g><rect x='60' y='400' width='1160' height='250' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='3' stroke-dasharray='12 8'/><text x='100' y='455' font-size='32' font-weight='bold' fill='#64748b'>示さないこと</text><g font-size='28'><text x='100' y='520'>× 記事の数字との直接比較</text><text x='100' y='590'>× x86 の AVX2 の速さ</text><text x='640' y='520'>× キャッシュにない入力</text><text x='640' y='590'>× マルチスレッドの速さ</text></g></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "この計測から言えることと言えないこと",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "記事の「まとめて判定が速い」は arm64 でも成り立ったのだ。",
+    "しかも標準の is_ascii が、すでに十分速かったのだ。",
+    "どちらが得かは、不正な入力の多さで決まるのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='85' font-size='40' font-weight='bold'>どの書き方を選ぶ？</text><rect x='390' y='130' width='500' height='90' rx='45' fill='#0f172a'/><text x='640' y='186' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>どんな入力が多い？</text><path d='M520 220L330 310M760 220L950 310' stroke='#64748b' stroke-width='5'/><rect x='80' y='315' width='500' height='210' rx='12' fill='#dbeafe'/><text x='330' y='370' font-size='28' text-anchor='middle'>ほとんどが正しい ASCII</text><text x='330' y='430' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>全部読む版が得</text><text x='330' y='485' font-size='26' text-anchor='middle'>標準の is_ascii も速い</text><rect x='700' y='315' width='500' height='210' rx='12' fill='#f1f5f9'/><text x='950' y='370' font-size='28' text-anchor='middle'>不正な入力が早めに出る</text><text x='950' y='430' font-size='32' font-weight='bold' text-anchor='middle'>途中で抜ける版が得</text><text x='950' y='485' font-size='26' text-anchor='middle'>標準の from_utf8 など</text><path d='M80 580H1200' stroke='#cbd5e1' stroke-width='3'/><text x='640' y='640' font-size='28' text-anchor='middle' fill='#64748b'>限界：arm64 の仮想マシン 1 台での結果</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "入力の傾向で変わる、得な書き方",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}

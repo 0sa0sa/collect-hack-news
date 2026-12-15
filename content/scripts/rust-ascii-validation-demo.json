@@ -1,0 +1,199 @@
+{
+  "title": "ターミナルで見る ASCII 判定の速さくらべ",
+  "scenes": [
+    {
+      "id": "before-setup",
+      "kind": "demo",
+      "heading": "道具の確認とビルド",
+      "lines": [
+        "文字データが全部 ASCII か調べる速さを測るのだ",
+        "まず確認。aarch64 は ARM の CPU という意味なのだ",
+        "次に cargo build で機械語のプログラムを作るのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-asm",
+      "kind": "demo",
+      "heading": "1バイトずつ版の機械語",
+      "lines": [
+        "1バイトずつ調べる版の、機械語のループなのだ",
+        "tbnz の行が分岐で、1バイトごとに判断しているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-check",
+      "kind": "demo",
+      "heading": "100万件で答え合わせ",
+      "lines": [
+        "速さの前に、100万件で答え合わせをするのだ",
+        "naive の行が1バイトずつ版で、間違いは0件なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sweep",
+      "kind": "demo",
+      "heading": "大きさごとの速さ",
+      "lines": [
+        "入力の大きさを変えて、21回ずつ測るのだ",
+        "数字は1秒に調べた量で、大きいほど速いのだ",
+        "右の naive は、どの大きさでも5〜6あたりで頭打ち",
+        "左の標準 from_utf8 は、64K の行で48.0まで伸びるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-early",
+      "kind": "demo",
+      "heading": "途中に非ASCIIを置く",
+      "lines": [
+        "今度は途中に1バイトだけ、非 ASCII を混ぜるのだ",
+        "こちらは1回の時間なので、小さいほど速いのだ",
+        "どちらも見つけたら抜けるので、上の行ほど短いのだ",
+        "none の行は最後まで読み、naive は9.90マイクロ秒"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-after",
+      "kind": "demo",
+      "heading": "Before から After へ",
+      "lines": [
+        "ここまでが Before、比べる基準の数字なのだ",
+        "After は全部を OR でまとめ、最後に1回だけ判定するのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "同じ環境でビルド",
+      "lines": [
+        "Rust の版も CPU も、Before と同じ表示なのだ",
+        "同じように cargo build でコンパイルするのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-asm",
+      "kind": "demo",
+      "heading": "まとめて読む機械語",
+      "lines": [
+        "orr の行が、16バイトをまとめて OR する命令なのだ",
+        "1周で上の版は32バイト、下の NEON 版は64バイト進むのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-native",
+      "kind": "demo",
+      "heading": "CPU専用ビルドの効果",
+      "lines": [
+        "この CPU に合わせてビルドし直すと、変わるのか?",
+        "使える機能は aes や sha3 などが増えたのだ",
+        "でも identical の行を見ると、5つとも機械語は同じなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check",
+      "kind": "demo",
+      "heading": "Afterも答え合わせ",
+      "lines": [
+        "こちらも100万件で確認。ASCII 用の3つは間違い0件",
+        "from_utf8 の差は、é などの正しい文字を通した分なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sweep",
+      "kind": "demo",
+      "heading": "OR版とNEON版の速さ",
+      "lines": [
+        "同じ測定を、今度は4つの関数で行うのだ",
+        "左端の from_utf8 は、比較の基準としてまた測るのだ",
+        "1K の行を見ると、from_utf8 は39.6、OR 版は78.5",
+        "NEON で明示した版は128.4で、さらに速いのだ",
+        "右端は標準の is_ascii で、こちらも121.5と速いのだ",
+        "下の行で数字が落ちるのは、キャッシュから外れるためなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-early",
+      "kind": "demo",
+      "heading": "途中で抜けない弱点",
+      "lines": [
+        "最後は、途中に非 ASCII がある場合の測定なのだ",
+        "右の2列は、位置が変わっても時間がほぼ一定なのだ",
+        "途中で抜けず、いつも最後まで読むからなのだ",
+        "10%の行では from_utf8 が0.14、OR 版は1.09で負けるのだ",
+        "end の行では OR 版が1.05、from_utf8 が1.19と逆転",
+        "正しい入力が多いなら、全部読む書き方が得なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
