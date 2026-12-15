@@ -10,7 +10,7 @@ from digest.privacy import find_leaks
 from digest.scoring import load_topics, rank
 from digest.site import build_site
 from digest.sources import fetch_all
-from digest.store import today, day_path, list_days, load_day, merge, write_day
+from digest.store import today, day_path, list_days, load_day, merge, published, write_day
 
 log = logging.getLogger("digest")
 
@@ -35,7 +35,7 @@ def summarize(root: Path, day: str | None, top: int) -> int:
     if day is None or not day_path(data, day).exists():
         log.error("no data/daily file for %s", day)
         return 1
-    picks = rank(load_day(day_path(data, day)), load_topics(root / "config/interests.toml"))[:top or None]
+    picks = published(data, load_topics(root / "config/interests.toml")).get(day, [])[:top or None]
     failed = summaries.summarize(data, day, picks)
     log.info("%s: %d picks, %d failed", day, len(picks), failed)
     return 1 if picks and failed == len(picks) else 0

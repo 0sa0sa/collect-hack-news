@@ -7,7 +7,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 
-from digest.models import Item, ScoredItem
+from digest.models import Item, ScoredItem, Topic
+from digest.scoring import rank
 
 
 def url_key(url: str) -> str:
@@ -55,3 +56,19 @@ def write_day(path: Path, day: str, scored: list[ScoredItem]) -> None:
 
 def list_days(data_dir: Path) -> list[str]:
     return sorted((p.stem for p in (data_dir / "daily").glob("*.json")), reverse=True)
+
+
+MAX_PER_DAY = 30
+
+
+def published(data_dir: Path, topics: list[Topic]) -> dict[str, list[ScoredItem]]:
+    """What each day's page shows: its best MAX_PER_DAY items that no earlier day showed.
+    data/daily keeps everything collected; an item that missed the cut can still appear on a later day.
+    Newest day first, like list_days. The site, the summaries and the hands-on triage all read this."""
+    shown: set[str] = set()
+    out = {}
+    for day in sorted(list_days(data_dir)):
+        fresh = [s for s in rank(load_day(day_path(data_dir, day)), topics) if url_key(s.item.url) not in shown]
+        out[day] = fresh[:MAX_PER_DAY]
+        shown |= {url_key(s.item.url) for s in out[day]}
+    return dict(sorted(out.items(), reverse=True))

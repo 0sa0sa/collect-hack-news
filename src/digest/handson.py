@@ -20,7 +20,8 @@ import re
 from pathlib import Path
 
 from digest.script import MODEL, ScriptError, ask_claude, extract_json
-from digest.store import day_path, list_days, load_day, url_key
+from digest.scoring import load_topics
+from digest.store import day_path, list_days, published, url_key
 from digest.summaries import load_summaries
 
 log = logging.getLogger(__name__)
@@ -89,8 +90,8 @@ def triage(root: Path, day: str | None = None, ask=ask_claude, force: bool = Fal
     out = handson_path(data, day)
     summaries = load_summaries(data)
     entries = []
-    for i in load_day(day_path(data, day)):
-        s = summaries.get(url_key(i.url))
+    for scored in published(data, load_topics(root / "config/interests.toml")).get(day, []):
+        s = summaries.get(url_key(scored.item.url))
         if s and s.status == "ok":
             entries.append({"id": s.id, "url": s.url, "title": s.title, "summary": s.summary[:MAX_SUMMARY],
                             "points": s.points})

@@ -44,7 +44,9 @@ def test_triage_only_asks_about_new_items_and_keeps_earlier_verdicts(tmp_path, m
     out.write_text(json.dumps({"items": [{**RUN, "url": ENTRIES[0]["url"], "title": "A tool"}]}))
     monkeypatch.setattr(handson, "list_days", lambda d: iter(["2026-12-15"]))
     monkeypatch.setattr(handson, "day_path", lambda d, day: out)
-    monkeypatch.setattr(handson, "load_day", lambda p: [type("I", (), {"url": e["url"]}) for e in ENTRIES])
+    monkeypatch.setattr(handson, "published", lambda d, t: {"2026-12-15": [
+        type("S", (), {"item": type("I", (), {"url": e["url"]})}) for e in ENTRIES]})
+    monkeypatch.setattr(handson, "load_topics", lambda p: [])
     sums = {handson.url_key(e["url"]): type("S", (), {**e, "status": "ok"}) for e in ENTRIES}
     monkeypatch.setattr(handson, "load_summaries", lambda d: sums)
     asked = []

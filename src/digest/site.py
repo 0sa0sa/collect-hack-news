@@ -17,8 +17,7 @@ import markdown
 from digest import narrate, slides
 from digest.origins import KIND_LABEL
 from digest.models import ScoredItem, Topic
-from digest.scoring import rank
-from digest.store import day_path, list_days, load_day, url_key
+from digest.store import MAX_PER_DAY, published, url_key
 from digest.summaries import Summary, load_summaries
 
 SITE_TITLE = "Tech Digest"
@@ -463,8 +462,8 @@ class Site:
         for icon in ("favicon.svg", "apple-touch-icon.png"):
             shutil.copy(Path(__file__).parent / icon, self.out / icon)
         data_dir = self.root / "data"
-        days = list_days(data_dir)
-        ranked = {d: rank(load_day(day_path(data_dir, d)), self.topics) for d in days}
+        ranked = published(data_dir, self.topics)
+        days = list(ranked)
         self.summaries = load_summaries(data_dir)
         posts = sorted(
             (load_post(p) for p in (self.root / "content/posts").glob("*.md")),
@@ -476,7 +475,7 @@ class Site:
             self.write(f"daily/{d}/index.html", self.page(
                 f"{d} のダイジェスト",
                 f'<header class="page-head"><h1>{ja_date(d)}のダイジェスト</h1>'
-                f'<p class="muted">{len(scored)} 件。興味との一致度（fit）が高い順。</p></header>'
+                f'<p class="muted">{len(scored)} 件。前の日までに載せていないものを、興味との一致度（fit）が高い順に並べています（1 日最大 {MAX_PER_DAY} 件）。</p></header>'
                 + self.items_html(scored), "daily"))
 
         for p in posts:
