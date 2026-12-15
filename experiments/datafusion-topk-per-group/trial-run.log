@@ -1,0 +1,54 @@
+# Preliminary full-scale run (same data and SQL, same container limits, under the measurement lock),
+# before the recorded `digest term` run. Kept to show run-to-run variation across whole runs.
+got lock
+Top-K per group OFF: 5,000,000 rows, 1 warm-up + 10 runs each (ms)
+query       groups    K    median       min       max  rows out fingerprint      2GB-hits
+control     10,000    -      38.8      37.7      41.2         0 -                0
+topk        10,000    1     557.8     506.2     595.0    10,000 110c1f36df5d1a6b 0
+topk        10,000   10     539.5     518.2     596.6   100,000 88f80fbfe4818843 0
+topk        10,000  100     557.7     518.4     575.5 1,000,000 9b1565b208693ca0 0
+topk           100    2     723.2     618.8     803.6       200 e96178dc82c3bc6d 0
+topk         1,000    2     664.7     626.4     693.6     2,000 ef9c425c4e335769 0
+topk        10,000    2     606.5     572.9     639.3    20,000 10fd934b9e2d01f1 0
+topk       100,000    2     658.9     644.2     681.6   200,000 d1237b8a69163288 0
+topk     1,000,000    2     989.0     959.4    1026.0 2,000,000 d50cad6093ad871d 0
+wrote r/b.json
+
+real	1m7.672s
+user	2m2.405s
+sys	0m2.267s
+Top-K per group ON: 5,000,000 rows, 1 warm-up + 10 runs each (ms)
+query       groups    K    median       min       max  rows out fingerprint      2GB-hits
+control     10,000    -      44.1      42.7      46.7         0 -                0
+topk        10,000    1     489.4     470.4     502.8    10,000 110c1f36df5d1a6b 0
+topk        10,000   10    1228.9    1207.8    1269.8   100,000 88f80fbfe4818843 0
+topk        10,000  100    4978.8    4254.3    5261.9 1,000,000 9b1565b208693ca0 0
+topk           100    2     144.9     135.5     155.7       200 e96178dc82c3bc6d 0
+topk         1,000    2     217.5     207.8     222.9     2,000 ef9c425c4e335769 0
+topk        10,000    2     673.6     645.0     720.2    20,000 10fd934b9e2d01f1 0
+topk       100,000    2    1997.0    1910.7    2139.7   200,000 d1237b8a69163288 0
+topk     1,000,000    2   19279.5   14927.4   26792.7 2,000,000 d50cad6093ad871d 448449
+wrote r/a.json
+
+real	6m3.445s
+user	6m52.939s
+sys	4m47.575s
+function       groups    K  rows off   rows on  expected mismatched
+ROW_NUMBER        100    2       200       200       200          0
+ROW_NUMBER      1,000    2     2,000     2,000     2,000          0
+ROW_NUMBER     10,000    2    20,000    20,000    20,000          0
+ROW_NUMBER    100,000    2   200,000   200,000   200,000          0
+ROW_NUMBER  1,000,000    2 2,000,000 2,000,000 2,000,000          0
+ROW_NUMBER     10,000    1    10,000    10,000    10,000          0
+ROW_NUMBER     10,000   10   100,000   100,000   100,000          0
+ROW_NUMBER     10,000  100 1,000,000 1,000,000 1,000,000          0
+RANK           10,000    2    20,000    20,000    20,000          0
+DENSE_RANK     10,000    2    20,000    20,000    20,000          0
+
+all 10 conditions: identical rows with the flag off and on (0 mismatched rows)
+
+real	0m30.570s
+user	0m49.529s
+sys	0m7.745s
+
+[exited with code 0]

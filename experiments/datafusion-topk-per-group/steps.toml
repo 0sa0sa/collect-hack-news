@@ -1,0 +1,82 @@
+# Same binary (the official datafusion 55.0.0 wheel from PyPI), same data, same container (2 CPUs, 2 GB).
+# before: datafusion.optimizer.enable_window_topn = false (the sort-based window plan, 55's default)
+# after:  the same flag = true (PartitionedTopKExec, the default from DataFusion 57)
+# `uv run digest term datafusion-topk-per-group`.
+title = "DataFusion の Top-K per group を、2 CPU・2 GB の箱で設定の有無で比べる"
+
+[fetch]  # the only phase with network: pinned wheels (version + sha256) into .cache/term/
+cmd = ["pip download --no-deps --only-binary=:all: --require-hashes -r requirements.txt -d /work/cache/wheels"]
+
+[[side]]
+name = "before"
+title = "enable_window_topn = false: 全行をソートする従来の計画"
+dir = "bench"
+show = ["bench/common.py#L15-L26"]
+artifacts = ["bench/results/before/*"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import datafusion, pyarrow; print(\"datafusion\", datafusion.__version__, \"pyarrow\", pyarrow.__version__)'"
+  expect = "datafusion 55.0.0"
+
+  [[side.step]]
+  title = "500 万行の Parquet を作り、行数とグループ数を確かめる"
+  cmd = "python3 gen.py"
+  expect = "data fingerprint"
+
+  [[side.step]]
+  title = "実行計画に SortExec があり PartitionedTopKExec がないことを確かめる"
+  cmd = "python3 explain.py --topn off"
+  expect = "PartitionedTopKExec: no"
+
+  [[side.step]]
+  title = "9 条件 × 10 回、クエリの時間を計る"
+  cmd = "mkdir -p results/before && python3 timing.py --topn off --out results/before/timing.json"
+  expect = "wrote results/before/timing.json"
+
+  [[side.step]]
+  title = "新しいプロセスで 1 回ずつ流し、最大メモリを 5 回計る"
+  cmd = "python3 rss.py --topn off --out results/before/rss.json"
+  expect = "wrote results/before/rss.json"
+
+[[side]]
+name = "after"
+title = "enable_window_topn = true: PartitionedTopKExec"
+dir = "bench"
+show = ["bench/common.py#L15-L26"]
+artifacts = ["bench/results/after/*"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import datafusion, pyarrow; print(\"datafusion\", datafusion.__version__, \"pyarrow\", pyarrow.__version__)'"
+  expect = "datafusion 55.0.0"
+
+  [[side.step]]
+  title = "同じ 500 万行の Parquet を作る（指紋が Before と同じ）"
+  cmd = "python3 gen.py"
+  expect = "data fingerprint"
+
+  [[side.step]]
+  title = "実行計画が PartitionedTopKExec に変わり、SortExec が消えたことを確かめる"
+  cmd = "python3 explain.py --topn on"
+  expect = "PartitionedTopKExec: yes"
+
+  [[side.step]]
+  title = "設定オフとオンで同じ行が返るか、10 条件で突き合わせる"
+  cmd = "python3 check.py"
+  expect = "0 mismatched rows"
+
+  [[side.step]]
+  title = "9 条件 × 10 回、クエリの時間を計る"
+  cmd = "mkdir -p results/after && python3 timing.py --topn on --out results/after/timing.json"
+  expect = "wrote results/after/timing.json"
+
+  [[side.step]]
+  title = "新しいプロセスで 1 回ずつ流し、最大メモリを 5 回計る"
+  cmd = "python3 rss.py --topn on --out results/after/rss.json"
+  expect = "wrote results/after/rss.json"
+
+  [[side.step]]
+  title = "Before と並べて、速さの比・対照・メモリ・答えの一致をまとめる"
+  cmd = "python3 ../compare.py /work/out/bench/results/before results/after"
+  expect = "wrote results/after/compare.json"

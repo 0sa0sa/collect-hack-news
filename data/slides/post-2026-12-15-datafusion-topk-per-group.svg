@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">DataFusionの上位K件高速化を実測</text>
+<text x="48" y="150" font-size="30" font-weight="700" fill="#2f6b12">グループが少ないと最大6.34倍速いが、10万以上では逆に遅くなる</text>
+<rect x="48" y="180" width="620" height="324" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="222" font-size="26" font-weight="700" fill="#c4501a">設定オフ：従来のやり方</text>
+<rect x="72" y="238" width="250" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="197" y="282" font-size="26" text-anchor="middle" fill="#17211b">全行を並べ替え</text>
+<line x1="332" y1="273" x2="372" y2="273" stroke="#5d6962" stroke-width="4"/>
+<path d="M370 262 L388 273 L370 284 Z" fill="#5d6962"/>
+<rect x="394" y="238" width="250" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="519" y="282" font-size="26" text-anchor="middle" fill="#17211b">上位K件を残す</text>
+<text x="72" y="358" font-size="26" font-weight="700" fill="#2f6b12">設定オン：新しいやり方</text>
+<rect x="72" y="374" width="572" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="358" y="418" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">グループごとに上位K件だけ持つ</text>
+<text x="72" y="484" font-size="26" fill="#5d6962">K件＝各グループで残す行の数</text>
+<rect x="692" y="180" width="540" height="324" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="716" y="222" font-size="26" fill="#5d6962">速さの比（500万行・上位2件）</text>
+<text x="716" y="318" font-size="88" font-weight="700" fill="#2f6b12">6.34倍</text>
+<text x="1208" y="314" font-size="26" font-weight="700" text-anchor="end" fill="#17211b">100グループ</text>
+<text x="716" y="362" font-size="26" fill="#5d6962">グループ数が増えると…</text>
+<rect x="716" y="380" width="156" height="104" rx="10" fill="#e3eeda"/>
+<text x="794" y="419" font-size="26" text-anchor="middle" fill="#17211b">1,000</text>
+<text x="794" y="464" font-size="34" font-weight="700" text-anchor="middle" fill="#2f6b12">4.06倍</text>
+<rect x="884" y="380" width="156" height="104" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="962" y="419" font-size="26" text-anchor="middle" fill="#17211b">10万</text>
+<text x="962" y="464" font-size="34" font-weight="700" text-anchor="middle" fill="#c4501a">0.42倍</text>
+<rect x="1052" y="380" width="156" height="104" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1130" y="419" font-size="26" text-anchor="middle" fill="#17211b">100万</text>
+<text x="1130" y="464" font-size="34" font-weight="700" text-anchor="middle" fill="#c4501a">0.05倍</text>
+<rect x="48" y="532" width="384" height="124" rx="14" fill="#e3eeda"/>
+<text x="240" y="584" font-size="28" text-anchor="middle" fill="#17211b">100グループでは</text>
+<text x="240" y="628" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">メモリは約3分の1</text>
+<rect x="448" y="532" width="384" height="124" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="584" font-size="28" text-anchor="middle" fill="#17211b">100万グループでは</text>
+<text x="640" y="628" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">2GBの上限に到達</text>
+<rect x="848" y="532" width="384" height="124" rx="14" fill="#e3eeda"/>
+<text x="1040" y="584" font-size="28" text-anchor="middle" fill="#17211b">オンでもオフでも</text>
+<text x="1040" y="628" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">答えはすべて一致</text>
+</svg>

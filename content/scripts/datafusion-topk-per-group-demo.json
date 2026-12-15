@@ -1,0 +1,229 @@
+{
+  "title": "グループごとの上位K件、設定オンとオフを録画で見比べる",
+  "scenes": [
+    {
+      "id": "before-install",
+      "kind": "demo",
+      "heading": "準備と版の確認",
+      "lines": [
+        "グループごとの上位K件を取るSQLを試すのだ。",
+        "まずは設定オフ、全行を並べ替える従来のやり方なのだ。",
+        "pipで、版を固定した部品をネットなしで入れるのだ。",
+        "出力の行で、データフュージョン55.0.0と分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-data",
+      "kind": "demo",
+      "heading": "500万行のデータ作り",
+      "lines": [
+        "gen.pyで、500万行の表データを作るのだ。",
+        "グループ数は100から100万まで、5通りあるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-plan",
+      "kind": "demo",
+      "heading": "オフの実行計画",
+      "lines": [
+        "次は実行計画、つまり処理の手順を見るのだ。",
+        "SortExecの行が、全行を並べ替える印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-timing",
+      "kind": "demo",
+      "heading": "オフの時間を計る",
+      "lines": [
+        "timing.pyで、9つの条件を10回ずつ計るのだ。",
+        "実際は約69秒で、待ち時間は早送りしているのだ。",
+        "見るのはmedianの列、10回の真ん中の値なのだ。",
+        "上位2件だと、100グループで741.7ミリ秒なのだ。",
+        "100万グループでも961.8ミリ秒で、差は小さめなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-memory",
+      "kind": "demo",
+      "heading": "オフのメモリを計る",
+      "lines": [
+        "rss.pyで、いちばん多く使ったメモリを計るのだ。",
+        "top2の行は、どれも517から585メガバイトほどなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-on",
+      "kind": "demo",
+      "heading": "設定をオンに切り替え",
+      "lines": [
+        "ここまでが、比べる基準になるオフの結果なのだ。",
+        "次は設定を1つだけオンにして、同じ計測をするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-install",
+      "kind": "demo",
+      "heading": "オン側も同じ版",
+      "lines": [
+        "オン側でも、同じコマンドで部品を入れるのだ。",
+        "版は同じ55.0.0と表示されるのだ。",
+        "版をそろえると、設定だけの違いを比べられるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-data",
+      "kind": "demo",
+      "heading": "同じデータか確かめる",
+      "lines": [
+        "データも、同じ手順で500万行を作るのだ。",
+        "最後の行の指紋が、オフのときと同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-plan",
+      "kind": "demo",
+      "heading": "オンの実行計画",
+      "lines": [
+        "計画からSortExecが消えたのだ。",
+        "代わりのPartitionedTopKExecが、上位だけ残すのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check",
+      "kind": "demo",
+      "heading": "答えの突き合わせ",
+      "lines": [
+        "速さの前に、答えが変わらないかを確かめるのだ。",
+        "check.pyが、オフとオンの結果を10条件で比べるのだ。",
+        "右端のmismatchedは、片方にしかない行の数なのだ。",
+        "全部0なので、10条件とも同じ答えだったのだ。",
+        "同じ順位を許すRANKなどでも、一致しているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-timing",
+      "kind": "demo",
+      "heading": "オンの時間を計る",
+      "lines": [
+        "オフと同じ9条件を計るのだ。実際は約334秒なのだ。",
+        "100グループは116.9ミリ秒と、ぐっと短いのだ。",
+        "でも10万グループは1604.2ミリ秒に伸びたのだ。",
+        "100万グループでは、約19.6秒もかかったのだ。",
+        "右端の数字は、2ギガの上限に達した回数なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-memory",
+      "kind": "demo",
+      "heading": "オンのメモリを計る",
+      "lines": [
+        "メモリも、同じコマンドで計るのだ。",
+        "100グループは166.6メガバイトまで減ったのだ。",
+        "100万グループは2009メガバイトで、上限近くなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "オフとオンを並べる",
+      "lines": [
+        "compare.pyの表は、右端のspeedupを見るのだ。",
+        "100グループは6.34倍、100万グループは0.05倍なのだ。",
+        "設定と無関係な対照は0.96倍で、ほぼ同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "wrap-up",
+      "kind": "demo",
+      "heading": "録画から分かること",
+      "lines": [
+        "グループが少なければ速く、多いと逆に遅くなるのだ。",
+        "これは版55の結果で、57ではまだ分からないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
