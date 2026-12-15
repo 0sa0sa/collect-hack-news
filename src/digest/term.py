@@ -29,12 +29,14 @@ recorder, and writes:
 """
 from __future__ import annotations
 
+import fcntl
 import importlib.util
 import json
 import logging
 import shutil
 import subprocess
 import tomllib
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -302,6 +304,18 @@ def ffmpeg(*args: str) -> None:
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], check=True)
 
 
+@contextmanager
+def measuring(root: Path):
+    """One experiment measures at a time: concurrent runs would share the CPUs and skew each other's timings.
+    sandbox/run.sh takes the same lock (lockf). The kernel drops it if the process dies."""
+    lock = root / ".cache/sandbox-measure.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("w") as f:
+        log.info("waiting for the sandbox measurement lock")
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def run_steps(root: Path, slug: str, steps: Steps) -> Path:
     exp = root / "experiments" / slug
     out = root / "sandbox/out" / slug
@@ -317,8 +331,9 @@ def run_steps(root: Path, slug: str, steps: Steps) -> Path:
         log.info("fetch (network on): %s", "; ".join(steps.fetch))
         docker(*mounts, "--entrypoint", "python", IMAGE, "/opt/sandbox/term.py", "fetch")
     log.info("running steps with --network none")
-    r = subprocess.run(["docker", "run", "--rm", *ISOLATION, "--network", "none", *mounts,
-                        "--entrypoint", "python", IMAGE, "/opt/sandbox/term.py", "run"])
+    with measuring(root):
+        r = subprocess.run(["docker", "run", "--rm", *ISOLATION, "--network", "none", *mounts,
+                            "--entrypoint", "python", IMAGE, "/opt/sandbox/term.py", "run"])
     if r.returncode:
         log.warning("a step did not end as expected (see run.json ok=false); recording anyway")
     return out / "run.json"

@@ -74,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
     sm = sub.add_parser("summarize", help="claude -p reads the day's top picks -> data/summaries/<id>.json")
     sm.add_argument("--date", default=None, help="YYYY-MM-DD (default: latest data/daily file)")
     sm.add_argument("--top", type=int, default=0, help="only the N top-ranked items (default: every item of the day)")
+    h = sub.add_parser("handson", help="claude -p triages the day's items for hands-on posts -> data/handson/<day>.json")
+    h.add_argument("--date", default=None, help="YYYY-MM-DD (default: latest data/daily file)")
+    h.add_argument("--force", action="store_true", help="judge every item again")
     t = sub.add_parser("term", help="run experiments/<slug>/steps.toml in the sandbox and record a terminal replay")
     t.add_argument("slug")
     t.add_argument("--no-run", action="store_true", help="reuse sandbox/out/<slug>/run.json; only re-record and re-cut")
@@ -106,6 +109,9 @@ def main(argv: list[str] | None = None) -> int:
         return collect(root)
     if args.cmd == "summarize":
         return summarize(root, args.date, args.top)
+    if args.cmd == "handson":
+        from digest import handson
+        return 0 if handson.triage(root, args.date, force=args.force) else 1
     if args.cmd == "term":
         return term.term(root, args.slug, rerun=not args.no_run)
     if args.cmd == "slides":

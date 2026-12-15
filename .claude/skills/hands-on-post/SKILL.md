@@ -10,11 +10,22 @@ One post = one experiment that actually runs, shown as Before/After. Everything 
 ## 1. Pick the item
 
 ```sh
-uv run digest collect                      # data/daily/<UTC date>.json, items ranked by fit
-python3 -c "import json;d=json.load(open('data/daily/<date>.json'));[print(i['fit'],i['title'],i['url']) for i in d['items'][:30]]"
+uv run digest handson                      # claude -p triages the latest day's summaries -> data/handson/<day>.json
+python3 -c "import json;d=json.load(open('data/handson/<day>.json'));[print(v['slug'],v['effort'],v['title']) for v in d['items'] if v['verdict']=='run']"
 ```
 
-Take the highest-fit item that can be exercised for real in the sandbox in about 10 minutes: a tool, library, spec with test vectors, CLI, or UI technique. Skip papers, news and opinion. If nothing fits today, take the best runnable one and say why in the post's 「なぜ選んだか」 with the fit breakdown (`src/digest/scoring.py`: topic weights + 0.5 × popularity; note which keywords hit, title or URL).
+Each `run` item carries a slug, an experiment plan (Before/After), 2–4 metrics of our own, what to fetch, and a first safety note. Take one whose post does not exist yet (`content/posts/*-<slug>.md`). The plan is a starting point: improve the metrics if a better measure of the article's claim exists, and say in 「なぜ選んだか」 why this item and these metrics.
+
+## 1.5. Security review (before anything runs)
+
+The triage read only our summary. Read the source itself before the first fetch, and stop (write `experiments/<slug>/SKIPPED.md` with the reason, no post) if any of these holds:
+
+- It acts on systems we do not own: scanning, exploitation, scraping, load tests, other people's credentials.
+- Install or build runs code fetched at install time (`curl | sh`, postinstall scripts that download, prebuilt binaries of unknown origin) and cannot be built from source instead.
+- It is malware, credential theft, auth bypass, surveillance or personal-data collection, or the post would amount to a working exploit beyond the public advisory.
+- It needs an account, API key, paid service, GPU, real device or more than ~2 GB of downloads.
+
+Pin every dependency to a version or commit, fetch only in `[fetch]`, and keep every step at `--network none`. Note what you checked in `notes.md` and in the post's 「環境（サンドボックス）」.
 
 ## 2. Build the experiment: `experiments/<slug>/`
 
@@ -69,6 +80,10 @@ The explainer opens with newcomer-context diagrams (prompt v2). Read the scripts
 - Inspect frames of every video with the Read tool (`ffmpeg -ss <t> -i x.mp4 -frames:v 1 f.png`): typing visible, output readable, subtitles in Japanese, diagrams legible, each demo clip shows its own step (clips stop `MARK_LEAD` = 0.3 s before the next mark, `src/digest/video.py`). `ffprobe` the durations.
 - `uv run --with pytest pytest` and `uv run digest build` (the privacy gate scans posts, scripts, config, sandbox/out; it refuses to build on emails, handles, home paths, tokens). Look at `_site/posts/<slug>/` in a browser.
 - No personal info anywhere: names, handles of private people, emails, home paths, notifications in recordings. Mask repo owner handles of individuals (see `experiments/no-slop-ui/setup.sh`).
+
+## Running several posts at once
+
+When the operator fans out one agent per slug, each agent owns only its own paths: `experiments/<slug>/`, `sandbox/out/<slug>/`, `content/posts/YYYY-MM-DD-<slug>.md`, `content/scripts/<slug>-*`, `content/media/<slug>-*`. It does not commit, push, run `digest slides`, `digest narrate` or `digest media publish` (they write shared files: the operator runs them once at the end), and builds into its own folder (`uv run digest build --out .cache/site-<slug>`). Measurements take a machine-wide lock (`digest term` and `sandbox/run.sh` wait for each other), so timings are not skewed by the other agents; building, fetching and video work run in parallel.
 
 ## 7. Commit
 

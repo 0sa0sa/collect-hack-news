@@ -127,6 +127,10 @@ uv run digest narrate --speed 1.0 --force # 音声そのものの話す速さを
 
 記事を選ぶところからコミットまでの手順は Claude Code のスキル `.claude/skills/hands-on-post/SKILL.md` にまとめてあります。
 
+手を動かす記事の候補は `uv run digest handson` が選びます。その日の要約を `claude -p` に読ませ、項目ごとに `run`（サンドボックスで安全に動かせて、数字で確かめる価値がある）か `skip` かを判定させます。`run` の項目には、Before/After の実験の案、独自の評価指標 2〜4 個、取得するもの、安全上の確認点が付きます。結果は `data/handson/<日付>.json` です。判定済みの項目はもう一度は聞かないので、何度実行しても同じ結果に落ち着きます。この判定は要約だけを読んだ一次判定です。記事を書くエージェントは、実行の前にソースそのものを読んで安全確認をします（第三者への攻撃・スキャン、インストール時に取ってくるスクリプト、悪用手順の公開、アカウントや GPU が要るものは中止）。
+
+複数の記事を並行して作るときは、計測だけを 1 つずつ走らせます。`digest term` と `sandbox/run.sh` は同じロック（`.cache/sandbox-measure.lock`）を取るので、他の実験が CPU を使って時間の計測がずれることはありません。ビルド・取得・動画づくりは並行します。
+
 `content/posts/YYYY-MM-DD-slug.md` に TOML フロントマター（`+++` で囲む: `title`, `date`, `tags`, `summary`）と Markdown 本文を書きます。動画などは `content/media/` に置き、本文から `<video controls src="../../media/x.mp4"></video>` のように相対パスで参照します（`/posts/<slug>/` から 2 階層上がサイトルート）。例: `2026-12-13-no-slop-ui.md`。
 
 実験はサンドボックスで動かします。`experiments/<slug>/` に `scenario.py`（`async def run(page, demo)`、任意で `SIZE`）と任意の `setup.sh` を置き、`sandbox/run.sh experiments/<slug>` を実行すると、隔離したコンテナ（Node 24、Chromium、Inter と Noto CJK フォント入り）で録画し、`sandbox/out/<slug>/` に `recording.mp4`・`timeline.json`・`metrics.json` などを、`content/media/<slug>-*.png` にスクリーンショットを出力します。

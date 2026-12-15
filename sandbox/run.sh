@@ -12,7 +12,9 @@ out="$root/sandbox/out/$slug"
 rm -rf "$out" && mkdir -p "$out"
 chmod 777 "$out"
 docker build -q -t digest-sandbox "$root/sandbox" >/dev/null
-docker run --rm \
+# one experiment measures at a time (same lock as `digest term`): concurrent runs skew each other's timings
+mkdir -p "$root/.cache"
+lockf "$root/.cache/sandbox-measure.lock" docker run --rm \
   --cap-drop=ALL --security-opt no-new-privileges \
   --memory 2g --cpus 2 --pids-limit 512 \
   --env HOME=/tmp/home --hostname sandbox \

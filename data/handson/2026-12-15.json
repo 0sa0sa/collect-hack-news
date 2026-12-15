@@ -1,0 +1,819 @@
+{
+ "day": "2026-12-15",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v1",
+ "items": [
+  {
+   "id": "9da1c4694649",
+   "url": "https://claude.com/resources/articles/building-always-on-agents",
+   "title": "Building always-on agents: agentic AI architecture",
+   "verdict": "skip",
+   "reason": "常時稼働エージェントの設計を説く解説記事で、動かす実装がない。試すにも LLM の API が要る。",
+   "safety": "記事自体に危険な手順はない。API キーと外部通信が前提になるため、サンドボックスの条件に合わない。"
+  },
+  {
+   "id": "49836878ac79",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+   "title": "LLM Memory Calculator",
+   "verdict": "skip",
+   "reason": "計算式による見積もりツールで、主張の確認には GPU と数 GB 超のモデルが要る。式の再計算だけでは Before/After の比較にならない。",
+   "safety": "計算だけなので危険はない。ただし実測に必要なモデルがサイズの条件を超える。"
+  },
+  {
+   "id": "675cf0b54e9f",
+   "url": "https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails",
+   "title": "定理証明ガードレールで AI エージェントに業務ルールを守らせる - freee Developers Hub",
+   "verdict": "skip",
+   "reason": "効果の確認には LLM エージェントとベンチマークの実行が必要で、API キーなしでは再現できない。",
+   "safety": "危険な操作はない。外部の LLM API に依存するため対象外とする。"
+  },
+  {
+   "id": "5749e6a5f147",
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+   "verdict": "skip",
+   "reason": "約 1,458 万行の Lean 証明の検証報告で、4 GB・30 分の枠では再ビルドできない。技法の比較でもない。",
+   "safety": "証明の検査なので攻撃性はない。規模の面で対象外とする。"
+  },
+  {
+   "id": "13f2e86ca15f",
+   "url": "https://www.m3tech.blog/entry/lean-api-verification",
+   "title": "LeanでAPIを検証する仕組み - エムスリーテックブログ",
+   "verdict": "skip",
+   "reason": "中心となる価値は判定関数と仕様の等価性を証明できることで、速度や検出率の数字では確かめにくい。筆者も PBT だけで同様の判定は書けると述べており、Before/After の差が出にくい。",
+   "safety": "手元の模擬 API で完結する内容で、安全上の問題はない。"
+  },
+  {
+   "id": "b74696659abc",
+   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "verdict": "skip",
+   "reason": "商用モデルの使用感を伝える記事で、再現には有料の API や ChatGPT が要る。",
+   "safety": "危険な手順はない。アカウントと課金が必要なため対象外とする。"
+  },
+  {
+   "id": "f4dce28e4626",
+   "url": "https://speakerdeck.com/cryptopeg/red-team-recommended-architecture-ja",
+   "title": "Red Team推奨セキュリティ構成",
+   "verdict": "skip",
+   "reason": "企業の防御構成を論じる講演スライドで、動かすものがない。",
+   "safety": "防御側の設計論で、悪用手順は要約に含まれない。試すには企業向け製品の環境が要る。"
+  },
+  {
+   "id": "01cf30f364b4",
+   "url": "https://www.itmedia.co.jp/news/article/2612/15/2000004023/",
+   "title": "「カクヤス」通販サイトに不正アクセス、129万件分の個人情報漏えい 「7月のセキュリティテストで発見されなかった不備」突かれ",
+   "verdict": "skip",
+   "reason": "個人情報漏えいのニュースで、動かすものがない。",
+   "safety": "実在企業の被害に関する内容で、検証は第三者のシステムに関わりかねないため行わない。"
+  },
+  {
+   "id": "4b47fdecc5d3",
+   "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+   "title": "Remote code execution using `__vite-browser-external` virtual module",
+   "verdict": "skip",
+   "reason": "脆弱性のアドバイザリで、再現実験は任意コード実行の手順を示すことになる。修正版への更新が結論で、計測する価値も小さい。",
+   "safety": "手元で完結させても、記事が悪用手順の公開になるおそれがある。安全側に倒して対象外とする。"
+  },
+  {
+   "id": "65e7b41be407",
+   "url": "https://openai.com/index/meet-skydive/",
+   "title": "Skydive",
+   "verdict": "skip",
+   "reason": "macOS 版 ChatGPT アプリの有料機能の発表で、サンドボックスでは動かない。",
+   "safety": "PC の画面と操作を外部サービスに渡す機能で、ログインも必要なため対象外とする。"
+  },
+  {
+   "id": "2949f964c2d0",
+   "url": "https://gemini.google/overview/agent/",
+   "title": "Gemini Agent",
+   "verdict": "skip",
+   "reason": "Google の個人向けサービスの紹介で、アカウントと対象国の条件が要る。",
+   "safety": "Gmail や Drive など個人データへの接続が前提なので対象外とする。"
+  },
+  {
+   "id": "3e7ba3c2fa25",
+   "url": "https://qiita.com/md-304rr/items/4df95887dd99f7019c13",
+   "title": "HashiCorpのセキュリティインシデントから考えるTerraformのバージョン管理とサプライチェーン対策 - Qiita",
+   "verdict": "skip",
+   "reason": "インシデントの整理と運用の提案が中心で、数字で比べられる技法がない。",
+   "safety": "内容は防御的で問題ない。Provider の取得など、主要な操作が外部通信に依存する。"
+  },
+  {
+   "id": "07cd8c8a7515",
+   "url": "https://github.com/posaune0423/pstack-orca",
+   "title": "GitHub - posaune0423/pstack-orca: Lauren Tan’s engineering skills and single-purpose bots, ready for Orca.",
+   "verdict": "skip",
+   "reason": "AI エージェント向けのスキル集とボットの雛形で、動かすには LLM と外部サービスの連携が要る。",
+   "safety": "Slack や Gmail の認証情報を扱うボットを含み、非公式の移植でもあるため、動かさない。"
+  },
+  {
+   "id": "b5d1bd743734",
+   "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/",
+   "title": "Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets",
+   "verdict": "skip",
+   "reason": "医学の疫学研究の紹介で、動かすものがない。",
+   "safety": "実行対象がなく、セキュリティ上の論点はない。"
+  },
+  {
+   "id": "f9b98d2b5ec9",
+   "url": "https://passport.newbee.co.jp/learn/2026-08-18-btxfjgrj9tk",
+   "title": "コーディングAIエージェントの熱狂が去ったあとに残るもの──エンジニアの「本体力」とクラウドへの回帰",
+   "verdict": "skip",
+   "reason": "エージェント活用についての意見と経験談で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "beb5892ac7db",
+   "url": "https://prtimes.jp/main/html/rd/p/000000021.000033773.html",
+   "title": "店頭販促物に「生成AIで作られたかも」と感じたことがある消費者は65.2％。そのうち、好印象が悪印象を上回る｜SPinno調査",
+   "verdict": "skip",
+   "reason": "消費者アンケートの調査発表で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "27af88246c05",
+   "url": "https://agentjam.com",
+   "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+   "verdict": "skip",
+   "reason": "ネットワーク上のエージェントをつなぐ商用サービスで、登録と外部通信が要る。",
+   "safety": "第三者のエージェントに作業や権限を渡す仕組みで、安全対策の詳細も不明なため動かさない。"
+  },
+  {
+   "id": "573cdb564b45",
+   "url": "https://speakerdeck.com/kazuki1023/slides-9",
+   "title": "開発は速くなった 体験はどう担保する？ 〜爆速開発の中で体験を守る内製エージェント haro の活用〜",
+   "verdict": "skip",
+   "reason": "社内エージェントの活用事例を紹介する講演で、公開された実装がない。",
+   "safety": "危険な手順はない。社内環境と LLM に依存するため再現できない。"
+  },
+  {
+   "id": "fe48422efb93",
+   "url": "https://optio.host/",
+   "title": "Optio — Coding agent orchestration for your software factory",
+   "verdict": "skip",
+   "reason": "Kubernetes、PostgreSQL、Redis に加えてモデル提供元の API が必要で、条件に収まらない。",
+   "safety": "リポジトリへの書き込み権限と API キーを預ける仕組みなので対象外とする。"
+  },
+  {
+   "id": "7da9e15ad621",
+   "url": "https://zenn.dev/kauche/articles/8bf74bb1e73085",
+   "title": "リグレッションテストほぼ自動化したやで (^_^)v",
+   "verdict": "skip",
+   "reason": "自社アプリの QA 改善の体験記で、Android 端末と Claude Code が必要になる。",
+   "safety": "危険な手順はない。実機とアカウントが要るため対象外とする。"
+  },
+  {
+   "id": "cd67872ee9f9",
+   "url": "https://blog.kuniwak.com/entry/2026/12/14/100222",
+   "title": "仕様の表現とAIが変えた生産性 〜形式手法ガチでやってみた〜 - 若くない何かの悩み",
+   "verdict": "skip",
+   "reason": "形式手法を開発に適用した経験報告で、主な主張は人月の削減である。サンドボックスの計測では確かめられない。",
+   "safety": "仕様記述と検証の話で、安全上の問題はない。"
+  },
+  {
+   "id": "22d2a38f7044",
+   "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html",
+   "title": "バッチ設計ガイドライン",
+   "verdict": "skip",
+   "reason": "バッチ設計の推奨をまとめた指針で、特定の技法を同じ入力で比べる形にしにくい。AWS のサービスも前提になる。",
+   "safety": "危険な手順はない。クラウドのアカウントが必要な部分が多い。"
+  },
+  {
+   "id": "c58c7c1d3569",
+   "url": "https://yoshikiito.net/blog/archives/20261208-aidd-quality/",
+   "title": "AI駆動開発 品質勉強会 vol.1でAI駆動開発におけるテストについて話してきました - テストウフ",
+   "verdict": "skip",
+   "reason": "勉強会の登壇報告と意見で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "cb1aaa354620",
+   "url": "https://ymrl-dev.hateblo.jp/entry/2026/02/21/070756",
+   "title": "突然意識が飛んでもいいUIにする - 層の狭間で",
+   "verdict": "skip",
+   "reason": "UI 設計の考え方を述べた記事で、再開しやすさの評価には人を対象にした実験が要る。自動操作では主張を確かめられない。",
+   "safety": "画面設計の話で、安全上の問題はない。"
+  },
+  {
+   "id": "f002fcb119e2",
+   "url": "https://github.com/michael-denyer/pstack-claude/blob/main/CHANGES.md",
+   "title": "pstack-claude/CHANGES.md at main · michael-denyer/pstack-claude",
+   "verdict": "skip",
+   "reason": "変更履歴のページで、本文の中身も取得できていない。何を動かして比べるかを決められない。",
+   "safety": "機能の詳細が分からず、安全性を判断する材料が足りないため動かさない。"
+  },
+  {
+   "id": "cbfeeac59acd",
+   "url": "https://tech-news.croud.jp/llm/",
+   "title": "LLM比較・ベンチマーク | IT Tech ニュース",
+   "verdict": "skip",
+   "reason": "LLM の順位をまとめた比較ページで、動かすものがない。",
+   "safety": "閲覧用のページで危険はない。独自に測るには有料 API が要る。"
+  },
+  {
+   "id": "4e62b73b5afc",
+   "url": "https://qiita.com/ahera/items/4b52dbdb8b9fa17daebd",
+   "title": "テストは通ったのに漏れる？ ～ AI時代の不正アクセスとエンジニアの視野 - Qiita",
+   "verdict": "skip",
+   "reason": "認可の考え方を論じる記事で、題材は架空のサービスである。実験を作っても自作の穴を自分で見つけるだけになり、数字に意味が出ない。",
+   "safety": "防御目的の内容だが、他人のデータを取得する手口を扱う。実在のサービスには向けられないため対象外とする。"
+  },
+  {
+   "id": "1e1acc6a5c69",
+   "url": "https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/",
+   "title": "SSL/TLSサーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い｜セコムトラストシステムズ",
+   "verdict": "skip",
+   "reason": "証明書の失効に関する告知で、動かすものがない。",
+   "safety": "利用者向けのお知らせで、検証に当たる操作はない。"
+  },
+  {
+   "id": "c4467a23f0ec",
+   "url": "https://www.gizmodo.jp/article/2612-amazon-stair-climbing-delivery-robot/",
+   "title": "Amazonが階段を登る配達ロボットをテスト中。配送車から玄関を担当 | ギズモード・ジャパン",
+   "verdict": "skip",
+   "reason": "配達ロボットの試験を伝えるニュースで、実機も入手できない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "f716ff9c5b11",
+   "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+   "title": "I got hacked and now treat local security with more care",
+   "verdict": "skip",
+   "reason": "被害の体験談と個人の対策をまとめた記事で、1Password のアカウントや LLM エージェントが前提になる。",
+   "safety": "防御目的の内容だが、秘密情報の扱いに関わる。アカウントも必要なため対象外とする。"
+  },
+  {
+   "id": "e3ece3eb7eb7",
+   "url": "https://qiita.com/Aqua-218/items/3ca71a93a4fceb7ea22b",
+   "title": "【ツール比較】Alloy、TLA+、Dafny、Leanの使いどころを整理する - Qiita",
+   "verdict": "skip",
+   "reason": "4 つの形式検証ツールの使い分けを整理した記事で、優劣の数値比較を主張していない。共通の指標で比べると記事の趣旨から外れる。",
+   "safety": "いずれも広く使われる検証ツールで、安全上の問題はない。"
+  },
+  {
+   "id": "afda90fc339b",
+   "url": "https://status.hashicorp.com",
+   "title": "HashiCorp HCP Terraform is still down after the weekend",
+   "verdict": "skip",
+   "reason": "クラウドサービスの障害状況を伝えるページで、動かすものがない。",
+   "safety": "稼働中の第三者サービスに関する情報で、検証の対象にしない。"
+  },
+  {
+   "id": "34081cdc9904",
+   "url": "https://github.com/k1LoW/detest",
+   "title": "GitHub - k1LoW/detest: In-Process Deterministic Simulation Testing for Go Applications, based on Stateless Model Checking (SMC)",
+   "verdict": "run",
+   "reason": "公開された Go のライブラリで、DB をメモリ上で再現するため外部サービスなしで動く。競合の検出率と再現性を、通常の並行テストと数字で比べられる。",
+   "safety": "自作の小さな Go コードだけをテストし、外部には接続しない。ソースが公開された Go モジュールを版を固定して使うので問題ない。",
+   "slug": "detest-go-race-exploration",
+   "kind": "library",
+   "experiment": "在庫 1 個の商品を 2 人が同時に予約する Go コードを、二重予約のバグがある版と行ロックで直した版の 2 つ用意する。Before はゴルーチンを 2 つ起動する通常のテストを、メモリ上の簡単な在庫ストアに対して go test -race -count で多数回繰り返す。After は同じ予約の手順を detest で実行順ごとに探索し、違反が出たら DETEST_REPLAY の値で再実行する。",
+   "metrics": [
+    "バグの検出率（%）: Before は 1,000 回の試行のうち失敗した割合、After は独立した 20 回の起動のうち違反を見つけた割合",
+    "最初の違反を見つけるまでの時間（ミリ秒）: 各 20 回の中央値と最大値",
+    "失敗の再現率（%）: After は DETEST_REPLAY を付けて 100 回、Before は同じテストをそのまま 100 回再実行",
+    "修正版での誤検出の件数と、探索し終えた実行順の数: 20 回"
+   ],
+   "fetch": [
+    "https://github.com/k1LoW/detest （最新リリースのタグに固定）",
+    "Go の公式 Docker イメージ（detest の go.mod が求める版）",
+    "go mod download で取得する依存モジュール"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "c85ae425bafb",
+   "url": "https://zenn.dev/yohei/articles/2026-12-13-jp-de-dataspace-lean-plm-culture",
+   "title": "知識グラフの制約から読み解く日独の産業データ空間——Catena-X・SAP・Siemensと日本のODS・Lean PLM",
+   "verdict": "skip",
+   "reason": "日独のデータ連携基盤を比べる論考が中心で、筆者の検証部分も LLM の呼び出しに依存する。",
+   "safety": "危険な手順はない。LLM の API が要るため再現できない。"
+  },
+  {
+   "id": "7ebb953455fb",
+   "url": "https://speakerdeck.com/ntk221/unko-de-manabu-kubernetes",
+   "title": "うんこで学ぶKubernetes",
+   "verdict": "skip",
+   "reason": "Kubernetes の用語をたとえで説明するスライドで、比べる技法がない。複数ノードのクラスタもコンテナ内では動かしにくい。",
+   "safety": "教育目的の内容で、安全上の問題はない。"
+  },
+  {
+   "id": "e6b4874e8beb",
+   "url": "https://taggart-tech.com/edge/",
+   "title": "Kill Your Darlings: Your Network Edge Needs to Go",
+   "verdict": "skip",
+   "reason": "ネットワーク境界の守り方についての論考で、動かすものがない。",
+   "safety": "防御側の意見で、悪用手順は含まれない。"
+  },
+  {
+   "id": "1f9caffe7844",
+   "url": "https://zenn.dev/j5ik2o/articles/42b724a8f7b533",
+   "title": "QuintとLeanで生成コードを決定論的に収束させる方法",
+   "verdict": "skip",
+   "reason": "複数の検証ツールを組み合わせた開発工程全体の提案で、生成コードの収束を確かめるには LLM が要る。一部だけ切り出すと記事の主張の検証にならない。",
+   "safety": "仕様検証の話で、安全上の問題はない。"
+  },
+  {
+   "id": "4d4d23361339",
+   "url": "https://zenn.dev/suna/articles/03a1f79ae2d362",
+   "title": "Cloudflare の security-audit-skill が刷新された。前回、脆弱性か判断できなかった13件はどうなったか",
+   "verdict": "skip",
+   "reason": "LLM エージェントに監査させるスキルの体験記で、実行には契約と換算約 34 ドル分の利用が要る。",
+   "safety": "自分のコードの監査なら防御目的だが、脆弱性を探すツールであり、外部 API も必要なため対象外とする。"
+  },
+  {
+   "id": "11797930a782",
+   "url": "https://kakunin-san.com/",
+   "title": "確認さん for network | IPアドレス確認・DNS・ネットワークツール集",
+   "verdict": "skip",
+   "reason": "Web 上のネットワーク確認ツール集で、ローカルで動かす実装が公開されていない。",
+   "safety": "ポート開放チェックなど外部に向けた機能を含み、外部通信も前提なので対象外とする。"
+  },
+  {
+   "id": "e33e7f1a84d1",
+   "url": "https://note.com/hiromu0228/n/n5a8035a86245?sub_rt=share_b",
+   "title": "【完全解説】Cloudflareの教科書 ― ゼロから学ぶWeb開発とインフラ｜増田 大夢｜CRAFTORY",
+   "verdict": "skip",
+   "reason": "Cloudflare を題材にした入門解説で、検証すべき新しい主張がない。主要な部分はアカウントを必要とする。",
+   "safety": "危険な手順はない。クラウドのアカウントが必要なため対象外とする。"
+  },
+  {
+   "id": "c128964886cd",
+   "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+   "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+   "verdict": "skip",
+   "reason": "寄付金の未払い問題を訴える記事で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "bc9e2a51c934",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+   "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+   "verdict": "skip",
+   "reason": "特定製品の不具合報告で、本体の実行にはログインが要る。全体書き直しと追記の比較だけを模擬しても、結果は計算で分かる範囲にとどまる。",
+   "safety": "悪用の要素はない。ただし大量のディスク書き込みを起こす不具合で、製品にはアカウントも必要になる。"
+  },
+  {
+   "id": "b2e0b95cd778",
+   "url": "https://github.com/igor-alexandrov/tabletist",
+   "title": "GitHub - igor-alexandrov/tabletist: A fast, native database client for PostgreSQL, MySQL and SQLite. Written in Rust with egui; runs on Linux, macOS and Windows.",
+   "verdict": "skip",
+   "reason": "GPU 描画のデスクトップアプリで、画面のないコンテナでは起動時間やメモリの数字が作者の条件と大きく変わる。",
+   "safety": "ソースは公開されている。DB の接続情報を扱うアプリだが、動かさないため問題は生じない。"
+  },
+  {
+   "id": "55c27695dc40",
+   "url": "https://github.com/gradiated/grad",
+   "title": "Show HN: Grad – open-source post-training stack for developers",
+   "verdict": "skip",
+   "reason": "言語モデルの追加学習ツールで、CPU のみ・4 GB・30 分では意味のある学習ができない。",
+   "safety": "危険な用途ではない。GPU または開発元のクラウドが必要なため対象外とする。"
+  },
+  {
+   "id": "fd885f35e26e",
+   "url": "https://emacsconf.org/2026/talks/canvas/",
+   "title": "Canvas: A New Foundation for Graphics in Emacs (EmacsConf 2026)",
+   "verdict": "skip",
+   "reason": "開発中の Emacs 32 のビルドと GUI 環境、動的モジュールの自作が必要で、手間に対して比較の条件をそろえにくい。",
+   "safety": "公式のソースを使う内容で、安全上の問題はない。"
+  },
+  {
+   "id": "da92d44b0bdb",
+   "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+   "title": "DeepSeek-v4.1-Flash-1214",
+   "verdict": "skip",
+   "reason": "API で提供される AI モデルの更新告知で、API キーが必要になる。",
+   "safety": "外部の有料 API に依存するため対象外とする。"
+  },
+  {
+   "id": "e3a451765a8c",
+   "url": "https://arm.jonpalmisc.com/?date=20261214",
+   "title": "Permission received from Arm to keep running this site",
+   "verdict": "skip",
+   "reason": "資料サイトが存続する許可を得たという告知で、比べる技法がない。",
+   "safety": "閲覧用の資料サイトで危険はない。複製には権利の確認も要るため扱わない。"
+  },
+  {
+   "id": "9038985ec299",
+   "url": "https://news.ycombinator.com/item?id=50890747",
+   "title": "Ask HN: How do you deal with AI anxiety?",
+   "verdict": "skip",
+   "reason": "AI への不安を相談する投稿で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "63735fe670ae",
+   "url": "https://jpegxl.info/art/",
+   "title": "JXL Art Gallery – JPEG XL",
+   "verdict": "run",
+   "reason": "参照実装 libjxl のツールを使い、木の記述から画像を作る処理を CPU だけで動かせる。同じ画素を他の形式で保存したときと、バイト数で比べられる。",
+   "safety": "公式リポジトリのソースからビルドし、手元で作った画像だけを扱う。外部への通信や個人情報はない。",
+   "slug": "jxl-art-tiny-files",
+   "kind": "algorithm",
+   "experiment": "MA ツリーの記述を 5 種類ほど自作し、jxl_from_tree で JPEG XL にして djxl で PNG に展開する。Before は展開した同じ画素を、oxipng で最適化した PNG、可逆 WebP、cjxl の通常の可逆圧縮で保存する。After は木から直接作った JXL ファイルを使う。対照として、規則性のないノイズ画像でも通常の可逆圧縮を行い、効果が規則的な模様に限られることを示す。",
+   "metrics": [
+    "ファイルサイズ（バイト）: 5 種類の画像と 4 形式。出力が毎回同じことを 3 回の実行で確認",
+    "1 画素あたりのビット数（bpp）: 幅 256・1024・4096 の 3 サイズで、画像を大きくしたときの増え方を見る",
+    "展開時間（ミリ秒）: 形式ごとに 30 回の中央値",
+    "展開後の画素の一致: 全形式で画素のハッシュを比較し、不一致の件数を数える"
+   ],
+   "fetch": [
+    "https://github.com/libjxl/libjxl （安定版のタグに固定し、サブモジュールを含めて開発者用ツールを有効にしてビルド）",
+    "Debian のパッケージ: cmake, ninja-build, clang, webp, libpng-dev",
+    "oxipng（crates.io、版を固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "2263441b4115",
+   "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+   "title": "Stop the STOP CSAM Act",
+   "verdict": "skip",
+   "reason": "法案に反対する意見記事で、動かすものがない。",
+   "safety": "政策の議論であり、扱いに注意が要る題材でもあるため、実験の対象にしない。"
+  },
+  {
+   "id": "877e4742b16f",
+   "url": "https://www.htmhell.dev/adventcalendar/2026/11/",
+   "title": "Let's Code Like It's 1995",
+   "verdict": "skip",
+   "reason": "手書き HTML への回帰を呼びかけるエッセイで、比較相手のサイトの作り方次第で数字がどうにでも変わる。",
+   "safety": "静的な HTML の話で、安全上の問題はない。"
+  },
+  {
+   "id": "05d6d8b9000e",
+   "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+   "title": "A Language for Nobody",
+   "verdict": "skip",
+   "reason": "エージェント向け言語の行方を論じる意見記事で、筆者自身の技法や実装を示していない。",
+   "safety": "実行対象がない。言及される派生コンパイラは保守状況が分からず、動かさない。"
+  },
+  {
+   "id": "fa6ab7218d18",
+   "url": "https://osaidefense.org/campaigns/stop-the-trace-act/",
+   "title": "Tell Congress: No ID Checks for Open Models",
+   "verdict": "skip",
+   "reason": "法案への反対を呼びかけるキャンペーンページで、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "d0891bed4546",
+   "url": "https://dn42.burble.com/additional/horb/",
+   "title": "horb of the mivvel",
+   "verdict": "skip",
+   "reason": "スパムボットへの対応を記した体験記で、効果の確認には実際の LLM ボットが要る。",
+   "safety": "防御側の話だが、再現には登録を突破しようとするボットを動かす必要がある。安全側に倒して対象外とする。"
+  },
+  {
+   "id": "64152898effd",
+   "url": "https://jyn.dev/rust-needs-to-decentralize/",
+   "title": "Rust Needs to Decentralize",
+   "verdict": "skip",
+   "reason": "Rust プロジェクトの運営についての意見と提案で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "826863dd77d8",
+   "url": "https://ethanmarcotte.com/wrote/no-home/",
+   "title": "No home",
+   "verdict": "skip",
+   "reason": "プライバシーと製品設計についてのエッセイで、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "2e6bf66bfd80",
+   "url": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
+   "title": "I cut GTA Online loading times by 70% (2021)",
+   "verdict": "run",
+   "reason": "遅さの原因 2 つは、どちらも小さな C のコードで再現できる。約 10 MB の JSON と 6 万 3 千件という規模も分かっており、片方だけ直した場合の効果まで測れる。",
+   "safety": "ゲーム本体には触れず、コードの差し込みや逆アセンブルも行わない。自作の C プログラムと合成した JSON だけで完結するので問題ない。",
+   "slug": "gta-json-quadratic",
+   "kind": "algorithm",
+   "experiment": "約 10 MB、6 万 3 千件の商品一覧を模した JSON を合成する。Before は sscanf で 1 トークンずつ読み、登録のたびに配列を先頭から比べて重複を調べる C プログラムとする。After は文字列の長さを使い回し、重複チェックをハッシュ表に替える。片方だけ直した版も作り、4 通りを同じ入力で動かす。",
+   "metrics": [
+    "読み込み全体の時間（秒）: 4 通りをそれぞれ 10 回実行した中央値",
+    "件数を 1 万・2 万・4 万・6 万 3 千と変えたときの時間の伸び: 各 5 回測り、両対数グラフの傾きを求める",
+    "重複チェックでの比較回数（回）: プログラム内のカウンターで 1 回計測（毎回同じ値になる）",
+    "長さの数え直しで走査したバイト数の見積もり（GB）: 呼び出しごとの残り文字数を合計して 1 回計測"
+   ],
+   "fetch": [
+    "gcc の公式 Docker イメージ（glibc を使う版に固定）",
+    "Debian のパッケージ: python3（JSON の合成用）, hyperfine"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "a96f6d1f75f0",
+   "url": "https://rfd.shared.oxide.computer/rfd/0801",
+   "title": "Technical Review at Oxide",
+   "verdict": "skip",
+   "reason": "技術レビューの方針をまとめた社内文書で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "c30277b2bb4d",
+   "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+   "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+   "verdict": "skip",
+   "reason": "スパイウェアの供給元についての調査報道で、動かすものがない。",
+   "safety": "監視用マルウェアと攻撃コードに関わる題材なので、実験の対象にしない。"
+  },
+  {
+   "id": "0345c864d45b",
+   "url": "https://github.com/ds-kimi/keytremor",
+   "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+   "verdict": "skip",
+   "reason": "Apple Silicon の MacBook の内蔵センサーが必要で、サンドボックスでは動かない。",
+   "safety": "打鍵の盗み見に使える技術であり、監視に当たるため対象外とする。"
+  },
+  {
+   "id": "df1e21b23443",
+   "url": "https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0",
+   "title": "GPUI Kit 1.0",
+   "verdict": "skip",
+   "reason": "GPU で描画するデスクトップ UI ツールキットの版の告知で、画面のない CPU のみの環境では正しく測れない。",
+   "safety": "公開された Rust のライブラリで、安全上の懸念は見当たらない。"
+  },
+  {
+   "id": "5a8c15e255c6",
+   "url": "https://projectbullrun.org/statements/20261214-cuberoot.html",
+   "title": "Cube-root attacks",
+   "verdict": "skip",
+   "reason": "噂に対する暗号研究者の声明で、扱う攻撃は 2 の 86 乗規模の計算を要し、動かせない。",
+   "safety": "暗号の鍵を破る手法に関する議論なので、実験の対象にしない。"
+  },
+  {
+   "id": "33c5861ac6c2",
+   "url": "https://ainowinstitute.org/publications/research/same-gig-different-pay",
+   "title": "Algorithmic wage experiments destabilize nursing",
+   "verdict": "skip",
+   "reason": "ギグ看護の賃金についての調査報告で、動かすものがない。",
+   "safety": "再現には第三者のプラットフォームからのデータ収集が要るため対象外とする。"
+  },
+  {
+   "id": "4145b1626403",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+   "title": "DeepSeek v4.1 Flash 1214 after an hour of use",
+   "verdict": "skip",
+   "reason": "AI モデルの公開情報と使用感で、API キーか巨大な重みと GPU が必要になる。",
+   "safety": "外部の有料 API に依存するため対象外とする。"
+  },
+  {
+   "id": "78d35d90564b",
+   "url": "https://peachsim.com/why",
+   "title": "Simulating iOS and Android",
+   "verdict": "skip",
+   "reason": "iOS アプリのシミュレーターで、主張の確認には Mac と Apple の本物のシミュレーターとの比較が要る。",
+   "safety": "手元のアプリを動かす道具で危険性は低い。比較に必要な環境がサンドボックスに入らない。"
+  },
+  {
+   "id": "0827a22eaf9e",
+   "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/",
+   "title": "Unauthorized access to the information system of France's Ministry of Finance",
+   "verdict": "skip",
+   "reason": "政府機関への不正アクセスに関する公式発表で、動かすものがない。",
+   "safety": "実在の組織への侵入に関する内容で、製品名も不明なため検証しない。"
+  },
+  {
+   "id": "0d58ecbacf07",
+   "url": "https://aspiz.uk/goboscript/docs/getting-started/basic-examples.html",
+   "title": "goboscript is a text-based programming language that compiles to Scratch",
+   "verdict": "skip",
+   "reason": "CLI は動かせるが、記事は文法の例を並べた入門ページである。数字で確かめる主張がない。",
+   "safety": "手元でコードを変換するだけの言語処理系で、安全上の問題はない。"
+  },
+  {
+   "id": "93f228a13a2e",
+   "url": "https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/",
+   "title": "NIH director says \"Havana syndrome\" research was manipulated, unethical",
+   "verdict": "skip",
+   "reason": "医学研究をめぐるニュースで、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "049430bca2c5",
+   "url": "https://antcolonysimulation.com/",
+   "title": "Ant Colony Simulation",
+   "verdict": "skip",
+   "reason": "ブラウザで眺める個人制作のシミュレーションで、規則の詳細やソースが示されていない。比べる従来手法もない。",
+   "safety": "閲覧用のサイトで危険は見当たらない。外部サイトに依存するため、ネットワークなしでは動かせない。"
+  },
+  {
+   "id": "ecf709ace9c5",
+   "url": "https://www.windowslatest.com/2026/12/14/microsoft-says-windows-runs-on-winui-and-shows-off-apples-native-apps-but-its-own-outlook-teams-and-weather-apps-are-still-web-based/",
+   "title": "Microsoft says \"Windows runs on WinUI\" and shows off Apple's apps",
+   "verdict": "skip",
+   "reason": "Microsoft の自社アプリの作り方を批判する記事で、確認には Windows と製品が要る。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "4344ac6ae8be",
+   "url": "https://x2c-lang.dev/",
+   "title": "If Lisp and C made a super-baby",
+   "verdict": "skip",
+   "reason": "実験段階の言語の紹介で、主な売りは書き方の自由度である。性能などの数値の主張がなく、確かめる指標を立てにくい。",
+   "safety": "手元でコンパイルする言語で攻撃性はない。仕様が変わりやすく、結果の再現性にも不安がある。"
+  },
+  {
+   "id": "1cf0403c0d3d",
+   "url": "https://movq.de/blog/postings/2026-12-12/0/POSTING-en.html",
+   "title": "Advent of NT 4",
+   "verdict": "skip",
+   "reason": "古い PC と Windows NT 4 でパズルを解いた体験記で、実機と古い OS が必要になる。",
+   "safety": "趣味の体験談で危険はない。古い OS の入手と権利の面からも扱わない。"
+  },
+  {
+   "id": "283edaf2a96a",
+   "url": "https://sarah.dev/blog/recalculating-how-we-use-webassembly/",
+   "title": "Recalculating How We Use WebAssembly",
+   "verdict": "skip",
+   "reason": "WebAssembly の使いどころを見直す論考で、起動時間などの数字は他社の報告の引用である。記事独自の技法や実装がない。",
+   "safety": "隔離の限界も説明する内容で、安全上の問題はない。"
+  },
+  {
+   "id": "6447cad1a530",
+   "url": "https://slissner.com/posts/has-the-tech-industry-just-gone-mad/",
+   "title": "Has the tech industry just gone mad?",
+   "verdict": "skip",
+   "reason": "LLM の使い方についての業界批判で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "5f2f80e498a2",
+   "url": "https://dram.page/p/allkeysgenerator-weak/",
+   "title": "The case of the linear key: allkeysgenerator",
+   "verdict": "skip",
+   "reason": "弱い鍵の生成式を突き止めた調査記事で、再現すると予測可能な鍵を一覧にする道具を作ることになる。",
+   "safety": "同じ鍵が今も JWT の秘密鍵などに使われている可能性があり、生成器の公開は悪用につながりうる。対象外とする。"
+  },
+  {
+   "id": "ccc05e8c9ac9",
+   "url": "https://puzpuzpuz.dev/is-xsync-map-still-worth-it-after-go-s-sync-map-rewrite",
+   "title": "Is xsync.Map Still Worth It After Go's sync.Map Rewrite?",
+   "verdict": "run",
+   "reason": "標準ライブラリと公開ライブラリの比較で、CPU だけで動く。作者自身の計測なので、別の機械で独自に確かめる価値がある。",
+   "safety": "手元のベンチマークだけで完結し、外部には接続しない。ソースが公開された Go モジュールを版を固定して使うので問題ない。",
+   "slug": "go-xsync-vs-syncmap",
+   "kind": "library",
+   "experiment": "Before は標準の sync.Map と、RWMutex で守った通常のマップを使う。After は xsync.Map を使い、同じキーと同じ操作列を与える。キーは文字列と整数、件数は 16・1,000・10 万、読み取りの割合は 100%・99%・75% とし、割り当てられたコア数まで並列度を変える。小さなマップでは sync.Map のほうが省メモリだという作者の注記も確かめる。",
+   "metrics": [
+    "1 操作あたりの時間（ns/op）: 各条件を go test -bench で 10 回繰り返し、benchstat で中央値と有意差を求める",
+    "並列度を 1 から最大コア数まで上げたときの処理量の伸び（倍）: 各 10 回",
+    "マップのメモリ使用量（バイト/件）: 空・16 件・1,000 件・10 万件で、GC 後のヒープの差を各 10 回計測",
+    "1 操作あたりのメモリ割り当て回数（allocs/op）: 書き込みを含む条件で各 10 回"
+   ],
+   "fetch": [
+    "Go 1.27.5 の公式 Docker イメージ",
+    "github.com/puzpuzpuz/xsync の最新安定版（版を固定）",
+    "golang.org/x/perf/cmd/benchstat"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "da051b1c7f41",
+   "url": "https://www.haiku-os.org/blog/waddlesplash/2026-12-14-haiku_activity_contract_report_november_2026/",
+   "title": "Haiku Activity & Contract Report, November 2026",
+   "verdict": "skip",
+   "reason": "Haiku OS の月次の開発報告で、個別に比べられる技法を示していない。OS の起動も必要になる。",
+   "safety": "開発の進捗報告で、安全上の問題はない。"
+  },
+  {
+   "id": "748d3772eae1",
+   "url": "https://deepcybo-physai.github.io/360-JEPA/",
+   "title": "360-JEPA: Latent Prediction Is All You Need (2026)",
+   "verdict": "skip",
+   "reason": "画像認識モデルの論文紹介ページで、手法や数値の詳細が取得できていない。再現には GPU と大きなデータが要る。",
+   "safety": "研究の紹介で、安全上の問題は見当たらない。"
+  },
+  {
+   "id": "04cb492557cd",
+   "url": "https://surfingcomplexity.blog/2026/12/13/buildkite-incident-nov-11-2026/",
+   "title": "Analyzing the Buildkite incident on Nov 11, 2026",
+   "verdict": "skip",
+   "reason": "他社の障害報告を読み解いた記事で、判定条件の「障害報告」に当たる。プランナーの選択は統計の偏りやデータ量に左右され、同じ状況を忠実に再現できる保証もない。",
+   "safety": "手元の PostgreSQL で試すなら危険はない。実在のサービスには触れない。"
+  },
+  {
+   "id": "5f9f5f154461",
+   "url": "https://blog.scottlowe.org/2021/08/04/starting-wireguard-interfaces-automatically-launchd-macos/",
+   "title": "Starting WireGuard Interfaces Automatically with Launchd on macOS",
+   "verdict": "skip",
+   "reason": "macOS の launchd の設定手順で、Linux コンテナでは動かない。数字で比べる主張もない。",
+   "safety": "管理者権限でネットワーク設定を変える手順だが、攻撃性はない。動作環境が合わないため対象外とする。"
+  },
+  {
+   "id": "35374b72649f",
+   "url": "https://gendx.dev/blog/2026/12/14/ascii-validation.html",
+   "title": "UTF-8 vs. ASCII validation in Rust",
+   "verdict": "run",
+   "reason": "短い Rust の関数を CPU だけで計測でき、書き方ごとの速度が記事に数字で示されている。別の CPU でも同じ傾向が出るかを確かめる価値がある。",
+   "safety": "自作の関数に合成データを与えるだけで、外部通信も個人情報もない。安全上の問題はない。",
+   "slug": "rust-ascii-validation",
+   "kind": "algorithm",
+   "experiment": "Before は標準の str::from_utf8() と、1 バイトずつ調べて途中で抜ける素朴な ASCII 判定を使う。After は全バイトを OR でまとめ、最後に 1 回だけ判定する分岐なし版を使い、既定の設定と AVX2 を有効にした設定の両方でビルドする。入力は 16 バイトから 16 MiB までの ASCII 文字列とし、先頭付近に非 ASCII 文字がある入力も加えて、途中で抜けない書き方が不利になる条件も測る。",
+   "metrics": [
+    "検証の処理量（GiB/s）: 入力サイズごとに criterion で 100 サンプル",
+    "短い入力（16〜64 バイト）での 1 回あたりの時間（ns）: 100 サンプルの中央値",
+    "先頭に非 ASCII 文字がある入力での所要時間の比（分岐なし版÷途中で抜ける版）: 100 サンプル",
+    "判定結果の不一致件数: ランダムな入力 100 万件で、標準ライブラリの is_ascii() と比較"
+   ],
+   "fetch": [
+    "Rust の公式 Docker イメージ（安定版、版を固定）",
+    "criterion（crates.io、版を固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "6502a75e00fa",
+   "url": "https://datafusion.apache.org/blog/2026/12/11/topk-per-partition/",
+   "title": "Optimizing Top-K Per Group Queries in Apache DataFusion",
+   "verdict": "run",
+   "reason": "公開されたクエリエンジンの新機能で、同じ版のまま設定の有無で比べられる。記事はグループ数が増えると効果が縮むとしており、その境目も測れる。",
+   "safety": "Apache の公式プロジェクトをソースからビルドし、合成した Parquet ファイルだけを読む。外部通信や個人情報はなく、問題ない。",
+   "slug": "datafusion-topk-per-group",
+   "kind": "library",
+   "experiment": "1,000 万行の Parquet ファイルを、グループ数を 1,000・1 万・10 万・100 万と変えて合成する。Before は DataFusion 57 で新しい最適化を設定で無効にし、全行をソートする従来の計画で動かす。After は既定の設定のまま、ROW_NUMBER() で各グループの上位 2 件を取る同じ SQL を動かす。EXPLAIN で PartitionedTopKExec の有無を確かめてから測り、メモリが足りなければ両者とも行数を同じだけ減らす。",
+   "metrics": [
+    "クエリの実行時間（秒）: グループ数ごとに 10 回の中央値",
+    "最大メモリ使用量（MB）: プロセスの最大 RSS を各条件 5 回計測",
+    "K を 1・2・10・100 と変えたときの速度比（倍）: 各 10 回",
+    "結果の一致: 並べ替えた出力を両者で比べ、不一致の行数を数える"
+   ],
+   "fetch": [
+    "datafusion-cli 57 系（crates.io または https://github.com/apache/datafusion のタグに固定。メモリを抑えるため並列数を絞ってビルド）",
+    "Rust の公式 Docker イメージ（datafusion-cli が求める版）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "d0fc6d7d9792",
+   "url": "https://jnkr.tech/blog/unboxed-multiple-returns",
+   "title": "Multiple Return Values, Without Boxing",
+   "verdict": "run",
+   "reason": "短い TypeScript のコードだけで再現でき、記事は約 1.29 倍という差を示している。GC の回数まで測れば、差の理由も確かめられる。",
+   "safety": "自作の関数を Node.js で動かすだけで、外部通信や個人情報はない。安全上の問題はない。",
+   "slug": "ts-unboxed-multi-return",
+   "kind": "algorithm",
+   "experiment": "種から配列を作る unfold を 2 通り書く。Before は毎ステップ「次の種」と「結果」を入れたオブジェクトを返す実装、After は使い回す step と end の関数を渡して呼ばせる実装とする。どちらにも同じ種と同じ計算を与え、要素数を 1,000・10 万・1,000 万と変えて別々のプロセスで動かす。補助として、配列のタプルで返す版も比べる。",
+   "metrics": [
+    "実行時間（ミリ秒）: 要素数ごとに、ウォームアップ後の 50 回の中央値と四分位範囲",
+    "GC の回数と合計停止時間（回、ミリ秒）: Node.js の perf_hooks で 10 プロセス分を計測",
+    "1 ステップあたりのメモリ割り当て量（バイト）: 若い世代の GC ログから見積もり、10 プロセスの中央値を取る",
+    "出力の一致: 全条件で配列の内容を比べ、不一致の件数を数える"
+   ],
+   "fetch": [
+    "Node.js の公式 Docker イメージ（LTS、版を固定）",
+    "typescript（npm、版を固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "6c21d3de27be",
+   "url": "https://fzakaria.com/2026/12/12/poor-mans-dynamic-derivations",
+   "title": "Poor man’s dynamic derivations",
+   "verdict": "skip",
+   "reason": "KVM と Nix の unsafe な設定が必要で、通常の Docker コンテナでは動かない。バイナリキャッシュからの取得も評価の途中で発生する。",
+   "safety": "評価中に任意のプログラムを実行する設定を有効にする手法で、隔離を弱めるため対象外とする。"
+  },
+  {
+   "id": "1094700df032",
+   "url": "https://www.bbc.com/news/articles/ckvg2zlezq97o",
+   "title": "A man who tastes 50 types of cheese a day",
+   "verdict": "skip",
+   "reason": "チーズの商品開発者を紹介する人物記事で、動かすものがない。",
+   "safety": "実行対象がなく、安全上の問題はない。"
+  },
+  {
+   "id": "930042bfe300",
+   "url": "https://hexagonmath.org/2612.01919v1",
+   "title": "Vaught's Conjecture Is False",
+   "verdict": "skip",
+   "reason": "数理論理学の証明を主張する文書で、数字で比べる対象がない。形式化がどこまでを検証したものかも分からない。",
+   "safety": "数学の文書で、安全上の問題はない。"
+  },
+  {
+   "id": "8790089413e5",
+   "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
+   "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+   "verdict": "run",
+   "reason": "影響する版と修正版が公開されており、同じ入力で両者の署名を比べられる。他の実装との検証の成否と、ナンスの重複の有無を件数で示せる。",
+   "safety": "使い捨てのテスト鍵だけを使い、手元で完結させる。確認は署名の r の重複と相互検証までとし、秘密鍵を復元する計算やコードは実行も掲載もしないので、公開済みの勧告を超える悪用情報にはならない。",
+   "slug": "ecdsa-p521-prehash-fix",
+   "kind": "library",
+   "experiment": "Before は ecdsa 0.17.0、After は修正版の 0.17.1 を使い、同じ P-521 のテスト鍵で同じプリハッシュに決定的な署名をする。入力は、影響を受けるとされる 66 バイト以上の値と、影響を受けないとされる 64 バイトの SHA-512 ハッシュの 2 種類とする。できた署名を Go の標準ライブラリ crypto/ecdsa で検証し、規格に沿う別の実装と合うかを調べる。",
+   "metrics": [
+    "Go の実装での検証成功率（%）: 長さ 64・66・72・128 バイトの入力、各 1,000 件",
+    "異なる入力の組で署名の r が一致し、s が異なる件数: 勧告の条件に当たる 1,000 組と、無作為な 1,000 組",
+    "64 バイトの入力で 0.17.0 と 0.17.1 の署名が一致する割合（%）: 1,000 件",
+    "署名 1 回あたりの時間（マイクロ秒）: 各版 100 サンプルの中央値で、修正による速度の変化を見る"
+   ],
+   "fetch": [
+    "ecdsa 0.17.0 と 0.17.1（crates.io、別々のプロジェクトで版を固定）",
+    "p521（crates.io、ecdsa 0.17 系に対応する版）",
+    "Rust と Go の公式 Docker イメージ（版を固定）"
+   ],
+   "effort": "medium"
+  }
+ ]
+}
