@@ -1,0 +1,87 @@
+# Same shop code (one item, two buyers) for both sides, same 2-CPU container.
+# before: the usual concurrent test, go test -race, repeated many times.
+# after: detest v0.14.0 explores the interleavings (mutex version and SQL version)
+# and replays the schedule it prints. `uv run digest term detest-go-race-exploration`.
+title = "在庫 1 個を 2 人が同時に予約する: ふつうの並行テストと detest"
+
+[fetch]  # the only phase with network: pinned Go modules (go.sum) into .cache/term/
+cmd = ["cd shop && go mod download && go mod verify"]
+
+[[side]]
+name = "before"
+title = "ふつうの並行テスト: ゴルーチン 2 つ + go test -race を何度も回す"
+dir = "shop"
+show = ["shop/stock.go#L36-L50", "shop/plain_test.go#L44-L74"]
+artifacts = ["shop/results/before/*"]
+
+  [[side.step]]
+  title = "Go と detest の版を確かめる"
+  cmd = "go version && go list -m github.com/k1LoW/detest"
+  expect = "v0.14.0"
+
+  [[side.step]]
+  title = "1 人ずつなら正しく動くか確かめる（健全性チェック）"
+  cmd = "go test -run TestSequential -v . 2>&1 | grep -E 'sequential|PASS|FAIL|ok'"
+  expect = "--- PASS"
+
+  [[side.step]]
+  title = "-race 付きでテストをコンパイルする"
+  cmd = "go test -c -race -o ../bin/plain.test . && ls -l ../bin/"
+
+  [[side.step]]
+  title = "バグのある版を 1,000 回同時に予約させる（-race 付き）"
+  cmd = "IMPL=racy TRIALS=1000 ../bin/plain.test -test.run 'TestPlainStress$' -test.v 2>&1 | grep -E 'RESULT|DATA RACE|PASS|FAIL'"
+  expect = "RESULT"
+
+  [[side.step]]
+  title = "10 回ずつ起動して数える（バグ版と修正版、1,000 回と 10 万回）"
+  cmd = "python3 ../measure.py before"
+  expect = "wrote results/before/before.json"
+
+[[side]]
+name = "after"
+title = "detest v0.14.0: 実行順を順番に試し、見つけた順を再生する"
+dir = "shop"
+show = ["shop/detest_test.go#L16-L43", "shop/sqlstock.go#L8-L18"]
+artifacts = ["shop/results/after/*"]
+
+  [[side.step]]
+  title = "Go と detest の版を確かめる"
+  cmd = "go version && go list -m github.com/k1LoW/detest"
+  expect = "v0.14.0"
+
+  [[side.step]]
+  title = "1 人ずつなら正しく動くか確かめる（健全性チェック）"
+  cmd = "go test -run TestSequential -v . 2>&1 | grep -E 'sequential|PASS|FAIL|ok'"
+  expect = "--- PASS"
+
+  [[side.step]]
+  title = "detest のテストをコンパイルする（mutex 版と SQL 版）"
+  cmd = "go test -c -tags detest -o ../bin/mutex.test . && go test -c -tags detestsql -o ../bin/sql.test . && ls -l ../bin/"
+
+  [[side.step]]
+  title = "バグのある版を detest で探索する（mutex 版）"
+  cmd = "set -o pipefail; IMPL=racy ../bin/mutex.test -test.run 'TestDetestMutex$' 2>&1 | grep -v '^RESULT'"
+  expect = "DETEST_REPLAY="
+  exit = 1
+
+  [[side.step]]
+  title = "印字された DETEST_REPLAY で同じ順をもう一度"
+  cmd = "set -o pipefail; IMPL=racy DETEST_REPLAY=0,1,0 ../bin/mutex.test -test.run 'TestDetestMutex$' 2>&1 | grep -E 'replay|violated|run |FAIL'"
+  expect = "2 reservations of 1 item"
+  exit = 1
+
+  [[side.step]]
+  title = "SQL 版（メモリ上の PostgreSQL）: バグ版と FOR UPDATE 版"
+  cmd = "IMPL=racy ../bin/sql.test -test.run 'TestDetestSQL$' 2>&1 | grep -E 'violated|DETEST_REPLAY'; IMPL=forupdate ../bin/sql.test -test.run 'TestDetestSQL$' -test.v 2>&1 | grep -E 'explored|PASS|FAIL'"
+  expect = "complete=true"
+
+  [[side.step]]
+  title = "20 回ずつ起動し、再生を 100 回ずつ数える"
+  cmd = "python3 ../measure.py after"
+  expect = "wrote results/after/after.json"
+
+  [[side.step]]
+  title = "Before と並べてまとめる"
+  cmd = "python3 ../compare.py /work/out/shop/results/before/before.json results/after/after.json"
+  expect = "summary"

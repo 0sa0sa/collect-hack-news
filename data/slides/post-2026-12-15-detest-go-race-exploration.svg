@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">たまに落ちる並行バグを毎回捕まえる</text>
+<text x="48" y="150" font-size="30" fill="#2f6b12" font-weight="700">Goのdetestは実行順を順に試し、20回中20回バグを発見</text>
+
+<rect x="48" y="184" width="200" height="80" rx="10" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="148" y="234" font-size="28" fill="#17211b" text-anchor="middle">在庫は1個</text>
+<line x1="262" y1="224" x2="332" y2="224" stroke="#5d6962" stroke-width="4"/>
+<path d="M330 212 L350 224 L330 236 Z" fill="#5d6962"/>
+<rect x="364" y="184" width="380" height="80" rx="10" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="554" y="234" font-size="28" fill="#17211b" text-anchor="middle">2人が同時に「残り1」</text>
+<line x1="758" y1="224" x2="820" y2="224" stroke="#5d6962" stroke-width="4"/>
+<path d="M818 212 L838 224 L818 236 Z" fill="#5d6962"/>
+<rect x="852" y="184" width="380" height="80" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1042" y="234" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">2人とも予約できるバグ</text>
+
+<rect x="48" y="292" width="580" height="248" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="338" y="342" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">ふつうの並行テスト</text>
+<text x="338" y="440" font-size="64" font-weight="700" fill="#c4501a" text-anchor="middle">0.0224%</text>
+<text x="338" y="508" font-size="26" fill="#17211b" text-anchor="middle">100万回試して、失敗は224回だけ</text>
+
+<rect x="652" y="292" width="580" height="248" rx="12" fill="#e3eeda"/>
+<text x="942" y="342" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">detest：実行順を1つずつ試す</text>
+<text x="942" y="452" font-size="104" font-weight="700" fill="#2f6b12" text-anchor="middle">20/20回</text>
+<text x="942" y="508" font-size="26" fill="#17211b" text-anchor="middle">起動するたびに、必ず見つけた</text>
+
+<rect x="48" y="576" width="6" height="84" fill="#2f6b12"/>
+<text x="70" y="608" font-size="26" fill="#17211b">-race（Goの検出器）は</text>
+<text x="70" y="648" font-size="26" fill="#17211b">1度も報告せず</text>
+<rect x="448" y="576" width="6" height="84" fill="#2f6b12"/>
+<text x="470" y="608" font-size="26" fill="#17211b">同じ失敗を100回中</text>
+<text x="470" y="648" font-size="26" fill="#17211b">100回再現できた</text>
+<rect x="848" y="576" width="6" height="84" fill="#2f6b12"/>
+<text x="870" y="608" font-size="26" fill="#17211b">直した版は探索し終え</text>
+<text x="870" y="648" font-size="26" fill="#17211b">違反0件だった</text>
+</svg>

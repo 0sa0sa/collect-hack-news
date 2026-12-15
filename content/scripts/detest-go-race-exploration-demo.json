@@ -1,0 +1,206 @@
+{
+  "title": "在庫1個の二重予約を探す: 普通の並行テストとdetest",
+  "scenes": [
+    {
+      "id": "before-intro",
+      "kind": "demo",
+      "heading": "題材と版の確認",
+      "lines": [
+        "在庫1個を2人が同時に予約するバグを探すのだ。",
+        "まず普通のテスト。Goとdetestの版を確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sequential",
+      "kind": "demo",
+      "heading": "1人ずつなら正しい",
+      "lines": [
+        "1人ずつ予約して、土台が正しいか確かめるのだ。",
+        "sequential okの行で、2回目は在庫切れなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-compile",
+      "kind": "demo",
+      "heading": "レース検出付きで準備",
+      "lines": [
+        "実行の前に、テストを機械語に変換するのだ。",
+        "-raceは、ロックなしの同時アクセスを探す印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-stress",
+      "kind": "demo",
+      "heading": "1,000回試しても合格",
+      "lines": [
+        "バグ版を、2人同時に1,000回予約させるのだ。",
+        "oversoldが0、つまり二重予約は出ずに合格なのだ。",
+        "全部ロックの中なので、レース検出も黙ったままなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-count",
+      "kind": "demo",
+      "heading": "何度も起動して数える",
+      "lines": [
+        "たまたまかもしれないので、10回ずつ起動して数えるのだ。",
+        "1,000回ずつだと、気づけたのは10起動中2起動なのだ。",
+        "合計100万回でも、二重予約は224回だけなのだ。",
+        "lockedの行は直した版で、どちらも0回なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-intro",
+      "kind": "demo",
+      "heading": "ここからdetest",
+      "lines": [
+        "次はdetest。実行順を1つずつ試す道具なのだ。",
+        "Goもdetestも、さっきと同じ版なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sequential",
+      "kind": "demo",
+      "heading": "同じコードか確かめる",
+      "lines": [
+        "こちらでも、1人ずつの予約を先に確かめるのだ。",
+        "予約のコードは同じで、結果も同じく合格なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compile",
+      "kind": "demo",
+      "heading": "テストを2つに分ける",
+      "lines": [
+        "ロックを使う版とSQL版を、別々にコンパイルするのだ。",
+        "SQL版は準備に時間がかかるので、分けておくのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-explore",
+      "kind": "demo",
+      "heading": "2つ目の順で発見",
+      "lines": [
+        "run 2の行を見るのだ。2つ目の実行順で見つけたのだ。",
+        "40行目で、2人とも残り1を読んでいるのだ。",
+        "そのあと46行目で2人とも書き、二重予約になるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-replay",
+      "kind": "demo",
+      "heading": "同じ失敗を再生する",
+      "lines": [
+        "印字された0,1,0を渡して、同じ順で動かすのだ。",
+        "今度はrun 1。探索なしで同じ違反が出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sql",
+      "kind": "demo",
+      "heading": "SQL版でも試す",
+      "lines": [
+        "次はSQL版。メモリ上で再現したデータベースなのだ。",
+        "バグ版は、3つ目の実行順で違反が見つかったのだ。",
+        "行ロックで直した版は、24通りを調べ終えて合格なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-count",
+      "kind": "demo",
+      "heading": "毎回見つかるか数える",
+      "lines": [
+        "20回ずつ起動すると、バグ版は20回とも見つかったのだ。",
+        "下のreplayの行は、100回中100回の再現なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "並べて比べる",
+      "lines": [
+        "最後に結果を並べるのだ。detectedの列を見るのだ。",
+        "普通のテストはたまに、detestは毎回見つけたのだ。",
+        "ただし小さな例で、本物のデータベースでは未確認なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

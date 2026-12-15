@@ -1,0 +1,239 @@
+{
+ "title": "在庫1個の二重予約を detest で探す",
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "title",
+   "heading": "在庫1個の二重予約を探す",
+   "lines": [
+    "在庫1個を、2人が同時に予約したらどうなるのだ？",
+    "同じバグを、ふつうの並行テストとdetestで探したのだ",
+    "見つけやすさと、失敗を再現できるかを比べるのだ"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "go-and-goroutine",
+   "kind": "diagram",
+   "heading": "Goとゴルーチン",
+   "lines": [
+    "Goは、実行前に機械語へ変換する言語なのだ",
+    "ゴルーチンは、同時に動かせる軽いスレッドなのだ",
+    "2つ動かすと、どちらが先に進むかは決まっていないのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='m1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>Go は変換してから動かす</text><g fill='#f8fafc' stroke='#64748b' stroke-width='3'><rect x='80' y='150' width='300' height='130' rx='12'/><rect x='490' y='150' width='300' height='130' rx='12' stroke='#2563eb'/><rect x='900' y='150' width='300' height='130' rx='12'/></g><g stroke='#64748b' stroke-width='4'><line x1='392' y1='215' x2='478' y2='215' marker-end='url(#m1)'/><line x1='802' y1='215' x2='888' y2='215' marker-end='url(#m1)'/></g><g text-anchor='middle'><text x='230' y='225'>ソースコード</text><text x='640' y='205' font-weight='bold' fill='#2563eb'>go test -c</text><text x='640' y='250'>機械語に変換</text><text x='1050' y='205' font-weight='bold'>バイナリ</text><text x='1050' y='250'>何度も起動する</text></g><text x='80' y='390' font-size='32' font-weight='bold'>ゴルーチン = 軽いスレッド</text><text x='80' y='470'>ゴルーチン A</text><text x='80' y='560'>ゴルーチン B</text><g stroke-width='6'><line x1='300' y1='460' x2='1180' y2='460' stroke='#cbd5e1'/><line x1='300' y1='550' x2='1180' y2='550' stroke='#cbd5e1'/></g><g fill='#2563eb'><rect x='340' y='440' width='180' height='40' rx='8'/><rect x='780' y='440' width='220' height='40' rx='8'/></g><g fill='#0f172a'><rect x='440' y='530' width='240' height='40' rx='8'/><rect x='900' y='530' width='180' height='40' rx='8'/></g><text x='640' y='655' text-anchor='middle' fill='#64748b'>どちらが先に進むかは決まっていない</text></g></svg>",
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "gap-between-locks",
+   "kind": "diagram",
+   "heading": "ロックのすき間",
+   "lines": [
+    "ロックは、1人ずつしか入れない部屋のようなものなのだ",
+    "でも「読む」と「書く」を別の部屋に分けると危ないのだ",
+    "その間に、相手も残り1を読めてしまうのだ",
+    "2人とも予約成功。これが競合状態というバグなのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><defs><marker id='m2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>読むと書くの間に割り込まれる</text><rect x='430' y='150' width='250' height='340' fill='#fef2f2' stroke='#dc2626' stroke-width='3' stroke-dasharray='10 8'/><text x='555' y='190' text-anchor='middle' fill='#dc2626' font-weight='bold'>すき間</text><text x='80' y='270' font-weight='bold'>1人目</text><text x='80' y='430' font-weight='bold'>2人目</text><g fill='#ffffff' stroke='#2563eb' stroke-width='3'><rect x='210' y='215' width='210' height='90' rx='10'/><rect x='690' y='215' width='210' height='90' rx='10'/></g><g fill='#ffffff' stroke='#0f172a' stroke-width='3'><rect x='450' y='375' width='210' height='90' rx='10'/><rect x='930' y='375' width='210' height='90' rx='10'/></g><g text-anchor='middle'><text x='315' y='270'>読む: 残り1</text><text x='795' y='270'>書く: 残り0</text><text x='555' y='430'>読む: 残り1</text><text x='1035' y='430'>書く: 残り0</text></g><line x1='210' y1='540' x2='1180' y2='540' stroke='#64748b' stroke-width='4' marker-end='url(#m2)'/><text x='80' y='550' fill='#64748b'>時間</text><text x='640' y='640' text-anchor='middle' font-size='34' font-weight='bold' fill='#dc2626'>2人とも成功 = 二重予約</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "読む区間と書く区間の間に割り込まれ、2 人とも予約できてしまう",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "try-every-order",
+   "kind": "diagram",
+   "heading": "実行順を全部試す",
+   "lines": [
+    "ふつうのテストは、悪い順番が偶然出るのを待つのだ",
+    "モデル検査は、ありえる順番を1つずつ試すのだ",
+    "順番を自分で決めるから、同じ失敗をもう一度出せるのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>偶然を待つか、順に試すか</text><line x1='600' y1='150' x2='600' y2='640' stroke='#cbd5e1' stroke-width='3'/><text x='320' y='180' text-anchor='middle' font-size='32' font-weight='bold'>ふつうのテスト</text><g fill='#e2e8f0' stroke='#64748b' stroke-width='3'><circle cx='140' cy='290' r='34'/><circle cx='260' cy='290' r='34'/><circle cx='380' cy='290' r='34'/><circle cx='500' cy='290' r='34'/><circle cx='140' cy='410' r='34'/><circle cx='260' cy='410' r='34'/><circle cx='500' cy='410' r='34'/></g><circle cx='380' cy='410' r='34' fill='#dc2626'/><g text-anchor='middle' fill='#64748b' font-size='30'><text x='140' y='301'>?</text><text x='260' y='301'>?</text><text x='380' y='301'>?</text><text x='500' y='301'>?</text><text x='140' y='421'>?</text><text x='260' y='421'>?</text><text x='500' y='421'>?</text></g><text x='320' y='600' text-anchor='middle'>たまたま当たるまで回す</text><text x='920' y='180' text-anchor='middle' font-size='32' font-weight='bold' fill='#2563eb'>モデル検査</text><g stroke='#2563eb' stroke-width='4'><line x1='920' y1='240' x2='800' y2='350'/><line x1='920' y1='240' x2='1040' y2='350'/><line x1='800' y1='350' x2='740' y2='460'/><line x1='800' y1='350' x2='860' y2='460'/><line x1='1040' y1='350' x2='980' y2='460'/><line x1='1040' y1='350' x2='1100' y2='460'/></g><g fill='#ffffff' stroke='#2563eb' stroke-width='4'><circle cx='920' cy='240' r='22'/><circle cx='800' cy='350' r='22'/><circle cx='1040' cy='350' r='22'/><circle cx='740' cy='460' r='22'/><circle cx='980' cy='460' r='22'/><circle cx='1100' cy='460' r='22'/></g><circle cx='860' cy='460' r='24' fill='#dc2626'/><text x='860' y='525' text-anchor='middle' fill='#dc2626' font-weight='bold'>違反</text><text x='920' y='600' text-anchor='middle'>枝を1本ずつたどる</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "偶然を待つテストと、実行順を 1 つずつ試すモデル検査の違い",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "why-tried",
+   "kind": "diagram",
+   "heading": "なぜ試したか",
+   "lines": [
+    "detestは、Goの並行処理のバグを探す道具なのだ",
+    "データベースもメモリ上で再現するから、手元で試せるのだ",
+    "「全部試す」という主張も、回数で確かめられるのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>detest を選んだ 3 つの理由</text><g stroke='#cbd5e1' stroke-width='3'><line x1='200' y1='305' x2='1180' y2='305'/><line x1='200' y1='475' x2='1180' y2='475'/></g><g fill='#2563eb'><circle cx='130' cy='215' r='42'/><circle cx='130' cy='390' r='42'/><circle cx='130' cy='560' r='42'/></g><g fill='#ffffff' font-size='36' font-weight='bold' text-anchor='middle'><text x='130' y='228'>1</text><text x='130' y='403'>2</text><text x='130' y='573'>3</text></g><g font-size='34' font-weight='bold'><text x='210' y='205'>外部のサービスなしで動く</text><text x='210' y='380'>主張を回数で確かめられる</text><text x='210' y='550'>比べる相手が分かりやすい</text></g><g fill='#64748b'><text x='210' y='255'>データベースもメモリ上で再現</text><text x='210' y='430'>「全部試す」「同じ失敗を再現」</text><text x='210' y='600'>ふつうの並行テストと同じコードで比較</text></g></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "detest をハンズオンの題材に選んだ 3 つの理由",
+    "after_heading": "なぜ選んだか"
+   }
+  },
+  {
+   "id": "experiment-setup",
+   "kind": "diagram",
+   "heading": "試した手順",
+   "lines": [
+    "調べるのは、どちらも同じ予約のコードなのだ",
+    "片方は2人を同時に走らせて、何度も数えるのだ",
+    "もう片方は、detestに実行順を探させるのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='m6' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='80' y='90' font-size='40' font-weight='bold' text-anchor='start'>同じコードを 2 つの方法で調べる</text><rect x='430' y='135' width='420' height='90' rx='12' fill='#0f172a'/><text x='640' y='191' fill='#ffffff' font-weight='bold'>在庫 1 個の予約コード</text><g stroke='#64748b' stroke-width='4'><line x1='540' y1='230' x2='380' y2='300' marker-end='url(#m6)'/><line x1='740' y1='230' x2='900' y2='300' marker-end='url(#m6)'/></g><rect x='80' y='310' width='530' height='230' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><rect x='670' y='310' width='530' height='230' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='345' y='365' font-size='32' font-weight='bold'>Before</text><text x='345' y='425'>ゴルーチン 2 つ + -race</text><text x='345' y='475'>1,000 回と 10 万回の試行</text><text x='345' y='520'>それぞれ 10 起動</text><text x='935' y='365' font-size='32' font-weight='bold' fill='#2563eb'>After</text><text x='935' y='425'>detest が実行順を探索</text><text x='935' y='475'>20 起動</text><text x='935' y='520'>見つけた順の再生 100 回</text><rect x='80' y='585' width='1120' height='75' rx='12' fill='#f1f5f9'/><text x='640' y='633'>対照: 直した版でも同じことをする</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "同じ予約コードを、普通の並行テストと detest の両方にかけた",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "demo-before",
+   "kind": "demo",
+   "heading": "ふつうの並行テスト",
+   "lines": [
+    "まず、バグのある版を1,000回試すのだ",
+    "二重予約は0回。テストは合格してしまったのだ",
+    "次は、起動を10回ずつくり返して数えるのだ",
+    "のべ100万回試して、二重予約は224回だけなのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "race-detector-scope",
+   "kind": "diagram",
+   "heading": "レース検出器の対象外",
+   "lines": [
+    "Goのレース検出器は、一度も報告しなかったのだ",
+    "見つけるのは、ロックなしで同じメモリを触るバグなのだ",
+    "今回は全部ロックの中だから、そもそも対象外なのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>-race が緑でもバグは残る</text><text x='80' y='175' fill='#64748b'>2 つの並行バグ</text><text x='1040' y='175' fill='#64748b' text-anchor='middle'>-race の報告</text><rect x='80' y='205' width='760' height='150' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='3'/><rect x='880' y='205' width='320' height='150' rx='12' fill='#2563eb'/><rect x='80' y='395' width='760' height='150' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='4'/><rect x='880' y='395' width='320' height='150' rx='12' fill='#dc2626'/><text x='120' y='270' font-size='32' font-weight='bold'>データ競合</text><text x='120' y='320'>ロックなしで同じメモリを触る</text><text x='120' y='460' font-size='32' font-weight='bold'>確かめてから動く競合</text><text x='120' y='510'>ロックはあるが区間が分かれている</text><g fill='#ffffff' font-size='34' font-weight='bold' text-anchor='middle'><text x='1040' y='292'>見つける</text><text x='1040' y='482'>対象外</text></g><text x='80' y='620' font-size='32' font-weight='bold' fill='#dc2626'>今回のバグは下のほう</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "今回のバグはどのアクセスもロックの中なので、-race の対象外",
+    "after_heading": "コードの Before / After"
+   }
+  },
+  {
+   "id": "swap-the-lock",
+   "kind": "diagram",
+   "heading": "差し替えるのはロック",
+   "lines": [
+    "detestを使うときも、在庫のコードは変えないのだ",
+    "外から渡すロックを、detestのものに替えるだけなのだ",
+    "これで、次に誰を進めるかをdetestが決められるのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='m9' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2563eb'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>変えるのは渡すロックだけ</text><rect x='80' y='180' width='420' height='130' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><rect x='80' y='400' width='420' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='4'/><g text-anchor='middle'><text x='290' y='235' font-size='34' font-weight='bold'>sync.Mutex</text><text x='290' y='282' fill='#64748b'>Before: ふつうのロック</text><text x='290' y='455' font-size='34' font-weight='bold' fill='#2563eb'>s.Mutex</text><text x='290' y='502'>After: detest のロック</text></g><line x1='510' y1='245' x2='785' y2='310' stroke='#94a3b8' stroke-width='4' stroke-dasharray='12 10'/><line x1='510' y1='465' x2='785' y2='400' stroke='#2563eb' stroke-width='5' marker-end='url(#m9)'/><rect x='800' y='200' width='400' height='310' rx='12' fill='#0f172a'/><g text-anchor='middle' fill='#ffffff'><text x='1000' y='335' font-size='36' font-weight='bold'>Stock のコード</text><text x='1000' y='395'>1 行も変えない</text></g><text x='640' y='625' text-anchor='middle'>detest が、次に誰を 1 歩進めるかを決める</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Stock のコードは変えず、外から渡すロックだけを差し替える",
+    "after_heading": "コードの Before / After"
+   }
+  },
+  {
+   "id": "demo-detest-mutex",
+   "kind": "demo",
+   "heading": "detestで探して再生",
+   "lines": [
+    "同じバグを、今度はdetestで探すのだ",
+    "2つ目に試した順番で、もう違反が見つかったのだ",
+    "手順を見ると、2人とも書く前に在庫を読んでいるのだ",
+    "印字された値を渡すと、同じ失敗がまた出るのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-detest-sql",
+   "kind": "demo",
+   "heading": "データベース版",
+   "lines": [
+    "次は、メモリ上のデータベースを使う版なのだ",
+    "こちらは、3つ目の順番で違反が出たのだ",
+    "読む行をロックする版は、24通り試して違反なしなのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-6",
+    "to": "after-7"
+   },
+   "figure": null
+  },
+  {
+   "id": "result-detection",
+   "kind": "diagram",
+   "heading": "見つけた割合と再現率",
+   "lines": [
+    "1,000回の試行では、10起動中2起動しか気づけなかったのだ",
+    "detestは、20起動中20起動で見つけたのだ",
+    "再現も100回中100回。直した版では何も報告しないのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>見つけた回数と再現した回数</text><rect x='80' y='135' width='1120' height='70' fill='#0f172a'/><rect x='840' y='205' width='360' height='405' fill='#eff6ff'/><g fill='#ffffff' font-weight='bold' text-anchor='middle'><text x='640' y='180'>Before</text><text x='1020' y='180'>After</text></g><g stroke='#cbd5e1' stroke-width='3'><line x1='80' y1='365' x2='1200' y2='365'/><line x1='80' y1='490' x2='1200' y2='490'/><line x1='80' y1='610' x2='1200' y2='610'/></g><text x='100' y='295'>バグを見つけた起動</text><text x='100' y='437'>同じ失敗の再現</text><text x='100' y='560'>直した版での報告</text><g text-anchor='middle'><text x='640' y='270'>1,000 回: 2 / 10</text><text x='640' y='325'>10 万回: 10 / 10</text><text x='640' y='440' font-size='36' font-weight='bold' fill='#dc2626'>0 / 100</text><text x='640' y='563' font-size='36'>0 件</text><g fill='#2563eb' font-weight='bold' font-size='40'><text x='1020' y='300'>20 / 20</text><text x='1020' y='442'>100 / 100</text></g><text x='1020' y='563' font-size='36'>0 件</text></g><text x='80' y='665' fill='#64748b'>Before の失敗率は、試行 1 回あたり 0.0224%</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "見つけた起動・再現・直した版での報告を並べた比較表",
+    "after_heading": "バグを見つけた割合と再現率"
+   }
+  },
+  {
+   "id": "result-time",
+   "kind": "diagram",
+   "heading": "見つけるまでの時間",
+   "lines": [
+    "detestのロック版は、中央値0.16ミリ秒で見つけたのだ",
+    "ふつうのテストは、最初の二重予約まで中央値13.57ミリ秒なのだ",
+    "SQL版は約630ミリ秒。ほとんどは準備の時間とみられるのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>最初の違反が出るまでの時間</text><g stroke='#cbd5e1' stroke-width='2'><line x1='430' y1='160' x2='430' y2='540'/><line x1='600' y1='160' x2='600' y2='540'/><line x1='770' y1='160' x2='770' y2='540'/><line x1='940' y1='160' x2='940' y2='540'/><line x1='1110' y1='160' x2='1110' y2='540'/></g><rect x='430' y='190' width='35' height='70' fill='#2563eb'/><rect x='430' y='315' width='363' height='70' fill='#64748b'/><rect x='430' y='440' width='646' height='70' fill='#2563eb'/><g text-anchor='end'><text x='410' y='235'>detest（ロック版）</text><text x='410' y='360'>ふつう（10 万回）</text><text x='410' y='485'>detest（SQL 版）</text></g><g font-weight='bold'><text x='480' y='235'>0.16 ms</text><text x='808' y='360'>13.57 ms</text><text x='1088' y='485'>630.29 ms</text></g><g text-anchor='middle' fill='#64748b' font-size='26'><text x='430' y='580'>0.1</text><text x='600' y='580'>1</text><text x='770' y='580'>10</text><text x='940' y='580'>100</text><text x='1110' y='580'>1000</text></g><text x='80' y='655' fill='#64748b'>中央値（ミリ秒、対数目盛）。SQL 版は準備の時間を含む</text></g></svg>",
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "what-numbers-mean",
+   "kind": "diagram",
+   "heading": "数字が示さないこと",
+   "lines": [
+    "試したのは、2人が1操作ずつという最小の例なのだ",
+    "実際のコードはすき間が広く、ふつうでも見つかりやすいはずなのだ",
+    "本物のデータベースでは、まだ動かしていないのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='80' y='90' font-size='40' font-weight='bold'>確かめたのは小さな範囲</text><rect x='80' y='140' width='1120' height='510' rx='24' fill='#f8fafc' stroke='#64748b' stroke-width='3' stroke-dasharray='14 10'/><text x='640' y='200' font-weight='bold' fill='#64748b' font-size='32'>まだ確かめていない</text><text x='640' y='290'>・人数や手順を増やしたとき</text><text x='640' y='390'>・本物の PostgreSQL での動き</text><text x='640' y='490'>・重い処理を含む実際のコード</text><rect x='120' y='230' width='460' height='370' rx='20' fill='#eff6ff' stroke='#2563eb' stroke-width='4'/><text x='350' y='295' text-anchor='middle' font-weight='bold' fill='#2563eb' font-size='32'>確かめた</text><g text-anchor='middle'><text x='350' y='375'>2 人が 1 操作ずつ</text><text x='350' y='450'>ごく短い予約コード</text><text x='350' y='525'>メモリ上のデータベース</text></g></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "今回確かめた範囲と、まだ確かめていないこと",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "たまにしか落ちないバグを、毎回同じ順で出せたのだ",
+    "直した版は、順番を探索し終えて違反0件だったのだ",
+    "大きな例でどこまで効くかは、これからの宿題なのだ"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><defs><marker id='m15' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='80' y='90' font-size='40' font-weight='bold' text-anchor='start'>たまに落ちるテストを変える</text><rect x='80' y='430' width='320' height='150' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='4'/><rect x='480' y='300' width='320' height='150' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='4'/><rect x='880' y='170' width='320' height='150' rx='12' fill='#2563eb'/><text x='240' y='495' font-weight='bold' font-size='32' fill='#dc2626'>たまに落ちる</text><text x='240' y='545'>100 万回中 224 回</text><text x='640' y='365' font-weight='bold' font-size='32'>同じ順で落ちる</text><text x='640' y='415'>再現 100 / 100</text><g fill='#ffffff'><text x='1040' y='235' font-weight='bold' font-size='32'>直すと通る</text><text x='1040' y='285'>探索し終えて違反 0</text></g><g stroke='#64748b' stroke-width='5' fill='none'><path d='M240 420V375H468' marker-end='url(#m15)'/><path d='M640 290V245H868' marker-end='url(#m15)'/></g><text x='640' y='655' fill='#64748b'>大きな例や本物のデータベースは未確認</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "たまに落ちるテストが、同じ順で落ち、直すと通るテストになる",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}
