@@ -1,0 +1,24 @@
+package bench
+
+import (
+	"sync"
+	"testing"
+
+	"github.com/puzpuzpuz/xsync/v4"
+)
+
+func TestAllocs(t *testing.T) {
+	keys := make([]int, 1000)
+	for i := range keys { keys[i] = i * 7919 }
+	var sm sync.Map
+	xm := xsync.NewMap[int, int]()
+	for i, k := range keys { sm.Store(k, i); xm.Store(k, i) }
+	i := 0
+	t.Logf("sync.Map  Store(existing) %.2f", testing.AllocsPerRun(1000, func() { sm.Store(keys[i%1000], 100000+i); i++ }))
+	t.Logf("xsync     Store(existing) %.2f", testing.AllocsPerRun(1000, func() { xm.Store(keys[i%1000], 100000+i); i++ }))
+	t.Logf("sync.Map  Delete+Store    %.2f", testing.AllocsPerRun(1000, func() { k := keys[i%1000]; sm.Delete(k); sm.Store(k, 100000+i); i++ }))
+	t.Logf("xsync     Delete+Store    %.2f", testing.AllocsPerRun(1000, func() { k := keys[i%1000]; xm.Delete(k); xm.Store(k, 100000+i); i++ }))
+	t.Logf("sync.Map  Delete(existing) %.2f", testing.AllocsPerRun(500, func() { sm.Delete(keys[i%1000]); i++ }))
+	t.Logf("xsync     Delete(existing) %.2f", testing.AllocsPerRun(500, func() { xm.Delete(keys[i%1000]); i++ }))
+	t.Logf("sync.Map  Load %.2f", testing.AllocsPerRun(1000, func() { sm.Load(keys[i%1000]); i++ }))
+}

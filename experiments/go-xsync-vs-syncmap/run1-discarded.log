@@ -1,0 +1,160 @@
+# First full run, discarded: Store/Delete chosen by op parity (99% reads -> every write is a Delete).
+# Kept for the 100%-read rows and memory, which the bug did not touch. See notes.md.
+$ cd bench && go mod download && go mod verify
+all modules verified
+[before 1] $ go version && go list -m github.com/puzpuzpuz/xsync/v4 golang.org/x/perf
+go version go1.27.5 linux/arm64
+github.com/puzpuzpuz/xsync/v4 v4.5.2
+golang.org/x/perf v0.0.0-20261209194708-331cfee220ce
+[exit 0, 0.01 s]
+[before 2] $ go test -run TestSameContents -v . 2>&1 | grep -E 'same contents|PASS|FAIL|ok'
+    same_test.go:97: syncmap  same contents as a plain map: 6051 keys
+    same_test.go:97: xsync    same contents as a plain map: 6051 keys
+    same_test.go:97: rwmutex  same contents as a plain map: 6051 keys
+--- PASS: TestSameContents (0.05s)
+PASS
+ok  	bench	0.054s
+[exit 0, 0.86 s]
+[before 3] $ go test -c -o ../bin/bench.test . && ls -l ../bin/
+total 4528
+-rwxr-xr-x 1 pwuser pwuser 4634064 Dec 15 05:23 bench.test
+[exit 0, 0.15 s]
+[before 4] $ mkdir -p results/before && ../bin/bench.test -test.run '^$' -test.bench 'Map/.*/.*/.*/impl=(rwmutex|syncmap)$' -test.cpu 1,2 -test.count 10 -test.benchtime 50ms > results/before/bench.txt && python3 ../summarize.py results/before/bench.txt
+median ns/op of 10 runs each  (cpu = goroutines = GOMAXPROCS, container has 2 CPUs)
+keys     size read%  rwmutex/1cpu  rwmutex/2cpu  syncmap/1cpu  syncmap/2cpu
+int        16   100          5.98         39.61         17.12          8.21
+int        16    99          4.13          4.16          6.07          3.21
+int        16    75         19.32         22.16         28.89         33.98
+int      1000   100          6.82         37.55         14.66          7.88
+int      1000    99          4.39          4.57          6.75          3.40
+int      1000    75         19.76         24.58         31.82         27.41
+int    100000   100         13.51         50.34        125.00         41.92
+int    100000    99         20.04         20.49        128.70         43.69
+int    100000    75         34.44         43.86        194.60         70.16
+string     16   100          7.62         38.10         18.26          9.95
+string     16    99          4.21          4.32          6.89          3.56
+string     16    75         20.11         25.73         33.38         36.86
+string   1000   100          8.84         41.36         17.49          9.36
+string   1000    99          4.64          4.88          7.81          3.85
+string   1000    75         22.31         26.34         35.97         30.04
+string 100000   100         32.80         57.84        207.70         72.50
+string 100000    99         39.19         42.38        220.10         69.99
+string 100000    75         64.31         81.68        315.05         94.78
+[exit 0, 85.28 s]
+[before 5] $ go run ./cmd/memfoot -impl syncmap,rwmutex -out results/before/mem.json
+impl     keys      size   median bytes              (min-max)    B/entry
+syncmap  string       0             48                (48-48)          -
+rwmutex  string       0             80                (80-83)          -
+syncmap  string      16           2114            (2107-2118)      132.1
+rwmutex  string      16           1016            (1016-1016)       63.5
+syncmap  string    1000         129698        (129152-129944)      129.7
+rwmutex  string    1000          54688          (54688-54689)       54.7
+syncmap  string  100000       13393312    (13380936-13407136)      133.9
+rwmutex  string  100000        3495120      (3495120-3495120)       35.0
+syncmap  int          0             48                (48-48)          -
+rwmutex  int          0             80                (80-80)          -
+syncmap  int         16           1976            (1970-1980)      123.5
+rwmutex  int         16            696              (696-696)       43.5
+syncmap  int       1000         121685        (121391-121872)      121.7
+rwmutex  int       1000          37025          (37024-37027)       37.0
+syncmap  int     100000       12593464    (12587684-12603968)      125.9
+rwmutex  int     100000        2364624      (2364624-2369528)       23.6
+[exit 0, 5.08 s]
+[after 1] $ go version && go list -m github.com/puzpuzpuz/xsync/v4 golang.org/x/perf
+go version go1.27.5 linux/arm64
+github.com/puzpuzpuz/xsync/v4 v4.5.2
+golang.org/x/perf v0.0.0-20261209194708-331cfee220ce
+[exit 0, 0.01 s]
+[after 2] $ go test -run TestSameContents -v . 2>&1 | grep -E 'same contents|PASS|FAIL|ok'
+    same_test.go:97: syncmap  same contents as a plain map: 6051 keys
+    same_test.go:97: xsync    same contents as a plain map: 6051 keys
+    same_test.go:97: rwmutex  same contents as a plain map: 6051 keys
+--- PASS: TestSameContents (0.05s)
+PASS
+ok  	bench	0.056s
+[exit 0, 0.82 s]
+[after 3] $ go test -c -o ../bin/bench.test . && ls -l ../bin/
+total 4528
+-rwxr-xr-x 1 pwuser pwuser 4634008 Dec 15 05:25 bench.test
+[exit 0, 0.21 s]
+[after 4] $ mkdir -p results/after && ../bin/bench.test -test.run '^$' -test.bench 'Map/.*/.*/.*/impl=(syncmap|xsync)$' -test.cpu 1,2 -test.count 10 -test.benchtime 50ms > results/after/bench.txt && python3 ../summarize.py results/after/bench.txt
+median ns/op of 10 runs each  (cpu = goroutines = GOMAXPROCS, container has 2 CPUs)
+keys     size read%  syncmap/1cpu  syncmap/2cpu    xsync/1cpu    xsync/2cpu
+int        16   100         16.59          8.32          5.73          2.85
+int        16    99          7.33          3.65          5.20          2.41
+int        16    75         29.13         34.90         15.32         16.46
+int      1000   100         14.41          7.83          4.83          2.59
+int      1000    99          6.77          3.39          4.03          2.13
+int      1000    75         31.84         28.00         16.42         13.44
+int    100000   100        122.35         39.80         14.43          6.02
+int    100000    99        122.85         43.98         19.16         12.13
+int    100000    75        183.95         57.64         32.37         15.96
+string     16   100         18.23         10.36          7.71          3.96
+string     16    99          6.80          3.57          6.77          3.66
+string     16    75         31.62         36.30         20.30         21.66
+string   1000   100         17.21          9.70          8.23          4.41
+string   1000    99          7.63          3.74          7.05          3.74
+string   1000    75         36.39         28.75         23.46         16.91
+string 100000   100        184.50         61.63         35.20         14.01
+string 100000    99        194.85         63.56         38.73         16.64
+string 100000    75        265.95         86.28         68.29         30.99
+[exit 0, 83.07 s]
+[after 5] $ go run ./cmd/memfoot -impl syncmap,xsync -out results/after/mem.json
+impl     keys      size   median bytes              (min-max)    B/entry
+syncmap  string       0             48                (48-48)          -
+xsync    string       0           3008            (3008-3008)          -
+syncmap  string      16           2112            (2107-2118)      132.0
+xsync    string      16           3392            (3392-3392)      212.0
+syncmap  string    1000         129478        (129268-129739)      129.5
+xsync    string    1000          57948          (57917-57962)       57.9
+syncmap  string  100000       13397672    (13382056-13404256)      134.0
+xsync    string  100000        4686838      (4685104-4688368)       46.9
+syncmap  int          0             48                (48-48)          -
+xsync    int          0           3008            (3008-3008)          -
+syncmap  int         16           1974            (1971-1979)      123.4
+xsync    int         16           3264            (3264-3264)      204.0
+syncmap  int       1000         121594        (121325-121856)      121.6
+xsync    int       1000          49956          (49919-49972)       50.0
+syncmap  int     100000       12589970    (12580884-12608404)      125.9
+xsync    int     100000        3886840      (3884128-3888784)       38.9
+[exit 0, 5.14 s]
+[after 6] $ go tool benchstat -col /impl -filter '.unit:sec/op' results/after/bench.txt > results/after/benchstat.txt; grep -E 'geomean|^keys' results/after/benchstat.txt | head; grep -c 'p=0.000' results/after/benchstat.txt
+geomean                                    24.98n         10.02n         -59.88%
+32
+[exit 0, 0.37 s]
+[after 7] $ python3 ../compare.py /work/out/bench/results/before results/after
+sync.Map / xsync.Map time ratio (>1 = xsync faster), geomean over sizes x read%
+keys/cpu      speedup      (min-max)  control      (min-max)
+int/1cpu         3.06    (1.41-8.48)     1.00    (0.83-1.06)
+int/2cpu         2.72    (1.52-6.61)     1.01    (0.88-1.22)
+string/1cpu      2.22    (1.01-5.24)     1.06    (0.99-1.18)
+string/2cpu      2.09    (0.98-4.40)     1.04    (0.96-1.18)
+all              2.49                    1.03   (36 cases)
+control = sync.Map before-run / sync.Map after-run (same code: should be ~1.00)
+throughput gain 1 -> 2 goroutines (2 CPUs), geomean over keys x sizes
+  syncmap/reads=100    x2.17  (1.76-3.07)
+  syncmap/reads=99     x2.26  (1.90-3.07)
+  syncmap/reads=75     x1.48  (0.83-3.19)
+  xsync/reads=100      x2.08  (1.86-2.51)
+  xsync/reads=99       x1.93  (1.58-2.33)
+  xsync/reads=75       x1.37  (0.93-2.20)
+  rwmutex/reads=100    x0.24  (0.15-0.57)
+  rwmutex/reads=99     x0.96  (0.92-0.99)
+  rwmutex/reads=75     x0.81  (0.78-0.87)
+mallocs/op and heap B/op at 75% reads, 2 goroutines (median)
+  int    size=16     syncmap 0.361 (9.1 B)  xsync 0.120 (1.9 B)  rwmutex 0.000 (0.0 B)
+  int    size=1000   syncmap 0.368 (9.1 B)  xsync 0.120 (1.9 B)  rwmutex 0.000 (0.0 B)
+  int    size=100000 syncmap 0.363 (8.1 B)  xsync 0.120 (1.9 B)  rwmutex 0.000 (0.0 B)
+  string size=16     syncmap 0.370 (10.2 B)  xsync 0.120 (2.9 B)  rwmutex 0.000 (0.0 B)
+  string size=1000   syncmap 0.369 (10.0 B)  xsync 0.120 (2.9 B)  rwmutex 0.000 (0.0 B)
+  string size=100000 syncmap 0.361 (8.8 B)  xsync 0.120 (2.9 B)  rwmutex 0.000 (0.0 B)
+live heap per map, median of 10 (bytes)
+  string size=0      syncmap         48  xsync       3008  ratio 0.02
+  string size=16     syncmap       2112  xsync       3392  ratio 0.62
+  string size=1000   syncmap     129478  xsync      57948  ratio 2.23
+  string size=100000 syncmap   13397672  xsync    4686838  ratio 2.86
+  int    size=0      syncmap         48  xsync       3008  ratio 0.02
+  int    size=16     syncmap       1974  xsync       3264  ratio 0.60
+  int    size=1000   syncmap     121594  xsync      49956  ratio 2.43
+  int    size=100000 syncmap   12589970  xsync    3886840  ratio 3.24
+[exit 0, 0.02 s]

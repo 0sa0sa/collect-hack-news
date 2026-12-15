@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">sync.Mapとxsync.Mapを再計測</text>
+<text x="48" y="150" font-size="30" font-weight="700" fill="#2f6b12">36条件すべてでxsync.Mapが速く、1,000件以上なら省メモリ</text>
+<text x="48" y="196" font-size="26" fill="#5d6962">比べたのは、Goで同時に読み書きできる「キーと値の表」2種</text>
+
+<rect x="48" y="220" width="788" height="292" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="260" font-size="26" font-weight="700" fill="#17211b">1操作の時間（短いほど速い）</text>
+<text x="72" y="302" font-size="26" fill="#17211b">sync.Map（標準）</text>
+<rect x="356" y="276" width="318" height="34" fill="#c4501a"/>
+<text x="686" y="302" font-size="26" font-weight="700" fill="#c4501a">2.12倍</text>
+<text x="72" y="344" font-size="26" fill="#17211b">xsync.Map（外部）</text>
+<rect x="356" y="318" width="150" height="34" fill="#2f6b12"/>
+<text x="518" y="344" font-size="26" font-weight="700" fill="#2f6b12">1</text>
+<line x1="72" y1="366" x2="812" y2="366" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="402" font-size="26" font-weight="700" fill="#17211b">メモリ（少ないほどよい）</text>
+<text x="72" y="444" font-size="26" fill="#17211b">sync.Map（標準）</text>
+<rect x="356" y="418" width="366" height="34" fill="#c4501a"/>
+<text x="732" y="444" font-size="26" font-weight="700" fill="#c4501a">2.44倍</text>
+<text x="72" y="486" font-size="26" fill="#17211b">xsync.Map（外部）</text>
+<rect x="356" y="460" width="150" height="34" fill="#2f6b12"/>
+<text x="518" y="486" font-size="26" font-weight="700" fill="#2f6b12">1</text>
+
+<rect x="860" y="220" width="372" height="292" rx="12" fill="#e3eeda"/>
+<text x="1046" y="270" font-size="26" text-anchor="middle" fill="#17211b">整数キー・1,000件で</text>
+<text x="1046" y="376" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">2.12倍</text>
+<text x="1046" y="428" font-size="30" font-weight="700" text-anchor="middle" fill="#17211b">xsync.Mapが速い</text>
+<text x="1046" y="480" font-size="26" text-anchor="middle" fill="#5d6962">CPU 2個の環境で計測</text>
+
+<circle cx="62" cy="555" r="8" fill="#2f6b12"/>
+<text x="88" y="565" font-size="28" fill="#17211b">空・16件はsync.Mapが省メモリ</text>
+<circle cx="62" cy="603" r="8" fill="#2f6b12"/>
+<text x="88" y="613" font-size="28" fill="#17211b">1,000件の速度比は元記事に近い</text>
+<circle cx="62" cy="651" r="8" fill="#c4501a"/>
+<text x="88" y="661" font-size="28" fill="#17211b">3コア以上での伸び方は未確認</text>
+</svg>

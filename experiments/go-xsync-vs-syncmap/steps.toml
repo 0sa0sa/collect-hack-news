@@ -1,0 +1,80 @@
+# Same workload, same keys, same container (2 CPUs) for every concurrent map.
+# before: the standard library (sync.Map, RWMutex + map); after: xsync.Map,
+# with sync.Map measured again next to it, which doubles as a control for drift.
+# `uv run digest term go-xsync-vs-syncmap`.
+title = "sync.Map と xsync.Map、2 CPU の箱で比べ直す"
+
+[fetch]  # the only phase with network: pinned Go modules (go.sum) into .cache/term/
+cmd = ["cd bench && go mod download && go mod verify"]
+
+[[side]]
+name = "before"
+title = "標準ライブラリだけ: sync.Map と RWMutex + map"
+dir = "bench"
+show = ["bench/syncmap_test.go#L10-L36"]
+artifacts = ["bench/results/before/*"]
+
+  [[side.step]]
+  title = "Go と使う部品の版を確かめる"
+  cmd = "go version && go list -m github.com/puzpuzpuz/xsync/v4 golang.org/x/perf"
+  expect = "go1.27.5"
+
+  [[side.step]]
+  title = "3 つのマップが同じ答えを返すか確かめる"
+  cmd = "go test -run TestSameContents -v . 2>&1 | grep -E 'same contents|PASS|FAIL|ok'"
+  expect = "--- PASS"
+
+  [[side.step]]
+  title = "ベンチマークをコンパイルする"
+  cmd = "go test -c -o ../bin/bench.test . && ls -l ../bin/"
+
+  [[side.step]]
+  title = "sync.Map と RWMutex+map を 36 条件 × 10 回計る"
+  cmd = "mkdir -p results/before && ../bin/bench.test -test.run '^$' -test.bench 'Map/.*/.*/.*/impl=(rwmutex|syncmap)$' -test.cpu 1,2 -test.count 10 -test.benchtime 50ms > results/before/bench.txt && python3 ../summarize.py results/before/bench.txt"
+  expect = "median ns/op"
+
+  [[side.step]]
+  title = "マップ 1 個のメモリを件数ごとに計る"
+  cmd = "go run ./cmd/memfoot -impl syncmap,rwmutex -out results/before/mem.json"
+  expect = "100000"
+
+[[side]]
+name = "after"
+title = "xsync.Map（v4.5.2）と、対照に sync.Map をもう一度"
+dir = "bench"
+show = ["bench/xsync_test.go#L11-L37"]
+artifacts = ["bench/results/after/*"]
+
+  [[side.step]]
+  title = "Go と使う部品の版を確かめる"
+  cmd = "go version && go list -m github.com/puzpuzpuz/xsync/v4 golang.org/x/perf"
+  expect = "github.com/puzpuzpuz/xsync/v4 v4.5.2"
+
+  [[side.step]]
+  title = "3 つのマップが同じ答えを返すか確かめる"
+  cmd = "go test -run TestSameContents -v . 2>&1 | grep -E 'same contents|PASS|FAIL|ok'"
+  expect = "--- PASS"
+
+  [[side.step]]
+  title = "ベンチマークをコンパイルする"
+  cmd = "go test -c -o ../bin/bench.test . && ls -l ../bin/"
+
+  [[side.step]]
+  title = "xsync.Map と sync.Map を 36 条件 × 10 回計る"
+  cmd = "mkdir -p results/after && ../bin/bench.test -test.run '^$' -test.bench 'Map/.*/.*/.*/impl=(syncmap|xsync)$' -test.cpu 1,2 -test.count 10 -test.benchtime 50ms > results/after/bench.txt && python3 ../summarize.py results/after/bench.txt"
+  expect = "median ns/op"
+
+  [[side.step]]
+  title = "マップ 1 個のメモリを件数ごとに計る"
+  cmd = "go run ./cmd/memfoot -impl syncmap,xsync -out results/after/mem.json"
+  expect = "100000"
+
+  [[side.step]]
+  title = "benchstat で差が偶然でないか確かめる"
+  cmd = "go tool benchstat -col /impl -filter '.unit:sec/op' results/after/bench.txt > results/after/benchstat.txt; grep -E 'geomean|^keys' results/after/benchstat.txt | head; grep -c 'p=0.000' results/after/benchstat.txt"
+  expect = "geomean"
+
+  [[side.step]]
+  title = "Before と並べて、速さ・伸び・メモリをまとめる"
+  cmd = "python3 ../compare.py /work/out/bench/results/before results/after"
+  expect = "control"

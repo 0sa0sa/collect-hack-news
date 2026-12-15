@@ -1,0 +1,164 @@
+{
+  "title": "録画で見る sync.Map と xsync.Map の比べ直し",
+  "scenes": [
+    {
+      "id": "before-versions",
+      "kind": "demo",
+      "heading": "Before：まず版を確認",
+      "lines": [
+        "まずは標準ライブラリだけのビフォーなのだ。",
+        "ゴーは1.27.5、比べる部品の版も固定なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-test-build",
+      "kind": "demo",
+      "heading": "同じ答えか確かめて準備",
+      "lines": [
+        "速さの前に、答えが正しいかをテストするのだ。",
+        "3つのマップとも6051件で、中身が一致したのだ。",
+        "次の go test -c で、計測用の実行ファイルを作るのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bench",
+      "kind": "demo",
+      "heading": "標準のマップを計る",
+      "lines": [
+        "36条件を10回ずつ計測。実際は約88秒なのだ。",
+        "表は1操作のナノ秒で、小さいほど速いのだ。",
+        "一番上の行、ロック式は2並列で6から35に悪化なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-memory",
+      "kind": "demo",
+      "heading": "標準のマップのメモリ",
+      "lines": [
+        "次は、マップ1個が使うメモリを計るのだ。",
+        "median bytes の列が、10回の中央値なのだ。",
+        "空の sync.Map は、たった48バイトなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-start",
+      "kind": "demo",
+      "heading": "After：xsync.Map へ",
+      "lines": [
+        "ここまでがビフォー。次はアフターなのだ。",
+        "主役は、外部ライブラリの xsync.Map なのだ。",
+        "版の表示はさっきと同じ。条件をそろえているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-test-build",
+      "kind": "demo",
+      "heading": "同じテストと準備",
+      "lines": [
+        "こちらでも、同じテストをもう一度動かすのだ。",
+        "やっぱり3つとも6051件で一致、合格なのだ。",
+        "計測用の実行ファイルも、同じ手順で作るのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "2つを隣どうしで計る",
+      "lines": [
+        "sync.Map も計り直して、隣どうしで比べるのだ。",
+        "右の2列が xsync.Map。数字が小さいのだ。",
+        "整数1000件の読み取りは、2並列で9.89対3.21なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-memory",
+      "kind": "demo",
+      "heading": "メモリは件数で逆転",
+      "lines": [
+        "メモリは、size の列と見比べてほしいのだ。",
+        "空だと xsync.Map は3008バイトで、大きいのだ。",
+        "でも文字列1000件では、逆に2.24倍小さいのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-benchstat",
+      "kind": "demo",
+      "heading": "差は偶然ではないか",
+      "lines": [
+        "benchstat で、差が偶然かどうかを調べるのだ。",
+        "geomean は全体の平均で、時間が約64%減ったのだ。",
+        "最後の36は、全条件で差がはっきり出た印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "全体の比とまとめ",
+      "lines": [
+        "all の行を見ると、全体で2.80倍速いのだ。",
+        "同じコードどうしの対照は1.02で、ほぼ1なのだ。",
+        "ただし10万件は揺れが大きく、3並列以上は未確認なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
