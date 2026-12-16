@@ -1,0 +1,227 @@
+{
+  "title": "公式 Go SDK でバイナリはどこまで太るか（実行デモ）",
+  "scenes": [
+    {
+      "id": "check-versions",
+      "kind": "demo",
+      "heading": "まず版を確かめる",
+      "lines": [
+        "まずは公式SDKを使うビフォー側なのだ",
+        "SDKは、APIを呼ぶための公式の部品なのだ",
+        "結果は版で変わるので、最初に版を確認するのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-sdk",
+      "kind": "demo",
+      "heading": "SDK 版を 18 個ビルド",
+      "lines": [
+        "SDK版のプログラムを18個ビルドするのだ",
+        "実際は約75秒なので、待ち時間は早送りなのだ",
+        "plainの行は、HTMLテンプレートなしの版なのだ",
+        "両方のSDK入りは、plainで40.86メガバイトなのだ",
+        "最後の行は、クライアントをテンプレートに渡す版",
+        "こちらは79.72メガバイトまで太ったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "check-sdk",
+      "kind": "demo",
+      "heading": "返事が正しいか確認",
+      "lines": [
+        "本物のAPIは呼ばず、模擬サーバーに送るのだ",
+        "チェックOKの行で、18個とも正しく動いたと分かるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "symbols-sdk",
+      "kind": "demo",
+      "heading": "残ったメソッドを数える",
+      "lines": [
+        "次は、バイナリに残った関数などを数えるのだ",
+        "右端が、残ったサービスメソッドの数なのだ",
+        "両方のSDK入りでは、2個が924個に増えたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "buildtime-anthropic",
+      "kind": "demo",
+      "heading": "ビルド時間: Anthropic",
+      "lines": [
+        "今度は、キャッシュなしのビルド時間を測るのだ",
+        "準備運転を1回してから、5回くり返すのだ",
+        "Anthropic版の中央値は16.44秒なのだ",
+        "メモリは、2ギガの上限に張り付いているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "buildtime-openai",
+      "kind": "demo",
+      "heading": "ビルド時間: OpenAI",
+      "lines": [
+        "同じ計測を、OpenAI版でもくり返すのだ",
+        "こちらの中央値は24.78秒なのだ",
+        "identicalがTrueなら、毎回同じ中身という印なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "startup-sdk",
+      "kind": "demo",
+      "heading": "SDK 版の実行時間",
+      "lines": [
+        "起動から終了までの時間を、50回ずつ測るのだ",
+        "両方のSDK入りは、plainで3.24ミリ秒なのだ",
+        "これでビフォー側の計測は終わりなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "check-no-sdk",
+      "kind": "demo",
+      "heading": "SDK なしの版へ",
+      "lines": [
+        "ここからは、標準ライブラリで直接送る版なのだ",
+        "SDK packagesが0なので、SDKは入っていないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-direct",
+      "kind": "demo",
+      "heading": "直接版をビルド",
+      "lines": [
+        "同じ条件でビルドすると、9.25メガバイトなのだ",
+        "クライアントを渡しても、11.98メガのままなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "check-direct",
+      "kind": "demo",
+      "heading": "送る中身は同じか",
+      "lines": [
+        "公平に比べるため、送る中身も照合するのだ",
+        "identicalの行で、SDK版と同じと分かるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "symbols-direct",
+      "kind": "demo",
+      "heading": "SDK の部品はゼロ",
+      "lines": [
+        "SDK由来の部品を、同じ方法で数えるのだ",
+        "シンボルもメソッドも、全部0なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "buildtime-direct",
+      "kind": "demo",
+      "heading": "直接版のビルド時間",
+      "lines": [
+        "キャッシュなしでも、中央値は0.24秒なのだ",
+        "メモリも148メビバイトほどで済んだのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "startup-direct",
+      "kind": "demo",
+      "heading": "直接版の実行時間",
+      "lines": [
+        "起動から終了までは、plainで1.50ミリ秒なのだ",
+        "SDK両方入りとの差は、2ミリ秒ほどなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "compare-all",
+      "kind": "demo",
+      "heading": "全部を並べて比べる",
+      "lines": [
+        "最後に、12通りを1つの表に並べるのだ",
+        "vs directの列が、SDKで増えた分なのだ",
+        "両方入りの増分は、31.61から67.74メガになったのだ",
+        "大きく太るのは、クライアントを渡した形なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

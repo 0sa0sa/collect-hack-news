@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">公式Go SDKでバイナリはどこまで太るか</text>
+<text x="48" y="156" font-size="30" font-weight="700" fill="#2f6b12">1回呼ぶだけで約41MB。使い方しだいで約80MBに膨らむ</text>
+<text x="48" y="214" font-size="26" fill="#5d6962">実行ファイルの大きさ（SDK＝APIを呼ぶための公式ライブラリ）</text>
+<line x1="400" y1="234" x2="400" y2="478" stroke="#d8ded9" stroke-width="3"/>
+<text x="48" y="272" font-size="26">HTTPを直接書く</text>
+<rect x="404" y="238" width="60" height="50" fill="#2f6b12"/>
+<text x="482" y="274" font-size="30" font-weight="700" fill="#2f6b12">9.25 MB</text>
+<text x="48" y="334" font-size="26">公式SDKを2つ使う</text>
+<rect x="404" y="300" width="266" height="50" fill="#d8ded9"/>
+<text x="688" y="336" font-size="30" font-weight="700">40.86 MB</text>
+<text x="48" y="396" font-size="26">＋HTMLテンプレート</text>
+<rect x="404" y="362" width="311" height="50" fill="#d8ded9"/>
+<text x="733" y="398" font-size="30" font-weight="700">47.73 MB</text>
+<text x="48" y="458" font-size="26" font-weight="700" fill="#c4501a">＋クライアントを渡す</text>
+<rect x="404" y="424" width="520" height="50" fill="#c4501a"/>
+<text x="942" y="468" font-size="52" font-weight="700" fill="#c4501a">79.72 MB</text>
+<text x="48" y="520" font-size="26" fill="#5d6962">クライアント＝APIを呼ぶ窓口。テンプレートに渡すと未使用の機能も残る</text>
+<rect x="48" y="548" width="378" height="124" rx="12" fill="#e3eeda"/>
+<text x="237" y="600" font-size="26" font-weight="700" text-anchor="middle">渡すと残る機能が</text>
+<text x="237" y="642" font-size="26" font-weight="700" text-anchor="middle">2個から924個に</text>
+<rect x="451" y="548" width="378" height="124" rx="12" fill="#e3eeda"/>
+<text x="640" y="600" font-size="26" font-weight="700" text-anchor="middle">ビルドはSDK16〜25秒</text>
+<text x="640" y="642" font-size="26" font-weight="700" text-anchor="middle">直書き0.24秒</text>
+<rect x="854" y="548" width="378" height="124" rx="12" fill="#e3eeda"/>
+<text x="1043" y="600" font-size="26" font-weight="700" text-anchor="middle">呼ぶAPIが少ないなら</text>
+<text x="1043" y="642" font-size="26" font-weight="700" text-anchor="middle">HTTP直書きが軽い</text>
+</g>
+</svg>

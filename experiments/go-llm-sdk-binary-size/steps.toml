@@ -1,0 +1,94 @@
+# Same request, same Go 1.27.5, same container (2 CPUs) for every program.
+# before: the official Anthropic and OpenAI Go SDKs; after: net/http + encoding/json.
+# Each program is built 3 ways (plain / -tags tmpl / -tags tmpl,tmplclient) and
+# 2 link flags (default / -ldflags='-s -w'). Nothing talks to a real API: every
+# binary calls cmd/mock on 127.0.0.1 inside the container (--network none).
+# `uv run digest term go-llm-sdk-binary-size`.
+title = "LLM の公式 Go SDK でバイナリはどこまで太るか"
+
+[fetch]  # the only phase with network: pinned Go modules (go.mod + go.sum)
+cmd = ["cd app && go mod download && go mod verify"]
+
+[[side]]
+name = "before"
+title = "公式 SDK（anthropic-sdk-go v1.84.0・openai-go v4.9.0）"
+dir = "app"
+show = ["app/cmd/sdk-both/main.go#L16-L48", "app/site/tmpl.go#L1-L28"]
+artifacts = ["results/before/*"]
+
+  [[side.step]]
+  title = "Go と SDK の版を確かめる"
+  cmd = "go version && go list -m github.com/anthropics/anthropic-sdk-go github.com/openai/openai-go/v4"
+  expect = "github.com/openai/openai-go/v4 v4.9.0"
+
+  [[side.step]]
+  title = "SDK 版を 3 通り × 2 通りにビルドして大きさを見る"
+  cmd = "python3 ../measure.py build before sdk-anthropic sdk-openai sdk-both"
+  expect = "sdk-both"
+
+  [[side.step]]
+  title = "全バイナリが模擬サーバーから正しい返事を受け取るか確かめる"
+  cmd = "python3 ../measure.py check before sdk-anthropic sdk-openai sdk-both"
+  expect = "CHECK OK"
+
+  [[side.step]]
+  title = "go tool nm で SDK 由来のシンボルを数える"
+  cmd = "python3 ../measure.py symbols before sdk-anthropic sdk-openai sdk-both"
+  expect = "service methods"
+
+  [[side.step]]
+  title = "キャッシュなしでビルドする時間とメモリ（Anthropic SDK 版、5 回）"
+  cmd = "python3 ../measure.py buildtime before sdk-anthropic"
+  expect = "peak RSS median"
+
+  [[side.step]]
+  title = "キャッシュなしでビルドする時間とメモリ（OpenAI SDK 版、5 回）"
+  cmd = "python3 ../measure.py buildtime before sdk-openai"
+  expect = "peak RSS median"
+
+  [[side.step]]
+  title = "起動から終了までの時間を計る（各 50 回）"
+  cmd = "python3 ../measure.py startup before sdk-anthropic sdk-openai sdk-both"
+  expect = "n=50"
+
+[[side]]
+name = "after"
+title = "net/http で直接リクエスト（SDK なし）"
+dir = "app"
+show = ["app/cmd/direct/main.go#L54-L79"]
+artifacts = ["results/after/*"]
+
+  [[side.step]]
+  title = "Go の版と、SDK を使っていないことを確かめる"
+  cmd = "go version && echo \"SDK packages in direct: $(go list -deps ./cmd/direct | grep -c -E 'anthropic|openai')\""
+  expect = "SDK packages in direct: 0"
+
+  [[side.step]]
+  title = "直接版を 3 通り × 2 通りにビルドして大きさを見る"
+  cmd = "python3 ../measure.py build after direct"
+  expect = "direct"
+
+  [[side.step]]
+  title = "同じ返事が返り、送る中身が SDK 版と同じか確かめる"
+  cmd = "python3 ../measure.py check after direct"
+  expect = "CHECK OK"
+
+  [[side.step]]
+  title = "go tool nm でシンボルを数える"
+  cmd = "python3 ../measure.py symbols after direct"
+  expect = "service methods"
+
+  [[side.step]]
+  title = "キャッシュなしでビルドする時間とメモリ（5 回）"
+  cmd = "python3 ../measure.py buildtime after direct"
+  expect = "peak RSS median"
+
+  [[side.step]]
+  title = "起動から終了までの時間を計る（各 50 回）"
+  cmd = "python3 ../measure.py startup after direct"
+  expect = "n=50"
+
+  [[side.step]]
+  title = "Before と並べて、大きさ・シンボル・時間をまとめる"
+  cmd = "python3 ../measure.py compare"
+  expect = "control"

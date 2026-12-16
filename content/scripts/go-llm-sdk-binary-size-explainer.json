@@ -1,0 +1,245 @@
+{
+ "title": "公式 Go SDK でバイナリはどこまで太るか",
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "title",
+   "heading": "SDK でバイナリは太る？",
+   "lines": [
+    "AIを呼ぶ公式のSDKで、実行ファイルは太るのだ？",
+    "24通りにビルドして、大きさを比べてみたのだ！"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "go-one-file",
+   "kind": "diagram",
+   "heading": "Go は 1 つに詰める",
+   "lines": [
+    "Goは、実行する前に機械語へ変換する言語なのだ。",
+    "できあがる実行ファイルを、バイナリと呼ぶのだ。",
+    "使った部品は、全部この1ファイルに詰め込むのだ。",
+    "SDKは、APIを呼ぶための公式の部品なのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>Go は全部を 1 つのファイルに詰める</text><g fill='#f1f5f9' stroke='#64748b' stroke-width='3'><rect x='80' y='170' width='300' height='100' rx='10'/><rect x='80' y='460' width='300' height='100' rx='10'/></g><rect x='80' y='315' width='300' height='100' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='230' y='231'>自分のコード</text><text x='230' y='376'>公式 SDK</text><text x='230' y='521'>標準ライブラリ</text></g><g stroke='#64748b' stroke-width='4' fill='none'><path d='M390 220 L498 325'/><path d='M390 365 L490 365'/><path d='M390 510 L498 405'/><path d='M750 365 L842 365'/></g><polygon points='842,352 866,365 842,378' fill='#64748b'/><rect x='510' y='305' width='230' height='120' rx='10' fill='#0f172a'/><text x='625' y='376' font-size='34' fill='#ffffff' text-anchor='middle'>go build</text><g stroke='#0f172a' stroke-width='3'><rect x='880' y='170' width='310' height='70' fill='#f1f5f9'/><rect x='880' y='240' width='310' height='210' fill='#dbeafe'/><rect x='880' y='450' width='310' height='110' fill='#f1f5f9'/></g><g font-size='28' fill='#0f172a' text-anchor='middle'><text x='1035' y='215'>自分のコード</text><text x='1035' y='355'>SDK</text><text x='1035' y='515'>標準ライブラリ</text><text x='1035' y='605' font-weight='bold'>バイナリ（実行ファイル）</text></g><text x='80' y='665' font-size='30' fill='#2563eb'>部品が大きいと、配るファイルも大きくなる</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Go は使った部品をまとめて 1 つのバイナリにする",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "linker-drops",
+   "kind": "diagram",
+   "heading": "使わない部品は捨てる",
+   "lines": [
+    "部品をつなぐ道具が、リンカーなのだ。",
+    "呼ばれない部品は、リンカーが捨ててくれるのだ。",
+    "旅行かばんから、使わない荷物を抜く感じなのだ。",
+    "だから大きなSDKでも、一部だけ残るはずなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>リンカーは、たどれない部品を捨てる</text><g fill='#dbeafe' stroke='#2563eb' stroke-width='4'><rect x='80' y='200' width='240' height='110' rx='10'/><rect x='450' y='200' width='320' height='110' rx='10'/><rect x='900' y='200' width='300' height='110' rx='10'/></g><g stroke='#2563eb' stroke-width='5'><path d='M330 255 L420 255'/><path d='M780 255 L870 255'/></g><g fill='#2563eb'><polygon points='420,241 444,255 420,269'/><polygon points='870,241 894,255 870,269'/></g><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='200' y='266'>main</text><text x='610' y='266'>メッセージ送信</text><text x='1050' y='266'>必要な型</text></g><text x='80' y='365' font-size='30' fill='#2563eb'>main からたどれる → 残す</text><path d='M80 410 L1200 410' stroke='#cbd5e1' stroke-width='3'/><g fill='#ffffff' stroke='#64748b' stroke-width='3' stroke-dasharray='12 8'><rect x='80' y='460' width='320' height='110' rx='10'/><rect x='480' y='460' width='320' height='110' rx='10'/><rect x='880' y='460' width='320' height='110' rx='10'/></g><g font-size='30' fill='#64748b' text-anchor='middle'><text x='240' y='526'>ファイル</text><text x='640' y='526'>バッチ</text><text x='1040' y='526'>音声</text></g><text x='80' y='640' font-size='30' fill='#64748b'>たどれない → 捨てる（デッドコード除去）</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "リンカーは main からたどれない部品を捨てる",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "reflection-keeps",
+   "kind": "diagram",
+   "heading": "捨てられなくなる条件",
+   "lines": [
+    "ところが、実行中に名前で機能を探す書き方があるのだ。",
+    "何が呼ばれるか、リンカーには前もって分からないのだ。",
+    "そこで安全のため、候補を全部残すのだ。",
+    "標準のHTMLテンプレートも、この仕組みを使うのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>名前で探す呼び出しがあると捨てにくい</text><path d='M640 150 L640 560' stroke='#cbd5e1' stroke-width='3'/><g font-size='32' font-weight='bold' text-anchor='middle'><text x='340' y='185' fill='#2563eb'>名前が先に決まる</text><text x='940' y='185' fill='#dc2626'>名前は実行中に決まる</text></g><rect x='160' y='220' width='360' height='80' rx='40' fill='#dbeafe'/><rect x='760' y='220' width='360' height='80' rx='40' fill='#fee2e2'/><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='340' y='271'>「New を呼ぶ」</text><text x='940' y='271'>「？を呼ぶ」</text></g><g stroke-width='5'><path d='M340 310 L340 350' stroke='#2563eb'/><path d='M940 310 L940 350' stroke='#dc2626'/></g><polygon points='326,350 340,374 354,350' fill='#2563eb'/><polygon points='926,350 940,374 954,350' fill='#dc2626'/><rect x='120' y='395' width='130' height='90' rx='8' fill='#2563eb'/><g fill='#ffffff' stroke='#94a3b8' stroke-width='3' stroke-dasharray='10 7'><rect x='275' y='395' width='130' height='90' rx='8'/><rect x='430' y='395' width='130' height='90' rx='8'/></g><g fill='#dc2626'><rect x='720' y='395' width='130' height='90' rx='8'/><rect x='875' y='395' width='130' height='90' rx='8'/><rect x='1030' y='395' width='130' height='90' rx='8'/></g><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='340' y='540'>使う分だけ残す</text><text x='940' y='540'>候補を全部残す</text></g><rect x='80' y='590' width='1120' height='80' rx='10' fill='#f1f5f9'/><text x='640' y='640' font-size='28' fill='#0f172a' text-anchor='middle'>候補 = インターフェースに入りうる型の公開メソッド</text></svg>",
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "experiment-grid",
+   "kind": "diagram",
+   "heading": "24 通りのビルド",
+   "lines": [
+    "きっかけは、SDKで75メガ太ったという記事なのだ。",
+    "SDK版と、HTTPを直接書く版を用意したのだ。",
+    "表示の方法とリンクの指定も変えて、合計24個なのだ。",
+    "本物のAPIは呼ばず、模擬サーバーに送ったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>4 本 × 3 通り × 2 通り = 24 個</text><rect x='80' y='140' width='1120' height='80' fill='#0f172a'/><g font-size='27' fill='#ffffff' text-anchor='middle'><text x='230' y='190'>プログラム</text><text x='515' y='190'>テンプレートなし</text><text x='785' y='190'>html/template</text><text x='1065' y='190'>＋クライアント</text></g><g fill='#ffffff'><rect x='80' y='220' width='1120' height='85'/><rect x='80' y='305' width='1120' height='85'/><rect x='80' y='390' width='1120' height='85'/></g><rect x='80' y='475' width='1120' height='85' fill='#dbeafe'/><g stroke='#cbd5e1' stroke-width='3' fill='none'><rect x='80' y='220' width='1120' height='340'/><path d='M80 305 H1200 M80 390 H1200 M80 475 H1200 M380 220 V560 M650 220 V560 M920 220 V560'/></g><g font-size='28' fill='#0f172a' text-anchor='middle'><text x='230' y='273'>Anthropic SDK</text><text x='230' y='358'>OpenAI SDK</text><text x='230' y='443'>両方の SDK</text><text x='230' y='528' font-weight='bold'>net/http 直接</text></g><g font-size='28' fill='#2563eb' text-anchor='middle'><text x='515' y='273'>既定・-s -w</text><text x='785' y='273'>既定・-s -w</text><text x='1060' y='273'>既定・-s -w</text><text x='515' y='358'>既定・-s -w</text><text x='785' y='358'>既定・-s -w</text><text x='1060' y='358'>既定・-s -w</text><text x='515' y='443'>既定・-s -w</text><text x='785' y='443'>既定・-s -w</text><text x='1060' y='443'>既定・-s -w</text><text x='515' y='528'>既定・-s -w</text><text x='785' y='528'>既定・-s -w</text><text x='1060' y='528'>既定・-s -w</text></g><text x='80' y='620' font-size='28' fill='#0f172a'>どのマスも 2 個: 既定のリンクと、-s -w を付けたリンク</text><text x='80' y='668' font-size='28' fill='#64748b'>送り先はコンテナ内の模擬サーバー</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "4 本のプログラムを 3 通りの表示と 2 通りのリンク指定でビルド",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "client-in-data",
+   "kind": "diagram",
+   "heading": "違いは渡すデータ",
+   "lines": [
+    "3つ目の形では、クライアントもデータに入れるのだ。",
+    "クライアントは、SDKの機能への入口になる部品なのだ。",
+    "渡すだけで表示しないから、出力はまったく同じなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>テンプレートに渡すデータの違い</text><rect x='80' y='150' width='520' height='390' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><rect x='680' y='150' width='520' height='390' rx='14' fill='#f8fafc' stroke='#dc2626' stroke-width='3'/><g font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'><text x='340' y='205'>文字列だけ</text><text x='940' y='205'>クライアントも渡す</text></g><g fill='#dbeafe'><rect x='130' y='240' width='420' height='75' rx='8'/><rect x='130' y='335' width='420' height='75' rx='8'/><rect x='730' y='240' width='420' height='75' rx='8'/><rect x='730' y='335' width='420' height='75' rx='8'/></g><rect x='730' y='430' width='420' height='75' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='3'/><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='340' y='288'>Name（名前）</text><text x='340' y='383'>Reply（返事）</text><text x='940' y='288'>Name（名前）</text><text x='940' y='383'>Reply（返事）</text><text x='940' y='478' fill='#dc2626'>Client any</text></g><rect x='80' y='585' width='1120' height='80' rx='10' fill='#f1f5f9'/><text x='640' y='636' font-size='30' fill='#0f172a' text-anchor='middle'>Client は表示しないので、画面の出力は同じ</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "3 つ目の形だけ、クライアントを any のフィールドで渡す",
+    "after_heading": "コードの Before / After"
+   }
+  },
+  {
+   "id": "demo-build-sdk",
+   "kind": "demo",
+   "heading": "SDK 版をビルドする",
+   "lines": [
+    "SDK版の18個を、まとめてビルドしているのだ。",
+    "実際は75秒ほどで、待ち時間は早送りなのだ。",
+    "default の列が、ふつうにビルドした大きさなのだ。",
+    "一番下の、両方のSDKの3行に注目なのだ。",
+    "最後の行だけ、79.72メガまで跳ね上がったのだ！"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "size-result",
+   "kind": "diagram",
+   "heading": "大きさの比較",
+   "lines": [
+    "直接版は9.25メガ、両SDK版は40.86メガなのだ。",
+    "テンプレートを使うだけなら、47.73メガで済んだのだ。",
+    "クライアントも渡すと、直接版との差は67.74メガなのだ。",
+    "記事の75メガに近いのは、この形だけだったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x='80' y='85' font-size='40' font-weight='bold' fill='#0f172a'>バイナリの大きさ（MB、既定のリンク）</text><rect x='80' y='120' width='28' height='28' fill='#94a3b8'/><text x='120' y='144' font-size='27' fill='#0f172a'>net/http 直接</text><rect x='340' y='120' width='28' height='28' fill='#2563eb'/><text x='380' y='144' font-size='27' fill='#0f172a'>両方の SDK</text><g fill='#94a3b8'><rect x='140' y='554' width='110' height='46'/><rect x='520' y='540' width='110' height='60'/><rect x='900' y='540' width='110' height='60'/></g><g fill='#2563eb'><rect x='270' y='396' width='110' height='204'/><rect x='650' y='361' width='110' height='239'/></g><rect x='1030' y='201' width='110' height='399' fill='#dc2626'/><path d='M80 600 H1200' stroke='#0f172a' stroke-width='3'/><g font-size='30' fill='#0f172a' text-anchor='middle'><text x='195' y='540'>9.25</text><text x='575' y='526'>11.98</text><text x='955' y='526'>11.98</text><text x='325' y='382'>40.86</text><text x='705' y='347'>47.73</text><text x='1085' y='187' font-weight='bold' fill='#dc2626'>79.72</text></g><g font-size='28' fill='#0f172a' text-anchor='middle'><text x='260' y='648'>テンプレートなし</text><text x='640' y='648'>html/template</text><text x='1020' y='648'>＋クライアント</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "SDK 版が大きく伸びるのは、クライアントを渡したとき",
+    "after_heading": "バイナリの大きさ"
+   }
+  },
+  {
+   "id": "demo-symbols",
+   "kind": "demo",
+   "heading": "残ったメソッドを数える",
+   "lines": [
+    "次は、バイナリに残った関数などの名前を数えるのだ。",
+    "右端が、残ったサービスメソッドの数なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "methods-area",
+   "kind": "diagram",
+   "heading": "2 個が 924 個に",
+   "lines": [
+    "呼ぶのは2個だけなのに、924個も残ったのだ！",
+    "クライアントから、各サービスの型をたどれるからなのだ。",
+    "使わない機能まで、捨てられなくなったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x='80' y='85' font-size='40' font-weight='bold' fill='#0f172a'>残ったサービスメソッドの数（両方の SDK）</text><rect x='250' y='540' width='20' height='20' fill='#2563eb'/><text x='260' y='510' font-size='48' font-weight='bold' fill='#2563eb' text-anchor='middle'>2 個</text><text x='260' y='610' font-size='28' fill='#0f172a' text-anchor='middle'>文字列だけ渡す</text><path d='M400 400 H530' stroke='#64748b' stroke-width='5'/><polygon points='530,385 556,400 530,415' fill='#64748b'/><rect x='620' y='140' width='420' height='195' fill='#fecaca' stroke='#dc2626' stroke-width='3'/><rect x='620' y='335' width='420' height='225' fill='#fee2e2' stroke='#dc2626' stroke-width='3'/><g font-size='32' fill='#0f172a' text-anchor='middle'><text x='830' y='248'>Anthropic 429 個</text><text x='830' y='458'>OpenAI 495 個</text></g><text x='1060' y='330' font-size='40' font-weight='bold' fill='#dc2626'>924 個</text><text x='830' y='610' font-size='28' fill='#0f172a' text-anchor='middle'>クライアントも渡す</text><text x='80' y='670' font-size='26' fill='#64748b'>四角の面積が数を表す。呼んでいるのは各 SDK で 1 個</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "クライアントを渡すと、使わないメソッドまで残る",
+    "after_heading": "残ったメソッドとシンボル"
+   }
+  },
+  {
+   "id": "demo-direct",
+   "kind": "demo",
+   "heading": "直接版をビルドする",
+   "lines": [
+    "こちらは、HTTPを直接書いた版なのだ。",
+    "クライアントを渡しても、11.98メガのままなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "build-cost",
+   "kind": "diagram",
+   "heading": "ビルドの時間とメモリ",
+   "lines": [
+    "まっさらな状態からのビルド時間も比べたのだ。",
+    "SDK版は16秒と25秒ほど、直接版は0.24秒なのだ。",
+    "SDK版は、メモリも2ギガ以上使ったのだ。",
+    "2ギガの箱では、両SDK版が失敗することもあったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>キャッシュなしのビルド（中央値）</text><g font-size='28' fill='#64748b'><text x='320' y='165'>時間</text><text x='1010' y='165'>最大メモリ</text></g><path d='M80 190 H1200 M80 320 H1200 M80 450 H1200 M80 580 H1200' stroke='#cbd5e1' stroke-width='3'/><g font-size='30' fill='#0f172a'><text x='80' y='266'>Anthropic 版</text><text x='80' y='396'>OpenAI 版</text><text x='80' y='526'>net/http 版</text></g><g fill='#2563eb'><rect x='320' y='225' width='329' height='60'/><rect x='320' y='355' width='496' height='60'/></g><rect x='320' y='485' width='5' height='60' fill='#64748b'/><g font-size='30' font-weight='bold' fill='#0f172a'><text x='665' y='266'>16.44 秒</text><text x='832' y='396'>24.78 秒</text><text x='341' y='526'>0.24 秒</text></g><g font-size='29' fill='#0f172a'><text x='1010' y='266'>2,368.8 MiB</text><text x='1010' y='396'>2,488.6 MiB</text><text x='1010' y='526'>149.7 MiB</text></g><text x='80' y='630' font-size='26' fill='#64748b'>時間は上限 2 GB の箱で 5 回</text><text x='80' y='672' font-size='26' fill='#64748b'>メモリは上限 6 GB の箱で別に 3 回</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "SDK 版はコンパイルに時間もメモリも使う",
+    "after_heading": "ビルドの時間とメモリ"
+   }
+  },
+  {
+   "id": "demo-compare",
+   "kind": "demo",
+   "heading": "全部を並べて見る",
+   "lines": [
+    "最後に、12行を並べて見比べるのだ。",
+    "上の3行が直接版で、一番下が最も太った形なのだ。",
+    "右端の起動時間の差は、2ミリ秒ほどだったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-7",
+    "to": "end"
+   },
+   "figure": null
+  },
+  {
+   "id": "limits",
+   "kind": "diagram",
+   "heading": "言えること・言えないこと",
+   "lines": [
+    "元の記事にはコードがなく、同じ形かは分からないのだ。",
+    "SDKが型を登録する処理の影響も、分けていないのだ。",
+    "SDKの版やCPUが違えば、数字は変わるはずなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='80' y='140' width='540' height='70' fill='#2563eb'/><rect x='660' y='140' width='540' height='70' fill='#64748b'/><g font-size='32' font-weight='bold' fill='#ffffff' text-anchor='middle'><text x='350' y='187'>示すこと</text><text x='930' y='187'>示さないこと</text></g><rect x='80' y='210' width='540' height='420' fill='#eff6ff'/><rect x='660' y='210' width='540' height='420' fill='#f1f5f9'/><g font-size='29' fill='#0f172a'><text x='115' y='285'>最新の SDK でも太る</text><text x='115' y='385'>渡し方で増分がほぼ倍になる</text><text x='115' y='485'>作り直しても同じ大きさ</text><text x='695' y='285'>元記事のコードの形</text><text x='695' y='385'>init 関数の型登録の影響</text><text x='695' y='485'>ほかの版や CPU での値</text><text x='695' y='585'>ストリーミングなどの比較</text></g><g stroke='#cbd5e1' stroke-width='2'><path d='M115 325 H585 M115 425 H585 M695 325 H1165 M695 425 H1165 M695 525 H1165'/></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "今回の計測で言えることと、確かめていないこと",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "両方のSDKを使うだけで、31.61メガ増えたのだ。",
+    "クライアントをテンプレートに渡すと、さらに太るのだ。",
+    "SDKを使うなら、渡すデータを絞るのが手がかりなのだ。",
+    "呼ぶ機能が少ないなら、直接書くのも軽くてよいのだ！"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\" font-family=\"Noto Sans CJK JP, sans-serif\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>まとめ：太る量は渡し方で変わる</text><g fill='#2563eb'><circle cx='125' cy='205' r='38'/><circle cx='125' cy='475' r='38'/><circle cx='125' cy='610' r='38'/></g><circle cx='125' cy='340' r='38' fill='#dc2626'/><g font-size='34' font-weight='bold' fill='#ffffff' text-anchor='middle'><text x='125' y='217'>1</text><text x='125' y='352'>2</text><text x='125' y='487'>3</text><text x='125' y='622'>4</text></g><g font-size='32' fill='#0f172a'><text x='200' y='216'>両方の SDK を 1 回ずつ呼ぶ</text><text x='200' y='351'>クライアントもテンプレートへ渡す</text><text x='200' y='486'>SDK を使うなら、any に入れない</text><text x='200' y='621'>呼ぶ API が少ないなら、直接書くと軽い</text></g><g font-size='40' font-weight='bold' text-anchor='end'><text x='1200' y='219' fill='#2563eb'>+31.61 MB</text><text x='1200' y='354' fill='#dc2626'>+67.74 MB</text></g><path d='M200 272 H1200 M200 407 H1200 M200 542 H1200' stroke='#cbd5e1' stroke-width='3'/><text x='200' y='685' font-size='26' fill='#64748b'>増分は、同じビルドの net/http 版との差</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "SDK の増分と、バイナリを小さく保つ手がかり",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}

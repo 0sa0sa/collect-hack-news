@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">起動から終了までの時間（ミリ秒、50 回の中央値）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">模擬サーバーへ送って終わるまで。片方の SDK だけの版は 1 回、ほかは 2 回送る（同じ数どうしで比べる）</text>
+<rect x="50" y="124" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="74.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">テンプレートなし</text>
+<rect x="254" y="124" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="278.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template を使う</text>
+<rect x="508" y="124" width="16" height="16" rx="3" fill="#00b894"/>
+<text x="532.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template + クライアントをデータに渡す</text>
+<line x1="330.0" y1="164" x2="330.0" y2="654" stroke="#e5e5e5"/>
+<text x="330.0" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0 ms</text>
+<line x1="519.0" y1="164" x2="519.0" y2="654" stroke="#e5e5e5"/>
+<text x="519.0" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 ms</text>
+<line x1="707.9" y1="164" x2="707.9" y2="654" stroke="#e5e5e5"/>
+<text x="707.9" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2 ms</text>
+<line x1="896.9" y1="164" x2="896.9" y2="654" stroke="#e5e5e5"/>
+<text x="896.9" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">3 ms</text>
+<line x1="1085.9" y1="164" x2="1085.9" y2="654" stroke="#e5e5e5"/>
+<text x="1085.9" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4 ms</text>
+<line x1="330" y1="164" x2="330" y2="654" stroke="#666666" stroke-width="1.5"/>
+<text x="314.0" y="225.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">net/http 直接（After）</text>
+<path d="M330,170.0 H609.8403392330383 Q613.8403392330383,170.0 613.8403392330383,174.0 V196.0 Q613.8403392330383,200.0 609.8403392330383,200.0 H330 Z" fill="#257de0"><title>net/http 直接（After） / テンプレートなし: 1.50 ms</title></path>
+<text x="621.8" y="191.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.50 ms</text>
+<path d="M330,202.0 H619.8560103244838 Q623.8560103244838,202.0 623.8560103244838,206.0 V228.0 Q623.8560103244838,232.0 619.8560103244838,232.0 H330 Z" fill="#f47230"><title>net/http 直接（After） / html/template を使う: 1.55 ms</title></path>
+<text x="631.9" y="223.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.55 ms</text>
+<path d="M330,234.0 H638.9424778761062 Q642.9424778761062,234.0 642.9424778761062,238.0 V260.0 Q642.9424778761062,264.0 638.9424778761062,264.0 H330 Z" fill="#00b894"><title>net/http 直接（After） / html/template + クライアントをデータに渡す: 1.66 ms</title></path>
+<text x="650.9" y="255.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.66 ms</text>
+<text x="314.0" y="345.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">Anthropic SDK</text>
+<path d="M330,290.0 H683.7295353982302 Q687.7295353982302,290.0 687.7295353982302,294.0 V316.0 Q687.7295353982302,320.0 683.7295353982302,320.0 H330 Z" fill="#257de0"><title>Anthropic SDK / テンプレートなし: 1.89 ms</title></path>
+<text x="695.7" y="311.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.89 ms</text>
+<path d="M330,322.0 H727.0047935103245 Q731.0047935103245,322.0 731.0047935103245,326.0 V348.0 Q731.0047935103245,352.0 727.0047935103245,352.0 H330 Z" fill="#f47230"><title>Anthropic SDK / html/template を使う: 2.12 ms</title></path>
+<text x="739.0" y="343.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.12 ms</text>
+<path d="M330,354.0 H778.7839233038349 Q782.7839233038349,354.0 782.7839233038349,358.0 V380.0 Q782.7839233038349,384.0 778.7839233038349,384.0 H330 Z" fill="#00b894"><title>Anthropic SDK / html/template + クライアントをデータに渡す: 2.40 ms</title></path>
+<text x="790.8" y="375.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.40 ms</text>
+<text x="314.0" y="465.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">OpenAI SDK</text>
+<path d="M330,410.0 H745.1463864306785 Q749.1463864306785,410.0 749.1463864306785,414.0 V436.0 Q749.1463864306785,440.0 745.1463864306785,440.0 H330 Z" fill="#257de0"><title>OpenAI SDK / テンプレートなし: 2.22 ms</title></path>
+<text x="757.1" y="431.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.22 ms</text>
+<path d="M330,442.0 H776.3272492625368 Q780.3272492625368,442.0 780.3272492625368,446.0 V468.0 Q780.3272492625368,472.0 776.3272492625368,472.0 H330 Z" fill="#f47230"><title>OpenAI SDK / html/template を使う: 2.38 ms</title></path>
+<text x="788.3" y="463.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.38 ms</text>
+<path d="M330,474.0 H848.8936209439528 Q852.8936209439528,474.0 852.8936209439528,478.0 V500.0 Q852.8936209439528,504.0 848.8936209439528,504.0 H330 Z" fill="#00b894"><title>OpenAI SDK / html/template + クライアントをデータに渡す: 2.77 ms</title></path>
+<text x="860.9" y="495.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.77 ms</text>
+<text x="314.0" y="585.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">両方の SDK</text>
+<path d="M330,530.0 H937.7118362831859 Q941.7118362831859,530.0 941.7118362831859,534.0 V556.0 Q941.7118362831859,560.0 937.7118362831859,560.0 H330 Z" fill="#257de0"><title>両方の SDK / テンプレートなし: 3.24 ms</title></path>
+<text x="949.7" y="551.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">3.24 ms</text>
+<path d="M330,562.0 H905.9640486725664 Q909.9640486725664,562.0 909.9640486725664,566.0 V588.0 Q909.9640486725664,592.0 905.9640486725664,592.0 H330 Z" fill="#f47230"><title>両方の SDK / html/template を使う: 3.07 ms</title></path>
+<text x="918.0" y="583.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">3.07 ms</text>
+<path d="M330,594.0 H1009.3333333333334 Q1013.3333333333334,594.0 1013.3333333333334,598.0 V620.0 Q1013.3333333333334,624.0 1009.3333333333334,624.0 H330 Z" fill="#00b894"><title>両方の SDK / html/template + クライアントをデータに渡す: 3.62 ms</title></path>
+<text x="1021.3" y="615.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">3.62 ms</text>
+</svg>

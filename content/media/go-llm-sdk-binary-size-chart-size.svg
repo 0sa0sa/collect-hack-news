@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">バイナリの大きさ（MB、go build の既定）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ 1 回の API 呼び出し。After は SDK なし。棒の色はビルドの仕方</text>
+<rect x="50" y="124" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="74.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">テンプレートなし</text>
+<rect x="254" y="124" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="278.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template を使う</text>
+<rect x="508" y="124" width="16" height="16" rx="3" fill="#00b894"/>
+<text x="532.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template + クライアントをデータに渡す</text>
+<line x1="330.0" y1="164" x2="330.0" y2="654" stroke="#e5e5e5"/>
+<text x="330.0" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0 MB</text>
+<line x1="513.7" y1="164" x2="513.7" y2="654" stroke="#e5e5e5"/>
+<text x="513.7" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20 MB</text>
+<line x1="697.4" y1="164" x2="697.4" y2="654" stroke="#e5e5e5"/>
+<text x="697.4" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">40 MB</text>
+<line x1="881.1" y1="164" x2="881.1" y2="654" stroke="#e5e5e5"/>
+<text x="881.1" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">60 MB</text>
+<line x1="1064.8" y1="164" x2="1064.8" y2="654" stroke="#e5e5e5"/>
+<text x="1064.8" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">80 MB</text>
+<line x1="330" y1="164" x2="330" y2="654" stroke="#666666" stroke-width="1.5"/>
+<text x="314.0" y="225.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">net/http 直接（After）</text>
+<path d="M330,170.0 H410.9447872054141 Q414.9447872054141,170.0 414.9447872054141,174.0 V196.0 Q414.9447872054141,200.0 410.9447872054141,200.0 H330 Z" fill="#257de0"><title>net/http 直接（After） / テンプレートなし: 9.2 MB</title></path>
+<text x="422.9" y="191.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">9.2 MB</text>
+<path d="M330,202.0 H435.9912824001901 Q439.9912824001901,202.0 439.9912824001901,206.0 V228.0 Q439.9912824001901,232.0 435.9912824001901,232.0 H330 Z" fill="#f47230"><title>net/http 直接（After） / html/template を使う: 12.0 MB</title></path>
+<text x="448.0" y="223.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">12.0 MB</text>
+<path d="M330,234.0 H436.0105236990751 Q440.0105236990751,234.0 440.0105236990751,238.0 V260.0 Q440.0105236990751,264.0 436.0105236990751,264.0 H330 Z" fill="#00b894"><title>net/http 直接（After） / html/template + クライアントをデータに渡す: 12.0 MB</title></path>
+<text x="448.0" y="255.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">12.0 MB</text>
+<text x="314.0" y="345.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">Anthropic SDK</text>
+<path d="M330,290.0 H477.4542150095294 Q481.4542150095294,290.0 481.4542150095294,294.0 V316.0 Q481.4542150095294,320.0 477.4542150095294,320.0 H330 Z" fill="#257de0"><title>Anthropic SDK / テンプレートなし: 16.5 MB</title></path>
+<text x="489.5" y="311.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">16.5 MB</text>
+<path d="M330,322.0 H539.8366459579411 Q543.8366459579411,322.0 543.8366459579411,326.0 V348.0 Q543.8366459579411,352.0 539.8366459579411,352.0 H330 Z" fill="#f47230"><title>Anthropic SDK / html/template を使う: 23.3 MB</title></path>
+<text x="551.8" y="343.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">23.3 MB</text>
+<path d="M330,354.0 H657.9334655754201 Q661.9334655754201,354.0 661.9334655754201,358.0 V380.0 Q661.9334655754201,384.0 657.9334655754201,384.0 H330 Z" fill="#00b894"><title>Anthropic SDK / html/template + クライアントをデータに渡す: 36.1 MB</title></path>
+<text x="669.9" y="375.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">36.1 MB</text>
+<text x="314.0" y="465.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">OpenAI SDK</text>
+<path d="M330,410.0 H606.1530913409715 Q610.1530913409715,410.0 610.1530913409715,414.0 V436.0 Q610.1530913409715,440.0 606.1530913409715,440.0 H330 Z" fill="#257de0"><title>OpenAI SDK / テンプレートなし: 30.5 MB</title></path>
+<text x="618.2" y="431.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">30.5 MB</text>
+<path d="M330,442.0 H651.5638700775887 Q655.5638700775887,442.0 655.5638700775887,446.0 V468.0 Q655.5638700775887,472.0 651.5638700775887,472.0 H330 Z" fill="#f47230"><title>OpenAI SDK / html/template を使う: 35.4 MB</title></path>
+<text x="663.6" y="463.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">35.4 MB</text>
+<path d="M330,474.0 H833.6126228314835 Q837.6126228314835,474.0 837.6126228314835,478.0 V500.0 Q837.6126228314835,504.0 833.6126228314835,504.0 H330 Z" fill="#00b894"><title>OpenAI SDK / html/template + クライアントをデータに渡す: 55.3 MB</title></path>
+<text x="845.6" y="495.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">55.3 MB</text>
+<text x="314.0" y="585.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">両方の SDK</text>
+<path d="M330,530.0 H701.2975119897294 Q705.2975119897294,530.0 705.2975119897294,534.0 V556.0 Q705.2975119897294,560.0 701.2975119897294,560.0 H330 Z" fill="#257de0"><title>両方の SDK / テンプレートなし: 40.9 MB</title></path>
+<text x="713.3" y="551.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">40.9 MB</text>
+<path d="M330,562.0 H764.3764044826528 Q768.3764044826528,562.0 768.3764044826528,566.0 V588.0 Q768.3764044826528,592.0 764.3764044826528,592.0 H330 Z" fill="#f47230"><title>両方の SDK / html/template を使う: 47.7 MB</title></path>
+<text x="776.4" y="583.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">47.7 MB</text>
+<path d="M330,594.0 H1058.1428571428569 Q1062.1428571428569,594.0 1062.1428571428569,598.0 V620.0 Q1062.1428571428569,624.0 1058.1428571428569,624.0 H330 Z" fill="#00b894"><title>両方の SDK / html/template + クライアントをデータに渡す: 79.7 MB</title></path>
+<text x="1070.1" y="615.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">79.7 MB</text>
+<text x="50.0" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">-ldflags=&#x27;-s -w&#x27;（シンボル表とデバッグ情報を外す）の値は本文の表に</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">リンクされた SDK のサービスメソッドの数（個）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">go tool nm で (*XxxService).Method の形のシンボルを数えた。呼んでいるのは各 SDK で 1 個だけ</text>
+<rect x="50" y="124" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="74.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">テンプレートなし</text>
+<rect x="254" y="124" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="278.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template を使う</text>
+<rect x="508" y="124" width="16" height="16" rx="3" fill="#00b894"/>
+<text x="532.0" y="138.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">html/template + クライアントをデータに渡す</text>
+<line x1="330.0" y1="164" x2="330.0" y2="654" stroke="#e5e5e5"/>
+<text x="330.0" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="484.3" y1="164" x2="484.3" y2="654" stroke="#e5e5e5"/>
+<text x="484.3" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="638.7" y1="164" x2="638.7" y2="654" stroke="#e5e5e5"/>
+<text x="638.7" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<line x1="793.0" y1="164" x2="793.0" y2="654" stroke="#e5e5e5"/>
+<text x="793.0" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">600</text>
+<line x1="947.4" y1="164" x2="947.4" y2="654" stroke="#e5e5e5"/>
+<text x="947.4" y="678.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">800</text>
+<line x1="330" y1="164" x2="330" y2="654" stroke="#666666" stroke-width="1.5"/>
+<text x="314.0" y="225.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">Anthropic SDK</text>
+<path d="M330,170.0 H330.5 Q331,170.0 331,170.5 V199.5 Q331,200.0 330.5,200.0 H330 Z" fill="#257de0"><title>Anthropic SDK / テンプレートなし: 1</title></path>
+<text x="339.0" y="191.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1</text>
+<path d="M330,202.0 H330.5 Q331,202.0 331,202.5 V231.5 Q331,232.0 330.5,232.0 H330 Z" fill="#f47230"><title>Anthropic SDK / html/template を使う: 1</title></path>
+<text x="339.0" y="223.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1</text>
+<path d="M330,234.0 H657.0559006211181 Q661.0559006211181,234.0 661.0559006211181,238.0 V260.0 Q661.0559006211181,264.0 657.0559006211181,264.0 H330 Z" fill="#00b894"><title>Anthropic SDK / html/template + クライアントをデータに渡す: 429</title></path>
+<text x="669.1" y="255.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">429</text>
+<text x="314.0" y="385.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">OpenAI SDK</text>
+<path d="M330,330.0 H330.5 Q331,330.0 331,330.5 V359.5 Q331,360.0 330.5,360.0 H330 Z" fill="#257de0"><title>OpenAI SDK / テンプレートなし: 1</title></path>
+<text x="339.0" y="351.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1</text>
+<path d="M330,362.0 H330.5 Q331,362.0 331,362.5 V391.5 Q331,392.0 330.5,392.0 H330 Z" fill="#f47230"><title>OpenAI SDK / html/template を使う: 1</title></path>
+<text x="339.0" y="383.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1</text>
+<path d="M330,394.0 H707.9875776397516 Q711.9875776397516,394.0 711.9875776397516,398.0 V420.0 Q711.9875776397516,424.0 707.9875776397516,424.0 H330 Z" fill="#00b894"><title>OpenAI SDK / html/template + クライアントをデータに渡す: 495</title></path>
+<text x="720.0" y="415.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">495</text>
+<text x="314.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">両方の SDK</text>
+<path d="M330,490.0 H330.7716920760399 Q331.5433841520798,490.0 331.5433841520798,490.7716920760399 V519.2283079239601 Q331.5433841520798,520.0 330.7716920760399,520.0 H330 Z" fill="#257de0"><title>両方の SDK / テンプレートなし: 2</title></path>
+<text x="339.5" y="511.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2</text>
+<path d="M330,522.0 H330.7716920760399 Q331.5433841520798,522.0 331.5433841520798,522.7716920760399 V551.2283079239601 Q331.5433841520798,552.0 330.7716920760399,552.0 H330 Z" fill="#f47230"><title>両方の SDK / html/template を使う: 2</title></path>
+<text x="339.5" y="543.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2</text>
+<path d="M330,554.0 H1039.0434782608695 Q1043.0434782608695,554.0 1043.0434782608695,558.0 V580.0 Q1043.0434782608695,584.0 1039.0434782608695,584.0 H330 Z" fill="#00b894"><title>両方の SDK / html/template + クライアントをデータに渡す: 924</title></path>
+<text x="1051.0" y="575.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">924</text>
+</svg>

@@ -1,0 +1,103 @@
+[before 1] $ go version && go list -m github.com/anthropics/anthropic-sdk-go github.com/openai/openai-go/v4
+go version go1.27.5 linux/arm64
+github.com/anthropics/anthropic-sdk-go v1.84.0
+github.com/openai/openai-go/v4 v4.9.0
+[exit 0, 0.01 s]
+[before 2] $ python3 ../measure.py build before sdk-anthropic sdk-openai sdk-both
+sdk-anthropic  plain      default  16.49 MB   -s -w  11.08 MB
+sdk-anthropic  tmpl       default  23.28 MB   -s -w  15.60 MB
+sdk-anthropic  tmplclient default  36.14 MB   -s -w  24.51 MB
+sdk-openai     plain      default  30.50 MB   -s -w  20.05 MB
+sdk-openai     tmpl       default  35.45 MB   -s -w  23.33 MB
+sdk-openai     tmplclient default  55.27 MB   -s -w  37.36 MB
+sdk-both       plain      default  40.86 MB   -s -w  26.80 MB
+sdk-both       tmpl       default  47.73 MB   -s -w  31.33 MB
+sdk-both       tmplclient default  79.72 MB   -s -w  53.81 MB
+[exit 0, 68.28 s]
+[before 3] $ python3 ../measure.py check before sdk-anthropic sdk-openai sdk-both
+/v1/chat/completions   body {"messages": [{"content": "hello", "role": "user"}], "model": "test-model"}
+/v1/messages           body {"max_tokens": 64, "messages": [{"content": [{"text": "hello", "type": "text"}], "role": "user"}], "model": "test-model"}
+CHECK OK: 18 binaries printed the expected reply, 24 requests
+[exit 0, 1.25 s]
+[before 4] $ python3 ../measure.py symbols before sdk-anthropic sdk-openai sdk-both
+sdk-anthropic  plain      anthropic   7355 sym   1.41 MB  openai      0 sym   0.00 MB  service methods    1
+sdk-anthropic  tmpl       anthropic  14841 sym   2.07 MB  openai      0 sym   0.00 MB  service methods    1
+sdk-anthropic  tmplclient anthropic  31203 sym   5.06 MB  openai      0 sym   0.00 MB  service methods  429
+sdk-openai     plain      anthropic      0 sym   0.00 MB  openai  33180 sym   4.59 MB  service methods    1
+sdk-openai     tmpl       anthropic      0 sym   0.00 MB  openai  37051 sym   4.99 MB  service methods    1
+sdk-openai     tmplclient anthropic      0 sym   0.00 MB  openai  61889 sym   9.16 MB  service methods  495
+sdk-both       plain      anthropic  14979 sym   2.08 MB  openai  33227 sym   4.59 MB  service methods    2
+sdk-both       tmpl       anthropic  17490 sym   2.45 MB  openai  37051 sym   4.99 MB  service methods    2
+sdk-both       tmplclient anthropic  32661 sym   5.31 MB  openai  61889 sym   9.16 MB  service methods  924
+[exit 0, 1.16 s]
+[before 5] $ python3 ../measure.py buildtime before sdk-both
+sdk-both warm-up:  61.38 s  identical=True
+sdk-both run 1:  44.99 s  identical=True
+sdk-both run 2:  53.51 s  identical=True
+sdk-both run 3:  50.85 s  identical=True
+sdk-both run 4:  48.58 s  identical=True
+sdk-both run 5:  45.73 s  identical=True
+sdk-both: median 48.58 s (min 44.99, max 53.51)
+[exit 0, 306.24 s]
+[before 6] $ python3 ../measure.py startup before sdk-anthropic sdk-openai sdk-both
+sdk-anthropic-plain        median   2.32 ms (1.37-3.98)  max RSS  22.1 MB
+sdk-anthropic-tmpl         median   2.15 ms (1.49-4.22)  max RSS  22.1 MB
+sdk-anthropic-tmplclient   median   2.53 ms (1.64-4.62)  max RSS  22.1 MB
+sdk-openai-plain           median   2.57 ms (1.70-7.19)  max RSS  22.1 MB
+sdk-openai-tmpl            median   2.82 ms (1.84-5.40)  max RSS  22.1 MB
+sdk-openai-tmplclient      median   3.34 ms (2.17-5.24)  max RSS  22.1 MB
+sdk-both-plain             median   3.50 ms (2.22-10.29)  max RSS  22.1 MB
+sdk-both-tmpl              median   3.52 ms (2.29-5.96)  max RSS  22.1 MB
+sdk-both-tmplclient        median   4.18 ms (2.93-7.02)  max RSS  28.1 MB
+[exit 0, 1.59 s]
+[after 1] $ go version && echo "SDK packages in direct: $(go list -deps ./cmd/direct | grep -c -E 'anthropic|openai')"
+go version go1.27.5 linux/arm64
+SDK packages in direct: 0
+[exit 0, 0.03 s]
+[after 2] $ python3 ../measure.py build after direct
+direct         plain      default   9.25 MB   -s -w   6.29 MB
+direct         tmpl       default  11.98 MB   -s -w   8.19 MB
+direct         tmplclient default  11.98 MB   -s -w   8.19 MB
+[exit 0, 1.64 s]
+[after 3] $ python3 ../measure.py check after direct
+/v1/chat/completions   body {"messages": [{"content": "hello", "role": "user"}], "model": "test-model"}
+/v1/messages           body {"max_tokens": 64, "messages": [{"content": [{"text": "hello", "type": "text"}], "role": "user"}], "model": "test-model"}
+request bodies identical to the SDK programs (Before)
+CHECK OK: 6 binaries printed the expected reply, 12 requests
+[exit 0, 0.47 s]
+[after 4] $ python3 ../measure.py symbols after direct
+direct         plain      anthropic      0 sym   0.00 MB  openai      0 sym   0.00 MB  service methods    0
+direct         tmpl       anthropic      0 sym   0.00 MB  openai      0 sym   0.00 MB  service methods    0
+direct         tmplclient anthropic      0 sym   0.00 MB  openai      0 sym   0.00 MB  service methods    0
+[exit 0, 0.18 s]
+[after 5] $ python3 ../measure.py buildtime after direct
+direct warm-up:   0.24 s  identical=True
+direct run 1:   0.06 s  identical=True
+direct run 2:   0.06 s  identical=True
+direct run 3:   0.06 s  identical=True
+direct run 4:   0.06 s  identical=True
+direct run 5:   0.06 s  identical=True
+direct: median 0.06 s (min 0.06, max 0.06)
+[exit 0, 1.32 s]
+[after 6] $ python3 ../measure.py startup after direct
+direct-plain               median   1.20 ms (0.83-2.45)  max RSS  22.1 MB
+direct-tmpl                median   1.26 ms (0.85-2.56)  max RSS  22.1 MB
+direct-tmplclient          median   1.14 ms (0.83-3.19)  max RSS  22.1 MB
+[exit 0, 0.27 s]
+[after 7] $ python3 ../measure.py compare
+binary                           size      -s -w  vs direct  SDK syms   svc    start
+direct-plain                 9.25 MB   6.29 MB    +0.00MB         0     0   1.20ms
+direct-tmpl                 11.98 MB   8.19 MB    +0.00MB         0     0   1.26ms
+direct-tmplclient           11.98 MB   8.19 MB    +0.00MB         0     0   1.14ms
+sdk-anthropic-plain         16.49 MB  11.08 MB    +7.24MB      7355     1   2.32ms
+sdk-anthropic-tmpl          23.28 MB  15.60 MB   +11.31MB     14841     1   2.15ms
+sdk-anthropic-tmplclient    36.14 MB  24.51 MB   +24.16MB     31203   429   2.53ms
+sdk-openai-plain            30.50 MB  20.05 MB   +21.25MB     33180     1   2.57ms
+sdk-openai-tmpl             35.45 MB  23.33 MB   +23.47MB     37051     1   2.82ms
+sdk-openai-tmplclient       55.27 MB  37.36 MB   +43.29MB     61889   495   3.34ms
+sdk-both-plain              40.86 MB  26.80 MB   +31.61MB     48206     2   3.50ms
+sdk-both-tmpl               47.73 MB  31.33 MB   +35.75MB     54541     2   3.52ms
+sdk-both-tmplclient         79.72 MB  53.81 MB   +67.74MB     94550   924   4.18ms
+cache-less build sdk-both: median 48.58 s (44.99-53.51)
+cache-less build direct: median 0.06 s (0.06-0.06)
+control: html/template + client in direct adds 2.73 MB; the SDKs add 67.74 MB
