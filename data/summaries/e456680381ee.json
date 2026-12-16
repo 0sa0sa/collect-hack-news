@@ -1,0 +1,26 @@
+{
+ "id": "e456680381ee",
+ "url": "https://sparkyniner.github.io/undertone/",
+ "title": "Show HN: Undertone – Offline encrypted messaging using near-ultrasonic sound",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50914988",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:27Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事は本文を取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめたものです。Undertone は、近超音波（人の耳に聞こえるかどうかの境目にある高い音）を使い、インターネットなしで暗号化したメッセージを送り合うツールとして Hacker News で紹介されました。\n\n使い方を説明するコメントによると、両方の端末で機能をオンにし、メッセージ画面から連絡先を追加します。端末どうしを近づけて鍵（暗号の作成と解読に使うデータ）を交換すれば、あとは音で文字をやり取りできます。相手に音が届かないときは第三の端末が中継でき、その端末は中身を読めないとされています。ラズベリーパイのような専用の機器が要らない点を評価する声もありました。\n\n一方で、実際に試した人からは、送信音が聞こえて耳が不快だという感想や、Android 端末でマイクの許可エラーや画面の固まりが起きたという報告が出ています。暗号の方式、通信速度、届く距離といった技術的な詳細は、渡された情報からは分かりません。",
+ "points": [
+  "本文は取得できず、内容はタイトルと議論のコメントから分かる範囲に限られる",
+  "近超音波で端末どうしをつなぎ、ネットなしで暗号化メッセージを送るツールとされる",
+  "最初に端末を近づけて鍵を交換し、その後に音で文字をやり取りする",
+  "音が届かない相手には第三の端末が中継でき、中継役は中身を読めないという",
+  "送信音が聞こえて不快という感想や、Android で動かないという報告がある"
+ ],
+ "why_you": "インターネットを介さず手元の端末どうしだけで通信する試みで、「ローカル実行」の関心に重なります。専用機器なしで端末の音の入出力を通信に使う発想は、開発のヒントにもなりそうです。",
+ "discussion": "全体としては好意的で、発想の面白さや、特別な機器が要らない手軽さをほめる声が多く見られます。応用先としては、家庭内の IoT 機器（ネットにつながる家電など）の連携、AI エージェント間の通信、ロボット、無線通信の仕組みを教える教材などが挙がりました。\n\n懸念は主に 2 つです。1 つは**音そのものの問題**で、40 歳を超えていても聞こえて不快だったという感想や、若い人や犬には聞こえてしまうという冗談まじりの指摘があります。もう 1 つは**安全面**で、中身を暗号化しても送信していること自体は周囲のマイクに知られ、妨害や再送攻撃（録音した信号を流し直す攻撃）を受けうるという意見です。\n\nほかに、Android で動かないという報告や、2014 年に話題になった Quietnet など、似た先行例の紹介もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"90\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">音で暗号メッセージを運ぶ</text><text x=\"600\" y=\"150\" font-size=\"28\" fill=\"#5d6962\">先に端末を近づけて鍵を交換</text><rect x=\"60\" y=\"220\" width=\"290\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"205\" y=\"295\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">送る端末</text><text x=\"205\" y=\"345\" font-size=\"28\" fill=\"#17211b\">暗号化して送信</text><rect x=\"455\" y=\"220\" width=\"290\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"600\" y=\"295\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">中継する端末</text><text x=\"600\" y=\"345\" font-size=\"28\" fill=\"#5d6962\">中身は読めない</text><rect x=\"850\" y=\"220\" width=\"290\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"995\" y=\"295\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">受け取る端末</text><text x=\"995\" y=\"345\" font-size=\"28\" fill=\"#17211b\">鍵で解読</text><line x1=\"360\" y1=\"305\" x2=\"445\" y2=\"305\" stroke=\"#2f6b12\" stroke-width=\"6\" marker-end=\"url(#arrow)\"/><line x1=\"755\" y1=\"305\" x2=\"840\" y2=\"305\" stroke=\"#2f6b12\" stroke-width=\"6\" marker-end=\"url(#arrow)\"/><text x=\"600\" y=\"445\" font-size=\"28\" fill=\"#5d6962\">中継は相手に届かないときに使う</text><rect x=\"250\" y=\"500\" width=\"700\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"561\" font-size=\"30\" fill=\"#c4501a\">送信の事実は周囲のマイクに届く</text></g></svg>",
+ "diagram_caption": "コメントから分かる、音によるメッセージの流れと弱点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "f48bdd6fa894",
+ "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+ "title": "Gemini Live 1 and Gemini Live Duplex 1",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50925298",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:02:55Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Googleは、リアルタイムで音声と映像の会話ができるAIモデル「Gemini Live 1」と「Gemini Live Duplex 1」を発表した。目玉のDuplex 1は、同社初の全二重（電話のように双方が同時に話し、聞ける方式）モデルである。従来の音声AIは交代で話すのが前提で、利用者の短い相づちでも発話が止まりがちだった。Duplex 1は利用者の映像、利用者の音声、自分の音声を1本の連続した流れとして扱い、話しながら見聞きを続ける。相づちを打つほか、誤りに気づけば自分から口を挟むこともあるという。主に英語向けに最適化されている。\n\nLive 1は、電話応対などの音声エージェント（声で用件をこなすAI）を本番運用するためのモデルで、70以上の言語に対応する。Googleは、外部ツールを何段階も呼び出す間の話し方が自然になり、多言語での作業完了率も前モデルの79.2%から88.0%に上がったとしている。両モデルとも、繰り返し使う入力を保存して再利用するキャッシュに対応し、その分の入力料金は95%引きになる。\n\n同社は、映像を流しながらの会話力を測る評価基準「LiveAV-Bench」も公開した。生成音声には、耳では分からない電子透かしSynthIDが入る。両モデルはGoogle AI StudioとAPIで試せ、Live 1はモバイル版Geminiアプリにも順次提供される。性能の数値や順位は、いずれも発表元のGoogleが示したものである。",
+ "points": [
+  "Duplex 1は見る・聞く・話すを同時に行う、Google初の全二重モデル。",
+  "利用者の相づちでは話を止めず、AIの側から相づちや割り込みもできるとされる。",
+  "Live 1は70以上の言語に対応し、本番の音声エージェント向けに作られている。",
+  "両モデルともキャッシュされた入力が95%引きになり、長い会話の費用を抑えやすい。",
+  "映像を流しながらの会話力を測る新しい評価基準LiveAV-Benchも公開された。"
+ ],
+ "why_you": "「AIエージェント・LLM開発」に直結する発表で、音声エージェントをAPIで作る際のモデル選びの材料になる。非同期のツール呼び出しやキャッシュ割引など、実装と運用費に関わる変更も含まれる。",
+ "discussion": "好意的な声と注文が入り混じっている。**費用**では、OpenAIの音声モデルより安く済みそうだと歓迎する意見がある。一方、Duplex 1は実際に動かすと1時間6ドルほどになるとの試算を示し、用途を広げるには1ドル未満が必要だとするコメントもあった。\n\n**会話の質**では、割り込まれた後の立て直しはOpenAIのGPT-Liveに及ばないという感想や、AIに話を遮られるのは不快だろうという懸念、声の雰囲気が企業的で苦手だという不満が出ている。複数人の会話で、誰に向けた発言かを聞き分けられるのかという疑問もあった。\n\n**名称**については、少し前に出たGemini 4 Liveと紛らわしいとの指摘が複数ある。用途としては、人と交流するロボットやスマートグラスへの期待が挙がった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"60\" y=\"70\" font-size=\"40\" font-weight=\"bold\">交代で話すAIと、同時に動くAI</text><text x=\"60\" y=\"138\" font-size=\"30\" fill=\"#5d6962\">従来の音声AI：交代制</text><g stroke=\"#5d6962\" stroke-width=\"2\"><rect x=\"60\" y=\"158\" width=\"260\" height=\"76\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"333\" y=\"158\" width=\"260\" height=\"76\" rx=\"8\" fill=\"#e3eeda\"/><rect x=\"606\" y=\"158\" width=\"260\" height=\"76\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"879\" y=\"158\" width=\"260\" height=\"76\" rx=\"8\" fill=\"#e3eeda\"/></g><g font-size=\"28\" text-anchor=\"middle\"><text x=\"190\" y=\"206\">あなたが話す</text><text x=\"463\" y=\"206\">AIが話す</text><text x=\"736\" y=\"206\">あなたが話す</text><text x=\"1009\" y=\"206\">AIが話す</text></g><text x=\"60\" y=\"308\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">Gemini Live Duplex 1：同時進行</text><g font-size=\"28\"><text x=\"60\" y=\"374\">あなたの映像</text><text x=\"60\" y=\"460\">あなたの音声</text><text x=\"60\" y=\"546\">Geminiの音声</text></g><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"><rect x=\"320\" y=\"330\" width=\"819\" height=\"68\" rx=\"8\"/><rect x=\"320\" y=\"416\" width=\"819\" height=\"68\" rx=\"8\"/></g><rect x=\"320\" y=\"502\" width=\"819\" height=\"68\" rx=\"8\" fill=\"#2f6b12\"/><g font-size=\"28\" text-anchor=\"middle\"><text x=\"729\" y=\"374\">止まらず見続ける</text><text x=\"729\" y=\"460\">止まらず聞き続ける</text><text x=\"729\" y=\"546\" fill=\"#ffffff\">話す・相づち・割り込み</text></g><text x=\"600\" y=\"632\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">話しながら、見て聞ける</text></g></svg>",
+ "diagram_caption": "交代制の音声AIと、3つの流れが並行する全二重方式の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

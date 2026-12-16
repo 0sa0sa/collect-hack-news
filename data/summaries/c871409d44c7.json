@@ -1,0 +1,26 @@
+{
+ "id": "c871409d44c7",
+ "url": "https://marlinski.org/2026/12/13/bumblebee-toy-drones-3d-mapping.html",
+ "title": "Mapping my living room with a toy drone",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50874877",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:34Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "安価な WiFi トイドローンの低画質な映像だけから、居間の 3D モデルを作った週末プロジェクトの記録である。筆者はまずアプリを逆コンパイルして通信方式を読み解き、Rust で操縦と映像受信を実装した。ノート PC とドローンの間には小型マイコンを置いて通信を中継し、PC が無応答になると着陸などの安全動作に移るようにしている。\n\n3D 化は失敗から始まった。自作の SLAM（自分の位置と周囲の地図を同時に推定する技術）も、定番ソフトの COLMAP も、粗い画質やぶれのために画像間の対応点が足りず、断片的な結果に終わった。転機は VGGT（複数の画像からカメラ位置と奥行きを一度に推定する AI モデル）で、事前のカメラ校正なしに、32 枚の画像から部屋と分かる形が得られた。\n\n飛行全体を扱うため、鮮明なコマを選んで 24 枚ずつ、8 枚を重ねて処理し、つなぎ合わせた。さらに、同じ場所に戻ったことを見つけてずれを直すループ閉じ込みと、多数の奥行き情報を 1 つの面にまとめる TSDF 融合を加えた。ループ地点のずれは、場面の大きさの 20.6% から 4.5% に減ったという。飛行映像を実時間で流して地図を作る版も試したが、約 12 秒遅れで粗く、途中で追跡を失うこともある。自動操縦はこれからの課題だ。",
+ "points": [
+  "トイドローンの低画質な映像から、カメラ校正なしで居間の 3D モデルを復元した。",
+  "自作 SLAM と COLMAP は、画像間の確かな対応点が足りず断片的な結果になった。",
+  "VGGT は 32 枚の画像から、壁や棚、ソファと分かる形を再現した。",
+  "床向きのカメラは模様や物を捉えやすく、460 枚中 424 枚の位置を推定できた。",
+  "実時間版は約 12 秒遅れで動くが、直近のコマだけに頼るため追跡が途切れやすい。"
+ ],
+ "why_you": "「3D・Webグラフィックス」に関心があるなら、普通の動画から奥行き、点群、メッシュへと 3D データができていく流れを、失敗例も含めて追える。完成したメッシュは記事内で読み込み、動かして見ることができる。",
+ "discussion": "全体に好意的で、具体的な改善案が多い。機材については、開発キットがありカメラ画質も良い Tello のほうが向くという意見があった。手法の面では、屋内に弱い SIFT（画像の特徴点を見つける手法）を新しい手法に替える案や、動きぶれに強い奥行き推定の論文、SLAM の工程の多くを 1 つのモデルで担う MapAnything が紹介された。\n\nSLAM の自作は非常に複雑なので、既存のコードを使うべきだという経験談もある。また、校正や飛行計画、LiDAR（レーザーによる測距）がなくても復元できるのは従来の写真測量も同じだ、という指摘があった。ただし、実寸の復元には何らかの絶対的な計測が必要だろうとも述べている。ほかに、Linux で使えるオープンソースの写真測量ソフトを尋ねる声や、3D 表示にキーボード操作を望む声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">飛行映像から部屋の3Dモデルへ</text><rect x=\"50\" y=\"140\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"208\" font-size=\"30\" font-weight=\"bold\">鮮明なコマ選び</text><text x=\"210\" y=\"260\" font-size=\"28\" fill=\"#5d6962\">0.5秒ごとに1枚</text><rect x=\"440\" y=\"140\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"208\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">VGGTで推定</text><text x=\"600\" y=\"260\" font-size=\"28\" fill=\"#5d6962\">カメラ位置と奥行き</text><rect x=\"830\" y=\"140\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"208\" font-size=\"30\" font-weight=\"bold\">区間をつなぐ</text><text x=\"990\" y=\"260\" font-size=\"28\" fill=\"#5d6962\">24枚ずつ8枚重複</text><rect x=\"570\" y=\"380\" width=\"580\" height=\"180\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"860\" y=\"432\" font-size=\"30\" font-weight=\"bold\">誤差を減らす</text><text x=\"860\" y=\"482\" font-size=\"28\" fill=\"#5d6962\">同じ場所を見つけずれを補正</text><text x=\"860\" y=\"530\" font-size=\"28\" fill=\"#5d6962\">奥行きを1つの面に融合</text><rect x=\"50\" y=\"380\" width=\"440\" height=\"180\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"270\" y=\"460\" font-size=\"34\" font-weight=\"bold\" fill=\"#ffffff\">部屋の3Dモデル</text><text x=\"270\" y=\"512\" font-size=\"28\" fill=\"#ffffff\">カメラの事前校正なし</text><text x=\"600\" y=\"630\" font-size=\"28\" fill=\"#c4501a\">対応点に頼る従来手法は断片的</text></g><g stroke=\"#5d6962\" stroke-width=\"5\" fill=\"none\"><path d=\"M378 220H418\"/><path d=\"M768 220H808\"/><path d=\"M990 308V352\"/><path d=\"M562 470H514\"/></g><g fill=\"#5d6962\"><path d=\"M416 208L434 220L416 232Z\"/><path d=\"M806 208L824 220L806 232Z\"/><path d=\"M978 350L990 370L1002 350Z\"/><path d=\"M516 458L498 470L516 482Z\"/></g></svg>",
+ "diagram_caption": "映像のコマを選び、推定・結合・補正で部屋を復元する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

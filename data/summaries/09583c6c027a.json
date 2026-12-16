@@ -1,0 +1,26 @@
+{
+ "id": "09583c6c027a",
+ "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+ "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50924548",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:03:34Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "iPhoneやiPadで、カメラの利用を「許可しない」と選んだアプリにも、カメラのライブ映像が届いてしまう脆弱性（CVE-2026-86990）の解説記事。原因は、カメラを管理するデーモン（裏で動き続けるシステムのプログラム）の確認漏れにある。カメラの入力元を表す「ソース」には、持ち主のアプリと、そのアプリのカメラ権限の有無が記録されている。ところがデーモンは、sourceToken（ソースを指す番号）だけを頼りに全アプリのソースから該当するものを探し、依頼してきたアプリが持ち主かどうかを確かめていなかった。\n\n筆者の実証アプリは、Apple純正の「Measure」アプリ用に作られたソースの番号を送り、Measureの権限で映像を受け取った。番号は1ずつ増える連番で、現在の値はカメラ権限がなくても調べられる。そのため、Measureを開く前後の値を比べれば候補を絞り込める。アプリ内で行われる権限チェックも回避しているが、自分の番号のままでは真っ黒な映像しか届かず、他アプリの番号を使うことが攻撃の要になる。検証したiPadでは、実証アプリに戻ると緑色のカメラ使用表示が消え、その後も映像は届き続けた。\n\nAppleは2026年10月26日、iOS/iPadOS 27.2、26.7.2、18.7.11のほか、macOSとvisionOSの更新でも修正した。修正後は、依頼元の監査トークン（プロセスの身元を示す情報）を持ち主のものと照合し、一致したときだけソースを返す。",
+ "points": [
+  "カメラを「許可しない」にしても、アプリがライブ映像を受け取れる脆弱性があった。",
+  "原因は、デーモンが番号だけでソースを探し、依頼元が持ち主かを確認しなかったこと。",
+  "番号は連番なので、Measureを開く前後の値から候補を絞り込めた。",
+  "検証機では、映像が届き続けている間もカメラ使用中の緑色の表示が消えていた。",
+  "iOS/iPadOS 27.2、26.7.2、18.7.11などで、持ち主を照合する修正が入った。"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心がある人にとって、権限の有無だけでなく「その権限は誰のものか」まで確かめる大切さが分かる実例です。手元の端末が修正済みの版になっているかを確認するきっかけにもなります。",
+ "discussion": "脆弱性そのものへの反応と、記事の書き方への不満に分かれている。前者では、権限に加えてカメラ使用表示まで機能しなかった点を問題視し、確実に働く表示をなぜ設計できないのかと問う声がある。AppleのFaceTimeチームにいたというコメントは、当時は緑色の点の表示がカメラを使うアプリ側に委ねられていたと述べつつ、今は変わっているだろうと断っている。Appleのプライバシー保護の姿勢を疑い、代わりの製品を尋ねる人や、宣伝文句を皮肉る人もいる。\n\n後者では、AIが生成したような文章で読みにくいという批判が複数あり、冒頭を自分で書き直して見せたコメントもある。修正済みの版をもっと目立つ位置に書くべきだという指摘も出ている。このほか、位置情報を許可していないアプリに渡航先を知られていたという、別の体験談も寄せられている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><text x='600' y='62' font-size='40' font-weight='bold'>持ち主を確かめないカメラ権限</text><text x='40' y='132' text-anchor='start' font-weight='bold' fill='#c4501a'>修正前</text><rect x='40' y='150' width='300' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='190' y='205'>拒否されたアプリ</text><text x='190' y='250'>他人の番号を送る</text><rect x='450' y='150' width='300' height='130' rx='12' fill='#e3eeda'/><text x='600' y='205'>カメラデーモン</text><text x='600' y='250'>番号だけで検索</text><rect x='860' y='150' width='300' height='130' rx='12' fill='#e3eeda'/><text x='1010' y='205'>Measureの</text><text x='1010' y='250'>許可済みソース</text><text x='600' y='335' font-weight='bold' fill='#c4501a'>拒否したのに映像が届く</text><line x1='40' y1='365' x2='1160' y2='365' stroke='#5d6962' stroke-width='1'/><text x='40' y='412' text-anchor='start' font-weight='bold' fill='#2f6b12'>修正後</text><rect x='40' y='430' width='300' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='190' y='485'>拒否されたアプリ</text><text x='190' y='530'>他人の番号を送る</text><rect x='450' y='430' width='300' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='485'>カメラデーモン</text><text x='600' y='530'>持ち主も照合</text><rect x='860' y='430' width='300' height='130' rx='12' fill='#e3eeda'/><text x='1010' y='485'>不一致なら</text><text x='1010' y='530'>ソースを返さない</text><text x='600' y='618' font-weight='bold' fill='#2f6b12'>他アプリの権限は使えない</text></g><g stroke='#5d6962' stroke-width='4' marker-end='url(#a)'><line x1='352' y1='215' x2='438' y2='215' marker-end='url(#a)'/><line x1='762' y1='215' x2='848' y2='215' marker-end='url(#a)'/><line x1='352' y1='495' x2='438' y2='495' marker-end='url(#a)'/><line x1='762' y1='495' x2='848' y2='495' marker-end='url(#a)'/></g></svg>",
+ "diagram_caption": "番号だけの検索に持ち主の照合が加わった",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

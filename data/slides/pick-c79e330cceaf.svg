@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">iPhone「システムデータ」肥大の正体</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="700">筆者の端末では、破棄済みの一時データ34GBが消えずに残っていた</text>
+<rect x="48" y="196" width="352" height="212" rx="12" fill="#e3eeda"/>
+<text x="224" y="248" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">① Googleフォト</text>
+<text x="224" y="308" font-size="26" fill="#17211b" text-anchor="middle">一時データを破棄</text>
+<text x="224" y="350" font-size="26" fill="#5d6962" text-anchor="middle">（再取得できる分）</text>
+<path d="M410 302H444" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M440 288L456 302L440 316Z" fill="#2f6b12"/>
+<rect x="465" y="197" width="350" height="210" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="248" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">② OSが削除を拒否</text>
+<text x="640" y="300" font-size="26" fill="#17211b" text-anchor="middle">変更禁止などの印が</text>
+<text x="640" y="338" font-size="26" fill="#17211b" text-anchor="middle">付いていたため</text>
+<text x="640" y="382" font-size="26" fill="#5d6962" text-anchor="middle">（筆者の見立て）</text>
+<path d="M826 302H860" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M856 288L872 302L856 316Z" fill="#2f6b12"/>
+<rect x="880" y="196" width="352" height="212" rx="12" fill="#e3eeda"/>
+<text x="1056" y="248" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">③ 容量を圧迫</text>
+<text x="1056" y="308" font-size="26" fill="#17211b" text-anchor="middle">システムデータが</text>
+<text x="1056" y="356" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">約10GB→約50GB</text>
+<rect x="48" y="440" width="384" height="224" rx="12" fill="#2f6b12"/>
+<text x="240" y="562" font-size="100" font-weight="700" fill="#ffffff" text-anchor="middle">34GB</text>
+<text x="240" y="624" font-size="26" fill="#ffffff" text-anchor="middle">破棄済みデータ435個分</text>
+<circle cx="484" cy="476" r="9" fill="#2f6b12"/>
+<text x="512" y="486" font-size="28" fill="#17211b">Apple配布の診断用設定で内訳が分かる</text>
+<path d="M472 514H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="484" cy="552" r="9" fill="#2f6b12"/>
+<text x="512" y="562" font-size="28" fill="#17211b">iOS 26.1と27で修正されたと推定</text>
+<path d="M472 590H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="484" cy="628" r="9" fill="#c4501a"/>
+<text x="512" y="638" font-size="28" fill="#17211b">消す方法は初期化後の復元しか見つからず</text>
+</svg>

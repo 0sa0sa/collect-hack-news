@@ -1,0 +1,26 @@
+{
+ "id": "75a28b2ae0af",
+ "url": "https://github.com/saadkamal/opensky",
+ "title": "Opensky – Open-source alternative to OpenAI Skydive",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50920909",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:02:29Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "Openskyは、声や文字の指示でパソコンを操作する無料のAIデスクトップエージェント（人に代わって画面操作などを進めるソフト）です。macOS・Windows・Linuxに対応し、アプリの起動、ボタンの指し示し、クリック、スクロール、文字入力などができます。OpenAIの「Skydive」の代替をうたい、MITライセンスで公開されています。\n\n特徴は、使うAIモデルと、画面や音声の処理場所を選べることです。ChatGPTの契約やGeminiなどのクラウドにつなぐほか、Ollama（手元でAIモデルを動かすソフト）とWhisper（音声を文字に変換するモデル）を組み合わせればオフラインでも動きます。「下にスクロール」のような決まった指示は、AIモデルを呼ばずに手元で実行します。作者の測定では、発話の終わりから画面が動くまで約266ミリ秒でした。ただし合成音声と試験用ウィンドウによる値で、複雑な依頼はもっと時間がかかります。\n\nSkydiveは画面映像と音声をモデルに流し続けますが、Openskyで最も近いのはGemini Live接続で、画面の変化を確かめるのは約1秒ごとです。作者も、測り方が違うためどちらが速いかは判断できないとしています。アプリとテストのコードはAIモデルが書いたと説明されています。",
+ "points": [
+  "声や文字でパソコンを操作できる無料のAIエージェントで、主要3種のOSに対応する。",
+  "クラウドのAIと手元で動くAIを選べ、構成次第でオフラインでも使える。",
+  "定型の指示はAIモデルを呼ばずに手元で処理し、待ち時間と費用を抑える。",
+  "Gemini LiveとMiniCPM Liveは、黙っている間もマイクと画面を共有し続ける。",
+  "購入デモは実際には73秒かかり、間を削って33秒に編集したとREADMEに書かれている。"
+ ],
+ "why_you": "AIエージェントに画面操作を任せるとき、どこまでを定型処理で済ませ、どこからモデルに渡すかという設計の実例です。モデルごとの待ち時間や費用の測定もあり、LLMを使った開発の参考になります。",
+ "discussion": "評価は割れています。好意的な声は、ローカルモデルを使えるため画面や文書を大手AI企業に渡さずに済む点や、音声操作によるアクセシビリティ（障害のある人などの使いやすさ）の向上に期待しています。短期間でここまで作られたことへの驚きも目立ちます。\n\n批判で多いのはデモの見せ方です。73秒の実行を33秒に縮めた動画は実際の性能を伝えていない、という指摘が複数あります。また、Skydiveの核は音声や映像を流しながら同時に応答する点にあり、従来型の画面操作モデルを使うだけでは代替にならないという意見も繰り返し出ています。\n\nほかに、長すぎるREADME、急造されたソフトを入れることへの不安、数か月後も保守されるのかという疑問も挙がりました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\">定型は手元で、難しい依頼はAIへ</text><rect x=\"50\" y=\"265\" width=\"320\" height=\"150\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"210\" y=\"328\" font-size=\"30\" font-weight=\"bold\">声・文字の指示</text><text x=\"210\" y=\"378\" font-size=\"28\" fill=\"#5d6962\">声は手元で文字化</text><rect x=\"460\" y=\"265\" width=\"270\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"595\" y=\"328\" font-size=\"28\">内蔵コマンドに</text><text x=\"595\" y=\"378\" font-size=\"28\">一致する？</text><rect x=\"820\" y=\"140\" width=\"340\" height=\"165\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"990\" y=\"207\" font-size=\"30\" font-weight=\"bold\" fill=\"#2f6b12\">手元ですぐ実行</text><text x=\"990\" y=\"260\" font-size=\"28\">例：スクロール</text><rect x=\"820\" y=\"375\" width=\"340\" height=\"195\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"990\" y=\"433\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">AIモデルが判断</text><text x=\"990\" y=\"485\" font-size=\"28\">文字と画面画像を送る</text><text x=\"990\" y=\"535\" font-size=\"28\">クラウドか手元を選択</text><text x=\"700\" y=\"202\" font-size=\"28\" fill=\"#2f6b12\">はい</text><text x=\"700\" y=\"512\" font-size=\"28\" fill=\"#c4501a\">いいえ</text><text x=\"600\" y=\"635\" font-size=\"28\" fill=\"#5d6962\">停止ボタンで中断できる</text></g><g fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\"><path d=\"M370 340 H454\" marker-end=\"url(#arrow)\"/><path d=\"M595 265 V222 H814\" marker-end=\"url(#arrow)\"/><path d=\"M595 415 V472 H814\" marker-end=\"url(#arrow)\"/></g></svg>",
+ "diagram_caption": "ローカルWhisper併用時の指示の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

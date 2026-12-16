@@ -1,0 +1,26 @@
+{
+ "id": "86585237038d",
+ "url": "https://tactile.earth/cloudburst/",
+ "title": "Show HN: A relief map you can pour water on",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50924255",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:47Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。\n\nこの作品は「Cloudburst」という対話型のアートプロジェクトで、レリーフマップ(土地の起伏を立体的に表した地図)の上に水を流し、どう動くかを眺められるものです。作者とみられる投稿者は、以前 Google マップのデザインに携わり、今は趣味で地図を作っていると述べています。雨水の排水設備や地面への浸透などは計算に入れておらず、あくまでアートだと断っています。一方で、自分の故郷の地形を理解する助けにはなったそうです。\n\nコメントでは、自分の住む町の浸水想定区域に水を流してみた人や、近くの湖があふれたときの水の行き先を確かめた人がいます。地図を拡大すると、表示範囲の端が崖のように扱われ、くぼ地にたまった水が滝のように落ちてしまうという挙動も報告されています。使われている技術や地形データの出どころは、コメントからは分かりません。",
+ "points": [
+  "本文は取得できず、内容はすべて議論のコメントに基づく",
+  "Cloudburst は、起伏を表した地図に水を流して動きを眺める対話型のアート作品",
+  "排水設備や地面への浸透は考慮されず、正確な浸水予測を目的としたものではない",
+  "身近な地形で水の流れを試せる点が好評で、作者とみられる人も故郷の地理の理解に役立ったという",
+  "拡大すると表示範囲の端から水が滝のように落ちる、という挙動の報告がある"
+ ],
+ "why_you": "「開発者ツール・ローカル実行」との直接のつながりは、本文がないため確認できません。ただ、コメントには、13 年前は C++ の並列処理が必要だった類似の地形シミュレーションが今はブラウザで動くという話があり、手元の環境でできることの広がりという点で関心に重なると思われます。",
+ "discussion": "全体に好意的で、「素晴らしい」「とても良い」といった感想が目立ちます。特に、**自分の住む地域の地形で試せること**が喜ばれています。\n\n論点の一つは、現実をどこまで反映しているかです。とても正確だと評価する声や、物件が浸水しやすいかを見るのに面白そうだという声があります。一方、湖があふれても自分の側には来ないという見立てと結果が一致したと書いた人は、正確なシミュレーションを意図したものではないと承知のうえだと添えています。作者とみられる投稿者も、排水や浸透は扱わないと説明しています。\n\n不具合らしき指摘もあり、拡大時に画面の端から水が落ちてしまう、検索ができない、という報告が 1 件ずつあります。ほかに、大学時代の課題をもとに、地形の侵食を扱う似た作品を AI に作らせてブラウザで動かしたという人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">起伏のある地図に水を流す</text><path d=\"M80 290 L200 210 L330 350 Q410 430 490 350 L590 270 L700 400 L700 520 L80 520 Z\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><path d=\"M330 350 Q410 430 490 350 Z\" fill=\"#5d6962\"/><g stroke=\"#5d6962\" stroke-width=\"5\" stroke-linecap=\"round\"><line x1=\"340\" y1=\"180\" x2=\"340\" y2=\"220\"/><line x1=\"410\" y1=\"180\" x2=\"410\" y2=\"220\"/><line x1=\"480\" y1=\"180\" x2=\"480\" y2=\"220\"/><line x1=\"375\" y1=\"240\" x2=\"375\" y2=\"280\"/><line x1=\"445\" y1=\"240\" x2=\"445\" y2=\"280\"/></g><text x=\"410\" y=\"155\" font-size=\"28\" text-anchor=\"middle\">水を注ぐ</text><text x=\"410\" y=\"475\" font-size=\"28\" text-anchor=\"middle\">くぼ地にたまる</text><rect x=\"770\" y=\"150\" width=\"370\" height=\"165\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"955\" y=\"205\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2f6b12\">分かること</text><text x=\"955\" y=\"265\" font-size=\"28\" text-anchor=\"middle\">身近な土地の起伏</text><rect x=\"770\" y=\"350\" width=\"370\" height=\"190\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"955\" y=\"405\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c4501a\">考慮しないこと</text><text x=\"955\" y=\"460\" font-size=\"28\" text-anchor=\"middle\">雨水の排水設備</text><text x=\"955\" y=\"507\" font-size=\"28\" text-anchor=\"middle\">地面への浸透</text><text x=\"600\" y=\"610\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">正確な予測ではなくアート作品</text></g></svg>",
+ "diagram_caption": "地図に水を流して分かることと、考慮しないこと",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

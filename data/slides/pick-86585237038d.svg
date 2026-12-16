@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">水を流せる地図「Cloudburst」</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">水の動きを眺めるアート作品で、正確な浸水予測ではない。</text>
+
+<rect x="48" y="184" width="720" height="300" fill="#e3eeda"/>
+<path d="M48 484 L48 330 L190 270 L430 430 L600 430 L700 340 L768 360 L768 484 Z" fill="#d8ded9"/>
+<path d="M48 330 L190 270 L430 430 L600 430 L700 340 L768 360" fill="none" stroke="#5d6962" stroke-width="4" stroke-linejoin="round"/>
+<path d="M378 395 L639 395 L600 430 L430 430 Z" fill="#2f6b12"/>
+<g stroke="#2f6b12" stroke-width="5" stroke-linecap="round">
+<line x1="170" y1="242" x2="170" y2="258"/>
+<line x1="190" y1="242" x2="190" y2="258"/>
+<line x1="210" y1="242" x2="210" y2="258"/>
+</g>
+<line x1="225" y1="275" x2="362" y2="366" stroke="#2f6b12" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="72" y="226" font-size="26" font-weight="700">① 水を注ぐ</text>
+<text x="310" y="295" font-size="26" font-weight="700">② 斜面を流れる</text>
+<text x="508" y="375" font-size="26" font-weight="700" text-anchor="middle">③ くぼ地にたまる</text>
+<text x="72" y="468" font-size="26">土地の起伏を表した地図</text>
+
+<rect x="794" y="186" width="436" height="296" fill="#ffffff" stroke="#d8ded9" stroke-width="4"/>
+<text x="822" y="238" font-size="30" font-weight="700" fill="#c4501a">計算に入れないもの</text>
+<text x="822" y="294" font-size="28">× 雨水の排水設備</text>
+<text x="822" y="342" font-size="28">× 地面への浸透</text>
+<line x1="822" y1="376" x2="1202" y2="376" stroke="#d8ded9" stroke-width="4"/>
+<text x="822" y="438" font-size="30" font-weight="700" fill="#2f6b12">予測ではなく、アート</text>
+
+<rect x="48" y="508" width="384" height="108" fill="#e3eeda"/>
+<rect x="448" y="508" width="384" height="108" fill="#e3eeda"/>
+<rect x="848" y="508" width="384" height="108" fill="#e3eeda"/>
+<g font-size="26" font-weight="700">
+<text x="70" y="552">自分の町の地形でも</text>
+<text x="70" y="592">水の流れを試せる</text>
+<text x="470" y="552">故郷の地形を知る</text>
+<text x="470" y="592">助けになったとの声</text>
+<text x="870" y="552">拡大時に表示の端から</text>
+<text x="870" y="592">水が落ちる報告も</text>
+</g>
+<text x="48" y="660" font-size="26" fill="#5d6962">※本文は取得できず、議論のコメントだけに基づく要約です</text>
+</g>
+</svg>

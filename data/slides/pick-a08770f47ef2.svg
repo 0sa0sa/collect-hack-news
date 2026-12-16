@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">守り専用AI「Gemini Titanium」</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">Googleが発表。欠陥の発見から修正まで担うが、提供先は審査制</text>
+<line x1="48" y1="184" x2="1232" y2="184" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="208" width="296" height="232" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="196" y="300" font-size="34" font-weight="700" fill="#c4501a" text-anchor="middle">攻撃する側</text>
+<text x="196" y="354" font-size="28" text-anchor="middle">AIで攻撃を</text>
+<text x="196" y="392" font-size="28" text-anchor="middle">自動化し始めた</text>
+<line x1="354" y1="324" x2="390" y2="324" stroke="#c4501a" stroke-width="5"/>
+<polygon points="388,312 408,324 388,336" fill="#c4501a"/>
+<rect x="416" y="208" width="816" height="232" rx="12" fill="#e3eeda"/>
+<text x="824" y="256" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">守る側のAI：7分野を1つのモデルで</text>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="2">
+<rect x="440" y="280" width="224" height="136" rx="10"/>
+<rect x="712" y="280" width="224" height="136" rx="10"/>
+<rect x="984" y="280" width="224" height="136" rx="10"/>
+</g>
+<g text-anchor="middle">
+<text x="552" y="340" font-size="34" font-weight="700">見つける</text>
+<text x="552" y="386" font-size="26" fill="#5d6962">欠陥を探す</text>
+<text x="824" y="340" font-size="34" font-weight="700">確かめる</text>
+<text x="824" y="386" font-size="26" fill="#5d6962">悪用できるか</text>
+<text x="1096" y="340" font-size="34" font-weight="700">直す</text>
+<text x="1096" y="386" font-size="26" fill="#5d6962">欠陥をふさぐ</text>
+</g>
+<g stroke="#2f6b12" stroke-width="5">
+<line x1="670" y1="348" x2="690" y2="348"/>
+<line x1="942" y1="348" x2="962" y2="348"/>
+</g>
+<g fill="#2f6b12">
+<polygon points="688,336 706,348 688,360"/>
+<polygon points="960,336 978,348 960,360"/>
+</g>
+<rect x="48" y="472" width="424" height="200" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="260" y="570" font-size="92" font-weight="700" fill="#2f6b12" text-anchor="middle">140件</text>
+<text x="260" y="616" font-size="26" text-anchor="middle">Chromeで見つけた</text>
+<text x="260" y="652" font-size="26" text-anchor="middle">未知の欠陥（同社発表）</text>
+<g fill="#2f6b12">
+<circle cx="528" cy="506" r="8"/>
+<circle cx="528" cy="572" r="8"/>
+<circle cx="528" cy="638" r="8"/>
+</g>
+<g font-size="30">
+<text x="556" y="517">攻撃にも使えるため提供先を限定</text>
+<text x="556" y="583">侵入テストは15分で重大な穴に到達</text>
+<text x="556" y="649">数字は発表元の主張、社内評価も含む</text>
+</g>
+</g>
+</svg>

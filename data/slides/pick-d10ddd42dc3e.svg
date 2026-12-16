@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">Redis社に侵入、顧客DBのバックアップ流出</text>
+<text x="48" y="158" font-size="30" font-weight="600" fill="#2f6b12">被害はDB26個分。packages.redis.io利用者は鍵の交換が必要</text>
+<rect x="48" y="196" width="340" height="220" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="470" y="196" width="340" height="220" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="892" y="196" width="340" height="220" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<g text-anchor="middle">
+<text x="218" y="242" font-size="26" fill="#5d6962">12月13日</text>
+<text x="218" y="290" font-size="30" font-weight="700">テスト結果の</text>
+<text x="218" y="330" font-size="30" font-weight="700">管理サービス侵入</text>
+<text x="218" y="384" font-size="26" fill="#c4501a">認証情報を読み取る</text>
+<text x="640" y="242" font-size="26" fill="#5d6962">12月14日</text>
+<text x="640" y="290" font-size="30" font-weight="700">GitHub Actions</text>
+<text x="640" y="330" font-size="26" fill="#5d6962">自動ビルドの仕組み</text>
+<text x="640" y="384" font-size="26" fill="#c4501a">不正な処理を追加</text>
+<text x="1062" y="242" font-size="26" fill="#5d6962">顧客への被害</text>
+<text x="1062" y="290" font-size="30" font-weight="700">入門プランの</text>
+<text x="1062" y="330" font-size="30" font-weight="700">データベース</text>
+<text x="1062" y="384" font-size="26" fill="#c4501a">バックアップを取得</text>
+</g>
+<g stroke="#c4501a" stroke-width="6" fill="none">
+<path d="M402 306H442"/>
+<path d="M824 306H864"/>
+</g>
+<path d="M440 292L460 306L440 320Z" fill="#c4501a"/>
+<path d="M862 292L882 306L862 320Z" fill="#c4501a"/>
+<rect x="48" y="452" width="380" height="220" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="238" y="504" font-size="28" font-weight="600">取得されたデータ</text>
+<text x="238" y="592" font-size="84" font-weight="700" fill="#2f6b12">8.4MB</text>
+<text x="238" y="644" font-size="28">顧客DB 26個分の合計</text>
+</g>
+<g fill="#2f6b12">
+<circle cx="482" cy="480" r="8"/>
+<circle cx="482" cy="534" r="8"/>
+<circle cx="482" cy="588" r="8"/>
+</g>
+<g font-size="30" font-weight="600">
+<text x="508" y="491">配布物の改ざんは未確認、調査は継続中</text>
+<text x="508" y="545">208リポジトリで自動処理を停止</text>
+<text x="508" y="599">次の導入・更新の前に署名鍵を入れ替え</text>
+</g>
+<text x="508" y="654" font-size="26" fill="#5d6962">署名鍵＝配布物が本物だと証明する鍵</text>
+</g>
+</svg>

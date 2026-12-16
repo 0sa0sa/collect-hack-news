@@ -1,0 +1,26 @@
+{
+ "id": "d6eb2f806751",
+ "url": "https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd",
+ "title": "Show HN: I made a Gmail extension that finds out the person behind an email",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50919111",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:52Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "MailAccess は、Gmail で開いたメールの差出人が名乗りどおりの相手かを調べる Chrome 拡張機能である。差出人名の横に「検査を通過」「注意」「危険信号の数」のいずれかを表示し、クリックすると理由を平易な言葉で説明する。調べるのは、会社を名乗りながら別のドメイン（メールアドレスの @ より後ろの部分）から送っていないか、有名ブランドや自社に似せたドメインではないか、数日前に登録されたばかりではないか、返信先が別のアドレスになっていないか、使い捨てアドレスではないか、などである。\n\nさらに「Find out」を押すと、アドレスの背後にいる人物の推定名とその根拠、メールの内容と合う人物かどうかを示す。billing@ のような共用アドレスは、個人ではなく共用と表示する。メール内で選択したアドレスや、他のサイト上のアドレスも調べられる。\n\n開発者は、調べるのは差出人だけで、件名・本文・添付ファイル・他の受信者はどこにも送らないとしている。ただし利用には無料アカウントが必要で、人物の検索は月 3 回まで。有料の Pro では 1 日 30 回に増え、写真やアカウント、詳細レポートも見られる。人物情報をどこから得ているのか、推定がどの程度正確なのかは、本文からは分からない。",
+ "points": [
+  "Gmail の差出人名の横に、検査の通過・注意・危険信号の数のいずれかを表示する。",
+  "なりすましドメイン、登録直後のドメイン、別の返信先、使い捨てアドレスなどを調べる。",
+  "「Find out」で、アドレスの背後にいる人物の推定名と根拠を示す。",
+  "開発者は、件名・本文・添付ファイル・他の受信者は外部に送らないと説明している。",
+  "無料版の人物検索は月 3 回で、写真や詳細レポートは有料の Pro に含まれる。"
+ ],
+ "why_you": "「メッセージはブラウザの外に出ない」という設計の説明が、ローカル実行への関心と重なる。ただしアカウント登録が必要で、すべてが手元で完結するとは書かれていないため、何が手元に残るのかを見極める題材になる。",
+ "discussion": "渡されたコメントは 4 件と少ないが、懸念や疑問が目立つ。最も強い批判は**プライバシー**に関するもので、一度メールを送っただけで名前やアカウント、情報漏えいの被害歴まで知られるなら、見た目のよいストーキング道具と変わらないのではないかと問う（漏えい歴の表示は、渡された本文では確認できない）。\n\n**正確さ**への疑問もある。同姓同名が約 400 人いるという人は、別人と取り違えられたらどうなるのかと尋ねている。**料金**については、肝心の結果が有料の壁の向こうにあり、実際にお金を払う人がいるのかといぶかる声があった。\n\n一方で、Outlook など他のメールソフトにも対応してほしいという前向きな要望も 1 件ある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2f6b12'/></marker></defs><text x='600' y='75' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>差出人だけを調べる Gmail 拡張</text><rect x='50' y='130' width='310' height='480' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='205' y='180' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>届いたメール</text><rect x='75' y='215' width='260' height='110' rx='8' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='205' y='280' font-size='28' fill='#17211b' text-anchor='middle'>差出人</text><rect x='75' y='400' width='260' height='170' rx='8' fill='#ffffff' stroke='#5d6962' stroke-width='3' stroke-dasharray='10 8'/><text x='205' y='470' font-size='28' fill='#5d6962' text-anchor='middle'>件名・本文・添付</text><text x='205' y='520' font-size='28' fill='#5d6962' text-anchor='middle'>外へ送らない</text><path d='M335 270H455' fill='none' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><path d='M400 270V530H455' fill='none' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><rect x='460' y='130' width='310' height='290' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='615' y='180' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>差出人の検査</text><text x='615' y='240' font-size='28' fill='#17211b' text-anchor='middle'>似せたドメイン</text><text x='615' y='290' font-size='28' fill='#17211b' text-anchor='middle'>登録直後のドメイン</text><text x='615' y='340' font-size='28' fill='#17211b' text-anchor='middle'>別の返信先</text><text x='615' y='390' font-size='28' fill='#17211b' text-anchor='middle'>使い捨てアドレス</text><rect x='460' y='460' width='310' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='615' y='525' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>人物の検索</text><text x='615' y='572' font-size='28' fill='#5d6962' text-anchor='middle'>押したときに実行</text><path d='M770 275H865' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><path d='M770 535H865' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><rect x='870' y='130' width='280' height='80' rx='8' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1010' y='180' font-size='28' fill='#2f6b12' text-anchor='middle'>検査を通過</text><rect x='870' y='235' width='280' height='80' rx='8' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='1010' y='285' font-size='28' fill='#17211b' text-anchor='middle'>注意</text><rect x='870' y='340' width='280' height='80' rx='8' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1010' y='390' font-size='28' fill='#c4501a' text-anchor='middle'>危険信号の数</text><rect x='870' y='460' width='280' height='150' rx='8' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1010' y='525' font-size='28' fill='#17211b' text-anchor='middle'>推定される名前</text><text x='1010' y='572' font-size='28' fill='#17211b' text-anchor='middle'>そう考える根拠</text></svg>",
+ "diagram_caption": "差出人の情報だけを使い、検査結果と人物の推定を示す流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

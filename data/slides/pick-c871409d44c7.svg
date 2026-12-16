@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">トイドローンの映像で居間を3D化</text>
+<text x="48" y="152" font-size="30" font-weight="600" fill="#2f6b12">粗い映像でも、AIモデルVGGTなら校正なしで部屋の形を復元</text>
+<rect x="48" y="248" width="240" height="130" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="168" y="304" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ドローンの</text>
+<text x="168" y="346" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">粗い映像</text>
+<path d="M288 313 H328 M328 242 V384 M328 242 H358 M328 384 H358" fill="none" stroke="#5d6962" stroke-width="4"/>
+<path d="M356 232 L374 242 L356 252 Z" fill="#c4501a"/>
+<path d="M356 374 L374 384 L356 394 Z" fill="#2f6b12"/>
+<rect x="380" y="185" width="460" height="115" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="610" y="232" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">自作SLAM・COLMAP</text>
+<text x="610" y="275" font-size="26" fill="#17211b" text-anchor="middle">画像間の対応点に頼る手法</text>
+<rect x="380" y="327" width="460" height="115" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="610" y="374" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">VGGT</text>
+<text x="610" y="417" font-size="26" fill="#17211b" text-anchor="middle">位置と奥行きを一度に推定するAI</text>
+<path d="M840 242 H886" stroke="#c4501a" stroke-width="4"/>
+<path d="M884 232 L902 242 L884 252 Z" fill="#c4501a"/>
+<path d="M840 384 H886" stroke="#2f6b12" stroke-width="4"/>
+<path d="M884 374 L902 384 L884 394 Z" fill="#2f6b12"/>
+<rect x="908" y="185" width="324" height="115" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1070" y="232" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">断片的な結果</text>
+<text x="1070" y="275" font-size="26" fill="#17211b" text-anchor="middle">対応点が足りない</text>
+<rect x="908" y="327" width="324" height="115" rx="12" fill="#2f6b12"/>
+<text x="1070" y="374" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">部屋と分かる形</text>
+<text x="1070" y="417" font-size="26" fill="#ffffff" text-anchor="middle">32枚の画像から</text>
+<circle cx="68" cy="506" r="20" fill="#2f6b12"/>
+<text x="68" y="515" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="106" y="516" font-size="28" fill="#17211b">カメラの事前校正は不要</text>
+<circle cx="68" cy="571" r="20" fill="#2f6b12"/>
+<text x="68" y="580" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="106" y="581" font-size="28" fill="#17211b">24枚ずつ処理し、つないで全体へ</text>
+<circle cx="68" cy="636" r="20" fill="#2f6b12"/>
+<text x="68" y="645" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="106" y="646" font-size="28" fill="#17211b">実時間版は約12秒遅れで粗い</text>
+<rect x="700" y="470" width="532" height="202" rx="12" fill="#e3eeda"/>
+<text x="966" y="512" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">同じ場所に戻った時のずれを補正</text>
+<text x="820" y="600" font-size="46" font-weight="700" fill="#c4501a" text-anchor="middle">20.6%</text>
+<path d="M906 584 H946" stroke="#5d6962" stroke-width="5"/>
+<path d="M944 572 L966 584 L944 596 Z" fill="#5d6962"/>
+<text x="1090" y="606" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle">4.5%</text>
+<text x="966" y="652" font-size="26" fill="#5d6962" text-anchor="middle">場面の大きさに対する割合</text>
+</svg>

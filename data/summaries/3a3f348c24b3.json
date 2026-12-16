@@ -1,0 +1,26 @@
+{
+ "id": "3a3f348c24b3",
+ "url": "https://lyra-website.avrame.workers.dev/blog/termina/",
+ "title": "Termina: a lightweight Warp-style terminal",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/nn74rz/termina_lightweight_warp_style_terminal",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:57Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Terminaは、端末アプリWarpの機能のうち、作者が気に入っている2つだけに絞って自作した軽量ターミナルである。1つ目は、コマンド入力欄が本格的なテキストエディタになっていること。2つ目は、コマンドとその出力が「ブロック」という1枚のカードにまとまることだ。AIやアカウントの機能はない。macOSとLinuxで動き、MITライセンスで公開されている。\n\n入力欄では、複数行の編集、マウスでの選択、取り消しができ、見つからないコマンドは実行前に赤く表示される。実行するのは従来どおりシェル（コマンドを解釈して動かすプログラム）で、Terminaは編集だけを受け持つ。ブロックの区切りは推測で決めていない。zshやbash（4.4以降）の起動時に小さなスクリプトを読み込ませ、OSC 133（プロンプトや出力の開始・終了を知らせる制御文字列）を出させて判別する。目印が届かない古いbashやssh先のシェルでは、普通の端末として動く。\n\n実装には、作者が開発中のコンパイル言語Lyraを約1万3千行使っている。実用アプリを書くことは言語の試験にもなり、キー入力のたびに落ちる不具合からは、コンパイラのメモリ管理の誤りが見つかった。まだ初期段階だが、作者は毎日使っているという。Lyraの標準ライブラリがPOSIX（Unix系OSの共通仕様）専用のため、Windowsには未対応である。",
+ "points": [
+  "Warpの機能から「エディタ型の入力欄」と「ブロック表示」の2つに絞った軽量ターミナル。",
+  "シェルが出すOSC 133の目印を読み、コマンドと出力の境界を推測なしで判別する。",
+  "ブロックには実行時間と失敗時の終了コードが表示され、コピーや折りたたみもできる。",
+  "目印がない環境では通常の端末として動き、vimやless、topも使える。",
+  "自作言語Lyraで書かれ、開発を通じてコンパイラ側の不具合も見つかり修正された。"
+ ],
+ "why_you": "手元のマシンで動き、AIやアカウントの機能を持たないターミナルなので、「開発者ツール・ローカル実行」に直接つながる話題です。シェルと端末が目印で連携する仕組みは、普段の作業環境を理解したり改造したりする際の参考にもなります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>目印を読んで画面をブロックに分ける</text><rect x='60' y='170' width='320' height='400' rx='16' fill='#e3eeda'/><text x='220' y='330' font-size='36' font-weight='bold' fill='#17211b' text-anchor='middle'>シェル</text><text x='220' y='385' font-size='28' fill='#5d6962' text-anchor='middle'>zsh / bash</text><text x='220' y='430' font-size='28' fill='#5d6962' text-anchor='middle'>コマンドを実行</text><rect x='680' y='150' width='460' height='440' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='910' y='200' font-size='34' font-weight='bold' fill='#2f6b12' text-anchor='middle'>Termina</text><rect x='710' y='225' width='400' height='95' rx='10' fill='#e3eeda'/><text x='740' y='283' font-size='28' fill='#17211b'>ブロック：成功</text><rect x='710' y='340' width='400' height='95' rx='10' fill='#e3eeda'/><rect x='710' y='340' width='12' height='95' fill='#c4501a'/><text x='740' y='398' font-size='28' fill='#c4501a'>ブロック：失敗</text><rect x='710' y='465' width='400' height='95' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='740' y='523' font-size='28' fill='#17211b'>入力欄：エディタ</text><text x='530' y='245' font-size='28' fill='#17211b' text-anchor='middle'>出力と目印</text><text x='530' y='282' font-size='28' fill='#5d6962' text-anchor='middle'>OSC 133</text><line x1='395' y1='310' x2='645' y2='310' stroke='#2f6b12' stroke-width='5'/><polygon points='643,298 667,310 643,322' fill='#2f6b12'/><text x='530' y='485' font-size='28' fill='#17211b' text-anchor='middle'>入力した文字列</text><line x1='665' y1='512' x2='415' y2='512' stroke='#2f6b12' stroke-width='5'/><polygon points='417,500 393,512 417,524' fill='#2f6b12'/></svg>",
+ "diagram_caption": "シェルの目印で出力を区切り、入力は専用エディタが受け持つ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

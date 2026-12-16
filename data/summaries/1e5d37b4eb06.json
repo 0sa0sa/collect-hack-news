@@ -1,0 +1,26 @@
+{
+ "id": "1e5d37b4eb06",
+ "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+ "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50917761",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:05:35Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "現役の放射線科医とみられる筆者が、AI の画像診断力を測る公開ベンチマーク「RadAIBench」を作り、8 つのモデルを X 線・CT・MRI の計 356 件で試した結果の報告。骨折の有無のように答えが絞られた課題では、上位モデルが約 90% の骨折を見つけるなど好成績だった。一方、胸部と腹部の CT 70 件について報告書を丸ごと書かせると、5 モデルとも 81〜96% の報告書に、診療の判断に関わる重大な誤りが含まれていた。\n\n最も良かった GPT-6.3 Astra でも、重大な誤りがなかったのは 70 件中 13 件。見落としに加え、実際にはない異常を書く誤りも目立った。推論にかける労力を増やしてもほとんど改善せず、立体データを直接読む専用モデル NV-Reason-CT も 3 件にとどまった。絞った課題でも出来にはむらがあり、肺気腫（肺の組織が壊れる病気）の判定は偶然に近い成績だった。\n\n筆者は AI 否定派ではなく、病歴の整理や鑑別診断（考えられる病気の候補出し）など文章中心の医療では既に役立つとみる。ただし、画像を単独で読んで報告するのはまだ遠いという立場だ。限界として、多くのモデルには CT から抜き出した 48 枚の断面を並べて渡しており実際の読影と条件が違うこと、採点も AI（Claude Opus 5.5）が元の報告書と比べて行ったこと、件数が中規模であることを挙げている。",
+ "points": [
+  "絞った課題では強く、上位モデルは手足の X 線で骨折の約 90% を検出した。",
+  "CT 報告書を丸ごと書かせると、最良のモデルでも 81.4% に重大な誤りがあった。",
+  "推論の労力を上げても、最良モデルの誤りなし件数は 11 件から 13 件に増えただけだった。",
+  "音声入力の評価でも、実際の医師の口述では合成音声より誤り率が 10〜20 倍に増えた。",
+  "採点は AI が担い、同じ条件で人間の医師が何点を取るかは記事に示されていない。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、絞ったテストの高得点が実務での信頼性を保証しないという点は、AI の性能評価の記事を読むとき全般に役立つ視点です。",
+ "discussion": "評価方法への疑問が目立つ。特に多いのは、**人間の放射線科医が同じ試験を受けた場合の成績がない**ため、AI が劣るとは言い切れないという指摘だ。医師ごとに診断が食い違った体験談も寄せられている。\n\n**汎用モデルが中心で、臨床で使われる画像診断専用の AI を測っていない**という批判も多く、「AI は失敗する」という題は広げすぎだとする声がある。採点を AI に任せた点や、課題の与え方の説明不足を疑問視する人もいた。\n\n一方で、結果を認めたがらない偏りがあると反論するコメントや、ヒントがあれば見つけられるが全体をまとめた診断は苦手だという、記事に近い体験談もある。今後については、一世代で誤りなしの件数が 7 件から 13 件に伸びた点に期待する声と、AI に頼り切って医師の育成をやめる危うさを心配する声が並ぶ。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='75' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>絞った質問は得意、報告書は苦手</text><rect x='50' y='120' width='430' height='480' rx='12' fill='#e3eeda'/><text x='265' y='175' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>絞った質問に答える</text><text x='265' y='245' font-size='28' fill='#5d6962' text-anchor='middle'>手足のX線の骨折</text><text x='265' y='345' font-size='84' font-weight='bold' fill='#2f6b12' text-anchor='middle'>約90%</text><text x='265' y='400' font-size='28' fill='#17211b' text-anchor='middle'>を上位モデルが検出</text><line x1='90' y1='445' x2='440' y2='445' stroke='#5d6962' stroke-width='2'/><text x='265' y='500' font-size='28' fill='#17211b' text-anchor='middle'>ただしCTの肺気腫は</text><text x='265' y='545' font-size='28' font-weight='bold' fill='#c4501a' text-anchor='middle'>偶然に近い成績</text><rect x='520' y='120' width='630' height='480' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='835' y='175' font-size='30' font-weight='bold' fill='#17211b' text-anchor='middle'>CT報告書を丸ごと書く</text><text x='835' y='225' font-size='28' fill='#5d6962' text-anchor='middle'>重大な誤りなしの件数</text><g fill='#e3eeda'><rect x='810' y='261' width='250' height='34'/><rect x='810' y='326' width='250' height='34'/><rect x='810' y='391' width='250' height='34'/><rect x='810' y='456' width='250' height='34'/><rect x='810' y='521' width='250' height='34'/></g><g fill='#c4501a'><rect x='810' y='261' width='46' height='34'/><rect x='810' y='326' width='29' height='34'/><rect x='810' y='391' width='25' height='34'/><rect x='810' y='456' width='18' height='34'/><rect x='810' y='521' width='11' height='34'/></g><g font-size='28' fill='#17211b'><text x='545' y='288'>GPT-6.3 Astra</text><text x='545' y='353'>Claude Fable 5.2</text><text x='545' y='418'>GPT-6.2 Astra</text><text x='545' y='483'>Gemini 4 Neon</text><text x='545' y='548'>NV-Reason-CT</text><text x='1072' y='288'>13件</text><text x='1072' y='353'>8件</text><text x='1072' y='418'>7件</text><text x='1072' y='483'>5件</text><text x='1072' y='548'>3件</text></g><text x='835' y='645' font-size='28' fill='#5d6962' text-anchor='middle'>薄い帯の全長が70件</text></svg>",
+ "diagram_caption": "絞った課題の好成績と、CT 報告書で誤りなしだった件数の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

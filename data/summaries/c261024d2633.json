@@ -1,0 +1,26 @@
+{
+ "id": "c261024d2633",
+ "url": "https://decomposition.al/blog/2026/12/15/some-final-thoughts-for-the-students-in-my-grad-pl-class/",
+ "title": "Some final thoughts for the students in my grad PL class",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/hsidpk/some_final_thoughts_for_students_my_grad",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:05:43Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "カリフォルニア大学サンタクルーズ校（UCSC）で大学院のプログラミング言語（PL）の授業を初めて受け持った教員が、成績提出の直後に学生へ送ったメッセージである。授業の目標は「PL の考え方」に触れてもらうことだった。インタプリタや型検査器（プログラムの型の矛盾を調べる道具）のような「プログラムを扱うプログラム」に目が向くと、日常の計算の課題も言語設計の問題として見えてくるという。\n\n根底にあるのは、ソフトウェアのふるまいは理解できるという考えだ。現実のソフトウェアは非常に複雑だが、数学的な手法と抽象化を使い、小さなモデル言語に写し取れば本質に迫れる。生物の研究と違って対象は人工物なので、得た知見を実際の設計に戻せる可能性もある。\n\nLLM（文章やコードを生成する大規模言語モデル）がそこそこのソフトウェアを作れる時代に、なぜ PL を学ぶのか。筆者はまず実用面を挙げる。機械にコードを書かせるほど、何を作るかを厳密に示す「仕様」が重要になり、型システムの理解も価値を増すという。さらに、理解する力を月額課金で貸し出そうとする巨大テック企業の支配への抵抗でもあり、身につけた教育は誰にも奪えないと説く。最後に、自分が PL を研究する一番の理由は人が好きだからだと明かし、在学中に信頼できる人間関係を育てるよう勧めている。",
+ "points": [
+  "授業の目標は、日常の計算の課題も言語設計として捉える「PL の考え方」に触れてもらうことだった。",
+  "複雑なソフトウェアのふるまいも、数学的な手法と小さなモデルを使えば厳密に理解できるとする。",
+  "LLM にコードを書かせるなら仕様がいっそう重要になり、型システムの理解も価値を増すと主張する。",
+  "PL を学ぶことは、理解する力を課金制で貸し出そうとする巨大テック企業への抵抗だと位置づける。",
+  "学生への一番の助言は、在学中に信頼し合え、知的な刺激のある人間関係を育てることだ。"
+ ],
+ "why_you": "メタ情報に一致した興味トピックはない。ただ、LLM がコードを書く時代に人がソフトウェアを理解する意味を考える材料として、プログラミング言語の専門外の人にも読める内容である。",
+ "discussion": "渡されたコメントは 4 件と少なく、いずれも好意的で、目立った反論はない。\n\n- **LLM 時代の理解の大切さ**: あるコメントは、LLM が作ったコードを人が理解し続けることの重要性が十分に認識されていないと述べ、今の情報系の学生にとって極めて大事な話だと評価する。別のコメントは、LLM が書くコードが増えるほど仕様や扱いやすさが焦点になり、PL 理論の重要性が増すという指摘に賛同している。\n- **言語を見直す好機**: 過去の悪い慣習を捨てる機会になりうるという一節に期待する声もある。主流になっていない良いアイデアは多いとしつつ、ソフトウェアの破局が起きなくてもその機会が来てほしいと願っている。\n- **他分野からの共感**: 実験・計算物理の経験を持つ人は、ソフトウェアのふるまいは理解できるという見方に強く共感している。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2f6b12'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='80' font-size='40' font-weight='bold'>ソフトウェアは理解できる</text><g fill='#e3eeda' stroke='#2f6b12' stroke-width='3'><rect x='80' y='140' width='400' height='150' rx='14'/><rect x='720' y='140' width='400' height='150' rx='14'/><rect x='720' y='400' width='400' height='150' rx='14'/><rect x='80' y='400' width='400' height='150' rx='14'/></g><g font-size='32' font-weight='bold'><text x='280' y='205'>現実のソフトウェア</text><text x='920' y='205'>小さなモデル言語</text><text x='920' y='465'>ふるまいの理解</text><text x='280' y='465'>よりよい設計</text></g><g font-size='28' fill='#5d6962'><text x='280' y='255'>とても複雑</text><text x='920' y='255'>本質だけを残す</text><text x='920' y='515'>数学的に厳密</text><text x='280' y='515'>落とし穴を避ける</text></g><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M492 215H708' marker-end='url(#a)'/><path d='M920 302V388' marker-end='url(#a)'/><path d='M708 475H492' marker-end='url(#a)'/><path d='M280 388V302' marker-end='url(#a)'/></g><g font-size='28' fill='#2f6b12'><text x='600' y='190'>観察して写す</text><text x='1010' y='355'>分析する</text><text x='600' y='450'>知見を生かす</text><text x='380' y='355'>実践に戻す</text></g><text x='600' y='620' font-size='30'>人工物だから、設計に戻せる</text></g></svg>",
+ "diagram_caption": "観察・モデル化・理解・設計をめぐる PL 研究の循環",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

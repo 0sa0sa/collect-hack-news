@@ -1,0 +1,26 @@
+{
+ "id": "c0ac77c9a5bc",
+ "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+ "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50924467",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:03:04Z",
+ "status": "ok",
+ "reading_minutes": 88,
+ "summary": "数学者のアルポゲ氏、匿名の著者、Claudeの連名で公開されたLean（数学の証明をコンピュータで検査できる言語）の証明群について、MITの研究者が検証結果をまとめたページである。検査の実行にはClaude Codeが使われた。対象は、発表済みの41の命題には含まれないものの、ソースコード内で証明されていた定理だ。READMEに載る62個のうち60個を扱い、残る2個は前提の定義だけで約1,500行必要な条件付きの版で、無条件の版は60個の側に入っている。楕円曲線のねじれ点の個数の上界、abc予想、アルティンL関数に関する一般化リーマン予想など、大きな主張が並ぶ。\n\n元の定理は内部独自の定義で書かれていたため、検証側はMathlib（Leanの標準的な数学ライブラリ）だけで読める命題文を用意した。さらに、両者の定義が等しいことを示す「橋渡し」のファイルを作り、元の証明から同じ命題を導いた。そのうえで、複数のカーネル（証明の正しさを最終判定する小さなプログラム）などによる8種類の検査を行い、60定理の計480件がすべて合格したとしている。使われた公理もLeanの標準的な3つだけだった。\n\n途中で問題も起きた。3つの定理では、検査器の一つnanodaが並列実行中にスタックオーバーフロー（作業用メモリの不足）で停止し、スレッド数を1に減らした再実行で合格した。なお、何をどんな名前で命題にするかは検証側が選んだもので、元の著者が成果として発表したわけではない。",
+ "points": [
+  "発表済みの41命題とは別に、ソース内にあった60の定理を検証した。",
+  "Mathlibだけで読める命題文を作り、元の定義と等しいことも証明して結び付けた。",
+  "8種類の検査を60定理に行い、480件すべてが合格したと報告している。",
+  "3定理では検査器の一つが初回に異常停止し、スレッド数を減らした再実行で通った。",
+  "追加の定理は元の著者が成果として発表したものではなく、選定と命名は検証側による。"
+ ],
+ "why_you": "Claudeが著者に名を連ねる大規模な証明を、Claude Codeで検査を回して確かめた事例です。AIの成果物を、独立した複数の検査器で機械的に検証する進め方は、AIエージェント開発の参考になります。",
+ "discussion": "コメントは少数で、定理の中身よりも、AIによる数学や検証ページの意義に関心が向いている。\n\n- **検証ページへの疑問**: あるコメントは、主要なAI企業が出すLeanの証明が誤っているとは考えにくく、企業側も同様の検査をしているはずだとして、こうしたページに新しい情報はないと批判する。\n- **文章への不満**: AIが書いたような文体で読み疲れるという声が複数ある。\n- **数学の将来**: AIは新しい予想を立てているのか、既存の問題を解くだけなのか、解く定理が尽きたら数学は終わるのか、と問うコメントがある。\n- **内容への反応**: ねじれ点の上界に現れる巨大な数に注目し、純粋数学の証明ではこうした数が珍しくないと知った、という感想もある。\n\n検証の意義を積極的に擁護する意見は、渡されたコメントの中には見当たらない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='80' font-size='40' font-weight='bold'>追加の60定理をどう検証したか</text><rect x='50' y='140' width='320' height='150' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='205' font-size='32' font-weight='bold'>元の証明</text><text x='210' y='255' font-size='28' fill='#5d6962'>内部の定義に依存</text><rect x='440' y='140' width='320' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='205' font-size='32' font-weight='bold'>橋渡しファイル</text><text x='600' y='255' font-size='28' fill='#2f6b12'>定義の一致を証明</text><rect x='830' y='140' width='320' height='150' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='990' y='205' font-size='32' font-weight='bold'>独立した命題文</text><text x='990' y='255' font-size='28' fill='#5d6962'>Mathlibだけで記述</text><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M374 215 H420'/><path d='M764 215 H810'/><path d='M600 294 V350'/><path d='M600 504 V550'/></g><g fill='#2f6b12'><path d='M418 203 L436 215 L418 227 Z'/><path d='M808 203 L826 215 L808 227 Z'/><path d='M588 348 L600 366 L612 348 Z'/><path d='M588 548 L600 566 L612 548 Z'/></g><rect x='270' y='370' width='660' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='425' font-size='34' font-weight='bold'>8種類の検査</text><text x='600' y='472' font-size='28' fill='#5d6962'>複数のカーネルで再確認</text><rect x='270' y='570' width='660' height='75' rx='12' fill='#2f6b12'/><text x='600' y='619' font-size='32' font-weight='bold' fill='#ffffff'>60定理×8検査=480件合格</text></g></svg>",
+ "diagram_caption": "元の証明を独立した命題文に結び付け、8種類の検査にかける流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

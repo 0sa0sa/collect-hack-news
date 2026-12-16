@@ -1,0 +1,26 @@
+{
+ "id": "cc8319df6a0c",
+ "url": "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy",
+ "title": "Why I believe Anthropic is not trustworthy",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50922761",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:03:00Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "Anthropicで安全対策の研究チームを率いた元社員が、同社への訴訟で出した宣誓供述書を抜粋し、退職の理由を説明した記事である。筆者は、同社が「安全第一」を掲げながら、安全方針の変更を社内外に十分正直に伝えていないと批判する。たとえばRSP（モデルの能力に応じて安全対策を強める自主方針）の3.0版では、単独でも守るとしていた野心的な約束が外れたという。筆者はこれを、「安全にする」から「他社よりましにする」への後退とみている。\n\n具体例の中心は、Claude Opus 4の公開時に適用されたASL-3（高い能力を持つモデル向けの安全基準）である。公開の約8日前に、モデルの重み（学習結果にあたる中核データ）の盗難対策の要件が変わり、高度な内部者や国家の影響下にある内部者が対象から外れた。変更はRSPの更新ページに載ったが、公開時の発表では触れられなかったという。ジェイルブレイク（安全制限を破る手口）への対策も、基準を本当に満たしたのか、判断の根拠が不明確だったとしている。\n\n背景として、「自分たちは善い側だ」という意識、競争に勝つ必要があるという信念、過労、高額の株式報酬が重なり、問題から目をそらしやすい文化があったと指摘する。筆者は自分も例外ではなく、当時すぐに声を上げなかったことを後悔していると書く。いずれも筆者の見解と記憶に基づく主張で、本文に同社側の反論は載っていない。",
+ "points": [
+  "筆者は元安全対策チームの責任者で、訴訟での宣誓供述書をもとにAnthropicは信頼に足りないと主張している。",
+  "RSP 3.0で単独でも守る安全の約束が外れ、業界全体の危険を増やさなければ公開できる形になったという。",
+  "Claude Opus 4公開の約8日前に、重みの盗難対策の要件から高度な内部者などが除外された。",
+  "筆者は基準の変更そのものより、変更の理由や経緯が明確に説明されなかったことを特に問題視している。",
+  "2025年10月頃に透明性担当者の採用などを提案したが、経営層から実質的な返答はなかったという。"
+ ],
+ "why_you": "AIエージェントやLLMを使う開発では、モデル提供元の安全基準や公開判断を信頼の前提にすることが多い。この記事は、その基準が社内でどう決まり、どう変わったかを元担当者の視点から知る材料になる。",
+ "discussion": "コメントでは、Anthropicを特別に信頼できる会社とは見ない意見が目立つ。**利益を追う普通の大企業として扱うべき**で、懸念があるなら善意に期待せず、外部からの規制や安全基準が必要だという主張がある。組織全体ではなく、判断を下す経営陣個人を検証すべきだという声もあった。\n\n一方、筆者の論理への反論もある。安全なモデルでは競争に勝てないなら、安全を軽んじる他社が先頭に立つだけだという指摘である。開発競争を、互いを信用できない者同士のゲームや核開発競争になぞらえるコメントも見られた。\n\nほかに、安全性の強調や利用制限そのものへの反発、AGI（人間並みの汎用的なAI）の実現を疑う声、将来の危険より既に起きている被害を論じるべきだという意見、オープンウェイト（重みを公開したモデル）に触れていないことへの疑問など、論点は広く分かれている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='75' font-size='40' font-weight='bold'>公開直前に変わった盗難対策の基準</text><text x='600' y='122' font-size='28' fill='#5d6962'>ASL-3の内部者リスクの範囲</text><rect x='50' y='160' width='470' height='230' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='285' y='215' font-size='32' font-weight='bold' fill='#2f6b12'>変更前</text><text x='285' y='295' font-size='28'>ほとんどの内部者リスク</text><text x='285' y='340' font-size='28'>に備える</text><text x='600' y='245' font-size='28' fill='#5d6962'>変更</text><line x1='540' y1='275' x2='635' y2='275' stroke='#5d6962' stroke-width='6'/><polygon points='632,260 660,275 632,290' fill='#5d6962'/><rect x='680' y='160' width='470' height='230' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='915' y='215' font-size='32' font-weight='bold' fill='#c4501a'>変更後</text><text x='915' y='270' font-size='28'>基本的な内部者リスクのみ</text><text x='915' y='318' font-size='28'>高度な内部者は対象外</text><text x='915' y='363' font-size='28'>国家の影響下も対象外</text><line x1='915' y1='400' x2='915' y2='452' stroke='#5d6962' stroke-width='6'/><polygon points='900,450 915,476 930,450' fill='#5d6962'/><text x='790' y='445' font-size='28' fill='#5d6962'>約8日後</text><rect x='680' y='485' width='470' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='915' y='550' font-size='30' font-weight='bold'>Claude Opus 4 公開</text><rect x='50' y='485' width='530' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='315' y='530' font-size='28' font-weight='bold' fill='#c4501a'>筆者の批判</text><text x='315' y='573' font-size='28'>緩めた理由の説明が足りない</text></g></svg>",
+ "diagram_caption": "Claude Opus 4公開前の基準変更と筆者の批判",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

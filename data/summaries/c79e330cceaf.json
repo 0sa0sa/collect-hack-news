@@ -1,0 +1,26 @@
+{
+ "id": "c79e330cceaf",
+ "url": "https://sebastian.io/blog/tracking-ios-storage-system-data",
+ "title": "What's using all my System Data on iOS?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50921498",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:04:02Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "iPhone のストレージ表示にある「システムデータ」（どのアプリの分か示されない領域）が、約 10GB から約 50GB へ繰り返し膨らむ問題を、筆者が自分の端末で調べた記録である。使ったのは Apple が配布する診断用プロファイル（ログ取得などを有効にする設定ファイル）「Disk Space Diagnostics (FSMetadata)」。筆者によれば有料の開発者登録は不要で、端末に入れてスナップショットを作ると、システムデータ内も含めたファイルごとの使用量が分かる。ログは pymobiledevice3（パソコンから iPhone を操作するツール）で取り出し、集計用コマンドも載せているが、これは LLM が生成したもので、筆者はほとんど確認していないと断っている。\n\n筆者の端末では、Google フォトの破棄済みキャッシュ（再取得できる一時データ）が 435 個分、計 34GB 残っていた。ファイルに変更禁止や追記専用の印が付いていたため、カーネル（OS の中核部分）が削除を拒んだ、というのが筆者の見立てである。\n\niOS のファイルを解析した結果から、この不具合は iOS 18.4 で入り、26.1 で修正され、27 でさらに広く直されたようだとしている。ただし断定はしていない。筆者は iOS 18 を使い続けており、たまったファイルを消す方法は、バックアップ後に初期化して復元する以外に見つかっていないという。",
+ "points": [
+  "Apple の診断用プロファイルを使うと、システムデータ内のファイル別使用量まで調べられる。",
+  "有料の開発者登録は不要で、通常の Apple アカウントで入手できるはずだと筆者は述べている。",
+  "筆者の端末では、Google フォトの破棄済みキャッシュ 435 個分が 34GB を占めていた。",
+  "変更禁止などの印が付いたファイルの削除を、カーネルが拒んだことが原因と筆者はみている。",
+  "不具合は iOS 18.4 で入り、26.1 と 27 で修正されたと筆者は推定している。"
+ ],
+ "why_you": "クラウドそのものの話ではないが、消したはずのキャッシュが残って容量を圧迫する問題を、ファイル情報の集計で突き止める流れは、インフラ運用でのディスク使用量の調査と通じる。",
+ "discussion": "渡されたコメントは 1 件だけで、賛否や論点の分かれ方といった議論の傾向は読み取れない。\n\nそのコメントは、Google フォトの削除済みキャッシュが 435 個分、34GB も残っていたという箇所を引用し、短い言葉で驚きを示している。原因の分析や調査手順の妥当性、同じ症状の報告、別の対処法などには触れていない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\">消したはずのキャッシュが残る仕組み</text><rect x=\"50\" y=\"130\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"205\" font-size=\"30\" font-weight=\"bold\">Google フォト</text><text x=\"210\" y=\"255\" font-size=\"28\">キャッシュを作る</text><rect x=\"440\" y=\"130\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"205\" font-size=\"30\" font-weight=\"bold\">破棄済み置き場</text><text x=\"600\" y=\"255\" font-size=\"28\">iOS が消そうとする</text><rect x=\"830\" y=\"130\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"990\" y=\"205\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\">カーネルが拒否</text><text x=\"990\" y=\"255\" font-size=\"28\">変更禁止の印が原因</text><g stroke=\"#5d6962\" stroke-width=\"5\" fill=\"none\"><path d=\"M380 215 H422\"/><path d=\"M410 203 L424 215 L410 227\"/><path d=\"M770 215 H812\"/><path d=\"M800 203 L814 215 L800 227\"/><path d=\"M990 310 V346\"/><path d=\"M978 334 L990 348 L1002 334\"/></g><rect x=\"50\" y=\"360\" width=\"1100\" height=\"90\" rx=\"12\" fill=\"#c4501a\"/><text x=\"600\" y=\"417\" font-size=\"34\" font-weight=\"bold\" fill=\"#ffffff\">435 個分・34GB がシステムデータに残る</text><text x=\"600\" y=\"510\" font-size=\"28\" fill=\"#5d6962\">不具合の経過（筆者の推定）</text><path d=\"M210 555 H990\" stroke=\"#5d6962\" stroke-width=\"5\"/><circle cx=\"210\" cy=\"555\" r=\"13\" fill=\"#c4501a\"/><circle cx=\"600\" cy=\"555\" r=\"13\" fill=\"#2f6b12\"/><circle cx=\"990\" cy=\"555\" r=\"13\" fill=\"#2f6b12\"/><text x=\"210\" y=\"615\" font-size=\"28\" fill=\"#c4501a\">iOS 18.4 で混入</text><text x=\"600\" y=\"615\" font-size=\"28\" fill=\"#2f6b12\">iOS 26.1 で修正</text><text x=\"990\" y=\"615\" font-size=\"28\" fill=\"#2f6b12\">iOS 27 でさらに修正</text></g></svg>",
+ "diagram_caption": "削除を拒まれたキャッシュがたまる流れと修正の経過",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

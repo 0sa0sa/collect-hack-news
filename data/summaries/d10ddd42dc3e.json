@@ -1,0 +1,26 @@
+{
+ "id": "d10ddd42dc3e",
+ "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+ "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50923985",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:03:35Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Redis社は、開発用システムとソフトウェアの公開工程が攻撃を受けたと公表した。同社によると、攻撃者は12月13日にテスト結果を管理するサービスへ侵入し、盗んだアクセスキーで保管中の認証情報を読み取った。翌14日には、漏れたGitHubトークン（GitHubを操作するための合言葉）を使い、GitHub Actions（ビルドやテストを自動で動かす仕組み）の不正なワークフローを公開・社内の両リポジトリに追加した。社内側では実際に動き、一部の認証情報が露出した。\n\n顧客への影響として確認されたのは、外部サービス経由で購入された入門プランのデータベース26個分、計8.4MBのバックアップの取得である。同社は他のプランには及んでおらず、該当する所有者全員に直接連絡したとしている。パッケージやコンテナイメージ（アプリを実行環境ごとまとめた配布物）の改ざんは、調べた記録の範囲では確認されていないが、調査は続いている。\n\n対応として、トークンの失効、208リポジトリでのGitHub Actionsの停止、署名鍵（配布物が本物だと証明する鍵）の交換などを進めた。新しい署名はAWS KMS（鍵を外に出さずに管理するサービス）で行う。packages.redis.ioから導入している人は、次の導入や更新の前に古い鍵を削除し、新しい鍵を設定する必要がある。",
+ "points": [
+  "攻撃者はテスト結果の管理サービスに侵入し、そこからGitHub Actionsの悪用へ進んだ。",
+  "入門プランの顧客データベース26個分、計8.4MBのバックアップが取得された。",
+  "配布物の改ざんは、調査済みの記録では確認されていないが、調査は継続中である。",
+  "署名鍵はAPT用とRPM用に分けて作り直され、秘密鍵はGitHub Actionsの外で管理される。",
+  "packages.redis.ioの利用者は、次の導入や更新の前に署名鍵の入れ替えが必要になる。"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心があるなら、周辺サービスへの侵入が自動ビルド環境や顧客データにまで広がる流れを具体的に追える事例です。認証情報の置き場所や署名鍵の管理を見直す材料にもなります。",
+ "discussion": "被害の規模については、26個の顧客データベースで済んだのなら悪くないという声や、8.4MBという小ささを単位の誤記かと思ったという反応がある。情報公開の姿勢を、他社も見習うべき透明さだと評価するコメントもあった。\n\n一方、対策には注文も付いた。署名鍵の管理はAWS KMSでは不十分で、AWS Cloud HSM（専用の装置で鍵を守るサービス）を使うべきだという意見がある。アクセスキーに読み取れるデータ量の上限を設けてはどうかという提案も出たが、実装は複雑になりそうだと投稿者自身が認めている。\n\nさらに、ソフトウェア供給網への攻撃の多くがGitHub Actions発だと皮肉る声、自前での運用やクラウド離れに触れる声、AIを使った攻撃の増加を懸念する声もあり、話題は個別の事件を超えて広がっている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b' font-size='28'><text x='600' y='72' font-size='40' font-weight='bold'>Redisへの侵入の流れと影響</text><rect x='40' y='120' width='340' height='190' rx='12' fill='#e3eeda'/><text x='210' y='170' fill='#2f6b12' font-weight='bold'>12月13日</text><text x='210' y='225'>テスト結果管理の</text><text x='210' y='267'>サービスに侵入</text><rect x='430' y='120' width='340' height='190' rx='12' fill='#e3eeda'/><text x='600' y='170' fill='#2f6b12' font-weight='bold'>同日、その後</text><text x='600' y='225'>盗んだキーで</text><text x='600' y='267'>認証情報を読み取り</text><rect x='820' y='120' width='340' height='190' rx='12' fill='#e3eeda'/><text x='990' y='170' fill='#2f6b12' font-weight='bold'>12月14日</text><text x='990' y='225'>GitHub Actionsで</text><text x='990' y='267'>不正コードを実行</text><polygon points='390,205 408,205 408,195 422,215 408,235 408,225 390,225' fill='#5d6962'/><polygon points='780,205 798,205 798,195 812,215 798,235 798,225 780,225' fill='#5d6962'/><polygon points='588,328 612,328 612,350 626,350 600,374 574,350 588,350' fill='#5d6962'/><rect x='40' y='395' width='340' height='220' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='210' y='447' fill='#c4501a' font-weight='bold'>確認された被害</text><text x='210' y='505'>顧客DB 26個分の</text><text x='210' y='547'>バックアップ</text><text x='210' y='589'>計8.4MB</text><rect x='430' y='395' width='340' height='220' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='447' fill='#5d6962' font-weight='bold'>配布物への影響</text><text x='600' y='518'>改ざんは未確認</text><text x='600' y='562'>調査は継続中</text><rect x='820' y='395' width='340' height='220' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='990' y='447' fill='#2f6b12' font-weight='bold'>主な対応</text><text x='990' y='505'>トークンの失効</text><text x='990' y='547'>自動処理の停止</text><text x='990' y='589'>署名鍵の交換</text></g></svg>",
+ "diagram_caption": "侵入の経路と、確認された被害・対応の整理",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

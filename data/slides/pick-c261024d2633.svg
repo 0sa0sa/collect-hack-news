@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5d6962"/></marker>
+</defs>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">なぜ今、プログラミング言語論を学ぶのか</text>
+<text x="48" y="150" font-size="30" font-weight="700" fill="#2f6b12">AIがコードを書くほど、何を作るかを厳密に示す力が価値を増す。</text>
+<text x="48" y="206" font-size="26" fill="#5d6962">根底の考え：ソフトウェアのふるまいは理解できる</text>
+<rect x="48" y="228" width="320" height="160" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="208" y="278" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">複雑なソフト</text>
+<text x="208" y="324" font-size="26" fill="#17211b" text-anchor="middle">現実のものは</text>
+<text x="208" y="360" font-size="26" fill="#17211b" text-anchor="middle">非常に複雑</text>
+<rect x="480" y="228" width="320" height="160" rx="12" fill="#e3eeda"/>
+<text x="640" y="278" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">小さなモデル言語</text>
+<text x="640" y="324" font-size="26" fill="#17211b" text-anchor="middle">本質だけを写した</text>
+<text x="640" y="360" font-size="26" fill="#17211b" text-anchor="middle">ミニ言語</text>
+<rect x="912" y="228" width="320" height="160" rx="12" fill="#2f6b12"/>
+<text x="1072" y="278" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">ふるまいが分かる</text>
+<text x="1072" y="324" font-size="26" fill="#ffffff" text-anchor="middle">勘に頼らず</text>
+<text x="1072" y="360" font-size="26" fill="#ffffff" text-anchor="middle">厳密に理解</text>
+<text x="424" y="290" font-size="26" fill="#2f6b12" text-anchor="middle">抽象化</text>
+<line x1="380" y1="312" x2="468" y2="312" stroke="#2f6b12" stroke-width="5" marker-end="url(#a)"/>
+<text x="856" y="290" font-size="26" fill="#2f6b12" text-anchor="middle">数学</text>
+<line x1="812" y1="312" x2="900" y2="312" stroke="#2f6b12" stroke-width="5" marker-end="url(#a)"/>
+<path d="M1072 392V424H208V396" fill="none" stroke="#5d6962" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#b)"/>
+<text x="640" y="462" font-size="26" fill="#5d6962" text-anchor="middle">得た知見を、実際の設計に戻せる可能性もある</text>
+<line x1="48" y1="488" x2="1232" y2="488" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="66" cy="536" r="10" fill="#2f6b12"/>
+<text x="96" y="546" font-size="28" fill="#17211b">コードを任せるほど仕様が重要になる</text>
+<circle cx="66" cy="590" r="10" fill="#2f6b12"/>
+<text x="96" y="600" font-size="28" fill="#17211b">型（値の種類の規則）の理解も価値増</text>
+<circle cx="66" cy="644" r="10" fill="#2f6b12"/>
+<text x="96" y="654" font-size="28" fill="#17211b">身につけた教育は誰にも奪えない</text>
+<rect x="792" y="512" width="440" height="160" rx="12" fill="#e3eeda"/>
+<text x="1012" y="590" font-size="56" font-weight="700" fill="#2f6b12" text-anchor="middle">仕様</text>
+<text x="1012" y="640" font-size="26" fill="#17211b" text-anchor="middle">何を作るかを厳密に示すもの</text>
+</svg>

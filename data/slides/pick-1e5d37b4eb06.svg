@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">AIのCT報告書、8割超に重大な誤り</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">絞った課題は得意でも、画像を単独で読んで報告する仕事はまだ遠い。</text>
+
+<rect x="48" y="186" width="490" height="326" rx="12" fill="#e3eeda"/>
+<text x="72" y="230" font-size="30" font-weight="700">答えを絞った課題</text>
+<text x="72" y="270" font-size="26" fill="#5d6962">例：手足のX線に骨折はあるか</text>
+<text x="72" y="372" font-size="88" font-weight="700" fill="#2f6b12">約90%</text>
+<text x="72" y="418" font-size="26">の骨折を上位モデルが発見</text>
+<rect x="72" y="436" width="442" height="26" fill="#ffffff"/>
+<rect x="72" y="436" width="398" height="26" fill="#2f6b12"/>
+
+<path d="M550 349 H584" stroke="#5d6962" stroke-width="6" fill="none"/>
+<path d="M582 333 L602 349 L582 365 Z" fill="#5d6962"/>
+
+<rect x="614" y="187" width="617" height="324" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="638" y="230" font-size="30" font-weight="700">CT報告書を丸ごと書く</text>
+<text x="638" y="270" font-size="26" fill="#5d6962">胸部と腹部の70件、最良のAIの成績</text>
+<text x="638" y="378" font-size="112" font-weight="700" fill="#c4501a">81.4%</text>
+<text x="1034" y="336" font-size="28" font-weight="700">の報告書に</text>
+<text x="1034" y="374" font-size="28" font-weight="700">重大な誤り</text>
+<text x="638" y="420" font-size="26" fill="#5d6962">重大＝診療の判断に関わる誤り</text>
+<rect x="638" y="436" width="463" height="26" fill="#c4501a"/>
+<rect x="1101" y="436" width="106" height="26" fill="#2f6b12"/>
+<text x="1207" y="495" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="end">誤りなしは70件中13件</text>
+
+<rect x="48" y="546" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="565" font-size="30">推論の労力を増やしても、ほぼ改善せず</text>
+<rect x="48" y="594" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="613" font-size="30">見落としに加え、実際にない異常も書く</text>
+<rect x="48" y="642" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="661" font-size="30">採点もAI。人間の医師の成績は示されず</text>
+</g>
+</svg>

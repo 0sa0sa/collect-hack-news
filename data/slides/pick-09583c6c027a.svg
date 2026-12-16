@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">「許可しない」でもカメラ映像が届くiOSの穴</text>
+<text x="48" y="158" font-size="30" font-weight="700" fill="#2f6b12">原因は、映像の持ち主を確かめない確認漏れ。更新で修正済み。</text>
+
+<text x="48" y="265" font-size="30" font-weight="700" fill="#c4501a">修正前</text>
+<rect x="170" y="200" width="360" height="110" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="350" y="246" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">権限のないアプリ</text>
+<text x="350" y="286" font-size="26" fill="#5d6962" text-anchor="middle">他アプリの番号を送る</text>
+<path d="M540 255H576" stroke="#c4501a" stroke-width="5" fill="none"/>
+<path d="M574 243L592 255L574 267Z" fill="#c4501a"/>
+<rect x="602" y="200" width="360" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="782" y="246" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">カメラ管理プログラム</text>
+<text x="782" y="286" font-size="26" fill="#c4501a" text-anchor="middle">番号だけで探す</text>
+<path d="M972 255H1008" stroke="#c4501a" stroke-width="5" fill="none"/>
+<path d="M1006 243L1024 255L1006 267Z" fill="#c4501a"/>
+<rect x="1034" y="200" width="198" height="110" rx="10" fill="#c4501a"/>
+<text x="1133" y="265" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">映像が届く</text>
+
+<text x="48" y="400" font-size="30" font-weight="700" fill="#2f6b12">修正後</text>
+<rect x="170" y="335" width="360" height="110" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="350" y="381" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">権限のないアプリ</text>
+<text x="350" y="421" font-size="26" fill="#5d6962" text-anchor="middle">他アプリの番号を送る</text>
+<path d="M540 390H576" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M574 378L592 390L574 402Z" fill="#2f6b12"/>
+<rect x="602" y="335" width="360" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="782" y="381" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">カメラ管理プログラム</text>
+<text x="782" y="421" font-size="26" fill="#2f6b12" text-anchor="middle">持ち主かも照合する</text>
+<path d="M972 390H1008" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<path d="M1006 378L1024 390L1006 402Z" fill="#2f6b12"/>
+<rect x="1034" y="335" width="198" height="110" rx="10" fill="#2f6b12"/>
+<text x="1133" y="400" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">渡さない</text>
+
+<path d="M48 474H1232" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="58" cy="530" r="8" fill="#2f6b12"/>
+<text x="82" y="540" font-size="30" fill="#17211b">カメラ入力元の番号は連番で絞れた</text>
+<circle cx="58" cy="588" r="8" fill="#2f6b12"/>
+<text x="82" y="598" font-size="30" fill="#17211b">検証機では緑の使用表示も消えた</text>
+<circle cx="58" cy="646" r="8" fill="#2f6b12"/>
+<text x="82" y="656" font-size="30" fill="#17211b">権限は「誰のものか」まで確認が必要</text>
+
+<rect x="782" y="498" width="450" height="174" rx="10" fill="#e3eeda"/>
+<text x="1007" y="536" font-size="26" fill="#17211b" text-anchor="middle">修正が入った版</text>
+<text x="1007" y="608" font-size="70" font-weight="700" fill="#2f6b12" text-anchor="middle">iOS 27.2</text>
+<text x="1007" y="652" font-size="26" fill="#17211b" text-anchor="middle">26.7.2、18.7.11でも修正</text>
+</svg>

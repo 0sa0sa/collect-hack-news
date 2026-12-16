@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6962"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b" font-size="26">
+<text x="48" y="98" font-size="52" font-weight="700">AIが実行中に手を変える新しい攻撃手法</text>
+<text x="48" y="150" font-size="30" font-weight="600" fill="#2f6b12">悪用が難しい脆弱性も危険になり得るため、修正の優先順位の見直しを勧告</text>
+<line x1="48" y1="174" x2="1232" y2="174" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="212" fill="#5d6962">同じ脆弱性で比較（NGINX＝広く使われるWebサーバー）</text>
+<g text-anchor="middle">
+<rect x="48" y="232" width="260" height="98" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="178" y="272" font-weight="700">従来の攻撃コード</text>
+<text x="178" y="310" fill="#5d6962">手順を事前に固定</text>
+<line x1="312" y1="281" x2="350" y2="281" stroke="#5d6962" stroke-width="4" marker-end="url(#a)"/>
+<rect x="356" y="232" width="516" height="98" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="614" y="272">メモリの配置が想定とずれると</text>
+<text x="614" y="310">対応できず失敗しやすい</text>
+<line x1="876" y1="281" x2="922" y2="281" stroke="#5d6962" stroke-width="4" marker-end="url(#a)"/>
+<rect x="928" y="232" width="304" height="98" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1080" y="294" font-size="38" font-weight="700" fill="#c4501a">全実行で停止</text>
+<rect x="48" y="350" width="260" height="116" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="178" y="399" font-weight="700">AI組み込み版</text>
+<text x="178" y="437">GPT‑6 Cyber</text>
+<line x1="312" y1="385" x2="350" y2="385" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="356" y="350" width="226" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="469" y="394">メモリを読む</text>
+<line x1="586" y1="385" x2="640" y2="385" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="646" y="350" width="226" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="759" y="394">次の手を選ぶ</text>
+<path d="M759 422V452H469V426" fill="none" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="548" y="434" width="132" height="36" fill="#ffffff"/>
+<text x="614" y="461" fill="#2f6b12" font-weight="700">繰り返す</text>
+<line x1="876" y1="385" x2="922" y2="385" stroke="#2f6b12" stroke-width="4" marker-end="url(#g)"/>
+<rect x="928" y="350" width="304" height="116" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1080" y="402" font-size="38" font-weight="700" fill="#2f6b12">全実行で成功</text>
+<text x="1080" y="444">コード実行に到達</text>
+</g>
+<line x1="48" y1="488" x2="1232" y2="488" stroke="#d8ded9" stroke-width="2"/>
+<g fill="#2f6b12">
+<circle cx="60" cy="533" r="8"/>
+<circle cx="60" cy="587" r="8"/>
+<circle cx="60" cy="641" r="8"/>
+</g>
+<text x="84" y="542">実行中にAIがメモリを読み次の手を選ぶ</text>
+<text x="84" y="596">試行回数の記載はなく、実証は1件が中心</text>
+<text x="84" y="650">NGINX利用者は修正版への更新が必要</text>
+<rect x="772" y="508" width="460" height="160" rx="10" fill="#e3eeda"/>
+<text x="1002" y="556" text-anchor="middle">NGINX Open Source 修正版</text>
+<text x="1002" y="626" text-anchor="middle" font-size="46" font-weight="700" fill="#2f6b12">1.31.9 / 1.30.7</text>
+</g>
+</svg>

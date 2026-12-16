@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">AI連名の数学証明60件を機械で検証</text>
+<text x="48" y="158" font-size="30" font-weight="600" fill="#2f6b12">発表外の60定理を8種類の検査にかけ、全480件が合格と報告</text>
+<rect x="48" y="200" width="340" height="180" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="254" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">元の証明</text>
+<text x="218" y="306" font-size="26" fill="#5d6962" text-anchor="middle">Leanで書いた60定理</text>
+<text x="218" y="346" font-size="26" fill="#5d6962" text-anchor="middle">定義は内部独自のもの</text>
+<path d="M402 290H440" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M438 276L458 290L438 304Z" fill="#2f6b12"/>
+<rect x="470" y="200" width="340" height="180" rx="12" fill="#e3eeda"/>
+<text x="640" y="254" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">橋渡しの証明</text>
+<text x="640" y="306" font-size="26" fill="#17211b" text-anchor="middle">標準の定義で書いた</text>
+<text x="640" y="346" font-size="26" fill="#17211b" text-anchor="middle">命題と同じだと示す</text>
+<path d="M824 290H862" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M860 276L880 290L860 304Z" fill="#2f6b12"/>
+<rect x="892" y="200" width="340" height="180" rx="12" fill="#2f6b12"/>
+<text x="1062" y="254" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">8種類の検査</text>
+<text x="1062" y="306" font-size="26" fill="#ffffff" text-anchor="middle">証明の正しさを複数の</text>
+<text x="1062" y="346" font-size="26" fill="#ffffff" text-anchor="middle">プログラムなどで判定</text>
+<text x="48" y="426" font-size="26" fill="#5d6962">Lean＝数学の証明をコンピュータで検査できる言語</text>
+<rect x="48" y="462" width="420" height="210" rx="12" fill="#e3eeda"/>
+<text x="258" y="574" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">480件</text>
+<text x="258" y="634" font-size="28" font-weight="600" fill="#17211b" text-anchor="middle">全合格（60定理×8種類）</text>
+<circle cx="524" cy="500" r="9" fill="#2f6b12"/>
+<text x="552" y="511" font-size="30" fill="#17211b">発表済みの41命題とは別の定理が対象</text>
+<line x1="516" y1="533" x2="1232" y2="533" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="524" cy="567" r="9" fill="#c4501a"/>
+<text x="552" y="578" font-size="30" fill="#17211b">3定理は検査器が一度停止、再実行で合格</text>
+<line x1="516" y1="600" x2="1232" y2="600" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="524" cy="634" r="9" fill="#2f6b12"/>
+<text x="552" y="645" font-size="30" fill="#17211b">AIの成果物を機械で確かめる参考例</text>
+</svg>

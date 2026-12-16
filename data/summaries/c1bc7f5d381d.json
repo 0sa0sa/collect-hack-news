@@ -1,0 +1,26 @@
+{
+ "id": "c1bc7f5d381d",
+ "url": "https://dynomight.net/feed-readers/",
+ "title": "Feed readers have design issues",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/0tev1o/feed_readers_have_design_issues",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-16T22:03:59Z",
+ "status": "ok",
+ "reading_minutes": 26,
+ "summary": "フィードリーダー（複数のブログの新着をまとめて確認できるソフト）が普及しない原因は設計にある、と論じるエッセイ。筆者自身は愛用者だが、人に勧めても数か月後に使い続けていた人はいなかったという。理由として挙げるのは、増え続ける未読数が読書を「片付ける仕事」に変えてしまうことと、全記事を時系列に並べるだけの一覧では更新の多いブログが画面を占領することだ。\n\n筆者は、新着が分かる、気が重くならない、好みに合うものが前に出る、配置が予測できる、という 4 条件の両立はほぼ不可能だとみる。未読数は新着を示せるが気が重く、アルゴリズムによる並べ替えは好みに合わせられるが配置が読めなくなる。同じ悩みを抱えたポッドキャストアプリも万能の解は見つけられず、性質の違う複数の画面を用意して折り合いをつけてきたと指摘する。\n\n改善案は、未読数を最終更新日に置き換える、ブログごとに直近の数件だけを並べる、購読に 3〜4 段階の強さを設ける、などである。絞り込みルールは必須にせず、操作の履歴からソフト側が提案する形も挙げる。アルゴリズム自体は悪ではなく、利用者の目的に沿うかどうかが問題だという立場だ。いずれも筆者の経験と考察に基づく提案で、最善の設計は分からないと本人も断っている。",
+ "points": [
+  "未読数は読み物を義務のリストに変えるため、最終更新日などの穏やかな表示に置き換えるべきだとする。",
+  "全投稿を時系列に流す一覧は、更新の多い書き手ばかりが目立つため、標準の画面には向かないとみる。",
+  "新着の把握、気楽さ、好みへの適合、予測しやすさは同時に満たせず、良い妥協点を探すしかない。",
+  "細かなルール設定は任意にとどめ、何も設定しない人にもほどよく動く初期状態を用意すべきだとする。",
+  "読みかけ位置の記憶や検索、脚注、表の表示など、基本機能の作り込み不足も課題に挙げている。"
+ ],
+ "why_you": "「設計・アーキテクチャ」のうち、主に画面や操作の設計を扱う記事です。両立しない要件を書き出し、複数の妥協案を用意するという考え方は、ソフトウェア設計全般の参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='78' font-size='40' font-weight='bold' text-anchor='middle'>4 条件は同時に満たせない</text><rect x='540' y='125' width='280' height='70' rx='8' fill='#e3eeda'/><rect x='860' y='125' width='280' height='70' rx='8' fill='#e3eeda'/><text x='680' y='170' font-size='28' font-weight='bold' text-anchor='middle'>未読数の表示</text><text x='1000' y='170' font-size='28' font-weight='bold' text-anchor='middle'>自動の並べ替え</text><g stroke='#5d6962' stroke-width='1.5'><line x1='60' y1='295' x2='1140' y2='295'/><line x1='60' y1='385' x2='1140' y2='385'/><line x1='60' y1='475' x2='1140' y2='475'/><line x1='60' y1='565' x2='1140' y2='565'/></g><g font-size='30'><text x='70' y='261'>新着が分かる</text><text x='70' y='351'>気が重くならない</text><text x='70' y='441'>好みのものが前に出る</text><text x='70' y='531'>配置が予測できる</text></g><g font-size='32' font-weight='bold' text-anchor='middle'><text x='680' y='261' fill='#2f6b12'>○ 得意</text><text x='680' y='351' fill='#c4501a'>× 苦手</text><text x='680' y='441' fill='#c4501a'>× 苦手</text><text x='1000' y='351' fill='#2f6b12'>○ 得意</text><text x='1000' y='441' fill='#2f6b12'>○ 得意</text><text x='1000' y='531' fill='#c4501a'>× 苦手</text></g><g font-size='28' text-anchor='middle' fill='#5d6962'><text x='1000' y='261'>言及なし</text><text x='680' y='531'>言及なし</text></g><text x='600' y='630' font-size='30' font-weight='bold' text-anchor='middle' fill='#2f6b12'>良い妥協点を複数の画面で用意する</text></g></svg>",
+ "diagram_caption": "未読数と自動の並べ替えは、得意と苦手が食い違う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
