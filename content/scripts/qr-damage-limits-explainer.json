@@ -1,0 +1,253 @@
+{
+  "title": "QR コードはどこまで傷んでも読めるか",
+  "scenes": [
+    {
+      "id": "intro",
+      "kind": "title",
+      "heading": "傷んだ QR は読める？",
+      "lines": [
+        "QRコードを112通りに傷めて、読めるか試したのだ。",
+        "長いURLと短いURLで、強さを比べるのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "qr-parts",
+      "kind": "diagram",
+      "heading": "QR コードの部品",
+      "lines": [
+        "QRコードは、白と黒の小さなマスの集まりなのだ。",
+        "角にある3つの大きな目印で、場所と向きを知るのだ。",
+        "入れる文字が多いほど、マスの数が増えるのだ。",
+        "印刷の大きさが同じなら、1マスは小さくなるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='qp-a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2563eb'/></marker></defs><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>QR コードの部品（模式図）</text><g transform='translate(90 150) scale(20)'><path fill='#0f172a' d='M0 0h7v7h-7zM14 0h7v7h-7zM0 14h7v7h-7z'/><path fill='#ffffff' d='M1 1h5v5h-5zM15 1h5v5h-5zM1 15h5v5h-5z'/><path fill='#0f172a' d='M2 2h3v3h-3zM16 2h3v3h-3zM2 16h3v3h-3z'/><path fill='#0f172a' d='M8 0h2v1h-2zM11 1h1v2h-1zM9 2h1v2h-1zM8 4h1v1h-1zM10 4h2v1h-2zM12 5h1v2h-1zM8 6h1v1h-1zM10 6h1v1h-1zM0 8h2v1h-2zM3 8h1v2h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h3v1h-3zM14 8h1v1h-1zM16 8h1v1h-1zM19 8h2v1h-2zM1 10h1v1h-1zM4 10h2v1h-2zM7 10h2v1h-2zM10 10h1v2h-1zM12 10h2v1h-2zM15 11h2v1h-2zM20 10h1v2h-1zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM8 12h1v2h-1zM11 13h2v1h-2zM14 13h1v1h-1zM17 13h3v1h-3zM9 15h2v1h-2zM12 15h1v2h-1zM14 15h2v1h-2zM18 15h1v2h-1zM20 15h1v1h-1zM8 17h1v2h-1zM10 17h1v1h-1zM14 17h2v1h-2zM16 18h1v2h-1zM19 18h2v1h-2zM11 19h3v1h-3zM9 20h1v1h-1zM14 20h1v1h-1zM18 20h2v1h-2z'/><rect x='18' y='10' width='1' height='1' fill='#2563eb'/></g><line x1='90' y1='602' x2='510' y2='602' stroke='#64748b' stroke-width='3'/><path d='M90 592v20M510 592v20' stroke='#64748b' stroke-width='3'/><text x='300' y='648' font-size='26' text-anchor='middle' fill='#64748b'>バージョン 1 は 21×21 マス</text><line x1='630' y1='210' x2='520' y2='216' stroke='#2563eb' stroke-width='4' marker-end='url(#qp-a)'/><text x='650' y='205' font-size='32' font-weight='bold' fill='#0f172a'>ファインダーパターン</text><text x='650' y='248' font-size='26' fill='#64748b'>場所と向きを知る目印</text><line x1='630' y1='372' x2='478' y2='361' stroke='#2563eb' stroke-width='4' marker-end='url(#qp-a)'/><text x='650' y='370' font-size='32' font-weight='bold' fill='#0f172a'>モジュール</text><text x='650' y='413' font-size='26' fill='#64748b'>白か黒の 1 マス</text><rect x='630' y='480' width='560' height='120' rx='10' fill='#eff6ff'/><text x='660' y='530' font-size='28' font-weight='bold' fill='#0f172a'>文字が多い → マスが増える</text><text x='660' y='574' font-size='28' fill='#2563eb'>同じ大きさなら 1 マスは小さい</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "QR コードの目印とマス目、文字数とマスの大きさの関係",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "ecc-levels",
+      "kind": "diagram",
+      "heading": "誤り訂正とは",
+      "lines": [
+        "QRには、壊れた所を計算で直す予備データがあるのだ。",
+        "予備の量は4段階で、Lは約7%、Hは約30%直せるのだ。",
+        "ただし予備を増やすと、マスの数も増えるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>誤り訂正レベルと直せる割合</text><text x='60' y='132' font-size='26' fill='#64748b'>規格の目安</text><line x1='200' y1='165' x2='200' y2='545' stroke='#64748b' stroke-width='3'/><g font-size='40' font-weight='bold' fill='#0f172a' text-anchor='middle'><text x='130' y='222'>L</text><text x='130' y='317'>M</text><text x='130' y='412'>Q</text><text x='130' y='507'>H</text></g><rect x='202' y='178' width='189' height='60' fill='#dc2626'/><rect x='202' y='273' width='405' height='60' fill='#94a3b8'/><rect x='202' y='368' width='675' height='60' fill='#94a3b8'/><rect x='202' y='463' width='810' height='60' fill='#2563eb'/><g font-size='32' font-weight='bold' fill='#0f172a'><text x='411' y='220'>約 7%</text><text x='627' y='315'>約 15%</text><text x='897' y='410'>約 25%</text><text x='1032' y='505'>約 30%</text></g><rect x='60' y='590' width='1160' height='80' rx='10' fill='#e2e8f0'/><text x='640' y='641' font-size='30' text-anchor='middle' fill='#0f172a'>予備のデータを増やすと、マスの数も増える</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "誤り訂正の 4 段階と、直せる割合の目安",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "decoder-flow",
+      "kind": "diagram",
+      "heading": "読み取りの流れ",
+      "lines": [
+        "画像から文字を取り出すのが、デコーダーなのだ。",
+        "目印が見つからないと、中身まで進めないのだ。",
+        "いちばん怖いのは、違う文字を返す誤読なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='df-a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>デコーダーの仕事</text><g fill='#eff6ff' stroke='#2563eb' stroke-width='3'><rect x='60' y='170' width='245' height='120' rx='10'/><rect x='365' y='170' width='245' height='120' rx='10'/><rect x='670' y='170' width='245' height='120' rx='10'/><rect x='975' y='170' width='245' height='120' rx='10'/></g><g font-size='30' text-anchor='middle' fill='#0f172a'><text x='182' y='241'>画像</text><text x='487' y='241'>目印を探す</text><text x='792' y='241'>白黒に分ける</text><text x='1097' y='241'>文字に戻す</text></g><g stroke='#64748b' stroke-width='5'><line x1='311' y1='230' x2='357' y2='230' marker-end='url(#df-a)'/><line x1='616' y1='230' x2='662' y2='230' marker-end='url(#df-a)'/><line x1='921' y1='230' x2='967' y2='230' marker-end='url(#df-a)'/></g><text x='60' y='390' font-size='32' font-weight='bold' fill='#0f172a'>結果は 3 通り</text><g fill='#f8fafc' stroke-width='4'><rect x='60' y='425' width='360' height='160' rx='10' stroke='#2563eb'/><rect x='460' y='425' width='360' height='160' rx='10' stroke='#64748b'/><rect x='860' y='425' width='360' height='160' rx='10' stroke='#dc2626'/></g><g font-size='34' font-weight='bold' text-anchor='middle'><text x='240' y='490' fill='#2563eb'>合格</text><text x='640' y='490' fill='#64748b'>読めない</text><text x='1040' y='490' fill='#dc2626'>誤読</text></g><g font-size='26' text-anchor='middle' fill='#0f172a'><text x='240' y='545'>元の文字列と一致</text><text x='640' y='545'>何も返さない</text><text x='1040' y='545'>違う文字列を返す</text></g><text x='60' y='655' font-size='28' fill='#64748b'>使ったのは jsQR と ZXing JS の 2 つ</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "why-separate",
+      "kind": "diagram",
+      "heading": "なぜ分けて測るのか",
+      "lines": [
+        "URLは短く、誤り訂正は強く、とよく言われるのだ。",
+        "でもこの2つは、マスの大きさを逆向きに変えるのだ。",
+        "だから、どちらが効くのか分けて測ったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='ws-a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#64748b'/></marker></defs><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>2 つの工夫は、マスを逆向きに変える</text><g fill='#ffffff' stroke-width='3'><rect x='60' y='170' width='300' height='100' rx='10' stroke='#2563eb'/><rect x='430' y='170' width='240' height='100' rx='10' stroke='#64748b'/><rect x='740' y='170' width='290' height='100' rx='10' stroke='#64748b'/><rect x='60' y='350' width='300' height='100' rx='10' stroke='#2563eb'/><rect x='430' y='350' width='240' height='100' rx='10' stroke='#64748b'/><rect x='740' y='350' width='290' height='100' rx='10' stroke='#64748b'/></g><g font-size='30' text-anchor='middle' fill='#0f172a'><text x='210' y='231'>URL を短く</text><text x='550' y='231'>マスが減る</text><text x='885' y='231'>1 マスが大きい</text><text x='210' y='411'>誤り訂正を強く</text><text x='550' y='411'>マスが増える</text><text x='885' y='411'>1 マスが小さい</text></g><g stroke='#64748b' stroke-width='5'><line x1='368' y1='220' x2='421' y2='220' marker-end='url(#ws-a)'/><line x1='678' y1='220' x2='731' y2='220' marker-end='url(#ws-a)'/><line x1='368' y1='400' x2='421' y2='400' marker-end='url(#ws-a)'/><line x1='678' y1='400' x2='731' y2='400' marker-end='url(#ws-a)'/></g><path fill='#0f172a' d='M1090 170h50v50h-50zM1140 220h50v50h-50z'/><path fill='#0f172a' d='M1090 350h25v25h-25zM1140 350h25v25h-25zM1115 375h25v25h-25zM1165 375h25v25h-25zM1090 400h25v25h-25zM1140 400h25v25h-25zM1115 425h25v25h-25zM1165 425h25v25h-25z'/><rect x='60' y='540' width='1160' height='100' rx='10' fill='#2563eb'/><text x='640' y='602' font-size='34' font-weight='bold' text-anchor='middle' fill='#ffffff'>どちらが効くのか、分けて測る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "URL の短縮と誤り訂正の強化は、マスの大きさを逆向きに変える",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "seven-damages",
+      "kind": "diagram",
+      "heading": "7 種類の傷",
+      "lines": [
+        "傷は、擦り傷やぼかしなど7種類を用意したのだ。",
+        "強さは16段階で、全部で112通りになるのだ。",
+        "乱数も変えて、合計22,400回読ませたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><pattern id='sd-p' width='30' height='30' patternUnits='userSpaceOnUse'><rect width='30' height='30' fill='#ffffff'/><path d='M0 0h15v15h-15zM15 15h15v15h-15z' fill='#0f172a'/></pattern><pattern id='sd-d' width='30' height='30' patternUnits='userSpaceOnUse'><rect width='30' height='30' fill='#64748b'/><path d='M0 0h15v15h-15zM15 15h15v15h-15z' fill='#0f172a'/><path d='M4 20h5v5h-5zM20 5h5v5h-5zM20 20h4v4h-4z' fill='#cbd5e1'/></pattern><pattern id='sd-b' width='30' height='30' patternUnits='userSpaceOnUse'><rect width='30' height='30' fill='#b6bec9'/><circle cx='7.5' cy='7.5' r='8' fill='#94a3b8'/><circle cx='22.5' cy='22.5' r='8' fill='#94a3b8'/></pattern></defs><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>7 種類の傷 × 16 段階の強さ</text><polygon points='60,150 210,185 210,265 60,300' fill='url(#sd-p)' stroke='#64748b' stroke-width='2'/><g fill='url(#sd-p)' stroke='#64748b' stroke-width='2'><rect x='228' y='150' width='150' height='150'/><rect x='396' y='150' width='150' height='150'/><rect x='564' y='150' width='150' height='150'/><rect x='732' y='150' width='150' height='150'/></g><rect x='303' y='151' width='36' height='148' fill='#64748b' opacity='0.6'/><line x1='303' y1='151' x2='303' y2='299' stroke='#0f172a' stroke-width='5'/><polygon points='397,236 545,182 545,208 397,262' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><rect x='604' y='190' width='70' height='70' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><circle cx='820' cy='215' r='52' fill='#ffffff' opacity='0.6'/><circle cx='820' cy='215' r='34' fill='#ffffff'/><rect x='900' y='150' width='150' height='150' fill='url(#sd-d)' stroke='#64748b' stroke-width='2'/><rect x='1068' y='150' width='150' height='150' fill='url(#sd-b)' stroke='#64748b' stroke-width='2'/><g font-size='26' text-anchor='middle' fill='#0f172a'><text x='135' y='345'>遠近</text><text x='303' y='345'>折り目</text><text x='471' y='345'>擦り傷</text><text x='639' y='345'>中央の四角</text><text x='807' y='345'>反射光</text><text x='975' y='345'>暗さ＋</text><text x='975' y='380'>ノイズ</text><text x='1143' y='345'>ぼかし</text></g><rect x='60' y='430' width='1160' height='210' rx='10' fill='#f1f5f9'/><g font-size='34' fill='#0f172a'><text x='100' y='492'>7 種類 × 16 段階 = 112 通り</text><text x='100' y='550'>× 20 シード × QR 5 種類 = 11,200 枚</text><text x='100' y='608' font-weight='bold' fill='#2563eb'>× デコーダー 2 つ = 22,400 回</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "7 種類の傷の模式図と、読み取り回数の内訳",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "before-after-spec",
+      "kind": "diagram",
+      "heading": "比べた 2 つの QR",
+      "lines": [
+        "ビフォーは118文字の長いURLで、誤り訂正はLなのだ。",
+        "アフターは21文字の短いURLで、誤り訂正はHなのだ。",
+        "同じ広さに描くから、アフターのマスが大きいのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>どちらも同じ 384 px 四方に描く</text><rect x='360' y='125' width='410' height='535' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='3'/><rect x='810' y='125' width='410' height='535' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><g font-size='34' font-weight='bold' text-anchor='middle'><text x='565' y='180' fill='#64748b'>Before</text><text x='1015' y='180' fill='#2563eb'>After</text></g><g stroke='#cbd5e1' stroke-width='2'><line x1='60' y1='205' x2='1220' y2='205'/><line x1='60' y1='290' x2='1220' y2='290'/><line x1='60' y1='375' x2='1220' y2='375'/><line x1='60' y1='460' x2='1220' y2='460'/></g><g font-size='30' fill='#0f172a'><text x='60' y='258'>URL の長さ</text><text x='60' y='343'>誤り訂正</text><text x='60' y='428'>マスの数</text><text x='60' y='545'>1 マスの大きさ</text></g><text x='60' y='585' font-size='26' fill='#64748b'>（拡大図）</text><g font-size='32' text-anchor='middle' fill='#0f172a'><text x='565' y='259'>118 文字</text><text x='1015' y='259'>21 文字</text><text x='565' y='344'>L（約 7%）</text><text x='1015' y='344'>H（約 30%）</text><text x='565' y='429'>41 × 41</text><text x='1015' y='429'>29 × 29</text><text x='565' y='635'>7.84 px</text><text x='1015' y='635'>10.38 px</text></g><rect x='526' y='508' width='78.4' height='78.4' fill='#64748b'/><rect x='963' y='482' width='103.8' height='103.8' fill='#2563eb'/></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before と After の QR の違い。描く大きさは同じ",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-sanity",
+      "kind": "demo",
+      "heading": "まず健全性チェック",
+      "lines": [
+        "測る前に、傷なしなら全部読めると確かめるのだ。",
+        "白紙は読めず、別の中身も見分けられたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-before-torture",
+      "kind": "demo",
+      "heading": "長い URL＋L を傷める",
+      "lines": [
+        "横が傷の強さで、シャープの所は全部読めたのだ。",
+        "擦り傷の行は、左のほうですぐ途切れているのだ。",
+        "読めた割合は、47.2%と46.2%だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-torture",
+      "kind": "demo",
+      "heading": "短い URL＋H を傷める",
+      "lines": [
+        "同じ傷を、今度は短いURLとHのQRにつけるのだ。",
+        "擦り傷の行が、ずっと右まで伸びているのだ。",
+        "続けて、原因を分けるための2つも測っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-compare",
+      "kind": "demo",
+      "heading": "結果を並べる",
+      "lines": [
+        "最後に、5種類のQRの結果を表に並べるのだ。",
+        "右端の誤読の数は、どれも0なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "pass-rates",
+      "kind": "diagram",
+      "heading": "読めた割合",
+      "lines": [
+        "アフターは、約20ポイント多く読めたのだ。",
+        "長いURLのままHにしても、ほぼ同じだけ伸びたのだ。",
+        "URLを短くしただけだと、2ポイントほどなのだ。",
+        "つまり伸びのほとんどは、誤り訂正のおかげなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>2,240 枚のうち読めた割合</text><text x='1220' y='84' font-size='26' text-anchor='end' fill='#64748b'>上: jsQR　下: ZXing</text><line x1='380' y1='125' x2='380' y2='665' stroke='#64748b' stroke-width='3'/><g font-size='28' fill='#0f172a'><text x='60' y='170' font-weight='bold'>Before</text><text x='60' y='203' font-size='26' fill='#64748b'>長い URL＋L</text><text x='60' y='278' font-weight='bold'>対照</text><text x='60' y='311' font-size='26' fill='#64748b'>別の長い URL＋L</text><text x='60' y='386' font-weight='bold' fill='#2563eb'>After</text><text x='60' y='419' font-size='26' fill='#64748b'>短い URL＋H</text><text x='60' y='494' font-weight='bold'>分解 1</text><text x='60' y='527' font-size='26' fill='#64748b'>長い URL＋H</text><text x='60' y='602' font-weight='bold'>分解 2</text><text x='60' y='635' font-size='26' fill='#64748b'>短い URL＋L</text></g><g fill='#64748b'><rect x='382' y='142' width='472' height='34'/><rect x='382' y='250' width='474' height='34'/><rect x='382' y='574' width='489' height='34'/></g><g fill='#cbd5e1'><rect x='382' y='180' width='462' height='34'/><rect x='382' y='288' width='461' height='34'/><rect x='382' y='612' width='483' height='34'/></g><g fill='#2563eb'><rect x='382' y='358' width='674' height='34'/><rect x='382' y='466' width='690' height='34'/></g><g fill='#93c5fd'><rect x='382' y='396' width='662' height='34'/><rect x='382' y='504' width='652' height='34'/></g><g font-size='26' fill='#0f172a'><text x='870' y='169'>47.2%</text><text x='870' y='207'>46.2%</text><text x='870' y='277'>47.4%</text><text x='870' y='315'>46.1%</text><text x='1088' y='385' font-weight='bold'>67.4%</text><text x='1088' y='423' font-weight='bold'>66.2%</text><text x='1088' y='493'>69.0%</text><text x='1088' y='531'>65.2%</text><text x='887' y='601'>48.9%</text><text x='887' y='639'>48.3%</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "5 種類の QR の読めた割合。青は誤り訂正 H、灰色は L",
+        "after_heading": "読めた割合"
+      }
+    },
+    {
+      "id": "two-effects",
+      "kind": "diagram",
+      "heading": "効く傷が違う",
+      "lines": [
+        "擦り傷には、誤り訂正のHがよく効いたのだ。",
+        "ぼかしには、マスを大きくするほうが効くのだ。",
+        "長いURLでHにすると、ぼかしには弱くなったのだ。",
+        "両方変えたアフターは、苦手な傷が少ないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>2 つの工夫は、違う傷に効く</text><g fill='#ffffff' stroke='#cbd5e1' stroke-width='2'><rect x='60' y='120' width='560' height='500' rx='10'/><rect x='660' y='120' width='560' height='500' rx='10'/></g><g font-size='32' font-weight='bold' fill='#0f172a' text-anchor='middle'><text x='340' y='172'>擦り傷は H に強い</text><text x='940' y='172'>ぼかしは短い URL に強い</text></g><g stroke='#64748b' stroke-width='3'><line x1='85' y1='560' x2='595' y2='560'/><line x1='685' y1='560' x2='1195' y2='560'/></g><g fill='#94a3b8'><rect x='105' y='517' width='90' height='43'/><rect x='355' y='529' width='90' height='31'/><rect x='705' y='445' width='90' height='115'/><rect x='830' y='482' width='90' height='78'/></g><g fill='#2563eb'><rect x='230' y='250' width='90' height='310'/><rect x='480' y='334' width='90' height='226'/><rect x='955' y='324' width='90' height='236'/><rect x='1080' y='374' width='90' height='186'/></g><g font-size='28' font-weight='bold' text-anchor='middle' fill='#0f172a'><text x='150' y='505'>14%</text><text x='275' y='238'>100%</text><text x='400' y='517'>10%</text><text x='525' y='322'>73%</text><text x='750' y='433'>37%</text><text x='875' y='470'>25%</text><text x='1000' y='312'>76%</text><text x='1125' y='362'>60%</text></g><g font-size='26' text-anchor='middle' fill='#0f172a'><text x='150' y='598'>長い+L</text><text x='275' y='598'>長い+H</text><text x='400' y='598'>短い+L</text><text x='525' y='598'>短い+H</text><text x='750' y='598'>長い+L</text><text x='875' y='598'>長い+H</text><text x='1000' y='598'>短い+L</text><text x='1125' y='598'>短い+H</text></g><text x='60' y='670' font-size='26' fill='#64748b'>jsQR で読めた割合。短い+H が After</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "擦り傷とぼかしで読めた割合（jsQR）。効く工夫が逆になる",
+        "after_heading": "傷の種類ごとに、どこで読めなくなるか"
+      }
+    },
+    {
+      "id": "noise-exception",
+      "kind": "diagram",
+      "heading": "例外は暗さとノイズ",
+      "lines": [
+        "擦り傷で読めなくなる段階は、3から12.5に伸びたのだ。",
+        "でも暗さとノイズだけは、逆に早く読めなくなったのだ。",
+        "その理由は、今回の実験では調べていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ne-b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0L10 5L0 10z' fill='#2563eb'/></marker><marker id='ne-r' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0L10 5L0 10z' fill='#dc2626'/></marker></defs><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>初めて読めなくなった段階</text><text x='60' y='132' font-size='26' fill='#64748b'>jsQR の中央値。丸が Before、矢印の先が After</text><g stroke='#e2e8f0' stroke-width='2'><line x1='330' y1='180' x2='330' y2='590'/><line x1='530' y1='180' x2='530' y2='590'/><line x1='730' y1='180' x2='730' y2='590'/><line x1='930' y1='180' x2='930' y2='590'/><line x1='1130' y1='180' x2='1130' y2='590'/></g><rect x='50' y='480' width='1170' height='100' rx='10' fill='#fef2f2'/><g font-size='30' fill='#0f172a'><text x='70' y='241'>白い擦り傷</text><text x='70' y='341'>中央の四角</text><text x='70' y='441'>ぼかし</text><text x='70' y='541' font-weight='bold' fill='#dc2626'>暗さ＋ノイズ</text></g><g stroke='#2563eb' stroke-width='8'><line x1='430' y1='230' x2='905' y2='230' marker-end='url(#ne-b)'/><line x1='630' y1='330' x2='830' y2='330' marker-end='url(#ne-b)'/><line x1='630' y1='430' x2='830' y2='430' marker-end='url(#ne-b)'/></g><line x1='580' y1='530' x2='530' y2='530' stroke='#dc2626' stroke-width='8' marker-end='url(#ne-r)'/><g fill='#64748b'><circle cx='430' cy='230' r='13'/><circle cx='630' cy='330' r='13'/><circle cx='630' cy='430' r='13'/><circle cx='580' cy='530' r='13'/></g><g font-size='30' font-weight='bold' fill='#0f172a'><text x='930' y='241'>3 → 12.5</text><text x='855' y='341'>7 → 11</text><text x='855' y='441'>7 → 11</text><text x='620' y='541' fill='#dc2626'>6 → 5</text></g><g font-size='26' text-anchor='middle' fill='#64748b'><text x='330' y='625'>1</text><text x='530' y='625'>5</text><text x='730' y='625'>9</text><text x='930' y='625'>13</text><text x='1130' y='625'>17</text></g><text x='1130' y='668' font-size='26' text-anchor='end' fill='#64748b'>右ほど強い傷に耐えた →</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "scope-limits",
+      "kind": "diagram",
+      "heading": "言えること・言えないこと",
+      "lines": [
+        "これは、画像に計算で傷をつけた実験なのだ。",
+        "本物の紙やカメラで試したわけではないのだ。",
+        "傷の強さも、元のページと同じ値ではないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='130' width='560' height='520' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='660' y='130' width='560' height='520' rx='10' fill='#ffffff' stroke='#dc2626' stroke-width='3'/><text x='95' y='195' font-size='34' font-weight='bold' fill='#2563eb'>示すこと</text><text x='695' y='195' font-size='34' font-weight='bold' fill='#dc2626'>示さないこと</text><g fill='none' stroke='#2563eb' stroke-width='6'><path d='M95 283l12 12l22 -26M95 403l12 12l22 -26M95 523l12 12l22 -26'/></g><g stroke='#dc2626' stroke-width='6'><path d='M697 270l24 24M721 270l-24 24M697 390l24 24M721 390l-24 24M697 510l24 24M721 510l-24 24'/></g><g font-size='28' fill='#0f172a'><text x='150' y='292'>計算でつけた傷への強さ</text><text x='150' y='412'>2 つの工夫の効き方の差</text><text x='150' y='532'>誤読は 22,400 回で 0</text><text x='745' y='292'>紙とカメラでの読み取り</text><text x='745' y='412'>誤り訂正 M と Q の結果</text><text x='745' y='532'>スマホのアプリでの結果</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の計測で言えることと、試していないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "短いURLとHの組み合わせが、バランスがよかったのだ。",
+        "Hは擦り傷に、短いURLはぼかしに効くのだ。",
+        "傷を強めると、また読めることもあったのだ。",
+        "だから印刷前は、何通りか試すと安全なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='84' font-size='40' font-weight='bold' fill='#0f172a'>まとめ: 短い URL と H を一緒に</text><g fill='#2563eb'><circle cx='95' cy='175' r='32'/><circle cx='95' cy='285' r='32'/><circle cx='95' cy='395' r='32'/><circle cx='95' cy='505' r='32'/></g><g font-size='32' font-weight='bold' fill='#ffffff' text-anchor='middle'><text x='95' y='187'>1</text><text x='95' y='297'>2</text><text x='95' y='407'>3</text><text x='95' y='517'>4</text></g><g font-size='32' fill='#0f172a'><text x='155' y='187'>読めた割合の伸び</text><text x='155' y='297'>誤り訂正 H が効く傷</text><text x='155' y='407'>短い URL が効く傷</text><text x='155' y='517'>違う文字列を返した回数</text></g><g font-size='34' font-weight='bold' fill='#2563eb'><text x='640' y='187'>約 20 ポイント</text><text x='640' y='297'>擦り傷・中央の四角</text><text x='640' y='407'>ぼかし・遠近</text><text x='640' y='517'>22,400 回で 0 回</text></g><g stroke='#e2e8f0' stroke-width='2'><line x1='60' y1='230' x2='1220' y2='230'/><line x1='60' y1='340' x2='1220' y2='340'/><line x1='60' y1='450' x2='1220' y2='450'/></g><rect x='60' y='575' width='1160' height='90' rx='10' fill='#fef2f2'/><text x='640' y='631' font-size='30' text-anchor='middle' fill='#dc2626'>印刷前の確認は、条件を変えて何通りか試す</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の学び。効く傷の違いと、印刷前の確認の注意",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

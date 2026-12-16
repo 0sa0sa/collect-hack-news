@@ -1,0 +1,145 @@
+{
+  "title": "傷んだ QR はどこまで読める？ターミナル録画の解説",
+  "scenes": [
+    {
+      "id": "before-setup",
+      "kind": "demo",
+      "heading": "Before：版の確認",
+      "lines": [
+        "まずは長いURLを誤り訂正Lで入れたQRなのだ。",
+        "versionsで、読み取り役2つの版を確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-make-sanity",
+      "kind": "demo",
+      "heading": "QR を作って健全性チェック",
+      "lines": [
+        "makeの出力を見ると、1マスは7.84画素なのだ。",
+        "次のsanityは、測り方が正しいかの確認なのだ。",
+        "無傷なら全部読め、白紙は読めない。OKなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-torture",
+      "kind": "demo",
+      "heading": "112 通りの傷で読み取り",
+      "lines": [
+        "tortureで傷をつけて読むのだ。右ほど強い傷なのだ。",
+        "scratch、擦り傷の行はすぐ読めなくなるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-timing",
+      "kind": "demo",
+      "heading": "Before のデコード時間",
+      "lines": [
+        "timingは、1枚を読む時間を30回ずつ測るのだ。",
+        "無傷の行は3.75ミリ秒と0.58ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-samples-summary",
+      "kind": "demo",
+      "heading": "縮小画像と Before のまとめ",
+      "lines": [
+        "samplesで、記事に載せる縮小画像を作るのだ。",
+        "Beforeで読めたのは47.2%と46.2%だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "After：同じ版で始める",
+      "lines": [
+        "ここからは短いURLを誤り訂正Hで入れるのだ。",
+        "版はBeforeと同じ。条件をそろえているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-make-torture",
+      "kind": "demo",
+      "heading": "短い URL＋H で読み取り",
+      "lines": [
+        "makeの出力では、1マスが10.38画素に増えたのだ。",
+        "長いURLとH、短いURLとLも原因を分けるために作るのだ。",
+        "同じtortureで読むと、short-Hはシャープが増えたのだ。",
+        "擦り傷の行は、段階10まで全部読めているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-timing-samples",
+      "kind": "demo",
+      "heading": "After の時間と縮小画像",
+      "lines": [
+        "読む時間もBeforeと同じ方法で測るのだ。",
+        "無傷の行は2.92ミリ秒と0.58ミリ秒なのだ。",
+        "続けて、After側の縮小画像も作っておくのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "Before と After を比べる",
+      "lines": [
+        "compareの表では、67.4%と66.2%に伸びたのだ。",
+        "long-Hも近い値。伸びの主役は誤り訂正なのだ。",
+        "dim-noise、暗さとノイズだけはAfterが弱いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# QR damage limits: the same 384 x 384 "print", damaged 7 ways x 16 strengths
+# (the QR Torture Lab's list), read by jsQR 1.4.0 and ZXing JS 0.21.3.
+# before: a long URL at error-correction level L.  after: a short URL at level H.
+# Control: another long URL of the same length at L (should match Before).
+# Decomposition (after side): long URL at H, short URL at L.
+# `uv run digest term qr-damage-limits`
+title = "QR コードはどこまで汚れても読めるか: 長い URL＋L と 短い URL＋H"
+
+[fetch]  # the only phase with network: pure-JS packages pinned by package-lock.json, no install scripts
+cmd = ["mkdir -p /work/cache/npm && cp package.json package-lock.json /work/cache/npm/ && cd /work/cache/npm && npm ci --ignore-scripts --no-audit --no-fund"]
+
+[[side]]
+name = "before"
+title = "長い URL（118 文字）を誤り訂正 L で"
+show = ["lib/codes.mjs#L8-L19", "lib/damage.mjs#L67-L77"]
+artifacts = ["before/results/*.json", "before/results/*.png"]
+
+  [[side.step]]
+  title = "Node.js とデコーダーの版（npm ci 済み、ネットワークなし）"
+  cmd = "ln -s /work/cache/npm/node_modules node_modules && node bench.mjs versions"
+  expect = "jsqr 1.4.0"
+
+  [[side.step]]
+  title = "QR を描く: 同じ 384 px 四方に、長い URL を L で（対照も）"
+  cmd = "node bench.mjs make before/results long-L long-L-alt"
+  expect = "same print size"
+
+  [[side.step]]
+  title = "健全性チェック: 無傷なら全部読める・白紙は読めない・別の中身は不一致"
+  cmd = "node bench.mjs sanity long-L long-L-alt short-H long-H short-L"
+  expect = "sanity: OK"
+
+  [[side.step]]
+  title = "112 条件 × 20 シードを jsQR と ZXing で読む"
+  cmd = "node bench.mjs torture before/results/torture.json 20 long-L long-L-alt"
+  expect = "images decoded: 4480"
+
+  [[side.step]]
+  title = "1 枚あたりのデコード時間を 30 回ずつ測る"
+  cmd = "node bench.mjs timing before/results/timing.json 30 long-L"
+  expect = "decode time per image"
+
+  [[side.step]]
+  title = "記事用の縮小画像を作る（シード 0）"
+  cmd = "node bench.mjs samples before/results/samples.json long-L"
+  expect = "thumbnails"
+
+[[side]]
+name = "after"
+title = "短い URL（21 文字）を誤り訂正 H で"
+show = ["bench.mjs#L107-L119", "bench.mjs#L130-L138"]
+artifacts = ["after/results/*.json", "after/results/*.png"]
+
+  [[side.step]]
+  title = "Node.js とデコーダーの版（npm ci 済み、ネットワークなし）"
+  cmd = "ln -s /work/cache/npm/node_modules node_modules && node bench.mjs versions"
+  expect = "jsqr 1.4.0"
+
+  [[side.step]]
+  title = "QR を描く: 短い URL を H で（分解用に 長い＋H と 短い＋L も）"
+  cmd = "node bench.mjs make after/results short-H long-H short-L"
+  expect = "same print size"
+
+  [[side.step]]
+  title = "112 条件 × 20 シードを jsQR と ZXing で読む"
+  cmd = "node bench.mjs torture after/results/torture.json 20 short-H long-H short-L"
+  expect = "images decoded: 6720"
+
+  [[side.step]]
+  title = "1 枚あたりのデコード時間を 30 回ずつ測る"
+  cmd = "node bench.mjs timing after/results/timing.json 30 short-H"
+  expect = "decode time per image"
+
+  [[side.step]]
+  title = "記事用の縮小画像を作る（シード 0）"
+  cmd = "node bench.mjs samples after/results/samples.json short-H"
+  expect = "thumbnails"
+
+  [[side.step]]
+  title = "Before と After を並べる（対照と分解も）"
+  cmd = "node bench.mjs compare /work/out/before/results/torture.json after/results/torture.json"
+  expect = "control (same length, other URL)"
