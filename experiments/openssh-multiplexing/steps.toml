@@ -1,0 +1,113 @@
+# One sshd on loopback inside the sandbox, throwaway Ed25519 keys made in /tmp/lab,
+# OpenSSH 10.6p2 built from the signed release tarball in [fetch].
+# before: every ssh / scp opens its own connection; a key with no limits.
+# after:  ControlMaster + ControlPersist reuse one connection; a key limited by
+#         restrict,from=,command= (and a from= mismatch as a check that from= bites).
+# RTT 20 ms comes from a delay proxy in lab.py (loopback alone has ~0 ms).
+# `uv run digest term openssh-multiplexing`
+title = "OpenSSH の接続使い回しと、用途を絞った鍵を測る"
+
+[fetch]  # the only phase with network: source tarball (SHA-256 + release-key signature), built from source
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "毎回つなぎ直す ssh / scp と、制限なしの鍵"
+show = ["before/ssh_config"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "OpenSSH 10.6p2 の sshd をループバックに立てる"
+  cmd = "python3 lab/lab.py up && cat before/ssh_config"
+  expect = "OpenSSH_10.6p2"
+
+  [[side.step]]
+  title = "ssh で echo を 200 回（RTT 0 ms）"
+  cmd = "python3 lab/lab.py latency --conf before --host lab0 -n 200 --out results/before/latency-rtt0.json"
+  expect = "TCP connections: 210"
+
+  [[side.step]]
+  title = "ssh で echo を 200 回（RTT 20 ms）"
+  cmd = "python3 lab/lab.py latency --conf before --host lab20 -n 200 --out results/before/latency-rtt20.json"
+  expect = "TCP connections: 210"
+
+  [[side.step]]
+  title = "4 KB のファイル 100 個を 1 つずつ scp（RTT 0 ms、10 回）"
+  cmd = "python3 lab/lab.py scp --conf before --host lab0 --reps 10 --out results/before/scp-rtt0.json"
+  expect = "all 100 sha256 match"
+
+  [[side.step]]
+  title = "同じ 100 個を scp（RTT 20 ms、3 回）"
+  cmd = "python3 lab/lab.py scp --conf before --host lab20 --reps 3 --warmup 0 --out results/before/scp-rtt20.json"
+  expect = "all 100 sha256 match"
+
+  [[side.step]]
+  title = "制限なしの鍵で 10 種の操作を 3 回ずつ"
+  cmd = "python3 lab/lab.py restrict --key plain --reps 3 --out results/before/restrict-plain.json"
+  expect = "0 of 10 denied"
+
+  [[side.step]]
+  title = "sshd を止め、鍵ごと消す"
+  cmd = "python3 lab/lab.py down"
+  expect = "keys gone"
+
+[[side]]
+name = "after"
+title = "ControlMaster で接続を使い回す ssh / scp と、用途を絞った鍵"
+show = ["after/ssh_config"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "sshd を立て直し、設定の差分を見る"
+  cmd = "python3 lab/lab.py up && diff before/ssh_config after/ssh_config; true"
+  expect = "ControlPersist 60s"
+
+  [[side.step]]
+  title = "ssh で echo を 200 回（RTT 0 ms）"
+  cmd = "python3 lab/lab.py latency --conf after --host lab0 -n 200 --out results/after/latency-rtt0.json"
+  expect = "TCP connections: 1"
+
+  [[side.step]]
+  title = "ssh で echo を 200 回（RTT 20 ms）"
+  cmd = "python3 lab/lab.py latency --conf after --host lab20 -n 200 --out results/after/latency-rtt20.json"
+  expect = "TCP connections: 1"
+
+  [[side.step]]
+  title = "使い回している接続を -O check / -O conninfo で見る"
+  cmd = "python3 lab/lab.py mux --conf after --host lab0"
+  expect = "Master running"
+
+  [[side.step]]
+  title = "4 KB のファイル 100 個を 1 つずつ scp（RTT 0 ms、10 回）"
+  cmd = "python3 lab/lab.py scp --conf after --host lab0 --reps 10 --out results/after/scp-rtt0.json"
+  expect = "all 100 sha256 match"
+
+  [[side.step]]
+  title = "同じ 100 個を scp（RTT 20 ms、3 回）"
+  cmd = "python3 lab/lab.py scp --conf after --host lab20 --reps 3 --warmup 0 --out results/after/scp-rtt20.json"
+  expect = "all 100 sha256 match"
+
+  [[side.step]]
+  title = "対照: Before の設定でもう一度 200 回（RTT 0 ms）"
+  cmd = "python3 lab/lab.py latency --conf before --host lab0 -n 200 --out results/after/control-before-rtt0.json"
+  expect = "TCP connections: 210"
+
+  [[side.step]]
+  title = "restrict,command= の鍵で同じ 10 種を 3 回ずつ"
+  cmd = "grep -o '^restrict[^ ]*' /tmp/lab/authorized_keys; python3 lab/lab.py restrict --key restricted --reps 3 --out results/after/restrict-restricted.json"
+  expect = "9 of 10 denied"
+
+  [[side.step]]
+  title = "検算: from= が合わない鍵は全部拒否されるか"
+  cmd = "python3 lab/lab.py restrict --key wrongfrom --reps 3 --out results/after/restrict-wrongfrom.json"
+  expect = "10 of 10 denied"
+
+  [[side.step]]
+  title = "Before と並べて数字をまとめる"
+  cmd = "python3 lab/compare.py /work/out/results/before results/after"
+  expect = "summary written"
+
+  [[side.step]]
+  title = "sshd とマスター接続を止め、鍵ごと消す"
+  cmd = "python3 lab/lab.py down"
+  expect = "keys gone"

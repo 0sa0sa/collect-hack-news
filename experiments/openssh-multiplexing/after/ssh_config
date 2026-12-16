@@ -1,0 +1,9 @@
+# After: the first ssh becomes the master; later ones reuse its connection.
+Include /tmp/lab/common.conf
+
+Host *
+    ControlMaster auto
+    ControlPath /tmp/lab/cm-%C
+    ControlPersist 60s
+    IdentityFile /tmp/lab/id_plain
+    IdentitiesOnly yes

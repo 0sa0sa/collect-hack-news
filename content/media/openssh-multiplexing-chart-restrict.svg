@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">鍵ごとに、10 種の操作が実際にできたか</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">各操作 3 回、3 回とも同じ結果。「できた」は相手側で結果を確かめたもの</text>
+<text x="570.0" y="155.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">制限なしの鍵</text>
+<text x="830.0" y="155.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">restrict,command= の鍵</text>
+<text x="1090.0" y="155.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">from= が合わない鍵</text>
+<text x="420.0" y="205.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">決めたバックアップ受け取り</text>
+<rect x="448" y="179" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="205.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="179" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="830.0" y="205.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="968" y="179" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="205.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">任意のコマンド (id -un)</text>
+<rect x="448" y="225" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="225" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="225" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">対話シェル（端末つき）</text>
+<rect x="448" y="271" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="271" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="271" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">ポート転送 -L</text>
+<rect x="448" y="317" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="317" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="317" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="389.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">逆向き転送 -R</text>
+<rect x="448" y="363" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="389.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="363" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="389.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="363" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="389.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="435.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">SOCKS 転送 -D</text>
+<rect x="448" y="409" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="435.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="409" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="435.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="409" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="435.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="481.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">踏み台中継 -W（ProxyJump）</text>
+<rect x="448" y="455" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="481.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="455" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="481.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="455" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="481.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">エージェント転送 -A</text>
+<rect x="448" y="501" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="501" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="501" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">scp でアップロード</text>
+<rect x="448" y="547" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="547" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="547" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="619.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">sftp でダウンロード</text>
+<rect x="448" y="593" width="244" height="38" rx="6" fill="#d8ecff" stroke="#257de0"/>
+<text x="570.0" y="619.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#257de0" text-anchor="middle" font-weight="700">○ できた</text>
+<rect x="708" y="593" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="830.0" y="619.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<rect x="968" y="593" width="244" height="38" rx="6" fill="#f3f3f3" stroke="#e5e5e5"/>
+<text x="1090.0" y="619.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">× 拒否</text>
+<text x="420.0" y="669.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">拒否された数</text>
+<text x="570.0" y="669.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">0 / 10</text>
+<text x="830.0" y="669.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">9 / 10</text>
+<text x="1090.0" y="669.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">10 / 10</text>
+</svg>

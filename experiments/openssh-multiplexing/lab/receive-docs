@@ -1,0 +1,13 @@
+#!/bin/sh
+# The one job the restricted key is for: take a document on stdin and store it.
+# It also notes what the session handed it (agent socket? terminal?), so the lab
+# can check from the server side whether sshd let those through.
+inbox=/tmp/lab/inbox
+f="$inbox/doc-$(date +%s%N)"
+cat > "$f"
+n=$(wc -c < "$f")
+agent=no; [ -S "${SSH_AUTH_SOCK:-}" ] && agent=yes
+pty=no; [ -t 0 ] && pty=yes
+echo "$(date +%s) bytes=$n agent=$agent pty=$pty asked=${SSH_ORIGINAL_COMMAND:+yes}" >> "$inbox/receive.log"
+if [ "$n" -eq 0 ]; then rm -f "$f"; echo "receive-docs: nothing received"; exit 1; fi
+echo "receive-docs: stored $n bytes"

@@ -1,0 +1,244 @@
+{
+  "title": "SSH の接続使い回しは何ミリ秒効く？用途を絞った鍵も試したのだ",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "SSH の使い回しを測る",
+      "lines": [
+        "SSHの接続を使い回すと、どれだけ速くなるのだ？",
+        "用途を絞った鍵が本当に効くかも、実際に試したのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-ssh",
+      "kind": "diagram",
+      "heading": "SSH と OpenSSH",
+      "lines": [
+        "SSHは、離れたマシンを安全に操作する通信の決まりなのだ",
+        "その代表的な実装が、オープンSSHなのだ",
+        "C言語で書かれていて、機械語に変換してから使うのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">SSH は離れたマシンを操作する道具</text><rect x=\"80\" y=\"210\" width=\"340\" height=\"260\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"250\" y=\"280\" font-size=\"32\" font-weight=\"700\" text-anchor=\"middle\">手元のマシン</text><text x=\"250\" y=\"350\" font-size=\"28\" text-anchor=\"middle\">クライアント</text><text x=\"250\" y=\"405\" font-size=\"30\" fill=\"#2563eb\" text-anchor=\"middle\">ssh / scp / sftp</text><rect x=\"860\" y=\"210\" width=\"340\" height=\"260\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#0f172a\" stroke-width=\"3\"/><text x=\"1030\" y=\"280\" font-size=\"32\" font-weight=\"700\" text-anchor=\"middle\">相手のマシン</text><text x=\"1030\" y=\"350\" font-size=\"28\" text-anchor=\"middle\">サーバー</text><text x=\"1030\" y=\"405\" font-size=\"30\" fill=\"#2563eb\" text-anchor=\"middle\">sshd</text><text x=\"640\" y=\"290\" font-size=\"28\" text-anchor=\"middle\">暗号化された通信</text><line x1=\"460\" y1=\"340\" x2=\"820\" y2=\"340\" stroke=\"#2563eb\" stroke-width=\"8\"/><polygon points=\"440,340 468,324 468,356\" fill=\"#2563eb\"/><polygon points=\"840,340 812,324 812,356\" fill=\"#2563eb\"/><text x=\"640\" y=\"590\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">OpenSSH は C 言語製。コンパイルして使う</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "one-ssh-steps",
+      "kind": "diagram",
+      "heading": "1 回の ssh で起きること",
+      "lines": [
+        "命令を1つ送る前に、接続、鍵交換、認証が必要なのだ",
+        "普通のSSHは、この準備を毎回やり直すのだ",
+        "行って戻る時間を、往復時間と呼ぶのだ",
+        "往復が多いほど、遠い相手では遅くなるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"90\" font-size=\"40\" font-weight=\"700\">1 回の ssh で何往復もする</text><rect x=\"180\" y=\"130\" width=\"200\" height=\"60\" rx=\"10\" fill=\"#dbeafe\"/><text x=\"280\" y=\"170\" font-size=\"28\" text-anchor=\"middle\">手元</text><rect x=\"900\" y=\"130\" width=\"200\" height=\"60\" rx=\"10\" fill=\"#e2e8f0\"/><text x=\"1000\" y=\"170\" font-size=\"28\" text-anchor=\"middle\">サーバー</text><line x1=\"280\" y1=\"190\" x2=\"280\" y2=\"610\" stroke=\"#64748b\" stroke-width=\"3\"/><line x1=\"1000\" y1=\"190\" x2=\"1000\" y2=\"610\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"640\" y=\"245\" font-size=\"28\" text-anchor=\"middle\">1. TCP の接続を作る</text><line x1=\"310\" y1=\"268\" x2=\"970\" y2=\"268\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"290,268 312,256 312,280\" fill=\"#dc2626\"/><polygon points=\"990,268 968,256 968,280\" fill=\"#dc2626\"/><text x=\"640\" y=\"345\" font-size=\"28\" text-anchor=\"middle\">2. 暗号を決めて鍵を交換</text><line x1=\"310\" y1=\"368\" x2=\"970\" y2=\"368\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"290,368 312,356 312,380\" fill=\"#dc2626\"/><polygon points=\"990,368 968,356 968,380\" fill=\"#dc2626\"/><text x=\"640\" y=\"445\" font-size=\"28\" text-anchor=\"middle\">3. 公開鍵で利用者を認証</text><line x1=\"310\" y1=\"468\" x2=\"970\" y2=\"468\" stroke=\"#dc2626\" stroke-width=\"4\"/><polygon points=\"290,468 312,456 312,480\" fill=\"#dc2626\"/><polygon points=\"990,468 968,456 968,480\" fill=\"#dc2626\"/><text x=\"640\" y=\"545\" font-size=\"28\" text-anchor=\"middle\">4. コマンドを実行</text><line x1=\"310\" y1=\"568\" x2=\"970\" y2=\"568\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"290,568 312,556 312,580\" fill=\"#2563eb\"/><polygon points=\"990,568 968,556 968,580\" fill=\"#2563eb\"/><text x=\"640\" y=\"670\" font-size=\"28\" fill=\"#dc2626\" text-anchor=\"middle\">赤は本題の前の準備。普通は毎回やり直す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 回の ssh の手順。接続・鍵交換・認証を済ませてからコマンドを実行する",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "reuse-idea",
+      "kind": "diagram",
+      "heading": "接続を使い回す仕組み",
+      "lines": [
+        "そこで、最初の接続をマスターとして残すのだ",
+        "2回目からは、その中に通り道を1本足すだけなのだ",
+        "一度開けた門を、開けたままにするイメージなのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">1 本の接続を、みんなで使う</text><rect x=\"70\" y=\"200\" width=\"210\" height=\"70\" rx=\"10\" fill=\"#dbeafe\"/><text x=\"175\" y=\"245\" font-size=\"28\" text-anchor=\"middle\">2 回目の ssh</text><rect x=\"70\" y=\"325\" width=\"210\" height=\"70\" rx=\"10\" fill=\"#dbeafe\"/><text x=\"175\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">3 回目の ssh</text><rect x=\"70\" y=\"450\" width=\"210\" height=\"70\" rx=\"10\" fill=\"#dbeafe\"/><text x=\"175\" y=\"495\" font-size=\"28\" text-anchor=\"middle\">4 回目の ssh</text><line x1=\"280\" y1=\"235\" x2=\"390\" y2=\"310\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"280\" y1=\"360\" x2=\"390\" y2=\"360\" stroke=\"#64748b\" stroke-width=\"4\"/><line x1=\"280\" y1=\"485\" x2=\"390\" y2=\"410\" stroke=\"#64748b\" stroke-width=\"4\"/><rect x=\"390\" y=\"260\" width=\"220\" height=\"200\" rx=\"12\" fill=\"#2563eb\"/><text x=\"500\" y=\"345\" font-size=\"32\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">マスター</text><text x=\"500\" y=\"395\" font-size=\"26\" fill=\"#ffffff\" text-anchor=\"middle\">最初の ssh</text><text x=\"790\" y=\"260\" font-size=\"28\" text-anchor=\"middle\">認証済みの接続 1 本</text><rect x=\"610\" y=\"290\" width=\"360\" height=\"140\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"4\"/><line x1=\"630\" y1=\"320\" x2=\"950\" y2=\"320\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"630\" y1=\"360\" x2=\"950\" y2=\"360\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"630\" y1=\"400\" x2=\"950\" y2=\"400\" stroke=\"#2563eb\" stroke-width=\"5\"/><text x=\"790\" y=\"475\" font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\">中にチャネルを追加</text><rect x=\"970\" y=\"260\" width=\"230\" height=\"200\" rx=\"12\" fill=\"#e2e8f0\"/><text x=\"1085\" y=\"370\" font-size=\"32\" font-weight=\"700\" text-anchor=\"middle\">サーバー</text><text x=\"640\" y=\"620\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">ControlPersist 60s：使い終えても 60 秒残す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "接続の使い回し。2 回目以降はマスターの接続にチャネルを足すだけ",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "two-experiments",
+      "kind": "diagram",
+      "heading": "試した 2 つのこと",
+      "lines": [
+        "きっかけは、オープンSSHで足りるという記事なのだ",
+        "性能の数字がなかったので、自分で測ったのだ",
+        "使い回しは時間を、鍵は拒否された数を比べるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">2 つの使い方を数字で確かめる</text><rect x=\"70\" y=\"150\" width=\"550\" height=\"460\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"345\" y=\"215\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">接続の使い回し</text><text x=\"110\" y=\"290\" font-size=\"26\" fill=\"#64748b\">Before</text><text x=\"230\" y=\"290\" font-size=\"28\">毎回つなぎ直す</text><text x=\"110\" y=\"350\" font-size=\"26\" fill=\"#64748b\">After</text><text x=\"230\" y=\"350\" font-size=\"28\">1 本を使い回す</text><line x1=\"110\" y1=\"395\" x2=\"580\" y2=\"395\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"110\" y=\"455\" font-size=\"28\">短いコマンド 200 回</text><text x=\"110\" y=\"515\" font-size=\"28\">4 KB のファイル 100 個</text><text x=\"110\" y=\"570\" font-size=\"26\" fill=\"#2563eb\">測るもの：時間と接続の本数</text><rect x=\"660\" y=\"150\" width=\"550\" height=\"460\" rx=\"12\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"3\"/><text x=\"935\" y=\"215\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\">用途を絞った鍵</text><text x=\"700\" y=\"290\" font-size=\"26\" fill=\"#64748b\">Before</text><text x=\"820\" y=\"290\" font-size=\"28\">制限なしの鍵</text><text x=\"700\" y=\"350\" font-size=\"26\" fill=\"#64748b\">After</text><text x=\"820\" y=\"350\" font-size=\"28\">バックアップ専用の鍵</text><line x1=\"700\" y1=\"395\" x2=\"1170\" y2=\"395\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"700\" y=\"455\" font-size=\"28\">同じ 10 種の操作</text><text x=\"700\" y=\"515\" font-size=\"28\">それぞれ 3 回ずつ</text><text x=\"700\" y=\"570\" font-size=\"26\" fill=\"#2563eb\">測るもの：拒否された数</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "実験の全体像。接続の使い回しと、用途を絞った鍵を Before / After で比べる",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "lab-setup",
+      "kind": "diagram",
+      "heading": "実験の環境",
+      "lines": [
+        "相手のサーバーも、同じコンテナの中に立てたのだ",
+        "同じマシンの中だと、往復時間はほぼゼロなのだ",
+        "だから往復20ミリ秒に遅らせる条件も用意したのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"90\" font-size=\"40\" font-weight=\"700\">1 つのコンテナの中で完結</text><rect x=\"60\" y=\"135\" width=\"1160\" height=\"440\" rx=\"16\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"90\" y=\"180\" font-size=\"26\" fill=\"#64748b\">Docker コンテナ（計測中は通信を遮断）</text><rect x=\"110\" y=\"230\" width=\"220\" height=\"280\" rx=\"12\" fill=\"#dbeafe\"/><text x=\"220\" y=\"365\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\">ssh / scp</text><text x=\"220\" y=\"410\" font-size=\"26\" text-anchor=\"middle\">クライアント</text><rect x=\"950\" y=\"230\" width=\"220\" height=\"280\" rx=\"12\" fill=\"#e2e8f0\"/><text x=\"1060\" y=\"365\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\">sshd</text><text x=\"1060\" y=\"410\" font-size=\"26\" text-anchor=\"middle\">10.6p2</text><text x=\"640\" y=\"260\" font-size=\"28\" text-anchor=\"middle\">直結：RTT 0 ms</text><line x1=\"330\" y1=\"285\" x2=\"930\" y2=\"285\" stroke=\"#2563eb\" stroke-width=\"5\"/><polygon points=\"950,285 926,272 926,298\" fill=\"#2563eb\"/><line x1=\"330\" y1=\"415\" x2=\"500\" y2=\"415\" stroke=\"#dc2626\" stroke-width=\"5\"/><rect x=\"500\" y=\"350\" width=\"280\" height=\"130\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"640\" y=\"405\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\">遅延プロキシ</text><text x=\"640\" y=\"450\" font-size=\"26\" text-anchor=\"middle\">片道 10 ms 遅らせる</text><line x1=\"780\" y1=\"415\" x2=\"930\" y2=\"415\" stroke=\"#dc2626\" stroke-width=\"5\"/><polygon points=\"950,415 926,402 926,428\" fill=\"#dc2626\"/><text x=\"640\" y=\"530\" font-size=\"28\" fill=\"#dc2626\" text-anchor=\"middle\">遠い相手の模擬：RTT 20 ms</text><text x=\"640\" y=\"645\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">鍵はその場で作り、最後に消す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "実験環境。直結（RTT 0 ms）と遅延プロキシ経由（RTT 20 ms）の 2 条件",
+        "after_heading": "環境（サンドボックス）"
+      }
+    },
+    {
+      "id": "config-change",
+      "kind": "diagram",
+      "heading": "変えた設定は 3 行",
+      "lines": [
+        "使い回しに必要な設定は、たった3行なのだ",
+        "マスターを自動で作り、窓口の場所を決めるのだ",
+        "最後の行で、使い終えても60秒残すのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">クライアント設定の違いは 3 行</text><rect x=\"70\" y=\"150\" width=\"1140\" height=\"70\" fill=\"#0f172a\"/><g font-size=\"28\" fill=\"#ffffff\"><text x=\"100\" y=\"195\">設定名</text><text x=\"390\" y=\"195\">Before</text><text x=\"570\" y=\"195\">After</text><text x=\"880\" y=\"195\">役割</text></g><rect x=\"70\" y=\"220\" width=\"1140\" height=\"110\" fill=\"#ffffff\"/><rect x=\"70\" y=\"330\" width=\"1140\" height=\"110\" fill=\"#eff6ff\"/><rect x=\"70\" y=\"440\" width=\"1140\" height=\"110\" fill=\"#ffffff\"/><rect x=\"70\" y=\"150\" width=\"1140\" height=\"400\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><g font-size=\"28\"><text x=\"100\" y=\"285\">ControlMaster</text><text x=\"100\" y=\"395\">ControlPath</text><text x=\"100\" y=\"505\">ControlPersist</text><text x=\"880\" y=\"285\">マスターを自動で作る</text><text x=\"880\" y=\"395\">つなぐ窓口の場所</text><text x=\"880\" y=\"505\">使用後も残す時間</text></g><g font-size=\"28\" fill=\"#64748b\"><text x=\"390\" y=\"285\">no</text><text x=\"390\" y=\"395\">none</text><text x=\"390\" y=\"505\">指定なし</text></g><g font-size=\"28\" font-weight=\"700\" fill=\"#2563eb\"><text x=\"570\" y=\"285\">auto</text><text x=\"570\" y=\"395\">/tmp/lab/cm-%C</text><text x=\"570\" y=\"505\">60s</text></g><text x=\"640\" y=\"630\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">サーバー側の設定は変えない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "使い回しのために変えたクライアント設定 3 行とその役割",
+        "after_heading": "設定の Before / After"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "毎回つなぎ直す ssh",
+      "lines": [
+        "まずはビフォー。短い命令を200回送るのだ",
+        "medianの値、中央値は66.9ミリ秒なのだ",
+        "往復20ミリ秒だと、256.7ミリ秒まで延びるのだ",
+        "右端の接続数は、慣らし込みで210本なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "接続を使い回す ssh",
+      "lines": [
+        "アフターで同じ200回。中央値は2.3ミリ秒なのだ",
+        "右端を見ると、接続はたった1本なのだ",
+        "往復20ミリ秒でも、54.2ミリ秒で済んだのだ",
+        "最後は、生きている接続の中身を表示しているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "latency-result",
+      "kind": "diagram",
+      "heading": "短いコマンドの結果",
+      "lines": [
+        "遅れのない条件では28.8倍速くなったのだ",
+        "往復20ミリ秒でも4.7倍。約200ミリ秒の節約なのだ",
+        "命令と結果のやりとりは、使い回しても残るのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">短いコマンド 1 回の時間（中央値）</text><text x=\"70\" y=\"180\" font-size=\"30\" font-weight=\"700\">RTT 0 ms</text><text x=\"1200\" y=\"180\" font-size=\"32\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"end\">28.8 倍</text><text x=\"70\" y=\"238\" font-size=\"26\" fill=\"#64748b\">Before</text><rect x=\"190\" y=\"205\" width=\"201\" height=\"48\" fill=\"#94a3b8\"/><text x=\"410\" y=\"239\" font-size=\"28\">66.9 ms</text><text x=\"70\" y=\"308\" font-size=\"26\" fill=\"#64748b\">After</text><rect x=\"190\" y=\"275\" width=\"7\" height=\"48\" fill=\"#2563eb\"/><text x=\"215\" y=\"309\" font-size=\"28\">2.3 ms</text><line x1=\"70\" y1=\"360\" x2=\"1200\" y2=\"360\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"70\" y=\"420\" font-size=\"30\" font-weight=\"700\">RTT 20 ms</text><text x=\"1200\" y=\"420\" font-size=\"32\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"end\">4.7 倍</text><text x=\"70\" y=\"478\" font-size=\"26\" fill=\"#64748b\">Before</text><rect x=\"190\" y=\"445\" width=\"770\" height=\"48\" fill=\"#94a3b8\"/><text x=\"980\" y=\"479\" font-size=\"28\">256.7 ms</text><text x=\"70\" y=\"548\" font-size=\"26\" fill=\"#64748b\">After</text><rect x=\"190\" y=\"515\" width=\"163\" height=\"48\" fill=\"#2563eb\"/><text x=\"372\" y=\"549\" font-size=\"28\">54.2 ms</text><text x=\"640\" y=\"650\" font-size=\"28\" fill=\"#64748b\" text-anchor=\"middle\">After にもチャネルを開く往復は残る</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "短いコマンド 1 回の中央値。RTT 0 ms で 28.8 倍、20 ms で 4.7 倍速い",
+        "after_heading": "短いコマンド 1 回の時間"
+      }
+    },
+    {
+      "id": "scp-result",
+      "kind": "diagram",
+      "heading": "ファイルコピーの結果",
+      "lines": [
+        "小さなファイル100個を、1個ずつ送る実験なのだ",
+        "遅れなしなら25.5倍。でも20ミリ秒では1.8倍なのだ",
+        "1個ごとに、開く、書く、閉じるの往復が残るからなのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"90\" font-size=\"40\" font-weight=\"700\">scp 100 個の合計時間（中央値）</text><line x1=\"80\" y1=\"580\" x2=\"850\" y2=\"580\" stroke=\"#0f172a\" stroke-width=\"3\"/><rect x=\"120\" y=\"519\" width=\"110\" height=\"61\" fill=\"#94a3b8\"/><text x=\"175\" y=\"503\" font-size=\"28\" text-anchor=\"middle\">7.54 秒</text><rect x=\"290\" y=\"577\" width=\"110\" height=\"3\" fill=\"#2563eb\"/><text x=\"345\" y=\"560\" font-size=\"28\" text-anchor=\"middle\">0.29 秒</text><rect x=\"530\" y=\"205\" width=\"110\" height=\"375\" fill=\"#94a3b8\"/><text x=\"585\" y=\"188\" font-size=\"28\" text-anchor=\"middle\">46.62 秒</text><rect x=\"700\" y=\"377\" width=\"110\" height=\"203\" fill=\"#2563eb\"/><text x=\"755\" y=\"360\" font-size=\"28\" text-anchor=\"middle\">25.21 秒</text><g font-size=\"26\" fill=\"#64748b\" text-anchor=\"middle\"><text x=\"175\" y=\"617\">Before</text><text x=\"345\" y=\"617\">After</text><text x=\"585\" y=\"617\">Before</text><text x=\"755\" y=\"617\">After</text></g><g font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"260\" y=\"668\">RTT 0 ms：25.5 倍</text><text x=\"670\" y=\"668\" fill=\"#dc2626\">RTT 20 ms：1.8 倍</text></g><rect x=\"890\" y=\"200\" width=\"330\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"1055\" y=\"260\" font-size=\"28\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">消えるもの</text><text x=\"1055\" y=\"315\" font-size=\"28\" text-anchor=\"middle\">接続と認証</text><rect x=\"890\" y=\"400\" width=\"330\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"1055\" y=\"460\" font-size=\"28\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">残るもの</text><text x=\"1055\" y=\"515\" font-size=\"28\" text-anchor=\"middle\">SFTP のやりとり</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "scp 100 個の合計時間。遅い回線では SFTP の往復が残り 1.8 倍にとどまる",
+        "after_heading": "小さなファイル 100 個を 1 個ずつ scp"
+      }
+    },
+    {
+      "id": "restricted-key",
+      "kind": "diagram",
+      "heading": "鍵を絞る 3 つの指定",
+      "lines": [
+        "次は鍵なのだ。サーバー側で、できることを絞れるのだ",
+        "接続元、転送や端末、実行する仕事の3つを制限するのだ",
+        "制限なしの鍵は、10種の操作が全部できたのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"90\" font-size=\"40\" font-weight=\"700\">3 つの指定で、できることを絞る</text><g fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"><rect x=\"80\" y=\"150\" width=\"330\" height=\"210\" rx=\"12\"/><rect x=\"475\" y=\"150\" width=\"330\" height=\"210\" rx=\"12\"/><rect x=\"870\" y=\"150\" width=\"330\" height=\"210\" rx=\"12\"/></g><g font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\"><text x=\"245\" y=\"215\">from=</text><text x=\"640\" y=\"215\">restrict</text><text x=\"1035\" y=\"215\">command=</text></g><g font-size=\"28\" text-anchor=\"middle\"><text x=\"245\" y=\"280\">接続元の</text><text x=\"245\" y=\"322\">アドレスを限定</text><text x=\"640\" y=\"280\">転送や端末を</text><text x=\"640\" y=\"322\">まとめて禁止</text><text x=\"1035\" y=\"280\">決めた仕事</text><text x=\"1035\" y=\"322\">だけを実行</text></g><text x=\"80\" y=\"435\" font-size=\"30\" font-weight=\"700\">10 種の操作のうち拒否された数</text><g font-size=\"28\"><text x=\"80\" y=\"495\">制限なしの鍵</text><text x=\"80\" y=\"560\">絞った鍵</text><text x=\"80\" y=\"625\">接続元が違う鍵</text></g><g fill=\"#e2e8f0\"><rect x=\"340\" y=\"467\" width=\"700\" height=\"38\"/><rect x=\"340\" y=\"532\" width=\"700\" height=\"38\"/><rect x=\"340\" y=\"597\" width=\"700\" height=\"38\"/></g><g fill=\"#dc2626\"><rect x=\"340\" y=\"532\" width=\"630\" height=\"38\"/><rect x=\"340\" y=\"597\" width=\"700\" height=\"38\"/></g><g font-size=\"30\" font-weight=\"700\"><text x=\"1070\" y=\"497\">0 種</text><text x=\"1070\" y=\"562\">9 種</text><text x=\"1070\" y=\"627\">10 種</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "鍵を絞る 3 つの指定と、鍵ごとに拒否された操作の数",
+        "after_heading": "鍵ごとに、できた操作"
+      }
+    },
+    {
+      "id": "demo-restrict",
+      "kind": "demo",
+      "heading": "絞った鍵で 10 種を試す",
+      "lines": [
+        "今度は、絞った鍵で同じ10種を試しているのだ",
+        "ALLOWEDは先頭の1行、バックアップだけなのだ",
+        "端末も転送もファイル送信も、deniedで拒否なのだ",
+        "続いて、接続元が合わない検算用の鍵なのだ",
+        "こちらは10種すべて、認証の段階で断られたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-10"
+      },
+      "figure": null
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "数字の揺れと限界",
+      "lines": [
+        "同じ設定を後で測り直すと、15.9%遅かったのだ",
+        "原因は不明だけど、使い回しの差よりずっと小さいのだ",
+        "遅延は模擬なので、実際の回線とは違うのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">数字を読むときの注意</text><text x=\"70\" y=\"165\" font-size=\"30\" font-weight=\"700\">同じ Before 設定を測り直すと</text><text x=\"70\" y=\"224\" font-size=\"26\" fill=\"#64748b\">最初</text><rect x=\"180\" y=\"192\" width=\"602\" height=\"46\" fill=\"#94a3b8\"/><text x=\"805\" y=\"225\" font-size=\"28\">66.9 ms</text><text x=\"70\" y=\"289\" font-size=\"26\" fill=\"#64748b\">最後</text><rect x=\"180\" y=\"257\" width=\"698\" height=\"46\" fill=\"#dc2626\"/><text x=\"900\" y=\"290\" font-size=\"28\">77.6 ms（+15.9%）</text><line x1=\"70\" y1=\"350\" x2=\"1210\" y2=\"350\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"70\" y=\"410\" font-size=\"30\" font-weight=\"700\">今回の実験に入っていないもの</text><g fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"><rect x=\"70\" y=\"445\" width=\"355\" height=\"150\" rx=\"12\"/><rect x=\"462\" y=\"445\" width=\"355\" height=\"150\" rx=\"12\"/><rect x=\"855\" y=\"445\" width=\"355\" height=\"150\" rx=\"12\"/></g><g font-size=\"28\" text-anchor=\"middle\"><text x=\"247\" y=\"510\">回線の揺らぎ</text><text x=\"247\" y=\"555\">帯域制限・損失</text><text x=\"639\" y=\"510\">RSA などの鍵</text><text x=\"639\" y=\"555\">OpenSSL の暗号</text><text x=\"1032\" y=\"510\">1 本を共有して</text><text x=\"1032\" y=\"555\">待たされる影響</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "対照の計測で見えた揺れと、今回の実験に含まれない条件",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "設定3行で、短い命令の待ち時間は大きく減ったのだ",
+        "ただし、1個ずつのコピーは遠い相手だと効果が小さいのだ",
+        "絞った鍵は、決めた仕事以外の9種を断ったのだ",
+        "まず手元のオープンSSHを見直してみるのだ"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"70\" y=\"95\" font-size=\"40\" font-weight=\"700\">まとめ：手元の OpenSSH でここまで</text><g fill=\"#2563eb\"><rect x=\"70\" y=\"150\" width=\"12\" height=\"130\"/><rect x=\"70\" y=\"470\" width=\"12\" height=\"130\"/></g><rect x=\"70\" y=\"310\" width=\"12\" height=\"130\" fill=\"#dc2626\"/><g font-size=\"30\" font-weight=\"700\"><text x=\"115\" y=\"200\">短いコマンド</text><text x=\"115\" y=\"360\">小さなファイルの scp</text><text x=\"115\" y=\"520\">用途を絞った鍵</text></g><g font-size=\"26\" fill=\"#64748b\"><text x=\"115\" y=\"250\">接続は 210 本から 1 本</text><text x=\"115\" y=\"410\">SFTP の往復は残る</text><text x=\"115\" y=\"570\">通ったのはバックアップだけ</text></g><g font-size=\"40\" font-weight=\"700\" fill=\"#2563eb\"><text x=\"580\" y=\"215\">66.9 → 2.3 ms</text><text x=\"580\" y=\"535\">10 種中 9 種を拒否</text></g><text x=\"580\" y=\"375\" font-size=\"40\" font-weight=\"700\" fill=\"#dc2626\">46.62 → 25.21 秒</text><g font-size=\"28\" fill=\"#64748b\"><text x=\"1010\" y=\"213\">RTT 0 ms</text><text x=\"1010\" y=\"373\">RTT 20 ms</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "3 つの実験の結果のまとめ",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

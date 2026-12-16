@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">SSH接続の使い回しは何ミリ秒効くか</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">短いコマンドは約29倍速く、遅い回線での大量コピーは1.8倍止まり</text>
+
+<rect x="48" y="190" width="780" height="146" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="254" font-size="30" font-weight="700" fill="#c4501a">Before</text>
+<text x="72" y="296" font-size="26" fill="#17211b">毎回つなぎ直す</text>
+<rect x="290" y="214" width="100" height="98" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="340" y="272" font-size="26" text-anchor="middle" fill="#17211b">手元</text>
+<rect x="660" y="214" width="144" height="98" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="732" y="272" font-size="26" text-anchor="middle" fill="#17211b">サーバー</text>
+<text x="525" y="235" font-size="26" text-anchor="middle" font-weight="700" fill="#c4501a">210回で接続210本</text>
+<g stroke="#c4501a" stroke-width="4" fill="none">
+<path d="M402 260H646M636 253L646 260L636 267"/>
+<path d="M402 283H646M636 276L646 283L636 290"/>
+<path d="M402 306H646M636 299L646 306L636 313"/>
+</g>
+
+<rect x="48" y="352" width="780" height="146" rx="10" fill="#e3eeda"/>
+<text x="72" y="416" font-size="30" font-weight="700" fill="#2f6b12">After</text>
+<text x="72" y="458" font-size="26" fill="#17211b">1本を使い回す</text>
+<rect x="290" y="376" width="100" height="98" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="340" y="434" font-size="26" text-anchor="middle" fill="#17211b">手元</text>
+<rect x="660" y="376" width="144" height="98" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="732" y="434" font-size="26" text-anchor="middle" fill="#17211b">サーバー</text>
+<text x="525" y="402" font-size="26" text-anchor="middle" font-weight="700" fill="#2f6b12">210回で接続1本</text>
+<path d="M402 442H642M624 426L642 442L624 458" stroke="#2f6b12" stroke-width="10" fill="none"/>
+
+<rect x="852" y="190" width="380" height="308" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="1042" y="236" font-size="26" text-anchor="middle" fill="#17211b">短いコマンド1回（中央値）</text>
+<text x="1042" y="292" font-size="40" text-anchor="middle" fill="#5d6962">66.9 ms</text>
+<path d="M1042 308V338M1030 327L1042 339L1054 327" stroke="#2f6b12" stroke-width="5" fill="none"/>
+<text x="1042" y="434" font-size="100" font-weight="700" text-anchor="middle" fill="#2f6b12">2.3<tspan font-size="44" dx="10">ms</tspan></text>
+<text x="1042" y="476" font-size="26" text-anchor="middle" fill="#5d6962">往復の遅延 0 ms の場合</text>
+
+<rect x="48" y="518" width="384" height="154" rx="10" fill="#e3eeda"/>
+<text x="240" y="583" font-size="26" text-anchor="middle" fill="#17211b">遅延20msでも</text>
+<text x="240" y="629" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">257→54ミリ秒に短縮</text>
+
+<rect x="448" y="518" width="384" height="154" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="583" font-size="26" text-anchor="middle" fill="#17211b">遅延20msの100個コピーは</text>
+<text x="640" y="629" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">1.8倍止まり</text>
+
+<rect x="848" y="518" width="384" height="154" rx="10" fill="#e3eeda"/>
+<text x="1040" y="583" font-size="26" text-anchor="middle" fill="#17211b">用途を絞った鍵は</text>
+<text x="1040" y="629" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">10操作中9つを拒否</text>
+</svg>

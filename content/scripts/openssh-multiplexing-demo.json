@@ -1,0 +1,285 @@
+{
+ "title": "SSH接続の使い回しと絞った鍵を録画で見る",
+ "scenes": [
+  {
+   "id": "setup-before",
+   "kind": "demo",
+   "heading": "実験用のsshdを立てる",
+   "lines": [
+    "まずは毎回つなぎ直す、ふつうのSSHなのだ",
+    "コンテナの中にサーバーと使い捨ての鍵を用意したのだ",
+    "設定の ControlMaster no が、使い回さない印なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "start",
+    "to": "before-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-echo-rtt0",
+   "kind": "demo",
+   "heading": "短いコマンドを200回",
+   "lines": [
+    "短いコマンドを200回流し、1回の時間を測るのだ",
+    "median は真ん中の値で、66.9ミリ秒なのだ",
+    "右端のTCP接続は、慣らし10回を含めて210本なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-echo-rtt20",
+   "kind": "demo",
+   "heading": "往復20ミリ秒の回線",
+   "lines": [
+    "次は往復に20ミリ秒かかる回線をまねるのだ",
+    "同じコマンドが、中央値256.7ミリ秒に延びたのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-scp-rtt0",
+   "kind": "demo",
+   "heading": "100個を1つずつ送る",
+   "lines": [
+    "小さなファイル100個を、1個ずつscpで送るのだ",
+    "遅れのない回線でも、100個で7.54秒かかるのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-scp-rtt20",
+   "kind": "demo",
+   "heading": "遅い回線で100個",
+   "lines": [
+    "同じ100個を、往復20ミリ秒の回線で送るのだ",
+    "今度は46.62秒。接続と、1個ごとの往復が重なるのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-5",
+    "to": "before-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-plain-key",
+   "kind": "demo",
+   "heading": "制限なしの鍵でできること",
+   "lines": [
+    "ここからは、鍵1本で何ができるかを試すのだ",
+    "左の列は10種ともALLOWED、全部できたのだ",
+    "シェルも転送も通るので、鍵が漏れたら怖いのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-6",
+    "to": "before-7"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-cleanup",
+   "kind": "demo",
+   "heading": "鍵ごと片付ける",
+   "lines": [
+    "最後にサーバーを止めて、鍵も消すのだ",
+    "ここまでの数字が、比べるときの基準になるのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-7",
+    "to": "after"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-config-diff",
+   "kind": "demo",
+   "heading": "設定の違いは3行だけ",
+   "lines": [
+    "今度は、1本の接続を使い回すのだ",
+    "diff の右向き矢印が、Afterで入れた行なのだ",
+    "最後の利用から60秒、接続を残す設定なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after",
+    "to": "after-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-echo-rtt0",
+   "kind": "demo",
+   "heading": "使い回すと2.3ミリ秒",
+   "lines": [
+    "同じ200回が、中央値2.3ミリ秒になったのだ",
+    "右端を見ると、TCP接続はたったの1本なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-echo-rtt20",
+   "kind": "demo",
+   "heading": "遅い回線でも4.7倍速い",
+   "lines": [
+    "往復20ミリ秒の回線では、54.2ミリ秒なのだ",
+    "コマンドを頼んで結果をもらう往復は残るのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-conninfo",
+   "kind": "demo",
+   "heading": "使い回し中の接続を見る",
+   "lines": [
+    "Master running は、親の接続が生きている印なのだ",
+    "その下に、暗号の種類や通信量も出るのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-scp-rtt0",
+   "kind": "demo",
+   "heading": "scpも0.29秒に",
+   "lines": [
+    "100個のscpは、7.54秒から0.29秒になったのだ",
+    "接続が0本なのは、残っていた親を使ったからなのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "after-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-scp-rtt20",
+   "kind": "demo",
+   "heading": "遅い回線では1.8倍どまり",
+   "lines": [
+    "ところが遅い回線では25.21秒、1.8倍どまりなのだ",
+    "ファイルごとのやりとりは、使い回しでは減らないのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-6",
+    "to": "after-7"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-control",
+   "kind": "demo",
+   "heading": "対照でもう一度測る",
+   "lines": [
+    "確認のため、使い回さない設定で測り直すのだ",
+    "77.6ミリ秒で、最初より15.9%遅く出たのだ",
+    "原因は不明だけど、使い回しの差よりずっと小さいのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-7",
+    "to": "after-8"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-restricted-key",
+   "kind": "demo",
+   "heading": "絞った鍵は9種を拒否",
+   "lines": [
+    "次は、バックアップ専用に絞った鍵を試すのだ",
+    "先頭の restrict の行が、鍵に付けた制限なのだ",
+    "ALLOWEDは一番上のバックアップだけなのだ",
+    "残りの9種は、シェルも転送もdeniedなのだ",
+    "scpとsftpは、8秒待っても返事がなく失敗なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-8",
+    "to": "after-9"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-wrongfrom-key",
+   "kind": "demo",
+   "heading": "接続元が違う鍵の検算",
+   "lines": [
+    "これは、許可する接続元をわざと変えた鍵なのだ",
+    "接続元が合わないので、10種とも拒否されたのだ",
+    "右の Permission denied が、認証で断られた印なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-9",
+    "to": "after-10"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-compare",
+   "kind": "demo",
+   "heading": "BeforeとAfterを並べる",
+   "lines": [
+    "ratio の列が、何倍速くなったかなのだ",
+    "短いコマンドは28.8倍と4.7倍なのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-10",
+    "to": "after-11"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-cleanup",
+   "kind": "demo",
+   "heading": "片付けとまとめ",
+   "lines": [
+    "サーバーと親の接続を止めて、鍵も消すのだ",
+    "使い回しは、短いコマンドの繰り返しによく効くのだ",
+    "鍵は用途を絞れば、決めた仕事だけに限れたのだ"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-11",
+    "to": "end"
+   },
+   "figure": null
+  }
+ ]
+}

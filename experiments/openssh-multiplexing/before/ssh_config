@@ -1,0 +1,8 @@
+# Before: every ssh / scp opens its own TCP connection, key exchange and login.
+Include /tmp/lab/common.conf
+
+Host *
+    ControlMaster no
+    ControlPath none
+    IdentityFile /tmp/lab/id_plain
+    IdentitiesOnly yes
