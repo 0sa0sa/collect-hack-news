@@ -92,7 +92,7 @@ After `ops/x-crawl.sh` has summarized the day:
 1. `uv run digest handson` (latest day; only the day's published items, which never repeat an earlier day).
 2. Take up to 4 `run` items whose post does not exist yet (`content/posts/*-<slug>.md`, `experiments/<slug>/SKIPPED.md`), smallest `effort` first.
 3. One fresh agent per item, all at once. Brief: this skill, the item's slug and day, and the parallel rules above. Lessons that cost a rerun before: no `@` in result file names; keep the `digest term` run under ~15 minutes; a sanity-check step that fails loudly on a wrong workload or wrong output.
-4. When all are back, the operator alone: check each post's headline numbers against `sandbox/out/<slug>/` and look at a frame of every video; then, holding `private/local-job.lock`, `digest media publish`, `digest slides post/<date>-<slug> …`, `digest narrate post/<date>-<slug> …` (pass each key as its own argument); then commit per post (experiment, images, post, scripts, slide), then `data/narration.json` and `data/slides/index.json`; `digest media check`, gitleaks, push; check every image and one video on the live pages.
+4. When all are back, the operator alone: check each post's headline numbers against `sandbox/out/<slug>/` and look at a frame of every video; then, holding `private/local-job.lock`, `digest media publish`, `digest slides post/<date>-<slug> …`, `digest narrate post/<date>-<slug> …` (pass each key as its own argument); then commit per post (experiment, images, post, scripts, slide), then `data/narration.json` and `data/slides/index.json`; `ops/push.sh` (rebase, gitleaks, authors, privacy gate, media check; it pushes only if all pass); check every image and one video on the live pages.
 
 ## 7. Commit
 

@@ -6,7 +6,7 @@
 set -euo pipefail
 V=10.6p2
 SUM=9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b
-KEYSUM=c4a6f4692c9b8e75ec096add049fe0314b3ceff9410321f1e85907cf7a864269
+KEYSUM=c4a6f4692c9b8e75ec096add049fe0314b3ceff9410321f1e85907cf7a864269  # gitleaks:allow (SHA-256 of the public RELEASE_KEY.asc, not a secret)
 FPR=7168B983815A5EEF59A4ADFD2A3F414E736060BA
 PREFIX=/work/cache/openssh
 if [ -x "$PREFIX/sbin/sshd" ] && "$PREFIX/bin/ssh" -V 2>&1 | grep -q "OpenSSH_${V}"; then
