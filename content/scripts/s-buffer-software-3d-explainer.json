@@ -1,0 +1,246 @@
+{
+  "title": "Python だけで 3D を描く: S バッファで塗り重ねを消す",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "塗り重ねを消して 3D を速く",
+      "lines": [
+        "Python だけで 3D の部屋を描いて、速くしてみたのだ。",
+        "同じ場所を何度も塗るムダを消すと、どれだけ効くのだ？"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "pixel-by-pixel",
+      "kind": "diagram",
+      "heading": "Python で画素を塗る",
+      "lines": [
+        "画面は、画素という小さな点の集まりなのだ。",
+        "今回は専用の装置を使わず、CPU が 1 点ずつ色を計算するのだ。",
+        "Python は命令を解釈しながら動くので、1 点が重いのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>Python は 1 つの計算が重い</text><text x='60' y='222' font-size='30' font-weight='bold'>C・Rust</text><rect x='240' y='160' width='250' height='100' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='365' y='220' font-size='28' text-anchor='middle'>ソースコード</text><path d='M500 210H545' stroke='#64748b' stroke-width='5'/><polygon points='545,198 567,210 545,222' fill='#64748b'/><rect x='580' y='160' width='250' height='100' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='705' y='220' font-size='28' text-anchor='middle'>機械語</text><path d='M840 210H885' stroke='#64748b' stroke-width='5'/><polygon points='885,198 907,210 885,222' fill='#64748b'/><rect x='920' y='160' width='300' height='100' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='1070' y='220' font-size='28' text-anchor='middle'>CPU が直接実行</text><text x='60' y='372' font-size='30' font-weight='bold'>Python</text><rect x='240' y='310' width='250' height='100' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='365' y='370' font-size='28' text-anchor='middle'>ソースコード</text><path d='M500 360H545' stroke='#64748b' stroke-width='5'/><polygon points='545,348 567,360 545,372' fill='#64748b'/><rect x='580' y='310' width='250' height='100' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='705' y='370' font-size='28' text-anchor='middle'>バイトコード</text><path d='M840 360H885' stroke='#64748b' stroke-width='5'/><polygon points='885,348 907,360 885,372' fill='#64748b'/><rect x='920' y='310' width='300' height='100' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='1070' y='370' font-size='28' text-anchor='middle'>1 命令ずつ解釈</text><rect x='60' y='480' width='256' height='144' fill='#e2e8f0' stroke='#0f172a' stroke-width='3'/><path d='M92 480V624M124 480V624M156 480V624M188 480V624M220 480V624M252 480V624M284 480V624M60 516H316M60 552H316M60 588H316' stroke='#94a3b8' stroke-width='2'/><rect x='60' y='480' width='96' height='36' fill='#2563eb'/><text x='370' y='540' font-size='34' font-weight='bold'>1 画面 = 57,600 画素</text><text x='370' y='595' font-size='28' fill='#64748b'>CPU が 1 画素ずつ色を計算</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Python は命令を 1 つずつ解釈するので、画素を塗る手間が重い",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "what-is-overdraw",
+      "kind": "diagram",
+      "heading": "塗り重ねというムダ",
+      "lines": [
+        "絵の具のように奥から塗る方法は、絵が正しくなるのだ。",
+        "でも手前の壁に隠れる壁も、全部塗ってしまうのだ。",
+        "このムダを、塗り重ね率という数字で表すのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>奥から塗ると、隠れる絵も塗る</text><text x='220' y='170' font-size='28' text-anchor='middle'>1. 奥の壁</text><rect x='60' y='195' width='320' height='200' fill='#bfdbfe' stroke='#0f172a' stroke-width='3'/><polygon points='402,280 432,295 402,310' fill='#64748b'/><text x='640' y='170' font-size='28' text-anchor='middle'>2. 中ほどの壁</text><rect x='480' y='195' width='320' height='200' fill='#bfdbfe' stroke='#0f172a' stroke-width='3'/><rect x='520' y='225' width='240' height='170' fill='#60a5fa' stroke='#0f172a' stroke-width='2'/><polygon points='822,280 852,295 822,310' fill='#64748b'/><text x='1060' y='170' font-size='28' text-anchor='middle'>3. 手前の壁</text><rect x='900' y='195' width='320' height='200' fill='#1d4ed8' stroke='#0f172a' stroke-width='3'/><text x='1060' y='305' font-size='28' fill='#ffffff' text-anchor='middle'>全部隠れた</text><text x='640' y='465' font-size='32' font-weight='bold' fill='#dc2626' text-anchor='middle'>1 と 2 を塗った手間はムダ</text><rect x='160' y='520' width='960' height='120' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='640' y='592' font-size='32' text-anchor='middle'>塗り重ね率 = 書いた画素数 ÷ 画面の画素数</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "画家のアルゴリズム。奥から順に塗り、手前の面で上書きする",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "bsp-tree",
+      "kind": "diagram",
+      "heading": "BSP 木で順番を決める",
+      "lines": [
+        "塗る順番を決めるのが、BSP 木という仕組みなのだ。",
+        "壁を境に空間を 2 つに分け、それを繰り返して木にするのだ。",
+        "カメラのいる側からたどれば、手前から順に並ぶのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>空間を 2 つに分け続ける木</text><text x='60' y='150' font-size='26' fill='#64748b'>上から見た間取り</text><rect x='60' y='175' width='480' height='360' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><path d='M300 175V535' stroke='#2563eb' stroke-width='8'/><path d='M60 355H300' stroke='#0f766e' stroke-width='8'/><text x='316' y='215' font-size='26' fill='#2563eb'>壁 1</text><text x='76' y='342' font-size='26' fill='#0f766e'>壁 2</text><text x='240' y='240' font-size='44' font-weight='bold' text-anchor='middle'>A</text><text x='180' y='465' font-size='44' font-weight='bold' text-anchor='middle'>B</text><text x='420' y='375' font-size='44' font-weight='bold' text-anchor='middle'>C</text><circle cx='110' cy='225' r='16' fill='#dc2626'/><text x='136' y='282' font-size='26' fill='#dc2626' text-anchor='middle'>カメラ</text><path d='M940 220L800 350M940 220L1080 350M800 350L700 480M800 350L900 480' stroke='#64748b' stroke-width='4'/><rect x='870' y='175' width='140' height='80' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='940' y='226' font-size='30' text-anchor='middle'>壁 1</text><rect x='730' y='310' width='140' height='80' rx='12' fill='#ccfbf1' stroke='#0f766e' stroke-width='3'/><text x='800' y='361' font-size='30' text-anchor='middle'>壁 2</text><g fill='#ffffff' stroke='#0f172a' stroke-width='3'><circle cx='1080' cy='350' r='42'/><circle cx='700' cy='480' r='42'/><circle cx='900' cy='480' r='42'/></g><g font-size='34' font-weight='bold' text-anchor='middle'><text x='1080' y='362'>C</text><text x='700' y='492'>A</text><text x='900' y='492'>B</text></g><text x='60' y='635' font-size='32' fill='#2563eb' font-weight='bold'>手前から: A → B → C</text><text x='700' y='635' font-size='32' fill='#64748b' font-weight='bold'>奥から: C → B → A</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "why-try",
+      "kind": "diagram",
+      "heading": "なぜ試したのか",
+      "lines": [
+        "元の記事は、この工夫が Python でも使えると書いているのだ。",
+        "主張はどちらも測れるので、自分で書いて確かめたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>記事の主張を、測れる量にする</text><text x='300' y='180' font-size='30' fill='#64748b' text-anchor='middle'>元の記事の主張</text><text x='950' y='180' font-size='30' fill='#2563eb' text-anchor='middle'>手元で測るもの</text><rect x='60' y='215' width='480' height='150' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='300' y='300' font-size='30' text-anchor='middle'>塗り重ねをほぼなくせる</text><path d='M560 290H660' stroke='#2563eb' stroke-width='6'/><polygon points='658,274 688,290 658,306' fill='#2563eb'/><rect x='710' y='215' width='480' height='150' rx='14' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='950' y='300' font-size='30' text-anchor='middle'>書いた画素を数える</text><rect x='60' y='415' width='480' height='150' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='300' y='500' font-size='30' text-anchor='middle'>帳簿付けが少し増える</text><path d='M560 490H660' stroke='#2563eb' stroke-width='6'/><polygon points='658,474 688,490 658,506' fill='#2563eb'/><rect x='710' y='415' width='480' height='150' rx='14' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='950' y='500' font-size='30' text-anchor='middle'>時間の割合を測る</text><text x='640' y='645' font-size='28' fill='#64748b' text-anchor='middle'>標準ライブラリだけの Python で確認</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "元の記事の 2 つの主張と、それぞれを確かめる測り方",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "experiment-setup",
+      "kind": "diagram",
+      "heading": "部屋を増やして比べる",
+      "lines": [
+        "部屋の数を 4 個から 64 個まで、4 段階に増やすのだ。",
+        "カメラの道は同じなので、隠れた部屋だけが増えるのだ。",
+        "同じ 100 フレームを、2 つの方式で描いて比べるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>増えるのは、壁に隠れた部屋だけ</text><g fill='#2563eb'><rect x='130' y='400' width='60' height='30'/><rect x='380' y='400' width='60' height='30'/><rect x='630' y='400' width='60' height='30'/><rect x='940' y='400' width='60' height='30'/></g><g fill='none' stroke='#64748b' stroke-width='3'><path d='M130 370H190V430H130ZM160 370V430M130 400H190'/><path d='M380 310H500V430H380ZM410 310V430M440 310V430M470 310V430M380 340H500M380 370H500M380 400H500'/><path d='M630 250H810V430H630ZM660 250V430M690 250V430M720 250V430M750 250V430M780 250V430M630 280H810M630 310H810M630 340H810M630 370H810M630 400H810'/><path d='M940 190H1180V430H940ZM970 190V430M1000 190V430M1030 190V430M1060 190V430M1090 190V430M1120 190V430M1150 190V430M940 220H1180M940 250H1180M940 280H1180M940 310H1180M940 340H1180M940 370H1180M940 400H1180'/></g><g font-size='32' font-weight='bold' text-anchor='middle'><text x='160' y='485'>4 部屋</text><text x='440' y='485'>16 部屋</text><text x='720' y='485'>36 部屋</text><text x='1060' y='485'>64 部屋</text></g><g font-size='26' fill='#64748b' text-anchor='middle'><text x='160' y='525'>56 面</text><text x='440' y='525'>256 面</text><text x='720' y='525'>600 面</text><text x='1060' y='525'>1088 面</text></g><rect x='60' y='580' width='1160' height='80' rx='12' fill='#dbeafe'/><rect x='90' y='605' width='60' height='30' fill='#2563eb'/><text x='175' y='630' font-size='28'>カメラが歩く 2 部屋。どれも同じ 100 フレーム</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "部屋数を 4 段階に変え、カメラは同じ経路を歩かせる",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "s-buffer-row",
+      "kind": "diagram",
+      "heading": "S バッファの仕組み",
+      "lines": [
+        "改良版は向きを逆にして、手前の面から描くのだ。",
+        "行ごとに、もう塗った区間の一覧を持っておくのだ。",
+        "後から来た奥の面は、残った隙間だけを塗るのだ。",
+        "全部隠れた木の枝は、中を見ずに丸ごと飛ばすのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>画面の 1 行ごとに隙間を探す</text><path d='M440 160V640M560 160V640M840 160V640M1040 160V640' stroke='#94a3b8' stroke-width='2' stroke-dasharray='8 8'/><g font-size='28'><text x='60' y='220'>塗り終わり</text><text x='60' y='340'>新しい面の区間</text><text x='60' y='460'>塗るのは隙間だけ</text><text x='60' y='580'>一覧に足す</text></g><g fill='#ffffff' stroke='#64748b' stroke-width='2'><rect x='340' y='175' width='880' height='70'/><rect x='340' y='295' width='880' height='70'/><rect x='340' y='415' width='880' height='70'/><rect x='340' y='535' width='880' height='70'/></g><rect x='560' y='175' width='280' height='70' fill='#2563eb'/><text x='700' y='220' font-size='26' fill='#ffffff' text-anchor='middle'>手前の面</text><rect x='440' y='295' width='600' height='70' fill='#fde68a' stroke='#b45309' stroke-width='3'/><text x='740' y='340' font-size='26' text-anchor='middle'>奥の面</text><rect x='440' y='415' width='120' height='70' fill='#0f766e'/><rect x='840' y='415' width='200' height='70' fill='#0f766e'/><rect x='560' y='415' width='280' height='70' fill='#e2e8f0'/><text x='500' y='460' font-size='26' fill='#ffffff' text-anchor='middle'>塗る</text><text x='700' y='460' font-size='26' fill='#64748b' text-anchor='middle'>飛ばす</text><text x='940' y='460' font-size='26' fill='#ffffff' text-anchor='middle'>塗る</text><rect x='440' y='535' width='600' height='70' fill='#2563eb'/><text x='740' y='580' font-size='26' fill='#ffffff' text-anchor='middle'>1 つの区間にまとまる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "S バッファの 1 行分。塗り終わりを避けて隙間だけを塗る",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "奥から全部塗ると",
+      "lines": [
+        "まず奥から塗る方式で、64 部屋の 1 枚を描くのだ。",
+        "オーバードロー 1.98 は、平均でほぼ 2 回塗った印なのだ。",
+        "次は部屋数 4 段階を、それぞれ 10 回ずつ計るのだ。",
+        "一番下の 64 部屋は、中央値が 28.78 ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "手前から隙間だけ塗ると",
+      "lines": [
+        "今度は手前から塗る方式で、同じ 1 枚を描くのだ。",
+        "オーバードローは 1.00。枝も 15 個飛ばせたのだ。",
+        "続いて 400 フレームを 3 方式で描き、見比べるのだ。",
+        "違う画素はゼロ。描き忘れで速いわけではないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "overdraw-result",
+      "kind": "diagram",
+      "heading": "塗り重ね率の結果",
+      "lines": [
+        "奥から塗ると、部屋が増えるほど塗り重ねも増えるのだ。",
+        "64 部屋では、中央値で 2.47 回も塗っていたのだ。",
+        "S バッファ版は、どのフレームもぴったり 1 回なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>1 画素を平均何回塗ったか</text><rect x='840' y='62' width='30' height='30' fill='#94a3b8'/><text x='882' y='87' font-size='26'>Before</text><rect x='1030' y='62' width='30' height='30' fill='#2563eb'/><text x='1072' y='87' font-size='26'>After</text><g fill='#94a3b8'><rect x='130' y='391' width='85' height='209'/><rect x='410' y='288' width='85' height='312'/><rect x='690' y='253' width='85' height='347'/><rect x='970' y='229' width='85' height='371'/></g><g fill='#2563eb'><rect x='225' y='450' width='85' height='150'/><rect x='505' y='450' width='85' height='150'/><rect x='785' y='450' width='85' height='150'/><rect x='1065' y='450' width='85' height='150'/></g><path d='M80 600H1200' stroke='#0f172a' stroke-width='3'/><g font-size='28' font-weight='bold' text-anchor='middle'><text x='172' y='378'>1.39</text><text x='452' y='275'>2.08</text><text x='732' y='240'>2.31</text><text x='1012' y='216'>2.47</text><g fill='#2563eb'><text x='267' y='437'>1.00</text><text x='547' y='437'>1.00</text><text x='827' y='437'>1.00</text><text x='1107' y='437'>1.00</text></g></g><g font-size='28' text-anchor='middle'><text x='220' y='648'>4 部屋</text><text x='500' y='648'>16 部屋</text><text x='780' y='648'>36 部屋</text><text x='1060' y='648'>64 部屋</text></g></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "time-result",
+      "kind": "diagram",
+      "heading": "1 フレームの時間",
+      "lines": [
+        "時間も、塗り重ねの増え方とほぼ同じ形で伸びたのだ。",
+        "64 部屋では、28.8 ミリ秒が 11.2 ミリ秒になったのだ。",
+        "速さは 2.56 倍。4 部屋でも 1.47 倍なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>隠れた部屋が多いほど差が開く</text><rect x='840' y='62' width='30' height='30' fill='#94a3b8'/><text x='882' y='87' font-size='26'>Before</text><rect x='1030' y='62' width='30' height='30' fill='#2563eb'/><text x='1072' y='87' font-size='26'>After</text><g font-size='28'><text x='60' y='224'>4 部屋</text><text x='60' y='349'>16 部屋</text><text x='60' y='474'>36 部屋</text><text x='60' y='599'>64 部屋</text></g><g fill='#94a3b8'><rect x='200' y='170' width='330' height='42'/><rect x='200' y='295' width='523' height='42'/><rect x='200' y='420' width='640' height='42'/><rect x='200' y='545' width='748' height='42'/></g><g fill='#2563eb'><rect x='200' y='216' width='225' height='42'/><rect x='200' y='341' width='256' height='42'/><rect x='200' y='466' width='268' height='42'/><rect x='200' y='591' width='292' height='42'/></g><g font-size='26'><text x='542' y='201'>12.68 ms</text><text x='735' y='326'>20.13 ms</text><text x='852' y='451'>24.61 ms</text><text x='960' y='576'>28.78 ms</text><g fill='#2563eb'><text x='437' y='247'>8.65 ms</text><text x='468' y='372'>9.85 ms</text><text x='480' y='497'>10.30 ms</text><text x='504' y='622'>11.24 ms</text></g></g><g font-size='30' font-weight='bold' text-anchor='end'><text x='1230' y='225'>1.47 倍</text><text x='1230' y='350'>2.04 倍</text><text x='1230' y='475'>2.39 倍</text><text x='1230' y='600' fill='#dc2626'>2.56 倍</text></g><text x='60' y='685' font-size='26' fill='#64748b'>10 回の中央値。右端は速さの比</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "ablation",
+      "kind": "diagram",
+      "heading": "どの工夫が効いたのか",
+      "lines": [
+        "どの工夫が効いたのか、1 つずつ足して調べたのだ。",
+        "S バッファだけで、もう 13.1 ミリ秒まで縮んだのだ。",
+        "主役は、塗り重ねをなくしたことだと分かるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>工夫を 1 つずつ足す（64 部屋）</text><rect x='120' y='197' width='180' height='403' fill='#94a3b8'/><rect x='520' y='417' width='180' height='183' fill='#60a5fa'/><rect x='920' y='443' width='180' height='157' fill='#2563eb'/><path d='M80 600H1160' stroke='#0f172a' stroke-width='3'/><g font-size='34' font-weight='bold' text-anchor='middle'><text x='210' y='180'>28.78 ms</text><text x='610' y='400'>13.10 ms</text><text x='1010' y='426'>11.24 ms</text></g><path d='M320 230H610V290' fill='none' stroke='#dc2626' stroke-width='5'/><polygon points='596,288 624,288 610,312' fill='#dc2626'/><text x='640' y='260' font-size='30' font-weight='bold' fill='#dc2626'>塗り重ねをなくす</text><path d='M720 500H880' stroke='#64748b' stroke-width='5'/><polygon points='880,486 906,500 880,514' fill='#64748b'/><text x='810' y='545' font-size='26' fill='#64748b' text-anchor='middle'>枝を飛ばす</text><g font-size='28' text-anchor='middle'><text x='210' y='648'>奥から全部塗る</text><text x='610' y='648'>S バッファだけ</text><text x='1010' y='648'>枝も丸ごと飛ばす</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "64 部屋の 1 フレーム。縮んだ時間の大半は塗り重ねの解消による",
+        "after_heading": "1 フレームの時間"
+      }
+    },
+    {
+      "id": "bookkeeping",
+      "kind": "diagram",
+      "heading": "帳簿付けは重いのか",
+      "lines": [
+        "区間の一覧を管理する手間も、ちゃんと測ったのだ。",
+        "S バッファの分は、1 フレームの 4.5% だけなのだ。",
+        "画素を塗る時間が大きいから、減らすと効くのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>1 フレームの時間の割合（64 部屋）</text><text x='60' y='232' font-size='28' font-weight='bold'>Before</text><rect x='200' y='170' width='742' height='100' fill='#93c5fd'/><rect x='942' y='170' width='161' height='100' fill='#cbd5e1'/><rect x='1103' y='170' width='97' height='100' fill='#e2e8f0'/><text x='571' y='230' font-size='28' text-anchor='middle'>画素を塗る 74.2%</text><text x='1022' y='230' font-size='26' text-anchor='middle'>16.1%</text><text x='60' y='412' font-size='28' font-weight='bold'>After</text><rect x='200' y='350' width='671' height='100' fill='#93c5fd'/><rect x='871' y='350' width='45' height='100' fill='#dc2626'/><rect x='916' y='350' width='182' height='100' fill='#cbd5e1'/><rect x='1098' y='350' width='102' height='100' fill='#e2e8f0'/><text x='535' y='410' font-size='28' text-anchor='middle'>画素を塗る 67.1%</text><text x='1007' y='410' font-size='26' text-anchor='middle'>18.2%</text><path d='M893 455V505' stroke='#dc2626' stroke-width='4'/><text x='893' y='545' font-size='34' font-weight='bold' fill='#dc2626' text-anchor='middle'>S バッファ 4.5%</text><rect x='200' y='610' width='30' height='30' fill='#93c5fd'/><text x='244' y='635' font-size='26'>画素を塗る</text><rect x='460' y='610' width='30' height='30' fill='#cbd5e1'/><text x='504' y='635' font-size='26'>面の準備</text><rect x='700' y='610' width='30' height='30' fill='#e2e8f0' stroke='#94a3b8'/><text x='744' y='635' font-size='26'>箱判定・その他</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "demo-compare",
+      "kind": "demo",
+      "heading": "最後に並べて確かめる",
+      "lines": [
+        "表の右端の yes は、2 つの絵が同じという意味なのだ。",
+        "Before を測り直しても、差は 0.6% だけだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "数字が示さないこと",
+      "lines": [
+        "ただし、場面は 1 種類で、カメラの道も 1 本なのだ。",
+        "奥まで見通せる形なので、奥から塗る方式には不利なのだ。",
+        "元の記事のエンジンの速さを測ったわけでもないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>言えること・言えないこと</text><path d='M640 150V650' stroke='#cbd5e1' stroke-width='3'/><text x='60' y='190' font-size='34' font-weight='bold' fill='#2563eb'>確かめた</text><text x='700' y='190' font-size='34' font-weight='bold' fill='#dc2626'>まだ分からない</text><g fill='none' stroke='#2563eb' stroke-width='7'><path d='M64 290L80 306L108 272'/><path d='M64 430L80 446L108 412'/><path d='M64 570L80 586L108 552'/></g><g fill='none' stroke='#dc2626' stroke-width='7'><path d='M706 274L738 306M738 274L706 306'/><path d='M706 414L738 446M738 414L706 446'/><path d='M706 554L738 586M738 554L706 586'/></g><g font-size='30'><text x='135' y='301'>400 フレームの絵が一致</text><text x='135' y='441'>測り直しの差は +0.6%</text><text x='135' y='581'>64 部屋で 2.56 倍</text><text x='770' y='301'>元のエンジンの速さ</text><text x='770' y='441'>別の場面やカメラの道</text><text x='770' y='581'>numpy や PyPy での効果</text></g></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "この計測で確かめたことと、まだ分からないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "手前から描いて隙間だけ塗れば、1 画素 1 回で済むのだ。",
+        "少しの帳簿付けで、絵を変えずに速くできたのだ。",
+        "効き目は場面しだいなので、自分の場面でも測るのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>塗る画素を減らせば速くなる</text><g stroke='#2563eb' stroke-width='3' fill='#dbeafe'><polygon points='60,160 390,160 430,225 390,290 60,290'/><polygon points='450,160 780,160 820,225 780,290 450,290'/><polygon points='840,160 1170,160 1210,225 1170,290 840,290'/></g><g font-size='30' text-anchor='middle'><text x='235' y='236'>手前から描く</text><text x='625' y='236'>隙間だけ塗る</text><text x='1015' y='236'>1 画素を 1 回</text></g><text x='640' y='385' font-size='28' fill='#64748b' text-anchor='middle'>64 部屋の 1 フレーム</text><text x='390' y='485' font-size='60' font-weight='bold' fill='#64748b' text-anchor='middle'>28.78 ms</text><path d='M570 465H680' stroke='#2563eb' stroke-width='8'/><polygon points='678,443 716,465 678,487' fill='#2563eb'/><text x='900' y='485' font-size='60' font-weight='bold' fill='#2563eb' text-anchor='middle'>11.24 ms</text><rect x='60' y='570' width='1160' height='80' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='640' y='620' font-size='28' text-anchor='middle'>限界: 場面 1 種類・経路 1 本での結果</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "手前から隙間だけを塗り、1 フレームが 2.56 倍速くなった",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

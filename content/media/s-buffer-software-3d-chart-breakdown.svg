@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="70.0" font-family="Noto Sans CJK JP, sans-serif" font-size="34" fill="#191919" text-anchor="start" font-weight="700">1 フレームの時間の内訳（64 部屋、100 フレーム × 3 回の中央値）</text>
+<text x="60.0" y="108.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">長さ = 計時なしの 1 フレームの時間 × 計時ありで測った各部分の割合</text>
+<circle cx="68" cy="138" r="8" fill="#257de0"/>
+<text x="84.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">画素を塗る</text>
+<circle cx="218" cy="138" r="8" fill="#f47230"/>
+<text x="234.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">S バッファ</text>
+<circle cx="390" cy="138" r="8" fill="#00b894"/>
+<text x="406.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">面の準備</text>
+<circle cx="518" cy="138" r="8" fill="#f2a600"/>
+<text x="534.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">ノードの箱判定</text>
+<circle cx="712" cy="138" r="8" fill="#b8b8b8"/>
+<text x="728.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">その他（木の巡回など）</text>
+<text x="60.0" y="282.0" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="start" font-weight="700">Before</text>
+<text x="60.0" y="314.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">29.6 ms</text>
+<rect x="230.0" y="240" width="665.8" height="80" rx="4" fill="#257de0"><title>Before 画素を塗る: 74.2%（約 22.0 ms）</title></rect>
+<text x="563.9" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">74%</text>
+<rect x="897.8" y="240" width="143.1" height="80" rx="4" fill="#00b894"><title>Before 面の準備: 16.1%（約 4.8 ms）</title></rect>
+<text x="970.3" y="290.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">16%</text>
+<rect x="1042.9" y="240" width="48.9" height="80" rx="4" fill="#f2a600"><title>Before ノードの箱判定: 5.7%（約 1.7 ms）</title></rect>
+<rect x="1093.8" y="240" width="35.6" height="80" rx="4" fill="#b8b8b8"><title>Before その他（木の巡回など）: 4.2%（約 1.2 ms）</title></rect>
+<text x="60.0" y="482.0" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="start" font-weight="700">After</text>
+<text x="60.0" y="514.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">11.5 ms</text>
+<rect x="230.0" y="440" width="231.3" height="80" rx="4" fill="#257de0"><title>After 画素を塗る: 67.1%（約 7.7 ms）</title></rect>
+<text x="346.6" y="490.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">67%</text>
+<rect x="463.3" y="440" width="13.7" height="80" rx="4" fill="#f47230"><title>After S バッファ: 4.5%（約 0.5 ms）</title></rect>
+<text x="471.1" y="552.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">↑ S バッファの管理 4.5%（約 0.5 ms）</text>
+<rect x="478.9" y="440" width="61.3" height="80" rx="4" fill="#00b894"><title>After 面の準備: 18.2%（約 2.1 ms）</title></rect>
+<rect x="542.3" y="440" width="7.1" height="80" rx="4" fill="#f2a600"><title>After ノードの箱判定: 2.6%（約 0.3 ms）</title></rect>
+<rect x="551.3" y="440" width="24.2" height="80" rx="4" fill="#b8b8b8"><title>After その他（木の巡回など）: 7.5%（約 0.9 ms）</title></rect>
+<line x1="230" y1="660" x2="1130" y2="660" stroke="#e5e5e5"/>
+<text x="230.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">0 ms</text>
+<text x="1130.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">29.6 ms</text>
+</svg>

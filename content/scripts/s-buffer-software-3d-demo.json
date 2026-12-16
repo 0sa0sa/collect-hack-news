@@ -1,0 +1,223 @@
+{
+  "title": "PythonだけでSバッファ3D描画を測る（ターミナル実演）",
+  "scenes": [
+    {
+      "id": "before-start",
+      "kind": "demo",
+      "heading": "準備: 標準ライブラリだけ",
+      "lines": [
+        "Pythonだけで3Dを描く実験なのだ。まずは奥から全部塗る方式なのだ",
+        "importの一覧を見るのだ。標準ライブラリと自作の部品だけなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-scene",
+      "kind": "demo",
+      "heading": "部屋の場面を作る",
+      "lines": [
+        "4から64部屋の場面を作り、面の数を間取りと照合するのだ",
+        "最後の行がシーン・オーケーなら、場面は設計どおりなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-oneframe",
+      "kind": "demo",
+      "heading": "1フレームのムダを数える",
+      "lines": [
+        "64部屋で1枚だけ描き、書き込んだ画素を数えるのだ",
+        "右端の1.98に注目。画面の約2倍も塗っているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-timing",
+      "kind": "demo",
+      "heading": "Beforeの時間を計る",
+      "lines": [
+        "次は100フレームの経路を、部屋数ごとに10回計るのだ",
+        "見るのはメディアン、つまり10回の真ん中の値なのだ",
+        "4部屋の12.68ミリ秒が、64部屋では28.78ミリ秒に増えたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-after",
+      "kind": "demo",
+      "heading": "Sバッファ版に切り替え",
+      "lines": [
+        "壁に隠れて見えない部屋まで塗るから、遅くなるのだ",
+        "今度は手前から描き、塗り終えた区間を飛ばすSバッファ版なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "同じ条件かを確かめる",
+      "lines": [
+        "こちらも同じPythonで、追加の部品はないのだ",
+        "フィンガープリントは場面の指紋で、さっきと同じ値なのだ",
+        "同じ場面だから、描き方の違いだけを比べられるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-oneframe",
+      "kind": "demo",
+      "heading": "塗り重ねが1.00に",
+      "lines": [
+        "同じ1枚を描くと、今度は1.00。全画素を1回ずつなのだ",
+        "その下の15は、隠れていて丸ごと飛ばした枝の数なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check",
+      "kind": "demo",
+      "heading": "検算: 絵は同じか",
+      "lines": [
+        "速くても絵が違えば意味がないので、検算するのだ",
+        "400フレームを3つの方式で描き、1画素ずつ比べるのだ",
+        "下の合計行を見ると、色が違う画素も塗り残しも0個なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-timing",
+      "kind": "demo",
+      "heading": "Afterの時間を計る",
+      "lines": [
+        "Beforeと同じ経路を、同じ10回ずつ計るのだ",
+        "4部屋は8.65ミリ秒、64部屋でも11.24ミリ秒なのだ",
+        "隠れた部屋が増えても、時間はあまり伸びないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-ablation",
+      "kind": "demo",
+      "heading": "何が効いたかを切り分ける",
+      "lines": [
+        "次は、枝を丸ごと飛ばす判定だけを外した版なのだ",
+        "それでも13.10ミリ秒。塗り重ねをなくす効果が大半なのだ",
+        "続けてBeforeを測り直すと、28.95ミリ秒だったのだ",
+        "最初との差は0.6%で、計測の条件はほぼ変わっていないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-breakdown",
+      "kind": "demo",
+      "heading": "時間の内訳を見る",
+      "lines": [
+        "1フレームの時間を、処理の種類ごとに分けて測るのだ",
+        "After の行のSバッファは4.5%。管理の手間は小さいのだ",
+        "画素を塗るフィルは67.1%で、今も一番重いのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-viz",
+      "kind": "demo",
+      "heading": "書き込み回数を画像に",
+      "lines": [
+        "画素ごとの書き込み回数を、色分けした画像にするのだ",
+        "出力のマックスを見ると、Beforeは最大22回なのだ",
+        "Afterは最大でも1回。ムダな塗りが消えているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "BeforeとAfterを並べる",
+      "lines": [
+        "最後に結果を表にまとめるのだ。fasterの列が速さの比なのだ",
+        "4部屋で1.47倍、64部屋では2.56倍に開いたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-wrapup",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "同じ絵のまま、塗る画素を減らした分だけ速くなったのだ",
+        "ただし場面は1種類。効き目は場面や経路で変わるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

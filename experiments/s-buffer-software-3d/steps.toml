@@ -1,0 +1,85 @@
+# Software 3D in pure Python (standard library only), same scene, same camera path, same pixel kernel.
+# before: painter's algorithm - walk the BSP tree back to front and draw every visible face whole.
+# after:  walk the BSP tree front to back, clip each span against a per-row S-buffer, skip hidden BSP nodes.
+# No downloads at all: the scene and textures are generated, so there is no [fetch].
+# `uv run digest term s-buffer-software-3d`
+title = "Python だけの 3D 描画で、塗り重ねを S バッファで消す"
+
+[[side]]
+name = "before"
+title = "奥から順に全部塗る（BSP 木の画家のアルゴリズム）"
+dir = "render"
+show = ["render/raster.py#L168-L191"]
+artifacts = ["render/results/before/*"]
+
+  [[side.step]]
+  title = "Python の版と、標準ライブラリしか使わないことを確かめる"
+  cmd = "python3 --version && cat *.py | grep -E '^(import|from) ' | sort -u | tr '\\n' ' ' && echo"
+  expect = "Python 3.12"
+
+  [[side.step]]
+  title = "部屋 4・16・36・64 個のシーンを作り、面の数を間取りと突き合わせる"
+  cmd = "python3 check_scene.py 2 4 6 8"
+  expect = "scene ok"
+
+  [[side.step]]
+  title = "64 部屋で 1 フレーム描き、書き込んだ画素数を数える"
+  cmd = "python3 oneframe.py --method before --size 8 --frame 50"
+  expect = "overdraw"
+
+  [[side.step]]
+  title = "100 フレームの経路を、部屋数 4 段階 × 10 回計る"
+  cmd = "python3 timing.py --method before --sizes 2,4,6,8 --runs 10 --out results/before/timing.json"
+  expect = "wrote results/before/timing.json"
+
+[[side]]
+name = "after"
+title = "手前から描き、S バッファで描いた区間を飛ばす"
+dir = "render"
+show = ["render/raster.py#L196-L230", "render/raster.py#L243-L282"]
+artifacts = ["render/results/after/*.json", "render/results/after/still/*", "render/results/after/frames/*"]
+
+  [[side.step]]
+  title = "Python の版と、標準ライブラリしか使わないことを確かめる"
+  cmd = "python3 --version && cat *.py | grep -E '^(import|from) ' | sort -u | tr '\\n' ' ' && echo"
+  expect = "Python 3.12"
+
+  [[side.step]]
+  title = "同じシーンを作る（指紋が Before と同じ）"
+  cmd = "python3 check_scene.py 2 4 6 8"
+  expect = "scene ok"
+
+  [[side.step]]
+  title = "64 部屋で同じ 1 フレームを描き、書き込んだ画素数を数える"
+  cmd = "python3 oneframe.py --method after --size 8 --frame 50"
+  expect = "overdraw 1.00"
+
+  [[side.step]]
+  title = "検算: 400 フレームを 3 方式で描き、画素を 1 つずつ突き合わせる"
+  cmd = "python3 sweep.py --sizes 2,4,6,8 --out results/after/sweep.json"
+  expect = "0 differing pixels, 0 uncovered"
+
+  [[side.step]]
+  title = "100 フレームの経路を、部屋数 4 段階 × 10 回計る"
+  cmd = "python3 timing.py --method after --sizes 2,4,6,8 --runs 10 --out results/after/timing.json"
+  expect = "wrote results/after/timing.json"
+
+  [[side.step]]
+  title = "切り分けと対照: S バッファだけの版と、Before をもう一度 10 回ずつ"
+  cmd = "python3 timing.py --method sbuf --sizes 8 --runs 10 --out results/after/timing-sbuf.json && python3 timing.py --method before --label before-again --sizes 8 --runs 10 --out results/after/timing-before-again.json"
+  expect = "wrote results/after/timing-before-again.json"
+
+  [[side.step]]
+  title = "1 フレームの時間の内訳を測る（画素・S バッファ・準備・カリング）"
+  cmd = "python3 breakdown.py --size 8 --runs 3 --methods before,after --out results/after/profile.json"
+  expect = "wrote results/after/profile.json"
+
+  [[side.step]]
+  title = "書き込み回数の色分け画像を作る（1 枚と、経路の 100 枚）"
+  cmd = "python3 viz.py --size 8 --frame 50 --out results/after/still && python3 viz.py --size 8 --out results/after/frames"
+  expect = "wrote 100 frame(s)"
+
+  [[side.step]]
+  title = "Before と並べて、速さの比・塗り重ね率・一致・内訳をまとめる"
+  cmd = "python3 compare.py /work/out/render/results/before results/after"
+  expect = "wrote results/after/compare.json"

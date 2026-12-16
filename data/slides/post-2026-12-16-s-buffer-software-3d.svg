@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="96" font-size="52" font-weight="700" fill="#17211b">Python の 3D 描画、塗り重ねをゼロに</text>
+<text x="48" y="148" font-size="30" fill="#2f6b12" font-weight="700">見える所だけを 1 回塗る方式で、1 フレームが 2.56 倍速くなった</text>
+
+<rect x="48" y="176" width="400" height="320" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="220" font-size="26" font-weight="700" fill="#c4501a">Before：奥から全部塗る</text>
+<text x="72" y="269" font-size="26" fill="#17211b">奥</text>
+<rect x="140" y="240" width="284" height="40" fill="#c4501a"/>
+<text x="72" y="321" font-size="26" fill="#17211b">中</text>
+<rect x="180" y="292" width="200" height="40" fill="#c4501a"/>
+<text x="72" y="373" font-size="26" fill="#17211b">手前</text>
+<rect x="230" y="344" width="110" height="40" fill="#c4501a"/>
+<text x="72" y="428" font-size="26" fill="#17211b">1 画素を中央値 2.47 回</text>
+<text x="72" y="474" font-size="26" fill="#17211b">1 フレーム <tspan font-size="34" font-weight="700" fill="#c4501a">28.8 ms</tspan></text>
+
+<path d="M458 336 H474" stroke="#5d6962" stroke-width="6" fill="none"/>
+<path d="M472 322 L488 336 L472 350 Z" fill="#5d6962"/>
+
+<rect x="496" y="176" width="400" height="320" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="520" y="220" font-size="26" font-weight="700" fill="#2f6b12">After：手前から隙間だけ</text>
+<text x="520" y="269" font-size="26" fill="#17211b">手前</text>
+<rect x="678" y="240" width="110" height="40" fill="#2f6b12"/>
+<text x="520" y="321" font-size="26" fill="#17211b">中</text>
+<rect x="628" y="292" width="48" height="40" fill="#2f6b12"/>
+<rect x="679" y="293" width="108" height="38" fill="#ffffff" stroke="#5d6962" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="733" y="321" font-size="26" text-anchor="middle" fill="#5d6962">飛ばす</text>
+<rect x="790" y="292" width="38" height="40" fill="#2f6b12"/>
+<text x="520" y="373" font-size="26" fill="#17211b">奥</text>
+<rect x="588" y="344" width="38" height="40" fill="#2f6b12"/>
+<rect x="629" y="345" width="198" height="38" fill="#ffffff" stroke="#5d6962" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="728" y="373" font-size="26" text-anchor="middle" fill="#5d6962">飛ばす</text>
+<rect x="830" y="344" width="42" height="40" fill="#2f6b12"/>
+<text x="520" y="428" font-size="26" fill="#17211b">1 画素をちょうど 1 回</text>
+<text x="520" y="474" font-size="26" fill="#17211b">1 フレーム <tspan font-size="34" font-weight="700" fill="#2f6b12">11.2 ms</tspan></text>
+
+<rect x="928" y="176" width="304" height="320" rx="12" fill="#e3eeda"/>
+<text x="1080" y="240" font-size="30" font-weight="700" text-anchor="middle" fill="#17211b">描画の速さ</text>
+<text x="1080" y="358" font-size="92" font-weight="700" text-anchor="middle" fill="#2f6b12">2.56<tspan font-size="44">倍</tspan></text>
+<text x="1080" y="424" font-size="26" text-anchor="middle" fill="#17211b">64 部屋の場面</text>
+<text x="1080" y="462" font-size="26" text-anchor="middle" fill="#5d6962">10 回の中央値</text>
+
+<text x="48" y="540" font-size="26" fill="#5d6962"><tspan font-weight="700" fill="#17211b">S バッファ</tspan>＝各行の「塗り終えた区間」の一覧。見比べて隙間だけ塗る</text>
+
+<rect x="48" y="564" width="379" height="108" rx="12" fill="#e3eeda"/>
+<text x="72" y="609" font-size="26" font-weight="700" fill="#17211b">絵は 400 フレームの</text>
+<text x="72" y="647" font-size="26" font-weight="700" fill="#17211b">全画素で一致</text>
+
+<rect x="451" y="564" width="379" height="108" rx="12" fill="#e3eeda"/>
+<text x="475" y="609" font-size="26" font-weight="700" fill="#17211b">区間を覚える手間は</text>
+<text x="475" y="647" font-size="26" font-weight="700" fill="#17211b">時間の 4.5% だけ</text>
+
+<rect x="854" y="564" width="378" height="108" rx="12" fill="#e3eeda"/>
+<text x="878" y="609" font-size="26" font-weight="700" fill="#17211b">隠れた部屋が多いほど</text>
+<text x="878" y="647" font-size="26" font-weight="700" fill="#17211b">速さの差が開く</text>
+</svg>

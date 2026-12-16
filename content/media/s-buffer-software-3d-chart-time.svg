@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="70.0" font-family="Noto Sans CJK JP, sans-serif" font-size="34" fill="#191919" text-anchor="start" font-weight="700">1 フレームの描画時間（320×180、100 フレームの経路 × 10 回）</text>
+<text x="60.0" y="108.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">点 = 10 回の中央値、縦線 = 最小〜最大。横軸 = シーンの部屋数</text>
+<circle cx="68" cy="138" r="8" fill="#257de0"/>
+<text x="84.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">Before（奥から全部塗る）</text>
+<circle cx="438" cy="138" r="8" fill="#f47230"/>
+<text x="454.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">After（S バッファ）</text>
+<line x1="170" y1="630.0" x2="1010" y2="630.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="156.0" y="637.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="end" font-weight="400">0.0 ms</text>
+<line x1="170" y1="517.5" x2="1010" y2="517.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="156.0" y="524.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="end" font-weight="400">10.0 ms</text>
+<line x1="170" y1="405.0" x2="1010" y2="405.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="156.0" y="412.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="end" font-weight="400">20.0 ms</text>
+<line x1="170" y1="292.5" x2="1010" y2="292.5" stroke="#e5e5e5" stroke-width="1"/>
+<text x="156.0" y="299.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="end" font-weight="400">30.0 ms</text>
+<line x1="170" y1="180.0" x2="1010" y2="180.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="156.0" y="187.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="end" font-weight="400">40.0 ms</text>
+<text x="240.0" y="664.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">4 部屋</text>
+<text x="473.3" y="664.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">16 部屋</text>
+<text x="706.7" y="664.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">36 部屋</text>
+<text x="940.0" y="664.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="middle" font-weight="400">64 部屋</text>
+<path d="M240.0,487.3 L473.3,403.5 L706.7,353.2 L940.0,306.3" fill="none" stroke="#257de0" stroke-width="2"/>
+<line x1="240.0" y1="489.1" x2="240.0" y2="485.2" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="240.0" cy="487.3" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Before（奥から全部塗る） 部屋 4: 中央値 12.7 ms（最小 12.5 ms、最大 12.9 ms）</title></circle>
+<text x="228.0" y="473.3" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">12.7 ms</text>
+<line x1="473.3" y1="407.7" x2="473.3" y2="401.1" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="473.3" cy="403.5" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Before（奥から全部塗る） 部屋 16: 中央値 20.1 ms（最小 19.8 ms、最大 20.3 ms）</title></circle>
+<text x="461.3" y="389.5" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">20.1 ms</text>
+<line x1="706.7" y1="358.2" x2="706.7" y2="350.5" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="706.7" cy="353.2" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Before（奥から全部塗る） 部屋 36: 中央値 24.6 ms（最小 24.2 ms、最大 24.8 ms）</title></circle>
+<text x="694.7" y="339.2" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">24.6 ms</text>
+<line x1="940.0" y1="318.2" x2="940.0" y2="246.7" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="940.0" cy="306.3" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Before（奥から全部塗る） 部屋 64: 中央値 28.8 ms（最小 27.7 ms、最大 34.1 ms）</title></circle>
+<text x="928.0" y="292.3" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">28.8 ms</text>
+<text x="1030.0" y="313.3" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">Before</text>
+<path d="M240.0,532.6 L473.3,519.2 L706.7,514.1 L940.0,503.6" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="240.0" y1="533.1" x2="240.0" y2="530.1" stroke="#f47230" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="240.0" cy="532.6" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>After（S バッファ） 部屋 4: 中央値 8.7 ms（最小 8.6 ms、最大 8.9 ms）</title></circle>
+<text x="252.0" y="562.6" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">8.7 ms</text>
+<line x1="473.3" y1="521.6" x2="473.3" y2="517.3" stroke="#f47230" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="473.3" cy="519.2" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>After（S バッファ） 部屋 16: 中央値 9.9 ms（最小 9.6 ms、最大 10.0 ms）</title></circle>
+<text x="485.3" y="549.2" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">9.9 ms</text>
+<line x1="706.7" y1="514.9" x2="706.7" y2="510.2" stroke="#f47230" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="706.7" cy="514.1" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>After（S バッファ） 部屋 36: 中央値 10.3 ms（最小 10.2 ms、最大 10.6 ms）</title></circle>
+<text x="718.7" y="544.1" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">10.3 ms</text>
+<line x1="940.0" y1="505.3" x2="940.0" y2="501.7" stroke="#f47230" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+<circle cx="940.0" cy="503.6" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>After（S バッファ） 部屋 64: 中央値 11.2 ms（最小 11.1 ms、最大 11.4 ms）</title></circle>
+<text x="952.0" y="533.6" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">11.2 ms</text>
+<text x="1030.0" y="510.6" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">After</text>
+</svg>
