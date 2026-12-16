@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 NOREPLY=34133484+0sa0sa@users.noreply.github.com
-git pull -q --rebase
+git pull -q --rebase --autostash
 [ -n "$(git log origin/main..HEAD --format=%h)" ] || { echo "nothing to push"; exit 0; }
 docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --log-opts="origin/main..HEAD" --no-banner --redact
 bad=$(git log origin/main..HEAD --format=%ae | grep -vx "$NOREPLY" || true)

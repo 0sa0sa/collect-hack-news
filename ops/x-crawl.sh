@@ -52,7 +52,6 @@ if git diff --cached --quiet -- "${paths[@]}"; then
 fi
 # commit only these paths even if others are staged; author = the repo's git identity
 git commit -m "data: local job $(date -u +%Y-%m-%dT%H:%MZ)" -- "${paths[@]}" || exit 1
-# summarizing takes minutes; CI may have pushed meanwhile
-git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
-git push origin HEAD:main || { echo "push failed"; exit 1; }
+# rebases on what CI pushed meanwhile, then pushes only if gitleaks, authors, privacy and media checks pass
+ops/push.sh || { echo "push.sh stopped; the commit stays local"; exit 1; }
 exit "$status"
