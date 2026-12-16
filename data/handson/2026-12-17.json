@@ -1,0 +1,238 @@
+{
+ "day": "2026-12-17",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v1",
+ "items": [
+  {
+   "id": "a08770f47ef2",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "title": "Gemini Titanium",
+   "verdict": "skip",
+   "reason": "審査を通った組織だけに提供されるクラウドモデルの発表で、手元で動かせるものがない。",
+   "safety": "脆弱性の発見や侵入テストに使う攻撃転用可能なモデルであり、扱わない。"
+  },
+  {
+   "id": "75a28b2ae0af",
+   "url": "https://github.com/saadkamal/opensky",
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "verdict": "skip",
+   "reason": "実デスクトップの画面・マイクと、クラウドまたは手元の AI モデルが前提で、CPU のみ・4 GB のコンテナでは主な機能を公平に計測できない。",
+   "safety": "画面とマイクを読み取り、パソコンを操作する権限を持つソフトで、コードの確認も十分にできていないため見送る。"
+  },
+  {
+   "id": "a1d4db3cd919",
+   "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+   "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+   "verdict": "skip",
+   "reason": "非公開の自社バックエンドから作ったベンチマークの結果報告で、課題が手に入らず、モデルの実行には有料 API も要る。",
+   "safety": "危険な操作は含まれないが、API キーと外部通信が必要になるため条件に合わない。"
+  },
+  {
+   "id": "f48bdd6fa894",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "title": "Gemini Live 1 and Gemini Live Duplex 1",
+   "verdict": "skip",
+   "reason": "Google のクラウド API でしか使えない音声・映像モデルの発表で、ネットワークなしでは動かせない。",
+   "safety": "攻撃性はないが、アカウントと API キーが必要なため対象外とする。"
+  },
+  {
+   "id": "cc8319df6a0c",
+   "url": "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy",
+   "title": "Why I believe Anthropic is not trustworthy",
+   "verdict": "skip",
+   "reason": "元社員の見解と宣誓供述書をもとにした意見記事で、動かすものがない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "c0ac77c9a5bc",
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+   "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+   "verdict": "skip",
+   "reason": "Lean と Mathlib、大規模な証明群の検査が必要で、容量 2 GB・メモリ 4 GB・30 分の枠に収まらない見込みが高い。Before/After で比べる技法の記事でもない。",
+   "safety": "証明の検査だけで攻撃性はないが、資源の条件を満たさないため見送る。"
+  },
+  {
+   "id": "ec7a01c578a5",
+   "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+   "title": "OpenAI: Dynamic Weird Machine Programming",
+   "verdict": "skip",
+   "reason": "限定提供の AI モデルを使った攻撃手法の発表で、再現にはモデルへの接続と攻撃コードが必要になる。",
+   "safety": "NGINX の脆弱性でコード実行に至る手法であり、再現記事は悪用手順の公開になりうるため扱わない。"
+  },
+  {
+   "id": "09583c6c027a",
+   "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+   "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+   "verdict": "skip",
+   "reason": "iOS のカメラ管理デーモンの脆弱性の解説で、再現には修正前の iPhone や iPad の実機が要る。",
+   "safety": "カメラの許可を回避して映像を得る手法で、盗撮や監視に使えるため扱わない。"
+  },
+  {
+   "id": "d10ddd42dc3e",
+   "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+   "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+   "verdict": "skip",
+   "reason": "Redis 社の侵害についての事故報告で、動かして比べる技法がない。",
+   "safety": "認証情報の窃取を伴う実際の事件であり、再現の対象にしない。"
+  },
+  {
+   "id": "c1bc7f5d381d",
+   "url": "https://dynomight.net/feed-readers/",
+   "title": "Feed readers have design issues",
+   "verdict": "skip",
+   "reason": "フィードリーダーの設計を論じるエッセイで、実装は示されていない。気の重さや使い続けやすさという主張の中心は、サンドボックスでは測れない。",
+   "safety": "攻撃性や個人情報の問題はないが、動かす対象がないため見送る。"
+  },
+  {
+   "id": "89e9fabe75a6",
+   "url": "https://www.herodevs.com/sustainability-fund",
+   "title": "Fund for Project Maintainers to Make Security Patches",
+   "verdict": "skip",
+   "reason": "オープンソース保守者向け基金の紹介ページで、動かすものがない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "c79e330cceaf",
+   "url": "https://sebastian.io/blog/tracking-ios-storage-system-data",
+   "title": "What's using all my System Data on iOS?",
+   "verdict": "skip",
+   "reason": "iPhone の実機に診断用プロファイルを入れて調べる記録で、コンテナでは再現できない。",
+   "safety": "自分の端末の診断で攻撃性は低いが、ログに個人のファイル情報が含まれうるうえ、実機が必要なため対象外とする。"
+  },
+  {
+   "id": "c871409d44c7",
+   "url": "https://marlinski.org/2026/12/13/bumblebee-toy-drones-3d-mapping.html",
+   "title": "Mapping my living room with a toy drone",
+   "verdict": "skip",
+   "reason": "ドローンの実機と撮影映像が前提で、中心となる VGGT もモデルが大きく、CPU のみ・4 GB のメモリでは現実的に動かせない。",
+   "safety": "自分の機器を使う範囲では問題は小さいが、通信方式の解析や室内映像を扱う点にも注意が要る。資源の条件から見送る。"
+  },
+  {
+   "id": "41ade406fa7e",
+   "url": "https://www.ui.com/",
+   "title": "UniFi - Rethinking IT - Ubiquiti",
+   "verdict": "skip",
+   "reason": "ネットワーク機器の製品宣伝ページで、専用機器が必要であり、検証できる技術的な主張もない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "d6eb2f806751",
+   "url": "https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd",
+   "title": "Show HN: I made a Gmail extension that finds out the person behind an email",
+   "verdict": "skip",
+   "reason": "Gmail へのログインと専用アカウント、外部サービスへの問い合わせが必要で、ネットワークなしでは動かせない。",
+   "safety": "メールアドレスから背後の人物を推定する機能があり、個人情報の収集に使えるため扱わない。"
+  },
+  {
+   "id": "f71f6864eb0b",
+   "url": "https://maevyn.codes/open-source-inc",
+   "title": "Open Source, Inc: The World's Largest Company Doesn't Even Exist",
+   "verdict": "skip",
+   "reason": "オープンソースの価値を金額に換算する試算エッセイで、動かして性能を比べる対象がない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "3a3f348c24b3",
+   "url": "https://lyra-website.avrame.workers.dev/blog/termina/",
+   "title": "Termina: a lightweight Warp-style terminal",
+   "verdict": "run",
+   "reason": "Termina 本体は GUI アプリなので動かさないが、核となる「OSC 133 の目印でコマンドと出力の境界を推測なしに判別する」技法は、bash と疑似端末だけで再現できる。プロンプトの見た目から推測する方式と、正解率を数字で比べられる。",
+   "safety": "コンテナ内の bash に自作の無害なコマンドを流すだけで、外部への通信や認証情報は使わない。Termina や Lyra のバイナリは取得も実行もしないため、問題ない。",
+   "slug": "osc133-command-blocks",
+   "kind": "spec",
+   "experiment": "Before は、疑似端末で動かした bash の出力から、プロンプトの見た目に合う正規表現でコマンドの境界を推測する。After は、bash の PS0・PS1・PROMPT_COMMAND で OSC 133 の A/B/C/D を出させ、その目印を読む小さなパーサーで境界と終了コードを取り出す。入力は正解付きの同じコマンド列約 200 件で、通常の出力に加え、プロンプトに似た行を含む出力、末尾に改行のない出力、複数行のコマンド、失敗するコマンド、出力が空のコマンドを混ぜる。Termina 本体ではなく技法の再現であることを記事に明記し、目印を出さない設定でどう失敗するかも確かめる。",
+   "metrics": [
+    "ブロック境界の正解率（%）: 正解のコマンド列と開始・終了位置が完全に一致した割合を入力の種類別に集計し、順序を変えて 10 回繰り返す",
+    "出力本文の完全一致率（%）: 切り出した出力が、正解の出力とバイト単位で一致した割合を 10 回測る",
+    "終了コードの取得率（%）: 各コマンドの終了コードを正しく取り出せた割合を 10 回測る",
+    "目印の追加による遅れ（ミリ秒/コマンド）: true を 1,000 回実行した所要時間を目印の有無で比べ、30 回の中央値と四分位範囲を出す"
+   ],
+   "fetch": [
+    "Docker イメージ python:3.12-slim-bookworm（bash 5.2 を同梱）",
+    "pip パッケージ pexpect 4.9.0",
+    "pip パッケージ pyte 0.8.2"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "2ee25d97a6c1",
+   "url": "https://github.com/lostfnm/hotd0g",
+   "title": "Researcher releases iOS zero-day after no response from Apple",
+   "verdict": "skip",
+   "reason": "未修正の iOS サンドボックス脱出手法の公開で、再現には iOS の実機が必要になる。",
+   "safety": "修正前のゼロデイで、他アプリのデータを読み書きできる悪用可能な手法のため扱わない。"
+  },
+  {
+   "id": "3ba8c8e77ceb",
+   "url": "https://annas-archive.gl/",
+   "title": "The end of Anna's Archive",
+   "verdict": "skip",
+   "reason": "サイトの活動終了を告げる声明で、動かして比べる技法がない。",
+   "safety": "権利者の許可なく資料を公開していたとされるサイトであり、コードやデータの取得は避ける。"
+  },
+  {
+   "id": "65f25d1abbaf",
+   "url": "https://blog.comma.ai/openpilot1.0/",
+   "title": "OpenPilot 1.0",
+   "verdict": "skip",
+   "reason": "対応車両と専用機器が前提の運転支援ソフトで、走行の主張はコンテナでは確かめられない。",
+   "safety": "車の操作に関わり、誤った検証結果が安全上の誤解を招きうるため見送る。"
+  },
+  {
+   "id": "afea49e6b8df",
+   "url": "https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved",
+   "title": "I figured out how to handle cell phones in my classroom",
+   "verdict": "skip",
+   "reason": "教室でのスマートフォンの扱いについての体験談で、動かすものがない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "1e5d37b4eb06",
+   "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+   "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+   "verdict": "skip",
+   "reason": "商用の AI モデルに医療画像を読ませたベンチマーク結果の報告で、API や大きなモデルとデータが必要になる。",
+   "safety": "医療画像と診断の正確さに関わる内容で、簡易な再現は誤解を招くおそれがあるため見送る。"
+  },
+  {
+   "id": "a717d0212a6b",
+   "url": "https://mntre.com/media/reform_md/2026-12-12-mnt-ai-policy.html",
+   "title": "MNT Research: AI Policy",
+   "verdict": "skip",
+   "reason": "生成 AI の扱いに関する組織の方針表明で、動かすものがない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "bd02d9904064",
+   "url": "https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End",
+   "title": "The Apparent End Of The Road For Oracle VirtualBox",
+   "verdict": "skip",
+   "reason": "VirtualBox の開発停止の可能性を伝えるニュースで、確かめる技法がない。",
+   "safety": "実行するものはない。仮想化ソフトの動作にはカーネルモジュールと強い権限も要るため、サンドボックスにも向かない。"
+  },
+  {
+   "id": "c261024d2633",
+   "url": "https://decomposition.al/blog/2026/12/15/some-final-thoughts-for-the-students-in-my-grad-pl-class/",
+   "title": "Some final thoughts for the students in my grad PL class",
+   "verdict": "skip",
+   "reason": "大学院の授業を終えた教員から学生へのメッセージで、動かして計測する対象がない。",
+   "safety": "実行するものがなく、セキュリティ上の問題は生じない。"
+  },
+  {
+   "id": "4f2b7baaa49c",
+   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "title": "AI attack tools are making margin calls on tech debt",
+   "verdict": "skip",
+   "reason": "AI 攻撃ツールによる被害の報道で、手元で比べられる技法は示されていない。",
+   "safety": "自律型の攻撃ツールとその派生版が題材で、取得や実行は悪用につながるため扱わない。"
+  },
+  {
+   "id": "54c98298d493",
+   "url": "https://www.freebsd.org/releases/15.2R/relnotes/",
+   "title": "FreeBSD 15.2",
+   "verdict": "skip",
+   "reason": "FreeBSD は独自のカーネルを持つ OS で、Linux の Docker コンテナでは動かせない。変更点も新ドライバーなど、実機や OS 全体が必要なものが多い。",
+   "safety": "公式のリリースノートで出所に問題はないが、サンドボックスの条件に合わないため見送る。"
+  }
+ ]
+}
