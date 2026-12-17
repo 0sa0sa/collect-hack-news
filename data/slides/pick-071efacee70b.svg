@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="56" y="106" font-size="52" font-weight="700">プログラミング言語Go、AI利用の貢献ルール</text>
+<text x="56" y="162" font-size="30" font-weight="700" fill="#2f6b12">AIで書いてもよいが、全行の説明と責任は人が負う</text>
+<line x1="56" y1="188" x2="1224" y2="188" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="56" y="212" width="340" height="280" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="226" y="262" font-size="28" font-weight="700" text-anchor="middle">気軽な貢献の採用率</text>
+<text x="226" y="394" font-size="120" font-weight="700" text-anchor="middle" fill="#c4501a">30%</text>
+<text x="226" y="456" font-size="26" text-anchor="middle" fill="#5d6962">件数は3倍、率は半減</text>
+
+<text x="424" y="242" font-size="28" font-weight="700">提出する人に求めること</text>
+<rect x="424" y="264" width="232" height="116" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="540" y="312" font-size="28" text-anchor="middle">AIでコードを</text>
+<text x="540" y="352" font-size="28" text-anchor="middle">書く（可）</text>
+<rect x="708" y="264" width="232" height="116" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="824" y="312" font-size="28" font-weight="700" text-anchor="middle">提出前に</text>
+<text x="824" y="352" font-size="28" font-weight="700" text-anchor="middle">自分で見直す</text>
+<rect x="992" y="264" width="232" height="116" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1108" y="312" font-size="28" font-weight="700" text-anchor="middle">全行を</text>
+<text x="1108" y="352" font-size="28" font-weight="700" text-anchor="middle">説明できる</text>
+<line x1="662" y1="322" x2="702" y2="322" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<line x1="946" y1="322" x2="986" y2="322" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<line x1="824" y1="386" x2="824" y2="426" stroke="#c4501a" stroke-width="4" marker-end="url(#ao)"/>
+<line x1="1108" y1="386" x2="1108" y2="426" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<rect x="424" y="432" width="516" height="60" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="682" y="472" font-size="26" text-anchor="middle" fill="#c4501a">条件を満たさない案は閉じることも</text>
+<rect x="992" y="432" width="232" height="60" rx="12" fill="#2f6b12"/>
+<text x="1108" y="472" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">人が点検</text>
+
+<rect x="56" y="520" width="376" height="152" rx="12" fill="#e3eeda"/>
+<text x="244" y="586" font-size="28" text-anchor="middle">変更提案の数は</text>
+<text x="244" y="630" font-size="28" font-weight="700" text-anchor="middle">前年同期の2倍超</text>
+<rect x="452" y="520" width="376" height="152" rx="12" fill="#e3eeda"/>
+<text x="640" y="586" font-size="28" text-anchor="middle">価値は作った物より</text>
+<text x="640" y="630" font-size="28" font-weight="700" text-anchor="middle">「なぜ必要か」</text>
+<rect x="848" y="520" width="376" height="152" rx="12" fill="#e3eeda"/>
+<text x="1036" y="586" font-size="28" text-anchor="middle">AIを共著者に</text>
+<text x="1036" y="630" font-size="28" font-weight="700" text-anchor="middle">書くのは認めない</text>
+</g>
+</svg>

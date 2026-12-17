@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">AIはコンピュータ設計で最良に並べるか</text>
+<text x="48" y="156" font-size="30" font-weight="700" fill="#2f6b12">公開済みの設計には勝てても、未公開の改良版には過半数で勝てなかった</text>
+<rect x="48" y="196" width="244" height="274" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="170" y="254" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">市販のAI</text>
+<text x="170" y="316" font-size="48" font-weight="700" fill="#2f6b12" text-anchor="middle">6種類</text>
+<text x="170" y="380" font-size="26" fill="#5d6962" text-anchor="middle">10分野15課題を</text>
+<text x="170" y="418" font-size="26" fill="#5d6962" text-anchor="middle">各3回ずつ設計</text>
+<path d="M300 258H356" stroke="#5d6962" stroke-width="5" fill="none"/>
+<path d="M354 246L374 258L354 270Z" fill="#5d6962"/>
+<path d="M300 408H356" stroke="#5d6962" stroke-width="5" fill="none"/>
+<path d="M354 396L374 408L354 420Z" fill="#5d6962"/>
+<rect x="384" y="196" width="848" height="126" rx="12" fill="#e3eeda"/>
+<text x="410" y="250" font-size="30" font-weight="700" fill="#17211b">公開済みの設計と比較</text>
+<text x="410" y="294" font-size="26" fill="#5d6962">学習データから思い出せる</text>
+<text x="790" y="270" font-size="26" fill="#17211b">勝った実行は最大</text>
+<text x="1208" y="280" font-size="60" font-weight="700" fill="#2f6b12" text-anchor="end">約2/3</text>
+<rect x="384" y="344" width="848" height="126" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="410" y="398" font-size="30" font-weight="700" fill="#17211b">未公開の改良版と比較</text>
+<text x="410" y="442" font-size="26" fill="#5d6962">記憶した答えに頼れない</text>
+<text x="790" y="418" font-size="26" fill="#17211b">勝った実行はどれも</text>
+<text x="1208" y="422" font-size="40" font-weight="700" fill="#c4501a" text-anchor="end">半分以下</text>
+<rect x="48" y="504" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="70" y="548" font-size="26" font-weight="700" fill="#c4501a">弱点</text>
+<text x="70" y="594" font-size="26" fill="#17211b">対象プログラムの分析に</text>
+<text x="70" y="634" font-size="26" fill="#17211b">時間をかけない</text>
+<rect x="451" y="504" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="473" y="548" font-size="26" font-weight="700" fill="#c4501a">進め方のクセ</text>
+<text x="473" y="594" font-size="26" fill="#17211b">シミュレータ（模擬実行）</text>
+<text x="473" y="634" font-size="26" fill="#17211b">への問い合わせ頼み</text>
+<rect x="854" y="504" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="876" y="548" font-size="26" font-weight="700" fill="#2f6b12">勧める役割分担</text>
+<text x="876" y="594" font-size="26" fill="#17211b">コードはAIに、</text>
+<text x="876" y="634" font-size="26" fill="#17211b">設計の方向づけは人間</text>
+</svg>

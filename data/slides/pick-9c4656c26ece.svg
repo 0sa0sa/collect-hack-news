@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">PHPに重大な修正、12月17日公開</text>
+<text x="48" y="156" font-size="30" font-weight="600" fill="#2f6b12">サポート中の全版が対象。公開後すぐ更新できる準備を</text>
+
+<rect x="48" y="192" width="510" height="254" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="240" font-size="28" font-weight="700" fill="#c4501a">10月の修正</text>
+<text x="76" y="304" font-size="34" font-weight="700">Webを処理する</text>
+<text x="76" y="350" font-size="34" font-weight="700">すべてのPHPが危険</text>
+<text x="76" y="412" font-size="26" fill="#5d6962">認証なしで外部からコード実行</text>
+
+<line x1="576" y1="319" x2="636" y2="319" stroke="#5d6962" stroke-width="6"/>
+<path d="M634 301 L662 319 L634 337 Z" fill="#5d6962"/>
+<text x="619" y="280" font-size="26" font-weight="600" text-anchor="middle" fill="#5d6962">条件は</text>
+<text x="619" y="374" font-size="26" font-weight="600" text-anchor="middle" fill="#5d6962">狭い</text>
+
+<rect x="680" y="192" width="552" height="254" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="708" y="240" font-size="28" font-weight="700" fill="#2f6b12">今回のCRITICAL</text>
+<text x="708" y="304" font-size="34" font-weight="700">初期設定以外の構成か、</text>
+<text x="708" y="350" font-size="34" font-weight="700">珍しい使い方に限る</text>
+<text x="708" y="412" font-size="26" fill="#5d6962">CRITICAL＝最も重い深刻度</text>
+
+<rect x="48" y="478" width="440" height="194" rx="12" fill="#2f6b12"/>
+<text x="268" y="522" font-size="28" font-weight="600" text-anchor="middle" fill="#ffffff">日本時間 12月17日（木）</text>
+<text x="268" y="606" font-size="84" font-weight="700" text-anchor="middle" fill="#ffffff">23:00</text>
+<text x="268" y="650" font-size="28" font-weight="600" text-anchor="middle" fill="#ffffff">〜23:30に公開予定</text>
+
+<circle cx="540" cy="511" r="8" fill="#2f6b12"/>
+<text x="566" y="521" font-size="30">詳細と修正版の番号は公開時に発表</text>
+<line x1="532" y1="544" x2="1232" y2="544" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="540" cy="575" r="8" fill="#2f6b12"/>
+<text x="566" y="585" font-size="30">緊急ではなく4週間ごとの定例公開</text>
+<line x1="532" y1="608" x2="1232" y2="608" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="540" cy="639" r="8" fill="#c4501a"/>
+<text x="566" y="649" font-size="30">PHP 8.2は12月31日でサポート終了</text>
+</g>
+</svg>

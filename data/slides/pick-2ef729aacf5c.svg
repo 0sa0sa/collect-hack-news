@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="56" y="104" font-size="52" font-weight="700" fill="#17211b">ブラウザーで動く立体の雲デモ</text>
+<text x="56" y="160" font-size="30" fill="#2f6b12">視点・光・飛行を操作して、立体的な雲をリアルタイムに眺められる。</text>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="3">
+<rect x="56" y="196" width="400" height="88" rx="12"/>
+<rect x="56" y="300" width="400" height="88" rx="12"/>
+<rect x="56" y="404" width="400" height="88" rx="12"/>
+</g>
+<g font-size="34" font-weight="700" fill="#2f6b12">
+<text x="84" y="252">Orbit</text>
+<text x="84" y="356">Sun</text>
+<text x="84" y="460">Fly</text>
+</g>
+<g font-size="30" fill="#17211b">
+<text x="220" y="251">視点を回す</text>
+<text x="220" y="355">光を動かす</text>
+<text x="220" y="459">空を飛ぶ</text>
+</g>
+<path d="M462 240H496V448H462M462 344H532" fill="none" stroke="#5d6962" stroke-width="4"/>
+<path d="M530 332L552 344L530 356Z" fill="#5d6962"/>
+<rect x="560" y="196" width="664" height="296" rx="16" fill="#e3eeda"/>
+<circle cx="806" cy="254" r="30" fill="#2f6b12"/>
+<g fill="#d8ded9">
+<circle cx="640" cy="358" r="42"/>
+<circle cx="706" cy="352" r="54"/>
+<circle cx="784" cy="360" r="42"/>
+</g>
+<g fill="#ffffff">
+<circle cx="640" cy="338" r="40"/>
+<circle cx="696" cy="304" r="56"/>
+<circle cx="756" cy="320" r="46"/>
+<circle cx="796" cy="346" r="34"/>
+<rect x="640" y="320" width="156" height="60" rx="20"/>
+</g>
+<text x="880" y="272" font-size="42" font-weight="700" fill="#17211b">WebGL 2</text>
+<text x="880" y="322" font-size="28" fill="#5d6962">ブラウザーから</text>
+<text x="880" y="362" font-size="28" fill="#5d6962">GPUで3D映像を描く</text>
+<text x="892" y="462" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">雲を平らな絵でなく、厚みのある体積で描く</text>
+<line x1="56" y1="520" x2="1224" y2="520" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="646" font-size="128" font-weight="700" fill="#2f6b12">3</text>
+<text x="160" y="642" font-size="34" font-weight="700" fill="#17211b">つの操作</text>
+<line x1="344" y1="544" x2="344" y2="664" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="390" cy="557" r="8" fill="#2f6b12"/>
+<circle cx="390" cy="607" r="8" fill="#2f6b12"/>
+<circle cx="390" cy="657" r="8" fill="#c4501a"/>
+<g font-size="30">
+<text x="416" y="568" fill="#17211b">描画の段階を切り替えて調べられる</text>
+<text x="416" y="618" fill="#17211b">3D表現や操作画面づくりの参考になる</text>
+<text x="416" y="668" fill="#c4501a">生成手法や性能の説明は本文にない</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "35950ba4ea0a",
+ "url": "https://github.com/squawai/lean4-proof-exercises-ja",
+ "title": "GitHub - squawai/lean4-proof-exercises-ja: 数学に不慣れなエンジニアのための Lean 4 証明演習問題集（高校数学7問、Lean 4 + Mathlib）",
+ "source": "x",
+ "discussion_url": "https://github.com/squawai/lean4-proof-exercises-ja",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:31:41Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Lean 4（書いた証明が正しいかを機械が検査する言語）と Mathlib（その数学ライブラリ）で、高校数学の7問を証明する日本語の演習問題集。ふだんプログラムを書き、高校数学を見れば思い出せる人が対象で、Lean や証明の経験は問わない。題材は、奇数の和が n² になること、相加・相乗平均の不等式、n³−n が6で割り切れることなど。教科書なら1〜3行で済む証明ばかりで、難しさは数学よりも、その一手を Lean でどう書くかにあるという。\n\n問題ファイルでは証明部分が sorry（未証明の箇所を仮に埋めておく印）になっており、これを消して自分の証明を書く。VS Code の Infoview には、カーソル位置で示すべきゴールが表示される。詰まったときは数学、Lean の順に2段のヒントを開き、最後に解答と比べる。解答と違う書き方でも、エラーが出なければ正しい証明とされる。\n\n特徴は、検索の exact? や自動化のタクティク（証明を進める命令）を1行打つだけでは解けないことを、機械で確かめている点だ。この検査と解答の確認は lake build で実行でき、GitHub Actions でも push のたびに走る。ただし P07 の exact? だけは、探索が上限内に終わらないため検査から外している。文法の一からの説明はなく、外部の入門資料を併用する前提である。準備では数 GB のビルド済みファイルの取得が必要になる。",
+ "points": [
+  "高校数学の7問を Lean 4 と Mathlib で証明する、エンジニア向けの日本語演習問題集。",
+  "Lean や証明の経験は不要だが、プログラミングの習慣と高校数学の記憶は前提としている。",
+  "帰納法、nlinarith へのヒント、余りの場合分け、数の型の変換を順に練習できる。",
+  "自動化の1行だけでは解けないことを機械で検査しているが、P07 の exact? は対象外。",
+  "ヒントは数学と Lean の2段構成で、解答には使ったタクティクの説明が付く。"
+ ],
+ "why_you": "「形式検証・型で守る」の土台となる、正しさを機械に検査させる書き方を、見覚えのある数学で手を動かして学べる教材です。出題の質そのものをビルドと CI で検査している点も参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='80' font-size='40' font-weight='bold'>Lean 4 証明演習の進め方</text><rect x='50' y='150' width='320' height='220' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='205' font-size='32' font-weight='bold' fill='#2f6b12'>1. 問題</text><text x='210' y='270' font-size='28'>sorry を消して</text><text x='210' y='320' font-size='28'>証明を書く</text><rect x='440' y='150' width='320' height='220' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='205' font-size='32' font-weight='bold' fill='#5d6962'>2. ヒント</text><text x='600' y='270' font-size='28'>まず数学</text><text x='600' y='320' font-size='28'>次に Lean</text><rect x='830' y='150' width='320' height='220' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='205' font-size='32' font-weight='bold' fill='#2f6b12'>3. 解答</text><text x='990' y='270' font-size='28'>自分の証明と</text><text x='990' y='320' font-size='28'>見比べる</text><g stroke='#17211b' stroke-width='4' fill='none'><path d='M380 260 H422'/><path d='M770 260 H812'/></g><path d='M418 248 L434 260 L418 272 Z'/><path d='M808 248 L824 260 L808 272 Z'/><rect x='50' y='440' width='1100' height='165' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='495' font-size='32' font-weight='bold' fill='#c4501a'>機械による検査（lake build）</text><text x='325' y='560' font-size='28'>解答がすべて通る</text><text x='875' y='560' font-size='28'>1行の手では解けない</text><path d='M600 520 V585' stroke='#5d6962' stroke-width='2'/></g></svg>",
+ "diagram_caption": "問題・ヒント・解答の順に進み、教材の質は機械が検査する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

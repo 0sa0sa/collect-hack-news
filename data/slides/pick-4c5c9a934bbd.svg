@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="98" font-size="52" font-weight="700">CUDAアプリをAMD GPUで動かすAMDA</text>
+<text x="48" y="156" font-size="30" font-weight="600" fill="#2f6b12">再コンパイル不要で一部は高速。ただし個人向けGPUは実機未検証</text>
+
+<text x="178" y="265" font-size="28" font-weight="600" text-anchor="middle" fill="#c4501a">通常はこれを導入</text>
+<rect x="390" y="200" width="490" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="635" y="242" font-size="26" text-anchor="middle">ROCm（AMD公式の基盤）</text>
+<text x="635" y="291" font-size="38" font-weight="700" text-anchor="middle" fill="#c4501a">10〜25GB</text>
+
+<rect x="48" y="335" width="260" height="150" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="178" y="382" font-size="32" font-weight="700" text-anchor="middle">CUDAアプリ</text>
+<text x="178" y="424" font-size="26" text-anchor="middle" fill="#5d6962">NVIDIA GPU向け</text>
+<text x="178" y="460" font-size="26" text-anchor="middle" fill="#5d6962">のプログラム</text>
+
+<rect x="390" y="335" width="490" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="635" y="376" font-size="28" font-weight="700" text-anchor="middle">AMDA（互換ライブラリ）</text>
+<text x="635" y="423" font-size="38" font-weight="700" text-anchor="middle" fill="#2f6b12">本体 約12MiB</text>
+<text x="635" y="465" font-size="26" text-anchor="middle">Linuxカーネル経由で命令</text>
+
+<rect x="972" y="200" width="260" height="285" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="1102" y="335" font-size="36" font-weight="700" text-anchor="middle">AMD GPU</text>
+<text x="1102" y="380" font-size="26" text-anchor="middle" fill="#5d6962">計算を実行</text>
+
+<path d="M890 255H946" stroke="#c4501a" stroke-width="5" fill="none"/>
+<path d="M944 243L962 255L944 267Z" fill="#c4501a"/>
+<path d="M318 410H364" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M362 397L381 410L362 423Z" fill="#2f6b12"/>
+<path d="M890 410H946" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M944 397L963 410L944 423Z" fill="#2f6b12"/>
+
+<rect x="48" y="516" width="550" height="156" rx="12" fill="#e3eeda"/>
+<text x="72" y="596" font-size="62" font-weight="700" fill="#2f6b12">7.1〜9.5倍</text>
+<text x="456" y="592" font-size="26" fill="#5d6962">作者計測</text>
+<text x="72" y="646" font-size="26">小さなデータのGPU間通信（ROCm比）</text>
+
+<circle cx="642" cy="541" r="8" fill="#2f6b12"/>
+<text x="666" y="551" font-size="28">ROCmなしでGPUに直接命令</text>
+<path d="M634 568H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="642" cy="594" r="8" fill="#c4501a"/>
+<text x="666" y="604" font-size="28">ROCmより遅いAIモデルもある</text>
+<path d="M634 621H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="642" cy="647" r="8" fill="#c4501a"/>
+<text x="666" y="657" font-size="28">確認済みはMI300XとMI325Xのみ</text>
+</g>
+</svg>

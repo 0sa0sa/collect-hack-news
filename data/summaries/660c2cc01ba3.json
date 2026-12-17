@@ -1,0 +1,26 @@
+{
+ "id": "660c2cc01ba3",
+ "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+ "title": "Gemini Decision 2",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50911482",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:16Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Googleが、判定モデルの新版「Gemini Decision 2」を公開した。判定モデルとは、文章を1語ずつ書き出す生成モデルと違い、入力と決まった質問を受け取り、選択肢ごとの確率を一度に返すAIのこと。文章・画像・音声・動画・PDFを入力にでき、「はい／いいえ」、多肢選択、ルーブリック（採点基準）による採点の3種類の質問を、1つの入力に対して数百個まとめて投げられる。\n\n同社は、外部指標のArtificial Analysis Decision Indexで79点を取り首位タイになったとしている。API（外部のプログラムから機能を呼び出す窓口）の応答時間は120〜170ミリ秒に縮まり、多段階の推論や、256Kトークン（トークンは文章を区切る処理単位）の長文、画像・動画の判定で伸びが大きいという。料金は前版と同じで、入力100万トークンあたり0.10ドル、出力は無料。共有の入力は、質問の数にかかわらず1リクエストにつき1回だけ課金される。\n\n用途としては、契約書や対話履歴の点検、画面を操作するエージェント（自律的に作業するAI）のクリック前の状態確認、ツールを呼ぶかどうかの判断、検索候補の並べ替えなどが挙げられている。社内ではYouTubeのコンテンツ品質評価やGoogleショッピングの商品選びに使っているとする。なお、性能や導入効果は発表元であるGoogle自身の説明であり、Google AI Studioから使えるほか、企業向けはパブリックプレビュー（正式版前の公開試用）での提供となる。",
+ "points": [
+  "文章を生成せず、質問の選択肢ごとの確率を一度に返す「判定モデル」の新版である。",
+  "Googleは、外部指標で79点の首位タイ、応答時間は120〜170ミリ秒としている。",
+  "料金は入力100万トークンあたり0.10ドルで据え置き、出力は無料。",
+  "1つの入力に数百の質問をまとめて投げても、入力の課金は1回で済む。",
+  "エージェントの画面確認、ツール選択、検索候補の並べ替えなどが主な用途に挙がる。"
+ ],
+ "why_you": "エージェント開発では、ツールを呼ぶか、どのモデルに回すか、出力が基準を満たすかといった小さな判断が何度も発生する。それを生成モデルより速く安い判定モデルに任せる設計を考える材料になる。",
+ "discussion": "判定モデルという分野そのものには好意的な声が多く、選べる行動が決まっている自動化に向くという意見や、安価な検証役として期待する意見がある。自前の課題で試した報告もあり、ラテン語の格の用法分類では前版や競合のJevを大きく上回り、硬貨の画像判定では年と種類の正解率が約93%だったという。\n\n一方、価格と速度では評価が割れる。Jevの2倍以上の値段では厳しいという指摘や、精度はわずかに上だがJevのほうが3.3倍速く60%安かったという報告がある。**提供体制への不満**も目立ち、前版が安定しないうちに新版を出すことへの疑問、Google Cloudでの使いにくさ、アカウント停止への不安が挙がった。ほかに、オープンウェイト（重みが公開された）モデルも有力だとする開発元の書き込みや、大規模な用途なら専用の分類器を作るほうがよいのではという疑問、AIに判断を任せること自体への懐疑も見られた。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='75' font-size='40' font-weight='bold'>判定モデルは確率を一度に返す</text><rect x='50' y='130' width='310' height='150' rx='12' fill='#e3eeda'/><text x='205' y='180' font-size='30' font-weight='bold'>共有の入力</text><text x='205' y='222' font-size='28'>文章・画像・音声</text><text x='205' y='260' font-size='28'>動画・PDF</text><rect x='50' y='310' width='310' height='190' rx='12' fill='#e3eeda'/><text x='205' y='358' font-size='30' font-weight='bold'>決まった質問</text><text x='205' y='400' font-size='28'>はい／いいえ</text><text x='205' y='438' font-size='28'>多肢選択</text><text x='205' y='476' font-size='28'>基準での採点</text><g stroke='#5d6962' stroke-width='5' fill='none'><path d='M370 205 L438 270'/><path d='M370 405 L438 350'/><path d='M770 310 L826 310'/></g><g fill='#5d6962'><path d='M452 283 L428 277 L444 260 Z'/><path d='M452 338 L444 361 L429 342 Z'/><path d='M842 310 L822 298 L822 322 Z'/></g><rect x='460' y='220' width='300' height='180' rx='12' fill='#2f6b12'/><text x='610' y='300' font-size='36' font-weight='bold' fill='#ffffff'>判定モデル</text><text x='610' y='350' font-size='28' fill='#ffffff'>まとめて一度に判定</text><rect x='850' y='130' width='300' height='370' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='1000' y='185' font-size='30' font-weight='bold'>選択肢ごとの確率</text><g text-anchor='start' font-size='28'><text x='880' y='265'>候補A</text><text x='880' y='345'>候補B</text><text x='880' y='425'>候補C</text></g><g fill='#e3eeda'><rect x='980' y='240' width='140' height='30'/><rect x='980' y='320' width='140' height='30'/><rect x='980' y='400' width='140' height='30'/></g><g fill='#2f6b12'><rect x='980' y='240' width='115' height='30'/><rect x='980' y='320' width='35' height='30'/><rect x='980' y='400' width='15' height='30'/></g><line x1='50' y1='540' x2='1150' y2='540' stroke='#5d6962' stroke-width='2'/><text x='330' y='605' font-size='30' font-weight='bold' fill='#c4501a'>比較：生成モデル</text><text x='780' y='605' font-size='30' fill='#5d6962'>文章を1語ずつ書き出す</text></g></svg>",
+ "diagram_caption": "入力と質問をまとめて渡し、確率を一度に得る流れ（棒の長さは例）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

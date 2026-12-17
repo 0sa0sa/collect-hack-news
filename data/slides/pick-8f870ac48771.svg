@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">AI時代こそ、Goで「性質」をテスト</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">まず性質を書いて機械に反例を探させ、証明は必要な部分だけに使う。</text>
+<text x="48" y="207" font-size="26" fill="#5d6962">例：最大値を0から数え始めてしまう、バグのある関数</text>
+<rect x="48" y="226" width="340" height="72" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="218" y="272" font-size="28" text-anchor="middle" fill="#17211b">人が入力例を選ぶ</text>
+<path d="M398 262H420" stroke="#c4501a" stroke-width="4" fill="none"/>
+<path d="M418 252L432 262L418 272Z" fill="#c4501a"/>
+<rect x="442" y="226" width="790" height="72" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="837" y="272" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">負の数だけの入力を試さず、バグを見逃す</text>
+<text x="48" y="346" font-size="28" font-weight="700" fill="#2f6b12">プロパティベーステスト（PBT）なら</text>
+<rect x="48" y="364" width="340" height="146" rx="8" fill="#e3eeda"/>
+<text x="218" y="426" font-size="30" font-weight="700" text-anchor="middle" fill="#17211b">人が性質を書く</text>
+<text x="218" y="472" font-size="26" text-anchor="middle" fill="#5d6962">常に成り立つべきこと</text>
+<path d="M398 437H420" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M418 427L432 437L418 447Z" fill="#2f6b12"/>
+<rect x="442" y="364" width="340" height="146" rx="8" fill="#e3eeda"/>
+<text x="612" y="426" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">機械が入力を自動生成</text>
+<text x="612" y="472" font-size="26" text-anchor="middle" fill="#5d6962">失敗する入力を探す</text>
+<path d="M792 437H814" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M812 427L826 437L812 447Z" fill="#2f6b12"/>
+<rect x="836" y="364" width="396" height="146" rx="8" fill="#2f6b12"/>
+<text x="936" y="426" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">最小の反例</text>
+<text x="936" y="472" font-size="26" text-anchor="middle" fill="#ffffff">要素が1つだけ</text>
+<text x="1132" y="467" font-size="84" font-weight="700" text-anchor="middle" fill="#ffffff">-1</text>
+<path d="M48 536H1232" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="58" cy="574" r="7" fill="#2f6b12"/>
+<text x="80" y="583" font-size="26" fill="#17211b">人は数行の性質が妥当かを判断する</text>
+<circle cx="58" cy="617" r="7" fill="#2f6b12"/>
+<text x="80" y="626" font-size="26" fill="#17211b">証明が保証するのは書いた定理だけ</text>
+<circle cx="58" cy="660" r="7" fill="#2f6b12"/>
+<text x="80" y="669" font-size="26" fill="#17211b">AIが実装もテストも書くと思い込みも共有</text>
+<text x="710" y="583" font-size="26" fill="#5d6962">確かめる順序</text>
+<rect x="710" y="600" width="226" height="68" rx="8" fill="#e3eeda"/>
+<text x="823" y="643" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">まず安くPBT</text>
+<path d="M950 634H982" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M980 624L994 634L980 644Z" fill="#2f6b12"/>
+<rect x="1006" y="600" width="226" height="68" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1119" y="643" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">必要部分は証明</text>
+</svg>

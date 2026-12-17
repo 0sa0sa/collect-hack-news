@@ -1,0 +1,26 @@
+{
+ "id": "919eb5115e35",
+ "url": "https://openintelligence.foundation/protect-open-models/",
+ "title": "We call upon Congress to protect open source and open-weight A.I.",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50913048",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:32:39Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "米国議会に対し、オープンソースAIやオープンウェイトAI（学習済みの中身であるパラメータが公開され、誰でも入手して動かせるAI）を守るよう求める公開書簡と署名の呼びかけです。AI関連の法案や半導体の輸出規制などが重なり、誰がAIを開発・入手・配布できるかが変わりかねないと訴えています。\n\n特に問題視しているのが、超党派で提出されたTRACE Act（H.R. 11301）です。書簡によれば、指定された海外製AIモデルやその派生版をアップロード・ダウンロードする人の個人情報を集め、誰がどのモデルに触れたかを記録するよう、配布サイトに義務付ける内容です。書簡はこれを、外国の学術誌を読む前に身元登録を強いるようなものだと批判します。ソースコードを表現と認めた判決や匿名の表現を重んじた判決などを挙げ、合衆国憲法修正第1条（言論の自由を保障する条項）に照らして争う余地があると主張しています。ただし、モデルの重みが憲法上どう扱われるかについて、裁判所の明確な判断はまだないことも認めています。\n\n悪用やサイバー攻撃、安全保障への対処の必要性は否定していません。そのうえで、規制は実証できるリスクと有害な行為に向けるべきだとし、現行案のTRACE Actの否決や、大企業に有利な規制の防止などを議会に求めています。なお、これは推進する側の主張であり、法案の条文や賛成側の説明は本文に含まれていません。",
+ "points": [
+  "オープンソースAIとオープンウェイトAIの保護を米国議会に求める公開書簡で、署名を募っている。",
+  "最大の争点はTRACE Actで、海外製AIモデルを入手・公開する人の身元の記録を配布サイトに義務付けるという。",
+  "書簡は過去の判例を根拠に言論の自由の問題だと訴えるが、モデルの重みに関する司法判断はまだ定まっていない。",
+  "過度な規制は大企業しか負担できない障壁となり、競争や独立した研究を弱めると警告している。",
+  "悪用対策の必要性は認め、実証できるリスクと有害な行為に絞った、証拠に基づく規制を求めている。"
+ ],
+ "why_you": "手元のPCでAIを動かすには、モデルの重みを自由に入手できることが前提になります。書簡は個人が自分のコンピューターでAIを使えることを利点に挙げており、法案の行方はローカル実行の環境や開発ツールの選択肢に関わる可能性があります。",
+ "discussion": "オープンモデルを支持する声が目立ちます。公開モデルがなくなれば少数の大手に力が集中し、値上げや利用制限を招くという懸念や、個人の防御手段としても必要だという意見がありました。規制で得をするのは大手AI企業だとして、特にAnthropicのロビー活動を批判する声も複数あります。\n\n一方で、強力なモデルが制限なしに出回れば、サイバー攻撃や生物兵器に悪用されかねないという反論もあります。核兵器の知識を引き合いに、知識は規制の対象ではないという書簡の前提自体を疑う人もいました。\n\n実効性には懐疑的な見方があり、署名よりも献金やロビー活動、議員への直接の働きかけが必要だという指摘が出ています。サイトにつながらない、署名を送れない、誰でも偽名で署名できそうだといった運営面の不備や、文面がAI生成に見えるという皮肉も寄せられました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#c4501a\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">公開書簡が訴えていること</text><text x=\"60\" y=\"155\" font-weight=\"bold\" fill=\"#c4501a\">書簡が批判するTRACE Act</text><rect x=\"60\" y=\"180\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"180\" y=\"246\" text-anchor=\"middle\">利用者</text><line x1=\"310\" y1=\"235\" x2=\"400\" y2=\"235\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#a)\"/><rect x=\"410\" y=\"180\" width=\"340\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"580\" y=\"246\" text-anchor=\"middle\" fill=\"#c4501a\">個人情報を記録</text><line x1=\"760\" y1=\"235\" x2=\"850\" y2=\"235\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#a)\"/><rect x=\"860\" y=\"180\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1000\" y=\"246\" text-anchor=\"middle\">海外製モデル</text><text x=\"60\" y=\"365\" font-weight=\"bold\" fill=\"#2f6b12\">書簡が求める形</text><rect x=\"60\" y=\"390\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"180\" y=\"456\" text-anchor=\"middle\">利用者</text><text x=\"580\" y=\"425\" text-anchor=\"middle\" fill=\"#2f6b12\">身元登録なしで入手・公開</text><line x1=\"310\" y1=\"450\" x2=\"850\" y2=\"450\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#b)\"/><rect x=\"860\" y=\"390\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"456\" text-anchor=\"middle\">公開モデル</text><rect x=\"60\" y=\"555\" width=\"1080\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"606\" text-anchor=\"middle\">規制は実証できるリスクに絞る</text></g></svg>",
+ "diagram_caption": "書簡が批判するTRACE Actの仕組みと、求める形の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

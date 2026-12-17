@@ -1,0 +1,26 @@
+{
+ "id": "afa7cee53617",
+ "url": "https://hexagonmath.org/pdf/2612.02490v1",
+ "title": "Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/e4plbx/subexponential_l_1_2_sqrt_12_elliptic",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:33:46Z",
+ "status": "ok",
+ "reading_minutes": 35,
+ "summary": "楕円曲線上の離散対数問題（ECDLP：点 P を何回足し合わせると点 Q になるか、その回数を求める問題）について、任意の有限体上の任意の楕円曲線に対して最悪計算時間 Lq[1/2, √12] = exp((√12+o(1))√(ln q · ln ln q)) で解く決定的な古典アルゴリズムを示した、という 2026 年 12 月 16 日付のプレプリントです。著者は清華大学の Kaiyi Zhang 氏で、一般の ECDLP についてこの L[1/2] という準指数時間の限界を公に記述した古典手法はこれが初めてだとしています。\n\n手法は、離散対数の探索を「重み付き和」の評価に置き換えるものだと説明されています。楕円ネット（点どうしの関係があるときに零になる数列、Stange による）から作った商を使い、[x]P = Q のときだけ非零になる重みを構成し、候補の指数を桁ベクトルとして表して球面（二乗ノルムが一定の格子点の集合）上で和を取ると、解がただ 1 つだけ寄与する和が得られ、桁を順に確定できるとしています。和を効率よく評価する鍵は、楕円ネットとテータ関数、格子上のガウス和の関係だと述べられています。あわせて、別の決定的アルゴリズムが同じ問題を Lq[1/2, c]（c は絶対定数）で解くことを Lean 4 で形式証明したとも書かれています。\n\nただし本文自身が「主に AI が生成した成果であり、人間のレビューを待つ」と明記しており、どちらの時間限界も実用的な交差点（実際に既存手法より速くなる規模）を予測しないとも書かれています。",
+ "points": [
+  "任意の有限体・任意の楕円曲線で ECDLP を Lq[1/2, √12] で解くと主張する決定的古典アルゴリズム",
+  "一般の ECDLP について公に記述された初の L[1/2] 古典手法だと著者は述べている",
+  "楕円ネットから [x]P = Q のときだけ非零になる重みを作り、球面上の和で解を 1 つに絞る",
+  "別アルゴリズムが Lq[1/2, c] で解くことを Lean 4 で形式証明したとも主張している",
+  "本文は「主に AI 生成・人間のレビュー待ち」「実用的な交差点は示さない」と明記している"
+ ],
+ "why_you": "楕円曲線上の離散対数の難しさは、ECDSA や ECDH といった楕円曲線暗号の安全性そのものの根拠です。その一般の問題に準指数時間の上界が主張されたという話なので、セキュリティ・ネットワーク分野の前提に直接かかわります。",
+ "discussion": "渡されたコメントは少数で、内容の当否よりも「この成果をどう受け取るか」に集まっています。あるコメントは公開ページの説明を引用し、研究目的を設定したのは著者だが、アルゴリズム設計・数学的導出・Lean 形式化・執筆の多くを AI（OpenAI Codex）が担い、この版の時点で人間が確認かつ理解した部分は無いこと、√12 という結論は未レビューの数学的議論に依存することを紹介しています。別のコメントは外部の研究者によるブログでの論評を、さらに別のコメントは定数を √12 から 2 に下げるという後続のプレプリントを示しており、検証待ちのまま続報が出ている状況がうかがえます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"60\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">離散対数の探索を「重み付き和」に置き換える</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"50\" y=\"140\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"78\" y=\"202\">候補の指数 i</text><text x=\"78\" y=\"248\">→ 桁ベクトル x</text><path d=\"M394 215 H414\" stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"/><polygon points=\"414,205 430,215 414,225\" fill=\"#2f6b12\"/><rect x=\"430\" y=\"140\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"458\" y=\"202\">球面上で重みの和</text><text x=\"458\" y=\"248\">‖x‖² = J</text><path d=\"M774 215 H794\" stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"/><polygon points=\"794,205 810,215 794,225\" fill=\"#2f6b12\"/><rect x=\"810\" y=\"140\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"838\" y=\"202\">和が非零なら</text><text x=\"838\" y=\"248\">解はただ 1 つ</text><rect x=\"50\" y=\"370\" width=\"540\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"78\" y=\"422\" font-size=\"30\" fill=\"#2f6b12\">重みの作り方</text><text x=\"78\" y=\"472\">楕円ネットの商から作る</text><text x=\"78\" y=\"514\">[x]P = Q のときだけ非零</text><rect x=\"630\" y=\"370\" width=\"520\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"658\" y=\"422\" font-size=\"30\" fill=\"#2f6b12\">和の速い評価</text><text x=\"658\" y=\"472\">テータ関数と</text><text x=\"658\" y=\"514\">格子上のガウス和</text><text x=\"60\" y=\"600\" fill=\"#c4501a\">L[1/2, √12] は漸近的な上界にすぎない</text><text x=\"60\" y=\"642\" fill=\"#c4501a\">実用的な交差点は示されず、人間のレビュー待ち</text></g></svg>",
+ "diagram_caption": "球面上の重み和で解を絞り桁を復元",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

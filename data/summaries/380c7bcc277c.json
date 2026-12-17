@@ -1,0 +1,26 @@
+{
+ "id": "380c7bcc277c",
+ "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+ "title": "Way faster lossless compression with LLMs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50913660",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:46Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "Voyage AIのチームが、小型のLM（言語モデル。次に来る語を確率で予測する）と圧縮エンジンを一体で最適化した、テキスト用の可逆圧縮（元のデータを完全に復元できる圧縮）ツール「ilogs」を公開した。背景には、監査のために残したいAIエージェントのログが急増し、保存費用が膨らむという問題意識がある。同チームの評価では、エージェントのログとWikipediaを合わせたデータで、従来型の最良手法paq8pxより26倍速く、圧縮率は1.4倍だったという。\n\n仕組みの土台は、LMの予測確率を使い、当てやすい語ほど短く記録する算術符号である。高速化のため、Qwen3-0.6B-Baseを28層から13層に削って追加学習し、長い繰り返しは過去の箇所への参照に、時刻やIDは別の方式に回してLMの計算を減らした。1語ずつ復元するため遅くなりがちな展開では、過去の繰り返しから続きを下書きし、GPUでまとめて検証する。計算を整数で行うので、GPUサーバーで圧縮したファイルをノートPCでも正確に戻せる。\n\n限界も明記されている。gzipなどの従来ツールよりはるかに遅く、書き込みは一度で、読み出しが少ないデータに向く。圧縮率には約400MBのモデル本体を含めておらず、1GBあたりの時間は小さな標本などからの推定値である。数値中心のシステムログでは専用手法に負ける。",
+ "points": [
+  "ilogsは小型LMと圧縮エンジンを一体で最適化した、テキスト専用の可逆圧縮ツール",
+  "開発チームの評価では、paq8pxより26倍速く、圧縮率は1.4倍だった",
+  "モデルを28層から13層に削り、繰り返しやIDを別処理に回してLMの計算を減らした",
+  "整数演算により、OSやGPUが違っても同じ圧縮ファイルになり、正確に復元できる",
+  "gzipなどよりはるかに遅く、圧縮率の計算に約400MBのモデル本体は含まれていない"
+ ],
+ "why_you": "AIエージェントを開発・運用すると、監査や安全確認のための実行ログがたまり続けます。その保存費用を抑える手段であると同時に、層の削減や投機的な復号など、小型LLMを速く動かす工夫の実例としても参考になります。",
+ "discussion": "成果を評価する声がある一方、比較の公平さを疑う意見が目立つ。\n\n- **モデルの大きさ**: 最も多い批判の一つが、約400MBのモデルを圧縮率に含めていない点だ。展開側にも同じモデルが必要なので、数GB以上を扱わないと得にならないという指摘がある。多くのデータに使い回せるなら許容できる、との見方もある。\n- **費用と速度**: 高価なGPUを使う手法とCPUだけの手法を時間で比べることに疑問が出ており、同じ費用での比較を求める声がある。「速い」という題名への反発や、zstdの設定が高圧縮の1種類しか示されていないという不満も見られる。\n- **評価の条件**: Wikipediaの文章がモデルの学習データに含まれていた可能性や、他の圧縮手法にも同じ前処理を施した場合の結果を問うコメントがある。\n\nほかに、実用場面はあるのかという質問や、動画への応用を期待する声も寄せられた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\" font-size=\"28\"><text x=\"600\" y=\"68\" font-size=\"40\" font-weight=\"bold\">LMの予測で縮めるilogs</text><text x=\"50\" y=\"138\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"start\">圧縮の流れ</text><rect x=\"50\" y=\"160\" width=\"245\" height=\"190\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"172\" y=\"240\" font-size=\"30\" font-weight=\"bold\">入力</text><text x=\"172\" y=\"292\">ログや文章</text><rect x=\"335\" y=\"160\" width=\"245\" height=\"190\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"457\" y=\"212\" font-size=\"30\" font-weight=\"bold\">前処理</text><text x=\"457\" y=\"264\">繰り返しは参照</text><text x=\"457\" y=\"314\">時刻等は別方式</text><rect x=\"620\" y=\"160\" width=\"245\" height=\"190\" rx=\"12\" fill=\"#2f6b12\"/><g fill=\"#ffffff\"><text x=\"742\" y=\"212\" font-size=\"30\" font-weight=\"bold\">小型LM</text><text x=\"742\" y=\"264\">次の語を予測</text><text x=\"742\" y=\"314\">28層→13層</text></g><rect x=\"905\" y=\"160\" width=\"245\" height=\"190\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1027\" y=\"212\" font-size=\"30\" font-weight=\"bold\">算術符号</text><text x=\"1027\" y=\"264\">当てやすい語は</text><text x=\"1027\" y=\"314\">短く記録</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M298 255H331\" marker-end=\"url(#a)\"/><path d=\"M583 255H616\" marker-end=\"url(#a)\"/><path d=\"M868 255H901\" marker-end=\"url(#a)\"/></g><text x=\"50\" y=\"425\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\" text-anchor=\"start\">展開を速くする工夫</text><g fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"><rect x=\"50\" y=\"450\" width=\"340\" height=\"130\" rx=\"12\"/><rect x=\"430\" y=\"450\" width=\"340\" height=\"130\" rx=\"12\"/><rect x=\"810\" y=\"450\" width=\"340\" height=\"130\" rx=\"12\"/></g><text x=\"220\" y=\"504\">過去の繰り返しを</text><text x=\"220\" y=\"549\">見つける</text><text x=\"600\" y=\"504\">続きを下書き</text><text x=\"600\" y=\"549\">最大8トークン</text><text x=\"980\" y=\"504\">GPUで</text><text x=\"980\" y=\"549\">まとめて検証</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M393 515H426\" marker-end=\"url(#a)\"/><path d=\"M773 515H806\" marker-end=\"url(#a)\"/></g><text x=\"600\" y=\"638\" fill=\"#c4501a\">gzipなどの従来ツールよりは遅い</text></g></svg>",
+ "diagram_caption": "ilogsの圧縮の流れと、展開を速くする工夫",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

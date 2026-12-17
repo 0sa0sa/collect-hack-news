@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5d6962"/></marker>
+</defs>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">Health100は健康情報をどう扱う？</text>
+<text x="48" y="156" font-size="30" font-weight="600" fill="#2f6b12">同意なしの販売・共有はしないとされるが、匿名化データのAI利用に不安の声</text>
+<rect x="48" y="195" width="300" height="300" rx="12" fill="#e3eeda"/>
+<text x="198" y="300" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">個人健康記録</text>
+<text x="198" y="346" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">（PHR）</text>
+<text x="198" y="398" font-size="26" fill="#5d6962" text-anchor="middle">健康・医療情報を</text>
+<text x="198" y="434" font-size="26" fill="#5d6962" text-anchor="middle">まとめて管理</text>
+<g fill="none" stroke="#5d6962" stroke-width="4">
+<path d="M348 345H390V239H434" marker-end="url(#arrow)"/>
+<path d="M348 345H434" marker-end="url(#arrow)"/>
+<path d="M348 345H390V451H434" marker-end="url(#arrow)"/>
+<path d="M650 239H714" marker-end="url(#arrow)"/>
+<path d="M650 345H714" marker-end="url(#arrow)"/>
+<path d="M650 451H714" marker-end="url(#arrow)"/>
+</g>
+<g fill="#ffffff" stroke-width="3">
+<rect x="440" y="195" width="210" height="88" rx="10" stroke="#2f6b12"/>
+<rect x="440" y="301" width="210" height="88" rx="10" stroke="#5d6962"/>
+<rect x="440" y="407" width="210" height="88" rx="10" stroke="#c4501a"/>
+<rect x="720" y="195" width="512" height="88" rx="10" stroke="#2f6b12"/>
+<rect x="720" y="301" width="512" height="88" rx="10" stroke="#5d6962"/>
+<rect x="720" y="407" width="512" height="88" rx="10" stroke="#c4501a"/>
+</g>
+<g font-size="32" font-weight="700" text-anchor="middle">
+<text x="545" y="250" fill="#2f6b12">同意なし</text>
+<text x="545" y="356" fill="#17211b">同意あり</text>
+<text x="545" y="462" fill="#c4501a">匿名化</text>
+</g>
+<g font-size="30" font-weight="700" fill="#17211b">
+<text x="744" y="233">販売・共有・個別広告はしない</text>
+<text x="744" y="339">個人に合わせた広告に使用</text>
+<text x="744" y="445">AIモデルの学習に使用</text>
+</g>
+<g font-size="26" fill="#5d6962">
+<text x="744" y="269">引用された条文の内容</text>
+<text x="744" y="375">流し読みした人の解釈</text>
+<text x="744" y="481">同じ人の解釈。匿名化に限界も</text>
+</g>
+<rect x="48" y="520" width="1184" height="152" rx="12" fill="#e3eeda"/>
+<g fill="#2f6b12">
+<circle cx="84" cy="554" r="7"/>
+<circle cx="84" cy="598" r="7"/>
+<circle cx="84" cy="642" r="7"/>
+</g>
+<g font-size="28" font-weight="600" fill="#17211b">
+<text x="110" y="564">本文は未取得。議論のコメントに基づく要約</text>
+<text x="110" y="608">アプリは必須でないとの声が多数、異論もあり</text>
+<text x="110" y="652">薬局大手CVSの子会社とされ、企業に不信感</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "34cc13246d56",
+ "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004061/",
+ "title": "トレンドマイクロ、パートナー向けサイトのパスワード漏洩 .NET Framework脆弱性「NemesIIS」悪用され",
+ "source": "x",
+ "discussion_url": "https://www.itmedia.co.jp/news/article/2612/16/2000004061/",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:32:26Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "トレンドマイクロは12月15日、製品を扱うパートナー企業向けの登録制サイト「パートナーポータル」から、利用者の情報が漏洩したと発表した。漏れたのは氏名、会社名、メールアドレス、ユーザー名、ログイン用パスワード。原因は、Microsoftの「.NET Framework」（Windows向けアプリの開発・実行基盤）にある脆弱性「NemesIIS」（CVE-2026-142748）を突いた攻撃で、IIS（WindowsのWebサーバソフト）を載せたサーバ1台から情報が流出したという。\n\nNemesIISは、ログインなどの認証を経ていない攻撃者でも、細工したHTTPリクエストを1回送るだけでサーバ上で任意のコードを実行できる恐れがある欠陥だ。深刻度を示すCVSS基本スコアは10点満点中9.8。12月8日に脆弱性の公表とパッチ（修正プログラム）の公開が同時に行われ、その直後から世界規模で攻撃が始まった。同社は、影響を受け得る資産をグループ全体で5万台以上洗い出して防御策を講じ、攻撃の試みも早期に検知して封じ込めたと説明している。\n\n影響を受けたパスワードはすべてリセット済みで、不正ログインは現時点で確認されておらず、製品・サービスへの影響もないとしている。一方、漏洩件数、漏洩や検知の日時、パスワードを暗号化・ハッシュ化（元の値に戻しにくい形への変換）していたかどうかは明らかにしていない。同じパスワードを他のサービスでも使っている人には、変更を呼びかけている。",
+ "points": [
+  "パートナー向けサイトから氏名、会社名、メールアドレス、ユーザー名、パスワードが漏洩した",
+  "原因は.NET Frameworkの脆弱性NemesIISを悪用した攻撃で、IISサーバ1台から流出した",
+  "NemesIISは認証なしのリクエスト1回でコード実行の恐れがあり、CVSSは9.8",
+  "パスワードは全件リセット済みで、現時点で不正ログインは確認されていないという",
+  "漏洩件数や日時、パスワードのハッシュ化の有無は公表されていない"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心がある人にとって、パッチ公開直後から攻撃が始まる脆弱性の怖さを示す実例です。5万台超を点検した企業でも1台から漏れた点は、資産管理や初動対応、パスワードの使い回しを見直す材料になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#c4501a'/></marker></defs><text x='600' y='80' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>NemesIIS悪用による情報漏洩の流れ</text><rect x='50' y='190' width='270' height='190' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='185' y='275' font-size='34' font-weight='bold' fill='#c4501a' text-anchor='middle'>攻撃者</text><text x='185' y='328' font-size='28' fill='#17211b' text-anchor='middle'>認証は不要</text><line x1='330' y1='285' x2='450' y2='285' stroke='#c4501a' stroke-width='5' marker-end='url(#arrow)'/><text x='390' y='150' font-size='28' fill='#5d6962' text-anchor='middle'>細工したリクエスト1回</text><line x1='390' y1='165' x2='390' y2='265' stroke='#5d6962' stroke-width='2' stroke-dasharray='6 6'/><rect x='460' y='190' width='280' height='190' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='600' y='260' font-size='34' font-weight='bold' fill='#2f6b12' text-anchor='middle'>IISサーバ1台</text><text x='600' y='308' font-size='28' fill='#17211b' text-anchor='middle'>.NET Frameworkの</text><text x='600' y='348' font-size='28' fill='#17211b' text-anchor='middle'>脆弱性を悪用</text><line x1='750' y1='285' x2='870' y2='285' stroke='#c4501a' stroke-width='5' marker-end='url(#arrow)'/><text x='810' y='262' font-size='28' fill='#c4501a' text-anchor='middle'>漏洩</text><rect x='880' y='190' width='270' height='190' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='1015' y='248' font-size='28' fill='#17211b' text-anchor='middle'>氏名・会社名</text><text x='1015' y='296' font-size='28' fill='#17211b' text-anchor='middle'>メール・ユーザー名</text><text x='1015' y='344' font-size='28' font-weight='bold' fill='#c4501a' text-anchor='middle'>パスワード</text><rect x='50' y='450' width='530' height='170' rx='12' fill='#e3eeda'/><text x='80' y='500' font-size='30' font-weight='bold' fill='#2f6b12'>会社が説明したこと</text><text x='80' y='548' font-size='28' fill='#17211b'>パスワードは全件リセット</text><text x='80' y='592' font-size='28' fill='#17211b'>不正ログインは未確認</text><rect x='620' y='450' width='530' height='170' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='650' y='500' font-size='30' font-weight='bold' fill='#5d6962'>公表していないこと</text><text x='650' y='548' font-size='28' fill='#17211b'>漏洩の件数と日時</text><text x='650' y='592' font-size='28' fill='#17211b'>ハッシュ化などの有無</text></svg>",
+ "diagram_caption": "脆弱性の悪用から漏洩までと、公表・非公表の内容",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

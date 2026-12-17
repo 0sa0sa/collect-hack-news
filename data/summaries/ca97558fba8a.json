@@ -1,0 +1,25 @@
+{
+ "id": "ca97558fba8a",
+ "url": "https://www.ownyourphone.org/",
+ "title": "Own Your Phone Initiative",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50925154",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-17T00:34:48Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "「Own Your Phone」は、買ったスマートフォンに何を入れるかを持ち主が決められるよう、法的な保護を求める運動のサイトである。柱となる要求は、ブートローダー（電源投入時にOSを読み込むプログラム）を、メーカーの許可も保証の喪失もなしに解除でき、自分の鍵で再びロックできるようにすることだ。対象はすべてのハードウェアとしている。\n\nもう一つの標的は、Play Integrityのような閉じたハードウェア証明（端末やOSが改変されていないかをアプリ側が確かめる仕組み）である。団体は、銀行や公共サービス、本人確認のアプリが出荷時と異なるシステムを締め出していると訴え、代替OSを妨げる証明の禁止を求める。根拠には、更新が切れた端末を別のOSで延命して電子ごみを減らせること、EUの開発者が代替OSで競争できるようになること、修理する権利をソフトウェアにも広げられることを挙げる。\n\n手段として準備しているのが、欧州市民イニシアチブ（市民がEUに立法を求める制度）だ。現在は技術的な要求と請願文を起草している段階で、この先にEUへの登録と審査、100万人分の署名集め、欧州議会での議論が続く予定である。いずれも運動側の主張と計画であり、証明を禁じた場合に銀行などがどう安全を確かめるのかは、本文からは分からない。",
+ "points": [
+  "全ハードウェアで、許可も保証の喪失もなくブートローダーを解除・再ロックできることを求めている。",
+  "代替OSを締め出すPlay Integrityなどの閉じたハードウェア証明の禁止も要求に含む。",
+  "理由として、端末の延命による電子ごみの削減、EU内の競争促進、消費者の所有権を挙げる。",
+  "欧州市民イニシアチブとしての提出を目指すが、現在は請願文の起草段階で署名集めはこれからである。"
+ ],
+ "why_you": "登録された興味トピックとの一致はない。ただ、スマホのOSを自分で選べるか、銀行などのアプリが端末をどう信頼するかという、身近な端末の自由と安全に関わる話題である。",
+ "discussion": "趣旨に賛同する声は多いが、**ハードウェア証明の禁止**をめぐって意見が割れている。賛成側は、ブートローダーを解除できても銀行や交通、公的IDのアプリが動かなければ意味がなく、本当の障壁は証明のほうだと指摘する。スウェーデンの決済アプリが更新後に一部の代替OSで動かなくなったという報告もあった。\n\n反対側は、証明は不正対策に欠かせず、禁止するなら銀行などが端末を信頼する代わりの方法を示すべきだとする。サービス側に受け入れる義務はないという意見や、自分で入れたソフトで壊れた場合までメーカーに保証させるのは行き過ぎだという声も見られた。\n\n実現の道筋にも懐疑的な見方がある。大企業は規制をかわすので、資金を出し合って開かれた環境を作るべきだという意見や、Linux系の端末に期待する意見が出ていた。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#5d6962'/></marker></defs><text x='600' y='62' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>スマホの自由を阻む2つの壁と要求</text><g font-size='28' text-anchor='middle' font-weight='bold'><text x='200' y='122' fill='#5d6962'>いまの壁</text><text x='600' y='122' fill='#c4501a'>困ること</text><text x='1000' y='122' fill='#2f6b12'>求めること</text></g><g stroke-width='3'><rect x='40' y='142' width='320' height='120' rx='12' fill='#ffffff' stroke='#5d6962'/><rect x='440' y='142' width='320' height='120' rx='12' fill='#ffffff' stroke='#c4501a'/><rect x='840' y='142' width='320' height='120' rx='12' fill='#e3eeda' stroke='#2f6b12'/><rect x='40' y='290' width='320' height='120' rx='12' fill='#ffffff' stroke='#5d6962'/><rect x='440' y='290' width='320' height='120' rx='12' fill='#ffffff' stroke='#c4501a'/><rect x='840' y='290' width='320' height='120' rx='12' fill='#e3eeda' stroke='#2f6b12'/></g><g font-size='28' fill='#17211b' text-anchor='middle'><text x='200' y='193'>ブートローダーの</text><text x='200' y='232'>ロック</text><text x='600' y='193'>別のOSを</text><text x='600' y='232'>入れられない</text><text x='1000' y='193'>持ち主による</text><text x='1000' y='232'>解除と再ロック</text><text x='200' y='341'>閉じた</text><text x='200' y='380'>ハードウェア証明</text><text x='600' y='341'>銀行や公共の</text><text x='600' y='380'>アプリから除外</text><text x='1000' y='341'>代替OSを妨げる</text><text x='1000' y='380'>証明の禁止</text></g><g stroke='#5d6962' stroke-width='4' marker-end='url(#a)'><path d='M368 202H430'/><path d='M768 202H830'/><path d='M368 350H430'/><path d='M768 350H830'/></g><text x='40' y='480' font-size='28' font-weight='bold' fill='#17211b'>EUでの立法を目指す道のり</text><g stroke='#2f6b12' stroke-width='3'><rect x='40' y='505' width='235' height='90' rx='12' fill='#2f6b12'/><rect x='335' y='505' width='235' height='90' rx='12' fill='#ffffff'/><rect x='630' y='505' width='235' height='90' rx='12' fill='#ffffff'/><rect x='925' y='505' width='235' height='90' rx='12' fill='#ffffff'/></g><g font-size='28' fill='#17211b' text-anchor='middle'><text x='157' y='560' fill='#ffffff'>起草（現在）</text><text x='452' y='560'>EUへの登録</text><text x='747' y='560'>署名100万人</text><text x='1042' y='560'>議会で議論</text></g><g stroke='#5d6962' stroke-width='4' marker-end='url(#a)'><path d='M281 550H327'/><path d='M576 550H622'/><path d='M871 550H917'/></g></svg>",
+ "diagram_caption": "2つの壁に対する要求と、EU立法までの道のり",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

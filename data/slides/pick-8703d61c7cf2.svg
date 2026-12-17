@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="96" font-size="52" font-weight="700" fill="#17211b">Geminiで作るIRC風チャット</text>
+<text x="48" y="148" font-size="30" font-weight="700" fill="#2f6b12">接続を覚えない簡素な通信でも、工夫でチャットは作れる</text>
+<text x="48" y="192" font-size="26" fill="#5d6962">Gemini＝Webより簡素な、文字中心の通信プロトコル</text>
+<text x="228" y="240" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">困りごと</text>
+<text x="866" y="240" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">筆者の工夫</text>
+<g fill="#ffffff" stroke="#c4501a" stroke-width="3">
+<rect x="50" y="256" width="356" height="66" rx="10"/>
+<rect x="50" y="340" width="356" height="66" rx="10"/>
+<rect x="50" y="424" width="356" height="66" rx="10"/>
+</g>
+<g fill="#e3eeda">
+<rect x="500" y="254" width="732" height="70" rx="10"/>
+<rect x="500" y="338" width="732" height="70" rx="10"/>
+<rect x="500" y="422" width="732" height="70" rx="10"/>
+</g>
+<g stroke="#2f6b12" stroke-width="5">
+<line x1="422" y1="289" x2="468" y2="289"/>
+<line x1="422" y1="373" x2="468" y2="373"/>
+<line x1="422" y1="457" x2="468" y2="457"/>
+</g>
+<g fill="#2f6b12">
+<path d="M466 277 L486 289 L466 301 Z"/>
+<path d="M466 361 L486 373 L466 385 Z"/>
+<path d="M466 445 L486 457 L466 469 Z"/>
+</g>
+<g font-size="28" fill="#17211b" text-anchor="middle">
+<text x="228" y="299">誰の発言か不明</text>
+<text x="228" y="383">再訪で二重投稿</text>
+<text x="228" y="467">在室か分からない</text>
+<text x="866" y="299">証明書（電子的な身分証）で見分ける</text>
+<text x="866" y="383">使い切りの文字列をリンクに入れる</text>
+<text x="866" y="467">ページの再読み込みを生存確認に使う</text>
+</g>
+<rect x="48" y="520" width="360" height="152" rx="10" fill="#2f6b12"/>
+<text x="228" y="602" font-size="76" font-weight="700" fill="#ffffff" text-anchor="middle">5分</text>
+<text x="228" y="648" font-size="26" fill="#ffffff" text-anchor="middle">アクセスなしで離席扱い</text>
+<line x1="500" y1="520" x2="1232" y2="520" stroke="#d8ded9" stroke-width="2"/>
+<g fill="#2f6b12">
+<circle cx="512" cy="556" r="8"/>
+<circle cx="512" cy="606" r="8"/>
+<circle cx="512" cy="656" r="8"/>
+</g>
+<g font-size="30" fill="#17211b">
+<text x="538" y="567">Cookieもパスワードも不要</text>
+<text x="538" y="617">リアルタイム更新はない</text>
+<text x="538" y="667">履歴と名前は再起動で消える</text>
+</g>
+</g>
+</svg>

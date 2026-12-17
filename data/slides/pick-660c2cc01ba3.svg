@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">判定AI「Gemini Decision 2」</text>
+<text x="48" y="154" font-size="30" fill="#17211b">AIの小さな判断を、文章を書かせず確率で速く安く済ませる新モデル</text>
+
+<rect x="48" y="190" width="340" height="112" rx="12" fill="#e3eeda"/>
+<text x="218" y="236" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">入力</text>
+<text x="218" y="278" font-size="26" fill="#17211b" text-anchor="middle">文章・画像・動画など</text>
+
+<rect x="48" y="322" width="340" height="112" rx="12" fill="#e3eeda"/>
+<text x="218" y="368" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">決まった質問</text>
+<text x="218" y="410" font-size="26" fill="#17211b" text-anchor="middle">数百個まとめて可</text>
+
+<line x1="398" y1="246" x2="442" y2="246" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="440,234 460,246 440,258" fill="#2f6b12"/>
+<line x1="398" y1="378" x2="442" y2="378" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="440,366 460,378 440,390" fill="#2f6b12"/>
+
+<rect x="470" y="190" width="300" height="244" rx="12" fill="#2f6b12"/>
+<text x="620" y="284" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle">判定モデル</text>
+<text x="620" y="342" font-size="26" fill="#ffffff" text-anchor="middle">文章は書かず</text>
+<text x="620" y="380" font-size="26" fill="#ffffff" text-anchor="middle">一度に答える</text>
+
+<line x1="780" y1="312" x2="824" y2="312" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="822,300 842,312 822,324" fill="#2f6b12"/>
+
+<rect x="852" y="190" width="380" height="244" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1042" y="240" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">選択肢ごとの確率</text>
+<text x="876" y="301" font-size="26" fill="#17211b">はい</text>
+<rect x="968" y="274" width="236" height="36" rx="6" fill="#e3eeda"/>
+<rect x="968" y="274" width="190" height="36" rx="6" fill="#2f6b12"/>
+<text x="876" y="357" font-size="26" fill="#17211b">いいえ</text>
+<rect x="968" y="330" width="236" height="36" rx="6" fill="#e3eeda"/>
+<rect x="968" y="330" width="46" height="36" rx="6" fill="#5d6962"/>
+<text x="1042" y="412" font-size="26" fill="#5d6962" text-anchor="middle">棒の長さはイメージ</text>
+
+<rect x="48" y="466" width="500" height="206" rx="12" fill="#e3eeda"/>
+<text x="298" y="520" font-size="28" fill="#17211b" text-anchor="middle">応答時間（Google発表）</text>
+<text x="298" y="610" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">120〜170<tspan font-size="30" dx="8">ミリ秒</tspan></text>
+
+<circle cx="600" cy="506" r="9" fill="#2f6b12"/>
+<text x="626" y="516" font-size="30" fill="#17211b">料金は前版と同じで、出力は無料</text>
+<line x1="590" y1="537" x2="1232" y2="537" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="600" cy="570" r="9" fill="#2f6b12"/>
+<text x="626" y="580" font-size="30" fill="#17211b">用途はツール選択や画面確認など</text>
+<line x1="590" y1="601" x2="1232" y2="601" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="600" cy="634" r="9" fill="#c4501a"/>
+<text x="626" y="644" font-size="30" fill="#c4501a">競合より高く遅いとの報告もある</text>
+</svg>

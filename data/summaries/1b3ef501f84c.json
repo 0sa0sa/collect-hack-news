@@ -1,0 +1,26 @@
+{
+ "id": "1b3ef501f84c",
+ "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+ "title": "Programmable Flow Protection: Filtering custom UDP traffic with verified C",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50900996",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:29:43Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "Cloudflareが、独自のUDP通信（届いたかの確認を省く軽い通信方式）をDDoS攻撃（大量の通信でサービスを止める攻撃）から守る機能「Programmable Flow Protection」を、Magic Transitの顧客向けに正式提供した。ゲームや音声配信などの独自プロトコルでは、汎用の防御は何が正規の通信かを判断しにくい。そこで、プロトコルを知る顧客自身がC言語で判定処理を書き、パケットごとに通すか捨てるかをCloudflareの拠点で決める。\n\n他人の書いたコードを共有の設備で動かすため、事前の検証が要になる。コードはeBPF（制限付きの環境で動く小さな命令列）に変換され、検証器pfp-verifierにかけられる。検証器は抽象解釈（値を範囲などで近似し、実行せずに全経路を調べる手法）を使い、メモリアクセスが許可範囲に収まること、ループが必ず終わること、どの経路も既知の判定を返すことを、あらゆる入力について証明できた場合だけ受け入れる。検証器は公開されており、手元でも同じ検査ができる。実行はカーネル（OSの中核）ではなくユーザー空間に限られる。\n\nただし、検証が保証するのは安全性で、正規の利用者を正しく通すかは別の問題だ。そのため、記録した通信で判定を試す機能や、実際には捨てずに結果だけを見る監視モードが用意されている。同社は、12月1日までの1週間で実行の96%が32マイクロ秒未満、99%が64マイクロ秒以内に終わったとしている。",
+ "points": [
+  "顧客がCで書いた判定処理をCloudflareの拠点で動かし、独自UDP通信を選別できる。",
+  "検証器は、メモリ参照の範囲、ループの停止、判定の返却を全入力について証明する。",
+  "検証器とヘッダー、例題はオープンソースで、アップロード前に手元で同じ検査ができる。",
+  "判定の正しさは検証の対象外で、通信記録での試験と監視モードによって確かめる。",
+  "QUICやWireGuardなどは、長さや固定ビットの確認だけでも不正な通信を多く弾ける。"
+ ],
+ "why_you": "「形式検証・型で守る」の実用例で、テストではなく全経路の証明に通ったコードだけを本番の共有設備で動かしている。証明できる安全性と、別に試験が要る判定の正しさとの境界も分かる。",
+ "discussion": "渡されたコメントは3件と少なく、はっきりした賛否の対立はない。論点は、フィルターの自由度と検証の手間をどう釣り合わせるかと、技術の転用に分かれている。\n\n- **より簡単な方法**: あるコメントは、同じ課題に対し、バイト列を調べる小さな専用言語を自分たちで開発したと紹介する。eBPFほど柔軟ではないが、文字列を設定するだけで済み、検証器を通す手間もないという。\n- **より強い証明**: 別のコメントは、Lean（数学的な証明を機械で確かめる言語）のような仕組みをカーネルに入れて検証を補う案を出す。実行時間の上限などの証明を添えれば、複雑なフィルターも許せるのではないかという発想だ。\n- **検閲との関係**: 攻撃を検知して遮断する技術は、国家の検閲にも使われうるとの指摘がある。同じコメントは逆に、ランダムな中身のUDP通信が検閲の回避に役立つ可能性にも触れ、記事自体は高く評価している。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='80' font-size='40' font-weight='bold'>証明できたコードだけを動かす</text><rect x='50' y='150' width='270' height='290' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='185' y='205' font-size='30' font-weight='bold'>顧客のCコード</text><text x='185' y='290' font-size='28'>正しい通信の</text><text x='185' y='335' font-size='28'>形を書き表す</text><rect x='400' y='150' width='400' height='290' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='600' y='205' font-size='30' font-weight='bold' fill='#2f6b12'>検証器が全経路を確認</text><text x='600' y='275' font-size='28'>メモリ参照が範囲内</text><text x='600' y='335' font-size='28'>ループが必ず終わる</text><text x='600' y='395' font-size='28'>判定を必ず返す</text><rect x='880' y='150' width='270' height='290' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='1015' y='205' font-size='30' font-weight='bold'>拠点で実行</text><text x='1015' y='290' font-size='28' fill='#2f6b12'>正規なら通過</text><text x='1015' y='350' font-size='28' fill='#c4501a'>不正なら破棄</text><path d='M326 300 H380' stroke='#17211b' stroke-width='4' fill='none'/><path d='M394 300 L376 290 V310 Z'/><path d='M806 300 H860' stroke='#2f6b12' stroke-width='4' fill='none'/><path d='M874 300 L856 290 V310 Z' fill='#2f6b12'/><text x='840' y='275' font-size='28' fill='#2f6b12'>合格</text><path d='M600 446 V494' stroke='#c4501a' stroke-width='4' fill='none'/><path d='M600 508 L590 490 H610 Z' fill='#c4501a'/><rect x='420' y='512' width='360' height='66' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='555' font-size='28' fill='#c4501a'>証明できなければ拒否</text><text x='600' y='635' font-size='28' fill='#5d6962'>判定の正しさは別にテストする</text></g></svg>",
+ "diagram_caption": "検証器が3つの性質を証明できたコードだけが拠点で動く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

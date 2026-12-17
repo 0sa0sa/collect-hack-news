@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="56" y="104" font-size="52" font-weight="700">銀行口座をAIから使う仕組み</text>
+<text x="56" y="160" font-size="30" fill="#2f6b12" font-weight="700">AIは支払いの依頼まで。実行には毎回、本人の承認が必要</text>
+<line x1="56" y1="190" x2="1224" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<rect x="56" y="222" width="312" height="196" rx="14" fill="#e3eeda"/>
+<text x="212" y="276" font-size="34" font-weight="700" text-anchor="middle">AI</text>
+<text x="212" y="330" font-size="26" text-anchor="middle">残高や取引を照会</text>
+<text x="212" y="374" font-size="26" text-anchor="middle">支払いの依頼を作る</text>
+<line x1="380" y1="320" x2="460" y2="320" stroke="#5d6962" stroke-width="5"/>
+<path d="M456 308 L476 320 L456 332 Z" fill="#5d6962"/>
+<rect x="486" y="222" width="308" height="196" rx="14" fill="#2f6b12"/>
+<text x="640" y="276" font-size="34" font-weight="700" text-anchor="middle" fill="#ffffff">本人がアプリで</text>
+<text x="640" y="330" font-size="34" font-weight="700" text-anchor="middle" fill="#ffffff">1件ごとに承認</text>
+<text x="640" y="380" font-size="26" text-anchor="middle" fill="#ffffff">上限額内でも必須</text>
+<line x1="806" y1="320" x2="886" y2="320" stroke="#5d6962" stroke-width="5"/>
+<path d="M882 308 L902 320 L882 332 Z" fill="#5d6962"/>
+<rect x="912" y="222" width="312" height="196" rx="14" fill="#e3eeda"/>
+<text x="1068" y="276" font-size="34" font-weight="700" text-anchor="middle">支払い実行</text>
+<text x="1068" y="330" font-size="26" text-anchor="middle">Pix（即時送金）で</text>
+<text x="1068" y="374" font-size="26" text-anchor="middle">オンライン店舗のみ</text>
+<text x="640" y="464" font-size="26" text-anchor="middle" fill="#5d6962">接続はMCP（AIと外部サービスをつなぐ共通規格）</text>
+<line x1="56" y1="494" x2="1224" y2="494" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="70" cy="536" r="8" fill="#2f6b12"/>
+<text x="96" y="546" font-size="28">個人への送金・カード払い・借入は不可</text>
+<circle cx="70" cy="594" r="8" fill="#c4501a"/>
+<text x="96" y="604" font-size="28">口座情報は接続先のAIにも共有される</text>
+<circle cx="70" cy="652" r="8" fill="#2f6b12"/>
+<text x="96" y="662" font-size="28">ブラジルの個人顧客向けに近日提供</text>
+<rect x="784" y="518" width="440" height="150" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1004" y="594" font-size="64" font-weight="700" text-anchor="middle" fill="#2f6b12">1件ごと</text>
+<text x="1004" y="644" font-size="26" text-anchor="middle">人の承認は省略できない</text>
+</g>
+</svg>

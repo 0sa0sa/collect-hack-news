@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">トレンドマイクロでパスワード漏洩</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12" font-weight="700">欠陥「NemesIIS」を突かれ、パートナー向けサイトから情報が流出</text>
+
+<rect x="64" y="206" width="320" height="220" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="224" y="262" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">攻撃者</text>
+<text x="224" y="326" font-size="28" fill="#17211b" text-anchor="middle">ログイン不要</text>
+<text x="224" y="376" font-size="28" fill="#17211b" text-anchor="middle">細工した通信1回</text>
+
+<line x1="396" y1="316" x2="446" y2="316" stroke="#c4501a" stroke-width="8"/>
+<polygon points="444,298 470,316 444,334" fill="#c4501a"/>
+
+<rect x="480" y="206" width="320" height="220" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="262" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">Webサーバ1台</text>
+<text x="640" y="326" font-size="28" fill="#17211b" text-anchor="middle">.NETの欠陥を悪用</text>
+<text x="640" y="376" font-size="26" fill="#17211b" text-anchor="middle">任意コード実行の恐れ</text>
+
+<line x1="812" y1="316" x2="862" y2="316" stroke="#c4501a" stroke-width="8"/>
+<polygon points="860,298 886,316 860,334" fill="#c4501a"/>
+
+<rect x="896" y="206" width="320" height="220" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1056" y="262" font-size="34" font-weight="700" fill="#c4501a" text-anchor="middle">漏れた情報</text>
+<text x="1056" y="314" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">パスワード</text>
+<text x="1056" y="358" font-size="26" fill="#17211b" text-anchor="middle">ユーザー名・メール</text>
+<text x="1056" y="400" font-size="26" fill="#17211b" text-anchor="middle">氏名・会社名</text>
+
+<rect x="64" y="462" width="320" height="202" rx="12" fill="#e3eeda"/>
+<text x="224" y="574" font-size="108" font-weight="700" fill="#c4501a" text-anchor="middle">9.8</text>
+<text x="224" y="632" font-size="26" fill="#17211b" text-anchor="middle">深刻度（10点満点）</text>
+
+<circle cx="440" cy="496" r="9" fill="#2f6b12"/>
+<text x="468" y="507" font-size="30" fill="#17211b">パッチ公開の直後から世界規模で攻撃開始</text>
+<line x1="430" y1="530" x2="1216" y2="530" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="440" cy="564" r="9" fill="#2f6b12"/>
+<text x="468" y="575" font-size="30" fill="#17211b">5万台超を点検した企業でも1台から漏洩</text>
+<line x1="430" y1="598" x2="1216" y2="598" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="440" cy="632" r="9" fill="#2f6b12"/>
+<text x="468" y="643" font-size="30" fill="#17211b">全件リセット済み、漏洩件数と日時は非公表</text>
+</svg>

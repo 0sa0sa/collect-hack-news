@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b12"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4501a"/></marker>
+</defs>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">AIのコード検証は、まずDafny</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="700">業務ロジックの検証なら、Leanより自動証明のDafnyが向くと筆者は主張</text>
+<g text-anchor="middle" font-size="26" fill="#17211b">
+<rect x="48" y="204" width="210" height="190" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="153" y="256" font-size="30" font-weight="700">AIが書く</text>
+<text x="153" y="312">コードと契約</text>
+<text x="153" y="352" fill="#5d6962">＝満たす条件</text>
+<rect x="299" y="204" width="210" height="190" rx="12" fill="#2f6b12"/>
+<text x="404" y="256" font-size="30" font-weight="700" fill="#ffffff">Z3が検証</text>
+<text x="404" y="312" fill="#ffffff">論理式ソルバー</text>
+<text x="404" y="352" fill="#ffffff">が自動で証明</text>
+<rect x="550" y="204" width="210" height="190" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="655" y="256" font-size="30" font-weight="700">検証ずみ</text>
+<text x="655" y="312">JavaやGo</text>
+<text x="655" y="352">などに変換</text>
+<text x="278" y="488" fill="#c4501a" font-weight="700">失敗した行を示し、AIが直す</text>
+</g>
+<path d="M262 299H295" fill="none" stroke="#2f6b12" stroke-width="5" marker-end="url(#ag)"/>
+<path d="M513 299H546" fill="none" stroke="#2f6b12" stroke-width="5" marker-end="url(#ag)"/>
+<path d="M404 398V444H153V400" fill="none" stroke="#c4501a" stroke-width="5" marker-end="url(#ao)"/>
+<rect x="800" y="204" width="432" height="296" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1016" y="246" font-size="26" fill="#17211b" text-anchor="middle">AIモデルの検証成功率</text>
+<text x="1016" y="346" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">約82%</text>
+<g font-size="26" fill="#17211b">
+<text x="828" y="396">Dafny</text>
+<rect x="920" y="374" width="246" height="26" fill="#2f6b12"/>
+<text x="828" y="438">Lean</text>
+<rect x="920" y="416" width="81" height="26" fill="#c4501a"/>
+<text x="1014" y="438" fill="#c4501a" font-weight="700">27%</text>
+</g>
+<text x="1016" y="482" font-size="26" fill="#5d6962" text-anchor="middle">筆者が引くベンチマーク</text>
+<path d="M48 526H1232" stroke="#d8ded9" stroke-width="2"/>
+<g fill="#2f6b12">
+<circle cx="60" cy="562" r="8"/>
+<circle cx="60" cy="610" r="8"/>
+</g>
+<circle cx="60" cy="658" r="8" fill="#c4501a"/>
+<g font-size="28" fill="#17211b">
+<text x="84" y="572">境界ずれや桁あふれも行単位で分かる</text>
+<text x="84" y="620">数学や長期に保つ大きな証明はLean向き</text>
+<text x="84" y="668">仕様の弱体化は検出できず、人の確認が必要</text>
+</g>
+</svg>

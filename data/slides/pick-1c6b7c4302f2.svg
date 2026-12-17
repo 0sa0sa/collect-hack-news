@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="100" font-size="52" font-weight="bold" fill="#17211b">「ビール予想」を証明と主張する論文</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12">OpenAI名義の査読前論文が、絞り込みと総当たりで反例なしと主張</text>
+<rect x="48" y="190" width="360" height="280" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="228" y="234" font-size="26" font-weight="bold" fill="#5d6962" text-anchor="middle">ビール予想とは</text>
+<text x="228" y="298" font-size="44" font-weight="bold" fill="#17211b" text-anchor="middle">x<tspan font-size="28" dy="-18">i</tspan><tspan dy="18"> + y</tspan><tspan font-size="28" dy="-18">j</tspan><tspan dy="18"> = z</tspan><tspan font-size="28" dy="-18">k</tspan></text>
+<text x="228" y="346" font-size="26" fill="#17211b" text-anchor="middle">指数が全部3以上なら</text>
+<text x="228" y="382" font-size="26" fill="#17211b" text-anchor="middle">x・y・zは同じ素数で</text>
+<text x="228" y="418" font-size="26" fill="#17211b" text-anchor="middle">割り切れる</text>
+<text x="228" y="456" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">反例があると仮定する</text>
+<g fill="none" stroke="#5d6962" stroke-width="4">
+<path d="M408 330H434V255H454"/>
+<path d="M434 330V405H454"/>
+<path d="M928 255H954V330H974"/>
+<path d="M928 405H954V330"/>
+</g>
+<g fill="#5d6962">
+<path d="M452 246L468 255L452 264Z"/>
+<path d="M452 396L468 405L452 414Z"/>
+<path d="M972 321L988 330L972 339Z"/>
+</g>
+<rect x="468" y="190" width="460" height="130" rx="12" fill="#e3eeda"/>
+<text x="698" y="243" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">指数3が1つ以下</text>
+<text x="698" y="289" font-size="26" fill="#17211b" text-anchor="middle">値を2の57乗未満に絞り総当たり</text>
+<rect x="468" y="340" width="460" height="130" rx="12" fill="#e3eeda"/>
+<text x="698" y="393" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">指数3が2つ以上</text>
+<text x="698" y="439" font-size="26" fill="#17211b" text-anchor="middle">式を分解し余りの比較などで排除</text>
+<rect x="988" y="190" width="244" height="280" rx="12" fill="#2f6b12"/>
+<text x="1110" y="310" font-size="46" font-weight="bold" fill="#ffffff" text-anchor="middle">反例なし</text>
+<text x="1110" y="364" font-size="26" fill="#ffffff" text-anchor="middle">予想は正しい</text>
+<text x="1110" y="404" font-size="26" fill="#ffffff" text-anchor="middle">（論文の主張）</text>
+<line x1="48" y1="496" x2="1232" y2="496" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="588" font-size="56" font-weight="bold" fill="#2f6b12">約2億7千万組</text>
+<text x="48" y="638" font-size="26" fill="#5d6962">計算機で調べた組の数</text>
+<line x1="468" y1="520" x2="468" y2="664" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="506" cy="538" r="7" fill="#2f6b12"/>
+<text x="530" y="548" font-size="28" fill="#17211b">フェルマーの最終定理の新証明にもなると主張</text>
+<circle cx="506" cy="590" r="7" fill="#2f6b12"/>
+<text x="530" y="600" font-size="28" fill="#17211b">指数4と5は既存の計算機研究に頼る</text>
+<circle cx="506" cy="642" r="7" fill="#c4501a"/>
+<text x="530" y="652" font-size="28" font-weight="bold" fill="#c4501a">第三者による検証の状況は不明</text>
+</svg>

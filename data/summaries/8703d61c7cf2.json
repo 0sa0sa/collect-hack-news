@@ -1,0 +1,26 @@
+{
+ "id": "8703d61c7cf2",
+ "url": "https://wgx.gemlogger.com/spent-weekend-cloning-irc-to-gemini-protocol",
+ "title": "I Spent the Weekend Cloning IRC to the Gemini Protocol",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/o0mw1w/i_spent_weekend_cloning_irc_gemini",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:29:12Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Gemini（Webより簡素な、テキスト中心の通信プロトコル）の上に、IRC（昔ながらの文字チャット）風のチャットルームを週末で作った記録です。Geminiではリクエストが毎回独立して処理され、サーバーは過去の接続を覚えません。JavaScriptもないため、チャットには不向きに見えます。\n\n筆者はまず、TLSクライアント証明書（接続する側が示す電子的な身分証）で利用者を見分けました。パスワードもCookieも要りません。発言には標準の入力機能を使います。サーバーが応答コード10を返すとクライアントが入力欄を出し、本文をURLに付けて同じ場所へ再度アクセスします。このままでは同じURLを開き直すと二重投稿になるため、発言用リンクに証明書と結び付いた使い切りのトークン（ランダムな文字列）を入れ、受理後は部屋のページへ転送します。\n\n在室の判定には、ページの再読み込みを生存確認として使います。5分間アクセスがなければ離席とみなすので、読んでいるだけの人が不在扱いになることもあります。リアルタイム更新はなく、一部クライアントの自動再読み込みで補います。履歴や名前はメモリ上にあるため、アプリを再起動すると消えます。筆者は、制約が発想を変え、思いがけない結果を生むと述べています。",
+ "points": [
+  "過去の接続を覚えないGemini上で、IRC風のチャットルームを週末に自作した。",
+  "利用者の識別にはTLSクライアント証明書を使い、Cookieもパスワードも不要にした。",
+  "発言用リンクに使い切りのトークンを入れ、URLの再訪による二重投稿を防いだ。",
+  "再読み込みを生存確認とみなし、5分間アクセスがなければ離席と判定する。",
+  "履歴と名前はメモリ上だけにあり、アプリを再起動するとすべて消える。"
+ ],
+ "why_you": "本文にAIやLLMの話は出てこず、「AIエージェント・LLM開発」との直接のつながりはありません。ただ、状態を持たない通信の上で身元・履歴・二重実行の防止をどう補うかという設計は、エージェントとツールの連携を考えるときの参考になると思われます。",
+ "discussion": "渡されたコメントは1件だけで、賛否が分かれるような議論にはなっていません。\n\nそのコメントは記事を好意的に受け止めたうえで、数年前に似たチャットサーバーを作り、**Geminiの中だけでリアルタイム更新も実現した**と紹介しています。Geminiが送信の終わりをTLSのclose_notify（接続を閉じる合図）で示す点を利用したもので、HTTPのロングポーリング（サーバーが応答を保留し、更新が出たら返す手法）を逆にしたような動きだと説明しています。\n\n記事の筆者も、接続を開いたまま書き込み続ける方法を今後の実験候補に挙げ、クライアントが対応しているかは分からないとしていました。コメントは、その方向に先例があることを示す補足といえます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">Geminiで発言が届くまで</text><rect x=\"50\" y=\"115\" width=\"280\" height=\"445\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"190\" y=\"175\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">クライアント</text><text x=\"190\" y=\"320\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">身元の証明</text><text x=\"190\" y=\"365\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">TLS証明書</text><rect x=\"870\" y=\"115\" width=\"280\" height=\"445\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"175\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">サーバー</text><text x=\"1010\" y=\"290\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">メモリ上に保持</text><text x=\"1010\" y=\"340\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">会話の履歴</text><text x=\"1010\" y=\"385\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ニックネーム</text><text x=\"1010\" y=\"430\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">最後に見た時刻</text><g font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"150\">発言用リンクを開く</text><text x=\"600\" y=\"240\">10：入力欄を出す</text><text x=\"600\" y=\"330\">同じURL＋発言の本文</text><text x=\"600\" y=\"420\">30：部屋へ転送</text><text x=\"600\" y=\"510\">再読み込み＝生存確認</text></g><g stroke-width=\"4\" fill=\"none\"><path d=\"M345 172 H855\" stroke=\"#2f6b12\" marker-end=\"url(#a)\"/><path d=\"M855 262 H345\" stroke=\"#5d6962\" marker-end=\"url(#b)\"/><path d=\"M345 352 H855\" stroke=\"#2f6b12\" marker-end=\"url(#a)\"/><path d=\"M855 442 H345\" stroke=\"#5d6962\" marker-end=\"url(#b)\"/><path d=\"M345 532 H855\" stroke=\"#2f6b12\" marker-end=\"url(#a)\"/></g><text x=\"600\" y=\"625\" font-size=\"30\" font-weight=\"bold\" fill=\"#c4501a\" text-anchor=\"middle\">使い切りトークンで二重投稿を防ぐ</text></svg>",
+ "diagram_caption": "状態を持たないGeminiで発言を送り、在室を確かめる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

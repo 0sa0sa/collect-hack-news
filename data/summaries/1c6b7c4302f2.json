@@ -1,0 +1,26 @@
+{
+ "id": "1c6b7c4302f2",
+ "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+ "title": "Beal's Conjecture Solved [pdf]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50902382",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:29:15Z",
+ "status": "ok",
+ "reading_minutes": 36,
+ "summary": "OpenAI名義のプレプリント（査読前に公開される論文、2026年12月14日付）で、数論の未解決問題「ビール予想」を証明したと主張している。ビール予想は、正の整数で x^i + y^j = z^k が成り立ち、指数がすべて3以上なら、x・y・z は共通の素因数（割り切る素数）を持つ、というもの。指数がすべて等しい場合はフェルマーの最終定理（3乗以上では x^n + y^n = z^n を満たす正の整数はない）に当たり、論文はその新しい証明にもなるとしている。\n\n証明は、共通の素因数を持たない反例があると仮定し、二つの場合に分けて否定する。指数3が1つ以下なら、値は2の57乗未満に収まると示し、残る範囲を計算機で総当たりして反例がないことを確かめる。指数3が2つ以上なら、立方の和を3つの因子に分け、残る指数を38以下に絞ったうえで、降下法（より小さい解を作り続けて矛盾を導く方法）や合同式（割り算の余りの比較）で排除する。指数4と5は、計算機を使った既存の研究結果に頼っている。\n\n土台は、解の大きさを、ちょうど3回だけ割り切る素数の積で抑える評価式である。同じ手法で、関連する別の方程式の解も決定したという。渡された本文は途中までで、第三者による検証の状況やAIが証明にどう関わったかは分からない。",
+ "points": [
+  "OpenAI名義の論文が、指数3以上の x^i + y^j = z^k に関するビール予想を証明したと主張している。",
+  "指数がすべて等しい場合として、フェルマーの最終定理の新しい証明も得られるとしている。",
+  "指数3が1つ以下の場合は値を2の57乗未満に絞り、約2億7千万組を計算機で調べて反例なしとした。",
+  "指数3が2つ以上の場合は、立方の和を3因子に分解し、降下法や合同式、既存の研究結果で排除した。",
+  "1が並ぶ数が累乗になる場合を問う方程式と、有理数での符号付きカタラン方程式も解いたとしている。"
+ ],
+ "why_you": "LLMを開発するOpenAIの名義で出た数学の論文で、コメント欄でもAIによる成果として受け止められています。理論で範囲を絞り、残りを計算で確かめる構成は、AIに難しい推論を任せるときの検証方法を考える材料になります。",
+ "discussion": "驚きと、慣れや疲れが入り交じっている。評価する側は、フェルマーの最終定理を特別な場合として含む、より一般的な予想が、従来より短い証明で示されたようだと注目する。範囲を絞ってから総当たりで確かめる構成を面白がる声も複数あり、整数の見落とされていた構造が明らかになりつつあるのではと期待するコメントもある。\n\n一方で、同様の証明が続いたため新鮮味がないという反応や、自分が役に立たなくなっていくようだという不安、未解決問題を人間に残してほしいという意見も出ている。科学に具体的な影響があるのかという問いや、専門外の人の関心は表面的な娯楽にすぎないという批判もある。証明を検査する仕組みの穴をAIが突いていたら、という冗談めいた懸念も見られた。予想の意味の説明を求める声もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='58' font-size='40' font-weight='bold'>ビール予想の証明の流れ</text><rect x='380' y='88' width='440' height='66' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='131' font-size='28'>反例があると仮定する</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M600 154 V178 H310 V196'/><path d='M600 178 H890 V196'/><path d='M310 272 V298'/><path d='M890 272 V298'/><path d='M310 374 V400'/><path d='M890 374 V400'/><path d='M310 476 V516 H600 V542'/><path d='M890 476 V516 H600'/></g><g fill='#5d6962'><path d='M300 194 H320 L310 208 Z'/><path d='M880 194 H900 L890 208 Z'/><path d='M300 296 H320 L310 310 Z'/><path d='M880 296 H900 L890 310 Z'/><path d='M300 398 H320 L310 412 Z'/><path d='M880 398 H900 L890 412 Z'/><path d='M590 540 H610 L600 554 Z'/></g><g fill='#e3eeda' stroke='#2f6b12' stroke-width='2'><rect x='70' y='208' width='480' height='64' rx='10'/><rect x='650' y='208' width='480' height='64' rx='10'/></g><g fill='#ffffff' stroke='#5d6962' stroke-width='2'><rect x='70' y='310' width='480' height='64' rx='10'/><rect x='650' y='310' width='480' height='64' rx='10'/><rect x='70' y='412' width='480' height='64' rx='10'/><rect x='650' y='412' width='480' height='64' rx='10'/></g><g font-size='28'><text x='310' y='250' font-weight='bold'>指数3が1つ以下</text><text x='890' y='250' font-weight='bold'>指数3が2つ以上</text><text x='310' y='352'>値は2の57乗未満</text><text x='890' y='352'>立方の和を3因子に分解</text><text x='310' y='454'>総当たりで反例なし</text><text x='890' y='454'>降下法や合同式で排除</text></g><rect x='300' y='554' width='600' height='74' rx='10' fill='#2f6b12'/><text x='600' y='602' font-size='30' font-weight='bold' fill='#ffffff'>どちらも矛盾し、反例はない</text></g></svg>",
+ "diagram_caption": "反例を仮定し、二つの場合に分けて否定する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

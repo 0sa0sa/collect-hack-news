@@ -1,0 +1,26 @@
+{
+ "id": "f2e7ad46763c",
+ "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+ "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50916885",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:50Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "中国DeepSeekの新モデル「DeepSeek V4.1 Flash 1214」が、AIモデルの評価を手がけるArtificial Analysisのコーディングエージェント指標（AIに開発作業を自律的に進めさせて測る総合スコア）で49点を取った、という同社の発表です。同じ規模の10月版は37点だったので12点の上昇で、オープンウェイト（モデルの中身が公開され、自分でも動かせる形）ではKimi K3.1 Proと並ぶ首位になりました。\n\n伸びの主因はTerminal-Bench 4.1（ターミナル操作の課題を解かせるテスト）で、28%から54%へ上がりました。1タスクあたりの費用は0.43ドルと、Kimi K3.1 Proの2.94ドルのおよそ7分の1です。使うトークン（AIが読み書きする文字の単位）は1タスク平均1,570万と多いものの、入力の97%がキャッシュ（一度読んだ内容の再利用）から読まれています。パラメータは総数5,520億で、そのうち動作時に使うのは160億です。\n\n数値の読み方には注意が要ります。今回の結果は、思考量を最大にし、DeepSeek製のハーネス（モデルにツール操作や履歴管理をさせる実行環境）で測ったものです。このハーネスは長い会話を圧縮するため、100万トークンの上限に達した試行はありませんでした。またDeepSeek自身はClaude Codeを使った値として61.1%を公表しており、Artificial Analysisの実測54%とは実行環境も結果も異なります。",
+ "points": [
+  "DeepSeek V4.1 Flash 1214がコーディングエージェント指標で49点となり、10月版の37点から12点伸びた",
+  "オープンウェイトのモデルではKimi K3.1 Proと並んで首位に立った",
+  "伸びの中心はTerminal-Bench 4.1で、正答率が28%から54%に上がった",
+  "1タスクの費用は0.43ドルで、Kimi K3.1 Proの2.94ドルを大きく下回る",
+  "測定は会話を圧縮するDeepSeek製ハーネスと最大の思考量で行われ、条件が変われば結果も変わりうる"
+ ],
+ "why_you": "AIエージェントに使うモデルを、性能だけでなく1タスクあたりの費用でも比べられる材料です。同じモデルでも実行環境（ハーネス）によって数値が変わりうる点は、LLMを使った開発で評価結果を読むときの参考になります。",
+ "discussion": "議論の中心は、スコアがハーネスにどれだけ左右されるかです。今回の49点は、同じ評価元の総合的な知能指標（41点）とは別物だという補足がありました。知能指標側には会話を圧縮しない環境で測るテストが含まれ、約41%の試行が100万トークンの上限で終わったという説明も引用されています。長く考えるモデルほど不利になるので、圧縮を前提に測るべきだという意見も出ています。\n\n使用感は分かれています。安い定額サービスでほぼ無制限に使えると喜ぶ声がある一方、速度の遅さや文章の読みにくさを挙げる人もいます。高い数値ほど実務では良さを感じられず、ClaudeやOpenAIのモデルのほうが優れて見えるという声や、前の版より出力トークンが約6割増えたという報告もありました。接続元やハーネスの違いが影響するのかを尋ねる質問も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"74\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\" text-anchor=\"middle\">首位に並ぶ性能を、低い費用で</text><rect x=\"50\" y=\"115\" width=\"535\" height=\"400\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"80\" y=\"165\" font-size=\"30\" font-weight=\"bold\" fill=\"#17211b\">総合スコア（点）</text><text x=\"80\" y=\"215\" font-size=\"28\" fill=\"#17211b\">DeepSeek 10月版</text><rect x=\"80\" y=\"228\" width=\"296\" height=\"40\" fill=\"#5d6962\"/><text x=\"392\" y=\"260\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">37</text><text x=\"80\" y=\"315\" font-size=\"28\" fill=\"#17211b\">DeepSeek 新版</text><rect x=\"80\" y=\"328\" width=\"392\" height=\"40\" fill=\"#2f6b12\"/><text x=\"488\" y=\"360\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">49</text><text x=\"80\" y=\"415\" font-size=\"28\" fill=\"#17211b\">Kimi K3.1 Pro</text><rect x=\"80\" y=\"428\" width=\"392\" height=\"40\" fill=\"#5d6962\"/><text x=\"488\" y=\"460\" font-size=\"32\" font-weight=\"bold\" fill=\"#17211b\">49</text><rect x=\"615\" y=\"115\" width=\"535\" height=\"400\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"645\" y=\"165\" font-size=\"30\" font-weight=\"bold\" fill=\"#17211b\">1タスクの費用</text><text x=\"645\" y=\"255\" font-size=\"28\" fill=\"#17211b\">DeepSeek 新版</text><rect x=\"645\" y=\"268\" width=\"48\" height=\"40\" fill=\"#2f6b12\"/><text x=\"709\" y=\"300\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">0.43ドル</text><text x=\"645\" y=\"375\" font-size=\"28\" fill=\"#17211b\">Kimi K3.1 Pro</text><rect x=\"645\" y=\"388\" width=\"328\" height=\"40\" fill=\"#c4501a\"/><text x=\"987\" y=\"420\" font-size=\"32\" font-weight=\"bold\" fill=\"#c4501a\">2.94ドル</text><rect x=\"50\" y=\"545\" width=\"1100\" height=\"90\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"601\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">伸びの主因：Terminal-Bench 4.1 が 28% → 54%</text></svg>",
+ "diagram_caption": "新版はKimi K3.1 Proと同点で、1タスクの費用は大幅に低い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

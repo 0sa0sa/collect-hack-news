@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="56" y="104" font-size="52" font-weight="700">古いCPUでも強い暗号は速い</text>
+<text x="56" y="162" font-size="30" fill="#2f6b12" font-weight="700">CPU負荷を理由に強い暗号を避ける前に、まず自分で測ろう</text>
+<rect x="56" y="196" width="744" height="272" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="84" y="242" font-size="28" font-weight="700">鍵共有の計算時間（短いほど速い）</text>
+<text x="84" y="292" font-size="26" fill="#5d6962">従来方式 P-384（鍵導出1回）</text>
+<rect x="84" y="306" width="530" height="40" rx="4" fill="#c4501a"/>
+<text x="630" y="336" font-size="28" font-weight="700" fill="#c4501a">約415µs</text>
+<text x="84" y="390" font-size="26" fill="#5d6962">量子計算機に備えた ML-KEM-1024（3操作）</text>
+<rect x="84" y="404" width="271" height="40" rx="4" fill="#2f6b12"/>
+<text x="371" y="434" font-size="28" font-weight="700" fill="#2f6b12">約212µs</text>
+<rect x="824" y="196" width="400" height="272" rx="12" fill="#e3eeda"/>
+<text x="1024" y="246" font-size="28" font-weight="700" text-anchor="middle">AES-256-GCMの暗号化</text>
+<text x="1024" y="344" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">約3.7GB</text>
+<text x="1024" y="394" font-size="28" font-weight="700" text-anchor="middle">毎秒・1コアあたり</text>
+<text x="1024" y="440" font-size="26" fill="#5d6962" text-anchor="middle">2017年発売のCPUで計測</text>
+<rect x="56" y="492" width="376" height="168" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="102" cy="576" r="24" fill="#2f6b12"/>
+<text x="102" y="586" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="144" y="566" font-size="26" font-weight="700">強い暗号ほど遅い、</text>
+<text x="144" y="606" font-size="26" font-weight="700">とは限らない</text>
+<rect x="452" y="492" width="376" height="168" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="498" cy="576" r="24" fill="#2f6b12"/>
+<text x="498" y="586" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="540" y="566" font-size="26" font-weight="700">量子対策の負担は</text>
+<text x="540" y="606" font-size="26" font-weight="700">データ量の増加に出る</text>
+<rect x="848" y="492" width="376" height="168" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="894" cy="576" r="24" fill="#c4501a"/>
+<text x="894" y="586" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="936" y="566" font-size="26" font-weight="700">大規模処理では</text>
+<text x="936" y="606" font-size="26" font-weight="700">安くないとの反論も</text>
+</g>
+</svg>

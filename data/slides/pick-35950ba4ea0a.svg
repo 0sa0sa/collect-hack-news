@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">高校数学7問で学ぶ Lean 4 証明演習</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12" font-weight="700">正しさを機械に検査させる書き方を、見覚えのある数学で手を動かして学べる</text>
+<text x="48" y="206" font-size="26" fill="#5d6962">Lean 4 ＝ 書いた証明が正しいかを機械が検査する言語</text>
+<rect x="48" y="232" width="352" height="212" rx="12" fill="#e3eeda"/>
+<text x="224" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">1 穴あきの問題</text>
+<rect x="76" y="304" width="296" height="66" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="224" y="348" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">sorry</text>
+<text x="224" y="414" font-size="26" fill="#17211b" text-anchor="middle">未証明を示す仮の印</text>
+<path d="M410 338H440" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M438 324L456 338L438 352Z" fill="#2f6b12"/>
+<rect x="464" y="232" width="352" height="212" rx="12" fill="#e3eeda"/>
+<text x="640" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">2 証明を自分で書く</text>
+<rect x="492" y="304" width="296" height="66" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="347" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">数学 → Lean</text>
+<text x="640" y="414" font-size="26" fill="#17211b" text-anchor="middle">詰まれば2段のヒント</text>
+<path d="M826 338H856" stroke="#2f6b12" stroke-width="6" fill="none"/>
+<path d="M854 324L872 338L854 352Z" fill="#2f6b12"/>
+<rect x="880" y="232" width="352" height="212" rx="12" fill="#e3eeda"/>
+<text x="1056" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">3 機械が検査する</text>
+<rect x="908" y="304" width="296" height="66" rx="8" fill="#2f6b12"/>
+<text x="1056" y="347" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">エラーなし＝正解</text>
+<text x="1056" y="414" font-size="26" fill="#17211b" text-anchor="middle">解答と違う書き方も可</text>
+<line x1="48" y1="476" x2="1232" y2="476" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="612" font-size="120" font-weight="700" fill="#2f6b12" text-anchor="middle">7問</text>
+<text x="208" y="660" font-size="26" fill="#5d6962" text-anchor="middle">高校数学の証明問題</text>
+<line x1="384" y1="504" x2="384" y2="664" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="434" cy="522" r="8" fill="#2f6b12"/>
+<text x="460" y="533" font-size="30" fill="#17211b">Lean や証明の経験は不要</text>
+<circle cx="434" cy="584" r="8" fill="#2f6b12"/>
+<text x="460" y="595" font-size="30" fill="#17211b">プログラミングと高校数学が前提</text>
+<circle cx="434" cy="646" r="8" fill="#2f6b12"/>
+<text x="460" y="657" font-size="30" fill="#17211b">自動化1行で解けないか検査（一部除く）</text>
+</svg>

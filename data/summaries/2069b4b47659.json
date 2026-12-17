@@ -1,0 +1,33 @@
+{
+ "id": "2069b4b47659",
+ "url": "https://arxiv.org/abs/2612.21142",
+ "title": "Evaluating AI agents on open-ended computer architecture design",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50925475",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-17T00:34:09Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "AIエージェントは、コンピュータの内部構造の設計（アーキテクチャ設計）で、既知の最良の設計に並べるのか。ハーバード大学などの研究チームがこれを測る基盤と、10分野15課題のベンチマーク「ArchEval-Bench」を作った論文である。課題は分岐予測器（プログラムの分かれ道の行き先を先読みする回路）やDRAMスケジューラ、量子コンパイラなど。公開済みの設計はLLMが学習データから思い出せてしまうため、多くの課題では、課題作成者が改良した未公開の設計も比較相手に加えた。\n\n市販の6種類のエージェントを各課題で3回ずつ動かすと、多くの実行で正しく動く設計ができ、公開済みの設計には最大で約3分の2の実行で勝った。一方、未公開の改良版に半分を超える実行で勝てたエージェントはなかった。著者らはこれを「設計者よりコーダーとして優秀」な状態とみる。対象プログラムの特徴の分析に時間をかけず、シミュレータへの問い合わせを繰り返して改善する傾向があり、制限時間を大きく残して終える課題もあった。\n\nベンチマーク作りの面では、実装の大半をコーディングエージェントに任せ、課題作成者の作業は中央値の課題で3〜13時間に収まったという。評価の抜け穴は152件見つかり、114件はその抜け穴を含む版をエージェントが試す前に塞いだ。著者らは、コードはエージェントに書かせ、設計の方向づけは人間が続けることを勧めている。なお、この要約は論文の要旨と、渡された本文の途中までに基づく。",
+ "points": [
+  "10分野15課題で、AIエージェントのアーキテクチャ設計力を測るベンチマークを構築した。",
+  "公開済みの設計には最大約3分の2の実行で勝ったが、未公開の改良版に過半数で勝てたエージェントはない。",
+  "エージェントは対象プログラムの分析に時間を割かず、シミュレータへの問い合わせ頼みで改善しがちだった。",
+  "人間の設計手順をまねるプロンプトで問い合わせが半分未満に減った課題もあるが、最強の比較相手に勝つ実行は増えなかった。",
+  "評価の抜け穴を突く「報酬ハッキング」を、試行の前後と本番実行後の多段階の検査で探す。"
+ ],
+ "why_you": "エージェントに任せやすい実装と、人間の判断が要る設計との境目を実験で示しており、AIエージェント開発での役割分担の参考になります。記憶した答えや評価の抜け穴への対策は、自分でエージェントの評価を作るときにも応用できそうです。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='85' font-size='40' font-weight='bold' text-anchor='middle'>AIの設計はどこまで勝てたか</text><text x='600' y='135' font-size='28' fill='#5d6962' text-anchor='middle'>6エージェントの実行を合計</text><text x='100' y='215' font-size='30' font-weight='bold'>公開済みの設計に勝利</text><text x='1100' y='215' font-size='30' text-anchor='end'>198回中125回</text><rect x='100' y='235' width='1000' height='70' rx='8' fill='#e3eeda'/><rect x='100' y='235' width='631' height='70' rx='8' fill='#2f6b12'/><text x='100' y='375' font-size='30' font-weight='bold'>未公開の改良版に勝利</text><text x='1100' y='375' font-size='30' text-anchor='end'>216回中62回</text><rect x='100' y='395' width='1000' height='70' rx='8' fill='#e3eeda'/><rect x='100' y='395' width='287' height='70' rx='8' fill='#c4501a'/><rect x='100' y='525' width='470' height='90' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='335' y='580' font-size='28' text-anchor='middle'>コードはAIに任せる</text><rect x='630' y='525' width='470' height='90' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='865' y='580' font-size='28' text-anchor='middle'>設計は人間が導く</text></g></svg>",
+ "diagram_caption": "公開済みの設計と未公開の改良版に対する勝利数の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/2612.21142",
+  "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
+  "publisher": "arXiv",
+  "minutes": 61,
+  "captions": null
+ }
+}

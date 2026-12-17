@@ -1,0 +1,26 @@
+{
+ "id": "7acbf35f07f3",
+ "url": "https://xpil.eu/even-old-cpus-are-fast-stop-assuming-cryptography-is-expensive/",
+ "title": "Even old CPUs are fast. Stop assuming cryptography is expensive",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bxzaiy/even_old_cpus_are_fast_stop_assuming",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:31:34Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "2017年発売のサーバー向けCPU（Xeon Gold 6134を2基、計16コア）で、OpenSSL付属の計測コマンド `openssl speed` を使い、「強い暗号は重い」という通念を確かめた記事。「現代のCPUは速いので2015年頃の暗号の助言は見直すべきだ」という別の記事に触発され、古めのCPUでも成り立つかを試している。\n\nAES-256-GCM（暗号化と改ざん検知を同時に行う方式）は、16KiB単位の処理でAES-128より約23%遅いが、それでも1コアで毎秒約3.7GB、32並列では合計で毎秒約56GBに達した。楕円曲線を使う鍵共有のECDH（通信する双方が同じ秘密の値を導く仕組み）では、より強いP-521がP-384より速かった。さらに、量子計算機による解読に備えた鍵共有方式ML-KEMは、最も強い設定でも鍵生成から復号までの3操作の合計が約212µsで、P-384の鍵導出1回（約415µs）より短い。\n\nただし代償はデータ量に出る。X25519の公開鍵は32バイトだが、ML-KEM-768では1,184バイトになり、通信の分割やメモリ、プロトコル設計に影響する。筆者は、この計測が小さなデータの反復処理で、実際の通信全体や耐量子署名の性能は示さないと断っている。そのうえで、常に最大の強度を選べという話ではなく、CPU負荷を理由に強い暗号を避けるなら、まず自分で測るべきだと結んでいる。",
+ "points": [
+  "2017年のCPUでも、AES-256-GCMは1コアで毎秒約3.7GBを処理できた",
+  "AES-256の速度低下は小さなデータでは数%、16KiB単位では約23%だった",
+  "ECDHではP-521がP-384より速く、強度が高いほど遅いとは限らなかった",
+  "ML-KEM-1024は3操作の合計が約212µsで、P-384の鍵導出1回より短かった",
+  "耐量子暗号の負担はCPU時間より、鍵や暗号文のデータ量の増加に表れやすい"
+ ],
+ "why_you": "「セキュリティ・ネットワーク」に関心があるなら、暗号方式の選定や耐量子暗号への移行で、CPU負荷と通信量のどちらが問題になりやすいかを考える材料になる。自分の環境で同じ計測を試せる点も実用的だ。",
+ "discussion": "計測結果には「直感が裏付けられた」「ML-KEMは思ったより速い」と好意的な声がある。ESP32（小型の組み込み用マイコン）で、耐量子署名ML-DSA-65の検証がECDSAより2〜3倍速かったという体験談も出た。ただし、証明書によるRAM消費は痛いという。\n\n一方、批判は**前提の置き方**に集まる。使われたCPUは2017年当時の高価な上位品で、「古いCPU」の代表とは言えないという指摘が複数ある。SIMカードやIoT機器などメモリの限られた環境が抜けており、通信業界ではSIMの耐量子対応に数年かかるという意見もあった。\n\n大規模な処理の観点からは、毎秒約200GBを入出力できるサーバーの帯域を使い切るデータベースなどでは、1コア毎秒3〜4GBの暗号化は安くないという反論がある。負荷が小さい場合に限った結論だという見方だ。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='60' y='75' font-size='40' font-weight='bold'>鍵共有のCPU時間（短いほど速い）</text><g font-size='28'><text x='330' y='161' text-anchor='end'>X25519</text><text x='330' y='227' text-anchor='end'>P-256</text><text x='330' y='293' text-anchor='end'>ML-KEM-768</text><text x='330' y='359' text-anchor='end'>ML-KEM-1024</text><text x='330' y='425' text-anchor='end'>P-521</text><text x='330' y='491' text-anchor='end'>P-384</text></g><rect x='360' y='130' width='59' height='44' fill='#5d6962'/><rect x='360' y='196' width='101' height='44' fill='#5d6962'/><rect x='360' y='262' width='245' height='44' fill='#2f6b12'/><rect x='360' y='328' width='339' height='44' fill='#2f6b12'/><rect x='360' y='394' width='594' height='44' fill='#5d6962'/><rect x='360' y='460' width='664' height='44' fill='#5d6962'/><g font-size='28'><text x='435' y='161'>37 µs</text><text x='477' y='227'>63 µs</text><text x='621' y='293'>153 µs</text><text x='715' y='359'>212 µs</text><text x='970' y='425'>371 µs</text><text x='1040' y='491'>415 µs</text></g><rect x='60' y='545' width='1080' height='100' fill='#e3eeda'/><rect x='90' y='581' width='28' height='28' fill='#2f6b12'/><text x='134' y='605' font-size='28'>耐量子：3操作の合計</text><rect x='620' y='581' width='28' height='28' fill='#5d6962'/><text x='664' y='605' font-size='28'>楕円曲線：鍵導出1回</text></g></svg>",
+ "diagram_caption": "2017年のCPUで測った鍵共有方式ごとのCPU時間の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

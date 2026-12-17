@@ -1,0 +1,33 @@
+{
+ "id": "2981eca3a3ec",
+ "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+ "title": "Has TV firmware been optimised to illegitimately pass reviewer tests?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/wagqkp/has_tv_firmware_been_optimised",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:28:40Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "テレビなどの製品レビューを手がけるRTINGSが、テレビのファームウェア（機器に組み込まれた制御ソフト）を解析し、その結果を動画で報告した。発端は、LG製テレビのソフト内に同社の名前があるという会員からの情報提供だ。調べるとSamsung、TCL、Hisenseでも同社のテストへの言及が見つかり、製品そのものの改善なのか、テストに通るためだけの調整なのかを検証した。\n\n対照的だったのは、ジャダー（コマの表示時間が不ぞろいになり、動きがカクつく現象）への対応である。Samsungの修正は実際の25fps映像でも効いた。一方LGのG6は、黒地に白い四角というテスト映像の明るさ分布を検出したときだけ表示間隔を整えており、背景をごく暗い灰色に変えると改善が消えたという。RTINGSは、こうした作りになっている理由は分からないとしている。LGは質問の受領を認めたが、コメントはしなかった。\n\nTCLとHisenseでは、アップスケーリング（低解像度の映像を高精細に見せる処理）の設定が480p信号の直接入力では働くのに、4K出力の外部機器を通すと効かないように見えた。Hisenseは仕様どおりの動作で、社名の表記は調整作業のメモだと説明している。RTINGSは、条件が固定され広く知られた試験は最適化の的になりやすいとみて、テスト映像の変更や一部条件の非公開で対抗している。なお、この要約は動画の自動生成字幕に基づく。",
+ "points": [
+  "RTINGSは、LG・Samsung・TCL・Hisenseのテレビのファームウェアに自社テストへの言及を見つけた。",
+  "Samsungのジャダー対策は実際の25fps映像でも効果があり、本物の改善と確認された。",
+  "LGのG6はテスト映像の明るさ分布に一致したときだけ補正が働き、背景色を少し変えると効果が消えた。",
+  "LGのホワイトバランスにも、測定窓が画面の8〜12%のときに精度を上げる専用の調整があった。",
+  "RTINGSはテスト映像を変え、一部の測定条件を伏せることで、テストだけに向けた最適化を防ごうとしている。"
+ ],
+ "why_you": "テストに通ることと品質が良いことは別だという、ソフトウェアテストにも通じる問題の実例です。ファームウェアを解析し、入力を少し変えて隠れた条件分岐を突き止める手順は、セキュリティ調査の進め方としても参考になります。",
+ "discussion": "渡されたコメントは3件と少なく、いずれもLGやメーカー側に批判的で、擁護する意見は見当たらない。\n\n- **排ガス不正との比較**: LGの挙動を、フォルクスワーゲンが排ガス試験で行った不正になぞらえる声が複数ある。あるコメントは、修正方法があるならSamsungのように全映像へ適用すればよく、テストのときだけ効かせるのはより悪質だと述べ、購入候補をLGからSamsungに変えるとしている。ただし、業界に真の勝者はいないとも付け加えている。\n- **ソフトウェアの透明性**: ファームウェアは自由ソフトウェア（誰でも中身を調べて改変できるソフト）であるべきだ、という理由がまた一つ増えたとする意見がある。\n- **皮肉**: 排ガス不正の当時に公開された「volkswagen」というGitHubのリポジトリを挙げ、LGは冗談を製品のコードにしてしまったようだと評するコメントもある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='75' font-size='40' font-weight='bold'>同じテスト、違う直し方</text><text x='600' y='122' font-size='28' fill='#5d6962'>25fps映像のカクつき対策</text><rect x='60' y='155' width='520' height='470' rx='16' fill='#e3eeda'/><rect x='620' y='155' width='520' height='470' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='320' y='210' font-size='36' font-weight='bold' fill='#2f6b12'>Samsung</text><text x='880' y='210' font-size='36' font-weight='bold' fill='#c4501a'>LG（G6）</text><rect x='100' y='240' width='440' height='90' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='320' y='295' font-size='28'>原因そのものに対処</text><rect x='660' y='240' width='440' height='90' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='880' y='295' font-size='28'>テスト映像の特徴を検出</text><path d='M320 335 V365 M308 353 L320 367 L332 353' fill='none' stroke='#2f6b12' stroke-width='4'/><path d='M880 335 V365 M868 353 L880 367 L892 353' fill='none' stroke='#c4501a' stroke-width='4'/><text x='210' y='420' font-size='28'>テスト映像</text><text x='430' y='420' font-size='30' font-weight='bold' fill='#2f6b12'>改善</text><text x='210' y='485' font-size='28'>実際の映像</text><text x='430' y='485' font-size='30' font-weight='bold' fill='#2f6b12'>改善</text><text x='770' y='420' font-size='28'>テスト映像</text><text x='990' y='420' font-size='30' font-weight='bold' fill='#2f6b12'>改善</text><text x='770' y='485' font-size='28'>実際の映像</text><text x='990' y='485' font-size='30' font-weight='bold' fill='#c4501a'>効果なし</text><line x1='100' y1='520' x2='540' y2='520' stroke='#5d6962' stroke-width='2'/><line x1='660' y1='520' x2='1100' y2='520' stroke='#5d6962' stroke-width='2'/><text x='320' y='580' font-size='32' font-weight='bold' fill='#2f6b12'>問題を解決した</text><text x='880' y='580' font-size='32' font-weight='bold' fill='#c4501a'>テストだけ解決した</text></g></svg>",
+ "diagram_caption": "カクつき対策が実際の映像でも効くかの比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+  "title": "We found something suspicious...",
+  "publisher": "RTINGS R&D",
+  "minutes": 12,
+  "captions": "auto"
+ }
+}

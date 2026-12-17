@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5d6962"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">Linuxの欠陥で一般ユーザーがrootに</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">暗号化通信kTLSの穴「Dirty Wrap」。修正版は公開済み</text>
+
+<rect x="48" y="190" width="266" height="260" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="181" y="290" font-size="30" font-weight="700">一般ユーザー</text>
+<text x="181" y="340" font-size="26">send()で</text>
+<text x="181" y="376" font-size="26">データを送る</text>
+</g>
+<path d="M320 320H362" stroke="#5d6962" stroke-width="6" fill="none" marker-end="url(#ag)"/>
+
+<rect x="368" y="190" width="500" height="260" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="392" y="248" width="220" height="92" rx="8" fill="#e3eeda"/>
+<rect x="624" y="248" width="220" height="92" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<g text-anchor="middle" font-size="26">
+<text x="618" y="231" font-weight="700">カーネル内の送信データの輪</text>
+<text x="502" y="286">書き込み用</text>
+<text x="502" y="322">の領域</text>
+<text x="734" y="286">ファイルの写し</text>
+<text x="734" y="322">（読取専用）</text>
+<text x="618" y="426" fill="#c4501a" font-weight="700">位置がずれ、書き込みが届く</text>
+</g>
+<path d="M502 344V378H734V348" stroke="#c4501a" stroke-width="6" fill="none" marker-end="url(#ao)"/>
+<path d="M874 320H912" stroke="#5d6962" stroke-width="6" fill="none" marker-end="url(#ag)"/>
+
+<rect x="918" y="190" width="314" height="260" rx="12" fill="#c4501a"/>
+<g text-anchor="middle" fill="#ffffff">
+<text x="1075" y="268" font-size="26">/bin/suの写しを</text>
+<text x="1075" y="304" font-size="26">書き換え</text>
+<text x="1075" y="366" font-size="30" font-weight="700">root（管理者）</text>
+<text x="1075" y="406" font-size="30" font-weight="700">権限を奪取</text>
+</g>
+
+<rect x="48" y="482" width="370" height="190" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="233" y="578" font-size="76" font-weight="700" fill="#2f6b12">2018年</text>
+<text x="233" y="636" font-size="28">のv4.20から影響</text>
+</g>
+
+<g fill="#2f6b12">
+<circle cx="466" cy="514" r="9"/>
+<circle cx="466" cy="578" r="9"/>
+<circle cx="466" cy="642" r="9"/>
+</g>
+<g font-size="32">
+<text x="492" y="525">主要6ディストリの初期設定で成立</text>
+<text x="492" y="589">攻撃コードも公開済み、更新状況を確認</text>
+<text x="492" y="653">暫定策はtlsモジュールの読み込み禁止</text>
+</g>
+</g>
+</svg>

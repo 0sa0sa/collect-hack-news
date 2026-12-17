@@ -1,0 +1,26 @@
+{
+ "id": "8f870ac48771",
+ "url": "https://ymotongpoo.hatenablog.com/entry/2026/12/15/090000",
+ "title": "AIと証明の時代にこそGoでプロパティベーステストを書こう - YAMAGUCHI::weblog",
+ "source": "x",
+ "discussion_url": "https://ymotongpoo.hatenablog.com/entry/2026/12/15/090000",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:55Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "プロパティベーステスト（PBT。入力を自動生成して、常に成り立つべき性質を確かめ、失敗した入力を最小の反例まで縮めて報告するテスト手法）を、生成AIの時代にこそGoで書こうと勧める記事です。著者はPBTの解説書の翻訳者で、自作のGoライブラリ「pbt」も紹介しています。例に挙がるのは、最大値を0から数え始めるため、負の数だけの入力で誤る関数です。書き手が選んだ入力では見逃すこのバグを、PBTは要素が-1だけの反例として示します。\n\nAIが大きな数学の証明を形式化できるようになっても、PBTの出番は増えると著者は見ています。証明が保証するのは書いた定理だけで、それが本当に欲しい仕様かは別問題であり、証明の対象も本番で動くコードではなくモデルだからです。まずPBTで安く確かめ、全入力での保証が要る部分だけ証明へ進む、という順序を示しています。また、AIが実装とテストの両方を書くと同じ思い込みが両方に入りますが、性質で書けば人は数行の仕様が妥当かを判断すれば済みます。\n\npbtは、既存のrapidなどに足りないと著者が感じた機能を、Erlang向けのPropErなどから取り入れたものです。生成データの分布の指定と検査、状態を持つシステムのテスト、エージェントが読めるJSON報告などを備えます。実装の多くはコーディングエージェントが書き、縮小処理はpbt自身の性質で検査しています。v1.0前のため、APIは変わる可能性があります。",
+ "points": [
+  "PBTは人が入力例を選ぶ代わりに性質を書き、機械が反例を探して最小の形に縮める。",
+  "証明が保証するのは書いた定理とモデルだけで、仕様の妥当性や実際のGoコードの動作は別に確かめる必要がある。",
+  "AIが実装とテストを両方書くと思い込みも共有されるため、人は数行の性質の妥当性を判断する役に回る。",
+  "ミューテーションテストは、書いた性質がコードの改変に気づけるかを確かめる補完的な手法と位置づけられる。",
+  "自作ライブラリpbtは、rapidにない分布の制御や並行実行の検査、エージェント向けの報告を備える。"
+ ],
+ "why_you": "「テスト・品質・仕様」の関心に直結する記事です。事例ベーステスト、ファジング、ミューテーションテスト、PBT、形式検証の役割の違いと、AIが書いたコードを何を根拠に受け入れるかを整理する助けになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"75\" font-size=\"40\" font-weight=\"bold\">PBTは事例テストと証明の間</text><rect x=\"50\" y=\"130\" width=\"320\" height=\"260\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"185\" font-size=\"32\" font-weight=\"bold\">事例テスト</text><text x=\"210\" y=\"255\" font-size=\"28\">人が入力を選ぶ</text><text x=\"210\" y=\"320\" font-size=\"28\" fill=\"#c4501a\">思い込みが残る</text><rect x=\"440\" y=\"130\" width=\"320\" height=\"260\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"5\"/><text x=\"600\" y=\"185\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">PBT</text><text x=\"600\" y=\"255\" font-size=\"28\">人は性質を書く</text><text x=\"600\" y=\"320\" font-size=\"28\">機械が入力を探す</text><rect x=\"830\" y=\"130\" width=\"320\" height=\"260\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"185\" font-size=\"32\" font-weight=\"bold\">形式検証</text><text x=\"990\" y=\"255\" font-size=\"28\">全入力を証明</text><text x=\"990\" y=\"320\" font-size=\"28\" fill=\"#c4501a\">対象はモデル</text><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M380 260H426M414 248L428 260L414 272\"/><path d=\"M770 260H816M804 248L818 260L804 272\"/></g><path d=\"M600 395V452M588 440L600 454L612 440\" stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"/><rect x=\"240\" y=\"465\" width=\"720\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"522\" font-size=\"30\" font-weight=\"bold\">失敗すれば最小の反例を報告</text><text x=\"600\" y=\"574\" font-size=\"28\">コードか仕様の誤りに気づく</text></g></svg>",
+ "diagram_caption": "PBTは実際のコードで性質を安く確かめる中間の手法",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

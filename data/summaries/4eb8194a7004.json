@@ -1,0 +1,26 @@
+{
+ "id": "4eb8194a7004",
+ "url": "https://wisdomtable.ai/",
+ "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50927560",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-17T00:34:34Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事は本文を取得できなかったため、以下は議論のコメント（作者本人とみられる投稿を含む）から分かることだけをまとめたものです。紹介されているのは、80歳でプログラマーではない作者が、AIのClaudeと会話しながらiPad上で数か月かけて作ったというWebサイトです。利用者が自分の悩みや問いを持ち込み、79の「声」から最大10を選ぶと、AIがそれぞれの立場になって一緒に答えます。声には仏陀やマルクス・アウレリウス、ハンナ・アーレントのほか、ホスピス（終末期のケアを行う施設や活動）の看護師や祖母といった役柄もあり、好みの人物を足すこともできます。\n\n声どうしは同意したり、穏やかに異論を述べたりします。続けて質問する、一人の声をさらに詳しく聞く、全体の一致点と相違点をまとめる、といった使い方もできるそうです。返答は本人の教えや話し方をもとにAIが想像したもので、実際の引用ではなく、サイトにもそう明記していると作者は説明しています。本物の言葉を読みに行くきっかけにしてほしい、という位置づけです。\n\n仕組みは小さく、GitHub Pages（静的なWebページの公開サービス）に置いた1枚のHTMLと、Claudeを呼び出す小さなCloudflare Worker（サーバーを自前で管理せずに処理を動かす仕組み）だけとのことです。アカウントも広告もなく、データは保存せず、AIの費用は作者が負担して無料で公開しているとしています。",
+ "points": [
+  "本文は取得できず、内容はすべて議論のコメントから分かる範囲に限られる",
+  "プログラマーではない80歳の作者が、iPadでClaudeと対話しながら数か月で作ったという",
+  "79の声から最大10を選んで問いかけると、互いに同意や異論を交えて答える",
+  "返答はAIの想像であり本人の引用ではないと、サイト上でも断っているとされる",
+  "構成はHTML 1枚とClaudeを呼ぶ小さなCloudflare Workerだけで、無料で使える"
+ ],
+ "why_you": "ローカル実行の話ではありませんが、プログラマーでない人がAIとの対話だけで公開まで進めた例として、開発者ツールの広がりを考える材料になります。HTML 1枚と小さな中継処理だけという構成は、個人開発の参考にもなりそうです。",
+ "discussion": "渡されたコメントは2件だけで、賛否が分かれるほどの議論は確認できません。\n\n1件は作者本人とみられる紹介文です。作った経緯や仕組みを説明したうえで、**何を尋ねてみたいか、誰の声が足りないか、どこが物足りないか**について意見を求めています。これまでに見せた少数の人からは、楽しい、ときに心を動かされるという反応があったとも述べています。\n\nもう1件は好意的な利用報告です。自分が抱えている問題について思想家アラン・ワッツの声に相談したところ、その人物らしい語り口で、自分に理解しやすい答えが返ってきたと評価しています。\n\n返答の正確さや、実在の人物をAIに語らせることの是非に触れた意見は、渡された範囲には見当たりません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><text x='600' y='75' font-size='40' font-weight='bold'>一つの問いに複数の声が答える</text><rect x='50' y='140' width='300' height='190' rx='14' fill='#e3eeda'/><text x='200' y='225' font-size='32' font-weight='bold'>問いを持ち込む</text><text x='200' y='275' font-size='28' fill='#5d6962'>自分の悩みなど</text><rect x='450' y='140' width='300' height='190' rx='14' fill='#e3eeda'/><text x='600' y='225' font-size='32' font-weight='bold'>声を選ぶ</text><text x='600' y='275' font-size='28' fill='#5d6962'>79から最大10</text><rect x='850' y='140' width='300' height='190' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='1000' y='225' font-size='32' font-weight='bold' fill='#2f6b12'>一緒に答える</text><text x='1000' y='275' font-size='28' fill='#5d6962'>同意も異論もある</text><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M362 235 H432'/><path d='M418 221 L434 235 L418 249'/><path d='M762 235 H832'/><path d='M818 221 L834 235 L818 249'/></g><text x='600' y='390' font-size='28' fill='#c4501a'>返答はAIの想像で、引用ではない</text><path d='M50 430 H1150' stroke='#5d6962' stroke-width='2'/><text x='600' y='485' font-size='30' font-weight='bold'>裏側の仕組み</text><g fill='#ffffff' stroke='#5d6962' stroke-width='3'><rect x='50' y='520' width='300' height='100' rx='12'/><rect x='430' y='520' width='340' height='100' rx='12'/><rect x='850' y='520' width='300' height='100' rx='12'/></g><text x='200' y='580' font-size='28'>HTML 1枚</text><text x='600' y='580' font-size='28'>Cloudflare Worker</text><text x='1000' y='580' font-size='28'>Claude</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M360 570 H416'/><path d='M404 558 L418 570 L404 582'/><path d='M780 570 H836'/><path d='M824 558 L838 570 L824 582'/></g></g></svg>",
+ "diagram_caption": "問いに複数の声が答える流れと、それを支える小さな構成",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

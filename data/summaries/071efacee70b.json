@@ -1,0 +1,26 @@
+{
+ "id": "071efacee70b",
+ "url": "https://go.dev/blog/llm-era",
+ "title": "Go Contributions in the LLM Era",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/3dxee8/go_contributions_llm_era",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:28:44Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "プログラミング言語 Go の開発チームが、LLM（大量の文章から学習し、文章やコードを生成する AI）を使った貢献への考え方と、貢献者に求める条件を示した記事です。直近 3 か月の CL（変更提案。GitHub のプルリクエストに相当）は前年同期の 2 倍を超えました。実績の少ない人などからの「カジュアルな」貢献は 3 倍に増えた一方、採用される割合は半減して 30% にとどまります。もっともらしいコードを誰でも安く作れるため、貢献の価値は「何を作ったか」から「なぜ必要か」へ移ったとチームは見ています。\n\n試作品やゲームなら、人が中身を読まなくても済む場合があると記事は認めます。しかし Go は、銀行や医療などの重要なソフトウェアの土台にもなり得ます。簡潔さや長期的な保守のしやすさを守る判断は LLM だけでは難しく、人がコードを書き、読むことで得られる理解も失えないとして、人によるレビュー（変更内容の点検）を続ける立場です。\n\nそこで貢献者には、提出前に自分で見直し、全行を説明できることを求めます。AI を共著者として記載することは認めず、責任は人が負います。条件を満たさない提案はレビューせずに閉じることがあり、違反を繰り返せば参加禁止もあり得ます。LLM の利用自体は禁じておらず、未完成の案も、そう明示すれば出せます。この方針は現時点の答えで、近く見直す可能性が高いとも述べています。",
+ "points": [
+  "CL の総数は直近 3 か月で前年同期の 2 倍を超え、増加のペースも上がっている。",
+  "カジュアルな貢献は 3 倍に増えたが、採用される割合は半減して 30% になった。",
+  "LLM の利用は認めるが、提出前の自己レビューと全行を説明できる理解を求める。",
+  "AI を共著者に記載することは認めず、貢献の責任は人が負うと定めた。",
+  "バグ報告や修正には重要である理由を、CL の説明には冒頭に簡潔な要約を求める。"
+ ],
+ "why_you": "AI エージェントにコードを書かせる開発では、生成後の見直しと説明責任を誰が担うかが課題になります。この記事は、大規模なオープンソースがその線をどこに引いたかを示す実例です。",
+ "discussion": "現実的な方針だと評価する声が目立ちます。あるオープンソースの保守担当者は、大きな変更提案が一度に何件も届き、全行を読む負担で他の予定がずれると述べ、方針に賛同しています。Oxide の技術レビューに関する文書と、ほぼ同じ時期に似た結論へ達したという指摘もありました。\n\n一方、細部や実効性には疑問も出ています。AI を共著者にしない点には納得しつつ、使ったモデルなどの情報は記録として役立つのではないか、という意見があります。また、全面禁止でも全面容認でもない中間的な方針は、形だけ満たす抜け道を生み、守らせるための負担がかえって保守側に増えかねない、という懸念も示されました。\n\n別の対策としては、そのソフトウェアに実際に依存し、恩恵を受ける本人による提出を求める jsdom の規則が、好意的に紹介されています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='68' font-size='40' font-weight='bold' text-anchor='middle'>LLMで変わった手間の偏り</text><rect x='60' y='105' width='520' height='260' rx='14' fill='#e3eeda'/><text x='320' y='153' font-size='32' font-weight='bold' text-anchor='middle'>LLM以前</text><text x='90' y='212' font-size='28'>実装</text><rect x='230' y='182' width='310' height='40' rx='6' fill='#2f6b12'/><text x='90' y='272' font-size='28'>レビュー</text><rect x='230' y='242' width='170' height='40' rx='6' fill='#5d6962'/><text x='320' y='336' font-size='28' text-anchor='middle'>実装の方が大変だった</text><rect x='620' y='105' width='520' height='260' rx='14' fill='#e3eeda'/><text x='880' y='153' font-size='32' font-weight='bold' text-anchor='middle'>LLM以後</text><text x='650' y='212' font-size='28'>実装</text><rect x='790' y='182' width='70' height='40' rx='6' fill='#2f6b12'/><text x='650' y='272' font-size='28'>レビュー</text><rect x='790' y='242' width='310' height='40' rx='6' fill='#c4501a'/><text x='880' y='336' font-size='28' text-anchor='middle'>保守担当者に負担が集中</text><text x='600' y='425' font-size='32' font-weight='bold' text-anchor='middle'>Goが求める提出の流れ</text><rect x='60' y='455' width='320' height='100' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='220' y='515' font-size='28' text-anchor='middle'>自分で見直す</text><rect x='440' y='455' width='320' height='100' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='600' y='515' font-size='28' text-anchor='middle'>全行を説明できる</text><rect x='820' y='455' width='320' height='100' rx='14' fill='#2f6b12'/><text x='980' y='515' font-size='28' text-anchor='middle' fill='#ffffff'>人がレビュー</text><path d='M388 505 H420' stroke='#5d6962' stroke-width='5' fill='none'/><path d='M416 493 L434 505 L416 517 Z' fill='#5d6962'/><path d='M768 505 H800' stroke='#5d6962' stroke-width='5' fill='none'/><path d='M796 493 L814 505 L796 517 Z' fill='#5d6962'/><text x='600' y='620' font-size='28' text-anchor='middle' fill='#c4501a'>満たさない提案は閉じる場合も</text></g></svg>",
+ "diagram_caption": "手間の偏りの変化と、Go が求める提出の流れ（棒の長さは概念的なもの）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

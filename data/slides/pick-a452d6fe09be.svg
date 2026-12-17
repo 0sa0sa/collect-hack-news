@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">LocalGPT：手元のAIをスマホで</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="700">自分のPCで動くLLM（文章AI）と、スマホのChatGPT風画面で話せる。</text>
+
+<rect x="48" y="194" width="244" height="270" rx="16" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="170" y="296" font-size="38" font-weight="700">スマホ</text>
+<text x="170" y="350" font-size="26">ChatGPT風の</text>
+<text x="170" y="388" font-size="26">会話アプリ</text>
+</g>
+
+<rect x="988" y="194" width="244" height="270" rx="16" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="1110" y="296" font-size="38" font-weight="700">自分のPC</text>
+<text x="1110" y="350" font-size="26">LLMが動く</text>
+<text x="1110" y="388" font-size="26">サーバー</text>
+</g>
+
+<g stroke="#2f6b12" stroke-width="5">
+<line x1="302" y1="256" x2="420" y2="256" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="860" y1="256" x2="978" y2="256" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="302" y1="402" x2="420" y2="402" marker-start="url(#a)"/>
+<line x1="860" y1="402" x2="978" y2="402" marker-end="url(#a)"/>
+</g>
+
+<rect x="430" y="194" width="420" height="124" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<rect x="430" y="340" width="420" height="124" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3" stroke-dasharray="10 7"/>
+<g text-anchor="middle">
+<text x="640" y="246" font-size="32" font-weight="700">① 中継ソフト経由</text>
+<text x="640" y="292" font-size="26" fill="#5d6962">QRコードを読み取る</text>
+<text x="640" y="392" font-size="32" font-weight="700">② 直接つなぐ</text>
+<text x="640" y="438" font-size="26" fill="#5d6962">サーバーのURLを入力</text>
+</g>
+
+<line x1="48" y1="492" x2="1232" y2="492" stroke="#d8ded9" stroke-width="2"/>
+
+<g text-anchor="middle">
+<text x="170" y="610" font-size="92" font-weight="700" fill="#2f6b12">2<tspan font-size="44">通り</tspan></text>
+<text x="170" y="658" font-size="28" fill="#5d6962">つなぎ方</text>
+</g>
+<line x1="320" y1="520" x2="320" y2="668" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="370" cy="538" r="8" fill="#2f6b12"/>
+<text x="398" y="549" font-size="32">OllamaやLM Studioに対応</text>
+<circle cx="370" cy="594" r="8" fill="#c4501a"/>
+<text x="398" y="605" font-size="32" font-weight="700" fill="#c4501a">HTTPは盗聴の恐れ、暗号化を選ぶ</text>
+<circle cx="370" cy="650" r="8" fill="#2f6b12"/>
+<text x="398" y="661" font-size="32">Web検索や画像生成は任意で追加</text>
+</g>
+</svg>

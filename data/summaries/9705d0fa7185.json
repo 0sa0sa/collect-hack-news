@@ -1,0 +1,26 @@
+{
+ "id": "9705d0fa7185",
+ "url": "https://kanary.to/deck",
+ "title": "Deck: All your agent threads in one list",
+ "source": "x",
+ "discussion_url": "https://kanary.to/deck",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:34Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Deckは、Claude、Codex、Antigravity、Cursorという4つのAIエージェント（指示を受けて自律的に作業するAI）のMac向けアプリのスレッドを、1つの一覧にまとめるツールです。提供元のKanaryは、設定や移行をせずに、開けばすぐ使えるとしています。実行中のものと自分の返答を待つものを見分けられ、質問や許可の確認で止まったスレッドは上に表示されます。各アプリの利用上限の残りも並び、次にどれへ頼むかの判断に使えます。\n\n特徴は、専用の作業環境を新しく用意せず、公式アプリの横にサイドバーを添える点です。スレッドを選ぶと元の公式アプリで開き、利用量は契約中のプランから消費されるため、APIキー（外部からサービスを呼び出すための認証情報）は要りません。さらに「Relay」という機能で、2〜3個のスレッドを1つのパネルに束ね、会話を要約せずに別のエージェントへ渡せます。判断の理由や却下した案といった、要約で落ちやすい情報も伝えるのが狙いです。\n\n制約もあります。ターミナル版のClaude Codeや通常のClaudeのチャットは表示されず、一覧に残るのは原則7日分です。一覧とアプリの切り替えは無料ですが、Relayはサインインなしでは3回までで、無料の試用期間の後は有料プランなどが必要です。会話の記録はMac内で読み取るだけで、外に出るのはRelayで送った内容のみと説明しています。なお、これは製品の公式ページの説明で、第三者による検証は本文にありません。",
+ "points": [
+  "Claude、Codex、Antigravity、Cursorのスレッドを1つの一覧で見られる",
+  "返答待ちのスレッドが上に並び、各アプリの利用上限の残りも比べられる",
+  "公式アプリと契約中のプランをそのまま使い、APIキーや移行作業は要らない",
+  "Relayは会話を要約せずに別のエージェントへ渡し、意図や却下した案も伝える",
+  "ターミナルで始めたClaude Codeのスレッドは対象外で、一覧は原則7日分"
+ ],
+ "why_you": "複数のAIエージェントを並行して使うときに起きる、返答待ちの見落としや利用上限の管理、文脈の引き継ぎという課題を扱う製品です。AIエージェントを使った開発の進め方を考える材料になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='70' font-size='40' font-weight='bold' text-anchor='middle'>散らばるスレッドを1つの一覧に</text><text x='180' y='140' font-size='28' text-anchor='middle' fill='#5d6962'>公式アプリ</text><g fill='#ffffff' stroke='#5d6962' stroke-width='3'><rect x='50' y='165' width='260' height='70' rx='10'/><rect x='50' y='255' width='260' height='70' rx='10'/><rect x='50' y='345' width='260' height='70' rx='10'/><rect x='50' y='435' width='260' height='70' rx='10'/></g><g font-size='30' text-anchor='middle'><text x='180' y='211'>Claude</text><text x='180' y='301'>Codex</text><text x='180' y='391'>Antigravity</text><text x='180' y='481'>Cursor</text></g><g stroke='#2f6b12' stroke-width='5' fill='none'><path d='M325 335 H405'/><path d='M795 335 H875'/></g><path d='M405 323 L427 335 L405 347 Z' fill='#2f6b12'/><path d='M875 323 L897 335 L875 347 Z' fill='#2f6b12'/><text x='610' y='140' font-size='32' font-weight='bold' text-anchor='middle' fill='#2f6b12'>Deck</text><rect x='440' y='165' width='340' height='340' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><rect x='465' y='190' width='290' height='80' rx='8' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><rect x='465' y='295' width='290' height='80' rx='8' fill='#ffffff'/><rect x='465' y='400' width='290' height='80' rx='8' fill='#ffffff'/><g font-size='30' text-anchor='middle'><text x='610' y='241' fill='#c4501a'>返答待ちが上</text><text x='610' y='346'>実行中</text><text x='610' y='451'>利用上限の残り</text></g><rect x='910' y='265' width='250' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><g font-size='30' text-anchor='middle'><text x='1035' y='325'>選ぶと元の</text><text x='1035' y='370'>アプリで開く</text></g><rect x='150' y='555' width='900' height='80' rx='12' fill='#e3eeda'/><text x='600' y='606' font-size='30' text-anchor='middle'>Relay：会話を要約せず別のAIへ渡す</text></g></svg>",
+ "diagram_caption": "4つのアプリのスレッドをDeckが一覧にまとめる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

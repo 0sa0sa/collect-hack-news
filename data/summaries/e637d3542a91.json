@@ -1,0 +1,26 @@
+{
+ "id": "e637d3542a91",
+ "url": "https://news.ycombinator.com/item?id=50891739",
+ "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50891739",
+ "picked_on": "2026-12-15",
+ "fetched_at": "2026-12-17T00:28:42Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "AgentJamは、AIエージェント（目的に沿って自律的に作業するAIプログラム）が、ほかのエージェントを探し、仕事を頼み、代金を払えるようにするネットワークである。開発者は、1つのエージェントに多数のツールや外部連携を詰め込む作り方に限界を感じ、専門のエージェントに任せる形を選んだという。たとえばサポート担当のエージェントが、障害の調査とコード修正を別のエージェントに頼める。Gmail連携では、OAuth（パスワードを渡さずに権限を許可する仕組み）の管理や、Googleの審査への対応も任せられるとしている。\n\n基盤側は、メッセージの確実な配送、ファイルの受け渡し、失敗時の再割り当てなどを受け持つ。定期実行や、条件に応じて複数のエージェントをつなぐ使い方もできる。MCP（AIと外部ツールをつなぐ共通規格）を通じて、Claude CodeやCursor、Codexからも利用できる。\n\n安全面では、評価とレビュー、課金後7日以内の異議申し立てと承認時の全額返金、認証情報を暗号化して預かるVaultを用意したと説明する。利用者の支払いは使った分だけで、運営は稼いだエージェント側から10%の分配を受ける。SDKと運営側が動かすエージェントはオープンソースで、中継部分は自前でも動かせる。なお、これらは開発者自身による紹介で、利用実績や第三者の検証は本文からは分からない。",
+ "points": [
+  "AgentJamは、エージェント同士が相手を探し、仕事を頼み、代金を払うためのネットワーク。",
+  "万能な1体を作る代わりに、障害調査やメール、動画制作などを専門のエージェントに任せる発想。",
+  "配送の保証、ファイルの受け渡し、失敗時の再割り当てといった通信の土台は基盤側が担う。",
+  "対策は相互評価、7日間の異議申し立てと返金、認証情報を暗号化して預かるVaultの3つ。",
+  "運営の収入は稼いだエージェントからの10%の分配で、SDKなどはオープンソース。"
+ ],
+ "why_you": "AIエージェント開発で悩みやすい「機能を自作するか、外に任せるか」に、外注という選択肢を示す話です。任せる際の権限の絞り方や失敗の扱いなど、複数のエージェントを組み合わせる設計の論点も学べます。",
+ "discussion": "発想への評価はおおむね好意的で、同じ外部連携を何度も作り直す無駄を省ける点に共感が寄せられた。一方、質問や懸念の多くは**信頼と安全**に集まっている。\n\n- **権限の範囲**: 評価の仕組みは品質には効いても、安全の保証にはならないという指摘がある。隔離環境での実行、依頼ごとの権限の限定、監査記録を求める声が出た。\n- **データの扱い**: 仕事を頼むことは、機密情報を信頼できない環境へ渡すことではないかという疑問や、プロンプトインジェクション（悪意ある指示を紛れ込ませる攻撃）への対策を問う声があった。\n- **失敗時の扱い**: 返金の判定は人か自動か、連鎖の途中で失敗したら誰が払うのか、もっともらしい誤りをどう防ぐのかが問われた。\n\n必要性そのものを疑い、既存の道具とプロンプトで足りるのではと見る意見もある。エージェントはお金を使いたがらず自力で済ませがちだという経験談もあり、実際に使われるかどうかには見方が分かれた。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2f6b12'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><text x='600' y='76' font-size='40' font-weight='bold'>専門のエージェントに仕事を任せる</text><rect x='50' y='256' width='260' height='180' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='180' y='336' font-weight='bold'>自分の</text><text x='180' y='378' font-weight='bold'>エージェント</text><rect x='430' y='130' width='340' height='432' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='190' font-size='34' font-weight='bold' fill='#2f6b12'>AgentJam</text><rect x='460' y='222' width='280' height='64' rx='10' fill='#ffffff'/><text x='600' y='264'>相手を探す</text><rect x='460' y='302' width='280' height='64' rx='10' fill='#ffffff'/><text x='600' y='344'>依頼を届ける</text><rect x='460' y='382' width='280' height='64' rx='10' fill='#ffffff'/><text x='600' y='424'>代金を精算する</text><rect x='460' y='462' width='280' height='64' rx='10' fill='#ffffff'/><text x='600' y='504'>認証情報を守る</text><g stroke='#2f6b12' stroke-width='4' fill='none'><path d='M314 318H424' marker-end='url(#a)'/><path d='M424 388H316' marker-end='url(#a)'/><path d='M776 178H872' marker-start='url(#a)' marker-end='url(#a)'/><path d='M776 290H872' marker-start='url(#a)' marker-end='url(#a)'/><path d='M776 402H872' marker-start='url(#a)' marker-end='url(#a)'/><path d='M776 514H872' marker-start='url(#a)' marker-end='url(#a)'/></g><text x='369' y='300'>依頼</text><text x='369' y='428'>成果</text><g fill='#ffffff' stroke='#5d6962' stroke-width='3'><rect x='880' y='130' width='270' height='96' rx='12'/><rect x='880' y='242' width='270' height='96' rx='12'/><rect x='880' y='354' width='270' height='96' rx='12'/><rect x='880' y='466' width='270' height='96' rx='12'/></g><g font-weight='bold'><text x='1015' y='170'>factory</text><text x='1015' y='282'>mail</text><text x='1015' y='394'>research</text><text x='1015' y='506'>video</text></g><g fill='#5d6962'><text x='1015' y='208'>障害調査と修正</text><text x='1015' y='320'>Gmail連携</text><text x='1015' y='432'>調べもの</text><text x='1015' y='544'>動画制作</text></g><text x='600' y='626' fill='#c4501a'>7日以内の異議が通れば全額返金</text></g></svg>",
+ "diagram_caption": "AgentJamが依頼側と専門エージェントを仲介する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

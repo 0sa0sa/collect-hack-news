@@ -1,0 +1,25 @@
+{
+ "id": "143447d58a52",
+ "url": "https://news.ycombinator.com/item?id=50927814",
+ "title": "I don't want your goddamn Claude output",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50927814",
+ "picked_on": "2026-12-17",
+ "fetched_at": "2026-12-17T00:34:11Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "同僚や知人から、Claude（Anthropic社の対話型AI）が生成した長文を次々と送りつけられることへの、強い怒りをつづった短い投稿です。投稿者は、一、二文の指示をAIに入力しただけでは専門家にも役に立つ人にもならないと述べ、生成結果をそのまま見せられること自体を拒んでいます。\n\n特に批判しているのは、長文に添えられる二種類の問いかけです。一つは、内容の意味が通っているかを受け手に尋ねるもの。投稿者は、自分で理解できていない文章を送る人は議論に加わるべきではないとします。もう一つは、対応すべき点があるかを尋ねるもの。これは何ページもの真偽不明の文章の検証を受け手に押し付ける行為であり、他人のAIが自分に仕事を割り当てているのと同じだと反発しています。\n\n口調は荒いものの、核にあるのは手間の不均衡です。作る側は短いプロンプト（AIへの指示文）で済むのに、読む側は長文を読み解き、正しさまで確かめなければなりません。投稿者はこの状況を、間違った方向に進んでいると見ています。なお、投稿は個人の不満の表明であり、具体的な事例の詳細やデータ、解決策は示されていません。",
+ "points": [
+  "AIが生成した長文を、理解も整理もせずに他人へ送る行為を強く批判している。",
+  "短い指示を入力しただけでは、専門家にも役立つ人にもならないと主張する。",
+  "自分で理解できない出力を送る人は、議論に加わるべきではないとしている。",
+  "対応の要否を受け手に尋ねるのは、検証作業の押し付けだと指摘する。"
+ ],
+ "why_you": "AIエージェントやLLMを開発や仕事に使うとき、出力を誰が読み、誰が検証の責任を持つのかという運用面の課題に直結する話です。チームでAIの生成物を共有する際の作法を考えるきっかけになります。",
+ "discussion": "共感する声が目立ちます。作る手間と読む手間の差が問題だという指摘や、出力より元のプロンプトを送ってほしいという意見が複数ありました。AIに聞いたと明かし、自分の解釈を添えたうえで原文を付けるなら受け入れられる、という声もあります。職場でエージェントがチャットに代理で返信し、組織全体が萎縮したという体験談も寄せられました。\n\n対処法は分かれています。読まずに突き返す、通話で直接質問する、無視する、丁寧に断るといった案のほか、自分のAIに返答させればよいという、冗談とも本気ともつかない意見も多く見られます。一方で、怒っても他人の行動は変わらない、HNにふさわしい投稿ではないという批判もあります。AIが他人のコードの不具合らしきものを見つけたが、真偽を確かめる時間がなく、伝えるべきか迷うという悩みも出ていました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='75' font-size='40' font-weight='bold' fill='#17211b' text-anchor='middle'>AIの長文、確かめるのは誰か</text><text x='60' y='160' font-size='30' font-weight='bold' fill='#c4501a'>そのまま送る（投稿の不満）</text><rect x='60' y='190' width='300' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='265' font-size='28' fill='#17211b' text-anchor='middle'>短い指示を入力</text><path d='M372 255 H432 M418 241 L432 255 L418 269' fill='none' stroke='#5d6962' stroke-width='4'/><rect x='450' y='190' width='300' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='265' font-size='28' fill='#17211b' text-anchor='middle'>長文を貼り付け</text><path d='M762 255 H822 M808 241 L822 255 L808 269' fill='none' stroke='#5d6962' stroke-width='4'/><rect x='840' y='190' width='300' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='5'/><text x='990' y='245' font-size='28' font-weight='bold' fill='#c4501a' text-anchor='middle'>受け手が</text><text x='990' y='287' font-size='28' font-weight='bold' fill='#c4501a' text-anchor='middle'>読解と検証</text><line x1='60' y1='370' x2='1140' y2='370' stroke='#5d6962' stroke-width='2' stroke-dasharray='8 8'/><text x='60' y='430' font-size='30' font-weight='bold' fill='#2f6b12'>解釈を添える（コメントの案）</text><rect x='60' y='460' width='300' height='130' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='210' y='535' font-size='28' fill='#17211b' text-anchor='middle'>AIに尋ねる</text><path d='M372 525 H432 M418 511 L432 525 L418 539' fill='none' stroke='#2f6b12' stroke-width='4'/><rect x='450' y='460' width='300' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='5'/><text x='600' y='515' font-size='28' font-weight='bold' fill='#2f6b12' text-anchor='middle'>送り手が</text><text x='600' y='557' font-size='28' font-weight='bold' fill='#2f6b12' text-anchor='middle'>読んで解釈</text><path d='M762 525 H822 M808 511 L822 525 L808 539' fill='none' stroke='#2f6b12' stroke-width='4'/><rect x='840' y='460' width='300' height='130' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='990' y='515' font-size='28' fill='#17211b' text-anchor='middle'>自分の見解と</text><text x='990' y='557' font-size='28' fill='#17211b' text-anchor='middle'>AIの原文を共有</text></svg>",
+ "diagram_caption": "AI出力を丸投げする場合と、解釈を添える場合の負担の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

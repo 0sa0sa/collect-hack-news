@@ -1,0 +1,26 @@
+{
+ "id": "b61b5a38823b",
+ "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+ "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50914594",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:32:02Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "楕円曲線上の2点 P と Q が与えられたとき、[x]P=Q となる最小の x を求める（または存在しないと判定する）問題は、楕円曲線暗号（鍵の安全性が、この「離散対数」を解くのが難しいことに依存する方式）の土台になっています。この preprint は、有限体上の滑らかな楕円曲線についてこの問題を L[1/2] 時間（指数時間より速いが多項式時間よりは遅い「劣指数時間」）で解くアルゴリズムを主張するものです。入力は点の位数もその素因数分解も与えず、素体と拡大体の両方、標数 2 と 3 も対象に含むとされています。出力形式のひとつは、探索が失敗した場合でも P の位数を返します。\n\n手法は、桁ベクトルの「球面」上で elliptic net の重みを合計して解を切り出し、その和を格子ガウス和へ帰着させる、というものです。固定された多項式を補間点で評価してしまえば、長い係数配列へ戻らずにテープヘッドがその場で数値計算を終えられる、と説明されています。著者は、以前の preprint が複数テープで同じ主要定数を提案していたのに対し、本稿は1本のヘッドで時間限界を証明した点が違うとしています。空間限界は両者で異なり、時間評価はすべて漸近的なものだと断られています。\n\n検証状況には強い留保が付いています。定理1.1については以前の Lean 4 証明が機械全体をカバーする一方、定理1.2は数学的証明が本文にあるだけで、その定数を持つアルゴリズム全体の end-to-end な Lean 検証はありません。7組のチェックは選んだ計算を独立評価と突き合わせたもので、アルゴリズム全体の実装ではないとされます。さらに、研究目標を著者が設定し、設計・証明・形式化・執筆には OpenAI Codex が大きく寄与したこと、本稿は主に AI が生成したもので「現バージョンでは、人間が検証しかつ理解した部分はない」ことが明記され、独立した査読が歓迎されています。",
+ "points": [
+  "有限体上の楕円曲線の離散対数を劣指数（L[1/2]）時間で解くと主張する preprint",
+  "点の位数も素因数分解も入力に要求せず、素体・拡大体や標数2,3も対象とする",
+  "桁ベクトルの球面上の elliptic net の重みの和を、格子ガウス和へ帰着させる手法",
+  "定理1.1は Lean 4 で機械全体を検証済みだが、定理1.2は全体の形式検証がない",
+  "主に AI 生成で、人間が検証かつ理解した部分はないと著者自身が明記している"
+ ],
+ "why_you": "楕円曲線暗号は TLS や署名など、ネットワーク上のほぼすべての安全な通信の土台になっているため、その解読アルゴリズムの改良はセキュリティ分野の前提に直接関わります。実用的な脅威かどうかの見極め方を含めて、興味のあるトピックに直結する話題です。",
+ "discussion": "コメントの多くは「深刻ではあるが、今すぐ危険ではない」という見方で一致しています。あるコメントは、公開されている限界が L[1/2, c=√12] であり、Pollard Rho（従来の標準的な攻撃法）との損益分岐点が現実的な計算量をはるかに超えるため、実在の曲線には歯が立たないと整理しています。別のコメントも、384ビット以下の曲線では従来手法より遅いと指摘し、いわゆる「galactic algorithm（理論上速いだけで実行不可能な手法）」だと見ています。\n\n一方で警戒も強く、index calculus でも群の付け替えでもない新しい道筋であること、j-不変量が0の曲線（secp256k1 など）では定数が √6 になるとされることから、定数がさらに下がる余地を否定できないという意見が目立ちます。そこから、耐量子方式への移行を急ぐべきだという声や、著者の元指導教員（元 IACR 編集委員）が共有したことを一定の信頼材料とみる声も出ています。また「人間が検証も理解もしていない」という但し書き自体が今後ありふれたものになる、という感想や、理解の及ばない数学に暗号の土台が移っていくことへの不安も複数書かれています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"60\" y=\"78\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">楕円曲線の離散対数を解く筋道</text><rect x=\"60\" y=\"120\" width=\"660\" height=\"95\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"90\" y=\"178\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">入力: 曲線上の点 P と Q</text><polygon points=\"380,220 400,220 390,250\" fill=\"#5d6962\"/><rect x=\"60\" y=\"255\" width=\"660\" height=\"95\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"90\" y=\"313\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">桁ベクトルの球面で和をとる</text><polygon points=\"380,355 400,355 390,385\" fill=\"#5d6962\"/><rect x=\"60\" y=\"390\" width=\"660\" height=\"95\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"90\" y=\"448\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">格子ガウス和に帰着</text><polygon points=\"380,490 400,490 390,520\" fill=\"#5d6962\"/><rect x=\"60\" y=\"525\" width=\"660\" height=\"95\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"90\" y=\"583\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">1本のテープで x を決定</text><rect x=\"790\" y=\"120\" width=\"350\" height=\"500\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"820\" y=\"185\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">論文の留保</text><text x=\"820\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">時間はすべて漸近評価</text><text x=\"820\" y=\"345\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">定理1.2は全体の</text><text x=\"820\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Lean 検証なし</text><text x=\"820\" y=\"465\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">動く実装はまだ無い</text><text x=\"820\" y=\"545\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">人間が検証も理解も</text><text x=\"820\" y=\"585\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">していない</text></svg>",
+ "diagram_caption": "球面上の和を格子ガウス和へ帰着する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "2ef729aacf5c",
+ "url": "https://cloud-lab-lovis.vercel.app",
+ "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50917360",
+ "picked_on": "2026-12-16",
+ "fetched_at": "2026-12-17T00:30:06Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Cloud Labは、ブラウザーの中で立体的な雲をリアルタイムに描くWebデモである。WebGL 2（ブラウザーからGPUを使って3D映像を描く仕組み）で動き、JavaScriptも必要になる。題名にある「ボリュメトリック」とは、雲を平らな絵ではなく、厚みのある体積として扱う描き方を指す。\n\n操作は大きく3つに分かれる。Orbitはドラッグで視点を回し、スクロールやピンチで移動するモード。Sunは光源を空の上で動かし、光の当たり方を変えるモード。Flyは案内付きの飛行を始めるモードで、途中から自分で操縦を引き継げる。キーボードでは前後左右の移動や上昇・下降のほか、雲の一時停止、別のシード（形を決める元の値）への切り替え、カメラ速度や気流の調整ができる。雲の場や光を調べる画面では、描画の各段階やプリセットを順に切り替えられる。表示中の画面はPNG画像として保存できる。\n\n取得できた本文は操作説明が中心で、雲の生成方法や光の計算、動作の軽さについての解説はない。コメントでもノイズの種類や描画方式を尋ねる声があるが、渡された範囲に作者の回答は見当たらない。ページにはGitHubへのリンクとエンジンのダウンロード項目があり、詳しい仕組みを知るにはソースコードを読む必要があると思われる。",
+ "points": [
+  "WebGL 2を使い、立体的な雲をブラウザー上でリアルタイムに描くデモである。",
+  "視点を回すOrbit、光を動かすSun、空を飛ぶFlyの3つの操作が用意されている。",
+  "雲の場や光を調べる画面があり、描画の段階やプリセットを切り替えて見られる。",
+  "ソースコードはGitHubで公開され、エンジンのダウンロード項目もある。",
+  "生成手法や性能の説明は本文になく、技術的な詳細はページの文章からは分からない。"
+ ],
+ "why_you": "ブラウザーだけで立体的な雲を描く例で、3D・Webグラフィックスの関心に直結する。視点・光・飛行の操作をマウス、タッチ、キーボードに割り当てた構成は、フロントエンドのUI設計の参考にもなる。",
+ "discussion": "見た目への称賛が最も多く、光の散乱の表現や細部の描き込み、描画の中身を調べられる機能が評価されている。太陽との位置関係で同じ雲の印象が大きく変わる点を面白がる声もある。\n\n一方、パラグライダーの操縦者だというコメントは、上昇気流や水分の凝結、雲が崩れる過程といった物理が再現されていないと指摘した。技術面では、WebGPU（より新しいGPU向けの仕組み）を使わない理由を問う声や、WebGLには汎用計算用のシェーダーがなく実装が難しいという意見がある。\n\nAIで作られたものとみて関心を持てないとする人もいれば、単純な指示ではAIにこの品質は出せないとする人もいて、見方は割れている。スマートフォンの発熱や、Windows機で画面全体が乱れたという報告もあるが、原因は分かっていない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle' fill='#17211b'><text x='600' y='72' font-size='40' font-weight='bold'>ブラウザーで雲を操る3つの方法</text><rect x='60' y='125' width='320' height='170' rx='16' fill='#e3eeda'/><text x='220' y='190' font-size='36' font-weight='bold' fill='#2f6b12'>Orbit</text><text x='220' y='248' font-size='28'>視点を回す</text><rect x='440' y='125' width='320' height='170' rx='16' fill='#e3eeda'/><text x='600' y='190' font-size='36' font-weight='bold' fill='#2f6b12'>Sun</text><text x='600' y='248' font-size='28'>光を動かす</text><rect x='820' y='125' width='320' height='170' rx='16' fill='#e3eeda'/><text x='980' y='190' font-size='36' font-weight='bold' fill='#2f6b12'>Fly</text><text x='980' y='248' font-size='28'>空を飛ぶ</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M220 295 V335 H980 V295'/><path d='M600 295 V368'/></g><path d='M588 364 L612 364 L600 384 Z' fill='#5d6962'/><rect x='260' y='388' width='680' height='110' rx='16' fill='#2f6b12'/><text x='600' y='455' font-size='34' font-weight='bold' fill='#ffffff'>WebGL 2で雲を即時に描画</text><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M400 498 V542'/><path d='M800 498 V542'/></g><path d='M388 538 L412 538 L400 558 Z' fill='#5d6962'/><path d='M788 538 L812 538 L800 558 Z' fill='#5d6962'/><rect x='220' y='562' width='360' height='76' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='400' y='610' font-size='28'>雲の場と光を調べる</text><rect x='620' y='562' width='360' height='76' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='800' y='610' font-size='28'>PNG画像で保存</text></g></svg>",
+ "diagram_caption": "3つの操作で雲を眺め、調査や保存もできる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
