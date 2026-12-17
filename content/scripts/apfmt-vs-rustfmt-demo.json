@@ -1,0 +1,297 @@
+{
+  "title": "apfmt と rustfmt をターミナルで比べる",
+  "scenes": [
+    {
+      "id": "before-version",
+      "kind": "demo",
+      "heading": "公式ツールの版を確認",
+      "lines": [
+        "まずは Rust 公式の整形ツール、rustfmt なのだ",
+        "版と、行幅 100 文字の設定を確かめるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-odd",
+      "kind": "demo",
+      "heading": "コメントが消えた",
+      "lines": [
+        "変わった位置にコメントを置いた 3 行を整形するのだ",
+        "下の出力では、宣言のコメントが 3 つ消えたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-cases",
+      "kind": "demo",
+      "heading": "自作の50例で試す",
+      "lines": [
+        "DROP はコメントが消えた例で、13 例あるのだ",
+        "asis は整形されなかった例で、17 例なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-prep",
+      "kind": "demo",
+      "heading": "公開コードを用意",
+      "lines": [
+        "次は公開コード 3 つを、2 通りの形で用意するのだ",
+        "orig は元のまま、flat は改行をつぶした版なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-format",
+      "kind": "demo",
+      "heading": "全ファイルを2回整形",
+      "lines": [
+        "全 1,124 ファイルを、2 回ずつ整形するのだ",
+        "lines は行数、その右は 100 文字を超えた行なのだ",
+        "右端の 0 は、2 回目で何も変わらなかった印なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-check",
+      "kind": "demo",
+      "heading": "コードの中身を照合",
+      "lines": [
+        "整形の前後で、コードの中身を照合するのだ",
+        "lost 0 なので、公開コードのコメントは全部無事なのだ",
+        "右の control は、わざと壊して検査を試した結果なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-compile",
+      "kind": "demo",
+      "heading": "コンパイラーで検査",
+      "lines": [
+        "整形後のコードを、コンパイラーにも検査させるのだ",
+        "3 つとも 0 errors、つまりエラーなしなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "before-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-time",
+      "kind": "demo",
+      "heading": "公式ツールの時間",
+      "lines": [
+        "整形済みのコードで、時間を 20 回ずつ計るのだ",
+        "median が中央値で、ripgrep は約 145 ミリ秒なのだ",
+        "同じコマンドを 2 組計り、ぶれの小ささも確かめたのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-8",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-after",
+      "kind": "demo",
+      "heading": "次は apfmt の番",
+      "lines": [
+        "公式ツールは、変わった位置のコメントが苦手だったのだ",
+        "ここからは apfmt に、同じ入力を渡すのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build",
+      "kind": "demo",
+      "heading": "apfmt をビルド",
+      "lines": [
+        "cargo build で、ソースから実行ファイルを作るのだ",
+        "安全のため、ネットワークは切ってあるのだ",
+        "約 19 秒で終わり、版は 0.2.0 と出たのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-odd",
+      "kind": "demo",
+      "heading": "コメントが残った",
+      "lines": [
+        "さっきと同じ 3 行なのだ。今度はコメントが全部残ったのだ",
+        "足し算の行も、カンマの後ろの空白が直っているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-cases",
+      "kind": "demo",
+      "heading": "50例すべて成功",
+      "lines": [
+        "同じ 50 例が、今度は全部 ok なのだ",
+        "97 個のコメントも、すべて残ったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-prep",
+      "kind": "demo",
+      "heading": "同じ入力を用意",
+      "lines": [
+        "公平に比べるため、同じ公開コードを用意するのだ",
+        "行数もコメントの数も、さっきと同じなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-format",
+      "kind": "demo",
+      "heading": "行数はほぼ同じ",
+      "lines": [
+        "こちらも全ファイルを 2 回ずつ整形するのだ",
+        "orig の行数の差は、合計でわずか 0.05% なのだ",
+        "warnings は、未対応の構文をそのまま写した知らせなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check",
+      "kind": "demo",
+      "heading": "中身は変わらない",
+      "lines": [
+        "コードの中身も、同じ方法で照合するのだ",
+        "こちらも lost 0 で、全ファイルの中身が一致したのだ",
+        "ふつうの公開コードなら、どちらも無事だったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compile",
+      "kind": "demo",
+      "heading": "こちらもエラーなし",
+      "lines": [
+        "コンパイラーの検査も、同じ範囲で行うのだ",
+        "3 つとも 0 errors で、問題なしなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-time",
+      "kind": "demo",
+      "heading": "速さを比べる",
+      "lines": [
+        "2 つのツールを、順番を混ぜて 20 回ずつ計るのだ",
+        "ripgrep では、apfmt が約 1.67 倍の時間なのだ",
+        "apfmt が速かったのは serde だけ。CPU 2 個での結果なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "出力どうしを比較",
+      "lines": [
+        "最後に、2 つのツールの出力どうしを比べるのだ",
+        "orig では、832 ファイルが完全に同じだったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "コメントの保持は apfmt が強く、速さは環境しだいなのだ",
+        "どちらを使うときも、整形後の差分を見ると安心なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

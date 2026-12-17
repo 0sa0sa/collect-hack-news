@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="bold">Rustの整形、コメントは残る？</text>
+<text x="48" y="154" font-size="30" fill="#2f6b12" font-weight="bold">珍しい位置のコメントを公式rustfmtは時に消し、apfmtは全部残した</text>
+<rect x="48" y="184" width="1184" height="284" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="228" font-size="26" fill="#5d6962">整形ツール＝空白や改行をそろえる道具。コメント入りの自作50例で比較</text>
+<text x="72" y="288" font-size="30" font-weight="bold">rustfmt</text>
+<text x="72" y="322" font-size="26" fill="#5d6962">公式</text>
+<rect x="230" y="250" width="388" height="84" fill="#2f6b12"/>
+<rect x="618" y="250" width="330" height="84" fill="#d8ded9"/>
+<rect x="948" y="250" width="252" height="84" fill="#c4501a"/>
+<g font-size="26" text-anchor="middle">
+<text x="424" y="284" fill="#ffffff">整形し全部残した</text>
+<text x="424" y="320" font-size="28" font-weight="bold" fill="#ffffff">20例</text>
+<text x="783" y="284">整形を見送った</text>
+<text x="783" y="320" font-size="28" font-weight="bold">17例</text>
+<text x="1074" y="284" fill="#ffffff">コメントが消えた</text>
+<text x="1074" y="320" font-size="28" font-weight="bold" fill="#ffffff">13例</text>
+</g>
+<text x="72" y="396" font-size="30" font-weight="bold">apfmt</text>
+<text x="72" y="430" font-size="26" fill="#5d6962">一から作成</text>
+<rect x="230" y="358" width="970" height="84" fill="#2f6b12"/>
+<g text-anchor="middle" fill="#ffffff">
+<text x="715" y="392" font-size="26">整形し全部残した</text>
+<text x="715" y="428" font-size="28" font-weight="bold">50例すべて</text>
+</g>
+<rect x="48" y="492" width="400" height="180" rx="12" fill="#e3eeda"/>
+<g text-anchor="middle">
+<text x="248" y="580" font-size="88" font-weight="bold" fill="#c4501a">13例</text>
+<text x="248" y="620" font-size="26">rustfmtがコメントを消去</text>
+<text x="248" y="654" font-size="26" fill="#5d6962">50例中。apfmtは0例</text>
+</g>
+<g fill="#2f6b12">
+<circle cx="496" cy="526" r="8"/>
+<circle cx="496" cy="583" r="8"/>
+<circle cx="496" cy="640" r="8"/>
+</g>
+<g font-size="30">
+<text x="522" y="537">rustfmtは警告なしで消す・見送る</text>
+<text x="522" y="594">公開コードでは両者とも消失ゼロ</text>
+<text x="522" y="651">apfmtは2CPUだと3件中2件で遅い</text>
+</g>
+</g>
+</svg>

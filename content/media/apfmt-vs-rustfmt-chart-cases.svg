@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760">
+<rect width="1280" height="760" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">コメントを変わった位置に置いた 50 例の結果</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">1 マスが 1 例。各行は 5 例ずつ</text>
+<text x="260" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="start" font-weight="700">rustfmt</text>
+<text x="670" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">○ 20　△ 17　× 13</text>
+<text x="240" y="198" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">関数の宣言</text>
+<rect x="260" y="168" width="78" height="45" rx="4" fill="#c0392b"><title>関数名の前後: コメントが消えた</title></rect>
+<text x="299" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="343" y="168" width="78" height="45" rx="4" fill="#c0392b"><title>矢印の前後: コメントが消えた</title></rect>
+<text x="382" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="426" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数リストの先頭・途中・末尾: 整形し、コメントも全部残した</title></rect>
+<text x="465" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="509" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数名と型のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="548" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="592" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>戻り値の型と本体のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="631" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<text x="240" y="248" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">ジェネリクス</text>
+<rect x="260" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>型引数の宣言の中: 整形し、コメントも全部残した</title></rect>
+<text x="299" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="343" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>トレイト境界の + のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="382" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="426" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>where の直後: 整形し、コメントも全部残した</title></rect>
+<text x="465" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="509" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>where の条件のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="548" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="592" y="218" width="78" height="45" rx="4" fill="#c0392b"><title>impl の for の前後: コメントが消えた</title></rect>
+<text x="631" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<text x="240" y="298" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">型</text>
+<rect x="260" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>参照の &amp; と型のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="299" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="343" y="268" width="78" height="45" rx="4" fill="#c0392b"><title>かっこで包んだ型の中: コメントが消えた</title></rect>
+<text x="382" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="426" y="268" width="78" height="45" rx="4" fill="#c0392b"><title>配列の型の ; のまわり: コメントが消えた</title></rect>
+<text x="465" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="509" y="268" width="78" height="45" rx="4" fill="#c0392b"><title>関数ポインターの型: コメントが消えた</title></rect>
+<text x="548" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="592" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>型引数の指定の中: 整形し、コメントも全部残した</title></rect>
+<text x="631" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<text x="240" y="348" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">use 宣言</text>
+<rect x="260" y="318" width="78" height="45" rx="4" fill="#c0392b"><title>as の前後: コメントが消えた</title></rect>
+<text x="299" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="343" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>波かっこの中の行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="382" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="426" y="318" width="78" height="45" rx="4" fill="#c0392b"><title>入れ子の空の波かっこ: コメントが消えた</title></rect>
+<text x="465" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="509" y="318" width="78" height="45" rx="4" fill="#c0392b"><title>パスの途中: コメントが消えた</title></rect>
+<text x="548" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="592" y="318" width="78" height="45" rx="4" fill="#c0392b"><title>セミコロンの前: コメントが消えた</title></rect>
+<text x="631" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<text x="240" y="398" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">構造体と列挙型</text>
+<rect x="260" y="368" width="78" height="45" rx="4" fill="#c0392b"><title>フィールドの名前と型のあいだ: コメントが消えた</title></rect>
+<text x="299" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="343" y="368" width="78" height="45" rx="4" fill="#c0392b"><title>タプル構造体のフィールド: コメントが消えた</title></rect>
+<text x="382" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="426" y="368" width="78" height="45" rx="4" fill="#c0392b"><title>列挙子の = のまわり: コメントが消えた</title></rect>
+<text x="465" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<rect x="509" y="368" width="78" height="45" rx="4" fill="#f2c94c"><title>構造体リテラルの : のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="548" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="592" y="368" width="78" height="45" rx="4" fill="#f2c94c"><title>構造体の更新記法の前後: 整形せず、元の書き方のまま出力</title></rect>
+<text x="631" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<text x="240" y="448" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">式</text>
+<rect x="260" y="418" width="78" height="45" rx="4" fill="#f2c94c"><title>let の = のあと（行コメント）: 整形せず、元の書き方のまま出力</title></rect>
+<text x="299" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="343" y="418" width="78" height="45" rx="4" fill="#f2c94c"><title>let の型のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="382" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="426" y="418" width="78" height="45" rx="4" fill="#f2c94c"><title>二項演算子の前後: 整形せず、元の書き方のまま出力</title></rect>
+<text x="465" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="509" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>メソッドチェーンの途中の行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="548" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="592" y="418" width="78" height="45" rx="4" fill="#f2c94c"><title>単項演算子と as のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="631" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<text x="240" y="498" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">if・for・loop</text>
+<rect x="260" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>if の条件の前後: 整形し、コメントも全部残した</title></rect>
+<text x="299" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="343" y="468" width="78" height="45" rx="4" fill="#f2c94c"><title>} と else のあいだ: 整形せず、元の書き方のまま出力</title></rect>
+<text x="382" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="426" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>} と else のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="465" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="509" y="468" width="78" height="45" rx="4" fill="#f2c94c"><title>for の in の前後: 整形せず、元の書き方のまま出力</title></rect>
+<text x="548" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="592" y="468" width="78" height="45" rx="4" fill="#f2c94c"><title>ラベルと return: 整形せず、元の書き方のまま出力</title></rect>
+<text x="631" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<text x="240" y="548" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">match</text>
+<rect x="260" y="518" width="78" height="45" rx="4" fill="#f2c94c"><title>=&gt; の前後: 整形せず、元の書き方のまま出力</title></rect>
+<text x="299" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="343" y="518" width="78" height="45" rx="4" fill="#f2c94c"><title>ガードのまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="382" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="426" y="518" width="78" height="45" rx="4" fill="#f2c94c"><title>パターンの | のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="465" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="509" y="518" width="78" height="45" rx="4" fill="#f2c94c"><title>match の対象の前後: 整形せず、元の書き方のまま出力</title></rect>
+<text x="548" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="592" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>腕のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="631" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<text x="240" y="598" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">クロージャ</text>
+<rect x="260" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数の中: 整形し、コメントも全部残した</title></rect>
+<text x="299" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="343" y="568" width="78" height="45" rx="4" fill="#f2c94c"><title>引数と本体のあいだ: 整形せず、元の書き方のまま出力</title></rect>
+<text x="382" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="426" y="568" width="78" height="45" rx="4" fill="#f2c94c"><title>本体の前の行コメント: 整形せず、元の書き方のまま出力</title></rect>
+<text x="465" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="509" y="568" width="78" height="45" rx="4" fill="#f2c94c"><title>move のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="548" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<rect x="592" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>1 つの式だけの波かっこの中: 整形し、コメントも全部残した</title></rect>
+<text x="631" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<text x="240" y="648" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">その他</text>
+<rect x="260" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>呼び出しの引数の区切りの前: 整形し、コメントも全部残した</title></rect>
+<text x="299" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="343" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>タプルパターンの .. のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="382" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="426" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>属性と項目のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="465" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="509" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>vec! の中: 整形し、コメントも全部残した</title></rect>
+<text x="548" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="592" y="618" width="78" height="45" rx="4" fill="#f2c94c"><title>添字と ? のまわり: 整形せず、元の書き方のまま出力</title></rect>
+<text x="631" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<text x="790" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="start" font-weight="700">apfmt</text>
+<text x="1200" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">○ 50　△ 0　× 0</text>
+<rect x="790" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>関数名の前後: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>矢印の前後: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数リストの先頭・途中・末尾: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数名と型のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="168" width="78" height="45" rx="4" fill="#d7e8fb"><title>戻り値の型と本体のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="199" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>型引数の宣言の中: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>トレイト境界の + のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>where の直後: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>where の条件のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="218" width="78" height="45" rx="4" fill="#d7e8fb"><title>impl の for の前後: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="249" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>参照の &amp; と型のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>かっこで包んだ型の中: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>配列の型の ; のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>関数ポインターの型: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="268" width="78" height="45" rx="4" fill="#d7e8fb"><title>型引数の指定の中: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="299" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>as の前後: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>波かっこの中の行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>入れ子の空の波かっこ: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>パスの途中: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="318" width="78" height="45" rx="4" fill="#d7e8fb"><title>セミコロンの前: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="349" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="368" width="78" height="45" rx="4" fill="#d7e8fb"><title>フィールドの名前と型のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="368" width="78" height="45" rx="4" fill="#d7e8fb"><title>タプル構造体のフィールド: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="368" width="78" height="45" rx="4" fill="#d7e8fb"><title>列挙子の = のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="368" width="78" height="45" rx="4" fill="#d7e8fb"><title>構造体リテラルの : のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="368" width="78" height="45" rx="4" fill="#d7e8fb"><title>構造体の更新記法の前後: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="399" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>let の = のあと（行コメント）: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>let の型のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>二項演算子の前後: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>メソッドチェーンの途中の行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="418" width="78" height="45" rx="4" fill="#d7e8fb"><title>単項演算子と as のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>if の条件の前後: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>} と else のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>} と else のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>for の in の前後: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="468" width="78" height="45" rx="4" fill="#d7e8fb"><title>ラベルと return: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="499" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>=&gt; の前後: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>ガードのまわり: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>パターンの | のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>match の対象の前後: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="518" width="78" height="45" rx="4" fill="#d7e8fb"><title>腕のあいだの行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="549" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数の中: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>引数と本体のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>本体の前の行コメント: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>move のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="568" width="78" height="45" rx="4" fill="#d7e8fb"><title>1 つの式だけの波かっこの中: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="599" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="790" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>呼び出しの引数の区切りの前: 整形し、コメントも全部残した</title></rect>
+<text x="829" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="873" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>タプルパターンの .. のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="912" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="956" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>属性と項目のあいだ: 整形し、コメントも全部残した</title></rect>
+<text x="995" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1039" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>vec! の中: 整形し、コメントも全部残した</title></rect>
+<text x="1078" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="1122" y="618" width="78" height="45" rx="4" fill="#d7e8fb"><title>添字と ? のまわり: 整形し、コメントも全部残した</title></rect>
+<text x="1161" y="649" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<rect x="120" y="698" width="36" height="30" rx="4" fill="#d7e8fb"/><text x="138" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">○</text>
+<text x="168" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">整形し、コメントも全部残した</text>
+<rect x="500" y="698" width="36" height="30" rx="4" fill="#f2c94c"/><text x="518" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">△</text>
+<text x="548" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">整形せず、元の書き方のまま出力</text>
+<rect x="880" y="698" width="36" height="30" rx="4" fill="#c0392b"/><text x="898" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">×</text>
+<text x="928" y="720" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">コメントが消えた</text>
+</svg>

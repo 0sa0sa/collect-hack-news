@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700">
+<rect width="1280" height="700" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">整形済みのコードにコマンドを実行した時間（ms、短いほど速い）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">2 CPU のコンテナ。棒は 20 回の中央値、細い線は最小〜最大</text>
+<rect x="170" y="122" width="22" height="22" rx="4" fill="#257de0"/><text x="202" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">cargo fmt</text>
+<rect x="500" y="122" width="22" height="22" rx="4" fill="#f47230"/><text x="532" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">cargo apfmt（2 スレッド）</text>
+<rect x="830" y="122" width="22" height="22" rx="4" fill="#00b894"/><text x="862" y="141" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">cargo apfmt -j 1（1 スレッド）</text>
+<line x1="170.0" x2="170.0" y1="170" y2="640" stroke="#e5e5e5"/><text x="170.0" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="305.7142857142857" x2="305.7142857142857" y1="170" y2="640" stroke="#e5e5e5"/><text x="305.7142857142857" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="441.42857142857144" x2="441.42857142857144" y1="170" y2="640" stroke="#e5e5e5"/><text x="441.42857142857144" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="577.1428571428571" x2="577.1428571428571" y1="170" y2="640" stroke="#e5e5e5"/><text x="577.1428571428571" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="712.8571428571429" x2="712.8571428571429" y1="170" y2="640" stroke="#e5e5e5"/><text x="712.8571428571429" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<line x1="848.5714285714286" x2="848.5714285714286" y1="170" y2="640" stroke="#e5e5e5"/><text x="848.5714285714286" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<line x1="984.2857142857143" x2="984.2857142857143" y1="170" y2="640" stroke="#e5e5e5"/><text x="984.2857142857143" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">600</text>
+<line x1="1120.0" x2="1120.0" y1="170" y2="640" stroke="#e5e5e5"/><text x="1120.0" y="668" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">700</text>
+<text x="154" y="255" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">ripgrep</text>
+<path d="M170,185 h207.0 q4,0 4,4 v28 q0,4 -4,4 h-207.0 z" fill="#257de0"><title>ripgrep cargo fmt: 155.5 ms</title></path>
+<line x1="362.1" x2="439.0" y1="203" y2="203" stroke="#191919" stroke-width="2"/>
+<text x="449.0264285714286" y="210" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">155 ms</text>
+<path d="M170,227 h347.8 q4,0 4,4 v28 q0,4 -4,4 h-347.8 z" fill="#f47230"><title>ripgrep cargo apfmt（2 スレッド）: 259.2 ms</title></path>
+<line x1="503.6" x2="595.9" y1="245" y2="245" stroke="#191919" stroke-width="2"/>
+<text x="605.8578571428571" y="252" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">259 ms</text>
+<path d="M170,269 h638.0 q4,0 4,4 v28 q0,4 -4,4 h-638.0 z" fill="#00b894"><title>ripgrep cargo apfmt -j 1（1 スレッド）: 473.1 ms</title></path>
+<line x1="769.8" x2="948.6" y1="287" y2="287" stroke="#191919" stroke-width="2"/>
+<text x="958.62" y="294" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">473 ms</text>
+<text x="154" y="410" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">serde</text>
+<path d="M170,340 h135.6 q4,0 4,4 v28 q0,4 -4,4 h-135.6 z" fill="#257de0"><title>serde cargo fmt: 102.9 ms</title></path>
+<line x1="306.1" x2="320.9" y1="358" y2="358" stroke="#191919" stroke-width="2"/>
+<text x="330.94142857142856" y="365" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">103 ms</text>
+<path d="M170,382 h108.2 q4,0 4,4 v28 q0,4 -4,4 h-108.2 z" fill="#f47230"><title>serde cargo apfmt（2 スレッド）: 82.7 ms</title></path>
+<line x1="276.6" x2="287.1" y1="400" y2="400" stroke="#191919" stroke-width="2"/>
+<text x="297.10785714285714" y="407" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">83 ms</text>
+<path d="M170,424 h209.7 q4,0 4,4 v28 q0,4 -4,4 h-209.7 z" fill="#00b894"><title>serde cargo apfmt -j 1（1 スレッド）: 157.5 ms</title></path>
+<line x1="378.5" x2="390.6" y1="442" y2="442" stroke="#191919" stroke-width="2"/>
+<text x="400.64428571428573" y="449" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">157 ms</text>
+<text x="154" y="565" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">tokio</text>
+<path d="M170,495 h288.1 q4,0 4,4 v28 q0,4 -4,4 h-288.1 z" fill="#257de0"><title>tokio cargo fmt: 215.2 ms</title></path>
+<line x1="448.5" x2="479.6" y1="513" y2="513" stroke="#191919" stroke-width="2"/>
+<text x="489.605" y="520" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">215 ms</text>
+<path d="M170,537 h455.1 q4,0 4,4 v28 q0,4 -4,4 h-455.1 z" fill="#f47230"><title>tokio cargo apfmt（2 スレッド）: 338.3 ms</title></path>
+<line x1="618.5" x2="652.6" y1="555" y2="555" stroke="#191919" stroke-width="2"/>
+<text x="662.6" y="562" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">338 ms</text>
+<path d="M170,579 h823.8 q4,0 4,4 v28 q0,4 -4,4 h-823.8 z" fill="#00b894"><title>tokio cargo apfmt -j 1（1 スレッド）: 609.9 ms</title></path>
+<line x1="971.3" x2="1036.3" y1="597" y2="597" stroke="#191919" stroke-width="2"/>
+<text x="1046.3185714285714" y="604" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">610 ms</text>
+</svg>

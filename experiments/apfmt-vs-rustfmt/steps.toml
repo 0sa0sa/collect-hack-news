@@ -1,0 +1,105 @@
+# before: rustfmt 1.100.1's official component; after: apfmt built from source at a pinned commit.
+# Same files (ripgrep 16.0.0, serde 1.0.230, tokio 1.54.2), same rustfmt.toml (max_width = 100).
+# [fetch] only downloads; apfmt is compiled in a step, with --network none.
+# `uv run digest term apfmt-vs-rustfmt`
+title = "Rust の整形ツール: rustfmt と apfmt を同じコードで比べる"
+
+[fetch]
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "rustfmt（Rust 公式の整形ツール）"
+show = ["rustfmt.toml", "cases.rs#L1-L12"]
+artifacts = ["results/rustfmt/*.json"]
+
+  [[side.step]]
+  title = "版を確かめる"
+  cmd = ". ./env.sh && rustfmt --version && cat rustfmt.toml"
+  expect = "rustfmt 1.11.0-stable (20ddd01716"
+
+  [[side.step]]
+  title = "コメントを変わった位置に置いた 3 行を整形する"
+  cmd = ". ./env.sh && cat odd.rs && echo '--- rustfmt ---' && rustfmt --edition 2024 < odd.rs"
+  expect = "fn add(x: u8, y: u8) -> u8 {"
+
+  [[side.step]]
+  title = "自作の 50 例: コメントは残るか、整形を諦めないか"
+  cmd = ". ./env.sh && python3 lab.py cases rustfmt"
+  expect = "errors 0"
+
+  [[side.step]]
+  title = "3 つの公開クレートを用意する（そのままの版と、改行をつぶした版）"
+  cmd = ". ./env.sh && python3 lab.py prep"
+  expect = "tokio     811 files"
+
+  [[side.step]]
+  title = "全ファイルを 2 回ずつ整形する"
+  cmd = ". ./env.sh && python3 lab.py format rustfmt"
+  expect = "flat tokio"
+
+  [[side.step]]
+  title = "コードの中身とコメントが変わっていないか調べる"
+  cmd = ". ./env.sh && python3 lab.py check rustfmt"
+  expect = "flat tokio"
+
+  [[side.step]]
+  title = "整形後のコードをコンパイラーに検査させる"
+  cmd = ". ./env.sh && python3 lab.py compiles rustfmt"
+  expect = "--all-targets: exit 0"
+
+  [[side.step]]
+  title = "cargo fmt の時間を計る（各 20 回、同じコマンドを 2 組）"
+  cmd = ". ./env.sh && python3 lab.py time rustfmt rustfmt rustfmt-again"
+  expect = "n=20"
+
+[[side]]
+name = "after"
+title = "apfmt（レイアウト全体を比べる新しい整形ツール）"
+show = ["rslex.py#L67-L79"]
+artifacts = ["results/apfmt/*.json"]
+
+  [[side.step]]
+  title = "apfmt をソースからビルドする（ネットワークなし）"
+  cmd = ". ./env.sh && cargo build --release --locked --manifest-path /work/cache/src/apfmt/Cargo.toml --target-dir /tmp/apfmt 2>&1 | tail -3 && apfmt --version"
+  expect = "apfmt 0.2.0"
+
+  [[side.step]]
+  title = "コメントを変わった位置に置いた 3 行を整形する"
+  cmd = ". ./env.sh && cat odd.rs && echo '--- apfmt ---' && apfmt --edition 2024 < odd.rs"
+  expect = "/* 合計 */ -> "
+
+  [[side.step]]
+  title = "自作の 50 例: コメントは残るか、整形を諦めないか"
+  cmd = ". ./env.sh && python3 lab.py cases apfmt"
+  expect = "errors 0"
+
+  [[side.step]]
+  title = "3 つの公開クレートを用意する（Before と同じ入力）"
+  cmd = ". ./env.sh && python3 lab.py prep"
+  expect = "tokio     811 files"
+
+  [[side.step]]
+  title = "全ファイルを 2 回ずつ整形する"
+  cmd = ". ./env.sh && python3 lab.py format apfmt"
+  expect = "flat tokio"
+
+  [[side.step]]
+  title = "コードの中身とコメントが変わっていないか調べる"
+  cmd = ". ./env.sh && python3 lab.py check apfmt"
+  expect = "flat tokio"
+
+  [[side.step]]
+  title = "整形後のコードをコンパイラーに検査させる"
+  cmd = ". ./env.sh && python3 lab.py compiles apfmt"
+  expect = "--all-targets: exit 0"
+
+  [[side.step]]
+  title = "cargo apfmt と cargo fmt の時間を交互に計る（各 20 回）"
+  cmd = ". ./env.sh && python3 lab.py time apfmt rustfmt rustfmt-again apfmt apfmt-j1 metadata"
+  expect = "n=20"
+
+  [[side.step]]
+  title = "2 つのツールの出力どうしを比べる"
+  cmd = ". ./env.sh && python3 lab.py compare"
+  expect = "flat tokio"
