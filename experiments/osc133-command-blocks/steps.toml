@@ -1,0 +1,86 @@
+# Technique only (OSC 133 marks vs guessing prompts); Termina / Lyra is neither fetched nor run.
+# No [fetch]: bash 5.2 and the Python standard library in the sandbox image are enough.
+# `uv run digest term osc133-command-blocks`
+title = "コマンドの区切りを、見た目で推測するか目印で読むか"
+
+[[side]]
+name = "before"
+title = "プロンプトの見た目を正規表現で推測"
+show = ["before/bashrc", "lab/parsers.py"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "正解を検算: 200 件を 1 つずつ bash -c で実行"
+  cmd = "python3 lab/workload.py check"
+  expect = "200 commands, 0 disagree"
+
+  [[side.step]]
+  title = "端末に届くバイト列を見る（目印なし）"
+  cmd = "python3 lab/blocks.py raw --shell before"
+  expect = "echo hi"
+
+  [[side.step]]
+  title = "6 件だけ打って、正規表現で切り分ける"
+  cmd = "python3 lab/blocks.py demo --shell before --parser regex"
+  expect = "6 commands typed"
+
+  [[side.step]]
+  title = "200 件 × 10 通りの順序: 一般的な正規表現"
+  cmd = "python3 lab/blocks.py score --shell before --parser regex --out results/before/regex.json"
+  expect = "truth: 200"
+
+  [[side.step]]
+  title = "同じ記録: 自分のユーザー名とホスト名を知る正規表現"
+  cmd = "python3 lab/blocks.py score --shell before --parser regex-tuned --out results/before/regex-tuned.json"
+  expect = "truth: 200"
+
+[[side]]
+name = "after"
+title = "OSC 133 の目印を読む"
+show = ["after/bashrc"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "bash に足した設定を見る"
+  cmd = "cat after/bashrc"
+  expect = "133;D"
+
+  [[side.step]]
+  title = "端末に届くバイト列を見る（目印あり）"
+  cmd = "python3 lab/blocks.py raw --shell after"
+  expect = "133;D;1"
+
+  [[side.step]]
+  title = "同じ 6 件を打って、目印で切り分ける"
+  cmd = "python3 lab/blocks.py demo --shell after --parser marks"
+  expect = "marks found 6 blocks"
+
+  [[side.step]]
+  title = "200 件 × 10 通りの順序: 目印をそのまま信じる"
+  cmd = "python3 lab/blocks.py score --shell after --parser marks --out results/after/marks.json"
+  expect = "truth: 200"
+
+  [[side.step]]
+  title = "同じ記録: 規則を 2 つ足した読み取り"
+  cmd = "python3 lab/blocks.py score --shell after --parser marks-strict --out results/after/marks-strict.json"
+  expect = "truth: 200"
+
+  [[side.step]]
+  title = "対照: 目印つきの記録を、正規表現で読む"
+  cmd = "python3 lab/blocks.py score --shell after --parser regex --out results/after/control-regex-on-marks.json"
+  expect = "truth: 200"
+
+  [[side.step]]
+  title = "対照: 目印を出さない bash を、目印で読む"
+  cmd = "python3 lab/blocks.py score --shell before --parser marks-strict --out results/after/control-marks-on-plain.json"
+  expect = "blocks found per session: 0.0"
+
+  [[side.step]]
+  title = "目印の手間: true を 1,000 回 × 30"
+  cmd = "python3 lab/bench.py --reps 30 --out results/after/bench.json"
+  expect = "microseconds per command"
+
+  [[side.step]]
+  title = "Before と並べて数字をまとめる"
+  cmd = "python3 lab/compare.py /work/out/results/before results/after"
+  expect = "summary written"

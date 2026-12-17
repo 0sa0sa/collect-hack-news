@@ -1,0 +1,9 @@
+# After: the same prompt, plus OSC 133 marks (invisible to the user).
+#   A prompt start   B command start   C output start   D;<status> command end
+# aid=<random> tags this session's marks; a parser may use it to spot foreign ones.
+__aid=$(od -An -N8 -tx8 /dev/urandom); __aid=${__aid// /}
+__osc_done() { local s=$?; printf '\e]133;D;%s;aid=%s\a' "$s" "$__aid"; return "$s"; }
+PROMPT_COMMAND=__osc_done
+PS0='\e]133;C;aid=$__aid\a'
+PS1='\[\e]133;A;aid=$__aid\a\]\u@\h:\w\$ \[\e]133;B;aid=$__aid\a\]'
+PS2='\[\e]133;A;k=s;aid=$__aid\a\]> \[\e]133;B;aid=$__aid\a\]'

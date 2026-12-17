@@ -1,0 +1,243 @@
+{
+  "title": "ターミナルはコマンドの区切りをどう知るのか",
+  "scenes": [
+    {
+      "id": "intro",
+      "kind": "title",
+      "heading": "区切りの見つけ方を比べた",
+      "lines": [
+        "ターミナルは、コマンドの区切りをどう知るのだ？",
+        "見た目からの推測と、専用の目印を比べたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "terminal-and-shell",
+      "kind": "diagram",
+      "heading": "ターミナルとシェル",
+      "lines": [
+        "黒い画面の裏では、2 つのプログラムが動くのだ。",
+        "シェルは、打ったコマンドを実行する係なのだ。",
+        "ターミナルは、返ってきた文字を画面に描く係。",
+        "今回のシェルは、バッシュを使ったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>ターミナルとシェルは別のもの</text><circle cx='150' cy='300' r='80' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='150' y='311' font-size='30' text-anchor='middle'>あなた</text><rect x='380' y='200' width='320' height='200' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='4'/><text x='540' y='285' font-size='36' font-weight='bold' text-anchor='middle'>ターミナル</text><text x='540' y='340' font-size='28' text-anchor='middle'>文字を画面に描く</text><rect x='900' y='200' width='320' height='200' rx='14' fill='#f1f5f9' stroke='#0f172a' stroke-width='4'/><text x='1060' y='285' font-size='36' font-weight='bold' text-anchor='middle'>シェル</text><text x='1060' y='340' font-size='28' text-anchor='middle'>コマンドを実行</text><path d='M245 300 H350' stroke='#64748b' stroke-width='5'/><polygon points='350,288 372,300 350,312' fill='#64748b'/><path d='M710 260 H868' stroke='#64748b' stroke-width='5'/><polygon points='868,248 890,260 868,272' fill='#64748b'/><text x='800' y='238' font-size='26' text-anchor='middle' fill='#64748b'>キー入力</text><path d='M890 340 H732' stroke='#2563eb' stroke-width='5'/><polygon points='732,328 710,340 732,352' fill='#2563eb'/><text x='800' y='385' font-size='26' text-anchor='middle' fill='#2563eb'>文字の列</text><rect x='180' y='510' width='920' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='572' font-size='32' text-anchor='middle'>ターミナルに届くのは 1 本の列だけ</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "ターミナルは描く係、シェルは実行する係",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "one-mixed-stream",
+      "kind": "diagram",
+      "heading": "全部が混ざって届く",
+      "lines": [
+        "入力を待つときに出る文字が、プロンプトなのだ。",
+        "プロンプトもコマンドも出力も、混ざって届くのだ。",
+        "どこからが出力か、という印は入っていないのだ。",
+        "これでは、直前の出力だけのコピーも難しいのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>区切りの印は入っていない</text><text x='60' y='190' font-size='28' fill='#64748b'>実際に届くもの</text><rect x='60' y='210' width='1160' height='100' rx='10' fill='#0f172a'/><text x='100' y='272' font-size='34' fill='#ffffff'>user@host:~$ echo hi <tspan fill='#94a3b8' font-size='26'>改行</tspan> hi <tspan fill='#94a3b8' font-size='26'>改行</tspan> user@host:~$</text><path d='M640 335 V385' stroke='#64748b' stroke-width='6'/><polygon points='624,385 656,385 640,412' fill='#64748b'/><text x='60' y='440' font-size='28' fill='#64748b'>知りたい区切り</text><rect x='60' y='460' width='370' height='130' rx='10' fill='#e2e8f0' stroke='#64748b' stroke-width='3'/><text x='245' y='512' font-size='30' font-weight='bold' text-anchor='middle'>プロンプト</text><text x='245' y='560' font-size='28' text-anchor='middle'>user@host:~$</text><rect x='455' y='460' width='370' height='130' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='640' y='512' font-size='30' font-weight='bold' text-anchor='middle'>コマンド</text><text x='640' y='560' font-size='28' text-anchor='middle'>echo hi</text><rect x='850' y='460' width='370' height='130' rx='10' fill='#ffffff' stroke='#0f172a' stroke-width='3'/><text x='1035' y='512' font-size='30' font-weight='bold' text-anchor='middle'>出力</text><text x='1035' y='560' font-size='28' text-anchor='middle'>hi</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "プロンプト・コマンド・出力は 1 本の列に混ざる",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "osc133-marks",
+      "kind": "diagram",
+      "heading": "OSC 133 という目印",
+      "lines": [
+        "そこで、シェルが区切りを知らせる目印があるのだ。",
+        "画面には出ない、A から D までの 4 つなのだ。",
+        "本のしおりを、列に挟んでいくイメージなのだ。",
+        "D には、成功か失敗かを表す番号も付くのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>OSC 133: 画面に出ない 4 つの目印</text><rect x='180' y='330' width='307' height='100' fill='#e2e8f0'/><rect x='487' y='330' width='306' height='100' fill='#dbeafe'/><rect x='793' y='330' width='307' height='100' fill='#f1f5f9'/><text x='333' y='391' font-size='32' text-anchor='middle'>プロンプト</text><text x='640' y='391' font-size='32' text-anchor='middle'>コマンド</text><text x='946' y='391' font-size='32' text-anchor='middle'>出力</text><g stroke='#2563eb' stroke-width='5'><path d='M180 240 V450'/><path d='M487 240 V450'/><path d='M793 240 V450'/><path d='M1100 240 V450'/></g><g fill='#2563eb'><circle cx='180' cy='210' r='44'/><circle cx='487' cy='210' r='44'/><circle cx='793' cy='210' r='44'/><circle cx='1100' cy='210' r='44'/></g><g fill='#ffffff' font-size='42' font-weight='bold' text-anchor='middle'><text x='180' y='225'>A</text><text x='487' y='225'>B</text><text x='793' y='225'>C</text><text x='1100' y='225'>D</text></g><g font-size='26' text-anchor='middle'><text x='180' y='495'>プロンプトの始まり</text><text x='487' y='495'>プロンプトの終わり</text><text x='793' y='495'>出力の始まり</text><text x='1100' y='495'>終わりと終了コード</text></g><rect x='290' y='560' width='700' height='90' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='616' font-size='30' text-anchor='middle'>終了コード: 0 は成功、それ以外は失敗</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "two-approaches",
+      "kind": "diagram",
+      "heading": "推測と目印を比べる",
+      "lines": [
+        "きっかけは、目印を使う自作ターミナルの記事なのだ。",
+        "本体は動かさず、この技法だけを取り出したのだ。",
+        "推測と目印を 2 種類ずつ、4 方式で比べるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>比べた 2 つのやり方</text><rect x='60' y='150' width='540' height='480' rx='16' fill='#ffffff' stroke='#64748b' stroke-width='4'/><rect x='680' y='150' width='540' height='480' rx='16' fill='#ffffff' stroke='#2563eb' stroke-width='4'/><text x='330' y='215' font-size='36' font-weight='bold' text-anchor='middle' fill='#64748b'>Before: 推測</text><text x='950' y='215' font-size='36' font-weight='bold' text-anchor='middle' fill='#2563eb'>After: 目印</text><text x='330' y='290' font-size='28' text-anchor='middle'>プロンプトに似た形を探す</text><text x='950' y='290' font-size='28' text-anchor='middle'>A・B・C・D を読む</text><rect x='100' y='340' width='460' height='110' rx='10' fill='#f1f5f9'/><text x='330' y='385' font-size='30' font-weight='bold' text-anchor='middle'>一般</text><text x='330' y='427' font-size='26' text-anchor='middle'>誰か@どこか の形を探す</text><rect x='100' y='480' width='460' height='110' rx='10' fill='#f1f5f9'/><text x='330' y='525' font-size='30' font-weight='bold' text-anchor='middle'>調整済み</text><text x='330' y='567' font-size='26' text-anchor='middle'>自分の名前を知っている</text><rect x='720' y='340' width='460' height='110' rx='10' fill='#dbeafe'/><text x='950' y='385' font-size='30' font-weight='bold' text-anchor='middle'>そのまま</text><text x='950' y='427' font-size='26' text-anchor='middle'>目印をすべて信じる</text><rect x='720' y='480' width='460' height='110' rx='10' fill='#dbeafe'/><text x='950' y='525' font-size='30' font-weight='bold' text-anchor='middle'>規則 2 つ追加</text><text x='950' y='567' font-size='26' text-anchor='middle'>例外の扱いを足す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "推測 2 種類と目印 2 種類、計 4 方式を比較",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "how-measured",
+      "kind": "diagram",
+      "heading": "正解つきの 200 件",
+      "lines": [
+        "まず、出力が前もって分かる 200 件を用意したのだ。",
+        "順序を変えて 10 回、バッシュに打ち込んだのだ。",
+        "1 文字でもずれたら、不正解として数えるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>計測の手順</text><path d='M110 200 V590' stroke='#cbd5e1' stroke-width='8'/><g fill='#2563eb'><circle cx='110' cy='200' r='36'/><circle cx='110' cy='330' r='36'/><circle cx='110' cy='460' r='36'/><circle cx='110' cy='590' r='36'/></g><g fill='#ffffff' font-size='34' font-weight='bold' text-anchor='middle'><text x='110' y='212'>1</text><text x='110' y='342'>2</text><text x='110' y='472'>3</text><text x='110' y='602'>4</text></g><g font-size='32'><text x='180' y='211'>正解の分かる 200 件を用意</text><text x='180' y='341'>順序を変えて 10 回打ち込む</text><text x='180' y='471'>4 つの方式で切り出す</text><text x='180' y='601'>正解と照らし合わせる</text></g><rect x='760' y='220' width='460' height='350' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='990' y='285' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>正解とする条件</text><text x='810' y='360' font-size='30'>・コマンドが完全一致</text><text x='810' y='430' font-size='30'>・出力が完全一致</text><text x='810' y='500' font-size='30'>・余分なブロックなし</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "正解つき 200 件を 10 通りの順序で打って照合",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "demo-regex",
+      "kind": "demo",
+      "heading": "推測で切り分ける",
+      "lines": [
+        "まず、目印なしで届く列を見るのだ。",
+        "6 件打ったのに、8 個のブロックが出たのだ。",
+        "7 番の exit は、打っていないコマンドなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "why-regex-fails",
+      "kind": "diagram",
+      "heading": "推測が外れた理由",
+      "lines": [
+        "改行なしの出力は、次のプロンプトにくっつくのだ。",
+        "だから、出力が空だと判定されてしまったのだ。",
+        "記録の中の古いプロンプトも、本物に見えたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>見た目の推測が外れた 2 か所</text><text x='60' y='180' font-size='30' font-weight='bold'>末尾に改行がない出力</text><rect x='60' y='200' width='680' height='90' rx='10' fill='#0f172a'/><text x='95' y='256' font-size='32' fill='#ffffff'><tspan fill='#fca5a5'>done-0</tspan>user@host:~$</text><path d='M760 245 H815' stroke='#dc2626' stroke-width='5'/><polygon points='815,232 840,245 815,258' fill='#dc2626'/><text x='860' y='255' font-size='28' fill='#dc2626'>くっついて出力が消える</text><text x='60' y='375' font-size='30' font-weight='bold'>過去の作業記録の表示</text><rect x='60' y='395' width='680' height='90' rx='10' fill='#0f172a'/><text x='95' y='451' font-size='32' fill='#ffffff'>user@host:~$ <tspan fill='#fca5a5'>make test-0</tspan></text><path d='M760 440 H815' stroke='#dc2626' stroke-width='5'/><polygon points='815,427 840,440 815,453' fill='#dc2626'/><text x='860' y='450' font-size='28' fill='#dc2626'>本物と取り違える</text><rect x='260' y='555' width='760' height='100' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='3'/><text x='640' y='617' font-size='34' font-weight='bold' text-anchor='middle'>打ったのは 6 件、見つけたのは 8 個</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "改行なしの出力と、記録の中のプロンプトで失敗",
+        "after_heading": "まず 6 件で見る"
+      }
+    },
+    {
+      "id": "demo-marks",
+      "kind": "demo",
+      "heading": "目印で切り分ける",
+      "lines": [
+        "設定を足すと、A から D の目印が届くのだ。",
+        "同じ 6 件が、今度は 6 個に正しく切れたのだ。",
+        "2 番の status は 1。失敗したことも分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "accuracy-bars",
+      "kind": "diagram",
+      "heading": "200 件での正解率",
+      "lines": [
+        "一般的な推測の正解率は、65% だったのだ。",
+        "自分の名前を教えても、85% で止まったのだ。",
+        "目印をそのまま読むと、90% まで上がったのだ。",
+        "でも 100% ではない。目印にも穴があったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>区切りの正解率（200 件）</text><g font-size='30' text-anchor='end'><text x='390' y='216'>推測・一般</text><text x='390' y='326'>推測・調整済み</text><text x='390' y='436'>目印・そのまま</text><text x='390' y='546'>目印・規則 2 つ追加</text></g><g fill='#f1f5f9'><rect x='420' y='170' width='640' height='70'/><rect x='420' y='280' width='640' height='70'/><rect x='420' y='390' width='640' height='70'/><rect x='420' y='500' width='640' height='70'/></g><rect x='420' y='170' width='416' height='70' fill='#94a3b8'/><rect x='420' y='280' width='544' height='70' fill='#94a3b8'/><rect x='420' y='390' width='576' height='70' fill='#2563eb'/><rect x='420' y='500' width='640' height='70' fill='#2563eb'/><g font-size='38' font-weight='bold'><text x='1085' y='219'>65%</text><text x='1085' y='329'>85%</text><text x='1085' y='439'>90%</text><text x='1085' y='549'>100%</text></g><text x='640' y='650' font-size='28' text-anchor='middle' fill='#64748b'>割合は、選んだコマンドの配合で決まる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "4 方式の正解率。割合は選んだ配合での値",
+        "after_heading": "200 件での正解率"
+      }
+    },
+    {
+      "id": "why-marks-fail",
+      "kind": "diagram",
+      "heading": "目印も失敗した",
+      "lines": [
+        "文法の間違いだと、コマンドは実行されないのだ。",
+        "だから、出力の始まりを示す C が来ないのだ。",
+        "古い目印入りの記録を表示しても、だまされるのだ。",
+        "そこで、乱数の合言葉などの規則を 2 つ足したのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>目印の 2 つの穴と、足した規則</text><path d='M640 150 V650' stroke='#cbd5e1' stroke-width='3'/><text x='330' y='195' font-size='34' font-weight='bold' text-anchor='middle'>構文エラー</text><text x='950' y='195' font-size='34' font-weight='bold' text-anchor='middle'>目印を含む出力</text><g fill='#dbeafe' stroke='#2563eb' stroke-width='3'><rect x='75' y='250' width='105' height='90' rx='10'/><rect x='210' y='250' width='105' height='90' rx='10'/><rect x='480' y='250' width='105' height='90' rx='10'/><rect x='690' y='250' width='88' height='90' rx='10'/><rect x='798' y='250' width='88' height='90' rx='10'/><rect x='906' y='250' width='88' height='90' rx='10'/><rect x='1122' y='250' width='88' height='90' rx='10'/></g><rect x='345' y='250' width='105' height='90' rx='10' fill='#ffffff' stroke='#dc2626' stroke-width='4' stroke-dasharray='10 8'/><rect x='1014' y='250' width='88' height='90' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='4'/><g font-size='34' font-weight='bold' text-anchor='middle'><text x='127' y='307'>A</text><text x='262' y='307'>B</text><text x='397' y='307' fill='#dc2626'>C</text><text x='532' y='307'>D;2</text><text x='734' y='307'>A</text><text x='842' y='307'>B</text><text x='950' y='307'>C</text><text x='1058' y='307' fill='#dc2626'>D;7</text><text x='1166' y='307'>D</text></g><text x='397' y='390' font-size='28' text-anchor='middle' fill='#dc2626'>C が来ない</text><text x='1058' y='390' font-size='28' text-anchor='middle' fill='#dc2626'>古い記録の目印</text><rect x='70' y='460' width='520' height='150' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='330' y='515' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>規則</text><text x='330' y='570' font-size='28' text-anchor='middle'>打った行の次からを出力とみなす</text><rect x='690' y='460' width='520' height='150' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='950' y='515' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>規則</text><text x='950' y='570' font-size='28' text-anchor='middle'>乱数が違う目印は無視する</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "C が来ない場合と、古い目印が紛れる場合",
+        "after_heading": "目印が失敗した 2 種類"
+      }
+    },
+    {
+      "id": "demo-strict",
+      "kind": "demo",
+      "heading": "規則を足した結果",
+      "lines": [
+        "目印をそのまま信じた結果は、ALL の行が 90。",
+        "syntax と rawmarks の区切りが 0 なのだ。",
+        "規則を 2 つ足すと、全種類が 100 になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "mark-overhead",
+      "kind": "diagram",
+      "heading": "目印の手間はわずか",
+      "lines": [
+        "目印を出すと、時間は約 1.9 倍になったのだ。",
+        "でも差は、1 回あたり 12.7 マイクロ秒なのだ。",
+        "ミリ秒に直すと、約 0.013 ミリ秒なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>コマンド 1 回あたりの時間</text><text x='60' y='145' font-size='26' fill='#64748b'>何もしない true の中央値（マイクロ秒）</text><path d='M60 580 H800' stroke='#0f172a' stroke-width='3'/><rect x='110' y='406' width='140' height='174' fill='#94a3b8'/><rect x='360' y='254' width='140' height='326' fill='#2563eb'/><rect x='610' y='404' width='140' height='176' fill='#94a3b8'/><g font-size='36' font-weight='bold' text-anchor='middle'><text x='180' y='388'>14.5</text><text x='430' y='236'>27.2</text><text x='680' y='386'>14.7</text></g><g font-size='28' text-anchor='middle'><text x='180' y='630'>目印なし</text><text x='430' y='630'>目印あり</text><text x='680' y='630'>なし（再測定）</text></g><rect x='860' y='260' width='360' height='240' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1040' y='320' font-size='30' text-anchor='middle'>増えた時間</text><text x='1040' y='390' font-size='48' font-weight='bold' text-anchor='middle' fill='#2563eb'>12.7</text><text x='1040' y='435' font-size='28' text-anchor='middle'>マイクロ秒</text><text x='1040' y='478' font-size='26' text-anchor='middle' fill='#64748b'>約 0.013 ミリ秒</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "目印で増えた時間は 1 回 12.7 マイクロ秒",
+        "after_heading": "目印を出す手間"
+      }
+    },
+    {
+      "id": "what-numbers-mean",
+      "kind": "diagram",
+      "heading": "数字の読み方",
+      "lines": [
+        "失敗しやすい出力を、わざと多めに入れたのだ。",
+        "だから、ふだんの失敗率とは違うのだ。",
+        "100% も、失敗を見てから規則を足した結果なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='60' y='150' width='1160' height='190' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='60' y='150' width='280' height='190' fill='#2563eb'/><text x='200' y='257' font-size='34' font-weight='bold' text-anchor='middle' fill='#ffffff'>示すこと</text><text x='390' y='228' font-size='30'>・種類ごとの当たり外れ</text><text x='390' y='290' font-size='30'>・目印を出す手間の大きさ</text><rect x='60' y='380' width='1160' height='260' fill='#ffffff' stroke='#dc2626' stroke-width='3'/><rect x='60' y='380' width='280' height='260' fill='#dc2626'/><text x='200' y='522' font-size='34' font-weight='bold' text-anchor='middle' fill='#ffffff'>示さないこと</text><text x='390' y='455' font-size='30'>・ふだんの作業での失敗率</text><text x='390' y='520' font-size='30'>・初めて見る入力での 100%</text><text x='390' y='585' font-size='30'>・画面に描く時間</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "割合はふだんの作業での失敗率ではない",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "wrap-up",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "推測は、プロンプトに似た行が混ざると弱いのだ。",
+        "目印は強いけれど、例外への備えも要るのだ。",
+        "別のシェルや接続先のサーバーでは、まだ未検証なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x='60' y='95' font-size='42' font-weight='bold'>まとめ</text><rect x='60' y='160' width='360' height='330' rx='16' fill='#f1f5f9'/><rect x='460' y='160' width='360' height='330' rx='16' fill='#dbeafe'/><rect x='860' y='160' width='360' height='330' rx='16' fill='#f1f5f9'/><g font-size='38' font-weight='bold' text-anchor='middle'><text x='240' y='240'>推測</text><text x='640' y='240' fill='#2563eb'>目印</text><text x='1040' y='240'>読み取る側</text></g><g font-size='28' text-anchor='middle'><text x='240' y='330'>素直な出力なら当たる</text><text x='240' y='400'>似た行には弱い</text><text x='640' y='330'>似た行にも強い</text><text x='640' y='400'>終了コードも届く</text><text x='1040' y='330'>C が来ない場合に備える</text><text x='1040' y='400'>他人の目印を疑う</text></g><rect x='60' y='550' width='1160' height='100' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='640' y='611' font-size='30' text-anchor='middle'>未検証: zsh、ssh 先、全画面プログラムなど</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "推測の弱点、目印の利点、読み取り側の注意",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

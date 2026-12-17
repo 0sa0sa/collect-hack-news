@@ -1,0 +1,239 @@
+{
+  "title": "録画で見る: コマンドの区切りは推測か、目印か",
+  "scenes": [
+    {
+      "id": "check-truth",
+      "kind": "demo",
+      "heading": "まず正解を検算する",
+      "lines": [
+        "ターミナルがコマンドの区切りを見つける方法を比べるのだ。",
+        "最初のコマンドは、正解つきの 200 件の検算なのだ。",
+        "最後の行の 0 disagree は、食い違いゼロの意味なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "raw-before",
+      "kind": "demo",
+      "heading": "目印なしで届く文字",
+      "lines": [
+        "次は、ターミナルに届く生のデータを見るのだ。",
+        "入力も出力も混ざっていて、区切りの印がないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "six-regex",
+      "kind": "demo",
+      "heading": "6 件を正規表現で切る",
+      "lines": [
+        "6 件打って、プロンプトの見た目を手がかりに切るのだ。",
+        "1 行目を見ると、ブロックが 8 個もあるのだ。",
+        "6 番と 7 番は、表示した記録の中の文字なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-regex",
+      "kind": "demo",
+      "heading": "一般の正規表現は 65%",
+      "lines": [
+        "今度は 200 件を、順序を変えて 10 回試すのだ。",
+        "下の ALL の行を見ると、正解率は 65% なのだ。",
+        "改行なしの出力や、似た行がある種類は 0% なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-tuned",
+      "kind": "demo",
+      "heading": "名前を教えると 85%",
+      "lines": [
+        "同じ記録を、自分の名前とホスト名を教えて読むのだ。",
+        "85% に上がるけど、look_same は 0% のままなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-marks",
+      "kind": "demo",
+      "heading": "推測から目印へ",
+      "lines": [
+        "推測では、終了コードも 1 つも取れなかったのだ。",
+        "ここからは、シェルに区切りの目印を出してもらうのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "show-bashrc",
+      "kind": "demo",
+      "heading": "bash に足した設定",
+      "lines": [
+        "cat で設定を表示したのだ。A から D が目印なのだ。",
+        "画面には出ないので、プロンプトの見た目は同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "raw-after",
+      "kind": "demo",
+      "heading": "目印ありで届く文字",
+      "lines": [
+        "もう一度、生のデータを見るのだ。133 の行が目印なのだ。",
+        "D の後ろの 1 は、false が失敗した印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "six-marks",
+      "kind": "demo",
+      "heading": "同じ 6 件を目印で切る",
+      "lines": [
+        "さっきと同じ 6 件で、今度はブロックも 6 個なのだ。",
+        "5 番は、似た行も出力の中に正しく収まったのだ。",
+        "status の欄に、終了コードも入っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-marks",
+      "kind": "demo",
+      "heading": "そのまま信じると 90%",
+      "lines": [
+        "200 件では 90% なのだ。満点ではないのだ。",
+        "syntax は構文エラーで、C の目印が出ないのだ。",
+        "rawmarks は、出力の中の古い目印にだまされたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-strict",
+      "kind": "demo",
+      "heading": "規則を 2 つ足す",
+      "lines": [
+        "よその目印は無視、C がない場合も考えて読むのだ。",
+        "ALL は 100% なのだ。ただ、失敗を見て足した規則なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "control-regex",
+      "kind": "demo",
+      "heading": "対照 1: 条件は公平か",
+      "lines": [
+        "目印つきの記録を、わざと正規表現で読むのだ。",
+        "ALL は同じ 65% で、見た目の文字は変わっていないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "control-no-marks",
+      "kind": "demo",
+      "heading": "対照 2: 目印がないと",
+      "lines": [
+        "逆に、目印を出さない bash を目印で読むのだ。",
+        "全部 0% で、最後の行のブロック数も 0 なのだ。",
+        "推測をしないから、目印がないと何も分からないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "mark-cost",
+      "kind": "demo",
+      "heading": "目印を出す手間",
+      "lines": [
+        "何もしないコマンドを 1,000 回、30 セットずつ測るのだ。",
+        "marks - plain の行が、目印で増えた時間なのだ。",
+        "1 回あたり 12.7 マイクロ秒の差だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "compare-all",
+      "kind": "demo",
+      "heading": "4 つの方式を並べる",
+      "lines": [
+        "最後に全部を並べるのだ。ALL boundary の行を見るのだ。",
+        "左から 65、85、90、100% と並んでいるのだ。",
+        "割合は、わざと難しくした 200 件での値なのだ。",
+        "目印は強いけど、読む側の工夫も必要だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
