@@ -512,13 +512,16 @@ class Site:
         body = f'<div class="home"><div class="home-main">{main}</div><aside class="home-side">{aside}{popular}</aside></div>'
         self.write("index.html", self.page(SITE_TITLE, body, "home-page"))
 
-        archive = (
-            '<header class="page-head"><h1>アーカイブ</h1></header>'
-            '<div class="archive"><section aria-labelledby="a-notes"><h2 id="a-notes">手を動かした記事</h2>'
-            + self.posts_html(posts) + '</section><section aria-labelledby="a-days"><h2 id="a-days">日ごとのダイジェスト</h2><ul class="days">'
-            + "".join(f'<li><a href="{self.u(f"daily/{d}/")}">{ja_date(d)}</a><span class="muted">{len(ranked[d])} 件</span></li>'
-                      for d in days)
-            + "</ul></section></div>")
+        by_day: dict[str, list[Post]] = {}
+        for p in posts:
+            by_day.setdefault(p.date, []).append(p)
+        archive = '<header class="page-head"><h1>アーカイブ</h1></header><div class="archive">' + "".join(
+            f'<section class="day" aria-labelledby="d-{d}"><h2 id="d-{d}">{ja_date(d)}</h2>'
+            + (f'<p class="day-digest"><a href="{self.u(f"daily/{d}/")}">この日のダイジェスト {len(ranked[d])} 件</a></p>'
+               if d in ranked else "")
+            + (self.posts_html(by_day[d]) if d in by_day else "")
+            + "</section>"
+            for d in sorted(set(ranked) | set(by_day), reverse=True)) + "</div>"
         self.write("archive/index.html", self.page("アーカイブ", archive, "archive-page"))
 
         self.write("feed.xml", self.feed(days[:30], ranked, posts[:30]))

@@ -45,6 +45,18 @@ def test_poster_is_card_thumbnail(tmp_path):
         assert '<img src="/media/explainer.jpg"' in (out / page).read_text(encoding="utf-8")
 
 
+def test_archive_groups_posts_under_their_day(tmp_path):
+    (tmp_path / "content/posts").mkdir(parents=True)
+    (tmp_path / "content/posts/2026-12-14-video.md").write_text(POST, encoding="utf-8")
+    (tmp_path / "content/posts/2026-12-15-plain.md").write_text(
+        '+++\ntitle = "動画なし"\ndate = 2026-12-15\n+++\n本文', encoding="utf-8")
+    Site(tmp_path, tmp_path / "_site", [], "/", "").build()
+    html = (tmp_path / "_site/archive/index.html").read_text(encoding="utf-8")
+    d15, d14 = html.index('id="d-2026-12-15"'), html.index('id="d-2026-12-14"')
+    assert d15 < html.index("動画なし") < d14 < html.index('<img src="/media/explainer.jpg"')
+    assert "解説動画" in html[d14:] and "解説動画" not in html[d15:d14]
+
+
 def test_post_without_video_has_no_player(tmp_path):
     (tmp_path / "content/posts").mkdir(parents=True)
     (tmp_path / "content/posts/2026-12-14-plain.md").write_text(

@@ -99,10 +99,10 @@ section:first-of-type>h2{margin-top:1.5rem}
   .home-side section:first-child>h2{margin-top:0}
 }
 .archive .cards{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
-.days{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.days li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.days a{color:var(--ink);font-weight:600;text-decoration:none}
-.days a:hover{color:var(--zunda-deep);text-decoration:underline}
+.archive .day{border-top:1px solid var(--line);padding:1.25rem 0 2rem}
+.archive .day h2{margin:0 0 .3rem;font-variant-numeric:tabular-nums}
+.day-digest{margin:0 0 1.25rem}
+.day-digest a{color:var(--zunda-deep);font-weight:600}
 
 /* post */
 .post{max-width:40rem;margin:0 auto;counter-reset:fig}
