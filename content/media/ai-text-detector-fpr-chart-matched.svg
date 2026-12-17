@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600">
+<rect width="1280" height="600" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">同じ 2,000 件：誤判定は少ないが、初期の ChatGPT の文は見逃す</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">人間 1,500 件、AI（初期の ChatGPT）500 件。点は割合、横線は 95% 信頼区間</text>
+<circle cx="68.0" cy="130.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="84.0" y="136.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">軽量版</text>
+<path d="M170.0,120.0 L180.0,130.0 L170.0,140.0 L160.0,130.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="188.0" y="136.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">BERT 版</text>
+<text x="210.0" y="190.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">人間の文を AI と誤った割合</text>
+<line x1="210.0" x2="210.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="210.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="310.0" x2="310.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="310.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.5%</text>
+<line x1="410.0" x2="410.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="410.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1%</text>
+<line x1="510.0" x2="510.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="510.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1.5%</text>
+<line x1="610.0" x2="610.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="610.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">2%</text>
+<text x="188.0" y="268.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">0.5</text>
+<line x1="264.9" x2="437.2" y1="246" y2="246" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="330.0" cy="246.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="451.2" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.60%</text>
+<line x1="224.5" x2="346.3" y1="278" y2="278" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M263.3,268.0 L273.3,278.0 L263.3,288.0 L253.3,278.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="360.3" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.27%</text>
+<text x="188.0" y="368.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">0.1% 設定（既定）</text>
+<line x1="247.6" x2="401.8" y1="346" y2="346" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="303.3" cy="346.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="415.8" y="351.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.47%</text>
+<line x1="224.5" x2="346.3" y1="378" y2="378" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M263.3,368.0 L273.3,378.0 L263.3,388.0 L253.3,378.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="360.3" y="383.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.27%</text>
+<text x="188.0" y="468.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">0.01% 設定</text>
+<line x1="210.3" x2="284.2" y1="446" y2="446" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="223.3" cy="446.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="298.2" y="451.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.07%</text>
+<line x1="210.0" x2="259.1" y1="478" y2="478" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M210.0,468.0 L220.0,478.0 L210.0,488.0 L200.0,478.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="273.1" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.00%</text>
+<text x="755.0" y="190.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">AI の文を見つけた割合</text>
+<line x1="755.0" x2="755.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="755.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="855.0" x2="855.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="855.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<line x1="955.0" x2="955.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="955.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="1055.0" x2="1055.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="1055.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<line x1="1155.0" x2="1155.0" y1="210" y2="520" stroke="#e5e5e5"/>
+<text x="1155.0" y="544.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<line x1="760.6" x2="772.6" y1="246" y2="246" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="765.4" cy="246.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="786.6" y="251.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">2.6%</text>
+<line x1="893.0" x2="927.9" y1="278" y2="278" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M910.2,268.0 L920.2,278.0 L910.2,288.0 L900.2,278.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="941.9" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">38.8%</text>
+<line x1="756.8" x2="765.4" y1="346" y2="346" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="759.8" cy="346.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="779.4" y="351.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">1.2%</text>
+<line x1="872.1" x2="905.9" y1="378" y2="378" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M888.6,368.0 L898.6,378.0 L888.6,388.0 L878.6,378.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="919.9" y="383.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">33.4%</text>
+<line x1="755.0" x2="759.4" y1="446" y2="446" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="755.8" cy="446.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="773.4" y="451.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.2%</text>
+<line x1="811.7" x2="839.1" y1="478" y2="478" stroke="#f47230" stroke-width="3" stroke-opacity="0.45"/>
+<path d="M824.6,468.0 L834.6,478.0 L824.6,488.0 L814.6,478.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="853.1" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">17.4%</text>
+</svg>

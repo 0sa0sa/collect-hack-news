@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 470">
+<rect width="1280" height="470" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">空白の崩れを直すと、人間の文の誤判定が増えた（軽量版、しきい値 0.5）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">点は誤判定率、横線は 95% 信頼区間。学習データとの重なりが見つからなかった人間の文だけ</text>
+<circle cx="68.0" cy="130.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="84.0" y="136.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">HC3 のまま</text>
+<circle cx="210.0" cy="130.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="226.0" y="136.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">空白を直したあと</text>
+<line x1="400.0" x2="400.0" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="400.0" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="516.7" x2="516.7" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="516.7" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.25%</text>
+<line x1="633.3" x2="633.3" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="633.3" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.5%</text>
+<line x1="750.0" x2="750.0" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="750.0" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.75%</text>
+<line x1="866.7" x2="866.7" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="866.7" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1%</text>
+<line x1="983.3" x2="983.3" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="983.3" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1.25%</text>
+<line x1="1100.0" x2="1100.0" y1="170" y2="400" stroke="#e5e5e5"/>
+<text x="1100.0" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1.5%</text>
+<text x="376.0" y="206.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="700">全体</text>
+<text x="376.0" y="228.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">27,888 件</text>
+<line x1="409.2" x2="432.9" y1="196" y2="196" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="418.4" cy="196.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="446.9" y="201.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.04%（11 件）</text>
+<line x1="799.7" x2="908.7" y1="222" y2="222" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="851.8" cy="222.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="922.7" y="227.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.97%（270 件）</text>
+<text x="376.0" y="280.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Reddit の質問回答</text>
+<text x="376.0" y="302.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">27,302 件</text>
+<line x1="405.9" x2="426.9" y1="270" y2="270" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="413.7" cy="270.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="440.9" y="275.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.03%（8 件）</text>
+<line x1="803.5" x2="914.2" y1="296" y2="296" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="856.4" cy="296.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="928.2" y="301.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.98%（267 件）</text>
+<text x="376.0" y="354.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Wikipedia の用語説明</text>
+<text x="376.0" y="376.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="end" font-weight="400">586 件</text>
+<line x1="449.3" x2="1094.8" y1="344" y2="344" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="638.9" cy="344.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3"/>
+<text x="1108.8" y="349.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.51%（3 件）</text>
+<line x1="449.3" x2="1094.8" y1="370" y2="370" stroke="#257de0" stroke-width="3" stroke-opacity="0.45"/>
+<circle cx="638.9" cy="370.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="1108.8" y="375.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#191919" text-anchor="start" font-weight="400">0.51%（3 件）</text>
+</svg>

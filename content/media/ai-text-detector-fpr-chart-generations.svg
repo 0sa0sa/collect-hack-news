@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520">
+<rect width="1280" height="520" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">検出率は、どの AI が書いた文かで大きく変わる（しきい値 0.5）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">上は作者が用意した AI 文（学習に使っていない 4 モデル）977 件、下は HC3 の 初期の ChatGPT 500 件</text>
+<line x1="520.0" x2="520.0" y1="130" y2="450" stroke="#e5e5e5"/>
+<text x="520.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="670.0" x2="670.0" y1="130" y2="450" stroke="#e5e5e5"/>
+<text x="670.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<line x1="820.0" x2="820.0" y1="130" y2="450" stroke="#e5e5e5"/>
+<text x="820.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="970.0" x2="970.0" y1="130" y2="450" stroke="#e5e5e5"/>
+<text x="970.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<line x1="1120.0" x2="1120.0" y1="130" y2="450" stroke="#e5e5e5"/>
+<text x="1120.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="60.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">作者の AI 文</text>
+<text x="500.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">軽量版（今回の再現）</text>
+<rect x="520.0" y="150" width="577.3" height="40" rx="3" fill="#257de0"/>
+<text x="1109.3" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">96.2%</text>
+<text x="500.0" y="240.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BERT 版（作者の公表値）</text>
+<rect x="520.0" y="214" width="591.4" height="40" rx="3" fill="#f47230"/>
+<text x="1123.4" y="241.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">98.6%</text>
+<text x="60.0" y="334.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">初期の ChatGPT</text>
+<text x="500.0" y="334.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">軽量版（今回）</text>
+<rect x="520.0" y="308" width="15.6" height="40" rx="3" fill="#257de0"/>
+<text x="547.6" y="335.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">2.6%</text>
+<text x="500.0" y="398.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BERT 版（今回）</text>
+<rect x="520.0" y="372" width="232.8" height="40" rx="3" fill="#f47230"/>
+<text x="764.8" y="399.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">38.8%</text>
+</svg>

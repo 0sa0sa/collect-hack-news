@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="64" y="102" font-size="52" font-weight="700" fill="#17211b">AI文章検出器を別のデータで試す</text>
+<text x="64" y="160" font-size="30" font-weight="700" fill="#2f6b12">人間の文の誤判定は1%未満。でも初期ChatGPTの文は6割以上を見逃した</text>
+
+<rect x="64" y="200" width="300" height="110" rx="12" fill="#e3eeda"/>
+<text x="214" y="246" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">人間の文</text>
+<text x="214" y="288" font-size="26" fill="#5d6962" text-anchor="middle">1,500件</text>
+
+<rect x="64" y="330" width="300" height="150" rx="12" fill="#e3eeda"/>
+<text x="214" y="398" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">初期ChatGPTの文</text>
+<text x="214" y="442" font-size="26" fill="#5d6962" text-anchor="middle">500件</text>
+
+<line x1="376" y1="255" x2="424" y2="255" stroke="#5d6962" stroke-width="5"/>
+<polygon points="422,243 442,255 422,267" fill="#5d6962"/>
+<line x1="376" y1="405" x2="424" y2="405" stroke="#5d6962" stroke-width="5"/>
+<polygon points="422,393 442,405 422,417" fill="#5d6962"/>
+
+<rect x="450" y="200" width="300" height="280" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="600" y="254" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">Wizard Boxer</text>
+<text x="600" y="304" font-size="26" fill="#17211b" text-anchor="middle">AIらしさを</text>
+<text x="600" y="340" font-size="26" fill="#17211b" text-anchor="middle">点数にする検出器</text>
+<line x1="480" y1="368" x2="720" y2="368" stroke="#d8ded9" stroke-width="3"/>
+<text x="600" y="410" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">BERT版で測定</text>
+<text x="600" y="448" font-size="26" fill="#5d6962" text-anchor="middle">小さな言語モデル</text>
+
+<line x1="762" y1="255" x2="810" y2="255" stroke="#5d6962" stroke-width="5"/>
+<polygon points="808,243 828,255 808,267" fill="#5d6962"/>
+<line x1="762" y1="405" x2="810" y2="405" stroke="#5d6962" stroke-width="5"/>
+<polygon points="808,393 828,405 808,417" fill="#5d6962"/>
+
+<rect x="836" y="200" width="380" height="110" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1026" y="239" font-size="26" fill="#17211b" text-anchor="middle">誤って「AI」と判定</text>
+<text x="1026" y="292" font-size="46" font-weight="700" fill="#2f6b12" text-anchor="middle">0.27%</text>
+
+<rect x="836" y="330" width="380" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="1026" y="372" font-size="26" fill="#17211b" text-anchor="middle">AIと見抜けたのは</text>
+<text x="1026" y="456" font-size="80" font-weight="700" fill="#c4501a" text-anchor="middle">38.8%</text>
+
+<rect x="64" y="516" width="368" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="64" y="532" width="8" height="108" fill="#2f6b12"/>
+<text x="94" y="577" font-size="26" font-weight="700" fill="#17211b">軽量版の公表値は</text>
+<text x="94" y="619" font-size="26" font-weight="700" fill="#17211b">1件も違わず再現</text>
+
+<rect x="456" y="516" width="368" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="456" y="532" width="8" height="108" fill="#c4501a"/>
+<text x="486" y="577" font-size="26" font-weight="700" fill="#17211b">軽量版は空白修正で</text>
+<text x="486" y="619" font-size="26" font-weight="700" fill="#17211b">誤判定0.04→0.97%</text>
+
+<rect x="848" y="516" width="368" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="848" y="532" width="8" height="108" fill="#5d6962"/>
+<text x="878" y="577" font-size="26" font-weight="700" fill="#17211b">2026年のAIの検出率は</text>
+<text x="878" y="619" font-size="26" font-weight="700" fill="#17211b">この実験では不明</text>
+</svg>

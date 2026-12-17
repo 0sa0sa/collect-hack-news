@@ -1,0 +1,243 @@
+{
+  "title": "AI 文章検出器「Wizard Boxer」を別のデータで試す",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "AI 文章検出器を試す",
+      "lines": [
+        "AI が書いた文章を見分ける検出器を試したのだ。",
+        "人間の文をまちがえて疑わないか、別のデータで測ったのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-detector",
+      "kind": "diagram",
+      "heading": "AI 文章検出器とは",
+      "lines": [
+        "AI 文章検出器は、文章に点数を付けるプログラムなのだ。",
+        "点数は 0 から 1 で、高いほど AI らしいという意味なのだ。",
+        "しきい値以上なら AI、未満なら人間と判定するのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='70' y='90' font-size='40' font-weight='bold'>AI 文章検出器のしくみ</text><rect x='70' y='180' width='260' height='130' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='200' y='256' text-anchor='middle' font-size='32'>文章</text><path d='M345 245 H475' stroke='#64748b' stroke-width='5'/><path d='M475 232 L498 245 L475 258 Z' fill='#64748b'/><rect x='510' y='180' width='260' height='130' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='640' y='256' text-anchor='middle' font-size='32'>検出器</text><path d='M785 245 H915' stroke='#64748b' stroke-width='5'/><path d='M915 232 L938 245 L915 258 Z' fill='#64748b'/><rect x='950' y='180' width='260' height='130' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='1080' y='256' text-anchor='middle' font-size='32'>0〜1 の点数</text><rect x='140' y='480' width='500' height='70' fill='#e2e8f0'/><rect x='640' y='480' width='500' height='70' fill='#bfdbfe'/><text x='390' y='526' text-anchor='middle'>人間と判定</text><text x='890' y='526' text-anchor='middle'>AI と判定</text><path d='M640 445 V585' stroke='#dc2626' stroke-width='5'/><text x='640' y='425' text-anchor='middle' fill='#dc2626'>しきい値（例: 0.5）</text><text x='140' y='600' text-anchor='middle'>0</text><text x='1140' y='600' text-anchor='middle'>1</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "検出器は文章に点数を付け、しきい値で人間と AI に分ける",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "two-kinds-of-errors",
+      "kind": "diagram",
+      "heading": "まちがえ方は 2 種類",
+      "lines": [
+        "まちがえ方は 2 種類あるのだ。",
+        "人間の文を AI と言う誤判定と、AI の文の見逃しなのだ。",
+        "誤判定は、自分で書いたのに疑われる人を生むのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='30' text-anchor='middle'><text x='70' y='90' font-size='40' font-weight='bold' text-anchor='start'>まちがえ方は 2 種類</text><text x='540' y='180'>「人間」と判定</text><text x='960' y='180'>「AI」と判定</text><text x='200' y='320'>人間の文</text><text x='200' y='530'>AI の文</text><rect x='350' y='215' width='380' height='190' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><rect x='770' y='215' width='380' height='190' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='4'/><rect x='350' y='430' width='380' height='190' rx='10' fill='#fef3c7' stroke='#b45309' stroke-width='3'/><rect x='770' y='430' width='380' height='190' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='540' y='320'>正解</text><text x='960' y='300' font-size='36' font-weight='bold' fill='#dc2626'>誤判定</text><text x='960' y='355' font-size='26'>割合 = 偽陽性率</text><text x='540' y='535' font-size='36' font-weight='bold' fill='#b45309'>見逃し</text><text x='960' y='515' font-size='36' font-weight='bold' fill='#2563eb'>検出できた</text><text x='960' y='570' font-size='26'>割合 = 検出率</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "誤判定と見逃しの関係。この記事は主に右上の誤判定を測る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "two-models",
+      "kind": "diagram",
+      "heading": "軽量版と BERT 版",
+      "lines": [
+        "試した検出器には、軽量版と BERT 版があるのだ。",
+        "軽量版は、単語や文字の並びの回数を数えて点を足すのだ。",
+        "BERT 版は、小さな言語モデルに見分け方を覚えさせたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='70' y='90' font-size='40' font-weight='bold' text-anchor='start'>2 つの検出器</text><path d='M640 150 V650' stroke='#cbd5e1' stroke-width='3'/><text x='340' y='185' font-size='36' font-weight='bold'>軽量版（39 MB）</text><text x='940' y='185' font-size='36' font-weight='bold' fill='#2563eb'>BERT 版（298 MB）</text><rect x='110' y='235' width='460' height='80' rx='8' fill='#f1f5f9'/><text x='340' y='286'>単語や文字の並びを数える</text><path d='M340 325 V355' stroke='#64748b' stroke-width='4'/><path d='M328 355 L340 375 L352 355 Z' fill='#64748b'/><rect x='110' y='385' width='460' height='80' rx='8' fill='#f1f5f9'/><text x='340' y='436'>重みを掛けて足す</text><text x='340' y='540'>文の意味は見ない</text><text x='340' y='595' fill='#64748b'>約 246 万個の特徴</text><rect x='710' y='235' width='460' height='80' rx='8' fill='#dbeafe'/><text x='940' y='286'>小さな言語モデル</text><path d='M940 325 V355' stroke='#2563eb' stroke-width='4'/><path d='M928 355 L940 375 L952 355 Z' fill='#2563eb'/><rect x='710' y='385' width='460' height='80' rx='8' fill='#dbeafe'/><text x='940' y='436'>見分け方を追加で学習</text><text x='940' y='540'>文章を読み取って判定</text><text x='940' y='595' fill='#64748b'>約 1.5 億パラメーター</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "比べた 2 つの検出器。数えて足す軽量版と、言語モデルの BERT 版",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "why-test",
+      "kind": "diagram",
+      "heading": "なぜ試したのか",
+      "lines": [
+        "作者の公表値では、誤判定は軽量版で 0.324% なのだ。",
+        "でもこれは、作者が自分で集めた文で測った数字なのだ。",
+        "だから、作者が選んでいない文でも低いかを確かめたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='70' y='90' font-size='40' font-weight='bold' text-anchor='start'>別のデータでも低いのか</text><circle cx='330' cy='350' r='205' fill='#ffffff' stroke='#64748b' stroke-width='4'/><text x='330' y='255' font-weight='bold'>作者が集めた文</text><text x='330' y='325'>軽量版の誤判定</text><text x='330' y='385' font-size='44' font-weight='bold'>0.324%</text><text x='330' y='450'>BERT 版 0.110%</text><path d='M560 350 H690' stroke='#2563eb' stroke-width='6'/><path d='M690 335 L718 350 L690 365 Z' fill='#2563eb'/><circle cx='950' cy='350' r='205' fill='#dbeafe' stroke='#2563eb' stroke-width='4' stroke-dasharray='14 10'/><text x='950' y='275' font-weight='bold'>作者が選んでいない文</text><text x='950' y='410' font-size='100' font-weight='bold' fill='#2563eb'>？</text><text x='640' y='640' fill='#64748b'>公表値は、しきい値 0.5 のとき</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "公表値は作者が集めた文での値。別の文でも低いかを確かめる",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "how-tested",
+      "kind": "diagram",
+      "heading": "試した手順",
+      "lines": [
+        "公開データの HC3 は、人間と初期の ChatGPT の回答集なのだ。",
+        "軽量版は速いので、使える文を全部判定したのだ。",
+        "BERT 版は時間がかかるので、2,000 件に絞ったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='70' y='90' font-size='40' font-weight='bold' text-anchor='start'>試した手順</text><rect x='70' y='275' width='310' height='190' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='225' y='335' font-size='34' font-weight='bold'>HC3</text><text x='225' y='385'>人間の回答</text><text x='225' y='430'>ChatGPT の回答</text><path d='M390 340 L480 250 M390 400 L480 490' stroke='#64748b' stroke-width='5'/><rect x='490' y='170' width='330' height='150' rx='12' fill='#f1f5f9' stroke='#0f172a' stroke-width='3'/><text x='655' y='230' font-weight='bold'>軽量版は全部</text><text x='655' y='282' font-size='26'>1 件 約 1 ミリ秒</text><rect x='490' y='420' width='330' height='150' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='655' y='480' font-weight='bold'>BERT 版は抜き出し</text><text x='655' y='532' font-size='26'>1 件 約 0.3 秒</text><path d='M830 245 H895 M830 495 H895' stroke='#64748b' stroke-width='5'/><path d='M895 232 L918 245 L895 258 Z M895 482 L918 495 L895 508 Z' fill='#64748b'/><text x='935' y='232' text-anchor='start'>人間 29,665 件</text><text x='935' y='278' text-anchor='start'>AI 16,886 件</text><text x='935' y='482' text-anchor='start'>人間 1,500 件</text><text x='935' y='528' text-anchor='start'>AI 500 件</text><text x='640' y='650' fill='#64748b'>最後に、同じ 2,000 件で両方を比べる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "軽量版は使える文をすべて、BERT 版は 2,000 件を判定した",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "demo-overlap-control",
+      "kind": "demo",
+      "heading": "重なりと対照の確認",
+      "lines": [
+        "まず、学習データと同じ文がないかを照らし合わせるのだ。",
+        "重なりがあった 1,777 件は、誤判定率から外したのだ。",
+        "次は対照実験。作者のデータで公表値が出るかを見るのだ。",
+        "1 行目の flagged と published が、ぴったり同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "spacing-trap",
+      "kind": "diagram",
+      "heading": "空白の崩れという落とし穴",
+      "lines": [
+        "HC3 の Reddit の人間の文には、余計な空白があったのだ。",
+        "これでは、空白を見るだけで人間だとわかってしまうのだ。",
+        "そこで、AI の文にも同じ処理をかけて、空白を直したのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='70' y='90' font-size='40' font-weight='bold'>空白が答えを教えていた</text><text x='70' y='205'>Reddit の人間の文</text><rect x='400' y='150' width='500' height='90' rx='8' fill='#ffffff' stroke='#dc2626' stroke-width='3'/><rect x='490' y='168' width='18' height='54' fill='#fecaca'/><text x='484' y='207' font-size='36' text-anchor='end'>do</text><text x='514' y='207' font-size='36'>n't</text><rect x='770' y='168' width='18' height='54' fill='#fecaca'/><text x='764' y='207' font-size='36' text-anchor='end'>word</text><text x='794' y='207' font-size='36'>.</text><text x='930' y='205' fill='#dc2626'>余計な空白あり</text><text x='70' y='335'>ChatGPT の文</text><rect x='400' y='280' width='500' height='90' rx='8' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='500' y='337' font-size='36' text-anchor='middle'>don't</text><text x='745' y='337' font-size='36' text-anchor='middle'>word.</text><text x='930' y='335' fill='#64748b'>空白の崩れなし</text><path d='M650 395 V450' stroke='#2563eb' stroke-width='6'/><path d='M634 450 L650 476 L666 450 Z' fill='#2563eb'/><rect x='250' y='495' width='800' height='120' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='650' y='567' font-size='32' text-anchor='middle'>両方に同じ処理をかけて、空白を直す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Reddit の人間の文だけに余計な空白があり、見分ける手がかりになる",
+        "after_heading": "空白の崩れが、誤判定を隠していた"
+      }
+    },
+    {
+      "id": "demo-false-positives",
+      "kind": "demo",
+      "heading": "空白を直す前と後",
+      "lines": [
+        "そのままの文と、空白を直した文の両方を判定するのだ。",
+        "集計の最初の段は、しきい値 0.5 の誤判定が 11 件なのだ。",
+        "空白を直した次の段では、270 件に増えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "short-texts",
+      "kind": "diagram",
+      "heading": "誤判定は短い文に多い",
+      "lines": [
+        "誤判定は 0.04% から 0.97% へ、約 25 倍になったのだ。",
+        "しかも、短い文に偏っていたのだ。",
+        "50 語から 99 語で 1.85%、100 語以上で 0.31% なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28' text-anchor='middle'><text x='70' y='90' font-size='40' font-weight='bold' text-anchor='start'>短い文ほど誤判定が多い</text><text x='70' y='140' fill='#64748b' text-anchor='start'>軽量版、しきい値 0.5、空白を直した文</text><path d='M180 590 H1100' stroke='#64748b' stroke-width='3'/><rect x='320' y='238' width='200' height='352' fill='#dc2626'/><rect x='760' y='531' width='200' height='59' fill='#2563eb'/><text x='420' y='218' font-size='40' font-weight='bold' fill='#dc2626'>1.85%</text><text x='860' y='511' font-size='40' font-weight='bold' fill='#2563eb'>0.31%</text><text x='420' y='635'>50〜99 語</text><text x='860' y='635'>100 語以上</text><text x='420' y='678' font-size='26' fill='#64748b'>11,955 件中 221 件</text><text x='860' y='678' font-size='26' fill='#64748b'>15,933 件中 49 件</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "文の長さ別の誤判定率。50〜99 語の短い文に偏っている",
+        "after_heading": "空白の崩れが、誤判定を隠していた"
+      }
+    },
+    {
+      "id": "demo-compare",
+      "kind": "demo",
+      "heading": "同じ 2,000 件で比べる",
+      "lines": [
+        "同じ 2,000 件で、2 つの検出器を並べるのだ。",
+        "上の段は誤判定。軽量版 0.60%、BERT 版 0.27% なのだ。",
+        "下の段は検出率。BERT 版でも 38.80% しかないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "generation-gap",
+      "kind": "diagram",
+      "heading": "初期の ChatGPT は見逃す",
+      "lines": [
+        "作者の AI の文なら、どちらも 96% 以上を見つけるのだ。",
+        "ところが初期の ChatGPT の文では、軽量版は 2.6% なのだ。",
+        "BERT 版でも 38.8% で、6 割以上を見逃したのだ。",
+        "学習した世代の癖を覚えた、と考えると筋は通るのだ。",
+        "ただし、世代の違いだけが原因かは調べていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='70' y='90' font-size='40' font-weight='bold'>どの AI の文かで検出率が変わる</text><text x='70' y='175' font-size='32' font-weight='bold'>作者の AI の文</text><text x='290' y='238' text-anchor='end'>軽量版</text><rect x='320' y='200' width='770' height='56' fill='#64748b'/><text x='1105' y='239' font-weight='bold'>96.2%</text><text x='290' y='318' text-anchor='end'>BERT 版</text><rect x='320' y='280' width='789' height='56' fill='#2563eb'/><text x='1124' y='319' font-weight='bold'>98.6%</text><text x='70' y='430' font-size='32' font-weight='bold'>初期の ChatGPT の文</text><text x='290' y='493' text-anchor='end'>軽量版</text><rect x='320' y='455' width='21' height='56' fill='#64748b'/><text x='356' y='494' font-weight='bold' fill='#dc2626'>2.6%</text><text x='290' y='573' text-anchor='end'>BERT 版</text><rect x='320' y='535' width='310' height='56' fill='#2563eb'/><text x='645' y='574' font-weight='bold' fill='#dc2626'>38.8%</text><text x='70' y='665' fill='#64748b'>しきい値 0.5 の検出率</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "below-threshold",
+      "kind": "diagram",
+      "heading": "しきい値に届かない点",
+      "lines": [
+        "ただ、BERT 版は AI の文に高めの点を付けていたのだ。",
+        "AI の文のほうが点が高くなる確率は、0.983 なのだ。",
+        "でも多くは 0.1 にも届かず、人間と判定されたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\" font-size=\"26\"><text x=\"70\" y=\"90\" font-size=\"40\" font-weight=\"bold\">人間の文より高い点でも、0.5 に届かない</text><text x=\"70\" y=\"140\" fill=\"#64748b\">BERT 版の点数ごとの割合（人間 1,500 件、初期の ChatGPT 500 件）</text><rect x=\"70\" y=\"170\" width=\"28\" height=\"28\" fill=\"#94a3b8\"/><text x=\"110\" y=\"194\">人間の文</text><rect x=\"270\" y=\"170\" width=\"28\" height=\"28\" fill=\"#2563eb\"/><text x=\"310\" y=\"194\">AI の文</text><path d=\"M90 580 H1190\" stroke=\"#0f172a\" stroke-width=\"3\"/><path d=\"M970 215 V630\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><text x=\"985\" y=\"240\" fill=\"#dc2626\">しきい値 0.5</text><rect x=\"110\" y=\"280.7\" width=\"80\" height=\"299.3\" fill=\"#94a3b8\"/><text x=\"150\" y=\"268.7\" text-anchor=\"middle\" font-size=\"24\">96.5%</text><rect x=\"200\" y=\"539.7\" width=\"80\" height=\"40.3\" fill=\"#2563eb\"/><text x=\"240\" y=\"527.7\" text-anchor=\"middle\" font-size=\"24\">13.0%</text><text x=\"195\" y=\"620\" text-anchor=\"middle\">0.001 未満</text><rect x=\"330\" y=\"572.6\" width=\"80\" height=\"7.4\" fill=\"#94a3b8\"/><text x=\"370\" y=\"560.6\" text-anchor=\"middle\" font-size=\"24\">2.4%</text><rect x=\"420\" y=\"503.1\" width=\"80\" height=\"76.9\" fill=\"#2563eb\"/><text x=\"460\" y=\"491.1\" text-anchor=\"middle\" font-size=\"24\">24.8%</text><text x=\"415\" y=\"620\" text-anchor=\"middle\">0.001〜</text><rect x=\"550\" y=\"578.0\" width=\"80\" height=\"2.0\" fill=\"#94a3b8\"/><text x=\"590\" y=\"566.0\" text-anchor=\"middle\" font-size=\"24\">0.6%</text><rect x=\"640\" y=\"527.3\" width=\"80\" height=\"52.7\" fill=\"#2563eb\"/><text x=\"680\" y=\"515.3\" text-anchor=\"middle\" font-size=\"24\">17.0%</text><text x=\"635\" y=\"620\" text-anchor=\"middle\">0.01〜</text><rect x=\"770\" y=\"578.0\" width=\"80\" height=\"2.0\" fill=\"#94a3b8\"/><text x=\"810\" y=\"566.0\" text-anchor=\"middle\" font-size=\"24\">0.2%</text><rect x=\"860\" y=\"560.2\" width=\"80\" height=\"19.8\" fill=\"#2563eb\"/><text x=\"900\" y=\"548.2\" text-anchor=\"middle\" font-size=\"24\">6.4%</text><text x=\"855\" y=\"620\" text-anchor=\"middle\">0.1〜</text><rect x=\"990\" y=\"578.0\" width=\"80\" height=\"2.0\" fill=\"#94a3b8\"/><text x=\"1030\" y=\"566.0\" text-anchor=\"middle\" font-size=\"24\">0.3%</text><rect x=\"1080\" y=\"459.7\" width=\"80\" height=\"120.3\" fill=\"#2563eb\"/><text x=\"1120\" y=\"447.7\" text-anchor=\"middle\" font-size=\"24\">38.8%</text><text x=\"1075\" y=\"620\" text-anchor=\"middle\">0.5 以上</text><text x=\"640\" y=\"685\" text-anchor=\"middle\" fill=\"#64748b\">左ほど「人間らしい」点数</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "BERT 版の点数の分布。見逃した AI の文の多くは 0.1 未満",
+        "after_heading": "初期の ChatGPT の文は、ほとんど見つからない"
+      }
+    },
+    {
+      "id": "what-numbers-mean",
+      "kind": "diagram",
+      "heading": "数字が示すこと",
+      "lines": [
+        "作者の公表値は、軽量版では件数までぴったり再現したのだ。",
+        "別の人間の文でも、誤判定は 1% を下回ったのだ。",
+        "でも、2026 年の AI を見つけられるかはわからないのだ。",
+        "英語以外の文や、50 語未満の文も試していないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='28'><text x='70' y='90' font-size='40' font-weight='bold'>わかったこと、わからないこと</text><rect x='70' y='150' width='550' height='480' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='660' y='150' width='550' height='480' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='345' y='215' font-size='34' font-weight='bold' fill='#2563eb' text-anchor='middle'>示すこと</text><text x='935' y='215' font-size='34' font-weight='bold' fill='#64748b' text-anchor='middle'>示さないこと</text><g fill='#2563eb'><circle cx='115' cy='300' r='9'/><circle cx='115' cy='410' r='9'/><circle cx='115' cy='520' r='9'/></g><text x='145' y='310'>公表値は再現する</text><text x='145' y='420'>別の文でも誤判定 1% 未満</text><text x='145' y='530'>世代が違うと検出率は下がり</text><text x='145' y='570'>うる</text><g fill='#64748b'><circle cx='705' cy='300' r='9'/><circle cx='705' cy='410' r='9'/><circle cx='705' cy='520' r='9'/></g><text x='735' y='310'>2026 年の AI の検出率</text><text x='735' y='420'>英語以外、50 語未満の文</text><text x='735' y='530'>人間が書き AI が直した文</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "この実験の数字が示すことと、示さないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "wrap-up",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "検出率は、どの AI の文で測ったかとセットで読むのだ。",
+        "評価データの癖も、先に確かめる必要があるのだ。",
+        "誤判定 1% でも、人間の文 1,000 件で 10 件ほど疑われるのだ。",
+        "点数だけで、誰かの文を AI と決めつけてはいけないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a' font-size='32'><text x='70' y='90' font-size='40' font-weight='bold'>検出器の数字を読むときは</text><path d='M130 220 V560' stroke='#cbd5e1' stroke-width='6'/><circle cx='130' cy='210' r='40' fill='#2563eb'/><circle cx='130' cy='385' r='40' fill='#2563eb'/><circle cx='130' cy='560' r='40' fill='#dc2626'/><g fill='#ffffff' font-weight='bold' text-anchor='middle'><text x='130' y='222'>1</text><text x='130' y='397'>2</text><text x='130' y='572'>3</text></g><text x='210' y='205' font-weight='bold'>どの AI の文で測ったか</text><text x='210' y='252' font-size='28' fill='#64748b'>BERT 版の検出率: 98.6% と 38.8%</text><text x='210' y='380' font-weight='bold'>評価データに癖はないか</text><text x='210' y='427' font-size='28' fill='#64748b'>軽量版の誤判定: 0.04% と 0.97%</text><text x='210' y='555' font-weight='bold' fill='#dc2626'>点数だけで決めつけない</text><text x='210' y='602' font-size='28' fill='#64748b'>誤判定 1% なら、1,000 件中 10 件ほど</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "検出器の数字を読むときに確かめたい 3 つのこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

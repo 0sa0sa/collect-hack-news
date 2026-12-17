@@ -1,0 +1,214 @@
+{
+  "title": "AI 文章検出器を別のデータで試す：実行録画の解説",
+  "scenes": [
+    {
+      "id": "scan-model-file",
+      "kind": "demo",
+      "heading": "開く前に中身を調べる",
+      "lines": [
+        "まずは軽量版の検出器から試すのだ。",
+        "この保存形式は、開くだけで処理が動くことがあるのだ。",
+        "だから読み込まずに、呼ばれる名前だけを調べるのだ。",
+        "最後の行が SCAN OK なら、想定内の名前だけなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "prepare-texts",
+      "kind": "demo",
+      "heading": "評価用の文を選ぶ",
+      "lines": [
+        "次は、公開データから評価に使う文を選ぶのだ。",
+        "表の数字は、学習データなどとの重なりの件数なのだ。",
+        "重なった文は、あとの誤判定率から外すのだ。",
+        "下の 100% は、余計な空白が入った人間の文の割合なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "control-light",
+      "kind": "demo",
+      "heading": "公表値が再現するか",
+      "lines": [
+        "先に作者のデータで、測り方が正しいか確かめるのだ。",
+        "heldout の行を見ると、3 つの件数が公表値と同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-light",
+      "kind": "demo",
+      "heading": "軽量版で全部判定する",
+      "lines": [
+        "空白がそのままの文と、直した文の両方を判定するのだ。",
+        "約 9 万 3 千件が、64 秒で終わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "report-light",
+      "kind": "demo",
+      "heading": "空白を直すと誤判定が増えた",
+      "lines": [
+        "しきい値 0.5 の行を、上から順に見比べるのだ。",
+        "そのままの文では、誤判定は 0.04% なのだ。",
+        "空白を直すと、0.97% まで増えたのだ。",
+        "初期の ChatGPT の文は、約 3% しか見つからないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "bench-light",
+      "kind": "demo",
+      "heading": "軽量版の時間とメモリ",
+      "lines": [
+        "起動から 1 件を判定するまで、中央値で 3.29 秒なのだ。",
+        "読み込み済みなら、1 件 0.8 ミリ秒で済むのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-bert",
+      "kind": "demo",
+      "heading": "BERT 版に切り替える",
+      "lines": [
+        "軽量版はここまでで、次は BERT 版なのだ。",
+        "文章を読み取る言語モデルに、見分け方を学ばせたものなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "control-bert",
+      "kind": "demo",
+      "heading": "作者のコードと点数を比べる",
+      "lines": [
+        "こちらも、まず測り方を確かめるのだ。",
+        "同じ 16 件を渡すと、作者のコードとの点数の差は 0 なのだ。",
+        "作者の AI の文も、しきい値 0.5 で 98 件すべて検出なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-bert-first",
+      "kind": "demo",
+      "heading": "2,000 件を判定（前半）",
+      "lines": [
+        "人間の文 1,500 件と AI の文 500 件を判定するのだ。",
+        "1 件に 0.3 秒近くかかるので、件数を絞ったのだ。",
+        "分野と長さの割合は、人間と AI でそろえてあるのだ。",
+        "録画では縮めているけど、前半の実時間は 296 秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "score-bert-second",
+      "kind": "demo",
+      "heading": "2,000 件を判定（後半）",
+      "lines": [
+        "続けて、残りの 1,000 件を判定するのだ。",
+        "AI の文は、どれも初期の ChatGPT の回答なのだ。",
+        "だから、2026 年の AI を見つけられるかはわからないのだ。",
+        "後半は 278 秒で、合わせて 10 分近くかかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "bench-bert",
+      "kind": "demo",
+      "heading": "BERT 版の時間とメモリ",
+      "lines": [
+        "起動から 1 件を判定するまで、中央値で 7.26 秒なのだ。",
+        "メモリは 1,890 MB で、2 GB の制限ぎりぎりなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "compare-both",
+      "kind": "demo",
+      "heading": "同じ 2,000 件で比べる",
+      "lines": [
+        "最後に、2 つの検出器の結果を横に並べるのだ。",
+        "しきい値 0.5 の誤判定は、軽量版 0.60%、BERT 版 0.27%。",
+        "件数が少なく、この差が本物とまでは言えないのだ。",
+        "検出率は軽量版 2.6%、BERT 版 38.8% と大差なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "wrap-up",
+      "kind": "demo",
+      "heading": "録画からわかったこと",
+      "lines": [
+        "誤判定は、どちらも 1% を下回ったのだ。",
+        "でも、初期の ChatGPT の文は 6 割以上を見逃したのだ。",
+        "点数だけで、AI の文だと決めつけてはいけないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+# Same texts, same container (2 CPUs, 2 GB, --network none) for both released Wizard Boxer v0.3.1 detectors.
+# before: bag-of-words + logistic regression (joblib pickle); after: fine-tuned ModernBERT (safetensors).
+# `uv run digest term ai-text-detector-fpr`.
+title = "オープンソースの AI 文章検出器を、別のデータで確かめる"
+
+[fetch]  # the only phase with network; everything pinned by revision and SHA-256
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "軽量版：語の使われ方を数える（39 MB）"
+show = ["scan_pickle.py#L18-L24", "score.py#L129-L133"]
+artifacts = ["results/*"]
+
+  [[side.step]]
+  title = "モデルファイルを読み込まずに、中で呼ばれる名前を調べる"
+  cmd = "python3 -I scan_pickle.py /work/cache/models/v0.3.1/v3_r1_bow.joblib"
+  expect = "SCAN OK"
+
+  [[side.step]]
+  title = "HC3 から評価用の文章を選び、検出器の学習データとの重なりを調べる"
+  cmd = "PYTHONHASHSEED=0 python3 prepare.py"
+  expect = "PREPARE OK"
+
+  [[side.step]]
+  title = "対照：作者のデータで、作者の公表値が再現するか"
+  cmd = "python3 score.py control bow"
+  expect = "CONTROL OK"
+
+  [[side.step]]
+  title = "HC3 の 2 分野の文を判定する（そのまま／空白を直したもの）"
+  cmd = "python3 score.py bow"
+  expect = "scored"
+
+  [[side.step]]
+  title = "誤判定率と検出率をまとめる"
+  cmd = "python3 report.py bow"
+  expect = "REPORT OK"
+
+  [[side.step]]
+  title = "時間とメモリを計る"
+  cmd = "python3 bench.py bow"
+  expect = "n=5"
+
+[[side]]
+name = "after"
+title = "BERT 版：ModernBERT を追加学習（298 MB）"
+show = ["score.py#L38-L60"]
+artifacts = ["results/*"]
+
+  [[side.step]]
+  title = "対照：作者のコードと同じ点数が出るか、作者の AI 文を検出できるか"
+  cmd = "python3 score.py control neural"
+  expect = "CONTROL OK"
+
+  [[side.step]]
+  title = "人間 1,500 件と AI 500 件を判定する（前半）"
+  cmd = "python3 score.py neural 1/2"
+  expect = "scored 1,000"
+
+  [[side.step]]
+  title = "人間 1,500 件と AI 500 件を判定する（後半）"
+  cmd = "python3 score.py neural 2/2"
+  expect = "scored 1,000"
+
+  [[side.step]]
+  title = "時間とメモリを計る"
+  cmd = "python3 bench.py neural"
+  expect = "n=5"
+
+  [[side.step]]
+  title = "同じ 2,000 件で 2 つの検出器を並べる"
+  cmd = "python3 report.py compare"
+  expect = "COMPARE OK"

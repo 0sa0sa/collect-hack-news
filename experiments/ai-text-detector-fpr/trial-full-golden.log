@@ -1,0 +1,4 @@
+$ GOLDEN_STEP=1 python3 score.py control bow     # sandbox, --network none, 2 CPUs, 2 GB
+heldout  n=    977  flagged [940, 919, 837]  published [940, 919, 837] of 977
+golden   n=105,322  flagged [341, 142, 17]  published [341, 142, 17] of 105,322
+CONTROL OK
