@@ -23,6 +23,8 @@ jobs:
           ref: main
       - uses: astral-sh/setup-uv@v6
       - name: Collect
+        # a push only publishes: collecting here would reshuffle the day's 30 items after they were summarized
+        if: github.event_name != 'push'
         run: uv run digest collect
       - name: Commit data
         run: |

@@ -37,6 +37,8 @@ else
 fi
 git pull --rebase --autostash origin main || { echo "pull failed"; exit 1; }
 
+# yesterday first: scheduled collects kept changing its 30 items after yesterday's run; today it is final
+uv run digest summarize --date "$(TZ=Asia/Tokyo date -v-1d +%F)" || { echo "summarize (yesterday) failed (exit $?)"; status=1; }
 uv run digest summarize || { echo "summarize failed (exit $?)"; status=1; }
 # one-page overview slide for each new summary
 uv run digest slides || { echo "slides failed (exit $?)"; status=1; }
