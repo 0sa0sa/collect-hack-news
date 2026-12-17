@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="31" fill="#191919" text-anchor="start" font-weight="700">送る量と、無駄なクエリの実行</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">棒 = 5 セットの中央値。一覧は 1,000 行、表全体は 10 万行</text>
+<text x="50.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">一覧の行が 1 行変わるたびに受け取る量（KB）</text>
+<text x="270.0" y="218.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">全件を取り直す</text>
+<line x1="290" y1="186" x2="290" y2="234" stroke="#666666"/>
+<rect x="290" y="188" width="760.0" height="44" rx="3" fill="#257de0"/>
+<text x="1064.0" y="219.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">85.67</text>
+<text x="270.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">Kyber の差分</text>
+<line x1="290" y1="252" x2="290" y2="300" stroke="#666666"/>
+<rect x="290" y="254" width="2.9" height="44" rx="3" fill="#f47230"/>
+<text x="306.9" y="285.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">0.327</text>
+<text x="50.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">無関係な更新 1,000 回の間に、一覧のクエリを丸ごと実行した回数</text>
+<text x="270.0" y="446.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">100 ms 間隔</text>
+<line x1="290" y1="414" x2="290" y2="462" stroke="#666666"/>
+<rect x="290" y="416" width="75.7" height="44" rx="3" fill="#257de0"/>
+<text x="379.7" y="447.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">100</text>
+<text x="270.0" y="512.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">10 ms 間隔</text>
+<line x1="290" y1="480" x2="290" y2="528" stroke="#666666"/>
+<rect x="290" y="482" width="760.0" height="44" rx="3" fill="#00b894"/>
+<text x="1064.0" y="513.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">1004</text>
+<text x="270.0" y="578.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">Kyber</text>
+<line x1="290" y1="546" x2="290" y2="594" stroke="#666666"/>
+<text x="304.0" y="579.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="start" font-weight="700">0</text>
+</svg>

@@ -1,0 +1,208 @@
+{
+  "title": "Postgres の一覧を追う: ポーリングと Kyber を実録画で比較",
+  "scenes": [
+    {
+      "id": "before-server",
+      "kind": "demo",
+      "heading": "素の Postgres を起動",
+      "lines": [
+        "まずは拡張なしの、素の Postgres を立てるのだ。",
+        "シェアード・プリロードの行が空なら、拡張なしなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bytes",
+      "kind": "demo",
+      "heading": "取り直しの受信量",
+      "lines": [
+        "1行更新するたびに、1,000行の一覧を全部取り直すのだ。",
+        "各セットの左の数字が、更新1回の受信量なのだ。",
+        "変わったのは1行でも、毎回約85.67キロバイト届くのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-poll-100",
+      "kind": "demo",
+      "heading": "100 ms 間隔で取り直す",
+      "lines": [
+        "次は100ミリ秒ごとに取り直す、ポーリングなのだ。",
+        "最後の行を見ると、届くまでの中央値は52.18ミリ秒。",
+        "右側は、無関係な更新を1,000回流した間の記録なのだ。",
+        "一覧は変わらないのに、約100回も全件実行したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-poll-10",
+      "kind": "demo",
+      "heading": "10 ms 間隔に縮める",
+      "lines": [
+        "間隔のオプションを10に変えて、同じ更新を流すのだ。",
+        "中央値は7.79ミリ秒まで縮んだのだ。",
+        "でも無関係な更新の間の全件実行は、約1,000回に増えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-stop",
+      "kind": "demo",
+      "heading": "Before の片付け",
+      "lines": [
+        "サーバーを止めて、データも消しておくのだ。",
+        "早く気づこうとするほど、無駄な実行も増えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build",
+      "kind": "demo",
+      "heading": "Kyber をビルド",
+      "lines": [
+        "ここからは、差分だけを届ける拡張 Kyber の番なのだ。",
+        "C言語のソースを、ネットワークなしでビルドするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-server",
+      "kind": "demo",
+      "heading": "Kyber 入りで起動",
+      "lines": [
+        "今度はプリロードの行に kyber と出ているのだ。",
+        "変更の記録から行の中身を読むため、wal_level は logical なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bytes",
+      "kind": "demo",
+      "heading": "差分だけの受信量",
+      "lines": [
+        "さっきと同じ更新を、今度は購読して受け取るのだ。",
+        "受信量は0.327キロバイト、約262分の1なのだ。",
+        "rows match は、手元の一覧が表と一致した印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-stream",
+      "kind": "demo",
+      "heading": "届くまでの時間",
+      "lines": [
+        "届くまでの時間も、同じ更新を流して測るのだ。",
+        "最後の行を見ると、中央値は1.17ミリ秒なのだ。",
+        "無関係な更新の間は、全件実行も配信も0回だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pgbench-on",
+      "kind": "demo",
+      "heading": "書き込み性能を測る",
+      "lines": [
+        "次は書き込み側の損を、pgbench で調べるのだ。",
+        "Kyber ありは低く見えるけど、素の対照も934まで落ちたのだ。",
+        "追試で低下は再現せず、この設定では結論を出せないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pgbench-off",
+      "kind": "demo",
+      "heading": "ディスク待ちを除く",
+      "lines": [
+        "そこで fsync を切り、ディスク待ちの揺れを除くのだ。",
+        "下の中央値で、素の plain と kyber-live を比べるのだ。",
+        "15,513から14,576へ、購読1つで6.0%下がったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "結果を突き合わせる",
+      "lines": [
+        "1行目の通り、最後の一覧は3方式とも同じなのだ。",
+        "ただし裏では、自己点検の全件実行が94〜353回あったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-wrap",
+      "kind": "demo",
+      "heading": "片付けとまとめ",
+      "lines": [
+        "通信と遅れは減り、代わりにサーバーの仕事が増えるのだ。",
+        "数秒遅れてもよい画面なら、ポーリングで足りるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

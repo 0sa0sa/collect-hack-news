@@ -1,0 +1,85 @@
+# One throwaway PostgreSQL 18.7 on a Unix socket in /tmp, synthetic rows only.
+# before: refetch the same 1,000-row list by polling (100 ms, and 10 ms as the aggressive case).
+# after:  the same SELECT as a Kyber live query; then pgbench with and without the extension.
+# `uv run digest term postgres-live-query-kyber`
+title = "Postgres の一覧を、ポーリングと Kyber のライブクエリで追う"
+
+[fetch]  # the only phase with network: PostgreSQL tarball (SHA-256), Kyber at a pinned commit, psycopg wheels (hashes)
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "一定間隔で 1,000 行を取り直す（ポーリング）"
+show = ["before/poll.py"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "素の PostgreSQL 18.7 を Unix ソケットだけで立てる"
+  cmd = "bash lab/server.sh up plain"
+  expect = "PostgreSQL 18.7"
+
+  [[side.step]]
+  title = "更新 1 回ごとに取り直したときの受信量（1,000 回 × 5）"
+  cmd = "python3 lab/measure.py bytes --client poll --out results/before/bytes.json"
+  expect = "set 5"
+
+  [[side.step]]
+  title = "100 ms 間隔のポーリング（関係する更新 → 無関係な更新、各 1,000 回 × 5）"
+  cmd = "python3 lab/measure.py stream --client poll --interval 100 --out results/before/stream-100.json"
+  expect = "all 5000"
+
+  [[side.step]]
+  title = "10 ms 間隔のポーリング（同じ更新）"
+  cmd = "python3 lab/measure.py stream --client poll --interval 10 --out results/before/stream-10.json"
+  expect = "all 5000"
+
+  [[side.step]]
+  title = "サーバーを止めてデータを消す"
+  cmd = "bash lab/server.sh down"
+  expect = "data gone"
+
+[[side]]
+name = "after"
+title = "Kyber のライブクエリで、変わった行だけ受け取る"
+show = ["after/live.py"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "固定したコミットの Kyber をソースからビルド（ネットワークなし）"
+  cmd = "bash lab/build.sh"
+  expect = "kyber.so"
+
+  [[side.step]]
+  title = "Kyber を読み込んだ PostgreSQL を立てる"
+  cmd = "bash lab/server.sh up kyber && /tmp/pg/bin/psql -h /tmp/lab/sock -U lab postgres -Atc 'create extension kyber' -c 'select kyber.version()'"
+  expect = "CREATE EXTENSION"
+
+  [[side.step]]
+  title = "更新 1 回ごとに届く差分の受信量（1,000 回 × 5）"
+  cmd = "python3 lab/measure.py bytes --client kyber --out results/after/bytes.json"
+  expect = "set 5"
+
+  [[side.step]]
+  title = "ライブクエリで受け取る（同じ更新）"
+  cmd = "python3 lab/measure.py stream --client kyber --out results/after/stream.json"
+  expect = "all 5000"
+
+  [[side.step]]
+  title = "pgbench: 拡張あり・なしの書き込み性能（既定の fsync = on、8 秒 × 5 回ずつ）"
+  cmd = "python3 lab/pgbench.py 8 5 on results/after/pgbench.json"
+  expect = "kyber-live"
+
+  [[side.step]]
+  title = "同じ pgbench を fsync = off で（ディスク待ちの揺れを除く）"
+  cmd = "python3 lab/pgbench.py 8 5 off results/after/pgbench-nofsync.json"
+  expect = "kyber-live"
+
+  [[side.step]]
+  title = "Before と突き合わせる（最後の行が違えば失敗）"
+  cmd = "python3 lab/compare.py /work/out/results/before results/after results/after/summary.json"
+  expect = "summary written"
+
+  [[side.step]]
+  title = "サーバーを止めてデータを消す"
+  cmd = "bash lab/server.sh down"
+  expect = "data gone"

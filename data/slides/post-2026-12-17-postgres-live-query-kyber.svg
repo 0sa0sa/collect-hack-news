@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">Postgresの一覧を差分だけで最新に保つ</text>
+  <text x="48" y="150" font-size="30" fill="#17211b">拡張Kyberで受信量は約262分の1。代わりに書き込みは6%低下</text>
+
+  <rect x="48" y="180" width="572" height="316" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+  <text x="72" y="224" font-size="30" font-weight="700" fill="#c4501a">Before: ポーリング</text>
+  <text x="72" y="264" font-size="26" fill="#5d6962">例: 100ミリ秒ごとに全部取り直す</text>
+  <rect x="72" y="290" width="110" height="86" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+  <text x="127" y="343" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">DB</text>
+  <rect x="486" y="290" width="110" height="86" rx="8" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+  <text x="541" y="343" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">画面</text>
+  <text x="334" y="316" font-size="26" text-anchor="middle" fill="#17211b">1,000行すべて</text>
+  <line x1="196" y1="344" x2="450" y2="344" stroke="#c4501a" stroke-width="14"/>
+  <polygon points="448,326 474,344 448,362" fill="#c4501a"/>
+  <text x="334" y="414" font-size="26" text-anchor="middle" fill="#5d6962">1行変わるたびの受信量</text>
+  <text x="334" y="474" font-size="56" font-weight="700" text-anchor="middle" fill="#c4501a">85.67 KB</text>
+
+  <rect x="660" y="180" width="572" height="316" rx="12" fill="#e3eeda"/>
+  <text x="684" y="224" font-size="30" font-weight="700" fill="#2f6b12">After: Kyber（DBの追加機能）</text>
+  <text x="684" y="264" font-size="26" fill="#5d6962">DBが変化を見つけ、差分だけ送る</text>
+  <rect x="684" y="290" width="110" height="86" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+  <text x="739" y="343" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">DB</text>
+  <rect x="1098" y="290" width="110" height="86" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+  <text x="1153" y="343" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">画面</text>
+  <text x="946" y="316" font-size="26" text-anchor="middle" fill="#17211b">変わった1行だけ</text>
+  <line x1="808" y1="344" x2="1066" y2="344" stroke="#2f6b12" stroke-width="4"/>
+  <polygon points="1064,332 1086,344 1064,356" fill="#2f6b12"/>
+  <text x="946" y="414" font-size="26" text-anchor="middle" fill="#5d6962">1行変わるたびの受信量</text>
+  <text x="946" y="474" font-size="56" font-weight="700" text-anchor="middle" fill="#2f6b12">0.327 KB</text>
+
+  <rect x="48" y="520" width="364" height="152" rx="12" fill="#2f6b12"/>
+  <text x="230" y="596" font-size="64" font-weight="700" text-anchor="middle" fill="#ffffff">約1/262</text>
+  <text x="230" y="646" font-size="26" text-anchor="middle" fill="#ffffff">受信量（1,000行の一覧）</text>
+
+  <circle cx="460" cy="546" r="8" fill="#2f6b12"/>
+  <text x="486" y="556" font-size="28" fill="#17211b">遅れの中央値は52.18→1.17ms</text>
+  <circle cx="460" cy="596" r="8" fill="#c4501a"/>
+  <text x="486" y="606" font-size="28" fill="#17211b">書き込み性能は6.0%低下（検証用設定）</text>
+  <circle cx="460" cy="646" r="8" fill="#5d6962"/>
+  <text x="486" y="656" font-size="28" fill="#17211b">数秒遅れてよい画面なら取り直しで十分</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="31" fill="#191919" text-anchor="start" font-weight="700">pgbench の書き込み性能（TPS、大きいほど速い）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">点 = 8 秒の 1 回（各 5 回）、縦線と数字 = 中央値。軸は 0 から、左右で別</text>
+<text x="520.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="middle" font-weight="700">既定（fsync = on）</text>
+<line x1="330.0" y1="170" x2="330.0" y2="620" stroke="#e5e5e5"/>
+<text x="330.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="456.7" y1="170" x2="456.7" y2="620" stroke="#e5e5e5"/>
+<text x="456.7" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2,000</text>
+<line x1="583.3" y1="170" x2="583.3" y2="620" stroke="#e5e5e5"/>
+<text x="583.3" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4,000</text>
+<line x1="710.0" y1="170" x2="710.0" y2="620" stroke="#e5e5e5"/>
+<text x="710.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">6,000</text>
+<text x="312.0" y="231.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">素の Postgres</text>
+<circle cx="565.5" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="567.7" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="572.2" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="585.3" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="594.3" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<line x1="572.2" y1="205" x2="572.2" y2="245" stroke="#191919" stroke-width="3"/>
+<text x="572.2" y="198.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">3,825</text>
+<text x="312.0" y="319.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">素の Postgres（対照）</text>
+<circle cx="389.2" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="535.8" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="557.4" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="590.0" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="590.8" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<line x1="557.4" y1="293" x2="557.4" y2="333" stroke="#191919" stroke-width="3"/>
+<text x="557.4" y="286.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">3,591</text>
+<text x="312.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">wal_level = logical だけ</text>
+<circle cx="560.2" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="570.1" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="590.5" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="592.4" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="598.5" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<line x1="590.5" y1="381" x2="590.5" y2="421" stroke="#191919" stroke-width="3"/>
+<text x="590.5" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">4,113</text>
+<text x="312.0" y="495.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Kyber あり・購読なし</text>
+<circle cx="405.3" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="417.8" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="424.8" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="457.6" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="497.5" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<line x1="424.8" y1="469" x2="424.8" y2="509" stroke="#191919" stroke-width="3"/>
+<text x="424.8" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">1,497</text>
+<text x="312.0" y="583.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Kyber あり・購読 1 つ</text>
+<circle cx="377.3" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="422.0" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="457.1" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="561.9" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="573.5" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<line x1="457.1" y1="557" x2="457.1" y2="597" stroke="#191919" stroke-width="3"/>
+<text x="457.1" y="550.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">2,006</text>
+<text x="1030.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="23" fill="#191919" text-anchor="middle" font-weight="700">fsync = off</text>
+<line x1="840.0" y1="170" x2="840.0" y2="620" stroke="#e5e5e5"/>
+<text x="840.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="935.0" y1="170" x2="935.0" y2="620" stroke="#e5e5e5"/>
+<text x="935.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">5,000</text>
+<line x1="1030.0" y1="170" x2="1030.0" y2="620" stroke="#e5e5e5"/>
+<text x="1030.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10,000</text>
+<line x1="1125.0" y1="170" x2="1125.0" y2="620" stroke="#e5e5e5"/>
+<text x="1125.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">15,000</text>
+<line x1="1220.0" y1="170" x2="1220.0" y2="620" stroke="#e5e5e5"/>
+<text x="1220.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20,000</text>
+<circle cx="1131.1" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="1131.9" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="1134.8" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="1146.2" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<circle cx="1148.6" cy="225" r="7" fill="#257de0" fill-opacity="0.55"/>
+<line x1="1134.8" y1="205" x2="1134.8" y2="245" stroke="#191919" stroke-width="3"/>
+<text x="1134.8" y="198.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">15,513</text>
+<circle cx="1126.7" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="1131.9" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="1133.3" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="1142.9" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<circle cx="1149.4" cy="313" r="7" fill="#8a8a8a" fill-opacity="0.55"/>
+<line x1="1133.3" y1="293" x2="1133.3" y2="333" stroke="#191919" stroke-width="3"/>
+<text x="1133.3" y="286.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">15,438</text>
+<circle cx="1127.9" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="1128.4" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="1131.3" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="1132.5" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<circle cx="1145.4" cy="401" r="7" fill="#00b894" fill-opacity="0.55"/>
+<line x1="1131.3" y1="381" x2="1131.3" y2="421" stroke="#191919" stroke-width="3"/>
+<text x="1131.3" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">15,329</text>
+<circle cx="1120.6" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1122.0" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1129.1" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1135.6" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1146.3" cy="489" r="7" fill="#f47230" fill-opacity="0.55"/>
+<line x1="1129.1" y1="469" x2="1129.1" y2="509" stroke="#191919" stroke-width="3"/>
+<text x="1129.1" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">15,215</text>
+<circle cx="1112.9" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1116.8" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1116.9" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1117.2" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<circle cx="1117.4" cy="577" r="7" fill="#f47230" fill-opacity="0.55"/>
+<line x1="1116.9" y1="557" x2="1116.9" y2="597" stroke="#191919" stroke-width="3"/>
+<text x="1116.9" y="550.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">14,576</text>
+</svg>
