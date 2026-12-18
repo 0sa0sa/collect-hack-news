@@ -1,0 +1,953 @@
+{
+ "date": "2026-12-19",
+ "items": [
+  {
+   "source": "hn",
+   "id": "50953587",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50953587",
+   "points": 503,
+   "comments": 427,
+   "created_at": "2026-12-18T16:33:12Z",
+   "tags": [],
+   "fit": 2.0,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50953345",
+   "title": "Anthropic's Rattle Language",
+   "url": "https://github.com/anthropics/rattle",
+   "discussion_url": "https://news.ycombinator.com/item?id=50953345",
+   "points": 466,
+   "comments": 324,
+   "created_at": "2026-12-18T16:15:01Z",
+   "tags": [],
+   "fit": 1.994,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50953208",
+   "title": "GPT‑Live‑1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50953208",
+   "points": 344,
+   "comments": 156,
+   "created_at": "2026-12-18T16:04:39Z",
+   "tags": [],
+   "fit": 1.97,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50947359",
+   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+   "url": "https://github.com/web-casa/divemakeup",
+   "discussion_url": "https://news.ycombinator.com/item?id=50947359",
+   "points": 267,
+   "comments": 115,
+   "created_at": "2026-12-18T05:30:04Z",
+   "tags": [],
+   "fit": 1.95,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "lobsters",
+   "id": "q7ksw3",
+   "title": "Offpunk, an offline-first command-line browser",
+   "url": "https://offpunk.net/index.html",
+   "discussion_url": "https://lobste.rs/s/q7ksw3/offpunk_offline_first_command_line",
+   "points": 55,
+   "comments": 23,
+   "created_at": "2026-12-17T20:06:27.244000Z",
+   "tags": [
+    "browsers"
+   ],
+   "fit": 1.5,
+   "topics": [
+    "フロントエンド・UI"
+   ]
+  },
+  {
+   "source": "lobsters",
+   "id": "qfliod",
+   "title": "macOS securityd hands the System keychain master key to any process",
+   "url": "https://seriot.ch/security/macos_securityd_system.html",
+   "discussion_url": "https://lobste.rs/s/qfliod/macos_securityd_hands_system_keychain",
+   "points": 38,
+   "comments": 3,
+   "created_at": "2026-12-17T22:02:08.841000Z",
+   "tags": [
+    "mac",
+    "security"
+   ],
+   "fit": 1.466,
+   "topics": [
+    "セキュリティ・ネットワーク"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50946331",
+   "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+   "url": "https://arxiv.org/abs/2612.26424",
+   "discussion_url": "https://news.ycombinator.com/item?id=50946331",
+   "points": 189,
+   "comments": 55,
+   "created_at": "2026-12-18T02:53:49Z",
+   "tags": [],
+   "fit": 1.422,
+   "topics": [
+    "セキュリティ・ネットワーク"
+   ]
+  },
+  {
+   "source": "lobsters",
+   "id": "svsxo4",
+   "title": "Go, 256-bit ECC, and Post-Quantum Cryptography",
+   "url": "https://go.dev/blog/go-256ecc-pqc",
+   "discussion_url": "https://lobste.rs/s/svsxo4/go_256_bit_ecc_post_quantum_cryptography",
+   "points": 21,
+   "comments": 0,
+   "created_at": "2026-12-17T22:39:30.187000Z",
+   "tags": [
+    "cryptography",
+    "go"
+   ],
+   "fit": 1.393,
+   "topics": [
+    "セキュリティ・ネットワーク"
+   ]
+  },
+  {
+   "source": "lobsters",
+   "id": "xqvw36",
+   "title": "Using a Terminal Built in 1983 Showed Me systemd Is Hooking Into bash To Silently Reveal Machine Information",
+   "url": "https://changelog.complete.org/archives/45354-using-a-terminal-built-in-1983-showed-me-systemd-is-hooking-into-bash-to-silently-reveal-machine-information",
+   "discussion_url": "https://lobste.rs/s/xqvw36/using_terminal_built_1983_showed_me",
+   "points": 33,
+   "comments": 19,
+   "created_at": "2026-12-18T08:06:49.695000Z",
+   "tags": [
+    "systemd"
+   ],
+   "fit": 1.048,
+   "topics": [
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50956530",
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
+   "url": "https://github.com/V3sr/chonk.cpp",
+   "discussion_url": "https://news.ycombinator.com/item?id=50956530",
+   "points": 103,
+   "comments": 36,
+   "created_at": "2026-12-18T19:57:18Z",
+   "tags": [
+    "show"
+   ],
+   "fit": 0.974,
+   "topics": [
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "50951237",
+   "title": "Long Live Anna's Archive",
+   "url": "https://murugappan.com/long-live-annas-archive/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50951237",
+   "points": 1059,
+   "comments": 286,
+   "created_at": "2026-12-18T13:33:32Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50947153",
+   "title": "The Hacker News community in your city",
+   "url": "https://meet.hn",
+   "discussion_url": "https://news.ycombinator.com/item?id=50947153",
+   "points": 810,
+   "comments": 269,
+   "created_at": "2026-12-18T04:55:30Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50950460",
+   "title": "Everything Is Shit Now",
+   "url": "https://enshittification.peng.ly/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50950460",
+   "points": 790,
+   "comments": 464,
+   "created_at": "2026-12-18T12:24:05Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "zxir67",
+   "title": "Internet Friends",
+   "url": "https://xkcd.com/3338/",
+   "discussion_url": "https://lobste.rs/s/zxir67/internet_friends",
+   "points": 686,
+   "comments": 131,
+   "created_at": "2026-12-16T19:57:12.951000Z",
+   "tags": [
+    "culture"
+   ],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50955002",
+   "title": "Anna's Archive Torrent Swarm Triage",
+   "url": "https://project-elyx.github.io/ATor/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50955002",
+   "points": 650,
+   "comments": 208,
+   "created_at": "2026-12-18T18:06:01Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50947421",
+   "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "discussion_url": "https://news.ycombinator.com/item?id=50947421",
+   "points": 640,
+   "comments": 168,
+   "created_at": "2026-12-18T05:40:48Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "bkiyn5",
+   "title": "Magnolia, a free post-quantum CA operated in Europe",
+   "url": "https://blog.magnolia-ca.eu/hello/",
+   "discussion_url": "https://lobste.rs/s/bkiyn5/magnolia_free_post_quantum_ca_operated",
+   "points": 197,
+   "comments": 25,
+   "created_at": "2026-12-17T20:21:14.363000Z",
+   "tags": [
+    "cryptography",
+    "merkle-trees",
+    "web"
+   ],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "epyska",
+   "title": "Introducing HTC, The Haskell Typechecker",
+   "url": "https://artingh.com/posts/introducing-htc/index.html",
+   "discussion_url": "https://lobste.rs/s/epyska/introducing_htc_haskell_typechecker",
+   "points": 82,
+   "comments": 1,
+   "created_at": "2026-12-17T12:36:56.096000Z",
+   "tags": [
+    "haskell"
+   ],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "356p4z",
+   "title": "Former VirtualBox Developers Looking At Creating A Fork",
+   "url": "https://www.phoronix.com/news/VirtualBox-Fork-Likely",
+   "discussion_url": "https://lobste.rs/s/356p4z/former_virtualbox_developers_looking_at",
+   "points": 57,
+   "comments": 14,
+   "created_at": "2026-12-17T17:19:20.807000Z",
+   "tags": [
+    "linux",
+    "virtualization"
+   ],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "5dlyjb",
+   "title": "Devine Lu Linvega - Computers in Amber | Øredev 2026",
+   "url": "https://www.youtube.com/watch?v=LctBimd4ewk",
+   "discussion_url": "https://lobste.rs/s/5dlyjb/devine_lu_linvega_computers_amber_oredev",
+   "points": 50,
+   "comments": 1,
+   "created_at": "2026-12-17T16:31:14.160000Z",
+   "tags": [
+    "games",
+    "retrocomputing",
+    "video"
+   ],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "2epvs0",
+   "title": "The ADHD simulator",
+   "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/how-adhd-feels/index.html",
+   "discussion_url": "https://lobste.rs/s/2epvs0/adhd_simulator",
+   "points": 49,
+   "comments": 19,
+   "created_at": "2026-12-18T11:40:34.844000Z",
+   "tags": [
+    "cogsci"
+   ],
+   "fit": 0.497,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "rhejhq",
+   "title": "8 years with Gleam",
+   "url": "https://crowdhailer.me/2026-12-17/8-years-with-gleam/",
+   "discussion_url": "https://lobste.rs/s/rhejhq/8_years_with_gleam",
+   "points": 46,
+   "comments": 2,
+   "created_at": "2026-12-18T09:03:12.453000Z",
+   "tags": [
+    "gleam"
+   ],
+   "fit": 0.49,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50950000",
+   "title": "IP address retention by ISPs approved in Germany",
+   "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+   "discussion_url": "https://news.ycombinator.com/item?id=50950000",
+   "points": 437,
+   "comments": 341,
+   "created_at": "2026-12-18T11:30:32Z",
+   "tags": [],
+   "fit": 0.489,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50948647",
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50948647",
+   "points": 432,
+   "comments": 165,
+   "created_at": "2026-12-18T08:44:07Z",
+   "tags": [],
+   "fit": 0.488,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50946561",
+   "title": "My first hardware project in Shenzhen",
+   "url": "https://livingmechanisms.com/blog/piaf-in-shenzhen/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50946561",
+   "points": 312,
+   "comments": 126,
+   "created_at": "2026-12-18T03:26:32Z",
+   "tags": [],
+   "fit": 0.462,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50944080",
+   "title": "Pangram Bounty Claimed",
+   "url": "https://www.pangram.com/blog/false-positive-bounty-update-2026",
+   "discussion_url": "https://news.ycombinator.com/item?id=50944080",
+   "points": 311,
+   "comments": 245,
+   "created_at": "2026-12-17T22:46:08Z",
+   "tags": [],
+   "fit": 0.462,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50951711",
+   "title": "Contabo got pwned. How bad is it? They'd like to know too",
+   "url": "https://chalmovsky.com/posts/contabo",
+   "discussion_url": "https://news.ycombinator.com/item?id=50951711",
+   "points": 296,
+   "comments": 74,
+   "created_at": "2026-12-18T14:10:45Z",
+   "tags": [],
+   "fit": 0.458,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50950472",
+   "title": "Ask HN: Should HN have its own /meet page?",
+   "url": "https://news.ycombinator.com/item?id=50950472",
+   "discussion_url": "https://news.ycombinator.com/item?id=50950472",
+   "points": 295,
+   "comments": 130,
+   "created_at": "2026-12-18T12:25:18Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.458,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50950493",
+   "title": "The irony behind Anna's Archive shutdown",
+   "url": "https://carette.xyz/posts/money_vs_justice/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50950493",
+   "points": 284,
+   "comments": 81,
+   "created_at": "2026-12-18T12:27:33Z",
+   "tags": [],
+   "fit": 0.455,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "fwhrhu",
+   "title": "5 years and 100Gb of offline web browsing",
+   "url": "https://ploum.net/2026-12-17-5years-offpunk.html",
+   "discussion_url": "https://lobste.rs/s/fwhrhu/5_years_100gb_offline_web_browsing",
+   "points": 33,
+   "comments": 1,
+   "created_at": "2026-12-17T22:07:05.824000Z",
+   "tags": [
+    "browsers",
+    "web"
+   ],
+   "fit": 0.448,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50955223",
+   "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+   "discussion_url": "https://news.ycombinator.com/item?id=50955223",
+   "points": 249,
+   "comments": 55,
+   "created_at": "2026-12-18T18:20:59Z",
+   "tags": [],
+   "fit": 0.444,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50951802",
+   "title": "The Future of Libjpeg-Turbo",
+   "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+   "discussion_url": "https://news.ycombinator.com/item?id=50951802",
+   "points": 210,
+   "comments": 101,
+   "created_at": "2026-12-18T14:18:32Z",
+   "tags": [],
+   "fit": 0.43,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50945279",
+   "title": "Mathocalypse Tracker",
+   "url": "https://defensesindepth.bio/mathocalypse-tracker/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50945279",
+   "points": 198,
+   "comments": 156,
+   "created_at": "2026-12-18T00:33:39Z",
+   "tags": [],
+   "fit": 0.426,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50945268",
+   "title": "Π1: Expanding the Horizon of Physical Autonomy",
+   "url": "https://www.pi.website/blog/pi1",
+   "discussion_url": "https://news.ycombinator.com/item?id=50945268",
+   "points": 154,
+   "comments": 71,
+   "created_at": "2026-12-18T00:32:18Z",
+   "tags": [],
+   "fit": 0.406,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50954980",
+   "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
+   "url": "https://github.com/emberian/swarmholler",
+   "discussion_url": "https://news.ycombinator.com/item?id=50954980",
+   "points": 138,
+   "comments": 7,
+   "created_at": "2026-12-18T18:04:36Z",
+   "tags": [],
+   "fit": 0.397,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50952346",
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50952346",
+   "points": 136,
+   "comments": 34,
+   "created_at": "2026-12-18T14:57:47Z",
+   "tags": [],
+   "fit": 0.396,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50946994",
+   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
+   "url": "https://www.gr.inc/releases/relic",
+   "discussion_url": "https://news.ycombinator.com/item?id=50946994",
+   "points": 135,
+   "comments": 60,
+   "created_at": "2026-12-18T04:32:10Z",
+   "tags": [],
+   "fit": 0.395,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50955630",
+   "title": "M 7.1 – East of Hokkaido, Japan",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive",
+   "discussion_url": "https://news.ycombinator.com/item?id=50955630",
+   "points": 130,
+   "comments": 22,
+   "created_at": "2026-12-18T18:48:12Z",
+   "tags": [],
+   "fit": 0.392,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50956920",
+   "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
+   "url": "https://twitter.com/NeelNanda5/status/2134011578966216936",
+   "discussion_url": "https://news.ycombinator.com/item?id=50956920",
+   "points": 121,
+   "comments": 158,
+   "created_at": "2026-12-18T20:30:37Z",
+   "tags": [],
+   "fit": 0.386,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50946046",
+   "title": "GCC, Clang and Rust string sorting is quadratically slow",
+   "url": "https://github.com/tczajka/slow-sort",
+   "discussion_url": "https://news.ycombinator.com/item?id=50946046",
+   "points": 110,
+   "comments": 52,
+   "created_at": "2026-12-18T02:14:33Z",
+   "tags": [],
+   "fit": 0.379,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50954030",
+   "title": "Ask HN: What is the point of LICENCE in the AI age?",
+   "url": "https://news.ycombinator.com/item?id=50954030",
+   "discussion_url": "https://news.ycombinator.com/item?id=50954030",
+   "points": 100,
+   "comments": 154,
+   "created_at": "2026-12-18T16:59:32Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.371,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "oazf8s",
+   "title": "With Zen 6, AMD remains the memory-level parallelism champion",
+   "url": "https://lemire.me/blog/2026/12/18/with-zen-6-amd-remains-the-memory-level-parallelism-champion/",
+   "discussion_url": "https://lobste.rs/s/oazf8s/with_zen_6_amd_remains_memory_level",
+   "points": 17,
+   "comments": 2,
+   "created_at": "2026-12-18T08:12:37.875000Z",
+   "tags": [
+    "hardware",
+    "performance"
+   ],
+   "fit": 0.368,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50951473",
+   "title": "Using Apple's foundation models in Wolfram Language sessions",
+   "url": "https://community.wolfram.com/t/using-apples-foundation-models-in-wolfram-language-sessions/28659",
+   "discussion_url": "https://news.ycombinator.com/item?id=50951473",
+   "points": 78,
+   "comments": 22,
+   "created_at": "2026-12-18T13:52:56Z",
+   "tags": [],
+   "fit": 0.351,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50942995",
+   "title": "Trees Before Trees: A Natural History of Billions of Years of Plant Evolution",
+   "url": "https://lithub.com/trees-before-trees-a-natural-history-of-billions-of-years-of-plant-evolution/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50942995",
+   "points": 77,
+   "comments": 14,
+   "created_at": "2026-12-17T21:25:56Z",
+   "tags": [],
+   "fit": 0.35,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957123",
+   "title": "New versions of CockroachDB are going to be closed source",
+   "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957123",
+   "points": 68,
+   "comments": 54,
+   "created_at": "2026-12-18T20:50:26Z",
+   "tags": [],
+   "fit": 0.341,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "rdx7ps",
+   "title": "What are you doing this weekend?",
+   "url": "https://lobste.rs/s/rdx7ps/what_are_you_doing_this_weekend",
+   "discussion_url": "https://lobste.rs/s/rdx7ps/what_are_you_doing_this_weekend",
+   "points": 13,
+   "comments": 17,
+   "created_at": "2026-12-18T13:14:33.331000Z",
+   "tags": [
+    "ask",
+    "programming"
+   ],
+   "fit": 0.336,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "dvpzf1",
+   "title": "Making a tiny FPGA + MCU SoM",
+   "url": "https://serd.es/2026/12/17/Making-a-tiny-FPGA-MCU-SoM.html",
+   "discussion_url": "https://lobste.rs/s/dvpzf1/making_tiny_fpga_mcu_som",
+   "points": 13,
+   "comments": 0,
+   "created_at": "2026-12-18T04:34:22.171000Z",
+   "tags": [
+    "hardware"
+   ],
+   "fit": 0.336,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "u1kntt",
+   "title": "Renovate celebrates its 10th anniversary",
+   "url": "https://www.mend.io/blog/mend-renovate-10th-anniversary/",
+   "discussion_url": "https://lobste.rs/s/u1kntt/renovate_celebrates_its_10th",
+   "points": 13,
+   "comments": 0,
+   "created_at": "2026-12-17T22:54:07.338000Z",
+   "tags": [
+    "release"
+   ],
+   "fit": 0.336,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957204",
+   "title": "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key",
+   "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957204",
+   "points": 62,
+   "comments": 13,
+   "created_at": "2026-12-18T20:56:56Z",
+   "tags": [],
+   "fit": 0.333,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "irw4qu",
+   "title": "Git prepares for its 3.0 release",
+   "url": "https://lwn.net/SubscriberLink/1113183/274435b7696666a2/",
+   "discussion_url": "https://lobste.rs/s/irw4qu/git_prepares_for_its_3_0_release",
+   "points": 12,
+   "comments": 5,
+   "created_at": "2026-12-18T17:15:24.848000Z",
+   "tags": [
+    "vcs"
+   ],
+   "fit": 0.326,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50953837",
+   "title": "Academic Conferences Are Overloaded. Peer Review Is Broken",
+   "url": "https://rohan.padhye.org/posts/peer-review-is-broken.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=50953837",
+   "points": 53,
+   "comments": 40,
+   "created_at": "2026-12-18T16:48:29Z",
+   "tags": [],
+   "fit": 0.321,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "09vro8",
+   "title": "The resurrection of StaLIN",
+   "url": "http://www.call-with-current-continuation.org/articles/resurrection-of-stalin.txt",
+   "discussion_url": "https://lobste.rs/s/09vro8/resurrection_stalin",
+   "points": 11,
+   "comments": 1,
+   "created_at": "2026-12-18T10:45:21.803000Z",
+   "tags": [
+    "compilers",
+    "lisp"
+   ],
+   "fit": 0.316,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "rpzl1n",
+   "title": "Virtualization Research on Microkernels",
+   "url": "https://pooladkhay.com/posts/virtualization-research-on-microkernels/",
+   "discussion_url": "https://lobste.rs/s/rpzl1n/virtualization_research_on",
+   "points": 11,
+   "comments": 1,
+   "created_at": "2026-12-18T10:19:46.720000Z",
+   "tags": [
+    "virtualization"
+   ],
+   "fit": 0.316,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957554",
+   "title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+   "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957554",
+   "points": 39,
+   "comments": 0,
+   "created_at": "2026-12-18T21:27:37Z",
+   "tags": [],
+   "fit": 0.297,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50953555",
+   "title": "Ask HN: Intentional Typos on HN?",
+   "url": "https://news.ycombinator.com/item?id=50953555",
+   "discussion_url": "https://news.ycombinator.com/item?id=50953555",
+   "points": 31,
+   "comments": 64,
+   "created_at": "2026-12-18T16:31:04Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.279,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "fqd4br",
+   "title": "Shed the Load: How Discord Sheds the Right Traffic When Things Go Wrong",
+   "url": "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong",
+   "discussion_url": "https://lobste.rs/s/fqd4br/shed_load_how_discord_sheds_right_traffic",
+   "points": 8,
+   "comments": 1,
+   "created_at": "2026-12-18T13:07:48.375000Z",
+   "tags": [
+    "distributed",
+    "performance"
+   ],
+   "fit": 0.279,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "tftalh",
+   "title": "Advancing CATALINK: A verifiable, secure crisis communications system",
+   "url": "https://tweedegolf.nl/en/blog/244/advancing-catalink-a-verifiable-secure-crisis-communications-system/",
+   "discussion_url": "https://lobste.rs/s/tftalh/advancing_catalink_verifiable_secure",
+   "points": 6,
+   "comments": 1,
+   "created_at": "2026-12-18T13:25:10.852000Z",
+   "tags": [
+    "cryptography",
+    "rust"
+   ],
+   "fit": 0.247,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50903730",
+   "title": "I Love APL and Tacit Programming [video]",
+   "url": "https://www.youtube.com/watch?v=qE5JRyqj7Ck",
+   "discussion_url": "https://news.ycombinator.com/item?id=50903730",
+   "points": 18,
+   "comments": 5,
+   "created_at": "2026-12-15T12:00:26Z",
+   "tags": [],
+   "fit": 0.237,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957517",
+   "title": "Muse Glimmer 30B",
+   "url": "https://dev.meta.ai/models/muse-glimmer",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957517",
+   "points": 11,
+   "comments": 1,
+   "created_at": "2026-12-18T21:24:54Z",
+   "tags": [],
+   "fit": 0.2,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50920672",
+   "title": "Faster Monte Carlo with Rust's Algebraic Floats",
+   "url": "https://manualmeida.dev/articles/faster-monte-carlo-rust-algebraic/",
+   "discussion_url": "https://news.ycombinator.com/item?id=50920672",
+   "points": 9,
+   "comments": 2,
+   "created_at": "2026-12-16T15:02:11Z",
+   "tags": [],
+   "fit": 0.185,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957659",
+   "title": "The Issue with Nvidia No One Is Talking About",
+   "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957659",
+   "points": 8,
+   "comments": 1,
+   "created_at": "2026-12-18T21:36:10Z",
+   "tags": [],
+   "fit": 0.177,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "dwawx9",
+   "title": "It took me 13 years to build a successor to Excel VBA",
+   "url": "https://www.xlwings.org/blog/it-took-me-13-years-to-build-a-vba-successor",
+   "discussion_url": "https://lobste.rs/s/dwawx9/it_took_me_13_years_build_successor_excel",
+   "points": 2,
+   "comments": 0,
+   "created_at": "2026-12-18T21:14:25.742000Z",
+   "tags": [
+    "python",
+    "wasm"
+   ],
+   "fit": 0.14,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50957129",
+   "title": "PiSKuit: WPA2/WPA3 Bypasses (and More) on GL.iNet's Fixed Mediatek Driver",
+   "url": "https://subjective.work/blog/piskuit/en.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=50957129",
+   "points": 4,
+   "comments": 0,
+   "created_at": "2026-12-18T20:51:03Z",
+   "tags": [],
+   "fit": 0.129,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "efikb7",
+   "title": "The path from code to assistive technology",
+   "url": "https://lastcallmedia.com/blog/path-code-assistive-technology",
+   "discussion_url": "https://lobste.rs/s/efikb7/path_from_code_assistive_technology",
+   "points": 1,
+   "comments": 0,
+   "created_at": "2026-12-18T21:46:58.625000Z",
+   "tags": [
+    "a11y"
+   ],
+   "fit": 0.088,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "ooq2m6",
+   "title": "The Yugo Programming Language",
+   "url": "https://serjective.org/yugo/",
+   "discussion_url": "https://lobste.rs/s/ooq2m6/yugo_programming_language",
+   "points": 1,
+   "comments": 1,
+   "created_at": "2026-12-18T20:39:40.141000Z",
+   "tags": [
+    "plt"
+   ],
+   "fit": 0.088,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "50950255",
+   "title": "Glasskube (YC S24) Is Hiring a Founding GTM in Chicago",
+   "url": "https://www.ycombinator.com/companies/glasskube/jobs/RUjNOvW-founding-gtm",
+   "discussion_url": "https://news.ycombinator.com/item?id=50950255",
+   "points": 0,
+   "comments": 0,
+   "created_at": "2026-12-18T12:01:11Z",
+   "tags": [],
+   "fit": 0.0,
+   "topics": []
+  }
+ ]
+}
