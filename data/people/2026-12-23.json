@@ -1,0 +1,223 @@
+{
+  "day": "2026-12-23",
+  "since": "2026-12-21T15:55:52.000Z",
+  "until": "2026-12-23T03:57:40.576Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v1",
+  "overview": "この期間は Claude Opus 5.6 と Sonnet 5.6 の公開が中心の話題でした。多くの人が使ってみた感想や作ったものを投稿しています。Anthropic の Claude Code チームからは、1 月 3 日まで利用量を最大 2 倍にするという告知も出ています。長いセッションでは、モデルのために書いたルールや CLAUDE.md がかえって作業の妨げになるという指摘が、複数の人から出ています。",
+  "people": [
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 35,
+      "summary": "Opus 5.6 を早い段階から試していて、自分の標準モデルにしたと述べています。Opus 5.6 で作ったゲームをブラウザで遊べる形で公開しました。TypeScript コンパイラを Anthropic の新言語 Rattle で書き直したものも公開しています。性能改善の作業と、時間配分を考える力が大きく伸びたと評価しています。一方で、人の顔の描写や文章を書くことは苦手で、動作が遅いとも述べています。Opus 5.6 に移るなら claudemd ファイルは消したほうがよいと勧めています。普段は high で使い、深く確認させたいときだけ xhigh にするそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2135111257858650139",
+          "note": "Opus 5.6 を試して気づいた点をまとめています。性能改善の作業が大きく伸び、時間の感覚も良くなったという内容です。"
+        },
+        {
+          "url": "https://x.com/theo/status/2135124182983995529",
+          "note": "Opus 5.6 を試す実験として作った TypeScript コンパイラ（ts-rattle）を npm と GitHub で公開しました。本人はまだ使っていないと断っています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2135112875991805995",
+          "note": "Opus 5.6 では claudemd ファイルが役に立つより害になりやすいので、消すよう勧めています。"
+        }
+      ]
+    },
+    {
+      "handle": "bcherny",
+      "name": "Boris Cherny",
+      "about": "Anthropic で Claude Code を作っている",
+      "posts": 3,
+      "summary": "いまのソフトウェアの時代について考えたことをエッセイにまとめ、公開しました。プログラミングのやり方、チームの作り方、計画を立てる時間の長さが変わってきていると述べています。エッセイに載せた最初のグラフのソースも GitHub で公開しています。あわせて、Claude Code の利用量を 1 月 3 日まで最大 2 倍にすると告知しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/bcherny/status/2135160262756123032",
+          "note": "「We are entering the software singularity」という題のエッセイを自分のサイトで公開しました。"
+        },
+        {
+          "url": "https://x.com/bcherny/status/2135160429538423287",
+          "note": "エッセイのグラフを作ったコードを GitHub リポジトリで公開しました。"
+        },
+        {
+          "url": "https://x.com/bcherny/status/2135104183485501802",
+          "note": "1 月 3 日まで Claude Code の利用量が最大 2 倍になるという告知です。"
+        }
+      ]
+    },
+    {
+      "handle": "jarredsumner",
+      "name": "Jarred Sumner",
+      "about": "Bun の作者。Anthropic",
+      "posts": 4,
+      "summary": "Bun の AoT コンパイルを、出せる品質にまで仕上げられた最初のモデルが Opus 5.6 だったと述べています。それより前のモデルでは、バイナリが大きくなる、JIT より遅い、コンパイルに時間がかかりすぎる、のどれかになったそうです。次の Bun では `bun check` が 1.4 倍速くなるとも書いています。欠点としては、長いセッションでメモリのルールに慎重になりすぎることを挙げ、ルールを全部消すよう指示するのも手だと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/jarredsumner/status/2135204360569401418",
+          "note": "Opus 5.6 で初めて Bun の AoT が出せる品質になったという報告です。"
+        },
+        {
+          "url": "https://x.com/jarredsumner/status/2135108593687150805",
+          "note": "長いセッションでは、モデルがメモリのルールを増やしすぎて作業が進まなくなるという注意です。"
+        },
+        {
+          "url": "https://x.com/jarredsumner/status/2135112015110979739",
+          "note": "次のバージョンの Bun で `bun check` が 1.4 倍速くなるという予告です。"
+        }
+      ]
+    },
+    {
+      "handle": "simonw",
+      "name": "Simon Willison",
+      "about": "Datasette の作者、Django の共同作者",
+      "posts": 3,
+      "summary": "Claude Opus 5.6 と Sonnet 5.6 のレビュー記事を公開しました。動画の生成では Opus が GPT-6.3 Astra に追いついたように見えると評価しています。一方で、新しいモデルの話題は Anthropic の新しい利用ポリシーの陰に隠れてしまったと述べています。3D が得意になったという点を試すため、空港の建物が組み合わさってロボットになるアニメーションを作らせ、その HTML ページも公開しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/simonw/status/2135160944611459135",
+          "note": "Opus 5.6 と Sonnet 5.6 のレビュー記事です。利用ポリシーへの懸念にも触れています。"
+        },
+        {
+          "url": "https://x.com/simonw/status/2135105522978464079",
+          "note": "Opus 5.6 に作らせた 3D アニメーションの HTML ページへのリンクです。"
+        }
+      ]
+    },
+    {
+      "handle": "addyosmani",
+      "name": "Addy Osmani",
+      "about": "Anthropic の Claude Code チーム",
+      "posts": 4,
+      "summary": "Opus 5.6 と Sonnet 5.6 の公開を紹介しました。新しい Opus は自分の作業をよく確認する点が気に入っていると述べています。問題を丸ごと渡し、結果を確かめる手段も与えて任せる使い方を勧めています。また、bcherny のエッセイを引用して、ソフトウェアづくりの中心はコードを書くことから「何を作るべきか」を言葉にすることへ移っている、という考えに賛同しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/addyosmani/status/2135098444289307101",
+          "note": "Opus 5.6 は自分の作業をよく確認し、見た目に関わる作業も大きく良くなったという紹介です。"
+        },
+        {
+          "url": "https://x.com/addyosmani/status/2135477690685902962",
+          "note": "bcherny のエッセイの一節を引き、作るべきものを言葉にすることがいちばん大事な仕事になったと述べています。"
+        }
+      ]
+    },
+    {
+      "handle": "mitchellh",
+      "name": "Mitchell Hashimoto",
+      "about": "ターミナル Ghostty の作者、HashiCorp の共同創業者",
+      "posts": 2,
+      "summary": "Rex で、ターミナル以外のブロックを初めてデモしました。ファイルシステムのブラウザとデータビューアを、すべて Block SDK で作っています。これらのブロックは実行時に登録されるので、Rex のサーバーやクライアントは事前にその中身を知らなくてよい、と説明しています。カスタムブロックは Lua だけでも書けます。メソッドの定義、イベントへの反応、キー割り当て、UI の描画、再起動後も残る状態の保存ができ、プロトコルは JSON だと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mitchellh/status/2135139540893577598",
+          "note": "Block SDK で作ったファイルブラウザとデータビューアを、Rex の上で動かすデモです。"
+        },
+        {
+          "url": "https://x.com/mitchellh/status/2135149987374027048",
+          "note": "カスタムブロックを Lua だけで作れることと、その機能の説明です。"
+        }
+      ]
+    },
+    {
+      "handle": "swyx",
+      "name": "swyx",
+      "about": "AI エンジニアリングのニュースレターとポッドキャスト",
+      "posts": 3,
+      "summary": "micro1 が OpenHands を 1 億ドル超で買収するという発表について、GitHub のスター 1 つあたり 1000 ドル以上、エンジニア 1 人あたり約 400 万ドルにあたると計算しています。Opus 5.6 については、内部で使われているモデルとの差はそれほど大きくないと見ています。一方の Sonnet は、性能の伸びが傾向より低く、Opus と同じ価格帯では見劣りすると評価しています。ループ型トランスフォーマーに関する報道には、アライメントの観点から懸念を示しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/swyx/status/2135134970553528709",
+          "note": "Opus 5.6 と Sonnet 5.6 の位置づけを分析し、Sonnet は割に合わないと見ています。"
+        },
+        {
+          "url": "https://x.com/swyx/status/2135089834607911418",
+          "note": "OpenHands の買収額を、スター数とエンジニア数で割って示しています。"
+        },
+        {
+          "url": "https://x.com/swyx/status/2135582415393566933",
+          "note": "ループ型トランスフォーマーの報道を受け、言語を介さない推論が思考の連鎖（chain of thought）より強いことへの懸念を述べています。"
+        }
+      ]
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 3,
+      "summary": "Vercel の AI Gateway で、バッチ処理がベータとして使えるようになったことを紹介しました。リアルタイムの推論を成行注文に、バッチを指値注文にたとえています。時間を待つ代わりに、トークンの費用が最大 50% 安くなるという説明です。また、きれいな 3D 生成にこだわるより、自分の知的な力を最も高め、自分で持って管理できるモデルを選ぶべきだという意見も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2135517524351672738",
+          "note": "AI Gateway のバッチ処理（ベータ）を、指値注文にたとえて紹介しています。"
+        },
+        {
+          "url": "https://x.com/rauchg/status/2135132422383812937",
+          "note": "3D 生成の見た目より、自分で管理できるモデルを選ぶべきだという意見です。"
+        }
+      ]
+    },
+    {
+      "handle": "kentcdodds",
+      "name": "Kent C. Dodds",
+      "about": "React とテストの教育者",
+      "posts": 6,
+      "summary": "形式検証のライブラリが急に増えてきたと述べ、前から予想していたとしています。新しいモデルが出るたびに、ツールの間で文脈を移すのが面倒だという問題を挙げ、自分のサービス Kody を紹介しています。ポッドキャストでは、見えないソフトウェアや、コードの書き方を教えるのをやめた理由について話したそうです。Astra 6.3 を persistent モードで使うのがとても気に入っているとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/kentcdodds/status/2135168877122461903",
+          "note": "形式検証のライブラリが増えてきたことについての投稿です。"
+        },
+        {
+          "url": "https://x.com/kentcdodds/status/2135160505979556115",
+          "note": "モデルの間で文脈を引き継ぐために、エージェント向けクラウド Kody.codes を紹介しています。"
+        }
+      ]
+    },
+    {
+      "handle": "antirez",
+      "name": "antirez",
+      "about": "Redis の作者",
+      "posts": 2,
+      "summary": "LLM の重みの量子化について書かれたある技術記事を受けて、その手法を DwarfStar の Q2 量子化でも試したと述べています。予備的な実験では、Mistral の 2 ビット量子化が大きく良くなり、35GB の Nano ファイルで 7.60% 改善したそうです。DeepSeek DS4.1F での改善は、いつもの量子化と比べて小さめだったと報告しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/antirez/status/2135438949581566235",
+          "note": "量子化の予備実験の結果で、Mistral の 2 ビット量子化が 7.60% 改善したという報告です。"
+        }
+      ]
+    },
+    {
+      "handle": "shadcn",
+      "name": "shadcn",
+      "about": "UI 部品集 shadcn/ui の作者",
+      "posts": 1,
+      "summary": "Nuxt UI v5 が UI の基盤を移すという発表を引用し、驚いた反応をしています。この発表では、v4 はこれまでの基盤のまま保守が続くと説明されています。",
+      "highlights": [
+        {
+          "url": "https://x.com/shadcn/status/2135422890006700080",
+          "note": "Nuxt UI v5 の基盤変更の発表に、驚きの反応をしています。"
+        }
+      ]
+    },
+    {
+      "handle": "thorstenball",
+      "name": "Thorsten Ball",
+      "about": "コーディングエージェント Amp を作っている",
+      "posts": 4,
+      "summary": "プロンプトインジェクションは、皆が思っていたほど大きな問題ではないのか、と問いかけています。",
+      "highlights": [
+        {
+          "url": "https://x.com/thorstenball/status/2135063927394562181",
+          "note": "プロンプトインジェクションの深刻さについての問いかけです。"
+        }
+      ]
+    }
+  ],
+  "quiet": [
+    "poteto",
+    "karpathy",
+    "Rich_Harris"
+  ]
+}
