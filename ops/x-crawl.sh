@@ -1,7 +1,8 @@
 #!/bin/bash
-# The local job, run every morning at 7:00 (the Claude session's schedule, or launchd: ops/launchd/dev.collect-hack-news.x-crawl.plist); safe to run by hand.
+# The local job: the Claude session runs it at 7:00 after capturing X; launchd runs it again at 9:30 as a fallback
+# (ops/launchd/dev.collect-hack-news.x-crawl.plist). Safe to run by hand; the lock keeps runs apart.
 # X ingest -> have CI collect now and pull its data -> summarize the latest day's picks -> overview slides -> read them aloud -> commit and
-# push data/x/, data/summaries/, data/slides/ and data/narration.json only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
+# push data/x/, data/people/, data/summaries/, data/slides/ and data/narration.json only. A failed crawl does not stop the summaries; the job still exits non-zero afterwards.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
@@ -17,6 +18,8 @@ status=0
 
 # X posts arrive as snapshots taken in the operator's own Chrome (ops/x-snapshot.js); ingest whatever is waiting.
 uv run digest x ingest || { status=$?; echo "x ingest failed (exit $status); summarizing anyway"; }
+# posts of the engineers in config/people.toml, captured the same way (ops/x-people.js) -> data/people/<day>.json
+uv run digest people report || { echo "people report failed (exit $?)"; status=1; }
 
 if [ "$(git branch --show-current)" != "main" ]; then
   echo "not on main; leaving data uncommitted"; exit "$status"
@@ -46,7 +49,7 @@ uv run digest slides || { echo "slides failed (exit $?)"; status=1; }
 uv run digest narrate || { echo "narrate failed (exit $?)"; status=1; }
 
 paths=()
-for p in data/x data/summaries data/slides data/narration.json; do [ -e "$p" ] && paths+=("$p"); done
+for p in data/x data/people data/summaries data/slides data/narration.json; do [ -e "$p" ] && paths+=("$p"); done
 [ ${#paths[@]} -gt 0 ] || { echo "no local data"; exit "$status"; }
 git add -- "${paths[@]}"
 if git diff --cached --quiet -- "${paths[@]}"; then

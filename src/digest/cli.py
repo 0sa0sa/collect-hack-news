@@ -102,6 +102,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="login: open the profile at x.com/login and wait; crawl: following, bookmarks, likes -> data/x/YYYY-MM-DD.json")
     x.add_argument("--headful", action="store_true", help="crawl in an off-screen window instead of headless")
     x.add_argument("snapshots", nargs="*", type=Path, help="ingest: snapshot files from ops/x-snapshot.js (default private/x-snap/*.json)")
+    pe = sub.add_parser("people", help="daily report on the engineers in config/people.toml, from their X posts")
+    pe.add_argument("step", choices=["js", "report"],
+                    help="js: print ops/x-people.js filled in, for chrome-live evaluate_script; "
+                         "report: private/x-people/*.json -> data/people/<day>.json")
+    pe.add_argument("handles", nargs="*", help="js: only these handles (default: everyone, in config order)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     root = args.root.resolve()
@@ -129,6 +134,13 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             return x_crawl.ingest_snapshots(root, snaps)
         return x_crawl.login(root) if args.step == "login" else x_crawl.crawl(root, headful=args.headful)
+    if args.cmd == "people":
+        from digest import people
+        if args.step == "report":
+            return people.write_report(root)
+        print(people.capture_js(root, args.handles or [x.handle for x in people.load_people(root)],
+                                people.default_since(root)))
+        return 0
     if args.cmd == "video":
         return video_cmd(root, args.step, args.slug, args.kind)
     return build(root, args.out or root / "_site")

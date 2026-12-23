@@ -104,6 +104,14 @@ section:first-of-type>h2{margin-top:1.5rem}
 .day-digest{margin:0 0 1.25rem}
 .day-digest a{color:var(--zunda-deep);font-weight:600}
 
+/* engineer report */
+.person{margin:2.5rem 0 0}
+.person h2{margin:0 0 .2rem}
+.person-meta{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin:0 0 .8rem;font-size:.875rem}
+.person-posts{padding-left:1.2rem}
+.person-posts li{margin:.35rem 0}
+.person-quiet{margin-top:2.5rem;font-size:.875rem}
+
 /* post */
 .post{max-width:40rem;margin:0 auto;counter-reset:fig}
 .post-head{margin:2.5rem 0 2rem}
