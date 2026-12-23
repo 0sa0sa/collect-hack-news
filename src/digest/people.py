@@ -18,7 +18,7 @@ from digest.privacy import scan_text
 from digest.script import MODEL, ScriptError, ask_claude, extract_json
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "people-report.v2"
+PROMPT_VERSION = "people-report.v3"
 PROMPT = Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md"
 SNAP_DIR = Path("private/x-people")
 JST = timezone(timedelta(hours=9))
@@ -26,7 +26,7 @@ FIRST_WINDOW = timedelta(hours=36)  # how far back the first report looks
 MAX_TEXT = 1200  # characters of one post given to the model
 
 
-GROUPS = {"org": "LLM 企業・ツール", "engineer": "エンジニア"}  # display order
+GROUPS = {"org": "LLM 企業・ツール", "verification": "形式手法・検証", "engineer": "エンジニア"}  # display order
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,7 @@
 # Accounts whose public X posts feed the daily report on /people/ (digest people).
 # group "org": official accounts of LLM companies and AI tools (added 2026-12-23 at the operator's request).
+# group "verification": formal methods and verification people, critics of formal methods first (added 2026-12-23;
+#   the operator asked for experts and values people who have argued against formal methods; each "about" cites the stance).
 # group "engineer" (the default): engineers the operator chose on 2026-12-23.
 # The operator agreed to publish these names and handles; the privacy gate refuses any other handle in data/people/.
 # `about` comes from each profile as checked on 2026-12-23; keep it to their public role.
@@ -117,6 +119,90 @@ handle = "GitHubCopilot"
 name = "GitHub Copilot"
 about = "GitHub の AI コーディング支援"
 group = "org"
+
+[[person]]
+handle = "hillelogram"
+name = "Hillel Wayne"
+about = "TLA+・Alloy の教育者。コード全体の形式検証はたいていのソフトには高すぎると書いている"
+group = "verification"
+
+[[person]]
+handle = "danluu"
+name = "Dan Luu"
+about = "CPU 検証の経験があるエッセイスト。信頼性を生むのは推論よりテストだと書いている"
+group = "verification"
+
+[[person]]
+handle = "MarcJBrooker"
+name = "Marc Brooker"
+about = "AWS のエンジニア。形式手法は遅延・コスト・過負荷の問いには答えないと書いている"
+group = "verification"
+
+[[person]]
+handle = "muratdemirbas"
+name = "Murat Demirbas"
+about = "TLA+ と分散システムの研究者。仕様が誤れば LLM の「構成的に正しい」実装も誤ると書いている"
+group = "verification"
+
+[[person]]
+handle = "miike"
+name = "Mike Dodds"
+about = "元 Galois の形式手法の研究者。形式手法の案件が費用対効果でつまずく理由を書いている"
+group = "verification"
+
+[[person]]
+handle = "AntithesisHQ"
+name = "Antithesis"
+about = "決定的シミュレーションでテストする会社"
+group = "verification"
+
+[[person]]
+handle = "Leonard41111588"
+name = "Leonardo de Moura"
+about = "定理証明系 Lean と SMT ソルバ Z3 の作者"
+group = "verification"
+
+[[person]]
+handle = "leanprover"
+name = "Lean"
+about = "定理証明系 Lean の公式"
+group = "verification"
+
+[[person]]
+handle = "ilyasergey"
+name = "Ilya Sergey"
+about = "プログラム検証の研究者、&Truth の共同創業者"
+group = "verification"
+
+[[person]]
+handle = "TaliaRinger"
+name = "Talia Ringer"
+about = "証明工学の研究者"
+group = "verification"
+
+[[person]]
+handle = "RanjitJhala"
+name = "Ranjit Jhala"
+about = "篩型の検証器 Liquid Haskell・Flux の作者"
+group = "verification"
+
+[[person]]
+handle = "galois"
+name = "Galois"
+about = "形式手法の研究開発企業"
+group = "verification"
+
+[[person]]
+handle = "HarmonicMath"
+name = "Harmonic"
+about = "Lean で数学の証明を書く AI の会社"
+group = "verification"
+
+[[person]]
+handle = "AxiomMathAI"
+name = "Axiom"
+about = "Lean で形式化した数学とコードの AI の会社"
+group = "verification"
 
 [[person]]
 handle = "poteto"

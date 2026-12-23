@@ -18,7 +18,7 @@ status=0
 
 # X posts arrive as snapshots taken in the operator's own Chrome (ops/x-snapshot.js); ingest whatever is waiting.
 uv run digest x ingest || { status=$?; echo "x ingest failed (exit $status); summarizing anyway"; }
-# posts of the accounts in config/people.toml (LLM companies, AI tools, engineers), captured the same way (ops/x-people.js) -> data/people/<day>.json
+# posts of the accounts in config/people.toml (LLM companies and AI tools, formal methods and verification people, engineers), captured the same way (ops/x-people.js) -> data/people/<day>.json
 uv run digest people report || { echo "people report failed (exit $?)"; status=1; }
 
 if [ "$(git branch --show-current)" != "main" ]; then
