@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from digest.people import load_reports, merge_snapshots, parse_output, write_report
+from digest.people import load_people, load_reports, merge_snapshots, parse_output, write_report
 from digest.privacy import find_leaks
 from digest.script import ScriptError
 from digest.site import Site
@@ -18,6 +18,12 @@ about = "コンパイラの人"
 handle = "bob"
 name = "Bob"
 about = "DB の人"
+
+[[person]]
+handle = "acme"
+name = "Acme AI"
+about = "モデルを作る会社"
+group = "org"
 """
 A1 = "https://x.com/alice/status/1"
 A2 = "https://x.com/alice/status/2"
@@ -86,7 +92,7 @@ def test_report_is_written_retried_once_and_snapshots_removed(tmp_path):
     assert write_report(root, ask) == 0
     assert "not one of alice's post URLs" in prompts[1]
     report = load_reports(root / "data")["2026-12-23"]  # 22:00Z is the next morning in Japan
-    assert [p.handle for p in report.people] == ["alice"] and report.quiet == ["bob"]
+    assert [p.handle for p in report.people] == ["alice"] and report.quiet == ["bob", "acme"]
     assert report.people[0].highlights[0].url == A1
     assert not list((root / "private/x-people").glob("*.json"))
     assert find_leaks(root) == []
@@ -106,6 +112,33 @@ def test_site_renders_report_and_links_it(tmp_path):
     Site(root, out, [], "/", "").build()
     page = (out / "people/2026-12-23/index.html").read_text(encoding="utf-8")
     assert "パーサの話題が中心でした。" in page and f'href="{A1}"' in page
-    assert 'href="https://x.com/alice"' in page and "技術の話の投稿がなかった人: Bob" in page
+    assert 'href="https://x.com/alice"' in page and "技術の話の投稿がなかったアカウント: Bob" in page
     for other in ("index.html", "archive/index.html", "people/index.html"):
         assert 'href="/people/2026-12-23/"' in (out / other).read_text(encoding="utf-8")
+
+
+def test_report_groups_org_accounts_before_engineers(tmp_path):
+    root = project(tmp_path, [snapshot(alice=[post(A1)], acme=[post("https://x.com/acme/status/5")])])
+    prompts = []
+
+    def ask(p):
+        prompts.append(p)
+        return answer(people=[
+            {"handle": "alice", "summary": "s", "highlights": [{"url": A1, "note": "n"}]},
+            {"handle": "acme", "summary": "新モデルを公開しました。", "highlights": [{"url": "https://x.com/acme/status/5", "note": "公開"}]}])
+
+    write_report(root, ask)
+    body = prompts[0][prompts[0].index("# 投稿"):]
+    assert body.index("## LLM 企業・ツール") < body.index("### acme") < body.index("## エンジニア") < body.index("### alice")
+    report = load_reports(root / "data")["2026-12-23"]
+    assert {p.handle: p.group for p in report.people} == {"alice": "engineer", "acme": "org"}
+    Site(root, tmp_path / "_site", [], "/", "").build()
+    page = (tmp_path / "_site/people/2026-12-23/index.html").read_text(encoding="utf-8")
+    assert page.index("LLM 企業・ツール") < page.index("Acme AI") < page.index(">エンジニア<") < page.index(">Alice<")
+
+
+def test_unknown_group_is_refused(tmp_path):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/people.toml").write_text('[[person]]\nhandle = "x"\nname = "X"\nabout = "a"\ngroup = "company"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="group"):
+        load_people(tmp_path)

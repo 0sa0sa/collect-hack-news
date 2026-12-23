@@ -106,7 +106,8 @@ section:first-of-type>h2{margin-top:1.5rem}
 
 /* engineer report */
 .person{margin:2.5rem 0 0}
-.person h2{margin:0 0 .2rem}
+.people-group{margin:3rem 0 0;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.person h3{margin:0 0 .2rem}
 .person-meta{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin:0 0 .8rem;font-size:.875rem}
 .person-posts{padding-left:1.2rem}
 .person-posts li{margin:.35rem 0}

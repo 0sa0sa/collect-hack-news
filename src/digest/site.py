@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 import markdown
 
 from digest import narrate, slides
-from digest.people import JST, Report, load_people, load_reports
+from digest.people import GROUPS, JST, Report, load_people, load_reports
 from digest.origins import KIND_LABEL
 from digest.models import ScoredItem, Topic
 from digest.store import MAX_PER_DAY, published, url_key
@@ -242,7 +242,7 @@ class Site:
 <style>{CSS}</style></head>
 <body class="{kind}"><header class="site"><div class="wrap">
 <a class="brand" href="{self.u()}">{SITE_TITLE}</a>
-<nav><a href="{self.u('people/')}">エンジニア動向</a><a href="{self.u('archive/')}">アーカイブ</a><a href="{self.u('feed.xml')}">フィード</a></nav>
+<nav><a href="{self.u('people/')}">AI の動向</a><a href="{self.u('archive/')}">アーカイブ</a><a href="{self.u('feed.xml')}">フィード</a></nav>
 </div></header>
 <main class="wrap">{body}</main>
 <footer class="site"><div class="wrap">Hacker News・Lobsters の公開データと、X で見かけた技術記事のリンクから自動で集めています。解説動画の音声は {VOICE_CREDIT}。</div></footer>
@@ -461,27 +461,35 @@ class Site:
             t = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(JST)
             return f"{t.month}月{t.day}日 {t.hour}:{t.minute:02d}"
         tracked = len(r.people) + len(r.quiet)
-        people = "".join(
-            f'<section class="person" aria-labelledby="p-{escape(p.handle)}">'
-            f'<h2 id="p-{escape(p.handle)}">{escape(p.name)}</h2>'
-            f'<p class="person-meta"><a href="https://x.com/{escape(p.handle)}">@{escape(p.handle)}</a>'
-            f'<span class="muted">{escape(p.about)}・投稿 {p.posts} 件</span></p>'
-            f"{safe_md(p.summary)}<ul class=\"person-posts\">"
-            + "".join(f'<li>{safe_md_inline(h.note)} <a href="{escape(h.url)}">投稿を見る ↗</a></li>' for h in p.highlights)
-            + "</ul></section>"
-            for p in r.people)
-        names = {p.handle: p.name for p in self.people}
-        quiet = ("<p class=\"muted person-quiet\">この期間に技術の話の投稿がなかった人: "
-                 + "、".join(escape(names.get(h, h)) for h in r.quiet) + "</p>") if r.quiet else ""
+        names = {p.handle: p for p in self.people}
+
+        def person(p) -> str:
+            return (f'<section class="person" aria-labelledby="p-{escape(p.handle)}">'
+                    f'<h3 id="p-{escape(p.handle)}">{escape(p.name)}</h3>'
+                    f'<p class="person-meta"><a href="https://x.com/{escape(p.handle)}">@{escape(p.handle)}</a>'
+                    f'<span class="muted">{escape(p.about)}・投稿 {p.posts} 件</span></p>'
+                    f"{safe_md(p.summary)}<ul class=\"person-posts\">"
+                    + "".join(f'<li>{safe_md_inline(h.note)} <a href="{escape(h.url)}">投稿を見る ↗</a></li>' for h in p.highlights)
+                    + "</ul></section>")
+
+        people = ""
+        for group, label in GROUPS.items():
+            active = [p for p in r.people if p.group == group]
+            quiet = [names[h].name if h in names else h for h in r.quiet if (names[h].group if h in names else "engineer") == group]
+            if not active and not quiet:
+                continue
+            people += (f'<h2 class="people-group">{label}</h2>' + "".join(person(p) for p in active)
+                       + (f'<p class="muted person-quiet">この期間に技術の話の投稿がなかったアカウント: {"、".join(map(escape, quiet))}</p>'
+                          if quiet else ""))
         model = MODEL_NAME.get(r.model, r.model)
         return (
             f'<article class="post people"><header class="post-head">'
-            f'<time datetime="{r.day}">{ja_date(r.day)}</time><h1>エンジニア動向</h1>'
+            f'<time datetime="{r.day}">{ja_date(r.day)}</time><h1>AI 企業とエンジニアの動向</h1>'
             f'<p class="lede">{escape(r.overview)}</p>'
             f'<p class="muted">{jst(r.since)}〜{jst(r.until)}（日本時間）の X の投稿から。'
-            f"追っている {tracked} 人のうち {len(r.people)} 人が技術の話を書きました。</p></header>"
-            f'<div class="post-body">{people}{quiet}</div>'
-            f'<p class="pick-credit">要約: {escape(model)}（自動生成）。本人の公開投稿だけを読み、リポストと他の人の投稿は含めていません。'
+            f"追っている {tracked} アカウントのうち {len(r.people)} が技術の話を書きました。</p></header>"
+            f'<div class="post-body">{people}</div>'
+            f'<p class="pick-credit">要約: {escape(model)}（自動生成）。各アカウント自身の公開投稿だけを読み、リポストと他のアカウントの投稿は含めていません。'
             "誤りが含まれることがあるので、正確な内容は元の投稿で確かめてください。</p></article>")
 
     def build(self) -> None:
@@ -513,12 +521,12 @@ class Site:
             self.write(f"posts/{p.slug}/index.html", self.page(p.title, self.post_page(p), "post-page"))
 
         for d, r in reports.items():
-            self.write(f"people/{d}/index.html", self.page(f"{d} のエンジニア動向", self.people_page(r), "post-page"))
-        self.write("people/index.html", self.page("エンジニア動向", (
-            '<header class="page-head"><h1>エンジニア動向</h1>'
-            f'<p class="muted">追っている {len(self.people)} 人のエンジニアが X に書いた技術の話を、毎朝まとめています。</p></header>'
+            self.write(f"people/{d}/index.html", self.page(f"{d} の AI 企業とエンジニアの動向", self.people_page(r), "post-page"))
+        self.write("people/index.html", self.page("AI 企業とエンジニアの動向", (
+            '<header class="page-head"><h1>AI 企業とエンジニアの動向</h1>'
+            f'<p class="muted">LLM 企業・AI ツールの公式アカウントと、エンジニア合わせて {len(self.people)} アカウントが X に書いた技術の話を、毎朝まとめています。</p></header>'
             + ('<ul class="days">' + "".join(
-                f'<li><a href="{self.u(f"people/{d}/")}">{ja_date(d)}</a><span class="muted">{len(r.people)} 人</span></li>'
+                f'<li><a href="{self.u(f"people/{d}/")}">{ja_date(d)}</a><span class="muted">{len(r.people)} アカウント</span></li>'
                 for d, r in reports.items()) + "</ul>" if reports else '<p class="muted">まだレポートはありません。</p>')),
             "archive-page"))
 
@@ -552,7 +560,7 @@ class Site:
         aside = '<section aria-labelledby="notes"><h2 id="notes">手を動かした記事</h2>' + self.posts_html(posts) + "</section>"
         if reports:
             d, r = next(iter(reports.items()))
-            aside = (f'<section aria-labelledby="people"><h2 id="people">エンジニア動向</h2><p>{escape(r.overview)}</p>'
+            aside = (f'<section aria-labelledby="people"><h2 id="people">AI 企業とエンジニアの動向</h2><p>{escape(r.overview)}</p>'
                      f'<p class="more"><a href="{self.u(f"people/{d}/")}">{ja_date(d, False)}のレポートを読む</a></p></section>') + aside
         body = f'<div class="home"><div class="home-main">{main}</div><aside class="home-side">{aside}{popular}</aside></div>'
         self.write("index.html", self.page(SITE_TITLE, body, "home-page"))
@@ -564,7 +572,7 @@ class Site:
             f'<section class="day" aria-labelledby="d-{d}"><h2 id="d-{d}">{ja_date(d)}</h2>'
             + (f'<p class="day-digest"><a href="{self.u(f"daily/{d}/")}">この日のダイジェスト {len(ranked[d])} 件</a></p>'
                if d in ranked else "")
-            + (f'<p class="day-digest"><a href="{self.u(f"people/{d}/")}">エンジニア動向 {len(reports[d].people)} 人</a></p>'
+            + (f'<p class="day-digest"><a href="{self.u(f"people/{d}/")}">AI 企業とエンジニアの動向 {len(reports[d].people)} アカウント</a></p>'
                if d in reports else "")
             + (self.posts_html(by_day[d]) if d in by_day else "")
             + "</section>"
@@ -588,7 +596,7 @@ class Site:
         for p in posts:
             entries.append((f"{p.date}T00:00:00Z", p.title, f"posts/{p.slug}/", self.videos(p.html)))
         for r in reports:
-            entries.append((r.until[:19] + "Z", f"{r.day} のエンジニア動向", f"people/{r.day}/", f"<p>{escape(r.overview)}</p>"))
+            entries.append((r.until[:19] + "Z", f"{r.day} の AI 企業とエンジニアの動向", f"people/{r.day}/", f"<p>{escape(r.overview)}</p>"))
         for sm in sorted(self.summaries.values(), key=lambda s: s.fetched_at, reverse=True)[:30]:
             note = "<p>本文は取得できませんでした。議論のコメントだけから要約しています。</p>" if sm.status == "unavailable" else ""
             entries.append((sm.fetched_at, f"要約: {sm.title}", f"picks/{sm.id}/",

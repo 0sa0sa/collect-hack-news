@@ -1,7 +1,122 @@
-# Engineers whose public X posts feed the daily "エンジニア動向" report (digest people).
-# The operator chose this list on 2026-12-23 and agreed to publish these names and handles.
-# Only these handles may appear in data/people/; the privacy gate refuses any other handle.
+# Accounts whose public X posts feed the daily report on /people/ (digest people).
+# group "org": official accounts of LLM companies and AI tools (added 2026-12-23 at the operator's request).
+# group "engineer" (the default): engineers the operator chose on 2026-12-23.
+# The operator agreed to publish these names and handles; the privacy gate refuses any other handle in data/people/.
 # `about` comes from each profile as checked on 2026-12-23; keep it to their public role.
+
+[[person]]
+handle = "AnthropicAI"
+name = "Anthropic"
+about = "Claude を作る AI 企業"
+group = "org"
+
+[[person]]
+handle = "claudeai"
+name = "Claude"
+about = "Anthropic の Claude 公式"
+group = "org"
+
+[[person]]
+handle = "OpenAI"
+name = "OpenAI"
+about = "ChatGPT・GPT を作る AI 企業"
+group = "org"
+
+[[person]]
+handle = "OpenAIDevs"
+name = "OpenAI Developers"
+about = "Codex と OpenAI Platform の開発者向け公式"
+group = "org"
+
+[[person]]
+handle = "GoogleDeepMind"
+name = "Google DeepMind"
+about = "Google の AI 研究部門"
+group = "org"
+
+[[person]]
+handle = "GeminiApp"
+name = "Google Gemini"
+about = "Gemini アプリ公式"
+group = "org"
+
+[[person]]
+handle = "googleaidevs"
+name = "Google AI Developers"
+about = "Gemini API など Google の開発者向け公式"
+group = "org"
+
+[[person]]
+handle = "deepseek_ai"
+name = "DeepSeek"
+about = "DeepSeek モデルを作る AI 企業"
+group = "org"
+
+[[person]]
+handle = "MistralAI"
+name = "Mistral"
+about = "フランスの AI 企業"
+group = "org"
+
+[[person]]
+handle = "Alibaba_Qwen"
+name = "Qwen"
+about = "Alibaba のオープンモデル Qwen"
+group = "org"
+
+[[person]]
+handle = "SpaceXSI"
+name = "SpaceX Super Intelligence"
+about = "Grok を作る（旧 xAI）"
+group = "org"
+
+[[person]]
+handle = "Kimi_Moonshot"
+name = "Kimi"
+about = "Moonshot AI のモデル Kimi"
+group = "org"
+
+[[person]]
+handle = "zai_org"
+name = "Z.ai"
+about = "GLM モデルを作る AI 企業"
+group = "org"
+
+[[person]]
+handle = "AIatMeta"
+name = "AI at Meta"
+about = "Meta の AI 部門"
+group = "org"
+
+[[person]]
+handle = "huggingface"
+name = "Hugging Face"
+about = "モデルとデータセットの共有基盤"
+group = "org"
+
+[[person]]
+handle = "ollama"
+name = "Ollama"
+about = "LLM を手元で動かすツール"
+group = "org"
+
+[[person]]
+handle = "pidotdev"
+name = "pi"
+about = "コーディングエージェント pi"
+group = "org"
+
+[[person]]
+handle = "OpenRouter"
+name = "OpenRouter"
+about = "多数の LLM を 1 つの API で使える中継サービス"
+group = "org"
+
+[[person]]
+handle = "GitHubCopilot"
+name = "GitHub Copilot"
+about = "GitHub の AI コーディング支援"
+group = "org"
 
 [[person]]
 handle = "poteto"
