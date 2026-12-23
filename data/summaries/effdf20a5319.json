@@ -1,0 +1,26 @@
+{
+ "id": "effdf20a5319",
+ "url": "https://github.com/scottvr/vizbin",
+ "title": "Show HN: Recovering your data from an undocumented file format using only vizbin",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51004233",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:12:04Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "vizbin は、仕様の分からないバイナリファイル（中身が文字ではなくバイト列のデータ）を画像として描くことで、隠れた構造を目で見つけるための小さなツールです。実行ファイル、ファームウェア、メモリダンプ、圧縮・暗号化されたデータなど、まだパーサー（形式を読み解くプログラム）がないデータの調査に使えます。Python の標準ライブラリだけで書かれ、BMP や GIF の書き出しも自前で実装しています。\n\n考え方の柱は 2 つです。1 つ目は画像の幅を仮説として扱うこと。幅は、レコード長（同じ形のデータ 1 件分のバイト数）やページサイズの推測に当たり、正しい幅を選ぶと繰り返しの構造が縦にそろって見えます。2 つ目は見せ方を変えること。同じバイト列をグレースケール、エントロピー（データの乱雑さ。圧縮や暗号化された部分は高い）、バイトの種類別の色分け、差分などで描くと、それぞれ違う種類の構造が浮かびます。\n\n描画のほかに、候補となる幅を順位付けする suggest、画像上の位置と元ファイルのオフセット（先頭からのバイト位置）を相互に変換する inspect、繰り返し構造からフィールド配置を推測して Kaitai Struct（バイナリ形式の記述言語）の雛形を出す infer、zlib 圧縮やチェックサムの検証、挿入や削除にも強い 2 ファイルの差分表示などが揃っています。架空の古い機材のファイル形式を解析して MIDI と WAV に書き出す事例も、逆アセンブラなしで進めたとして紹介されています。",
+ "points": [
+  "未知のバイナリを画像として描き、人の目で構造を見つける Python 製ツール",
+  "画像の幅をレコード長などの仮説として変え、繰り返しがそろう幅を探す",
+  "グレースケールやエントロピーなど複数の見せ方で、違う種類の構造を浮かび上がらせる",
+  "フィールド配置の推測、圧縮やチェックサムの検証、差分表示など解析用の機能も備える",
+  "標準ライブラリのみで動き、端末への直接描画にも対応する"
+ ],
+ "why_you": "外部への依存がなく、SSH 先や手元の端末でそのまま動く解析用の開発者ツールなので、ローカル実行できる道具に関心のある読者に合います。",
+ "discussion": "コメントは少なく、全体に好意的です。長い README を読む代わりに、解析の流れを最初から最後までたどる事例の文書から読むとよいという案内がありました。今夜試してみるという声もあります。あるコメントは、1996 年のデジタルカメラが出力した独自形式の音声ファイルを、付属ソフトでも変換できずに持て余していると書き、このツールで解けそうだと期待を寄せています。別のコメントは、似た発想の講演動画を思い出したとしてリンクを貼っています。批判的な意見は見られません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>バイト列を画像にして構造を探す</text><rect x='60' y='260' width='260' height='140' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='190' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>未知の</text><text x='190' y='362' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>バイナリ</text><rect x='450' y='150' width='320' height='140' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='610' y='210' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>幅を変える</text><text x='610' y='252' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>レコード長の仮説</text><rect x='450' y='370' width='320' height='140' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='610' y='430' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>見せ方を変える</text><text x='610' y='472' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>濃淡・乱雑さ・差分</text><rect x='900' y='260' width='250' height='140' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='1025' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>構造が</text><text x='1025' y='362' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>見えてくる</text><line x1='320' y1='310' x2='440' y2='230' stroke='#5d6962' stroke-width='4'/><line x1='320' y1='350' x2='440' y2='430' stroke='#5d6962' stroke-width='4'/><line x1='770' y1='220' x2='890' y2='310' stroke='#5d6962' stroke-width='4'/><line x1='770' y1='440' x2='890' y2='350' stroke='#5d6962' stroke-width='4'/><polygon points='890,310 872,312 882,298' fill='#5d6962'/><polygon points='890,350 872,348 882,362' fill='#5d6962'/><polygon points='440,230 422,232 432,218' fill='#5d6962'/><polygon points='440,430 422,428 432,442' fill='#5d6962'/><text x='600' y='600' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>2 つの軸を動かし、人の目で見当を付ける</text></svg>",
+ "diagram_caption": "幅と見せ方を変えて未知データの構造を探す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

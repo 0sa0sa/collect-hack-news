@@ -1,0 +1,26 @@
+{
+ "id": "9864cb98c7f5",
+ "url": "https://laurentrdc.xyz/posts/antithesis-at-home.html",
+ "title": "We have Antithesis at home: testing a Raft implementation in Haskell",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51004897",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:09:43Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "Haskell で分散合意アルゴリズム Raft（複数のサーバーが代表役のリーダーを選び、1 つの一貫した状態機械として振る舞う仕組み）のライブラリ raft-consensus を作った作者が、その正しさをどう検証したかを紹介する記事です。タイトルは、実行ファイルを丸ごと決定的に再現してテストする Antithesis 社の技術を、手元の道具でどこまで真似できるかという意味です。\n\n中心にあるのは、入出力を型パラメータで抽象化する設計です。本番では普通の IO で動かし、テストでは io-sim（Haskell のランタイムを副作用なしに模擬するライブラリ）上で動かします。スレッドの実行順やネットワーク分断などの障害をシード値から決め、同じ失敗を何度でも再現できるようにしています。クラスタが守るべき性質は線形時相論理（時系列の出来事に「決して〜ない」「いずれ〜する」などの条件を書く方法）で表し、イベントの記録を 1 回走査するだけで全部の性質を確かめます。さらに、クライアントから見た結果が 1 本の履歴として矛盾しないかを調べる線形化可能性（各操作が一瞬で 1 回だけ起きたように見えること）のチェッカーを自作し、別パッケージとして公開しました。\n\n最後に、実際のプロセスに障害を注入する Jepsen と、データ消失を模擬するファイルシステム LazyFS で実機に近い条件も試しています。この過程で、投票をディスクに保存し忘れて二重投票が起きる、分断時にリーダーが退かず複数のリーダーが並び立つ、スナップショット中にログが失われる、などの不具合が見つかりました。作者は、テストはバグを見つけるものでバグがないことを保証するものではないとも書いています。",
+ "points": [
+  "入出力を型で抽象化し、同じ Raft のコードを本番の IO と io-sim の模擬環境の両方で動かす",
+  "スレッドの実行順や障害注入をシード値から決め、並行処理のバグを再現できるようにした",
+  "クラスタの性質を線形時相論理のモニタで書き、記録を 1 回走査するだけで検査する",
+  "線形化可能性チェッカーを自作し、linearizable として別パッケージで公開した",
+  "Jepsen と LazyFS による実機テストで、クラッシュ時のログ消失などのバグも見つかった"
+ ],
+ "why_you": "決定的シミュレーション、性質の形式的な記述、線形化可能性の検査、障害注入を組み合わせており、分散システムのテストと品質保証の実例として参考になります。仕様（Raft 論文の性質）をどうテストに落とし込むかも具体的に示されています。",
+ "discussion": "記事の著者とみられる投稿者は、Haskell 以外の開発者にとっての一番の学びは、Jepsen と LazyFS を CI（自動テストの仕組み）に組み込むのが意外に簡単なことだとしています。ほかにも、QEMU 上に自前の決定的シミュレーション層を作って組み込みソフトをテストしているという報告がありました。ただしその人は、巨大なエミュレーターに AI で書いたコードを重ねた土台を信頼してよいのかという悩みも書いています。エージェントに同様のテストを促す仕組みの紹介や、並行処理のすべての実行順を網羅的に試す dejafu というライブラリを使った経験談もありました。こうした手軽な検証技術がもっと広まってほしいという声もあります。AI エージェントが Haskell を扱いやすいかという質問も出ていました。全体として否定的な意見は少なく、手法への関心が中心です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Raft 実装を検証する 4 つの層</text><rect x=\"60\" y=\"265\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"210\" y=\"332\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">raft-consensus</text><text x=\"210\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">IO を型で抽象化</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\"><rect x=\"520\" y=\"130\" width=\"620\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"830\" y=\"191\" text-anchor=\"middle\">io-sim：実行順を再現</text><rect x=\"520\" y=\"250\" width=\"620\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"830\" y=\"311\" text-anchor=\"middle\">時相論理モニタ：性質</text><rect x=\"520\" y=\"370\" width=\"620\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"830\" y=\"431\" text-anchor=\"middle\">線形化可能性チェック</text><rect x=\"520\" y=\"490\" width=\"620\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"830\" y=\"551\" text-anchor=\"middle\">Jepsen＋LazyFS：実機</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"360\" y1=\"340\" x2=\"515\" y2=\"180\"/><line x1=\"360\" y1=\"340\" x2=\"515\" y2=\"300\"/><line x1=\"360\" y1=\"340\" x2=\"515\" y2=\"420\"/><line x1=\"360\" y1=\"340\" x2=\"515\" y2=\"540\"/></g><text x=\"600\" y=\"640\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">上ほど決定的、下ほど現実に近い</text></svg>",
+ "diagram_caption": "模擬環境から実機まで、層を重ねて Raft 実装を検証する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

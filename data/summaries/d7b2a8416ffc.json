@@ -1,0 +1,26 @@
+{
+ "id": "d7b2a8416ffc",
+ "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+ "title": "Beating optimized CUDA with ordinary Rust",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51025260",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:17:22Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "GPU向けソフトウェアを手がけるVectorWare社は、CPU向けに書いた普通のRustコードがGPUでも速く動くとするブログ記事を公開した。同社はRustの標準ライブラリやスレッド、SIMD（1命令で複数の値をまとめて計算する仕組み）をGPUでも使えるようにしている。std::threadの1本をワープ（GPUで32本のスレッドがまとまって動く単位）1つに、SIMDの各レーンをワープ内の各レーンに対応させる。こうすると「スレッドを増やす」「SIMDを使う」「スレッド同士の待ち合わせを減らす」「データを近くに置く」というCPU向けの定石が、そのままGPUでも効くと説明している。\n\n例として、ハッシュ関数BLAKE3のcrateはCPUの種類ごとに書かれたSIMDを、Rustのportable SIMD（CPUの種類に依存しない書き方のSIMD）に置き換えた。さらに、各スレッドに渡す仕事を大きくし、メモリを読む順序も直した。同社によると、DGX SparkのGPUでCPUの約3.3倍の速度になり、同じ変更でCPU側も速くなったという。\n\n中心となる結果は、配列比較のSmith–Watermanアルゴリズム（DNAやタンパク質の似た部分を探す手法）だ。CPU向けのRustライブラリhyaliteを、unsafeもGPU専用コードも使わずに書き換えた。同社は、NVIDIAの技術者も関わった手書きCUDA実装CUDASW++ 4.0を、試した5機種のGPUすべてで4〜18%上回ったとしている。消費電力が少ないことも挙げている。ただし、これらは当事者が示した数値である。",
+ "points": [
+  "Rustのスレッドをワープ、SIMDのレーンをワープのレーンに対応させてGPUで動かす",
+  "CPU向けの高速化の定石が、そのままGPUでの高速化にもつながると同社は主張する",
+  "BLAKE3をportable SIMDに書き換えると、GPUでCPUの約3.3倍の速度になった",
+  "安全なRustのhyaliteが、手書きCUDAのCUDASW++を5機種すべてで上回ったという",
+  "GPU向けに入れた変更で、CPU側の性能も上がったと報告している"
+ ],
+ "why_you": "一致したトピックはないが、GPUプログラミングをCUDAのような専用言語ではなく普通のRustで書けるかという話題で、性能や開発のしかたに関心のある読者に関係する。",
+ "discussion": "評価する声で多かったのは、「GPUのワープはCPUのベクトル演算器と同じ」と捉えた点で、そのほうがCUDAの考え方より分かりやすいという意見が出た。NVIDIAの優位が揺らぐ兆しと見るコメントもある。一方で懐疑的な意見も目立つ。ベンチマークはどれもユニファイドメモリ（CPUとGPUがメモリを共有する構成）か、大容量メモリのデータセンター向けGPUで取られている。そのため、VRAMの少ない一般的なPCではCPUとGPU間の転送が足を引っ張るのではないか、という指摘があった。比較グラフで基準となるCPUの値が一定でないという疑問や、CPU最適化はもっと奥が深いという反論、hyaliteに変更を還元するのかという問いも出ている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker></defs><text x='600' y='80' text-anchor='middle' font-size='40' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>CPU向けRustをGPUに対応づける</text><text x='280' y='170' text-anchor='middle' font-size='30' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>CPUのRust</text><text x='920' y='170' text-anchor='middle' font-size='30' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>GPU</text><rect x='100' y='210' width='360' height='110' rx='12' fill='#e3eeda'/><text x='280' y='278' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>std::thread 1本</text><rect x='740' y='210' width='360' height='110' rx='12' fill='#e3eeda'/><text x='920' y='278' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>ワープ 1つ</text><line x1='470' y1='265' x2='725' y2='265' stroke='#2f6b12' stroke-width='5' marker-end='url(#a)'/><rect x='100' y='390' width='360' height='110' rx='12' fill='#e3eeda'/><text x='280' y='458' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>SIMDの各レーン</text><rect x='740' y='390' width='360' height='110' rx='12' fill='#e3eeda'/><text x='920' y='458' text-anchor='middle' font-size='32' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>ワープ内の32レーン</text><line x1='470' y1='445' x2='725' y2='445' stroke='#2f6b12' stroke-width='5' marker-end='url(#a)'/><text x='600' y='590' text-anchor='middle' font-size='30' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>CPUの最適化がそのままGPUにも効く</text></svg>",
+ "diagram_caption": "RustのスレッドとSIMDをGPUのワープに対応させる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="102" font-size="52" font-weight="bold">Shellvetica：フォントの中で動くOS</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="bold">フォントファイルだけで、Unix 風の操作環境が動く</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="222" width="340" height="190" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="272" font-size="30" font-weight="bold" text-anchor="middle">① 入力</text>
+<text x="218" y="330" font-size="26" text-anchor="middle">「$ 」に続けて打ち</text>
+<text x="218" y="372" font-size="26" text-anchor="middle">空白と \ で実行</text>
+
+<line x1="396" y1="317" x2="452" y2="317" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="460" y="222" width="340" height="190" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="630" y="272" font-size="30" font-weight="bold" text-anchor="middle" fill="#2f6b12">② フォントの規則</text>
+<text x="630" y="330" font-size="26" text-anchor="middle">シェーピング＝</text>
+<text x="630" y="372" font-size="26" text-anchor="middle">並びで字形を選ぶ</text>
+
+<line x1="808" y1="317" x2="864" y2="317" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="872" y="222" width="340" height="190" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1042" y="272" font-size="30" font-weight="bold" text-anchor="middle">③ 表示</text>
+<text x="1042" y="330" font-size="26" text-anchor="middle">結果の文字が</text>
+<text x="1042" y="372" font-size="26" text-anchor="middle">画面に出る</text>
+
+<circle cx="62" cy="511" r="7" fill="#2f6b12"/>
+<text x="84" y="520" font-size="26">配布物はフォントファイルだけ</text>
+<circle cx="62" cy="576" r="7" fill="#2f6b12"/>
+<text x="84" y="585" font-size="26">cut・grep・ed が使える</text>
+<circle cx="62" cy="641" r="7" fill="#c4501a"/>
+<text x="84" y="650" font-size="26">Safari・Windows は不具合の恐れ</text>
+
+<rect x="800" y="452" width="432" height="220" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1016" y="553" font-size="96" font-weight="bold" text-anchor="middle" fill="#c4501a">20行</text>
+<text x="1016" y="605" font-size="26" text-anchor="middle">超えるとメモリ不足</text>
+<text x="1016" y="645" font-size="26" text-anchor="middle" fill="#5d6962">前のコマンドを消す</text>
+</g>
+</svg>

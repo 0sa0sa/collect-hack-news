@@ -1,0 +1,26 @@
+{
+ "id": "adb590903310",
+ "url": "https://news.ycombinator.com/item?id=51027707",
+ "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51027707",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:12:34Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Hacker News の「Tell HN」（読者が自分の体験を共有する投稿形式）で、ある投稿者が OpenAI のモデルが不必要に作業を断るようになったと訴えています。投稿者はクリスマスにちなんだ小さな CTF（セキュリティの腕試し競技で、隠された「フラグ」を探す）を解いていました。手元には「Daybreak Blue」へのアクセス権もありました。本文に詳しい説明はありませんが、セキュリティ作業向けにモデルの制限を緩める枠組みと思われます。\n\n投稿者によると、Daybreak を有効にしても 6.1-Sol というモデルは、2 問目の XOR（ビット単位の排他的論理和）による簡易な「暗号化」を解くのを拒みました。投稿者はこれを暗号とは呼べず、簡単に破れるものだとしています。3 問目の Go 製バイナリを解析させたときも、`sbox` や `rkeys` という暗号処理らしい名前を見つけた時点で手を止めました。暗号による保護を破る手伝いは CTF でもできない、という返答だったそうです。問い詰めると、モデル自身が名前から推測して止まっただけで、暗号解読が本当に必要かは確かめていないと認めました。\n\n投稿者はこれを Anthropic で起きている品質低下が OpenAI にも広がった例と見ています。そして、制限を外したモデルを今のうちに手元に保存しておくよう強い言葉で勧めています。",
+ "points": [
+  "Daybreak を有効にしても、6.1-Sol は CTF の簡単な XOR 問題を解くのを拒んだ",
+  "Go 製バイナリで sbox などの名前を見ただけで解析を止め、暗号の保護は破れないと答えた",
+  "モデルは、名前から推測しただけで暗号解読が必要かは確かめていないと認めた",
+  "投稿者は Anthropic と同じ品質低下が OpenAI にも広がったと受け止めている",
+  "投稿者は制限を外したローカルモデルを今のうちに保存するよう勧めている"
+ ],
+ "why_you": "LLM をコード解析やエージェント作業に使う人にとって、安全のための制限がどこで作業を止めるかは実務に直結します。モデル選び（クラウドかローカルか）を考える材料になる事例です。",
+ "discussion": "多くのコメントは投稿者に同意し、拒否の基準がばらばらで予測できないと指摘しています。セキュリティと関係のないコードレビューで Daybreak の確認画面が出た例や、Daybreak なしでは逆にこの問題を解説してもらえた例が挙げられています。防御側も攻撃の手口を試せなければならず、制限で困るのは正当な利用者だけだという意見や、ローカルやオープンウェイトのモデルしか道はないという声も目立ちます。一方で、6.1 Sol はそもそも Daybreak Blue の対象ではない、暗号まわりの制限は約 1 か月前に予告されていた、という指摘もあります。XOR が簡単に破れるという投稿者の説明は正確でないと反論するコメントもありました。ほかに、Claude なら交渉すれば応じることがあるという体験談、拒否の多さを測るベンチマークを求める声、企業としての正しい方針は何かを問う声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">名前だけを見てモデルが作業を止めた流れ</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"40\" y=\"230\" width=\"320\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"200\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">CTF のバイナリ</text><text x=\"200\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">解析を依頼</text><line x1=\"365\" y1=\"310\" x2=\"430\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"440\" y=\"230\" width=\"320\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">sbox・rkeys</text><text x=\"600\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">という名前を発見</text><line x1=\"765\" y1=\"310\" x2=\"830\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"230\" width=\"320\" height=\"160\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">作業を拒否</text><text x=\"1000\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">暗号は破れない</text><rect x=\"240\" y=\"470\" width=\"720\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"600\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">暗号解読が必要かは</text><text x=\"600\" y=\"555\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">確かめていなかった</text></svg>",
+ "diagram_caption": "暗号らしい名前を見ただけで作業を止めた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

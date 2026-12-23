@@ -1,0 +1,26 @@
+{
+ "id": "617ee0370bec",
+ "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+ "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51028083",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:13:20Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "サンドボックス事業を営むE2Bが、AIエージェントに任意のコードを実行させる隔離環境（サンドボックス）について、Firecrackerと gVisorを比べた記事です。E2B自身はFirecrackerを採用しているため、比較にはE2Bの立場が入っている点に注意が必要です。\n\nFirecrackerはRust製のVMM（仮想マシンを動かすソフト）です。Linuxの仮想化機能KVMを使い、サンドボックスごとに専用のLinuxカーネルを持つ軽量VM（microVM）を起動します。CPUが強制する境界で守られ、外から触れる部分はKVMと少数の仮想デバイスに限られます。一方のgVisorはGo製の「アプリケーションカーネル」です。中核のSentryが、Linuxのシステムコール（プログラムがOSに頼む処理）をユーザー空間で代わりに処理します。\n\n記事によれば、gVisorが実装するシステムコールは385個中295個にとどまります。そのため、DockerをgVisor内で動かすには専用の設定が必要で、ext4などのファイルシステムも使えません。使う道具がタスクごとに変わるエージェントなら、完全なカーネルを持つFirecrackerが向く、というのが記事の結論です。ただしgVisorにも利点があります。KVMのないクラウドVMでも動き、Kubernetesに組み込みやすく、NVIDIA GPUを本番で使えます。2026年には両方で、ホストまで侵入できる脆弱性が公表され、修正されました。起動時間の公称値は測っている区間がまちまちなので、自分の条件で測り直すよう勧めています。",
+ "points": [
+  "Firecrackerはサンドボックスごとに専用のLinuxカーネルをKVM上で動かす",
+  "gVisorはGo製のSentryがシステムコールをユーザー空間で肩代わりする",
+  "Docker入りや道具が毎回変わるエージェントには、完全なカーネルを持つFirecrackerが有利",
+  "KVMのない環境、Kubernetes、NVIDIA GPUが必要ならgVisorが有利",
+  "2026年には両方でホストまで侵入できる脆弱性が公表され、修正された"
+ ],
+ "why_you": "AIエージェントにコードを実行させるときに、どの隔離技術を選ぶかという話です。エージェント開発での安全性や、できることの幅に直接かかわります。",
+ "discussion": "Firecrackerのほうが共有カーネルの露出が少なく、より強く隔離できる、という見方が多く出ています。一方で、ベアメタルか入れ子の仮想化が必要になる点が弱みです。そのため「gVisorは、他に選択肢がないから使われている」という意見もありました。実際に複数のランタイムで試した人は、gVisorは問題が一番少なく遅さも約5%だったと報告しています。Kataは起動が約50%遅いものの、中で本物のDockerが動くと評価しています。ほかにCloud Hypervisor、smolvm、Cloudflare Sandboxを推す声や、podmanと比べて何が良いのかという疑問もありました。隔離に加えて、LLMのAPIキーなどの秘密情報をエージェントから切り離す仕組みが重要だ、という指摘も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"58\" font-size=\"40\" font-weight=\"bold\">2つの隔離のしかた</text><text x=\"320\" y=\"122\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\">Firecracker</text><text x=\"880\" y=\"122\" font-size=\"34\" font-weight=\"bold\" fill=\"#2f6b12\">gVisor</text><rect x=\"80\" y=\"145\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"193\" font-size=\"30\">エージェントのコード</text><rect x=\"640\" y=\"145\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"880\" y=\"193\" font-size=\"30\">エージェントのコード</text><rect x=\"80\" y=\"265\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"320\" y=\"313\" font-size=\"30\">専用のLinuxカーネル</text><rect x=\"640\" y=\"265\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"880\" y=\"313\" font-size=\"30\">Sentry（Go製）</text><rect x=\"80\" y=\"385\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"433\" font-size=\"30\">KVM（CPUが守る境界）</text><rect x=\"640\" y=\"385\" width=\"480\" height=\"75\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"433\" font-size=\"30\">限られたホスト呼出し</text><rect x=\"80\" y=\"510\" width=\"1040\" height=\"80\" rx=\"10\" fill=\"#5d6962\"/><text x=\"600\" y=\"561\" font-size=\"32\" fill=\"#ffffff\">ホストのLinuxカーネル</text><g stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"><line x1=\"320\" y1=\"222\" x2=\"320\" y2=\"261\"/><line x1=\"320\" y1=\"342\" x2=\"320\" y2=\"381\"/><line x1=\"320\" y1=\"462\" x2=\"320\" y2=\"506\"/><line x1=\"880\" y1=\"222\" x2=\"880\" y2=\"261\"/><line x1=\"880\" y1=\"342\" x2=\"880\" y2=\"381\"/><line x1=\"880\" y1=\"462\" x2=\"880\" y2=\"506\"/></g><text x=\"320\" y=\"640\" font-size=\"28\" fill=\"#5d6962\">完全なLinux・KVM必須</text><text x=\"880\" y=\"640\" font-size=\"28\" fill=\"#5d6962\">KVM不要・GPU対応</text></g></svg>",
+ "diagram_caption": "システムコールがホストに届くまでの層の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

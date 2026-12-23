@@ -1,0 +1,26 @@
+{
+ "id": "6b2cc429e513",
+ "url": "https://github.com/manurueda/dardo",
+ "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51011192",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:14:26Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "Dardo は、Mac に声で指示すると画面を見てクリックや文字入力を行い、うまくいったかを最後にもう一度画面で確かめるオープンソースのエージェント（自分で手順を判断して操作を進める AI プログラム）です。声は Mac の中で動く音声認識モデルが文字にします。何をするかを考える部分は、手持ちの Claude や ChatGPT の有料プラン、API キー、または自前のモデルが受け持ちます。もとは Freefall というアプリで、Swift 製のアプリと Python 製のプログラムを組み合わせた作りでした。Dardo はそれを Rust で書き直し、32MB のひとつのプログラムにまとめたものだと説明しています。なお、タイトルは「Skydive の再実装」としていますが、本文に Skydive は出てきません。書き直しの元として挙がっているのは Freefall だけです。\n\n動かすには、Apple silicon を積んだ Mac、macOS 14 以降、Claude の有料プラン（Pro 以上）が必要です。スクロールやタブの切り替えのように考える必要のない指示はすぐに実行します。名前を挙げていない相手への送信や削除など、危険な操作の前にはカウントダウンを入れ、その間に取り消せます。統計情報は送らず、指示や声の記録は初期設定ではオフだとしています。\n\n作者が同じ Mac で旧 Python 版と比べた結果も載っています。書いた指示に対して最初の操作を始めるまでの時間は 1.32 秒から 0.97 秒に縮み、作業中に利用者へ確認する回数は 28 回から 8 回に減り、アプリの容量は 324MB から 32MB になったとしています。一方で、動作を確かめたのは M3 Max の Mac 1 台だけだと本文自身が認めています。Windows 版と Linux 版も、実際のデスクトップ環境ではまだ誰も動かしていません。",
+ "points": [
+  "声で指示すると Mac の画面を見て操作し、最後に結果を画面で確かめるエージェント。",
+  "Swift と Python の 2 本立てだった Freefall を、Rust の 32MB の単一プログラムに書き直した。",
+  "タイトルは Skydive の再実装とうたうが、本文が書き直しの元として挙げるのは Freefall だけ。",
+  "旧 Python 版と比べ、最初の操作までが速くなり、利用者への確認も 28 回から 8 回に減ったとする。",
+  "動作を確かめたのは Mac 1 台だけで、Windows 版と Linux 版は実機で試されていない。"
+ ],
+ "why_you": "声の文字起こしを Mac の中で行い、Claude Code や Ollama など手元のツールやモデルと組み合わせて動かす開発者向けツールです。ほかのエージェントから MCP（AI とツールをつなぐ共通の仕組み）経由で呼び出せる点も、ローカル実行への関心に合います。",
+ "discussion": "タイトルへの疑問が目立ちます。「super fast」は Skydive と比べての話なのか、元にしたプロジェクトと比べての話なのか、という質問が出ています。再実装ではなく代替と名乗るべきだという指摘もあります。実際に使った人の感想は分かれました。M1 の Mac でコメントを書くのに使い、Skydive と同じくらい速いと書いた人がいます。一方で、セットアップが不快だったという報告もあります。その人によれば、自分のカーソルの後ろを遅れてついてくる別のカーソルが出る、画像が遅れているというエラーやスペイン語のメッセージが出る、音声の指示が一度も通らなかった、とのことです。ほかに、Claude Code のコンピューター操作機能と比べてどれだけ性能が違うのか、Qwen や GLM といった公開モデルで試したのか、という質問があり、2 分ごとの更新確認は多すぎるという意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">Dardo の動き方と書き直し</text><rect x=\"40\" y=\"130\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"165\" y=\"198\" font-size=\"30\" text-anchor=\"middle\">声で指示</text><text x=\"165\" y=\"240\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">マイク</text><rect x=\"330\" y=\"130\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"455\" y=\"198\" font-size=\"30\" text-anchor=\"middle\">Macで文字に</text><text x=\"455\" y=\"240\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">音声認識</text><rect x=\"620\" y=\"130\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"745\" y=\"198\" font-size=\"30\" text-anchor=\"middle\">モデルが判断</text><text x=\"745\" y=\"240\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Claude など</text><rect x=\"910\" y=\"130\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"198\" font-size=\"30\" text-anchor=\"middle\">画面を操作</text><text x=\"1035\" y=\"240\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">最後に確認</text><line x1=\"292\" y1=\"205\" x2=\"326\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"582\" y1=\"205\" x2=\"616\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"872\" y1=\"205\" x2=\"906\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"120\" y=\"380\" width=\"340\" height=\"220\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"290\" y=\"445\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"bold\">Freefall</text><text x=\"290\" y=\"500\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Swift + Python</text><text x=\"290\" y=\"560\" font-size=\"32\" text-anchor=\"middle\" fill=\"#c4501a\">324MB</text><line x1=\"480\" y1=\"490\" x2=\"716\" y2=\"490\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Rustで書き直し</text><rect x=\"740\" y=\"380\" width=\"340\" height=\"220\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"910\" y=\"445\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"bold\">Dardo</text><text x=\"910\" y=\"500\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Rust 単一プログラム</text><text x=\"910\" y=\"560\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">32MB</text></g></svg>",
+ "diagram_caption": "声から操作・確認までの流れと、Freefall からの書き直し",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "44ec1d01cf5f",
+ "url": "https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md",
+ "title": "WebAssembly components define a canonical ABI for cross-language values",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51004801",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:10:24Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "この記事は、WebAssembly（ブラウザなどで動く、特定の言語に依存しない実行形式）のコンポーネントモデル仕様の一部である「CanonicalABI.md」への GitHub リンクです。ただ、渡された本文は GitHub のページの枠（メニューやファイル情報）だけで、仕様書の中身は読めませんでした。本文から分かるのは、5120 行・約 207KB の長い文書だということだけです。\n\nタイトルから考えると、WebAssembly のコンポーネント（部品として組み合わせて使えるモジュール）どうしが、別々のプログラミング言語で書かれていても値を受け渡せるようにするための文書だと思われます。そのために「正準 ABI」（Canonical ABI。値をメモリ上でどう表し、どう渡すかを決めた共通の約束事）を定めている、という内容でしょう。型ごとの具体的な表し方や呼び出しの手順は、本文からは分かりません。\n\n議論では、この仕組みがそもそも必要なのかを問う声と、早く使いたいという期待の声が出ています。以下の要点も、主にタイトルとコメントから読み取れることに限っています。",
+ "points": [
+  "WebAssembly コンポーネントモデルの正準 ABI 仕様書へのリンク記事である",
+  "渡された本文はページの枠だけで、仕様の中身は読み取れなかった",
+  "タイトルからは、異なる言語の間で値を受け渡す共通の約束事を定めた文書と思われる",
+  "ブラウザが標準で対応するまで何年もかかりそうだ、と嘆く声がある",
+  "既存の GC 構造体（ガベージコレクション対象のデータ型）で足りるのでは、と疑問視する声もある"
+ ],
+ "why_you": "異なる言語で書いた部品を共通の境界（ABI）でつなぐという、モジュール設計や境界の決め方そのものの話なので、「設計・アーキテクチャ」への興味と直接つながります。",
+ "discussion": "意見は大きく三つに分かれています。一つ目は懐疑的な見方で、LLM やコーディングエージェントがあれば、ライブラリを目的の言語に書き直せば済むので、言語をまたいで連携させる意義は薄れたという主張です。また、WebAssembly にはすでに GC 構造体があり、型の定義が同じなら共有できるのだから、分厚い追加仕様は複雑さに見合わないのでは、という疑問も出ています。二つ目は期待の声で、すぐにでも使いたいのに、ブラウザが標準で対応するまでまだ何年もかかりそうなのがもどかしい、という意見です。三つ目は関連する話題で、wasmtime（WebAssembly の実行環境の一つ）でスタック切り替えの実装が再び進み始めたことを歓迎するコメントがあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">言語をまたいで値を渡す共通の約束事</text><rect x=\"80\" y=\"240\" width=\"300\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"230\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">コンポーネント A</text><text x=\"230\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">言語 X で作成</text><rect x=\"450\" y=\"220\" width=\"300\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">正準 ABI</text><text x=\"600\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">値の表し方の共通形</text><rect x=\"820\" y=\"240\" width=\"300\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"970\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">コンポーネント B</text><text x=\"970\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">言語 Y で作成</text><line x1=\"380\" y1=\"330\" x2=\"436\" y2=\"330\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"448,330 432,320 432,340\" fill=\"#17211b\"/><line x1=\"750\" y1=\"330\" x2=\"806\" y2=\"330\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"818,330 802,320 802,340\" fill=\"#17211b\"/><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">中身の言語が違っても境界の形はそろえる</text></svg>",
+ "diagram_caption": "異なる言語の部品を共通の値の形でつなぐ考え方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

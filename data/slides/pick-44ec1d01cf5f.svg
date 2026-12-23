@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">Wasm部品をつなぐ「正準ABI」</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12">別言語の部品どうしで値を渡す共通の約束事を定めた仕様とみられる</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<rect x="48" y="226" width="270" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="183" y="296" font-size="28" text-anchor="middle" fill="#17211b">言語Aで</text>
+<text x="183" y="336" font-size="28" text-anchor="middle" fill="#17211b">書いた部品</text>
+<rect x="962" y="226" width="270" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1097" y="296" font-size="28" text-anchor="middle" fill="#17211b">言語Bで</text>
+<text x="1097" y="336" font-size="28" text-anchor="middle" fill="#17211b">書いた部品</text>
+<rect x="430" y="226" width="420" height="160" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="278" font-size="36" font-weight="bold" text-anchor="middle" fill="#2f6b12">正準ABI</text>
+<text x="640" y="321" font-size="26" text-anchor="middle" fill="#17211b">値をメモリ上でどう表し</text>
+<text x="640" y="358" font-size="26" text-anchor="middle" fill="#17211b">どう渡すかの共通ルール</text>
+<line x1="324" y1="306" x2="424" y2="306" stroke="#2f6b12" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="856" y1="306" x2="956" y2="306" stroke="#2f6b12" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<circle cx="66" cy="481" r="9" fill="#5d6962"/>
+<text x="90" y="491" font-size="28" fill="#17211b">本文は読めず、中身はタイトルから推測</text>
+<circle cx="66" cy="551" r="9" fill="#c4501a"/>
+<text x="90" y="561" font-size="28" fill="#17211b">ブラウザ標準対応は何年も先との声</text>
+<circle cx="66" cy="621" r="9" fill="#c4501a"/>
+<text x="90" y="631" font-size="28" fill="#17211b">既存の型共有機能で足りるとの疑問も</text>
+<rect x="840" y="436" width="392" height="236" rx="14" fill="#e3eeda"/>
+<text x="1036" y="550" font-size="88" font-weight="bold" text-anchor="middle" fill="#2f6b12">5120行</text>
+<text x="1036" y="606" font-size="26" text-anchor="middle" fill="#5d6962">仕様書の長さ</text>
+<text x="1036" y="644" font-size="26" text-anchor="middle" fill="#5d6962">（約207KB）</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="52" font-weight="700">HNのAI企業評判を数字で追う</text>
+<text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">企業の評判はほぼマイナス、モデル自体の評価は大半がプラス</text>
+<line x1="64" y1="194" x2="1216" y2="194" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="214" width="200" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="164" y="251" font-size="26" text-anchor="middle">HNのコメント</text>
+<line x1="270" y1="242" x2="300" y2="242" stroke="#5d6962" stroke-width="3"/>
+<polygon points="300,234 312,242 300,250" fill="#5d6962"/>
+<rect x="318" y="214" width="130" height="56" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="383" y="251" font-size="26" text-anchor="middle">分類器</text>
+<line x1="454" y1="242" x2="484" y2="242" stroke="#5d6962" stroke-width="3"/>
+<polygon points="484,234 496,242 484,250" fill="#5d6962"/>
+<rect x="502" y="214" width="250" height="56" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="627" y="251" font-size="26" text-anchor="middle">肯定・否定・中立</text>
+<text x="64" y="304" font-size="26" fill="#5d6962">スコア＝肯定の割合−否定の割合</text>
+<rect x="64" y="322" width="360" height="156" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="244" y="362" font-size="26" text-anchor="middle" fill="#5d6962">AI企業ごと</text>
+<text x="244" y="414" font-size="36" font-weight="700" text-anchor="middle" fill="#c4501a">ほぼマイナス</text>
+<text x="244" y="458" font-size="26" text-anchor="middle">プラスはDeepSeekのみ</text>
+<rect x="452" y="322" width="360" height="156" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="632" y="362" font-size="26" text-anchor="middle" fill="#5d6962">モデルごと</text>
+<text x="632" y="414" font-size="36" font-weight="700" text-anchor="middle" fill="#2f6b12">大半がプラス</text>
+<text x="632" y="458" font-size="26" text-anchor="middle">オープンモデルが高め</text>
+<rect x="860" y="214" width="356" height="264" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1038" y="258" font-size="26" text-anchor="middle" fill="#5d6962">Anthropicの12月</text>
+<text x="1038" y="376" font-size="120" font-weight="700" text-anchor="middle" fill="#c4501a">−34</text>
+<text x="1038" y="422" font-size="26" text-anchor="middle" fill="#5d6962">3月までは−7前後</text>
+<text x="1038" y="458" font-size="26" text-anchor="middle">12月はOpenAIより下</text>
+<rect x="64" y="510" width="368" height="130" rx="10" fill="#e3eeda"/>
+<rect x="64" y="510" width="8" height="130" fill="#2f6b12"/>
+<text x="96" y="562" font-size="26">分類器の判定は</text>
+<text x="96" y="604" font-size="26" font-weight="700">手作業と92%一致</text>
+<rect x="456" y="510" width="368" height="130" rx="10" fill="#e3eeda"/>
+<rect x="456" y="510" width="8" height="130" fill="#2f6b12"/>
+<text x="488" y="562" font-size="26">Anthropicは</text>
+<text x="488" y="604" font-size="26" font-weight="700">4月から急落</text>
+<rect x="848" y="510" width="368" height="130" rx="10" fill="#e3eeda"/>
+<rect x="848" y="510" width="8" height="130" fill="#2f6b12"/>
+<text x="880" y="562" font-size="26">32モデル中20は</text>
+<text x="880" y="604" font-size="26" font-weight="700">リリース後に低下</text>
+</g>
+</svg>

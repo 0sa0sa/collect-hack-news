@@ -1,0 +1,26 @@
+{
+ "id": "d2bc9f58a485",
+ "url": "https://bitblueten.de/posts/2026-01-24-github-ipv6/",
+ "title": "Using GitHub from IPv6-only hosts",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51019417",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:18:06Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "IPv6しか持たないサーバー（IPv4アドレスがない環境）からGitHubを使おうとすると、git cloneがはっきりしたエラーも出さずに止まってしまう。GitHubが2026年になってもIPv4でしか接続を受け付けていないためだ。筆者はこの問題の回避策を4種類試し、手順を紹介している。\n\n1つ目は、GitHubへIPv4で代わりにつないでくれる中継サーバー（プロキシ）のIPv6アドレスを、/etc/hosts（ホスト名とIPアドレスの対応を手元で決めるファイル）に書く方法だ。個人が運営する公開プロキシは攻撃を受けてHTTPS版を止めたが、SSH版はまだ動いているという。代わりに見つけたgithubv6.comは通信の中身を見ずにそのまま渡すだけなので、GitHub本来の証明書が届く。ただしgithub.com以外のホストには対応していない。2つ目はNAT64/DNS64（IPv4の宛先をIPv6のアドレスに見せかけて橋渡しする仕組み）の公開サービスを使う方法、3つ目はTorを経由し、出口のノードからIPv4でつなぐ方法。4つ目はCloudflare WARP（WireGuardを使った無料VPN）を使い、GitHubのIPv4アドレス範囲だけをそこへ流す方法で、GitHubが公開するアドレス一覧を毎日取り込むスクリプトまで載せている。\n\nどの方法も、無料の個人運営サービスか第三者に頼るため、いつ使えなくなるか分からない。筆者はこの点に注意を促している。現在は/etc/hostsにgithubv6.comの1行を足すだけで済ませており、普段使っているCodebergは最初からIPv6に対応していると締めくくっている。",
+ "points": [
+  "GitHubは今もIPv4専用のため、IPv6だけのホストからはgit cloneができない",
+  "/etc/hostsで中継サーバーを指す方法が手軽だが、公開プロキシのHTTPS版は攻撃で停止した",
+  "githubv6.comは中身を見ずに中継するので証明書は本物だが、対応はgithub.comだけ",
+  "NAT64/DNS64の公開サービスやTor経由でもIPv4のGitHubに届く",
+  "WARPを使い、GitHubのIPv4範囲だけをトンネルに流す経路設定も紹介している"
+ ],
+ "why_you": "一致した興味トピックはないが、IPv6への移行が進むなかで大手サービスの未対応がどこに響くかを、具体的な事例で知ることができる。",
+ "discussion": "多くのコメントは、GitHubのIPv6未対応を残念がっている。GitHubが動くAzureのIPv6対応がもともと不十分だと見る声のほか、ghcr（GitHubのコンテナ置き場）やGitHubが提供するCI用の実行環境もIPv6に対応していないこと、インストーラーをGitHubに置くuvのような周辺ツールまで巻き込まれることを挙げる声がある。回避策では、ルーターのNAT64/DNS64機能を使うのがいちばん簡単だという意見や、IPv4とIPv6の両方を持つ別サーバーをSSHの踏み台にすればよいという意見が出ている。紹介された中継サービスの運営者を名乗るコメントもあり、この記事はLLMが書いたもので、ほかの中継サービスとの違いを誤って読み取っていると指摘している。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">IPv6だけの機器からGitHubへ届く4つの道</text><rect x=\"50\" y=\"270\" width=\"290\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"195\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">IPv6のみの</text><text x=\"195\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">サーバー</text><rect x=\"860\" y=\"270\" width=\"290\" height=\"160\" rx=\"16\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"1005\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">GitHub</text><text x=\"1005\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">（IPv4のみ）</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"440\" y=\"130\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"180\">中継サーバー</text><rect x=\"440\" y=\"240\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"290\">NAT64/DNS64</text><rect x=\"440\" y=\"350\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"400\">Tor</text><rect x=\"440\" y=\"460\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"510\">Cloudflare WARP</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"340\" y1=\"330\" x2=\"435\" y2=\"170\"/><line x1=\"340\" y1=\"340\" x2=\"435\" y2=\"280\"/><line x1=\"340\" y1=\"360\" x2=\"435\" y2=\"390\"/><line x1=\"340\" y1=\"370\" x2=\"435\" y2=\"500\"/><line x1=\"760\" y1=\"170\" x2=\"855\" y2=\"330\"/><line x1=\"760\" y1=\"280\" x2=\"855\" y2=\"340\"/><line x1=\"760\" y1=\"390\" x2=\"855\" y2=\"360\"/><line x1=\"760\" y1=\"500\" x2=\"855\" y2=\"370\"/></g><text x=\"195\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">IPv6</text><text x=\"1005\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">IPv4</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">どの道も第三者のサービスに頼る</text></svg>",
+ "diagram_caption": "IPv6専用の機器から、間に入るサービスを経てIPv4のGitHubへ届く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

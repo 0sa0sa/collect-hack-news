@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">未知のバイナリを画像で読む</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12">バイト列を画像にし、幅を変えて隠れた構造を目で見つける</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="194" y="256" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">幅がずれる</text>
+<rect x="64" y="275" width="260" height="260" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<g fill="#c4501a">
+<rect x="65" y="276" width="24" height="24"/><rect x="247" y="276" width="24" height="24"/>
+<rect x="169" y="302" width="24" height="24"/>
+<rect x="91" y="328" width="24" height="24"/><rect x="273" y="328" width="24" height="24"/>
+<rect x="195" y="354" width="24" height="24"/>
+<rect x="117" y="380" width="24" height="24"/><rect x="299" y="380" width="24" height="24"/>
+<rect x="221" y="406" width="24" height="24"/>
+<rect x="143" y="432" width="24" height="24"/>
+<rect x="65" y="458" width="24" height="24"/><rect x="247" y="458" width="24" height="24"/>
+<rect x="169" y="484" width="24" height="24"/>
+<rect x="91" y="510" width="24" height="24"/><rect x="273" y="510" width="24" height="24"/>
+</g>
+<text x="412" y="385" font-size="26" fill="#17211b" text-anchor="middle">幅を変える</text>
+<line x1="340" y1="410" x2="480" y2="410" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="630" y="256" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">幅が合う</text>
+<rect x="500" y="275" width="260" height="260" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<rect x="501" y="276" width="24" height="258" fill="#2f6b12"/>
+<rect x="631" y="276" width="24" height="258" fill="#2f6b12"/>
+<rect x="553" y="276" width="24" height="258" fill="#5d6962"/>
+<rect x="683" y="276" width="24" height="258" fill="#5d6962"/>
+<rect x="64" y="560" width="696" height="64" fill="#e3eeda"/>
+<text x="84" y="602" font-size="26" fill="#17211b">幅＝1件分のバイト数（レコード長）の推測</text>
+<rect x="800" y="220" width="416" height="125" fill="#e3eeda"/>
+<text x="828" y="272" font-size="28" font-weight="700" fill="#17211b">幅＝レコード長の仮説</text>
+<text x="828" y="316" font-size="26" fill="#5d6962">繰り返しが縦にそろう</text>
+<rect x="800" y="365" width="416" height="125" fill="#e3eeda"/>
+<text x="828" y="417" font-size="28" font-weight="700" fill="#17211b">乱雑さなど見せ方を切替</text>
+<text x="828" y="461" font-size="26" fill="#5d6962">違う種類の構造が浮かぶ</text>
+<rect x="800" y="510" width="416" height="125" fill="#e3eeda"/>
+<text x="828" y="562" font-size="28" font-weight="700" fill="#2f6b12">標準ライブラリだけで動く</text>
+<text x="828" y="606" font-size="26" fill="#5d6962">SSH先でもそのまま</text>
+</g>
+</svg>

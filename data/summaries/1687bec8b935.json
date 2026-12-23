@@ -1,0 +1,26 @@
+{
+ "id": "1687bec8b935",
+ "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+ "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51026332",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:14:07Z",
+ "status": "ok",
+ "reading_minutes": 31,
+ "summary": "作者は、Hacker News（HN、技術系の投稿・議論サイト）でAnthropicへの空気が最近変わったと感じていました。それを数字で確かめるために、HNのコメントの感情をAI企業（ラボ）別とモデル別に追うページを作っています。コメントはHN APIから集め、Jevという分類器で肯定・否定・中立に分けました。作者が手で付けた約100件のラベルとは92%一致したそうです。指標は肯定の割合から否定の割合を引いたネットスコアです。\n\nラボ単位で見ると、ほとんどの企業が一貫してマイナスでした。おおむねプラスなのはDeepSeekだけです。Anthropicは2026年3月まで-7前後でしたが、4月から-20前後に下がりました。12月は-34で、OpenAI（-33）を下回っています。一方、モデル単位のスコアは企業の評判ではなく、モデルの出来がどう語られているかを測るものです。リリース後45日間のコメントが対象で、大半はプラスでした。GLMやKimi、Mistral 5などのオープンモデル（重みが公開され自分で動かせるモデル）が高めに出ています。12月21日に出たClaude Opus 5.6は-10でした。\n\nリリース後の推移も見ています。1か月以上たった32モデルのうち20は、最新のスコアがリリース時より低くなっていました。集計にはいくつか約束事があります。「Google」「Meta」とだけ書いたコメントは数えません。1か月あたりのサンプルには上限があります。コメントが少ない月は前の月と平均します。作者は、モデルの評価と企業の評価は性質が違うので直接比べられないと断っています。",
+ "points": [
+  "HNのコメントを分類器で判定し、AIラボ別・モデル別に感情の推移を可視化した個人プロジェクト",
+  "分類器の判定は、作者が手で付けた約100件のラベルと92%一致した",
+  "ラボのネットスコアはほぼすべてマイナスで、おおむねプラスなのはDeepSeekだけ",
+  "Anthropicは2026年4月から大きく下がり、12月は-34でOpenAIを下回った",
+  "モデル評価は大半がプラスで、オープンモデルが高め。32モデル中20はリリース後に下がった"
+ ],
+ "why_you": "ローカルで動かせるオープンモデル（GLM、Qwen、DeepSeekなど）が開発者の間で高く評価されていることが、データで確かめられます。ツールやモデルを選ぶときの参考になります。",
+ "discussion": "Anthropicの急落に驚く声と、HNの空気が急に反Anthropicへ傾いたのを数字で確かめられて良いという声が目立ちました。「ラボはマイナス、モデルはプラス」という差については、値上げや規約変更のような悪い知らせほど話題になりやすいからだ、という説明が出ています。手法への疑問も多く出ました。声の大きい一部の人に偏るのではないか、ステルスマーケティングの影響はないか、アカウントの年数やカルマで重みを付けられないか、話題の1スレッドが週全体を左右しないよう正規化しているか、といった点です。縦軸が選択に合わせて変わらないなど、UIへの指摘もありました。Opus 5.6の安全フィルタが誤って作業を止めるという不満もあります。株価がこの評判を反映していないという指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">HNコメントから2種類の評価を測る</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"270\" width=\"260\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">HNのコメント</text><line x1=\"320\" y1=\"330\" x2=\"440\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"270\" width=\"260\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"580\" y=\"322\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">分類器で判定</text><text x=\"580\" y=\"362\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">肯定・否定・中立</text><line x1=\"710\" y1=\"300\" x2=\"820\" y2=\"210\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"710\" y1=\"360\" x2=\"820\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"830\" y=\"140\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">企業（ラボ）の評判</text><text x=\"990\" y=\"245\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">ほぼマイナス</text><rect x=\"830\" y=\"390\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">モデルの出来</text><text x=\"990\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">大半がプラス</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ネット＝肯定の割合−否定の割合</text></svg>",
+ "diagram_caption": "同じコメントから企業の評判とモデルの評価を別々に測る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

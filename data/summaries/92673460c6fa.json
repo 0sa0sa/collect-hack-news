@@ -1,0 +1,26 @@
+{
+ "id": "92673460c6fa",
+ "url": "https://spritely.institute/news/spritely-goblins-v0-19-0-end-to-end-encrypted-relays.html",
+ "title": "Spritely Goblins v0.19.0: End-to-end encrypted relays",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ykqvgb/spritely_goblins_v0_19_0_end_end_encrypted",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:14:59Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Spritely Institute は、分散型アプリを作るためのライブラリ Spritely Goblins の新版 0.19.0 を公開した。目玉は、OCapN（オブジェクト同士が「権限（ケイパビリティ）」を渡し合って安全に通信するためのプロトコル）向けの中継（リレー）ネットワークで、初めて実用できる段階のエンドツーエンド暗号化（E2EE、途中の中継サーバーにも中身を読ませない暗号化）を実装した。以前の中継の仕組み「prelay」は通信路の暗号化しかなかったが、今回は Noise Protocol（暗号化通信を組み立てるための枠組み）を使い、NLnet の助成を受けて実装したと同団体は説明している。\n\nこのリレーは連合型（異なるサーバーの利用者同士がつながれる、メールや ActivityPub のような形）で、しかもステートレス（利用者のデータをサーバー側に保存しない）だという。データは手元のコンピューターに残るため、別のリレーへの引っ越しが簡単だとしている。動作は軽く、安い VPS や自宅の古い PC でも動かせるという。将来は NAT 越え（家庭用ルーターの内側の機器同士を直接つなぐ技術）で直接接続し、リレーは予備に回す構想も示されている。\n\nほかに、リレーを立ち上げるための goblins CLI（現時点ではサブコマンドは relay のみ、品質はアルファ版）や、OCapN 仕様の草案変更への追従も入った。ただしこれらは互換性を壊す変更で、Racket 版 Goblins はまだ更新されておらず、今のところ Guile 版とは相互に通信できないとしている。",
+ "points": [
+  "OCapN リレーが Noise Protocol を使ったエンドツーエンド暗号化に対応した",
+  "リレーは連合型でデータを保存せず、サーバーの乗り換えが容易だとしている",
+  "リレーを起動する goblins CLI を追加したが、品質はアルファ版",
+  "プロトコル変更で互換性が壊れ、Racket 版とは当面通信できない",
+  "将来は NAT 越えで直接接続し、リレーは予備にする構想がある"
+ ],
+ "why_you": "一致したトピックはないが、P2P や自前でホストする分散型の通信基盤に関心がある人には、メールや ActivityPub とは違う設計の一例として参考になる。",
+ "discussion": "コメントは 2 件だけで、議論はほとんどない。1 件は Spritely Institute の取り組みに刺激を受けているという応援の声。もう 1 件は、ブログはよく読んでいるが現実にはどう使うものなのか、ActivityPub のような API の一種なのか、すでにどこかで使われているのか、もっと大きなものを作るための土台なのか、と素朴な疑問を投げている。技術は評価されている一方で、具体的な用途が外からは見えにくいという受け止めがうかがえる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">連合型・E2EE の OCapN リレー</text><rect x=\"60\" y=\"250\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"170\" y=\"305\" font-size=\"30\" text-anchor=\"middle\">利用者A</text><text x=\"170\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">データは手元</text><rect x=\"920\" y=\"250\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1030\" y=\"305\" font-size=\"30\" text-anchor=\"middle\">利用者B</text><text x=\"1030\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">データは手元</text><rect x=\"340\" y=\"250\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"450\" y=\"305\" font-size=\"30\" text-anchor=\"middle\">リレー1</text><text x=\"450\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">保存しない</text><rect x=\"640\" y=\"250\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"750\" y=\"305\" font-size=\"30\" text-anchor=\"middle\">リレー2</text><text x=\"750\" y=\"350\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">保存しない</text><line x1=\"280\" y1=\"315\" x2=\"336\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"560\" y1=\"315\" x2=\"636\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"860\" y1=\"315\" x2=\"916\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"225\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">サーバー間で連合</text><path d=\"M170,380 L170,470 L1030,470 L1030,380\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\" stroke-dasharray=\"14 8\"/><text x=\"600\" y=\"520\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">端から端まで暗号化（Noise）</text><text x=\"600\" y=\"580\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">中継は中身を読めない</text></g></svg>",
+ "diagram_caption": "連合したリレーを通っても中身は端末同士でのみ読める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

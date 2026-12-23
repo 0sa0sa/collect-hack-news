@@ -1,0 +1,26 @@
+{
+ "id": "dec2826828e2",
+ "url": "https://github.com/ClickHouse/libcBench",
+ "title": "Show HN: A benchmark for Libc string/memory functions",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51007158",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:11:14Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "libcBench は ClickHouse が公開したベンチマークで、C ライブラリ（C 言語の標準関数をまとめたもの、libc）に含まれる memcpy、memmove、memset、memcmp、bcmp、memchr、strlen の 7 関数を比べます。測るのは速さと、規格どおりに動くかの 2 点です。比べる実装は glibc、musl、llvm-libc、Zig、uClibc-ng、FreeBSD libc、bionic（Android の libc）、ARM optimized-routines、StringZilla、Folly、ClickHouse などで、x86_64 と aarch64 の両方で測っています。公開されている結果は 2026 年 12 月 21〜23 日に取ったものです。使ったのは Cortex-A76、Apple M1、Neoverse-N1/V2、Ryzen 9 9950X3D、Xeon 6975P-C を載せた 6 台の Linux 機です。\n\n条件をそろえる工夫があります。各ライブラリから実装だけを取り出し、シンボル名に接頭辞を付けて 1 つのバイナリにまとめます。外部の関数を参照したままのものは受け付けないので、手元の glibc に黙って頼ることはできません。どの実装も関数ポインタ経由で呼び出し、呼び出しのコストを同じにしています。測定は 1 コアに固定して行い、1 回あたりの時間と、取れる環境ではサイクル数と命令数を記録します。テストは 3 種類あります。0 バイトから 256MiB までの固定サイズ、実際の利用で集めたサイズ分布に従うランダムサイズ（分岐予測、つまり CPU が次の処理を予想する仕組みが外れやすくなる条件）、そしてメモリ帯域が詰まる複数スレッドです。正しさのテストでは、ガードページ（触ると異常終了するメモリ領域）でバッファを挟み、範囲外の読み書きを見つけます。\n\n限界も書かれています。関数ポインタ経由で呼ぶため、実際のプログラムで生じる PLT（共有ライブラリの関数を呼ぶときの中継）やインライン化による差は測れません。memcmp は内容が等しいバッファ、つまり最も時間がかかる場合だけを測っています。aarch64 の glibc は CPU が自動で選んだ版しか測れません。結果は Web ページで条件を選んで比べる形になっていて、README には結論の要約がありません。",
+ "points": [
+  "7 つの文字列・メモリ関数を、十数種類の libc 実装で速さと正しさの両面から比べる",
+  "x86_64 と aarch64 の 6 台の Linux 機で、2026 年 12 月下旬に測定した",
+  "実装を 1 つのバイナリにまとめ、関数ポインタ経由で呼んで条件をそろえる",
+  "固定サイズ・ランダムサイズ・複数スレッドの 3 種類で性能を測る",
+  "ガードページで範囲外アクセスを検出し、C 規格の境界ケースを確かめる"
+ ],
+ "why_you": "手元の Linux 機で AGENTS.md の手順に沿って測り、結果を送れる作りになっています。ツールチェーンや libc を選ぶときの、具体的な判断材料になります。",
+ "discussion": "コメントは 2 件で、どちらも取り組みを好意的に受け止めています。1 件は、README に結果の要約がなく、たとえば glibc と musl のどちらが速いのかといった結論が JSON を掘らないと分からないと指摘しています。結果の見せ方が分かりにくいという声です。もう 1 件は、仕事で使っている uClibc-ng も対象に入れてほしいと書いています。その職場では musl への移行が話題になっているそうです。ただし今の本文の表には uClibc-ng 1.0.60 が入っています。コメントの後で追加されたのかどうかは、本文からは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">libcBench の測定の流れ</text><rect x=\"40\" y=\"150\" width=\"300\" height=\"380\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"190\" y=\"200\" font-size=\"30\" text-anchor=\"middle\">各ライブラリ</text><text x=\"190\" y=\"260\" font-size=\"28\" text-anchor=\"middle\">glibc / musl</text><text x=\"190\" y=\"310\" font-size=\"28\" text-anchor=\"middle\">llvm-libc / Zig</text><text x=\"190\" y=\"360\" font-size=\"28\" text-anchor=\"middle\">bionic / AOR</text><text x=\"190\" y=\"410\" font-size=\"28\" text-anchor=\"middle\">Folly ほか</text><text x=\"190\" y=\"480\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">7 関数を取り出す</text><rect x=\"430\" y=\"150\" width=\"340\" height=\"380\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"210\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">1 つのバイナリ</text><text x=\"600\" y=\"280\" font-size=\"28\" text-anchor=\"middle\">名前に接頭辞</text><text x=\"600\" y=\"340\" font-size=\"28\" text-anchor=\"middle\">外部参照は拒否</text><text x=\"600\" y=\"400\" font-size=\"28\" text-anchor=\"middle\">関数ポインタで呼ぶ</text><text x=\"600\" y=\"460\" font-size=\"28\" text-anchor=\"middle\">1 コアに固定</text><rect x=\"860\" y=\"150\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"205\" font-size=\"30\" text-anchor=\"middle\">check（正しさ）</text><text x=\"1010\" y=\"255\" font-size=\"28\" text-anchor=\"middle\">ガードページ</text><text x=\"1010\" y=\"295\" font-size=\"28\" text-anchor=\"middle\">C 規格の境界</text><rect x=\"860\" y=\"360\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"410\" font-size=\"30\" text-anchor=\"middle\">bench（速さ）</text><text x=\"1010\" y=\"455\" font-size=\"28\" text-anchor=\"middle\">固定・ランダム</text><text x=\"1010\" y=\"500\" font-size=\"28\" text-anchor=\"middle\">複数スレッド</text><line x1=\"345\" y1=\"340\" x2=\"422\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"775\" y1=\"300\" x2=\"852\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"775\" y1=\"380\" x2=\"852\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"610\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">x86_64 と aarch64、計 6 台で測定</text></g></svg>",
+ "diagram_caption": "実装を1つのバイナリにまとめ、正しさと速さを測る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

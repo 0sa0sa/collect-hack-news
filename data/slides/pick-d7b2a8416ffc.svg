@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">普通のRustで手書きCUDAを超える</text>
+<text x="64" y="168" font-size="30" font-weight="700" fill="#2f6b12">CPU向けの高速化の定石が、そのままGPUでも効くと同社は主張</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="204" y="240" font-size="26" fill="#5d6962" text-anchor="middle">CPU向けのRust</text>
+<text x="630" y="240" font-size="26" fill="#5d6962" text-anchor="middle">GPUでは</text>
+<rect x="64" y="256" width="280" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="204" y="300" font-size="26" fill="#17211b" text-anchor="middle">std::thread 1本</text>
+<line x1="356" y1="291" x2="448" y2="291" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="460" y="256" width="340" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="630" y="300" font-size="26" fill="#17211b" text-anchor="middle">ワープ1つ（32本の束）</text>
+<rect x="64" y="346" width="280" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="204" y="390" font-size="26" fill="#17211b" text-anchor="middle">SIMDの各レーン</text>
+<line x1="356" y1="381" x2="448" y2="381" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="460" y="346" width="340" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="630" y="390" font-size="26" fill="#17211b" text-anchor="middle">ワープ内の各レーン</text>
+<text x="64" y="456" font-size="26" fill="#5d6962">SIMD＝1命令で複数の値をまとめて計算</text>
+<rect x="64" y="492" width="12" height="12" fill="#2f6b12"/>
+<text x="92" y="508" font-size="28" fill="#17211b">スレッド→ワープ、SIMD→レーン</text>
+<rect x="64" y="550" width="12" height="12" fill="#2f6b12"/>
+<text x="92" y="566" font-size="28" fill="#17211b">BLAKE3はGPUでCPUの約3.3倍</text>
+<rect x="64" y="608" width="12" height="12" fill="#2f6b12"/>
+<text x="92" y="624" font-size="28" fill="#17211b">GPU向けの変更でCPUも速くなった</text>
+<rect x="840" y="216" width="376" height="456" rx="14" fill="#e3eeda"/>
+<text x="1028" y="282" font-size="28" fill="#17211b" text-anchor="middle">手書きCUDA実装</text>
+<text x="1028" y="322" font-size="28" fill="#17211b" text-anchor="middle">CUDASW++に対し</text>
+<text x="1028" y="430" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">4〜18%</text>
+<text x="1028" y="486" font-size="36" font-weight="700" fill="#2f6b12" text-anchor="middle">高速</text>
+<text x="1028" y="552" font-size="26" fill="#17211b" text-anchor="middle">試したGPU 5機種</text>
+<text x="1028" y="590" font-size="26" fill="#17211b" text-anchor="middle">すべてで上回る</text>
+<text x="1028" y="644" font-size="26" fill="#5d6962" text-anchor="middle">※同社発表の数値</text>
+</g>
+</svg>

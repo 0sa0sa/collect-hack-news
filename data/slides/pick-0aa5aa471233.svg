@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">AI検出ツールの誤検出を検証</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">判定は小さな変更で揺れ、重い場面での利用は疑問</text>
+
+<rect x="48" y="210" width="220" height="150" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="275" font-size="28" font-weight="700" text-anchor="middle">元の文章</text>
+<text x="158" y="322" font-size="26" fill="#5d6962" text-anchor="middle">人間が執筆</text>
+
+<line x1="274" y1="285" x2="312" y2="285" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="318" y="210" width="220" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="428" y="275" font-size="28" font-weight="700" text-anchor="middle">小さな変更</text>
+<text x="428" y="322" font-size="26" fill="#5d6962" text-anchor="middle">年号・記号</text>
+
+<line x1="544" y1="285" x2="582" y2="285" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="588" y="210" width="220" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="698" y="275" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">判定が反転</text>
+<text x="698" y="322" font-size="26" fill="#c4501a" text-anchor="middle">人間 ⇄ AI</text>
+
+<text x="48" y="425" font-size="26" fill="#5d6962">変更なしでも、版や時期で判定が反転した</text>
+
+<rect x="860" y="200" width="372" height="260" rx="16" fill="#e3eeda"/>
+<text x="1046" y="250" font-size="26" text-anchor="middle">AI判定が出た記事</text>
+<text x="1046" y="368" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">6/19</text>
+<text x="1046" y="425" font-size="26" fill="#c4501a" text-anchor="middle">宣伝は1万件に1件</text>
+
+<line x1="48" y1="485" x2="1232" y2="485" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="62" cy="526" r="8" fill="#2f6b12"/>
+<text x="84" y="536" font-size="28">小さな変更で判定が大きく変わる</text>
+<circle cx="62" cy="581" r="8" fill="#2f6b12"/>
+<text x="84" y="591" font-size="28">自作検出器は書かれた時代を手がかりにした</text>
+<circle cx="62" cy="636" r="8" fill="#2f6b12"/>
+<text x="84" y="646" font-size="28">ChatGPTの文章を人間判定させられた</text>
+</g>
+</svg>

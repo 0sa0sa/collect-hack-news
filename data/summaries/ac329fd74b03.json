@@ -1,0 +1,33 @@
+{
+ "id": "ac329fd74b03",
+ "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+ "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51022703",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:10:14Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Anthropic の Claude Platform のドキュメントに、構造化出力（応答を、指定した JSON スキーマ＝データの形の定義に沿わせる機能）がうまくいかないときの対処ページが載った。それによると、Claude 5.5 より後のモデルでは、まれに出力がスキーマに合わないことがある。そのとき stop_reason（応答が止まった理由）は schema_enforcement_failed になる、と同社は説明している。応答はステータス 200 の正常扱いで返り、中身は空や途中で切れたものになりうる。料金はかかり、公式 SDK は自動で再試行しない。見え方は環境で違い、Amazon Bedrock では 400 エラー、バッチ処理の結果では succeeded、OpenAI 互換の呼び出しでは length（長さの上限に達した扱い）になる。\n\n同社が勧める対処は次のとおり。stop_reason が end_turn のときだけ JSON を解析する。失敗した応答は捨てて、自分のコードから送り直す。また失敗するならプロンプトとスキーマの食い違いを確かめ、人に回す。max_tokens（出力の上限）は、思考の分や返されない出力も数に入るため、想定する出力の約 2 倍を取るよう勧めている。ほかにも、値をでっち上げる、配列が 1 件で止まる、スキーマのコンパイル（使える形への変換）中に 429/529 エラーが返る、といった症状と対処を挙げている。\n\n記事は、JSON の保証をやめたと強い調子で伝えているが、文書の書き方は「まれな場合」である。また記事にある次の話は、渡された文書には見当たらず、記事側の情報として読む必要がある。旧モデルは対象外であること、strict ツールの上限が 20 から 256 に増えること、ストリーミングが最大 30 秒止まること、Web 検索と組み合わせると引用が消えること。",
+ "points": [
+  "Claude 5.5 より後のモデルでは、出力がスキーマに合わないと schema_enforcement_failed で止まることがある。",
+  "その応答も 200 の正常扱いで返り、料金がかかる。SDK は自動で再試行しない。",
+  "Bedrock では 400 エラー、バッチでは succeeded、OpenAI 互換では length と、見え方が環境で違う。",
+  "公式は、end_turn のときだけ解析し、失敗したら破棄して送り直すよう勧めている。",
+  "max_tokens は、思考の分なども見込んで、想定する出力の約 2 倍を取るよう勧めている。"
+ ],
+ "why_you": "LLM を組み込んだエージェントは、ツール呼び出しや JSON 出力をスキーマに頼る場面が多い。そのため、モデルを更新するときにエラー処理とトークン予算を見直す必要があり、直接関わる話題である。",
+ "discussion": "コメントは批判が多い。収益を優先して品質を落とした、中核の API の約束を破るのは悪い設計だ、という声がある。出力を制限するデコードは難しくないのになぜやめたのか、と首をかしげる人もいる。OpenAI のほうが確実だ、Gemini や他社に移る、という意見も目立つ。一方で擁護もある。LLM は 100% ではないので、検証とやり直しは元から必要だった。モデルが賢くなった今、制限するデコードは全員の速度を落とすほどの価値がない、という見方である。どちらとも言えない立場からは、失敗率しだいで影響の大きさが決まるという指摘や、ガードレールで失敗した分は請求すべきでないという主張が出ている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>構造化出力の応答をどう扱うか</text><rect x='50' y='280' width='260' height='110' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='180' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>リクエスト送信</text><line x1='310' y1='335' x2='395' y2='335' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='400' y='280' width='340' height='110' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='570' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>stop_reasonを確認</text><line x1='740' y1='310' x2='845' y2='210' stroke='#2f6b12' stroke-width='3' marker-end='url(#a)'/><rect x='850' y='150' width='310' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1005' y='198' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>end_turn なら</text><text x='1005' y='238' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>JSONを解析</text><line x1='740' y1='360' x2='845' y2='450' stroke='#c4501a' stroke-width='3' marker-end='url(#a)'/><rect x='850' y='400' width='310' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1005' y='448' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>不一致なら破棄</text><text x='1005' y='488' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>自前で再送</text><text x='1005' y='590' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>再び失敗なら人に回す</text><text x='400' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>失敗した応答も課金</text></svg>",
+ "diagram_caption": "公式が勧める、スキーマ不一致時の扱い方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+  "title": "Troubleshooting structured outputs",
+  "publisher": "Claude Platform Docs",
+  "minutes": 9,
+  "captions": null
+ }
+}

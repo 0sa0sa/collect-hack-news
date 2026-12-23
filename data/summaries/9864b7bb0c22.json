@@ -1,0 +1,26 @@
+{
+ "id": "9864b7bb0c22",
+ "url": "https://github.com/erfanzar/inferrex",
+ "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51022963",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:12:40Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Inferrax は、Apple Silicon の Mac 専用に Rust と Metal（Apple の GPU 向けプログラミング環境）で一から書かれた、推論専用の LLM 実行エンジンです。Python、MLX ランタイム、llama.cpp のどれも使いません。MLX 形式の SafeTensors ファイルを、読み取り専用の mmap（ファイルをメモリ上にあるように見せ、必要な部分だけを読む仕組み）で直接読み込みます。OpenAI と Anthropic の API に互換なサーバーを内蔵しており、Claude Code などからそのまま接続できるとしています。\n\nこのエンジンの狙いは、MoE（入力ごとに一部の「専門家」部分だけを使うモデル構造）の大規模モデルを、全体をメモリに載せずに動かすことです。作者によると、ディスク上で 46.55 GiB ある 95B-A7B モデルは、1 トークンあたり 512 個ある専門家のうち 10 個しか使いません。そこで、ルーターが選んだ専門家のうちまだ読み込んでいないものだけをストレージから読みます。よく使う専門家は SLRU（使用頻度も考慮するキャッシュ方式）で GPU 上に保持します。共有部分の重みは、読み込み時に 4 ビット形式へ再量子化（精度を落としてサイズを小さくすること）します。これで最大使用メモリを約 23 GiB に抑え、スワップを起こさずに、MLX でモデル全体を読み込んだ場合の 1.55 倍の速度が出たとしています。\n\nここに挙げた数値はすべて作者が M5 Max で測ったものです。測定条件は、短いプロンプトに対して 128 トークンを生成するというものでした。キャッシュの上限を下げると、メモリ不足で止まるのではなく速度がなだらかに落ちるとされています。量子化形式ごとの KLD（元のモデルとの出力分布のずれ）も表で示されています。",
+ "points": [
+  "Rust と Metal で書かれた Mac 専用の推論エンジンで、Python や llama.cpp を使わない",
+  "MoE モデルの専門家のうち、必要なものだけをストレージから読み込む",
+  "よく使う専門家を GPU 上の上限付きキャッシュに保持し、スワップを起こさない",
+  "作者の測定では、95B の MoE モデルを約 23 GiB で動かせた",
+  "OpenAI・Anthropic 互換のサーバーを内蔵し、Claude Code から接続できる"
+ ],
+ "why_you": "ローカルで大きな LLM を動かす新しい実行エンジンです。Claude Code などのエージェント開発ツールの接続先として使えるので、2 つのトピックの両方に直結します。",
+ "discussion": "「本当に動くなら、一般向けの Mac で大型モデルが現実的になる」と期待する声がありました。一方で、懐疑的な意見も目立ちます。あるコメントは、ベンチマークのプロンプトが数十トークンと短すぎて現実的でないと指摘しました。数千トークン以上の長い文脈での測定と、出力品質の測定が必要だとしています。KLD の数値を示すよう求める声や、AI に書かせたコードではないかと疑う皮肉もありました。実際に試した報告は、非常に速かったという人と、0.2 トークン/秒しか出なかったという人に分かれています。Hugging Face の CLI でダウンロードするとシンボリックリンクを読めないという問題と、その回避策の共有もありました。画像入力に対応していない点を確かめる質問もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">必要な専門家だけを読み込む</text><rect x=\"60\" y=\"230\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"315\" font-size=\"30\" text-anchor=\"middle\">SSD上のモデル</text><text x=\"210\" y=\"365\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">46.55 GiB</text><rect x=\"450\" y=\"150\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"210\" font-size=\"30\" text-anchor=\"middle\">ルーター</text><text x=\"600\" y=\"255\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">512個中10個を選択</text><rect x=\"450\" y=\"370\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"430\" font-size=\"30\" text-anchor=\"middle\">不足分だけ読込</text><text x=\"600\" y=\"475\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">GPU計算と並行</text><rect x=\"840\" y=\"230\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"315\" font-size=\"30\" text-anchor=\"middle\">GPUのキャッシュ</text><text x=\"990\" y=\"365\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">SLRUで保持</text><line x1=\"360\" y1=\"380\" x2=\"445\" y2=\"430\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"290\" x2=\"600\" y2=\"365\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"430\" x2=\"835\" y2=\"380\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"340\" y=\"560\" width=\"520\" height=\"70\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"600\" y=\"606\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">最大使用 約23 GiB・スワップ0</text></g></svg>",
+ "diagram_caption": "選ばれた専門家のうち不足分だけを読み、GPU に保持する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

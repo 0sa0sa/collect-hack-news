@@ -1,0 +1,26 @@
+{
+ "id": "217e58316a2b",
+ "url": "https://plicara.ai/essays/bitter-lesson-still-upon-us/",
+ "title": "The bitter lesson is still upon us",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51017768",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:16:28Z",
+ "status": "ok",
+ "reading_minutes": 29,
+ "summary": "2019年に示された「苦い教訓」（専門知識を組み込むより、計算量を活かす汎用的な手法が最後には勝つという経験則）は、今もAIの最前線で当てはまる。この記事はそう論じる。筆者は、この教訓が強く効くのは土台の技術が急速に伸びている間だと考える。根拠として挙げるのは、OpenAIとAnthropicが2週間のうちに相次いで公開した事前学習の損失（モデルが未知の文章にどれだけ驚くかを表す指標）の推移だ。両社とも曲線は下がり続けており、2026年には下がり方がむしろ速まった。底がどこにあるかは誰にも分からない。以前はほぼ解けなかった「壊れたニューラルネットの修理」が、数回のリリースで解けるようになった例も紹介している。\n\n記事の中心は「ハーネス」（モデルを動かすためのプロンプト、ツール、記憶、実行ループなどの外回り）の話だ。約200語のプロンプトとBashだけの簡素な構成が、各社純正のハーネスを11の設定すべてで上回り、費用も下げたという研究がある。手の込んだ記憶の整理が、最上位モデルでは効果がなかったという報告もある。Anthropic自身も、Claude Codeのシステムプロンプトを8割以上削っても性能が落ちなかったとしている。ただし弱いモデルでは今も足場が効き、ちょうどよい量はモデルごとに変わる。\n\n筆者は、性能がすでに十分な定型業務なら作り込みが報われると認める。一方で最前線では作り込みの寿命がとても短く、利用者が使うモデルを乗り換える頻度も高い。そのため、その上に築いた事業は砂の上に立っていると論じる。損失と実際の能力がずれること、実験の数が少ないこと、利害のある企業の数字であることなど、自説の弱点も自ら挙げている。",
+ "points": [
+  "汎用手法が作り込みに勝つという「苦い教訓」が、今のAIにも当てはまると論じる",
+  "OpenAIとAnthropicの事前学習の損失は2026年に下げ幅が加速し、底は見えない",
+  "Bashだけの簡素なハーネスが、各社純正のハーネスを11設定すべてで上回った研究を紹介",
+  "足場は弱いモデルには効くが、最先端モデルでは逆に足かせになる",
+  "定型業務では作り込みが報われるが、最前線では作り込みがすぐ古くなると筆者は見る"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AIエージェントやその周りの仕組みを作る人にとっては、作り込みにどこまで投資するかを考える材料になります。",
+ "discussion": "賛同の声は実体験に基づくものが多い。職場で詳しい「スキル」やワークフローを整備したが、最新モデルに最小限の指示を渡すほうが結果も費用も良かった、という報告が複数ある。モデルの上に薄く乗るだけのラッパー企業は厳しくなる、という見方も出ている。一方で懐疑的な意見も根強い。数学での成果は損失の低下ではなく、証明支援言語Leanを使った強化学習と大量の計算の結果だという指摘がある。簡素なハーネスが勝つのは、ハーネス的な振る舞いが学習でモデルに取り込まれたからにすぎない、という解釈もある。さらに、ベンチマークは最良の試行だけを数えていて、ハーネスが担う安全面（誤って本番環境を消すのを防ぐなど）を評価していない、という批判もある。ハーネスはモデルではなく人間との意思疎通のために設計すべきだという意見や、記事の文章がLLMで書かれたようだという苦言もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">同じ足場が、モデル次第で逆効果に</text><rect x=\"420\" y=\"130\" width=\"360\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"186\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">作り込んだハーネス</text><line x1=\"520\" y1=\"220\" x2=\"330\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"220\" x2=\"870\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"100\" y=\"310\" width=\"460\" height=\"280\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">下位モデル</text><text x=\"330\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">例: Sonnet 5.5</text><text x=\"330\" y=\"500\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" fill=\"#2f6b12\" text-anchor=\"middle\">+6.7 ポイント</text><text x=\"330\" y=\"556\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">支えになる</text><rect x=\"640\" y=\"310\" width=\"460\" height=\"280\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"870\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">フロンティアモデル</text><text x=\"870\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">例: Opus 5.5</text><text x=\"870\" y=\"500\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" fill=\"#c4501a\" text-anchor=\"middle\">−7.0 ポイント</text><text x=\"870\" y=\"556\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">足かせになる</text><text x=\"600\" y=\"640\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">Claude Code純正ハーネスの効果（簡素な構成との比較）</text></svg>",
+ "diagram_caption": "純正ハーネスは下位モデルを助け、最上位モデルの足を引っ張る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

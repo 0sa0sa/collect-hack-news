@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Bloom：エージェント開発の設計言語</text>
+<rect x="1012" y="68" width="220" height="48" rx="24" fill="none" stroke="#c4501a" stroke-width="3"/>
+<text x="1122" y="101" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">試作前の構想</text>
+<text x="48" y="164" font-size="30" font-weight="700" fill="#2f6b12">わざと不完全な仕様を書き、残りはエージェントが埋めて確かめる</text>
+<rect x="48" y="200" width="340" height="200" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="4"/>
+<text x="218" y="252" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">① 仕様（Bloom）</text>
+<text x="218" y="312" font-size="26" fill="#17211b" text-anchor="middle">部分的な仕様だけ書く</text>
+<text x="218" y="356" font-size="26" fill="#17211b" text-anchor="middle">細部は''文''でぼかす</text>
+<line x1="396" y1="300" x2="460" y2="300" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="470" y="200" width="340" height="200" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="252" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">② 生成</text>
+<text x="640" y="312" font-size="26" fill="#17211b" text-anchor="middle">エージェントが</text>
+<text x="640" y="356" font-size="26" fill="#17211b" text-anchor="middle">残りを埋めて生成</text>
+<line x1="818" y1="300" x2="882" y2="300" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="892" y="200" width="340" height="200" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1062" y="252" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">③ 検証</text>
+<text x="1062" y="312" font-size="26" fill="#17211b" text-anchor="middle">性質に変えて確認</text>
+<text x="1062" y="356" font-size="26" fill="#17211b" text-anchor="middle">証拠ファイルを残す</text>
+<rect x="48" y="432" width="1184" height="220" rx="16" fill="#e3eeda"/>
+<circle cx="92" cy="478" r="8" fill="#2f6b12"/>
+<text x="116" y="488" font-size="28" fill="#17211b">素早く始め、固まったら細かく書ける</text>
+<circle cx="92" cy="540" r="8" fill="#2f6b12"/>
+<text x="116" y="550" font-size="28" fill="#17211b">フローラ（プラグイン）が宣言の種類を増やす</text>
+<circle cx="92" cy="602" r="8" fill="#2f6b12"/>
+<text x="116" y="612" font-size="28" fill="#17211b">証拠ファイルは証明ではなく判断の記録</text>
+</g>
+</svg>

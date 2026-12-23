@@ -1,0 +1,26 @@
+{
+ "id": "dab1bb9ce3bb",
+ "url": "https://github.com/minimaxir/hacker-news-undocumented",
+ "title": "Undocumented Hacker News Features",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51022690",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:14:55Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "Hacker News（Y Combinator が運営する技術系のリンク共有サイト。以下 HN）には、公式のガイドラインや FAQ に書かれていない仕様や暗黙のルールが多くあります。この GitHub リポジトリは、それを有志がまとめた非公式の一覧です。作者は HN や Y Combinator とは関係がないと明記しています。\n\n中心になるのは、カルマ（投稿やコメントが支持されると増える点数）に応じて使える機能が増える仕組みです。31 点でフラグ（規約違反の報告）と vouch（削除状態の投稿を復活させる票）、251 点で上部バーの色の変更、501 点でコメントへの低評価ができるようになります。運営側の仕組みも紹介されています。コメント数が得点を上回るような荒れた議論は順位が下がること、伸びなかった良い投稿を運営が拾い直す「セカンドチャンス」（/pool で見られる）があること、シャドウバン（本人には分からない形で投稿を見えなくする措置）があることなどです。\n\nほかにも小技が並んでいます。/latest?id= でスレッドのコメントを新しい順に表示できる、/active や /bestcomments などの隠れた一覧ページがある、データ分析には BigQuery のデータセットが便利、といったものです。12 月 25 日（UTC）には、トップページがクリスマス仕様の配色になるとも書かれています。",
+ "points": [
+  "HN の公式文書にない仕様や慣習を、有志が GitHub でまとめた非公式の一覧",
+  "カルマ 31 点でフラグと vouch、251 点でバーの色変更、501 点で低評価が使える",
+  "コメント数が得点を上回る荒れた投稿は、ソフトウェアによって順位が下がる",
+  "伸びなかった投稿を運営が拾い直すセカンドチャンスの仕組みがあり、/pool で見られる",
+  "/latest や /active など、あまり知られていない便利なページも紹介している"
+ ],
+ "why_you": "一致したトピックはありませんが、このダイジェストの情報源である HN の仕組み、特に順位づけやセカンドチャンスを知ると、記事がなぜ上位に来るのかを読み解く助けになります。",
+ "discussion": "何年も繰り返し投稿されている話題で、過去の議論へのリンクや「毎年この時期に出てくる」という指摘がありました。「ならば正式に文書化すべき」という声がある一方で、「非公開にしておくほうが悪用を防げる」と今の方針を支持する意見もあります。内容が古くなっているとの指摘もありました。/classic が説明どおりに動いていない、投票機能に必要なカルマは 200 点だ、vouch しても復活したのを見たことがない、といったものです。初心者には役立つという好意的な声もある一方、ダークモードや、コメントを得票順に並べる機能を求める要望が多く出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">カルマで増える機能</text><line x1=\"120\" y1=\"560\" x2=\"1080\" y2=\"560\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"120\" y=\"440\" width=\"280\" height=\"120\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">31 点</text><text x=\"260\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">フラグ・vouch</text><rect x=\"460\" y=\"320\" width=\"280\" height=\"240\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">251 点</text><text x=\"600\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">バーの色を変更</text><rect x=\"800\" y=\"200\" width=\"280\" height=\"360\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"940\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">501 点</text><text x=\"940\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">コメントを低評価</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">投稿が支持されるほど権限が広がる</text></svg>",
+ "diagram_caption": "カルマの点数に応じて使える機能が段階的に増える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

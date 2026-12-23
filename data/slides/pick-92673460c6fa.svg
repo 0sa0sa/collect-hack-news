@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="106" font-size="52" font-weight="bold" fill="#17211b">Goblins 0.19.0: 暗号化リレー</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="bold">中継サーバーにも中身を読ませない暗号化が実用段階に</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="48" y="232" font-size="26" font-weight="bold" fill="#c4501a">以前（prelay）</text>
+<rect x="48" y="248" width="150" height="100" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="123" y="308" font-size="28" text-anchor="middle" fill="#17211b">自分</text>
+<line x1="200" y1="298" x2="254" y2="298" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="258" y="248" width="220" height="100" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="368" y="290" font-size="26" text-anchor="middle" fill="#17211b">中継サーバー</text>
+<text x="368" y="326" font-size="26" text-anchor="middle" fill="#c4501a" font-weight="bold">中身が読める</text>
+<line x1="480" y1="298" x2="534" y2="298" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="538" y="248" width="150" height="100" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="613" y="308" font-size="28" text-anchor="middle" fill="#17211b">相手</text>
+
+<text x="48" y="412" font-size="26" font-weight="bold" fill="#2f6b12">0.19.0</text>
+<rect x="48" y="428" width="150" height="100" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="123" y="488" font-size="28" text-anchor="middle" fill="#17211b">自分</text>
+<line x1="200" y1="478" x2="254" y2="478" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="258" y="428" width="220" height="100" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="368" y="470" font-size="26" text-anchor="middle" fill="#17211b">中継サーバー</text>
+<text x="368" y="506" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">中身は読めない</text>
+<line x1="480" y1="478" x2="534" y2="478" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="538" y="428" width="150" height="100" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="613" y="488" font-size="28" text-anchor="middle" fill="#17211b">相手</text>
+
+<path d="M60,548 L60,560 L676,560 L676,548" fill="none" stroke="#2f6b12" stroke-width="3"/>
+<text x="368" y="600" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">端から端まで暗号化＝E2EE</text>
+
+<rect x="760" y="220" width="472" height="390" rx="14" fill="#e3eeda"/>
+<text x="790" y="272" font-size="28" font-weight="bold" fill="#17211b">要点</text>
+<circle cx="800" cy="340" r="7" fill="#2f6b12"/>
+<text x="820" y="349" font-size="26" fill="#17211b">Noise Protocolで暗号化</text>
+<circle cx="800" cy="430" r="7" fill="#2f6b12"/>
+<text x="820" y="439" font-size="26" fill="#17211b">連合型でデータを保存しない</text>
+<circle cx="800" cy="520" r="7" fill="#c4501a"/>
+<text x="820" y="529" font-size="26" fill="#17211b">Racket版とは当面つながらない</text>
+</g>
+</svg>

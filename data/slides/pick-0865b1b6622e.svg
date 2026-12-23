@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="bold" fill="#17211b">Microsoftの14億棟データを検証</text>
+<text x="48" y="170" font-size="30" fill="#2f6b12">機械学習で約14億棟を推定したが、抜けと誤検出が多い</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="250" font-size="26" fill="#5d6962">建物数の比較（世界の推定と各データ）</text>
+<text x="300" y="309" font-size="26" fill="#17211b" text-anchor="end">世界の推定</text>
+<rect x="320" y="276" width="320" height="48" fill="#ffffff" stroke="#5d6962" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="655" y="309" font-size="26" fill="#5d6962">27.5億</text>
+<text x="300" y="389" font-size="26" fill="#17211b" text-anchor="end">Overture</text>
+<rect x="320" y="356" width="291" height="48" fill="#e3eeda"/>
+<text x="626" y="389" font-size="26" fill="#5d6962">25億</text>
+<text x="300" y="469" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="end">Microsoft</text>
+<rect x="320" y="436" width="163" height="48" fill="#2f6b12"/>
+<text x="498" y="469" font-size="26" font-weight="bold" fill="#2f6b12">13.97億</text>
+<text x="300" y="549" font-size="26" fill="#17211b" text-anchor="end">OSM</text>
+<rect x="320" y="516" width="77" height="48" fill="#e3eeda"/>
+<text x="412" y="549" font-size="26" fill="#5d6962">6.6億</text>
+<text x="48" y="630" font-size="26" fill="#5d6962">OSM＝有志が編集する地図</text>
+<line x1="800" y1="230" x2="800" y2="660" stroke="#d8ded9" stroke-width="2"/>
+<rect x="830" y="230" width="402" height="160" fill="#e3eeda"/>
+<text x="1031" y="322" font-size="72" font-weight="bold" fill="#2f6b12" text-anchor="middle">約14億棟</text>
+<text x="1031" y="368" font-size="26" fill="#5d6962" text-anchor="middle">Microsoft最新版の建物数</text>
+<rect x="832" y="432" width="14" height="14" fill="#2f6b12"/>
+<text x="860" y="450" font-size="26" fill="#17211b">高さ付きは約2.2億件だけ</text>
+<rect x="832" y="507" width="14" height="14" fill="#c4501a"/>
+<text x="860" y="525" font-size="26" fill="#17211b">中国・台湾・NZなどは空白</text>
+<rect x="832" y="582" width="14" height="14" fill="#c4501a"/>
+<text x="860" y="600" font-size="26" fill="#17211b">誤検出・見落としが目立つ</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">libc の文字列関数を公平に比べる</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">条件をそろえて、十数種の libc の速さと正しさを測る</text>
+<line x1="48" y1="194" x2="1232" y2="194" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="222" width="340" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="295" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">実装だけ取り出す</text>
+<text x="218" y="345" font-size="26" fill="#5d6962" text-anchor="middle">glibc・musl など</text>
+<rect x="470" y="222" width="340" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="295" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">1つのバイナリに</text>
+<text x="640" y="345" font-size="26" fill="#5d6962" text-anchor="middle">名前に接頭辞を付ける</text>
+<rect x="892" y="222" width="340" height="176" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1062" y="295" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">同じ条件で呼ぶ</text>
+<text x="1062" y="345" font-size="26" fill="#5d6962" text-anchor="middle">関数ポインタ経由</text>
+<line x1="396" y1="310" x2="452" y2="310" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="462,310 446,300 446,320" fill="#2f6b12"/>
+<line x1="818" y1="310" x2="874" y2="310" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="884,310 868,300 868,320" fill="#2f6b12"/>
+<circle cx="66" cy="480" r="8" fill="#2f6b12"/>
+<text x="90" y="491" font-size="30" fill="#17211b">固定・ランダム・多スレッドで測る</text>
+<circle cx="66" cy="550" r="8" fill="#2f6b12"/>
+<text x="90" y="561" font-size="30" fill="#17211b">範囲外の読み書きも検出する</text>
+<circle cx="66" cy="620" r="8" fill="#2f6b12"/>
+<text x="90" y="631" font-size="30" fill="#17211b">x86_64 と aarch64 の6台で測定</text>
+<rect x="760" y="436" width="472" height="228" rx="14" fill="#e3eeda"/>
+<text x="996" y="565" font-size="110" font-weight="bold" fill="#2f6b12" text-anchor="middle">7関数</text>
+<text x="996" y="632" font-size="28" fill="#17211b" text-anchor="middle">memcpy・strlen など</text>
+</g>
+</svg>

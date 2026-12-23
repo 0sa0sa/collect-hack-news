@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="56" y="108" font-size="52" font-weight="bold">IPv6だけのサーバーからGitHubを使う</text>
+<text x="56" y="166" font-size="30" fill="#2f6b12" font-weight="bold">GitHubは今もIPv4専用。IPv4へ橋渡しする中継が要る</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="56" y="290" font-size="26" fill="#c4501a" font-weight="bold">Before</text>
+<rect x="180" y="235" width="290" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="325" y="272" font-size="26" text-anchor="middle">IPv6だけの</text>
+<text x="325" y="306" font-size="26" text-anchor="middle">サーバー</text>
+<line x1="470" y1="290" x2="675" y2="290" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="725" y1="290" x2="930" y2="290" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="686" y1="276" x2="714" y2="304" stroke="#c4501a" stroke-width="5"/>
+<line x1="714" y1="276" x2="686" y2="304" stroke="#c4501a" stroke-width="5"/>
+<text x="700" y="258" font-size="26" text-anchor="middle" fill="#c4501a">git cloneが止まる</text>
+<rect x="930" y="235" width="302" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1081" y="272" font-size="26" text-anchor="middle">GitHub</text>
+<text x="1081" y="306" font-size="26" text-anchor="middle" fill="#c4501a">IPv4だけ受付</text>
+
+<text x="56" y="420" font-size="26" fill="#2f6b12" font-weight="bold">After</text>
+<rect x="180" y="365" width="290" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="325" y="402" font-size="26" text-anchor="middle">IPv6だけの</text>
+<text x="325" y="436" font-size="26" text-anchor="middle">サーバー</text>
+<line x1="472" y1="410" x2="536" y2="410" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="540" y="365" width="320" height="90" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="700" y="402" font-size="26" text-anchor="middle" font-weight="bold">中継（IPv6→IPv4）</text>
+<text x="700" y="436" font-size="26" text-anchor="middle" fill="#5d6962">例: githubv6.com</text>
+<line x1="862" y1="410" x2="926" y2="410" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="930" y="365" width="302" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1081" y="402" font-size="26" text-anchor="middle">GitHub</text>
+<text x="1081" y="436" font-size="26" text-anchor="middle" fill="#2f6b12">つながる</text>
+
+<line x1="48" y1="485" x2="1232" y2="485" stroke="#d8ded9" stroke-width="2"/>
+<text x="60" y="645" font-size="140" font-weight="bold" fill="#2f6b12">4</text>
+<text x="160" y="600" font-size="30" font-weight="bold">種類の</text>
+<text x="160" y="642" font-size="30" font-weight="bold">回避策</text>
+<line x1="420" y1="510" x2="420" y2="665" stroke="#d8ded9" stroke-width="2"/>
+<rect x="460" y="522" width="14" height="14" fill="#2f6b12"/>
+<text x="490" y="540" font-size="28">中継サーバーを/etc/hostsに書く</text>
+<rect x="460" y="577" width="14" height="14" fill="#2f6b12"/>
+<text x="490" y="595" font-size="28">NAT64/DNS64やTor経由でも届く</text>
+<rect x="460" y="632" width="14" height="14" fill="#c4501a"/>
+<text x="490" y="650" font-size="28" fill="#c4501a">どれも第三者頼みで止まる恐れ</text>
+</g>
+</svg>

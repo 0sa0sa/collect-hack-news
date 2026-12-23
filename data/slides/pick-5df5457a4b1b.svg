@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="106" font-size="52" font-weight="700" fill="#17211b">GLM-5.4 の重みが公開</text>
+<text x="48" y="166" font-size="30" font-weight="700" fill="#2f6b12">初のループ構造の旗艦モデル。ただし性能の数値は未公開</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="60" y="310" width="120" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="120" y="365" font-size="26" fill="#17211b" text-anchor="middle">入力</text>
+<line x1="180" y1="355" x2="254" y2="355" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="260" y="300" width="240" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="380" y="365" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">共通の層</text>
+<path d="M450,300 C450,236 310,236 310,294" fill="none" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<line x1="500" y1="355" x2="574" y2="355" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="580" y="310" width="120" height="90" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="365" font-size="26" fill="#17211b" text-anchor="middle">出力</text>
+<text x="380" y="458" font-size="26" fill="#5d6962" text-anchor="middle">同じ層を何度も通す（とみられる）</text>
+<rect x="48" y="500" width="672" height="172" rx="12" fill="#e3eeda"/>
+<text x="80" y="612" font-size="88" font-weight="700" fill="#2f6b12">2〜3兆</text>
+<text x="420" y="578" font-size="26" fill="#17211b">パラメータ級に</text>
+<text x="420" y="624" font-size="26" fill="#17211b">匹敵と同社が主張</text>
+<rect x="760" y="230" width="472" height="128" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="760" y="230" width="8" height="128" fill="#2f6b12"/>
+<text x="792" y="282" font-size="28" font-weight="700" fill="#17211b">Hugging Face で重みを公開</text>
+<text x="792" y="328" font-size="26" fill="#5d6962">API は Z.ai からも利用可</text>
+<rect x="760" y="380" width="472" height="128" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="760" y="380" width="8" height="128" fill="#2f6b12"/>
+<text x="792" y="432" font-size="28" font-weight="700" fill="#17211b">4つのソフトで手元実行可</text>
+<text x="792" y="478" font-size="26" fill="#5d6962">ただし推奨構成は約55万ドル</text>
+<rect x="760" y="530" width="472" height="142" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="760" y="530" width="8" height="142" fill="#c4501a"/>
+<text x="792" y="586" font-size="28" font-weight="700" fill="#c4501a">性能の数値はカードに無し</text>
+<text x="792" y="636" font-size="26" fill="#5d6962">使った人の評価は分かれる</text>
+</g>
+</svg>

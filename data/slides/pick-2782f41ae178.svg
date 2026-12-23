@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">Kimi K3.2 Flash 登場</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">速さと安さ重視。Proが計画し、Flashを並列で動かす</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="60" y="262" width="250" height="150" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="185" y="325" font-size="32" font-weight="700" text-anchor="middle">K3.1 Pro</text>
+<text x="185" y="370" font-size="26" text-anchor="middle" fill="#5d6962">計画・レビュー</text>
+
+<line x1="310" y1="337" x2="416" y2="258" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="310" y1="337" x2="416" y2="337" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="310" y1="337" x2="416" y2="416" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="424" y="226" width="320" height="64" rx="10" fill="#e3eeda"/>
+<text x="584" y="268" font-size="26" text-anchor="middle">Flash（実装・検証）</text>
+<rect x="424" y="305" width="320" height="64" rx="10" fill="#e3eeda"/>
+<text x="584" y="347" font-size="26" text-anchor="middle">Flash（実装・検証）</text>
+<rect x="424" y="384" width="320" height="64" rx="10" fill="#e3eeda"/>
+<text x="584" y="426" font-size="26" text-anchor="middle">Flash（実装・検証）</text>
+
+<text x="60" y="500" font-size="26" fill="#5d6962">Flash＝サブエージェント（仕事を任される小さなAI）</text>
+
+<rect x="800" y="218" width="432" height="318" rx="14" fill="#e3eeda"/>
+<text x="1016" y="262" font-size="26" text-anchor="middle" fill="#5d6962">72シーンのBlender作業</text>
+<text x="1016" y="312" font-size="28" text-anchor="middle" fill="#c4501a">Proだけ：3.5時間</text>
+<text x="1016" y="412" font-size="88" font-weight="700" text-anchor="middle" fill="#2f6b12">1.8時間</text>
+<text x="1016" y="462" font-size="28" text-anchor="middle">トークン消費 約65%減</text>
+<text x="1016" y="510" font-size="26" text-anchor="middle" fill="#5d6962">※同社自身の測定</text>
+
+<rect x="48" y="572" width="376" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="613" font-size="26" text-anchor="middle">100万トークンの文脈</text>
+<text x="236" y="651" font-size="26" text-anchor="middle">画像・動画も入力可</text>
+
+<rect x="452" y="572" width="376" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="613" font-size="26" text-anchor="middle">100万トークンあたり</text>
+<text x="640" y="651" font-size="26" text-anchor="middle">入力0.30・出力1.20ドル</text>
+
+<rect x="856" y="572" width="376" height="100" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="1044" y="613" font-size="26" text-anchor="middle" fill="#c4501a">API未提供</text>
+<text x="1044" y="651" font-size="26" text-anchor="middle">利用は営業に問い合わせ</text>
+</g>
+</svg>

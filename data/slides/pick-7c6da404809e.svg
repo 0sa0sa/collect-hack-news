@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">DeepSeek ハーネスの使用感</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">安さと速さで日常使いが多いが、評価は割れている</text>
+<text x="48" y="206" font-size="26" fill="#5d6962">※本文は取得できず、コメントから要約</text>
+<rect x="48" y="236" width="340" height="184" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="300" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">安くて速いモデル</text>
+<text x="218" y="350" font-size="26" fill="#5d6962" text-anchor="middle">DeepSeek Flash 系</text>
+<text x="218" y="390" font-size="26" fill="#5d6962" text-anchor="middle">他社モデルも可</text>
+<line x1="396" y1="328" x2="460" y2="328" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="470" y="236" width="340" height="184" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="300" font-size="34" font-weight="bold" fill="#2f6b12" text-anchor="middle">DSH</text>
+<text x="640" y="350" font-size="26" fill="#17211b" text-anchor="middle">道具を持たせる実行環境</text>
+<text x="640" y="390" font-size="26" fill="#5d6962" text-anchor="middle">プラグインで機能追加</text>
+<line x1="818" y1="328" x2="882" y2="328" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="892" y="236" width="340" height="184" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1062" y="300" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">VM・コンテナ</text>
+<text x="1062" y="350" font-size="26" fill="#5d6962" text-anchor="middle">隔離して動かす</text>
+<text x="1062" y="390" font-size="26" fill="#5d6962" text-anchor="middle">広い権限を与える</text>
+<line x1="48" y1="452" x2="1232" y2="452" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="66" cy="502" r="10" fill="#2f6b12"/>
+<text x="92" y="512" font-size="30" fill="#17211b">日常コーディングで毎日使う声が多い</text>
+<circle cx="66" cy="566" r="10" fill="#c4501a"/>
+<text x="92" y="576" font-size="30" fill="#17211b">プラグインの品質がばらばらで不安定</text>
+<circle cx="66" cy="630" r="10" fill="#5d6962"/>
+<text x="92" y="640" font-size="30" fill="#17211b">OpenCode など他ハーネス推しも多い</text>
+</g>
+</svg>

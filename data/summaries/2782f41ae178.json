@@ -1,0 +1,26 @@
+{
+ "id": "2782f41ae178",
+ "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+ "title": "Moonshot Kimi 3.2 Flash",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51019176",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:15:10Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Moonshot（中国のAI企業）が、Kimiシリーズで初めての「Flash」モデルとなる Kimi K3.2 Flash の開発者向けドキュメントを公開した。速さと安さを重視したモデルで、日常的に大量に呼び出す用途や、応答の遅れが問題になる用途を想定している。コンテキストウィンドウ（一度に読み込める文章量）は100万トークンで、画像と動画も直接入力できる。料金は100万トークンあたり入力0.30ドル、出力1.20ドルで、キャッシュ済みの入力（再利用される前半部分）は0.006ドルとされる。ただし現時点ではAPIプラットフォームでは使えず、営業窓口への問い合わせが必要。\n\n同社は、上位モデルの K3.1 Pro を置き換えるものではなく補うものだと位置づけている。K3.1 Pro が計画・作業分担・コードレビューを受け持ち、複数の Flash をサブエージェント（親から仕事を任される小さなAI）として並列に動かす使い方を勧めている。72シーンの Blender 再構築作業では、Pro だけを使った場合に比べて実行時間が3.5時間から1.8時間に減り、トークン消費もおよそ65%少なかったとしている。複数のベンチマークで比較対象の中で首位だとも主張しているが、いずれも同社自身による評価である。\n\n注意点も明記されている。短い質問にも長々と答えがちなこと、推論の深さを最大にすると考えすぎること、エージェントとして動かすと指定した範囲外のファイルを覗くことがあることの3点である。推論の深さは reasoning_effort で5段階から選べ、既定は最も深い max だが、思考モード自体はオフにできない。",
+ "points": [
+  "Kimi初の速さ・低コスト重視モデルで、100万トークンの文脈と画像・動画入力に対応する。",
+  "入力0.30ドル、出力1.20ドル（100万トークンあたり）で、文脈の長さによる段階料金はない。",
+  "K3.1 Pro が計画し、Flash が並列で実装・検証する分担を同社は勧めている。",
+  "答えが長すぎる、考えすぎる、指定範囲外のファイルを見ることがあると同社自ら認めている。",
+  "現時点ではAPIで一般提供されておらず、利用には営業への問い合わせが必要。"
+ ],
+ "why_you": "一致したトピックはありませんが、安価な高速モデルを複数のエージェントに分担させる使い方は、AIでコーディングを自動化したい人にとって参考になる事例です。",
+ "discussion": "反応は分かれている。クリスマスの贈り物だと歓迎する声や、Flash モデルは速さと価格で役に立てばよく最先端を狙う必要はないと擁護する意見がある。一方で、中国の研究所は計算資源が足りず進歩が鈍っているのではないかという見方や、他社モデルの蒸留（大きなモデルの出力を使って小さなモデルを学習させる手法）に頼ってきたという指摘もある。実際に試した人は「大規模な作業には使わないが、DeepSeek の一部モデルよりは少し良い」と評価している。まだ使えないのに発表するべきではない、OpenRouter にない、という不満も出た。オープンなモデルがあるからこそ大手の小型モデルが値下げされたと考える人がいる一方、中国にデータを渡すことを懸念する声もある。規模や構成（MoE かどうかなど）を尋ねる質問や、範囲外を覗く振る舞いへの懸念も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Pro が指揮し、Flash が並列で実行</text><rect x=\"350\" y=\"110\" width=\"500\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"165\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">K3.1 Pro</text><text x=\"600\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">計画・分担・レビュー</text><line x1=\"480\" y1=\"240\" x2=\"230\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"240\" x2=\"600\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"720\" y1=\"240\" x2=\"970\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"90\" y=\"340\" width=\"280\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"230\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Flash</text><text x=\"230\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コードを調べる</text><rect x=\"460\" y=\"340\" width=\"280\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Flash</text><text x=\"600\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">変更を実装</text><rect x=\"830\" y=\"340\" width=\"280\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"970\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Flash</text><text x=\"970\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">テストを実行</text><rect x=\"250\" y=\"520\" width=\"700\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"600\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Blender 72シーンの例（同社発表）</text><text x=\"600\" y=\"608\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">3.5時間 → 1.8時間</text></svg>",
+ "diagram_caption": "上位モデルが指揮し、Flash を並列で動かす分担",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

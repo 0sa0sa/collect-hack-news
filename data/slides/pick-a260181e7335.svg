@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">UTM 5：スナップショットと使い捨てVM</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">VMの状態を保存して戻せ、変更を残さず動かせるようになった</text>
+<rect x="64" y="210" width="236" height="76" rx="10" fill="#2f6b12"/>
+<text x="182" y="257" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">スナップショット</text>
+<rect x="330" y="210" width="230" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="445" y="257" font-size="26" fill="#17211b" text-anchor="middle">状態を保存</text>
+<line x1="566" y1="248" x2="650" y2="248" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="658" y="210" width="230" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="773" y="257" font-size="26" fill="#17211b" text-anchor="middle">変更・試す</text>
+<line x1="894" y1="248" x2="978" y2="248" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="986" y="210" width="230" height="76" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1101" y="257" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">保存時点に戻す</text>
+<rect x="64" y="306" width="236" height="76" rx="10" fill="#2f6b12"/>
+<text x="182" y="353" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">使い捨てモード</text>
+<rect x="330" y="306" width="230" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="445" y="353" font-size="26" fill="#17211b" text-anchor="middle">起動</text>
+<line x1="566" y1="344" x2="650" y2="344" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="658" y="306" width="230" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="773" y="353" font-size="26" fill="#17211b" text-anchor="middle">変更・試す</text>
+<line x1="894" y1="344" x2="978" y2="344" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="986" y="306" width="230" height="76" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1101" y="353" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">終了で破棄</text>
+<text x="64" y="428" font-size="26" fill="#5d6962">VM＝PCの中で別のOSを動かす仕組み</text>
+<line x1="64" y1="456" x2="1216" y2="456" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="78" cy="505" r="7" fill="#2f6b12"/>
+<text x="100" y="515" font-size="28" fill="#17211b">スナップショットを新しいタブで管理</text>
+<circle cx="78" cy="562" r="7" fill="#2f6b12"/>
+<text x="100" y="572" font-size="28" fill="#17211b">macOS 27でUSB直結・使い捨て実行</text>
+<circle cx="78" cy="619" r="7" fill="#c4501a"/>
+<text x="100" y="629" font-size="28" fill="#17211b">Windows 11向けDirectXは実験的</text>
+<rect x="760" y="480" width="456" height="192" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="988" y="525" font-size="26" fill="#5d6962" text-anchor="middle">利用者の報告：120GBのVMが</text>
+<text x="988" y="603" font-size="64" font-weight="700" fill="#c4501a" text-anchor="middle">約400GB</text>
+<text x="988" y="650" font-size="26" fill="#17211b" text-anchor="middle">削除後もディスクが減らず</text>
+</g>
+</svg>

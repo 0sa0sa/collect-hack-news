@@ -1,0 +1,26 @@
+{
+ "id": "5e65840bd2ea",
+ "url": "https://eieio.games/shellvetica/",
+ "title": "Shellvetica",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51025885",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:14:29Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Shellvetica は、フォントファイルの中で動く Unix 風の「OS」として公開された作品です。仕組みには TrueType のシェーピング（入力された文字の並びに応じて、どの字形を表示するかをフォント自身の規則で決める仕組み）を使っています。配布物はフォントファイルだけで、紹介ページにも JavaScript は使っていないとしています。cut や grep を使った簡単なデータ処理と、Unix の標準テキストエディタ ed での編集ができます。ファイルやディレクトリの権限の扱いも Unix の慣習に従うといいます。\n\n使うには、まずフォントをインストールし、テキストエディタでフォントに Shellvetica を選びます。次に「$ 」に続けてコマンドを打ちます。Enter キーは使わず、空白とバックスラッシュを打つと実行されます。コマンド一覧は help で表示できます。Apple の Pages で動かした動画も公開されています。ただし制約もあります。20 行を超える長いセッションでは、エディタ側の制限でメモリが足りなくなることがあり、その場合は前のコマンドを消すよう勧めています。Safari では動きにくいことがあり、Windows のような Unix 系でない OS では一部の機能が動かない可能性があるとしています。字形は既存の等幅フォント Fragment Mono のものを借りています。\n\n内部の仕組みについて、本文に詳しい説明はありません。コメントによれば、ファイルは組み込みの仮想的なものです。実際のコンピュータを操作するのではなく、画面に表示される文字の中で OS の動きを再現していると思われます。",
+ "points": [
+  "TrueType のシェーピングを使い、フォントの中だけで動く Unix 風の環境",
+  "cut・grep・ed などに対応し、権限の扱いも Unix の慣習に従う",
+  "フォントを入れてエディタで選び、「$ 」に続けてコマンドを打つ",
+  "Enter の代わりに空白とバックスラッシュで実行し、help で一覧が出る",
+  "20 行を超えるとメモリ不足になりうる。Safari や Windows では不具合の可能性"
+ ],
+ "why_you": "読者の興味トピックとは一致していません。ただ、フォントのような身近なファイル形式がプログラムのように振る舞えることを示す例で、ソフトウェアの仕組みやセキュリティに関心がある人には面白い題材です。",
+ "discussion": "多くのコメントは驚きと称賛で、「どういう仕組みなのか」という質問も目立ちます。一方で、フォントがプログラムのように動くならマルウェアに悪用されるのでは、と心配する声もあります。これに対しては、ファイルは組み込みの仮想的なものでシステムコール（OS に処理を頼む命令）は呼んでいない、と気づいて納得した人もいます。前の行のコマンドを書き換えると後ろの出力がすぐ変わることから、これはシェルを装ったリアクティブな仕組み（入力の変化が結果へ自動で伝わる作り）だ、という分析もあります。ほかに、man shellvetica を見るとリダイレクトや変数などにも対応していることが分かる、といった指摘や、WebAssembly をフォントで動かす別の試みとの比較もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">フォントの中で動く「シェル」</text><rect x=\"60\" y=\"140\" width=\"1080\" height=\"400\" rx=\"16\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"90\" y=\"185\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">テキストエディタ</text><rect x=\"100\" y=\"240\" width=\"280\" height=\"200\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"240\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">打ち込んだ文字</text><text x=\"240\" y=\"375\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">$ ls \\</text><rect x=\"460\" y=\"240\" width=\"280\" height=\"200\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\">シェーピング規則</text><text x=\"600\" y=\"375\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">フォント内部</text><rect x=\"820\" y=\"240\" width=\"280\" height=\"200\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"960\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">表示される字形</text><text x=\"960\" y=\"375\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">コマンドの出力</text><line x1=\"385\" y1=\"340\" x2=\"450\" y2=\"340\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#a)\"/><line x1=\"745\" y1=\"340\" x2=\"810\" y2=\"340\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"610\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">JavaScript なし・配布物はフォントのみ</text></svg>",
+ "diagram_caption": "入力文字をフォントの規則が出力に置き換える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

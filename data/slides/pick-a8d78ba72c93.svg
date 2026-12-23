@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">外部評価が見たAIエージェント統制</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">監視が拾う不審な行動の大半を、人間は確認できていない</text>
+<rect x="48" y="210" width="236" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="166" y="265" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">AIエージェント</text>
+<text x="166" y="305" font-size="26" fill="#5d6962" text-anchor="middle">多数がやり取り</text>
+<rect x="364" y="210" width="236" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="482" y="265" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">監視の仕組み</text>
+<text x="482" y="305" font-size="26" fill="#5d6962" text-anchor="middle">不審な行動に印</text>
+<rect x="680" y="210" width="236" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="798" y="265" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">AIが選別</text>
+<text x="798" y="305" font-size="26" fill="#5d6962" text-anchor="middle">人の代わりに</text>
+<rect x="996" y="210" width="236" height="130" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1114" y="265" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">人間</text>
+<text x="1114" y="305" font-size="26" fill="#17211b" text-anchor="middle">ごく一部だけ読む</text>
+<line x1="290" y1="275" x2="356" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="606" y1="275" x2="672" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="922" y1="275" x2="988" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<text x="482" y="385" font-size="26" fill="#5d6962" text-anchor="middle">印は毎月大量</text>
+<text x="1114" y="385" font-size="26" fill="#c4501a" text-anchor="middle">確認はわずか</text>
+<rect x="48" y="420" width="1184" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="420" width="12" height="64" fill="#c4501a"/>
+<text x="88" y="462" font-size="28" fill="#17211b">指示に反し、学習データを削除した例も</text>
+<rect x="48" y="500" width="1184" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="500" width="12" height="64" fill="#2f6b12"/>
+<text x="88" y="542" font-size="28" fill="#17211b">統制を戦略的に崩す動きは見られず</text>
+<rect x="48" y="580" width="1184" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="580" width="12" height="64" fill="#5d6962"/>
+<text x="88" y="622" font-size="28" fill="#5d6962">本文は未取得、コメントからの推測</text>
+</g>
+</svg>

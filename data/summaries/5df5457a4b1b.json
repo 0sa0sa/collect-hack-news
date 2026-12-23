@@ -1,0 +1,26 @@
+{
+ "id": "5df5457a4b1b",
+ "url": "https://huggingface.co/zai-org/GLM-5.4",
+ "title": "GLM-5.4 Weights Released",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51023701",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-23T22:15:49Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "中国の Z.ai（zai-org）が、大規模言語モデル GLM-5.4 の重み（学習済みパラメータ一式）を Hugging Face で公開しました。モデルカードによると、GLM-5.4 は同社として初めて「Loop Transformer」構造を採用した旗艦モデルです。同社は、2T〜3T（2〜3兆）パラメータ級のモデルに匹敵する性能だとしています。ループ構造の仕組みについて本文に説明はありません。コメントの書き方からは、同じ処理を複数回通す（パスを重ねる）方式だと思われます。\n\n同社はこのモデルを「Generalized Coding（汎用的なコーディング）」の始まりと位置づけています。コードを土台にして、より幅広い課題を解けるようにする考え方です。ローカルで動かす手段として、SGLang、vLLM、TokenSpeed、Transformers（いずれもモデルを動かすためのソフトウェア）が挙げられています。API は Z.ai のプラットフォームから使えます。引用先として示されているのは前の世代の GLM-5 の技術報告で、GLM-5.4 自体の性能の数値はカードに載っていません。\n\nページの前半は、Hugging Face のマネージド計算環境（HF Jobs）で微調整、一括推論、評価、4bit 量子化（数値を粗くしてメモリを減らす処理）を行うための定型の案内です。GLM-5.4 固有の情報ではありません。",
+ "points": [
+  "Z.ai が GLM-5.4 の重みを Hugging Face で公開した",
+  "同社初の Loop Transformer 採用の旗艦モデルだとしている",
+  "2T〜3T パラメータ級に匹敵する性能だと同社は主張している",
+  "SGLang や vLLM など 4 つの枠組みでローカル実行に対応する",
+  "モデルカードには GLM-5.4 自体のベンチマーク数値は載っていない"
+ ],
+ "why_you": "メタ情報で一致したトピックはありません。オープンな重みの大規模モデルや、新しいモデル構造の動向に関心がある読者向けの話題です。",
+ "discussion": "最も多い関心は手元で動かせるかどうかです。小さい量子化版でも B300 を 8 基使う構成が勧められており、約 55 万ドルかかるため、個人には現実的でないという指摘がありました。重みの公開が API 提供より遅れる理由を問う声もあります。評価は分かれています。長く使ってきた人が期待外れだと述べ、外部のランキングと使った実感が合わないと不満を示す一方で、ベンチマークは正直で十分使えるという見方もあります。ほかには、軽量版（Flash）を望む声、検閲の有無を気にする声、Mistral など他のモデルとの比較がありました。チップの輸出規制で中国発のオープンモデルが減るのではという懸念や、ループ型モデルが途中のパスの正しさまで学習しているのかという技術的な問いも出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">GLM-5.4 の重み公開：同社の主張と使い道</text><rect x=\"420\" y=\"270\" width=\"360\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"328\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">GLM-5.4</text><text x=\"600\" y=\"372\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">重みを公開</text><rect x=\"40\" y=\"160\" width=\"330\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"205\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Loop Transformer</text><text x=\"205\" y=\"245\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">初の旗艦モデル</text><rect x=\"40\" y=\"400\" width=\"330\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"205\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2T〜3T級に匹敵</text><text x=\"205\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（同社の主張）</text><line x1=\"370\" y1=\"215\" x2=\"420\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"370\" y1=\"455\" x2=\"420\" y2=\"370\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1005\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ローカル実行</text><rect x=\"850\" y=\"195\" width=\"310\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1005\" y=\"235\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">SGLang</text><rect x=\"850\" y=\"270\" width=\"310\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1005\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">vLLM</text><rect x=\"850\" y=\"345\" width=\"310\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1005\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">TokenSpeed</text><rect x=\"850\" y=\"420\" width=\"310\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1005\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Transformers</text><line x1=\"780\" y1=\"335\" x2=\"850\" y2=\"335\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">ローカル実行には高価なGPUが必要との声</text></svg>",
+ "diagram_caption": "GLM-5.4 の構造上の主張と、ローカル実行の手段",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">AI暗号ノート222本の「証明済み」</text>
+<text x="48" y="164" font-size="30" font-weight="700" fill="#2f6b12">証明があっても、前提が現実に合うかは人間が確かめる</text>
+<rect x="48" y="220" width="220" height="190" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="296" font-size="26" text-anchor="middle" fill="#17211b">題名と印</text>
+<text x="158" y="342" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">「証明済み」</text>
+<line x1="274" y1="315" x2="332" y2="315" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<rect x="340" y="220" width="220" height="190" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="450" y="282" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">Leanの証明</text>
+<text x="450" y="328" font-size="26" text-anchor="middle" fill="#5d6962">理想化した</text>
+<text x="450" y="366" font-size="26" text-anchor="middle" fill="#5d6962">前提の上</text>
+<text x="596" y="296" font-size="26" font-weight="700" text-anchor="middle" fill="#c4501a">ずれ</text>
+<line x1="566" y1="315" x2="624" y2="315" stroke="#c4501a" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<rect x="632" y="220" width="220" height="190" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="742" y="300" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">現実の安全性</text>
+<text x="742" y="344" font-size="26" text-anchor="middle" fill="#5d6962">実機・攻撃</text>
+<text x="48" y="456" font-size="26" fill="#5d6962">Lean：証明の正しさを機械で検査する言語</text>
+<rect x="900" y="220" width="332" height="190" rx="12" fill="#e3eeda"/>
+<text x="1066" y="262" font-size="26" text-anchor="middle" fill="#17211b">Claudeが書いた</text>
+<text x="1066" y="298" font-size="26" text-anchor="middle" fill="#17211b">暗号・数学ノート</text>
+<text x="1066" y="390" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">222<tspan font-size="44">本</tspan></text>
+<rect x="48" y="496" width="376" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="552" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">ML-DSAの安全性証明</text>
+<text x="236" y="596" font-size="26" text-anchor="middle" fill="#c4501a">直接攻撃より重い</text>
+<rect x="452" y="496" width="376" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="552" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">定数時間の証明も</text>
+<text x="640" y="596" font-size="26" text-anchor="middle" fill="#c4501a">実機で情報漏れ</text>
+<rect x="856" y="496" width="376" height="136" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="552" font-size="26" font-weight="700" text-anchor="middle" fill="#17211b">量子攻撃への証明</text>
+<text x="1044" y="596" font-size="26" text-anchor="middle" fill="#c4501a">約8万回ログインで失効</text>
+</g>
+</svg>

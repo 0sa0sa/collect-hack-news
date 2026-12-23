@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">AIエージェントの「影の会社」</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">作業はAIエージェント任せ、その中身を人間が追いにくい</text>
+<line x1="48" y1="194" x2="1232" y2="194" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="220" width="728" height="84" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="412" y="272" font-size="30" text-anchor="middle" font-weight="bold">人間（数千人の社員）</text>
+
+<line x1="400" y1="306" x2="400" y2="344" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<text x="424" y="336" font-size="26" fill="#5d6962">対話するだけ</text>
+
+<rect x="48" y="352" width="728" height="170" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="412" y="392" font-size="30" text-anchor="middle" font-weight="bold">「影の会社」＝AIエージェント群</text>
+<text x="412" y="430" font-size="26" text-anchor="middle" fill="#5d6962">エージェント＝自分で判断して動くAI</text>
+<rect x="73" y="448" width="210" height="52" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="483" font-size="26" text-anchor="middle">コードを書く</text>
+<rect x="307" y="448" width="210" height="52" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="412" y="483" font-size="26" text-anchor="middle">実験を回す</text>
+<rect x="541" y="448" width="210" height="52" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="646" y="483" font-size="26" text-anchor="middle">ジョブを投げる</text>
+
+<line x1="400" y1="524" x2="400" y2="564" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<text x="424" y="556" font-size="26" fill="#5d6962">1日の量はReddit超え</text>
+
+<rect x="48" y="572" width="728" height="88" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="412" y="626" font-size="28" text-anchor="middle" fill="#c4501a" font-weight="bold">ログは独特な文体で、人間が追いにくい</text>
+
+<rect x="816" y="220" width="416" height="170" rx="10" fill="#e3eeda"/>
+<text x="1024" y="322" font-size="88" text-anchor="middle" fill="#2f6b12" font-weight="bold">約10倍</text>
+<text x="1024" y="368" font-size="26" text-anchor="middle" fill="#5d6962">人間の社員に対するAIの規模</text>
+
+<circle cx="836" cy="442" r="8" fill="#2f6b12"/>
+<text x="858" y="451" font-size="26">コード作業はエージェント任せ</text>
+<circle cx="836" cy="522" r="8" fill="#2f6b12"/>
+<text x="858" y="531" font-size="26">AIの独自規則が人間を止める</text>
+<circle cx="836" cy="602" r="8" fill="#2f6b12"/>
+<text x="858" y="611" font-size="26">監視の仕組みを改善中</text>
+</g>
+</svg>

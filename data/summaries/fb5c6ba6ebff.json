@@ -1,0 +1,26 @@
+{
+ "id": "fb5c6ba6ebff",
+ "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+ "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51021662",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:10:59Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "YouTuberのPewDiePie氏が公開した、自宅のPCで動かせるオープンソースのAIアシスタント「Odysseus」で、Endor Labsの研究者が脆弱性を2つ見つけた。1つ目は、毎朝ニュースや予定をまとめる「チェックイン」機能にある。RSSの記事タイトル、カレンダー招待、外部MCPサーバー（AIに外部のツールをつなぐ仕組み）の出力など、第三者が書ける文章を区切りなしでそのままプロンプトに連結していた。そのうえで「必要ならツールで行動せよ」と指示し、シェル、Python実行、ファイル操作、メール送信まで含む全ツールを持つエージェントに渡していた。\n\nこのため、フィードの記事タイトルに命令を紛れ込ませるだけで、利用者が寝ている間にコマンドを実行させたり、秘密情報を送信させたりできる可能性があった（プロンプトインジェクション：読ませた文章でAIを操る攻撃）。モデルが命令に従うかはその時々で変わるが、コード側に止める仕組みはなかった。2つ目は、AIが生成した文書タイトルをタブ表示でエスケープせずに埋め込んでいたXSS（他人のブラウザで不正なスクリプトを動かす攻撃）で、共有された文書では他の利用者の画面でも発動しうる。\n\n著者によると、スキャナーは当初、本人のメモ経由の「自己注入」と見ていた。外部の人が書いた文章も同じ経路に入ると気づいたことが、深刻度を引き上げる決め手になったという。修正は暫定版の1.0.4-dev.s1に入ったが、12月16日時点で安定版と1.0.3は未修正のままだ。著者は、要約処理にはツールを持たせないこと、外部の文章は信頼できないデータとして区切ることを提言している。",
+ "points": [
+  "チェックイン機能が、RSSやカレンダー招待など第三者の文章をそのままプロンプトに入れていた",
+  "そのプロンプトは、シェル・ファイル・メールを含む全ツールを持つエージェントに無人で渡されていた",
+  "記事タイトル1行で、コマンド実行や秘密情報の送信を狙える可能性があった",
+  "AIが生成した文書タイトルのエスケープ漏れによるXSSもあり、共有文書を通じて他の利用者にも及ぶ",
+  "暫定版1.0.4-dev.s1で修正済みだが、安定版と1.0.3は12月16日時点で未修正"
+ ],
+ "why_you": "AIエージェントに外部のデータを読ませる場面での、新しい攻撃経路（間接プロンプトインジェクション）の具体例です。従来のXSSと同じ「信頼できない入力」の問題が、AIの出力側でも起きることを示しています。",
+ "discussion": "技術的な論点では、SQLインジェクションを風刺したxkcdになぞらえ、自然言語では命令とデータを記号で区別できないことが根本原因だとする見方が出ている。「プロンプトが命令で、読んだものはデータのはず」と疑問を投げつつ、分けてしまうとAIが読んだ内容に応じて目的を調整できなくなると自問するコメントもある。対策としては、仮想マシンを使った決定論的なサンドボックスや、権限を持たない監視用モデルを置く案が語られ、サンドボックス製品の使用感を尋ねる声もあった。一方で、コメントの多くは脆弱性そのものではなく、有名人が作ったソフトウェアへの不信や反感に向かっている。見つかったのが2件だけだったことに驚く声や、スター数の推移グラフを載せたリポジトリを警戒するという声もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>チェックイン機能の危険な経路</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28'><rect x='50' y='130' width='330' height='80' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='215' y='180' text-anchor='middle' fill='#17211b'>RSSの記事タイトル</text><rect x='50' y='235' width='330' height='80' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='215' y='285' text-anchor='middle' fill='#17211b'>カレンダー招待</text><rect x='50' y='340' width='330' height='80' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='215' y='390' text-anchor='middle' fill='#17211b'>外部MCPの出力</text><rect x='50' y='445' width='330' height='80' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='3' stroke-dasharray='10 6'/><text x='215' y='495' text-anchor='middle' fill='#17211b'>自分のメモ・タスク</text><line x1='380' y1='170' x2='460' y2='300' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='380' y1='275' x2='460' y2='320' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='380' y1='380' x2='460' y2='340' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='380' y1='485' x2='460' y2='360' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='470' y='210' width='310' height='240' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='625' y='280' text-anchor='middle' fill='#17211b'>1つのプロンプト</text><text x='625' y='330' text-anchor='middle' fill='#5d6962'>区切りなしで連結</text><text x='625' y='390' text-anchor='middle' fill='#2f6b12'>「ツールで行動を」</text><line x1='780' y1='330' x2='850' y2='330' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='860' y='160' width='300' height='340' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1010' y='215' text-anchor='middle' fill='#17211b'>全ツールの</text><text x='1010' y='255' text-anchor='middle' fill='#17211b'>エージェント</text><text x='1010' y='320' text-anchor='middle' fill='#c4501a'>シェル・Python</text><text x='1010' y='370' text-anchor='middle' fill='#c4501a'>ファイル読み書き</text><text x='1010' y='420' text-anchor='middle' fill='#c4501a'>メール送信</text><text x='600' y='600' text-anchor='middle' fill='#c4501a'>定時に無人で実行・承認なし</text></g></svg>",
+ "diagram_caption": "第三者の文章が全ツールを持つエージェントへ直行",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

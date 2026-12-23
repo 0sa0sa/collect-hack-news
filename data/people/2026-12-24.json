@@ -1,0 +1,343 @@
+{
+  "day": "2026-12-24",
+  "since": "2026-12-23T04:39:05.545Z",
+  "until": "2026-12-23T22:05:12.663Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "AI と形式検証を結びつける発表が重なりました。Anthropic は量子トポロジーを Lean で形式化した取り組みを紹介しました。Axiom Math は 15 年来の予想を解決した論文を公開し、Ilya Sergey は Lean で検証済みの LTL モデル検査器 Lasso の論文が TACAS'27 に採択されたと報告しています。モデルでは、Z.ai の GLM-5.4 がオープンウェイトになり、Kimi K3.2 Flash が Code Arena のオープンウェイト 1 位になる見込みだという評価も共有されました。開発ツールでは、OpenAI Developers が Agents API ベータに 3 種類の既製エージェントを追加しました。エンジニア側でも、Boris Cherny が現在の Claude Code の使い方を書き、Theo は T3 Code の規約適合と企業での利用を主張するなど、エージェントの運用に話題が集まりました。",
+  "people": [
+    {
+      "handle": "AnthropicAI",
+      "name": "Anthropic",
+      "about": "Claude を作る AI 企業",
+      "posts": 1,
+      "summary": "ある数学者と組んで、量子トポロジーを Lean で形式化している取り組みを紹介しました。この分野は、これまで Lean にほとんど形式化されていなかったと説明しています。質の高い形式数学ライブラリを作った方法を、本人が解説する記事を公開しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/AnthropicAI/status/2135847190467641383",
+          "note": "量子トポロジーの Lean 形式化と、その手法を解説する anthropic.com の記事「Tools for building a golden library for all of mathematics」を紹介しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "ilyasergey",
+      "name": "Ilya Sergey",
+      "about": "プログラム検証の研究者、&Truth の共同創業者",
+      "posts": 1,
+      "summary": "高速で完全に検証済みの LTL モデル検査器 Lasso の論文が、TACAS'27 に採択されたと報告しました。Lasso は Lean で書かれ、Veil に同梱されています。liveness のベンチマークの多くで TLA+/TLC を上回り、明示的な公平性制約があるケースで特に速いと述べています。論文とコードも公開しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/ilyasergey/status/2135677243108315622",
+          "note": "Lasso の TACAS'27 採択の報告です。論文 PDF と GitHub のコード（verse-lab/lasso）へのリンクがあります。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "OpenAIDevs",
+      "name": "OpenAI Developers",
+      "about": "Codex と OpenAI Platform の開発者向け公式",
+      "posts": 1,
+      "summary": "社内のエンジニアは、プルリクエストのレビューや不安定なテストの原因調査にエージェントを作って使ってきました。その知見を Agents API ベータに取り込み、カスタマイズできる既製エージェントを 3 種類用意したと発表しました。用途は CI の診断、コードレビュー、セキュリティレビューです。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenAIDevs/status/2135824420178682339",
+          "note": "Agents API ベータに、CI 診断・コードレビュー・セキュリティレビューの既製エージェントを追加したという発表です。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "zai_org",
+      "name": "Z.ai",
+      "about": "GLM モデルを作る AI 企業",
+      "posts": 1,
+      "summary": "GLM-5.4 をオープンウェイトで公開しました。Loop Transformer アーキテクチャで作った最初のフラッグシップモデルだと説明しています。SGLang、vLLM、TokenSpeed、Transformers でのデプロイに対応しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/zai_org/status/2135764857261838341",
+          "note": "GLM-5.4 のオープンウェイト公開の発表です。Hugging Face のモデルページへのリンクがあります。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "bcherny",
+      "name": "Boris Cherny",
+      "about": "Anthropic で Claude Code を作っている",
+      "posts": 2,
+      "summary": "2024 年に Claude Code を作ってから機能もモデルの能力も大きく伸び、自分の使い方も 1 年前とは変わったと述べています。今は作業の 95% を Projects、5% を Tag で行っているそうです。以前はターミナルのタブを並べ、同じリポジトリの複数のチェックアウトを行き来していましたが、それは作業が分断されて面倒だったと振り返っています。",
+      "highlights": [
+        {
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "note": "現在の Claude Code の使い方を紹介するスレッドの冒頭です。"
+        },
+        {
+          "url": "https://x.com/bcherny/status/2135821783450460597",
+          "note": "作業の 95% を Projects、5% を Tag で行い、複数タブを使う以前のやり方から移ったと説明しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "AxiomMathAI",
+      "name": "Axiom",
+      "about": "Lean で形式化した数学とコードの AI の会社",
+      "posts": 2,
+      "summary": "15 年来の予想を解決する論文を公開しました。対象は確率論と物理学のモデル inhomogeneous multispecies TASEP です。円形のトラック上で番号付きの粒子が追い越し合うとき、長期的にどの並びが出やすいかを扱います。その長期確率が、幾何学に由来する Schubert 多項式で組み立てられているように見えるという 2011 年の観察が出発点だと説明しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135782502551670959",
+          "note": "粒子モデルに関する 15 年来の予想を解決した論文の公開告知です。"
+        },
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135782503059255715",
+          "note": "inhomogeneous multispecies TASEP と Schubert 多項式の関係という、予想の背景を説明しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "claudeai",
+      "name": "Claude",
+      "about": "Anthropic の Claude 公式",
+      "posts": 1,
+      "summary": "iPhone と Android の Claude ウィジェットに新機能を追加しました。Claude Opus 5.6 にスタイルを伝えると、それに合わせたウィジェットを作ります。iPhone ではロック画面、コントロールセンター、アクションボタンにも置けます。都市や °F/°C などの設定も変更できるようになりました。",
+      "highlights": [
+        {
+          "url": "https://x.com/claudeai/status/2135828725987987575",
+          "note": "スタイルの指定、ロック画面などへの配置、設定変更という、ウィジェットの新機能を発表しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "GoogleDeepMind",
+      "name": "Google DeepMind",
+      "about": "Google の AI 研究部門",
+      "posts": 3,
+      "summary": "2026 年に Antigravity を研究向けに強化したと振り返りました。論文の分析、化学データの解読、創薬候補の設計、ヒト DNA の研究などに使えるとしています。文献向けの新しいツールを 2 つ紹介しました。PDF や図表を出典つきのスプレッドシートにする Dataset Curator と、引用論文が実在するかと主張の裏付けを確かめる Citation Checker です。ほかに、Gemini Helium がバスケットボールの映像からシュートや統計を記録し、Gemini Neon が Antigravity で 3D の可視化ダッシュボードを作った事例も紹介しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/GoogleDeepMind/status/2135813350227591401",
+          "note": "Dataset Curator と Citation Checker の紹介です。詳細ページへのリンクがあります。"
+        },
+        {
+          "url": "https://x.com/GoogleDeepMind/status/2135754506176516497",
+          "note": "Gemini Helium が映像を分析し、Gemini Neon がダッシュボードを作った事例です。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "OpenAI",
+      "name": "OpenAI",
+      "about": "ChatGPT・GPT を作る AI 企業",
+      "posts": 2,
+      "summary": "Voyager モデルの 1 つ GPT-Ada と人が共同で作ったアニメーション作品を公開しました。風に吹かれるスカーフの場面では、布、風、動き、日よけ、ヤギの角を GPT-Ada が考慮したと説明しています。スカーフだけで 7,488 個のシミュレーション点がつながっているそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenAI/status/2135793003688288338",
+          "note": "GPT-Ada との共同制作作品と、openai.com の記事「animating worlds」へのリンクです。"
+        },
+        {
+          "url": "https://x.com/OpenAI/status/2135793038618436025",
+          "note": "スカーフの場面の物理シミュレーションの内訳と、7,488 点という規模を説明しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 9,
+      "summary": "T3 Code をはじめとするエージェント用アプリは利用規約の範囲内で、使ったことで BAN された人はいないと述べています。規約違反だという主張には反論していくとしています。T3 Code は企業利用の準備ができており、管理ポリシーはエージェント開発ツールの中で最も優れているとも主張しました。Atlassian で T3 Code が多く使われているという投稿も共有しています。Claude の利用上限が 2 倍になったことについては、使い切ろうとしても使い切れないと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2135612240413990955",
+          "note": "T3 Code などのアプリは規約の範囲内で、BAN された例はないと主張しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2135616937497620504",
+          "note": "T3 Code は企業利用に対応しており、管理ポリシーが最も優れていると述べています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2135839812766884200",
+          "note": "Atlassian で T3 Code が使われているという投稿を共有しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "swyx",
+      "name": "swyx",
+      "about": "AI エンジニアリングのニュースレターとポッドキャスト",
+      "posts": 5,
+      "summary": "2027 年の Latent Space の目標を書いています。X の喧騒と閉じたコミュニティの間に、状況を素早く追えて技術の話で人とつながれる場を作りたいそうです。前提として、ニュースレターは衰退し、ポッドキャストは伸びておらず、ニュースより傾向が重要だと述べています。その施策の 1 つとして、Hugging Face でデータセットを公開する予定です。また、skydive は新しい特別なモデルではなく GPT 6.1 Terra で動いていると知ったと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/swyx/status/2135628539936612407",
+          "note": "情報発信についての前提と施策を挙げ、Hugging Face の ai-engineer-datasets にリンクしています。"
+        },
+        {
+          "url": "https://x.com/swyx/status/2135818653023256763",
+          "note": "skydive が GPT 6.1 Terra で動いていると知ったと書いています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "Kimi_Moonshot",
+      "name": "Kimi",
+      "about": "Moonshot AI のモデル Kimi",
+      "posts": 1,
+      "summary": "Kimi K3.2 Flash (Max) を評価した投稿を引用で共有しました。その投稿によると、このモデルは Code Arena の WebDev でオープンウェイト 1 位になる見込みで、2 位とは 70 ポイント差、総合では 5 位です。タスクあたりのコストは中央値 0.30 ドルで、GPT-6.2 Astra (Max) と同等の性能だとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/Kimi_Moonshot/status/2135641289777467569",
+          "note": "Kimi K3.2 Flash (Max) の Code Arena の順位とコストを評価した投稿の引用です。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "OpenRouter",
+      "name": "OpenRouter",
+      "about": "多数の LLM を 1 つの API で使える中継サービス",
+      "posts": 5,
+      "summary": "Realtime API で Gemini Live Duplex 1 が GeoGuessr をプレイするデモを紹介しました。日本の田舎道を、木や屋根、道路標識を読んで 2.5 マイル以内まで当てたそうです。デモは Swift と Ori Code、OpenRouter MCP で作られています。WebSocket を 1 本開いたまま、毎秒のスクリーンショットとマイク音声を送る構成です。また、Inworld のリアルタイム音声モデル TTS-2、TTS-2 Flash、STT-1.5 を 12 月 31 日まで無料で提供しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenRouter/status/2135796664715911325",
+          "note": "WebSocket 1 本でスクリーンショットと音声を送る、デモの構成を説明しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2135830319697899806",
+          "note": "Inworld の音声モデルを 12 月 31 日まで無料にするという告知で、500 以上の言語や最短 50ms の応答に触れています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2135830331593011663",
+          "note": "無料エンドポイントの一覧と Realtime のドキュメントへのリンクです。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "MistralAI",
+      "name": "Mistral",
+      "about": "フランスの AI 企業",
+      "posts": 1,
+      "summary": "Mistral Vibe に Max プランを追加しました。Pro の 5 倍の利用量が使えます。",
+      "highlights": [
+        {
+          "url": "https://x.com/MistralAI/status/2135646884492714155",
+          "note": "Max プランの開始の告知で、料金ページへのリンクがあります。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "mitchellh",
+      "name": "Mitchell Hashimoto",
+      "about": "ターミナル Ghostty の作者、HashiCorp の共同創業者",
+      "posts": 1,
+      "summary": "Rex は設定、スクリプト、カスタムブロック、イベント処理などに Lua を組み込み言語として使っています。Lua のオーバーヘッドが下がるほど反応のよい機能が作れるので、1.0 以降は Lua の性能とリソース使用量の改善に力を入れてきたと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mitchellh/status/2135824068561801706",
+          "note": "Rex に組み込んだ Lua の性能を、1.0 以降に改善してきたことを説明しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "simonw",
+      "name": "Simon Willison",
+      "about": "Datasette の作者、Django の共同作者",
+      "posts": 2,
+      "summary": "Datasette のアドベントカレンダーに、OpenTelemetry のトレースで遅い SQL を直す記事が載ったと紹介しました。OpenTelemetry やトレーシングを知らない人には、Datasette を使わなくても良い入門になるとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/simonw/status/2135668212410843389",
+          "note": "datasette.io の記事「Using OpenTelemetry Traces in Datasette to fix slow SQL」を紹介しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "pidotdev",
+      "name": "pi",
+      "about": "コーディングエージェント pi",
+      "posts": 3,
+      "summary": "コーディングエージェント pi の Pi Roam の使用例を紹介しました。デザインをエージェントと共同で進める例と、同僚とプレイ中に作り替えられる一人称シューティングゲームの例です。",
+      "highlights": [
+        {
+          "url": "https://x.com/pidotdev/status/2135729016401486325",
+          "note": "Pi Roam で、プレイ中にみんなで作り替えられるゲームを作った例を紹介しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "kentcdodds",
+      "name": "Kent C. Dodds",
+      "about": "React とテストの教育者",
+      "posts": 2,
+      "summary": "Kody のおかげで、今作っているものの多くが実現できていると述べています。例として、子ども向けのゲームを挙げています。リアルタイムのマルチユーザー、エージェントに届くフィードバック、データ保存、テレビ向けの観戦モードを備えたものです。",
+      "highlights": [
+        {
+          "url": "https://x.com/kentcdodds/status/2135795406135341467",
+          "note": "Kody を使って作っている、多機能なゲームの例を挙げています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "AntithesisHQ",
+      "name": "Antithesis",
+      "about": "決定的シミュレーションでテストする会社",
+      "posts": 2,
+      "summary": "社員がテトリスの全体を見ようとしたブログ記事について、その制作の経緯を語る動画を紹介しました。元の記事にもリンクしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/AntithesisHQ/status/2135791804188389879",
+          "note": "antithesis.com の記事「My quest to see all of Tetris」へのリンクです。"
+        }
+      ],
+      "group": "verification"
+    }
+  ],
+  "quiet": [
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "MarcJBrooker",
+    "muratdemirbas",
+    "miike",
+    "Leonard41111588",
+    "leanprover",
+    "TaliaRinger",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "poteto",
+    "karpathy",
+    "addyosmani",
+    "thorstenball",
+    "rauchg",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "antirez"
+  ]
+}

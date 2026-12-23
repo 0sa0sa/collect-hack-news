@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">ランダムに地球へズームするWebアプリ</text>
+<text x="64" y="172" font-size="30" font-weight="700" fill="#2f6b12">着地点の多くは砂漠や森林。人のいない土地の広さに気づく</text>
+<line x1="64" y1="205" x2="1216" y2="205" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="240" width="320" height="155" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="224" y="285" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">STEP 1</text>
+<text x="224" y="335" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">地球儀を回す</text>
+<text x="224" y="375" font-size="26" fill="#5d6962" text-anchor="middle">回転アニメーション</text>
+
+<line x1="394" y1="317" x2="468" y2="317" stroke="#2f6b12" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="480" y="240" width="320" height="155" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="285" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">STEP 2</text>
+<text x="640" y="335" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ランダムな地点</text>
+<text x="640" y="375" font-size="26" fill="#5d6962" text-anchor="middle">地表のどこか1点</text>
+
+<line x1="810" y1="317" x2="884" y2="317" stroke="#2f6b12" stroke-width="4" marker-end="url(#arrow)"/>
+
+<rect x="896" y="240" width="320" height="155" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1056" y="285" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">STEP 3</text>
+<text x="1056" y="335" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">衛星画像にズーム</text>
+<text x="1056" y="375" font-size="26" fill="#5d6962" text-anchor="middle">細かく地上が見える</text>
+
+<circle cx="80" cy="470" r="10" fill="#c4501a"/>
+<text x="108" y="480" font-size="28" fill="#17211b">本文未取得。タイトルとコメントから推測</text>
+<circle cx="80" cy="535" r="10" fill="#2f6b12"/>
+<text x="108" y="545" font-size="28" fill="#17211b">原野にも道路や農地など人の痕跡が多い</text>
+<circle cx="80" cy="600" r="10" fill="#2f6b12"/>
+<text x="108" y="610" font-size="28" fill="#17211b">ランダムさの偏りや作りに技術的な質問</text>
+</g>
+</svg>

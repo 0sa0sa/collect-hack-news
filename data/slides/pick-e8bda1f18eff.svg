@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="108" font-size="52" font-weight="bold">Cloudflare、AI学習の約束を削除</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="bold">記述は消えたが、顧客データを使うかは不明</text>
+
+<rect x="64" y="210" width="440" height="250" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="284" y="256" font-size="28" fill="#c4501a" font-weight="bold" text-anchor="middle">以前のページ</text>
+<text x="284" y="316" font-size="30" text-anchor="middle">「顧客データで</text>
+<text x="284" y="358" font-size="30" text-anchor="middle">LLMを訓練しない」</text>
+<text x="284" y="420" font-size="26" fill="#5d6962" text-anchor="middle">LLM＝大規模言語モデル</text>
+
+<line x1="520" y1="335" x2="598" y2="335" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="616" y="210" width="600" height="250" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="916" y="256" font-size="28" fill="#2f6b12" font-weight="bold" text-anchor="middle">いまのページ</text>
+<text x="916" y="320" font-size="34" font-weight="bold" text-anchor="middle">その記述が消えた</text>
+<text x="916" y="384" font-size="26" text-anchor="middle">理由は公式に不明</text>
+<text x="916" y="424" font-size="26" fill="#5d6962" text-anchor="middle">（コメントの推測のみ）</text>
+
+<rect x="64" y="495" width="368" height="175" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="248" y="540" font-size="26" fill="#5d6962" text-anchor="middle">推測</text>
+<text x="248" y="590" font-size="26" text-anchor="middle">独自モデル公開で</text>
+<text x="248" y="632" font-size="26" text-anchor="middle">文言を直しただけ？</text>
+
+<rect x="456" y="495" width="368" height="175" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="540" font-size="26" fill="#5d6962" text-anchor="middle">疑問</text>
+<text x="640" y="590" font-size="26" text-anchor="middle">AI中継サービスの</text>
+<text x="640" y="632" font-size="26" text-anchor="middle">通信を学習に使う？</text>
+
+<rect x="848" y="495" width="368" height="175" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="1032" y="540" font-size="26" fill="#2f6b12" text-anchor="middle">要望</text>
+<text x="1032" y="590" font-size="26" text-anchor="middle">データの扱いを</text>
+<text x="1032" y="632" font-size="26" text-anchor="middle">明確に説明してほしい</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="106" font-size="52" font-weight="700">Raft を手元で決定的にテストする</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">同じコードを模擬環境で動かし、並行バグを再現して潰す</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="236" width="300" height="248" rx="14" fill="#ffffff" stroke="#17211b" stroke-width="3"/>
+<text x="198" y="348" font-size="30" font-weight="700" text-anchor="middle">Raft のコード</text>
+<text x="198" y="392" font-size="26" text-anchor="middle" fill="#5d6962">入出力は型で抽象化</text>
+
+<line x1="348" y1="285" x2="426" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="348" y1="430" x2="426" y2="430" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="430" y="240" width="360" height="90" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="610" y="295" font-size="28" text-anchor="middle">本番：普通の IO</text>
+
+<rect x="430" y="374" width="360" height="110" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="610" y="418" font-size="28" font-weight="700" text-anchor="middle">テスト：io-sim</text>
+<text x="610" y="458" font-size="26" text-anchor="middle" fill="#5d6962">実行を副作用なしで模擬</text>
+
+<line x1="790" y1="430" x2="866" y2="430" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="870" y="374" width="362" height="110" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1051" y="418" font-size="26" font-weight="700" text-anchor="middle">シード値で順序と障害</text>
+<text x="1051" y="458" font-size="26" text-anchor="middle">同じ失敗を何度でも再現</text>
+
+<line x1="1051" y1="374" x2="1051" y2="334" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="870" y="230" width="362" height="100" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1051" y="272" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">性質を自動で検査</text>
+<text x="1051" y="310" font-size="26" text-anchor="middle" fill="#5d6962">時相論理・線形化可能性</text>
+
+<rect x="48" y="522" width="376" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="522" width="376" height="8" fill="#2f6b12"/>
+<text x="236" y="588" font-size="26" text-anchor="middle">IO を型で抽象化し</text>
+<text x="236" y="630" font-size="26" text-anchor="middle">本番とテストで共用</text>
+
+<rect x="452" y="522" width="376" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="452" y="522" width="376" height="8" fill="#2f6b12"/>
+<text x="640" y="588" font-size="26" text-anchor="middle">時相論理で性質を書き</text>
+<text x="640" y="630" font-size="26" text-anchor="middle">記録を1回走査で検査</text>
+
+<rect x="856" y="522" width="376" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="856" y="522" width="376" height="8" fill="#c4501a"/>
+<text x="1044" y="588" font-size="26" text-anchor="middle">実機の障害注入で</text>
+<text x="1044" y="630" font-size="26" text-anchor="middle" fill="#c4501a">二重投票などを発見</text>
+</g>
+</svg>

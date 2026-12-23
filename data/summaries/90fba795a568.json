@@ -1,0 +1,26 @@
+{
+ "id": "90fba795a568",
+ "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+ "title": "Next.js now supports Go route handlers",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50991945",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T22:10:30Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "Next.js（React を使ったウェブアプリ開発の枠組み）の公式ドキュメントに、`route.go` の項目が追加された。App Router（フォルダ構成で URL を決める仕組み）の中に、Go 言語で Route Handler（API の窓口）を書ける。まだ実験的な機能で、設定で `experimental.goRoutes` を有効にし、Go 1.24 以降を入れておく必要がある。`route.go` に GET や POST という名前の関数を置くと、その HTTP メソッドの処理になる。書き方は Go 標準の net/http と同じ。HEAD と OPTIONS は、関数を書かなくても自動で応答する。URL の可変部分は `r.PathValue` か、自動生成される `ParamValues` で読み取れる。\n\n開発時（next dev）はルートを 1 つずつコンパイルするので、編集したルートだけが作り直される。本番ビルドでは、すべての Go ルートを 1 つの実行ファイルにまとめ、next start が 1 つのプロセスで動かす。このため、どれか 1 つにコンパイルエラーがあるとビルド全体が失敗する。プロセスが落ちれば全ルートが止まり、グローバルな状態も全ルートで共有される。実行時に Go のコンパイラは要らない。\n\n制約も多い。WebSocket、ISR（静的ページを定期的に作り直す仕組み）、Server Actions は使えない。CGO（C 言語との連携）は無効で、ビルドしたマシンと同じ OS・CPU 向けにしか作れない。依存パッケージも事前にダウンロードしておく必要がある。アダプター（各ホスティング環境向けの変換層）を使う場合、プラットフォームが x-matched-path ヘッダーを正しく設定しないと、利用者が任意の Go ハンドラーを呼べてしまうという注意書きもある。",
+ "points": [
+  "実験機能 goRoutes を有効にすると、app の中に route.go を置いて Go で API を書ける",
+  "ハンドラーは net/http の ResponseWriter と Request を受け取る関数として書く",
+  "開発時はルートごとにコンパイルし、編集したルートだけを作り直す",
+  "本番では全 Go ルートが 1 つの実行ファイル・1 つのプロセスにまとまる",
+  "WebSocket、ISR、Server Actions、クロスコンパイルなどは使えない"
+ ],
+ "why_you": "フロントエンドで広く使われている Next.js で、UI と同じプロジェクトの中に Go の API を書けるようになった。フロントエンドとバックエンドの役割をどこで分けるかに関わる変更だ。",
+ "discussion": "懐疑的な声が多い。Go が必要なら別のサービスとして横に立てればよく、Next.js を通す利点が見えないという意見がある。Vercel Functions はすでに Go を含む複数の言語に対応しているのに、何のための機能か分からないという声もある。App Router 導入後の Next.js は方向性が定まっていないという批判も目立つ。一方で、巨大な TypeScript のコードを抱える Go 開発者からは歓迎の声が出ている。言語をまたぐ統合として面白い、前例はあるのかと尋ねる人もいる。ほかに、ネイティブな統合なのか HTTP の中継にすぎないのかという質問や、性能が目的なら Rust 対応への一歩であってほしいという期待も見られる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">route.go の開発時と本番の違い</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"60\" y=\"170\" width=\"260\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"190\" y=\"220\" text-anchor=\"middle\">route.go (A)</text><rect x=\"60\" y=\"290\" width=\"260\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"190\" y=\"340\" text-anchor=\"middle\">route.go (B)</text><rect x=\"60\" y=\"410\" width=\"260\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"190\" y=\"460\" text-anchor=\"middle\">route.go (C)</text><line x1=\"320\" y1=\"210\" x2=\"400\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"320\" y1=\"330\" x2=\"400\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"320\" y1=\"450\" x2=\"400\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"400\" y1=\"330\" x2=\"466\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"400\" y1=\"330\" x2=\"466\" y2=\"460\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"470\" y=\"150\" width=\"690\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"815\" y=\"210\" text-anchor=\"middle\" fill=\"#2f6b12\">next dev（開発時）</text><text x=\"815\" y=\"260\" text-anchor=\"middle\">ルートごとに個別コンパイル</text><rect x=\"470\" y=\"380\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"630\" y=\"445\" text-anchor=\"middle\" fill=\"#2f6b12\">next build</text><text x=\"630\" y=\"495\" text-anchor=\"middle\">1つの実行ファイル</text><line x1=\"790\" y1=\"465\" x2=\"836\" y2=\"465\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"840\" y=\"380\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1000\" y=\"445\" text-anchor=\"middle\" fill=\"#2f6b12\">next start</text><text x=\"1000\" y=\"495\" text-anchor=\"middle\">1プロセスで全ルート</text><text x=\"815\" y=\"615\" text-anchor=\"middle\" fill=\"#c4501a\">1つの失敗が全ルートに影響</text></g></svg>",
+ "diagram_caption": "開発時はルート単位、本番は1プロセスに集約",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

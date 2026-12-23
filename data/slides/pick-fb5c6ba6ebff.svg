@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">AIアシスタントに脆弱性2件</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="bold">外部の文章が全ツールを持つAIに無人で渡っていた</text>
+<rect x="48" y="220" width="340" height="150" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="218" y="285" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">第三者の文章</text>
+<text x="218" y="332" font-size="26" fill="#5d6962" text-anchor="middle">RSS・招待・MCP</text>
+<line x1="394" y1="295" x2="434" y2="295" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="440" y="220" width="340" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="610" y="285" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">毎朝のチェックイン</text>
+<text x="610" y="332" font-size="26" fill="#5d6962" text-anchor="middle">区切りなしで連結</text>
+<line x1="786" y1="295" x2="826" y2="295" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="832" y="220" width="340" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1002" y="285" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">全ツールのAI</text>
+<text x="1002" y="332" font-size="26" fill="#5d6962" text-anchor="middle">シェル・メール等</text>
+<line x1="1002" y1="372" x2="1002" y2="396" stroke="#c4501a" stroke-width="4" marker-end="url(#ahr)"/>
+<rect x="812" y="400" width="420" height="64" rx="32" fill="#c4501a"/>
+<text x="1022" y="442" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">寝ている間に実行・送信の恐れ</text>
+<text x="48" y="442" font-size="26" fill="#5d6962">読ませた文章でAIを操る＝プロンプトインジェクション</text>
+<line x1="48" y1="490" x2="1232" y2="490" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="512" width="300" height="160" rx="14" fill="#e3eeda"/>
+<text x="198" y="604" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">2件</text>
+<text x="198" y="650" font-size="26" fill="#5d6962" text-anchor="middle">見つかった脆弱性</text>
+<rect x="392" y="530" width="14" height="14" fill="#2f6b12"/>
+<text x="422" y="547" font-size="28" fill="#17211b">記事タイトル1行で命令を仕込める</text>
+<rect x="392" y="580" width="14" height="14" fill="#2f6b12"/>
+<text x="422" y="597" font-size="28" fill="#17211b">共有文書でXSS、他人の画面でも発動</text>
+<rect x="392" y="630" width="14" height="14" fill="#c4501a"/>
+<text x="422" y="647" font-size="28" fill="#17211b">安定版と1.0.3は12/16時点で未修正</text>
+</g>
+</svg>
