@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="bold" fill="#17211b">CockroachDB、新版のソースを非公開に</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="bold">ライセンスは同じでも、新版のコードは読めなくなる</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="230" width="240" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="184" y="285" font-size="26" fill="#5d6962" text-anchor="middle">当初</text>
+<text x="184" y="328" font-size="26" fill="#17211b" text-anchor="middle" font-weight="bold">オープンソース</text>
+<rect x="368" y="230" width="240" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="488" y="285" font-size="26" fill="#5d6962" text-anchor="middle">2019年</text>
+<text x="488" y="328" font-size="26" fill="#17211b" text-anchor="middle" font-weight="bold">BSL</text>
+<rect x="672" y="230" width="240" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="792" y="285" font-size="26" fill="#5d6962" text-anchor="middle">2024年</text>
+<text x="792" y="328" font-size="26" fill="#17211b" text-anchor="middle" font-weight="bold">独自ライセンス</text>
+<rect x="976" y="230" width="240" height="130" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1096" y="285" font-size="26" fill="#c4501a" text-anchor="middle">今後</text>
+<text x="1096" y="328" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="bold">新版を非公開</text>
+<g stroke="#5d6962" stroke-width="3" fill="none">
+<line x1="314" y1="295" x2="352" y2="295"/><polyline points="344,287 356,295 344,303"/>
+<line x1="618" y1="295" x2="656" y2="295"/><polyline points="648,287 660,295 648,303"/>
+<line x1="922" y1="295" x2="960" y2="295"/><polyline points="952,287 964,295 952,303"/>
+</g>
+<polyline points="64,374 64,386 912,386 912,374" fill="none" stroke="#2f6b12" stroke-width="2"/>
+<text x="488" y="428" font-size="26" fill="#2f6b12" text-anchor="middle">ソースは誰でも読めた</text>
+<text x="1096" y="428" font-size="26" fill="#5d6962" text-anchor="middle">条件は変わらず</text>
+<rect x="64" y="462" width="1152" height="200" rx="14" fill="#e3eeda"/>
+<text x="100" y="522" font-size="28" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">理由：</tspan>AIで脆弱性が修正前に見つかる</text>
+<text x="100" y="582" font-size="28" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">理由：</tspan>AIの機能再現で著作権が揺らぐ</text>
+<text x="100" y="642" font-size="28" fill="#17211b"><tspan fill="#c4501a" font-weight="bold">異論：</tspan>AIはバイナリも読める、隠しても無駄</text>
+</g>
+</svg>

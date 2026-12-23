@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="106" font-size="52" font-weight="bold">AI規約の「疑い」でクラウド全停止</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="bold">バックアップも予備も、別の事業者で普段から動かしておく</text>
+<rect x="48" y="212" width="460" height="270" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="278" y="258" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">GCPプロジェクト：全停止</text>
+<rect x="72" y="284" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="170" y="317" font-size="26" fill="#c4501a" text-anchor="middle">AIモデル</text>
+<rect x="292" y="284" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="390" y="317" font-size="26" fill="#c4501a" text-anchor="middle">サーバー</text>
+<rect x="72" y="344" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="170" y="377" font-size="26" fill="#c4501a" text-anchor="middle">データベース</text>
+<rect x="292" y="344" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="390" y="377" font-size="26" fill="#c4501a" text-anchor="middle">ログイン</text>
+<rect x="72" y="404" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="170" y="437" font-size="26" fill="#c4501a" text-anchor="middle">秘密情報</text>
+<rect x="292" y="404" width="196" height="48" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="390" y="437" font-size="26" fill="#c4501a" text-anchor="middle">バックアップ</text>
+<text x="640" y="268" font-size="26" fill="#5d6962" text-anchor="middle">起床から</text>
+<text x="640" y="336" font-size="72" font-weight="bold" fill="#2f6b12" text-anchor="middle">72分</text>
+<line x1="540" y1="370" x2="738" y2="370" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<text x="640" y="418" font-size="26" fill="#5d6962" text-anchor="middle">で通話を復旧</text>
+<rect x="772" y="212" width="460" height="270" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1002" y="258" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">普段使いのAzureへ</text>
+<text x="796" y="312" font-size="26">サーバー → Azureへ移設</text>
+<text x="796" y="356" font-size="26">DB → 開発用の模擬環境</text>
+<text x="796" y="400" font-size="26">許可リスト → Excelから</text>
+<text x="796" y="444" font-size="26">ログイン → メールで6桁</text>
+<rect x="48" y="520" width="380" height="136" rx="14" fill="#e3eeda"/>
+<text x="76" y="576" font-size="26">同じ場所のバックアップは</text>
+<text x="76" y="620" font-size="26" font-weight="bold">事業者の停止に無力</text>
+<rect x="450" y="520" width="380" height="136" rx="14" fill="#e3eeda"/>
+<text x="478" y="576" font-size="26">予備の事業者は</text>
+<text x="478" y="620" font-size="26" font-weight="bold">普段から使ってこそ役立つ</text>
+<rect x="852" y="520" width="380" height="136" rx="14" fill="#e3eeda"/>
+<text x="880" y="576" font-size="26">ログインの仕組みは</text>
+<text x="880" y="620" font-size="26" font-weight="bold">他の情報から作り直せない</text>
+</g>
+</svg>

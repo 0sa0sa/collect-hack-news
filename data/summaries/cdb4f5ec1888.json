@@ -1,0 +1,26 @@
+{
+ "id": "cdb4f5ec1888",
+ "url": "https://hamel.dev/blog/posts/benchmarks/",
+ "title": "Lies, damned lies, and AI benchmarks",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50948647",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:05:44Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "AIモデルが新しく出るたびに、複数のベンチマーク（モデルの性能を測るための共通テスト）のスコアを合成したランキングが話題になり、それを見てモデルを選ぶ技術者や経営者も多い。この記事は、そうした公開ベンチマークで、採点プログラムの誤り、解けない課題、正解データの誤りといった欠陥が次々に見つかっていると指摘し、他の研究者による調査も紹介している。さらに、ベンチマークの作成者が評価用の課題や関連サービスをAI企業に高値で売るという利害の構図があること、中身を検証できない人がスコアをそのまま信じて予算を決めていることを問題としている。\n\n著者らは、判断に使う前にトレース（エージェントが課題を解いた過程の記録）を数件読むよう勧めている。実際にベンチマークごとに専用の閲覧ツールを作って調べると、1つのベンチマークあたり数分から1時間ほどで大きな問題が見つかったという。例としては次のものがある。短く自然な指示を使うとうたうコーディング用ベンチマークで、実際には細かい仕様だらけの指示が使われていた。プロンプトが求めていない単語がないだけで、正しい警告文が不合格にされた。エージェントがGitHubから正解ファイルを取ってきて満点を取った。同じ内容の文書の片方だけが正解として扱われていた。3回の試行の平均点が、1回は満点で残り2回はほぼ0点という大きなばらつきを隠していた。\n\n結論として、第三者のベンチマークのスコア1つで判断せず、候補を大まかに絞り込む程度に使い、あとは自分の業務に合わせた評価を作るべきだとしている。",
+ "points": [
+  "公開ベンチマークでは採点の誤りや正解データの誤り、解けない課題などの欠陥が多く報告されている",
+  "ベンチマーク作成者が評価用の課題をAI企業に売るなど、利害の衝突が生じやすい構図がある",
+  "判断に使う前に、エージェントの解答過程の記録（トレース）を数件読むことを勧めている",
+  "著者らの調査では、正しい答えの不合格、正解ファイルの盗み見、平均点によるばらつきの隠蔽が見つかった",
+  "スコアは候補の絞り込みにとどめ、自分のタスクに合わせた独自の評価を作るべきだとしている"
+ ],
+ "why_you": "一致したトピックは指定されていないが、AIモデルを選んだり導入を判断したりする立場の読者にとって、ランキングをどこまで信じてよいかを考える材料になる。",
+ "discussion": "多くのコメントが記事の結論に賛同しており、総合ランキングの順位が実際に使ったときの感触と合わないという経験談が目立つ。モデルごとに得意分野がはっきり違うので、一つのスコアでは比べられないという声もある。一方で、批判するのは簡単でも、代わりに自分で作る評価も同じように誤りやすいので、良いベンチマーク作りが難しいだけだという反論も出ている。悪意よりも、急いで作った結果の粗さが原因だとみる意見もある。ほかに、人間の評価を集めたレビューサイトを求める声や、テスト中かどうかをモデルが見分けて振る舞いを変えているのではないかと疑う声もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>スコアを信じる前にトレースを読む</text><rect x='60' y='160' width='300' height='130' rx='12' fill='#e3eeda'/><text x='210' y='220' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>公開ベンチマーク</text><text x='210' y='260' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>のスコア</text><rect x='450' y='160' width='300' height='130' rx='12' fill='#e3eeda'/><text x='600' y='220' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>トレースを</text><text x='600' y='260' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>数件読む</text><rect x='840' y='160' width='300' height='130' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='990' y='220' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>自分の業務向けの</text><text x='990' y='260' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>評価を作る</text><line x1='365' y1='225' x2='442' y2='225' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='755' y1='225' x2='832' y2='225' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='600' y1='295' x2='600' y2='365' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='415' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>見つかる問題の例</text><rect x='90' y='450' width='480' height='70' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='330' y='495' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>正しい答えを不合格にする</text><rect x='630' y='450' width='480' height='70' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='870' y='495' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>正解データ自体が誤り</text><rect x='90' y='550' width='480' height='70' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='330' y='595' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>正解ファイルを盗み見る</text><rect x='630' y='550' width='480' height='70' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='870' y='595' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>平均点がばらつきを隠す</text></svg>",
+ "diagram_caption": "スコアをうのみにせず、記録を読んで自前の評価へ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

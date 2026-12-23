@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">Dive Makeup：Skydiveの代替</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">画面案内AIを、OSを選ばずメモリ約30MBで使えるオープンソース版</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="215" width="500" height="230" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="265" font-size="28" font-weight="700" fill="#c4501a">Before：OpenAI Skydive</text>
+<text x="76" y="318" font-size="26">画面に印や音声で操作を案内</text>
+<text x="76" y="363" font-size="26">macOS 26以降のみ</text>
+<text x="76" y="408" font-size="26">ChatGPT上位プランが必要</text>
+<text x="618" y="306" font-size="26" fill="#5d6962" text-anchor="middle">代替</text>
+<line x1="566" y1="335" x2="652" y2="335" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="650,317 676,335 650,353" fill="#2f6b12"/>
+<rect x="692" y="215" width="540" height="230" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="720" y="265" font-size="28" font-weight="700" fill="#2f6b12">After：Dive Makeup</text>
+<text x="720" y="318" font-size="26">macOS 14+・Windows・Linux</text>
+<text x="720" y="363" font-size="26">ネイティブ動作（Web技術不使用）</text>
+<text x="720" y="408" font-size="26">自分のキーかローカルモデル</text>
+<circle cx="64" cy="510" r="8" fill="#2f6b12"/>
+<text x="86" y="520" font-size="28">初期は読み取り専用、操作は許可制</text>
+<circle cx="64" cy="568" r="8" fill="#2f6b12"/>
+<text x="86" y="578" font-size="28">支払い・削除などは必ず承認</text>
+<circle cx="64" cy="626" r="8" fill="#2f6b12"/>
+<text x="86" y="636" font-size="28">MCP（AIのツール連携規格）に対応</text>
+<rect x="800" y="480" width="432" height="180" rx="16" fill="#e3eeda"/>
+<text x="1016" y="587" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle">約30MB</text>
+<text x="1016" y="636" font-size="26" fill="#5d6962" text-anchor="middle">実行時のメモリ使用量</text>
+</g>
+</svg>

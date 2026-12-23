@@ -1,0 +1,26 @@
+{
+ "id": "568875f64ac9",
+ "url": "https://github.com/the-shop/mitnc",
+ "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50966598",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:08:28Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "MITNC-1.0 は、よく使われる MIT ライセンス（ソフトウェアのコピー・改変・再配布・販売をほぼ自由に認める緩いライセンス）をもとにした独自のライセンスです。誰にでも MIT と同じ権利を与えますが、Anthropic, PBC だけは対象から外します。除外の範囲は広く、関連会社、同社のために働く人や委託先、同社が運用するクローラー（Web を自動で巡回して集めるプログラム）、学習・評価・蒸留（大きなモデルの出力で別のモデルを訓練する手法）のパイプライン、製品、社内の研究用モデルまで含みます。テキスト・データマイニングの権利も、EU の DSM 指令第4条3項に基づいて留保しています。\n\n作者は、Anthropic が 2026年12月18日に発表した方針への反発をきっかけに挙げています。作者の説明では、同社は次の Opus モデルから、一般の利用者による LLM の事前学習研究（学習データ、トークナイザー、アーキテクチャなど）を制限し、公開モデルの AI 研究開発能力にも上限を設ける一方、自社の研究用モデルには制限をかけません。作者は「一般の研究は縛るのに自社は縛らない企業に、コードや研究を無償で差し出す必要はない」と主張しています。\n\nリポジトリには導入手順、SPDX 識別子（ライセンスを機械的に示す記号）として使う LicenseRef-MITNC-1.0、npm・Cargo・pyproject の書き方、robots.txt の例が載っています。特定の組織を差別しているため OSI の定義するオープンソースには当たらず、「ソースが公開されているライセンス」にとどまることも本文で認めています。法的助言ではないとも明記しています。",
+ "points": [
+  "MIT と同じ権利を全員に与え、Anthropic とその関連先だけを除外する独自ライセンス",
+  "除外は学習・評価・蒸留パイプライン、クローラー、製品、社内研究モデルにまで及ぶ",
+  "Anthropic が一般の事前学習研究を制限したとする発表への抗議として作られた",
+  "特定組織を差別するため OSI 準拠のオープンソースではないと本文で認めている",
+  "SPDX 識別子や各言語のパッケージ設定、robots.txt の記述例も載っている"
+ ],
+ "why_you": "LLM を開発する企業と、学習データを提供する側のオープンソース開発者との関係を扱った話題です。AI エージェントや LLM でものを作る人にとって、ライセンスと AI 研究の制限がどう絡むかを考える材料になります。",
+ "discussion": "いちばん多いのは「意味がない」という意見です。AI 企業は著作物や海賊版まで学習に使ってきたので、ライセンスを守るとは思えない、裁判でもフェアユースとされるだろう、という指摘が目立ちます。一方で、法的な効力よりも意思表示として価値があると評価する声もあります。なぜ Anthropic だけなのか、OpenAI や Google なども対象にすべきだという疑問も多く出ました。設計についての意見も分かれています。「特定の行為を禁じるほうがよい」「大企業だけを有料にする」「GPL のように重みの公開を強制するコピーレフトのほうがよい」といった代案が出ており、OSI の定義に反するのでオープンソースとは呼べないという批判もあります。特定の芸術家だけ購入を禁じた塗料の前例になぞらえる人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">MITNC-1.0 で使える人・使えない人</text><rect x=\"470\" y=\"130\" width=\"260\" height=\"110\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"180\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">公開された作品</text><text x=\"600\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コード・研究・文章</text><line x1=\"520\" y1=\"240\" x2=\"320\" y2=\"340\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"320,340 336,320 346,338\" fill=\"#2f6b12\"/><line x1=\"680\" y1=\"240\" x2=\"880\" y2=\"340\" stroke=\"#c4501a\" stroke-width=\"5\" stroke-dasharray=\"14 10\"/><text x=\"800\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" fill=\"#c4501a\">×</text><rect x=\"80\" y=\"350\" width=\"480\" height=\"260\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"405\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">それ以外の全員</text><text x=\"320\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">個人・研究者・企業</text><text x=\"320\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">MIT と同じ自由</text><text x=\"320\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">改変・再配布・販売</text><rect x=\"640\" y=\"350\" width=\"480\" height=\"260\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"405\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">Anthropic 関連</text><text x=\"880\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">関連会社・委託先</text><text x=\"880\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">クローラー・学習</text><text x=\"880\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">権利は一切なし</text></svg>",
+ "diagram_caption": "Anthropic 関連だけを除外し、ほかの全員に MIT と同じ権利を与える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

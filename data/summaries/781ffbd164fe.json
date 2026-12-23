@@ -1,0 +1,26 @@
+{
+ "id": "781ffbd164fe",
+ "url": "https://github.com/FedNazar/KittenRed",
+ "title": "Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50944081",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:57:08Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "Kitten Red は、C99 で書かれたデータ圧縮ライブラリです。方式は LZSS（過去に出たバイト列を「何バイト前の何文字分」という参照に置き換えて縮める方式）で、データをバイト単位で区切って扱い、SIMD（1 命令で複数のデータをまとめて処理する CPU の機能）で処理しやすい形式にしています。作者は、圧縮率は zlib の最高レベル（-9）並みで、展開は高速な圧縮方式として知られる LZ4 並みに速いとしています。代表的な試験用データ集の Silesia では、レベル 9 の出力が zlib -9 より約 1.5% 小さくなりました。展開速度は約 5.1GB/s で、zlib の約 10 倍、LZ4 よりわずかに速い結果です。\n\nその代わり、圧縮はとても遅いです。Silesia ではレベル 1 で約 3MB/s、レベル 9 で 0.29MB/s しか出ません。このため作者は、一度圧縮したものを何度も展開する用途向けだとしています。圧縮レベルは 22 段階あり、推奨は 9〜15 です。結果はデータの種類で変わり、mozilla や x-ray などのファイルでは zlib -9 のほうが小さくなります。x-ray では、展開速度も LZ4 に大きく負けています。\n\n展開処理は今のところ x86 の CPU 専用です。AVX2・AVX・SSSE3・SSE2 それぞれ向けに手で最適化したコードがあり、実行時に一番速いものが自動で選ばれます。また、リトルエンディアン（数値を下位のバイトから並べる方式）の環境でしか動きません。ライセンスは BSD 2-Clause です。圧縮処理の書き直しや不具合修正には AI の支援を受けたと明記されています。",
+ "points": [
+  "Silesia のレベル 9 では、出力が zlib -9 より約 1.5% 小さく、展開は約 10 倍速い",
+  "展開速度は LZ4 と同等かやや上だが、データの種類によっては大きく負ける",
+  "圧縮は 1MB/s を下回ることが多く、一度圧縮して何度も展開する用途向け",
+  "展開処理は x86 専用で、SIMD 命令ごとに最適化したコードを実行時に選ぶ",
+  "22 段階の圧縮レベルがあり、推奨は 9〜15。BSD 2-Clause ライセンス"
+ ],
+ "why_you": "C ライブラリとコマンドラインツールが付いていて、手元で試してベンチマークできる開発者向けの道具です。配布物やアセットをどう圧縮して配るかを決めるときの選択肢になります。",
+ "discussion": "まず、最近は新しい圧縮ライブラリが次々に出ているという疲れの声がありました。新しいものを増やすより、長く保守される zstd のような既存プロジェクトに技術を取り込んでほしいという意見です。これに対しては「zstd も最初は新参だった」という反論がありました。圧縮して戻したデータが壊れていないことを、ファジング（ランダムな入力を大量に与える試験）などでどう確かめているのかという質問も出ています。圧縮が遅くても一度で済むなら Web 配信に向いている、という前向きな見方もありました。別のベンチマークの結果を貼ったコメントでは、同程度の展開速度でより高い圧縮率を出す別のライブラリがあると示されています。ほかに、圧縮速度が遅すぎて、まだ最適化の余地が大きいのではという指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">一度圧縮して、何度も展開する</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"240\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"210\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">圧縮（1回）</text><text x=\"210\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">とても遅い</text><line x1=\"370\" y1=\"325\" x2=\"470\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"480\" y=\"240\" width=\"260\" height=\"170\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"610\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">圧縮データ</text><text x=\"610\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">zlib -9 並みに小さい</text><line x1=\"750\" y1=\"300\" x2=\"850\" y2=\"180\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"325\" x2=\"850\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"350\" x2=\"850\" y2=\"470\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"860\" y=\"130\" width=\"280\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1000\" y=\"187\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">展開</text><rect x=\"860\" y=\"280\" width=\"280\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1000\" y=\"337\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">展開</text><rect x=\"860\" y=\"430\" width=\"280\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1000\" y=\"487\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">展開</text><text x=\"1000\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">LZ4 並みに速い</text></svg>",
+ "diagram_caption": "圧縮は遅いが、小さく、何度でも速く展開できる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

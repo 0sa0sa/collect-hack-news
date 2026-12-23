@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">M5 Max＋LinuxでCyberpunk計測</text>
+<text x="64" y="170" font-size="30" font-weight="700" fill="#2f6b12">調整を重ね、4Kの平均FPSは約15から25〜29前後へ</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="222" width="300" height="200" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="214" y="268" font-size="26" fill="#c4501a" text-anchor="middle">4K 初回</text>
+<text x="214" y="352" font-size="64" font-weight="700" fill="#c4501a" text-anchor="middle">約15</text>
+<text x="214" y="398" font-size="26" fill="#5d6962" text-anchor="middle">平均FPS</text>
+<line x1="378" y1="322" x2="464" y2="322" stroke="#5d6962" stroke-width="4"/>
+<polygon points="476,322 458,310 458,334" fill="#5d6962"/>
+<rect x="490" y="222" width="300" height="200" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="268" font-size="26" fill="#2f6b12" text-anchor="middle">4K 調整を重ねた後</text>
+<text x="640" y="352" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">25〜29</text>
+<text x="640" y="398" font-size="26" fill="#5d6962" text-anchor="middle">平均FPS</text>
+<line x1="804" y1="322" x2="890" y2="322" stroke="#5d6962" stroke-width="4"/>
+<polygon points="902,322 884,310 884,334" fill="#5d6962"/>
+<rect x="916" y="222" width="300" height="200" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1066" y="268" font-size="26" fill="#2f6b12" text-anchor="middle">4K フレーム生成</text>
+<text x="1066" y="350" font-size="56" font-weight="700" fill="#2f6b12" text-anchor="middle">30台後半</text>
+<text x="1066" y="398" font-size="26" fill="#5d6962" text-anchor="middle">平均FPS</text>
+<text x="64" y="466" font-size="26" fill="#5d6962">FPS＝1秒に描けた画面数　フレーム生成＝推定画面を挟み枚数を増やす</text>
+<circle cx="76" cy="536" r="8" fill="#2f6b12"/>
+<text x="98" y="546" font-size="28" fill="#17211b">数百回の計測を並べた表が本文のすべて</text>
+<circle cx="76" cy="591" r="8" fill="#2f6b12"/>
+<text x="98" y="601" font-size="28" fill="#17211b">低解像度では平均50を超える回もあった</text>
+<circle cx="76" cy="646" r="8" fill="#c4501a"/>
+<text x="98" y="656" font-size="28" fill="#c4501a">タイトルの70fpsの条件は表から不明</text>
+<rect x="744" y="494" width="472" height="178" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="770" y="534" font-size="26" font-weight="700" fill="#17211b">調整された部品</text>
+<text x="770" y="574" font-size="26" fill="#17211b">Proton・FEX・vkd3d・mesa</text>
+<text x="770" y="614" font-size="26" fill="#5d6962">Proton＝WindowsゲームをLinuxで</text>
+<text x="770" y="654" font-size="26" fill="#5d6962">FEX＝x86用をARMで動かす</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "fca9a991e04d",
+ "url": "https://go.dev/blog/go-256ecc-pqc",
+ "title": "Go, 256-bit ECC, and Post-Quantum Cryptography",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/svsxo4/go_256_bit_ecc_post_quantum_cryptography",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:56:32Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Go 公式ブログは、米国家安全保障局（NSA）が 2026 年 12 月 2 日に耐量子暗号（量子コンピュータでも破られにくいとされる暗号）への即時移行を勧告したことを受けて、Go の対応をまとめた。記事によると、勧告のきっかけは先端 AI 企業が公表した暗号上の発見だが、その中身は本文からは分からない。Go チームは 12 月 8 日に公開した Go 1.27.5 と 1.26.12 への更新を勧めている。\n\n主な変更は次のとおり。Go Checksum Database（依存モジュールの改ざんを見つけるための公開記録）では、従来の Ed25519 署名に耐量子署名 ML-DSA-44 が加わり、新しいツールチェーンは両方の署名を検証する。crypto/tls は Go 1.24 から耐量子ハイブリッド鍵交換 X25519MLKEM768 を優先しており、通信を今のうちに保存して後で解読する攻撃に備えてきた。今回の更新で、TLS 1.3 のクライアントはこの方式と P-384 の鍵共有だけを送るようになり、256 ビットの楕円曲線（X25519/P-256）より P-384 や P-521 を優先する。その代わり、クライアント側のハンドシェイク 1 回あたりの CPU 使用量は、接続先によって 26%〜175% 増えたという。\n\n認証（相手が本物かの確認）については、公的な証明書の利用者が今できることはまだない。記事によると、主要ブラウザ各社は 2027 年 3 月 15 日までに P-256 の認証局を信頼しなくなる予定だ。私設の認証局なら ML-DSA 証明書などを使え、tlskex や tlsauth という GODEBUG 設定でより厳しい方針を強制できる。SSH パッケージや FIPS 140-3 検証済みの暗号モジュールも耐量子方式に対応した。",
+ "points": [
+  "NSA の勧告を受け、Go は 1.27.5 と 1.26.12 への更新を勧めている",
+  "Checksum Database に耐量子署名 ML-DSA-44 が加わり、新しい cmd/go は二重に検証する",
+  "TLS 1.3 クライアントは X25519MLKEM768 と P-384 の鍵共有だけを送るようになった",
+  "安全性と引き換えに、クライアントのハンドシェイクの CPU 負荷は最大 175% 増える",
+  "公的な証明書では耐量子認証がまだ使えず、私設の認証局なら ML-DSA 証明書を使える"
+ ],
+ "why_you": "TLS や SSH の鍵交換と認証、ソフトウェアの供給網の安全性を耐量子暗号へ切り替える具体例で、セキュリティとネットワークの両方に直接関わる話です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Go の耐量子暗号への移行</text><rect x=\"60\" y=\"130\" width=\"1080\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"600\" y=\"176\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">NSA が即時移行を勧告 → Go 1.27.5 / 1.26.12</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"60\" y=\"240\" width=\"520\" height=\"110\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"320\" y=\"285\" text-anchor=\"middle\">Checksum DB</text><text x=\"320\" y=\"325\" text-anchor=\"middle\" fill=\"#5d6962\">Ed25519＋ML-DSA-44</text><rect x=\"620\" y=\"240\" width=\"520\" height=\"110\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"880\" y=\"285\" text-anchor=\"middle\">TLS の秘匿</text><text x=\"880\" y=\"325\" text-anchor=\"middle\" fill=\"#5d6962\">X25519MLKEM768 優先</text><rect x=\"60\" y=\"380\" width=\"520\" height=\"110\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"320\" y=\"425\" text-anchor=\"middle\">TLS の認証</text><text x=\"320\" y=\"465\" text-anchor=\"middle\" fill=\"#5d6962\">私設 CA で ML-DSA</text><rect x=\"620\" y=\"380\" width=\"520\" height=\"110\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"880\" y=\"425\" text-anchor=\"middle\">SSH</text><text x=\"880\" y=\"465\" text-anchor=\"middle\" fill=\"#5d6962\">ML-KEM 鍵交換・複合鍵</text><rect x=\"60\" y=\"520\" width=\"1080\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"582\" text-anchor=\"middle\" fill=\"#c4501a\">代償: クライアントの CPU 負荷が増える</text></g></svg>",
+ "diagram_caption": "Go が耐量子暗号に対応した 4 つの領域と、その代償",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

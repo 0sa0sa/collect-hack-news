@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="60" y="108" font-size="52" font-weight="700" fill="#17211b">まだ動く端末を買い替える理由</text>
+<text x="60" y="166" font-size="30" fill="#2f6b12" font-weight="700">壊れるまで使いたいが、OS更新の終了で買い替えへ</text>
+
+<rect x="60" y="212" width="340" height="190" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="230" y="264" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">まだ使える</text>
+<text x="230" y="318" font-size="28" fill="#17211b" text-anchor="middle">何度落としても無事</text>
+<text x="230" y="362" font-size="28" fill="#17211b" text-anchor="middle">用途はメール程度</text>
+
+<line x1="408" y1="307" x2="462" y2="307" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="470" y="212" width="340" height="190" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="264" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">OS更新が終了</text>
+<text x="640" y="318" font-size="28" fill="#17211b" text-anchor="middle">安全のための修正が</text>
+<text x="640" y="362" font-size="28" fill="#17211b" text-anchor="middle">届かなくなる</text>
+
+<line x1="818" y1="307" x2="872" y2="307" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="880" y="212" width="340" height="190" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1050" y="264" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">買い替えへ</text>
+<text x="1050" y="318" font-size="28" fill="#17211b" text-anchor="middle">機種にこだわらず</text>
+<text x="1050" y="362" font-size="28" fill="#17211b" text-anchor="middle">丈夫なものを選ぶ</text>
+
+<line x1="60" y1="440" x2="1220" y2="440" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="74" cy="500" r="8" fill="#2f6b12"/>
+<text x="96" y="510" font-size="28" fill="#17211b">無料の機種変更がなくなり価格に驚いた</text>
+<circle cx="74" cy="568" r="8" fill="#2f6b12"/>
+<text x="96" y="578" font-size="28" fill="#17211b">流行のための買い替えは無駄だと批判</text>
+<circle cx="74" cy="636" r="8" fill="#2f6b12"/>
+<text x="96" y="646" font-size="28" fill="#17211b">動くものは壊れるまで使いたい</text>
+
+<rect x="830" y="468" width="390" height="196" rx="14" fill="#e3eeda"/>
+<text x="1025" y="580" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">5年以上</text>
+<text x="1025" y="634" font-size="26" fill="#5d6962" text-anchor="middle">次の端末に望む寿命</text>
+</g>
+</svg>

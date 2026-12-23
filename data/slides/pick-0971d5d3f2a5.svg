@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">検証済みパーサに3つのバグ</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">証明は仕様との一致を保証するが、仕様が意図どおりとは限らない</text>
+<line x1="64" y1="204" x2="1216" y2="204" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<rect x="64" y="244" width="270" height="130" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="199" y="302" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">作者の意図</text>
+<text x="199" y="344" font-size="26" fill="#5d6962" text-anchor="middle">こう書けるはず</text>
+<rect x="505" y="244" width="270" height="130" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="302" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">仕様</text>
+<text x="640" y="344" font-size="26" fill="#5d6962" text-anchor="middle">文法の定義</text>
+<rect x="946" y="244" width="270" height="130" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1081" y="302" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">パーサ</text>
+<text x="1081" y="344" font-size="26" fill="#5d6962" text-anchor="middle">文法を読む部分</text>
+<line x1="346" y1="320" x2="493" y2="320" stroke="#c4501a" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#ao)"/>
+<text x="420" y="296" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">ずれ ✗</text>
+<line x1="787" y1="320" x2="934" y2="320" stroke="#2f6b12" stroke-width="4" marker-end="url(#ag)"/>
+<text x="860" y="296" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">証明で一致</text>
+<text x="860" y="356" font-size="26" fill="#2f6b12" text-anchor="middle">✓</text>
+<rect x="64" y="430" width="360" height="240" rx="14" fill="#e3eeda"/>
+<text x="96" y="590" font-size="150" font-weight="700" fill="#2f6b12">3</text>
+<text x="196" y="576" font-size="38" font-weight="700" fill="#17211b">つのバグ</text>
+<text x="96" y="640" font-size="26" fill="#5d6962">正しいコードを拒否</text>
+<circle cx="486" cy="482" r="8" fill="#2f6b12"/>
+<text x="510" y="492" font-size="28" fill="#17211b">注釈の直後の文字リテラルで失敗</text>
+<circle cx="486" cy="557" r="8" fill="#2f6b12"/>
+<text x="510" y="567" font-size="28" fill="#17211b">spec という名の上位トレイトで失敗</text>
+<circle cx="486" cy="632" r="8" fill="#2f6b12"/>
+<text x="510" y="642" font-size="28" fill="#17211b">for で始まるCPU向け契約が読めない</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="640" y="104" text-anchor="middle" font-size="52" font-weight="700" fill="#17211b">AIが自分のサイト監査を拒否</text>
+<text x="640" y="162" text-anchor="middle" font-size="30" font-weight="700" fill="#2f6b12">安全制限が正当な防御作業まで止めうる</text>
+<rect x="80" y="210" width="320" height="140" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="240" y="270" text-anchor="middle" font-size="28" fill="#17211b">自分のサイトの</text>
+<text x="240" y="312" text-anchor="middle" font-size="28" fill="#17211b">XSS監査を依頼</text>
+<line x1="408" y1="280" x2="470" y2="280" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="480" y="210" width="320" height="140" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="270" text-anchor="middle" font-size="28" fill="#17211b">AIエージェント</text>
+<text x="640" y="312" text-anchor="middle" font-size="28" font-weight="700" fill="#17211b">Claude</text>
+<line x1="808" y1="280" x2="870" y2="280" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="880" y="210" width="320" height="140" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1040" y="270" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">Defense Access</text>
+<text x="1040" y="312" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">がないと中断</text>
+<text x="240" y="396" text-anchor="middle" font-size="26" fill="#5d6962">XSS＝不正スクリプト混入</text>
+<text x="1040" y="396" text-anchor="middle" font-size="26" fill="#5d6962">防御目的向けの利用資格</text>
+<rect x="48" y="450" width="376" height="160" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="520" text-anchor="middle" font-size="28" fill="#17211b">他社モデルでも</text>
+<text x="236" y="562" text-anchor="middle" font-size="28" fill="#17211b">似た拒否の報告</text>
+<rect x="452" y="450" width="376" height="160" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="520" text-anchor="middle" font-size="28" font-weight="700" fill="#2f6b12">攻撃側はオープン</text>
+<text x="640" y="562" text-anchor="middle" font-size="28" font-weight="700" fill="#2f6b12">モデルを使える</text>
+<rect x="856" y="450" width="376" height="160" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="520" text-anchor="middle" font-size="28" fill="#17211b">ソースを渡せば</text>
+<text x="1044" y="562" text-anchor="middle" font-size="28" fill="#17211b">通るとの反論も</text>
+<text x="640" y="664" text-anchor="middle" font-size="26" fill="#5d6962">※記事本文は未取得。コメントの議論から推測</text>
+</g>
+</svg>

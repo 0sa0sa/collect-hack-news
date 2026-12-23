@@ -1,0 +1,26 @@
+{
+ "id": "27877b52e0f5",
+ "url": "https://crowdhailer.me/2026-12-17/8-years-with-gleam/",
+ "title": "8 years with Gleam",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/rhejhq/8_years_with_gleam",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:06:19Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Gleam（BEAM＝Erlangの実行環境上で動く、静的型付けの関数型プログラミング言語）に8年関わってきた筆者が、前回の「6年」の振り返りから2年間の変化をまとめた記事です。今年2月には初の公式カンファレンス「Gleam Gathering」がブリストルで開かれ、約60人が世界各地から集まりました。録画の品質には課題があったと筆者は認めています。\n\n大きな節目として筆者が挙げるのは、Gleamが実際の仕事で使われ始めたことです。2年前に「Gleamの仕事を探している」と書いたところ7件の連絡があり、フルタイム以外の試作や契約仕事も含め、すべて報酬のある案件だったといいます。カンファレンスの講演や公式サイトの事例紹介でも実運用の例が紹介されており、筆者は1.0リリースに次ぐ重要な到達点だと位置づけています。週刊ニュースレターは読者2,000人に達し、Stack Overflowの調査では「最も愛される言語」の上位2位に入りました。1位はRustで、筆者は「機械上のバイトを気にする場面ではRust、そうでない場面ではGleam」と両者は補い合う関係だと考えています。\n\n筆者自身は、最新のスタートアップをフロントエンドからバックエンドまでGleamで構築し、期待どおりの生産性を得たとしています。また、エフェクト型（副作用を型で表す仕組み）やハッシュ参照の依存関係を持つ言語EYGもGleamで開発中です。次回のGathering は2027年2月27日にロンドンのより大きな会場で開かれる予定です。",
+ "points": [
+  "初のGleam Gatheringが今年2月にブリストルで開かれ、約60人が参加した",
+  "Gleamの有償の仕事が実際に生まれ、筆者には7件の依頼が届いた",
+  "Stack Overflow調査で最も愛される言語の上位2位に入り、1位はRustだった",
+  "筆者は最新のスタートアップをフロントもバックもGleamで作り生産性を実感",
+  "次回Gatheringは2027年2月27日にロンドンの大きな会場で開催予定"
+ ],
+ "why_you": "一致した興味トピックはありませんが、新しいプログラミング言語が実運用へ広がる過程を知る事例として参考になります。",
+ "discussion": "コメントは全体に好意的です。ある人は1年前にGleamのコミュニティに参加し、初めて自分の必要なものを作れるようになった言語だと述べ、親切なコミュニティ、優れた言語サーバーやコンパイラ、「やり方を一つに絞る」簡潔さ、BEAMの並行処理を評価しています。初回のGatheringに参加できた喜びを語る声もありました。別の人は、Gleamと Web フレームワークLustreを使った個人開発で、LLM（大規模言語モデル）に機能追加やリファクタリングを繰り返させても、Reactなどより劣化や後退が少なかったと感じたと報告しています。ただし、それがLLM自体の進歩による可能性もあるとして、他の人の経験を尋ねています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Gleamのこの2年の歩み</text><line x1=\"120\" y1=\"340\" x2=\"1080\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"340\" r=\"16\" fill=\"#5d6962\"/><circle cx=\"470\" cy=\"340\" r=\"16\" fill=\"#2f6b12\"/><circle cx=\"740\" cy=\"340\" r=\"16\" fill=\"#2f6b12\"/><circle cx=\"1010\" cy=\"340\" r=\"16\" fill=\"#c4501a\"/><rect x=\"90\" y=\"150\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"200\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">1.0リリース</text><text x=\"200\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">利用者が急増</text><rect x=\"360\" y=\"400\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"470\" y=\"455\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">有償の仕事</text><text x=\"470\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">本番で利用</text><rect x=\"630\" y=\"150\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"740\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">初Gathering</text><text x=\"740\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ブリストル</text><rect x=\"900\" y=\"400\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"455\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2027年2月</text><text x=\"1010\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ロンドン開催</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">愛される言語 上位2位（1位はRust）</text></svg>",
+ "diagram_caption": "1.0から実運用、カンファレンス開催までの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

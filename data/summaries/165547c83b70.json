@@ -1,0 +1,26 @@
+{
+ "id": "165547c83b70",
+ "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+ "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50936130",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:55:27Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "PHPが公開したセキュリティ勧告で、シェルに渡す文字列をエスケープ（特殊記号を無害化する処理）する仕組みに欠陥が見つかった。GBK、Big5、Shift_JISのような古い多バイト文字コードが関わる環境では、パイプ記号などが無害化されないまま残ることがある。リクエスト由来のデータをmail()の第5引数やescapeshellcmd()に渡しているアプリでは、ログインしていない攻撃者でも、PHPプロセスの権限で任意のコマンドを実行できるおそれがある。\n\n原因は、PHPがロケール（言語や文字コードの設定）に従って文字の区切りを判断し、多バイト文字と見なしたバイト列を検査せずに出力していたことにある。たとえば0xB5 0x7CはGBKでは1文字として扱われるが、バイト単位で読むシェルからは0x7C（|）がパイプに見える。PHPとシェルで文字コードが違う場合も危ない。PHPが付けたバックスラッシュや引用符が、シェル側では直前の文字の一部として飲み込まれてしまう。Windowsでも、コードページ（文字コード表）の変換をはさむ過程で同じ種類の問題が起きる。コードを調べた結果、問題の処理はPHP 5.2.6から入っていたとされる。\n\n修正版は、PHPとシェルの文字コードが一致していることを前提にしない作りに変わった。ASCIIのバイトを含む多バイト文字は1バイトずつエスケープし、必要な箇所には空の引用符を挟む。ただしFreeBSDや一部のmacOSでは完全には防げない条件が残る。Windowsでは、UTF-8として正しくないコマンドの実行を拒否するという挙動の変更もある。当面の緩和策として勧告は、PHPとシェルの両方をCまたはUTF-8ロケールにすること、mail()の第5引数に外部入力を渡さないこと、シェルを経由せずに引数の配列でプロセスを起動するAPIを使うことを挙げている。",
+ "points": [
+  "GBKなどの多バイト文字コードの環境で、PHPのシェル用エスケープが記号を無害化し損ねる",
+  "mail()の第5引数やescapeshellcmd()を通じて、認証なしの任意コマンド実行につながりうる",
+  "PHPとシェルの文字コードが違うだけでも、エスケープ記号が前の文字に吸収されて無効になる",
+  "問題のコードはPHP 5.2.6から存在し、修正版は文字コードの一致を前提にしない方式に変わった",
+  "CやUTF-8ロケールの統一と、シェルを介さないプロセス起動が緩和策として推奨されている"
+ ],
+ "why_you": "Webアプリの入力がOSのコマンド実行にまで届く、典型的なインジェクション脆弱性の事例です。文字コードの食い違いが防御をすり抜ける点は、セキュリティを考えるうえで学ぶところが大きいでしょう。",
+ "discussion": "今回のリリースで同時に修正された他の重大なCVE（Apacheモジュールのメモリ破壊、gb18030でのMySQLエスケープ回避など）を並べて紹介するコメントがあった。PHPそのものへの批判も目立ち、mail()が今も標準で有効なことを問題視して、取り外せる拡張にすべきだという意見が出た。報告者が互いに無関係な7人だったことから、AIモデルの進歩でこうした欠陥が見つかりやすくなったのではないかと推測する声もある。一方で、ロケールという仕組みの設計自体を責める意見や、CJK（中国語・日本語・韓国語）圏では古いアプリのために今もUTF-8以外の設定が残っていると説明するコメントもあった。数分でパッチを当て終えたという報告がある一方、脆弱性が相次ぐことに疲れたという声も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">文字の区切りの食い違いで | がすり抜ける</text><rect x=\"60\" y=\"160\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">攻撃者の入力</text><text x=\"220\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">0xB5 0x7C</text><rect x=\"440\" y=\"160\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">PHP: 1文字と判断</text><text x=\"600\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">エスケープせず通す</text><rect x=\"820\" y=\"160\" width=\"320\" height=\"170\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">シェル: バイト単位</text><text x=\"980\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">| をパイプと解釈</text><line x1=\"380\" y1=\"245\" x2=\"432\" y2=\"245\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"245\" x2=\"812\" y2=\"245\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"330\" x2=\"980\" y2=\"392\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"820\" y=\"400\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">任意のコマンド実行</text><rect x=\"60\" y=\"400\" width=\"700\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"410\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">修正後</text><text x=\"410\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ASCIIを含む多バイト文字は</text><text x=\"410\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">1バイトずつエスケープ</text></svg>",
+ "diagram_caption": "PHPとシェルで文字の区切り方が違うため、記号が素通りする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

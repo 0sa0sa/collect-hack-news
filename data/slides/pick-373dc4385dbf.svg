@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">EUの株価データが無料APIに</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">規制で公開が義務の15分遅れデータを一括で取れる</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="246" font-size="26" fill="#5d6962">MiFID II＝EUの金融市場ルール</text>
+<rect x="48" y="268" width="320" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="330" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">EU・英国の取引所</text>
+<text x="208" y="378" font-size="26" fill="#5d6962" text-anchor="middle">15分後に無料公開</text>
+<line x1="378" y1="343" x2="468" y2="343" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="480" y="268" width="320" height="150" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="330" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">このサービス</text>
+<text x="640" y="378" font-size="26" fill="#5d6962" text-anchor="middle">集めて統一JSONに</text>
+<line x1="810" y1="343" x2="900" y2="343" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="912" y="268" width="320" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1072" y="330" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">開発者</text>
+<text x="1072" y="378" font-size="26" fill="#5d6962" text-anchor="middle">HTTPSのGETだけ</text>
+<line x1="48" y1="452" x2="1232" y2="452" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="480" width="340" height="192" rx="14" fill="#e3eeda"/>
+<text x="218" y="600" font-size="120" font-weight="bold" fill="#2f6b12" text-anchor="middle">38</text>
+<text x="218" y="648" font-size="28" fill="#17211b" text-anchor="middle">対象の取引所</text>
+<circle cx="448" cy="518" r="9" fill="#2f6b12"/>
+<text x="472" y="529" font-size="30" fill="#17211b">株式・ETF・債券・先物まで対象</text>
+<circle cx="448" cy="578" r="9" fill="#c4501a"/>
+<text x="472" y="589" font-size="30" fill="#17211b">履歴は多くが2025年秋から</text>
+<circle cx="448" cy="638" r="9" fill="#2f6b12"/>
+<text x="472" y="649" font-size="30" fill="#17211b">商用利用可、データ販売は不可</text>
+</g>
+</svg>

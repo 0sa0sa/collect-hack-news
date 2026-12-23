@@ -1,0 +1,26 @@
+{
+ "id": "9ace3cb56eb9",
+ "url": "https://blog.magnolia-ca.eu/hello/",
+ "title": "Magnolia, a free post-quantum CA operated in Europe",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bkiyn5/magnolia_free_post_quantum_ca_operated",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:05:19Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Go言語の暗号標準ライブラリを保守するGeomys社が、耐量子暗号（量子コンピュータでも破られにくい暗号）に対応した公開認証局「Magnolia」を欧州で立ち上げると発表した。認証局（CA）は、Webサイトの身元を保証する証明書を発行する機関のこと。証明書は永久に無料とし、ACME（証明書の発行と更新を自動で行うプロトコル）を通じて事前登録なしで受け取れるようにする。主要なACMEクライアントで最初から選べる発行元になることを目指すという。開発者向けの実験サービスはすでに公開しており、Chrome Canaryで証明書を試せる。\n\n同社によると、従来の公開鍵暗号を解読する研究が急速に進んだため、耐量子暗号への移行を予想より早める必要がある。ところが耐量子署名は鍵も署名もサイズが大きい。今の証明書チェーンとCT（発行された証明書を公開ログに記録する仕組み）にそのまま入れると、通信量や保存のコストが重くなる。そこで、主要ブラウザが支持するMerkle Tree Certificates（MTC、マークル木で多数の証明書をまとめて扱う新しい形式）を採用する。ML-DSA-44を使う従来のチェーンは約13.3kBになるが、MTCなら2,300バイト程度まで小さくできるとしている。\n\n正式提供の日付は明かしていないが、数か月ではなく数日から数週間の単位で進めると述べている。HSM（鍵を安全に保管する専用機器）はCrypto4A社と組み、鍵が正しく生成されたことを暗号で証明する計画もある。運用・鍵の管理・方針の決定をすべて欧州に置き、Web PKI（Webの証明書の信頼の仕組み）が一部の事業者に集中する状態を減らすという。資金面では、利用者に課金せず、他のCA向けの有償サービスで運営を続ける方針だ。",
+ "points": [
+  "Geomys社が、欧州で運営する無料の耐量子CA「Magnolia」を発表した",
+  "証明書はACMEで事前登録なしに受け取れ、永久に無料とされる",
+  "耐量子署名はサイズが大きいため、主要ブラウザが支持するMTC形式を採用する",
+  "従来チェーンの約13.3kBに対し、MTCは2,300バイト程度まで小さくなるという",
+  "運用・鍵の管理・方針の決定を欧州に置き、Web PKIの集中を減らすとしている"
+ ],
+ "why_you": "読者の興味トピックと一致するものはなかった。それでも、耐量子暗号への移行がWebの証明書の仕組みをどう変えるかを知る具体例として読める。",
+ "discussion": "多くのコメントは歓迎していて、「お金を払ってでも使いたい」という反応もある。あるコメントは、TOFU（初回接続時の鍵を信頼する方式）やDANEが普及しなかったことを残念がりつつ、CAに頼るなら公共財であるべきで、Magnoliaはその形に近いと評価した。dns-persist-01やonionサービス向け証明書への対応を望む声もあった。一方で、なぜLet's Encryptをそのまま使わず別のCAが必要なのかという素朴な質問が出ている。また、古典暗号の解読が進んだことから耐量子暗号への移行が必要だという結論は飛躍している、という指摘もあった。ほかに、マグノリアは欧州に自生しないという植物学の冗談や、文章がAIで書かれたものか調べてほしいという投稿も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">耐量子証明書のサイズ比較</text><text x=\"80\" y=\"230\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">従来チェーン＋CT</text><text x=\"80\" y=\"268\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ML-DSA-44</text><rect x=\"380\" y=\"200\" width=\"740\" height=\"80\" fill=\"#c4501a\"/><text x=\"750\" y=\"252\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#ffffff\">約13.3kB</text><text x=\"80\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">MTC</text><text x=\"80\" y=\"448\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">マークル木証明書</text><rect x=\"380\" y=\"380\" width=\"128\" height=\"80\" fill=\"#2f6b12\"/><text x=\"530\" y=\"432\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">約2,300バイト</text><rect x=\"80\" y=\"530\" width=\"1040\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"587\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Magnoliaは無料でMTCを発行する</text></svg>",
+ "diagram_caption": "従来の耐量子証明書チェーンとMTCのサイズ比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

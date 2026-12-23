@@ -1,0 +1,26 @@
+{
+ "id": "404fb0a1fddf",
+ "url": "https://news.ycombinator.com/item?id=51004152",
+ "title": "Astra refuses to write code",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51004152",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:35:05Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルと反応からは、ある投稿者がOpenAIのAIモデル「Astra」と数か月かけて開発を進めていたところ、途中から突然コードを書くのを拒否されるようになった、という報告だと思われます。コメントの質問から、題材はSAT（論理式を満たす変数の割り当てを探す問題）を多項式時間（入力が大きくなっても計算量が急増しない速さ）で解くような新しいアイデアだったと推測されますが、詳しい中身は本文からは分かりません。\n\n多くのコメントが似た体験を寄せています。SATソルバーを大規模な問題で動かそうとすると「暗号に関わる」として断られた、データベースの検索処理の性能テストを書かせただけでサイバーセキュリティの安全装置（危険な依頼を止める仕組み）が働いた、使い捨ての仮想マシンでもパスワードの扱いを拒否された、といった例です。拒否が増えたのはここ数日、あるいは6.2〜6.3世代からだという声もあります。\n\n一方で、同じような最適化の作業で一度も止められなかったという人や、証拠のログがないので疑わしいとする人もいます。対処法としては、別のモデルや他社のサービスに切り替える、会話の文脈を作り直す、オープンウェイトのモデル（重みが公開され自分で動かせるモデル）を使う、などが挙がっています。",
+ "points": [
+  "本文は取得できず、内容はコメントからの推測にとどまる",
+  "Astraが開発の途中から急にコード作成を拒否したという報告と思われる",
+  "SATソルバーや暗号関連と判断された作業で拒否された例が多く寄せられた",
+  "無関係な性能テストやパスワード操作でも安全装置が働いたという声がある",
+  "回避策として他モデルへの切り替えや文脈の作り直しが挙がっている"
+ ],
+ "why_you": "一致した興味トピックはありませんが、AIでコーディングをする人にとって、提供元の安全フィルタに作業が止められる危険があることを示す議論です。",
+ "discussion": "反応は大きく三つに分かれています。一つ目は同じ体験をしたという共感で、SAT・暗号・セキュリティ周りで拒否が増えた、最近感度が上がったという報告が多く見られます。二つ目は提供企業への批判で、売った機能を提供しないのは問題だ、規制すべきだ、大手が寡占しているので各社が足並みをそろえて制限を強めるだろう、という意見が出ています。依存させてから制限するやり方だとたとえる声や、オープンモデルの重要性を訴える声もあります。三つ目は懐疑的な立場で、ログを見せるべきだ、利用者側の問題か作り話ではないか、残りは自分で書けばよい、という指摘です。どのベンダーが厳しいかについても、ClaudeとAstraのどちらが拒否しやすいかで意見が割れています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">AIがコード作成を拒否するまでの流れ</text><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"200\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"210\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">開発の依頼</text><text x=\"210\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">SAT・暗号など</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">安全フィルタ</text><text x=\"600\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">危険と判定</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"990\" y=\"282\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">作成を拒否</text><line x1=\"360\" y1=\"270\" x2=\"440\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"270\" x2=\"830\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">コメントで挙がった回避策</text><rect x=\"110\" y=\"480\" width=\"300\" height=\"100\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"260\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">別モデルに切替</text><rect x=\"450\" y=\"480\" width=\"300\" height=\"100\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">文脈を作り直す</text><rect x=\"790\" y=\"480\" width=\"300\" height=\"100\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"940\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">オープンモデル</text></svg>",
+ "diagram_caption": "コメントから見た拒否の流れと挙がった回避策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

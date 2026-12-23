@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="640" y="116" text-anchor="middle" font-size="52" font-weight="700" fill="#17211b">Apple独自CSSでLiquid Glass</text>
+<text x="640" y="176" text-anchor="middle" font-size="30" font-weight="700" fill="#2f6b12">Web表示をネイティブ風にする独自CSSがあるが、外部開発者は使えない</text>
+<text x="640" y="248" text-anchor="middle" font-size="28" fill="#5d6962">CSSプロパティ -apple-visual-effect が効く条件</text>
+<rect x="48" y="280" width="340" height="180" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="338" text-anchor="middle" font-size="30" font-weight="700" fill="#17211b">普通のWebページ</text>
+<text x="218" y="388" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">効かない</text>
+<text x="218" y="434" text-anchor="middle" font-size="26" fill="#5d6962">Safari など</text>
+<line x1="398" y1="370" x2="458" y2="370" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="470" y="280" width="340" height="180" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="338" text-anchor="middle" font-size="30" font-weight="700" fill="#17211b">アプリ内Web表示</text>
+<text x="640" y="388" text-anchor="middle" font-size="28" font-weight="700" fill="#c4501a">初期は無効</text>
+<text x="640" y="434" text-anchor="middle" font-size="26" fill="#5d6962">部品名 WKWebView</text>
+<line x1="820" y1="370" x2="880" y2="370" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="892" y="280" width="340" height="180" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1062" y="338" text-anchor="middle" font-size="30" font-weight="700" fill="#17211b">非公開設定をON</text>
+<text x="1062" y="388" text-anchor="middle" font-size="28" font-weight="700" fill="#2f6b12">ガラス効果が動く</text>
+<text x="1062" y="434" text-anchor="middle" font-size="26" font-weight="700" fill="#c4501a">ただし審査NG</text>
+<rect x="60" y="511" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="530" font-size="28" fill="#17211b">すりガラス風UIを出す独自CSS</text>
+<rect x="60" y="561" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="580" font-size="28" fill="#17211b">対応環境だけ切り替える書き方も可</text>
+<rect x="60" y="611" width="16" height="16" fill="#c4501a"/>
+<text x="96" y="630" font-size="28" fill="#17211b">外部開発者は審査に通らず使えない</text>
+</g>
+</svg>

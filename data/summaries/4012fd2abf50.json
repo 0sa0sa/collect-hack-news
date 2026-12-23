@@ -1,0 +1,33 @@
+{
+ "id": "4012fd2abf50",
+ "url": "https://www.phoronix.com/news/VirtualBox-Fork-Likely",
+ "title": "Former VirtualBox Developers Looking At Creating A Fork",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/356p4z/former_virtualbox_developers_looking_at",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:06:21Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Oracle が開発してきた仮想化ソフト VirtualBox（1 台の PC の中で別の OS を動かす仮想マシンを作るソフト）について、開発チームの元メンバーが、新しい名前で開発を続ける道を検討していると明かしました。発端は GitHub 上の Issue です。開発チームのほぼ全員が去り、VirtualBox が実質的にメンテナンスだけの状態になったという報道を受けて、利用者が「VirtualBox を存続させるべきか」と問いかけていました。\n\nその Issue に、元開発者の一人が「Oracle の公式声明ではなく個人のメッセージ」と断ったうえで投稿しました。内容は次のとおりです。20 年かけて作った製品が消えるのは見たくないので、新しい名前で続ける方法を探っている。ただし形になるまでには時間がかかる。ほとんどの利用者に必要な機能はすでにオープンソース版に入っており、非公開の Extension Pack（拡張パック）に残っているのは Intel PXE ROM（ネットワーク経由で起動するための部品）と OCI（Oracle のクラウド）連携だけになっている。この投稿には、ほかの元開発者も次々に賛同を表明しました。\n\nPhoronix の記事は、この投稿が前回の記事で書いた懸念（Oracle の VirtualBox が終わりを迎えつつあるという見立て）を間接的に裏付けていると見ています。ただしこれは記事側の解釈で、投稿自体は Oracle の今後の方針について何も述べていません。また、現在残っている担当者を非難しないでほしいとも書かれています。",
+ "points": [
+  "VirtualBox の元開発者たちが、新しい名前で開発を続ける方法を検討している",
+  "投稿は Oracle の公式声明ではなく、個人のメッセージだと明記されている",
+  "主な機能はすでにオープンソース版にあり、非公開部分は PXE ROM と OCI 連携だけだという",
+  "複数の元開発者が賛同を表明したが、実現までには時間がかかるとされている",
+  "開発チームが去って保守だけになったという報道に対する、記事の続報である"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、企業が手放したソフトをコミュニティが引き継ぐ事例として、オープンソース全般に関心がある人には参考になると思われます。",
+ "discussion": "コメントの多くは、フォークによる存続を歓迎しています。KVM や QEMU の方が向いている用途もあるとしつつ、VirtualBox の手軽さは古いシステムを動かすレトロコンピューティングなどで大きな強みだ、という声があります。Jenkins や LibreOffice のように、Oracle が手を引いたプロジェクトがフォークされて長く続いた前例があるとして、楽観的に見る人もいます。一方で、長年の経験を持つ技術者を別のプロジェクトに移すのではなく解雇するのはなぜか、と企業の判断に疑問を投げるコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">VirtualBox 存続への流れ</text><rect x=\"60\" y=\"200\" width=\"320\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"220\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">Oracle 版</text><text x=\"220\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">チームがほぼ離脱</text><text x=\"220\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">保守のみの状態</text><rect x=\"440\" y=\"200\" width=\"320\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">オープンソース版</text><text x=\"600\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">主要機能は</text><text x=\"600\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">すでに公開済み</text><rect x=\"820\" y=\"200\" width=\"320\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"980\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">新しい名前で継続</text><text x=\"980\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">元開発者が検討中</text><text x=\"980\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">時間はかかる見込み</text><path d=\"M385 310 L430 310\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M430 298 L440 310 L430 322 Z\" fill=\"#17211b\"/><path d=\"M765 310 L810 310\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M810 298 L820 310 L810 322 Z\" fill=\"#17211b\"/><text x=\"600\" y=\"530\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">非公開の拡張パックは PXE ROM と OCI 連携のみ</text></svg>",
+ "diagram_caption": "Oracle 版の停滞から、元開発者による継続の検討へ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://github.com/VirtualBox/virtualbox/issues/1053",
+  "title": "So, how do we go about this? · Issue #1053 · VirtualBox/virtualbox",
+  "publisher": "GitHub",
+  "minutes": 12,
+  "captions": null
+ }
+}

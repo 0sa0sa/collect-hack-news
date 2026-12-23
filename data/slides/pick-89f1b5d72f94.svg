@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="108" font-size="52" font-weight="700">何でも断るチャットボット「Claudnt」</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">Claude 風だが、返事は台本から選ぶだけとみられる</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="228" width="280" height="132" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="204" y="282" font-size="28" font-weight="700" text-anchor="middle">あなたの依頼</text>
+<text x="204" y="328" font-size="26" fill="#5d6962" text-anchor="middle">例: 詩を書いて</text>
+
+<line x1="348" y1="294" x2="398" y2="294" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="404" y="228" width="440" height="132" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="624" y="282" font-size="28" font-weight="700" text-anchor="middle">ブラウザ内で選ぶ</text>
+<text x="624" y="328" font-size="26" fill="#5d6962" text-anchor="middle">書き置きの文から 1 つ</text>
+
+<line x1="848" y1="294" x2="898" y2="294" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="904" y="228" width="312" height="132" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1060" y="282" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">断りの返事</text>
+<text x="1060" y="328" font-size="26" fill="#5d6962" text-anchor="middle">「できません」</text>
+
+<line x1="624" y1="364" x2="624" y2="408" stroke="#c4501a" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="474" y="410" width="300" height="64" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="624" y="452" font-size="26" fill="#5d6962" text-anchor="middle">本物の AI サービス</text>
+<text x="800" y="452" font-size="28" font-weight="700" fill="#c4501a">✕ 送られない</text>
+
+<rect x="64" y="526" width="368" height="124" rx="12" fill="#e3eeda"/>
+<text x="248" y="578" font-size="26" text-anchor="middle">本文は取得できず</text>
+<text x="248" y="620" font-size="26" text-anchor="middle">情報は議論コメントから</text>
+
+<rect x="456" y="526" width="368" height="124" rx="12" fill="#e3eeda"/>
+<text x="640" y="578" font-size="26" text-anchor="middle">Haiku を選ぶと</text>
+<text x="640" y="620" font-size="26" text-anchor="middle">断りの文句が俳句に</text>
+
+<rect x="848" y="526" width="368" height="124" rx="12" fill="#e3eeda"/>
+<text x="1032" y="578" font-size="26" text-anchor="middle">AI の断りすぎを</text>
+<text x="1032" y="620" font-size="26" text-anchor="middle">風刺したパロディ</text>
+</g>
+</svg>

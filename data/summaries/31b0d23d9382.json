@@ -1,0 +1,26 @@
+{
+ "id": "31b0d23d9382",
+ "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+ "title": "GPT‑Live‑1.2 with full-duplex video",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50953208",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:02:12Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "OpenAI は、音声モデルの新版「GPT‑Live‑1.2」を発表した。同社は、これまでで最も賢く自然に話す音声モデルだとしている。最大の特徴は、フルデュプレックス（聞くことと話すことを同時に行える双方向の方式）を映像にも広げた点だ。会話の間、カメラ映像や共有したスマートフォン画面を音声と並行して処理し続ける。そのうえで、いつ話し出すか、難しい推論をより高性能な同社の最先端モデルに任せるかを、モデル自身が判断するという。使い方の例として、家具の組み立てを一歩ずつ案内する、外国の標識やメニューを翻訳する、ヨガの姿勢が崩れた瞬間に声をかける、といった場面が挙げられている。\n\nChatGPT では Plus・Pro・Business・Enterprise 向けの標準の音声モデルになり、iOS と Android でライブ映像と画面共有が使える。Free と Go のユーザー向けには、軽量版の「GPT‑Live‑1.2 Quip」が標準になる。声の種類も増え、ChatGPT では 11 言語・41 種類になった。開発者は API（外部のプログラムから機能を呼び出す窓口）から映像込みで使える。応答の速さを調整する speech_eagerness というパラメータも新しく加わった。\n\n同社は、映像のベンチマーク（性能を比べるための共通テスト）5 つのうち 4 つで、評価した他のモデルと同等以上の成績だったとしている。映像入力に向けた安全面の訓練と評価も新たに加えたという。一方で、速い動きを見逃す、小さな文字を読み違える、飛ばした手順を「終わった」と言う、といった誤りが起こりうることも認めている。",
+ "points": [
+  "聞く・話す・見るを同時に行うフルデュプレックス方式を、映像にまで広げた音声モデル。",
+  "カメラ映像や画面共有を見ながら、自分から声をかけたり手順を案内したりできる。",
+  "ChatGPT の有料プランで標準になり、無料・Go 向けは軽量版 Quip、API でも映像込みで使える。",
+  "同社は、映像ベンチマーク 5 つのうち 4 つで他モデルと同等以上だったとしている。",
+  "小さな文字の読み違えや、手順の取り違えなど、映像を使うときの限界も明記している。"
+ ],
+ "why_you": "API から「聞く・話す・見る」を同時に扱うエージェントを作れるようになりました。難しい推論は別の大きなモデルに任せる構成も示されており、LLM エージェントの設計を考えるうえで参考になります。",
+ "discussion": "評価ははっきり分かれている。好意的な声としては、指の本数が変わるたびに伝え続けてくれるといった体験談や、自作のゲーム機連携ツールにつないでゲームの相棒にしたという報告がある。一方で、Gemini Live や Copilot には前から同じような機能があった、数年前のデモにようやく追いついただけ、という冷めた見方も多い。タイヤ交換や料理といったデモの例については、ありきたりだという声や、間違えると危ないという批判が出ている。「full-duplex video」を、映像を生成して返す機能だと思っていたという、名前への違和感もいくつかあった。ほかに、API の品質や応答の遅れが以前より悪くなったという経験談、Gemini と比べた条件が公平かという疑問、メガネ型の機器やロボットへの応用を期待する声もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>GPT‑Live‑1.2 の流れ</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'><rect x='60' y='170' width='300' height='100' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='230'>音声</text><rect x='60' y='310' width='300' height='100' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='370'>カメラ映像</text><rect x='60' y='450' width='300' height='100' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='510'>画面共有</text><rect x='450' y='190' width='340' height='340' rx='20' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='620' y='300' font-size='36' fill='#2f6b12'>GPT‑Live‑1.2</text><text x='620' y='370'>聞く・話す・見る</text><text x='620' y='420'>を同時に処理</text><rect x='880' y='200' width='280' height='110' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1020' y='265'>声で応答する</text><rect x='880' y='400' width='280' height='130' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='1020' y='455'>難しい推論は</text><text x='1020' y='500'>最先端モデルへ</text></g><g stroke='#5d6962' stroke-width='4' fill='none' marker-end='url(#a)'><line x1='360' y1='220' x2='445' y2='280'/><line x1='360' y1='360' x2='445' y2='360'/><line x1='360' y1='500' x2='445' y2='440'/><line x1='790' y1='300' x2='875' y2='260'/><line x1='790' y1='420' x2='875' y2='460'/></g><text x='600' y='620' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>話すか、他のモデルに任せるかを自分で判断</text></svg>",
+ "diagram_caption": "音声と映像を同時に受け、話すか委ねるかを判断",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Claudeがトークナイザーを拒否</text>
+<text x="64" y="168" font-size="30" font-weight="700" fill="#2f6b12">基礎のトークナイザー作りも、安全策で止められることがある</text>
+
+<rect x="64" y="215" width="330" height="235" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="88" y="256" font-size="26" fill="#5d6962">依頼</text>
+<text x="88" y="300" font-size="30" font-weight="700" fill="#17211b">トークナイザー</text>
+<text x="88" y="340" font-size="30" font-weight="700" fill="#17211b">を書いて</text>
+<text x="88" y="390" font-size="26" fill="#5d6962">＝文章を小さな</text>
+<text x="88" y="426" font-size="26" fill="#5d6962">単位に区切る処理</text>
+
+<line x1="398" y1="333" x2="470" y2="333" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="478" y="285" width="240" height="96" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="598" y="327" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Claude</text>
+<text x="598" y="364" font-size="26" fill="#5d6962" text-anchor="middle">同じモデル</text>
+
+<path d="M722,320 C770,320 770,268 810,268" fill="none" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M722,346 C770,346 770,398 810,398" fill="none" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="818" y="215" width="414" height="105" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="844" y="258" font-size="30" font-weight="700" fill="#c4501a">拒否された例</text>
+<text x="844" y="298" font-size="26" fill="#17211b">代わりの応答に切り替え</text>
+
+<rect x="818" y="345" width="414" height="105" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="844" y="388" font-size="30" font-weight="700" fill="#2f6b12">書けた例</text>
+<text x="844" y="428" font-size="26" fill="#17211b">RTF・シェル用は作成できた</text>
+
+<line x1="64" y1="478" x2="1216" y2="478" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="500" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="519" font-size="26" fill="#17211b">12月18日発表の方針でブロック対象に</text>
+<rect x="64" y="546" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="565" font-size="26" fill="#17211b">同じモデルでも拒否と成功が混在</text>
+<rect x="64" y="592" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="611" font-size="26" fill="#17211b">投稿者はチームを他社モデルへ移行</text>
+
+<text x="64" y="658" font-size="26" fill="#5d6962">※本文は取得できず、議論のコメントからの要約</text>
+</g>
+</svg>

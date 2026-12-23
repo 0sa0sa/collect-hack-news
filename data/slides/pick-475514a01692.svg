@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Audion、半透明を偽装する</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12">背景を取り込んで合成し、作れないはずの半透明を偽装</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<text x="183" y="232" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">当時の制約</text>
+<rect x="48" y="248" width="270" height="160" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="183" y="300" font-size="26" fill="#17211b" text-anchor="middle">透明度は1ビット</text>
+<text x="183" y="340" font-size="26" fill="#5d6962" text-anchor="middle">見える か</text>
+<text x="183" y="378" font-size="26" fill="#5d6962" text-anchor="middle">完全に透明のみ</text>
+<line x1="339" y1="215" x2="339" y2="460" stroke="#d8ded9" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="796" y="232" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">Audionの工夫</text>
+<rect x="360" y="248" width="250" height="160" rx="12" fill="#e3eeda"/>
+<text x="485" y="315" font-size="26" fill="#17211b" text-anchor="middle">① 下の画面を</text>
+<text x="485" y="355" font-size="26" fill="#17211b" text-anchor="middle">取り込む</text>
+<rect x="671" y="248" width="250" height="160" rx="12" fill="#e3eeda"/>
+<text x="796" y="315" font-size="26" fill="#17211b" text-anchor="middle">② 画面外で</text>
+<text x="796" y="355" font-size="26" fill="#17211b" text-anchor="middle">スキンと合成</text>
+<rect x="982" y="248" width="250" height="160" rx="12" fill="#e3eeda"/>
+<text x="1107" y="315" font-size="26" fill="#17211b" text-anchor="middle">③ 不透明な</text>
+<text x="1107" y="355" font-size="26" fill="#17211b" text-anchor="middle">窓として表示</text>
+<line x1="614" y1="328" x2="665" y2="328" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<line x1="925" y1="328" x2="976" y2="328" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<text x="796" y="448" font-size="26" fill="#5d6962" text-anchor="middle">スキン＝外観の画像</text>
+<rect x="48" y="490" width="300" height="182" rx="12" fill="#e3eeda"/>
+<text x="198" y="590" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">1ビット</text>
+<text x="198" y="642" font-size="26" fill="#5d6962" text-anchor="middle">当時の透明度</text>
+<circle cx="400" cy="526" r="8" fill="#2f6b12"/>
+<text x="424" y="536" font-size="28" fill="#17211b">透明度1ビットで半透明は不可とされた</text>
+<circle cx="400" cy="586" r="8" fill="#2f6b12"/>
+<text x="424" y="596" font-size="28" fill="#17211b">アプリ側がOSの合成処理を肩代わり</text>
+<circle cx="400" cy="646" r="8" fill="#c4501a"/>
+<text x="424" y="656" font-size="28" fill="#17211b">弱点：下の表示が変わると残像が出る</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "c5284189e772",
+ "url": "https://www.marginalia.nu/log/19-website-discoverability-crisis",
+ "title": "The Small Website Discoverability Crisis",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/pvn3lv/small_website_discoverability_crisis",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:35:59Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "筆者は、個人が作る小さなウェブサイトが見つけにくくなっている問題を取り上げる。こうしたサイトは Google や Reddit ではまず見つからない。筆者自身が運営する検索エンジンでも偶然たどり着くことはあるが、狙って探すのは難しいという。作り手のもとにはボット以外の訪問者がほとんど来ないので、やる気を失ってサイトが消えていく。サイトが減るとさらに人が来なくなる。筆者はこの悪循環を「死海効果」と呼ぶ。RSS や Atom（サイトの更新を購読する仕組み）のおかげでブログはなんとか続いている。ただ、フィードに頼ると何でもブログ記事の形に収めることになり、どのブログも似た内容になると筆者は指摘する。\n\n筆者は既存の手段も一つずつ検討している。Gemini（HTTP とは別の仕組みで動く小規模なネット空間）では、リンクを自動で集めて流すフィードがうまく機能している。一方、HTTP の世界で同じことをすると、宣伝や釣り記事であふれてしまい、大量のモデレーション（投稿の監視と削除）をしても結果は悪いという。筆者は、中央集権的な方式やアルゴリズムに頼る方式は操作されやすいと見ている。ほかの手段についても次の理由で退けている。ウェブリング（サイト同士を順番につなぐ輪）は行き先が無作為すぎる。人手でまとめるリンク集は維持するだけで一人の仕事になる。信頼できる人だけに投稿を許す方式は、閉じた空間を新たに生んでしまう。\n\n代わりに筆者が提案するのが「シンプルな連合型ブックマーク」だ。各自が面白いと思うサイトのリンク一覧を作って公開する。一覧から別の人の一覧へリンクしてもよい。筆者によれば、リンクを張ることは相手を全面的に支持することではなく、何か良いところがあれば張ってかまわない。個人サイト同士がもっと互いを紹介し合うべきだと訴え、筆者自身もリンク一覧を公開している。",
+ "points": [
+  "小さな個人サイトは検索やSNSで見つからず、訪問者が減って消えていく悪循環にある",
+  "フィード頼みのブログは記事の形がそろい、内容も似通ってきていると筆者は見る",
+  "HTTPでは、リンクを自動で集めるフィードは宣伝や釣り記事で埋まってしまうという",
+  "ウェブリング、手作業のリンク集、信頼できる人だけの投稿は、どれも難点があるとして退ける",
+  "各自が面白いサイトのリンク一覧を公開し、一覧同士もリンクし合う方式を提案している"
+ ],
+ "why_you": "設定された興味トピックのどれにも当てはまらない記事です。個人サイトの見つけ方や、検索に頼らずに良いサイトに出会う方法に関心がある人向けの話題です。",
+ "discussion": "提案に賛同し、実際にやっているという声が多く出ている。自分のブックマーク集やリンク集を公開している例がいくつも挙がり、ブックマークソフトに連合の機能を作っている最中だという人もいる。あるコメントによると記事は2021年のもので、その後ブログロール（おすすめブログの一覧）はLLMの影響もあって広まったという。行き先を自分で確かめられない点で、ウェブリングより良いという意見もある。一方で、広まるにはもう少し仕組みが足りないのではという指摘もある。リンク先が乗っ取られたり放置されたりしたときに、知らずにお墨付きを与えてしまう心配も挙がった。ほかに、分散型SNS向けのブックマーク共有サービスを望む声や、筆者の検索エンジンの結果にブックマークの情報を出してはどうかという案も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">小さなサイトを互いに紹介し合う</text><text x=\"310\" y=\"140\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">いま：悪循環</text><rect x=\"130\" y=\"170\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">訪問者が来ない</text><rect x=\"130\" y=\"330\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"380\" font-size=\"28\" text-anchor=\"middle\">作り手が離れる</text><rect x=\"130\" y=\"490\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"540\" font-size=\"28\" text-anchor=\"middle\">サイトが減る</text><line x1=\"310\" y1=\"250\" x2=\"310\" y2=\"326\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"310\" y1=\"410\" x2=\"310\" y2=\"486\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M130,530 H80 V210 H126\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"120\" x2=\"600\" y2=\"620\" stroke=\"#e3eeda\" stroke-width=\"3\"/><text x=\"900\" y=\"140\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">提案：公開ブックマーク</text><rect x=\"700\" y=\"170\" width=\"400\" height=\"80\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"900\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">自分のリンク一覧</text><rect x=\"650\" y=\"330\" width=\"230\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"765\" y=\"380\" font-size=\"28\" text-anchor=\"middle\">小さなサイト</text><rect x=\"920\" y=\"330\" width=\"230\" height=\"80\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"380\" font-size=\"28\" text-anchor=\"middle\">別の人の一覧</text><rect x=\"920\" y=\"490\" width=\"230\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"540\" font-size=\"28\" text-anchor=\"middle\">小さなサイト</text><line x1=\"840\" y1=\"250\" x2=\"768\" y2=\"326\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"960\" y1=\"250\" x2=\"1032\" y2=\"326\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"1035\" y1=\"410\" x2=\"1035\" y2=\"486\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"765\" y=\"630\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">一覧が一覧を指してもよい</text></g></svg>",
+ "diagram_caption": "訪問者が減る悪循環と、リンク一覧を公開し合う提案",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

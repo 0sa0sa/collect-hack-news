@@ -1,0 +1,25 @@
+{
+ "id": "0971d5d3f2a5",
+ "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+ "title": "Three bugs in Anthropic's verified Rattle parser",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50958822",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:01:09Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Anthropic が研究プレビューとして公開した Rust 風の新言語 Rattle は、パーサ（ソースコードの文法を読み取る部分）が形式検証（数学的な証明で正しさを確かめること）されているとされる。筆者は、その Rattle で書けるはずのプログラムが誤って拒否される文法上のバグを 3 つ見つけたと報告している。証明は「パーサが仕様どおりに動くこと」を保証するが、その仕様が作者の意図と少しずれていた、というのが筆者の見立てだ。\n\n1 つ目は、match の分岐の前に `#[allow(...)]` のようなヒント（意味に影響しない注釈）を置き、その直後が文字や文字列のリテラルだとエラーになるもの。数値リテラルなら通る。2 つ目は、spec などの契約用キーワード（関数の約束事を書くための語）が、トレイト（Rust の型の性質を表す仕組み）の上位トレイト名として現れると宣言が壊れるもの。3 つ目は、境界リストの後ろの `for` を常に新しい境界の始まりとみなすため、特定のCPU向けの契約節 `for \"x86-64-v3\" {..}` が読めなくなるもの。どれも数トークン違いの正常に通る例と並べて示されている。\n\n筆者は、定義上はパーサが正しく、拒否されたものは形式的には Rattle ではないとも言えるが、意図した設計ではないのでバグと呼ぶとしている。追記によると、別の人が実際にコンパイラを作って 3 つとも再現し、コミュニティのフォーク Open Rattle では 2 つが修正済み、キーワードの件は未修正とのこと。",
+ "points": [
+  "Anthropic の新言語 Rattle の検証済みパーサで、正しいはずのコードが拒否されるバグが3つ見つかった",
+  "証明が保証するのは仕様との一致で、仕様が作者の意図どおりかまでは保証しない",
+  "ヒントの後の文字リテラル、spec という名の上位トレイト、for の契約節が原因になる",
+  "3つとも別の人が実際にビルドして再現し、コミュニティ版で2つが修正済み"
+ ],
+ "why_you": "形式検証で守ったはずのソフトでも「仕様そのものの誤り」は残るという具体例で、AI が仕様とコードの両方を書く時代の検証のあり方を考える材料になる。",
+ "discussion": "「証明できても、仕様が意図を表しているとは限らない」という筆者の主張には多くの人が同意し、Knuth の「正しさを証明しただけで試してはいない」という言葉を引くコメントがいくつもあった。一方で、Rattle の README には表層言語にまだ意味論がなく、ソースから中間表現への変換は「信頼する（検証していない）」部分だと書かれており、既知のバグ一覧もあるので、タイトルほどの「してやったり」ではないという指摘もある。また、どれも受け入れるべきコードを拒む側の誤りなので、誤って受け入れるよりは安全だとする声もあった。新しい言語なのに文脈で意味が変わるキーワードを入れたことへの批判や、仕様に「直交性（個別に使える構文は組み合わせても使える）」のような性質を足せば防げるのではという提案も出ている。作者の一人を名乗る人は、意図を仕様に落とし込むのは未解決の難題だと認めている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">証明が届く範囲と届かない範囲</text><rect x=\"60\" y=\"250\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"332\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">作者の意図</text><rect x=\"450\" y=\"250\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">仕様</text><text x=\"600\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（実行できる文法）</text><rect x=\"840\" y=\"250\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"332\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">パーサ</text><line x1=\"370\" y1=\"320\" x2=\"440\" y2=\"320\" stroke=\"#c4501a\" stroke-width=\"5\" stroke-dasharray=\"12 8\"/><line x1=\"760\" y1=\"320\" x2=\"830\" y2=\"320\" stroke=\"#2f6b12\" stroke-width=\"6\"/><text x=\"405\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">ずれ：証明できない</text><text x=\"405\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">→ 3つのバグ</text><text x=\"795\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">一致を証明済み</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">証明が守るのは仕様とパーサの一致だけ</text></svg>",
+ "diagram_caption": "証明は仕様とパーサの一致を保証するが、意図とのずれは残る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

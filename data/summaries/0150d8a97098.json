@@ -1,0 +1,26 @@
+{
+ "id": "0150d8a97098",
+ "url": "https://aurorasilicon.org/",
+ "title": "Linux on Apple Silicon M1-M6",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51006486",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:33:48Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Aurora Silicon は、Apple Silicon（Apple が自社で設計した Mac 向けのチップ）を積んだ Mac で Linux を動かすためのオープンソースのプロジェクトです。サイトの説明では、いくつかの Linux ディストリビューション（カーネルとソフトをまとめて配る Linux の版）向けにインストーラーを作っています。あわせてカーネルとドライバー（OS からハードウェアを使うためのソフト）を手直しし、Mac の画面、スピーカー、Wi-Fi を使えるようにしているとしています。対象は M1 から M6 までと MacBook Neo で、ベータ版を出したと告知しています。\n\n看板のディストリビューションは、Omarchy の開発側と共同で作った Omarchy Mac です。インストーラーではほかに Fedora、Arch Linux ARM、Debian、NixOS も入れられます。デスクトップは KDE Plasma、GNOME、最小構成のシェルから選べ、Ubuntu ベースの版も用意されています。さらに、Windows を Mac で直接起動するためのドライバーも開発中としています。\n\n本文はプロジェクトの紹介ページにすぎず、どこまで動くのかや開発体制は書かれていません。コメントによると、このプロジェクトは先行する Asahi Linux とは別のもので、AI を使った開発を認める方針をとっているようです。",
+ "points": [
+  "Apple Silicon 搭載の Mac で Linux を動かすオープンソースのプロジェクトがベータ版を出した。",
+  "M1〜M6 と MacBook Neo が対象で、画面・スピーカー・Wi-Fi が使えるようドライバーを調整している。",
+  "主力は Omarchy Mac。ほかに Fedora、Arch Linux ARM、Debian、NixOS、Ubuntu 系の版も選べる。",
+  "Windows を Mac で直接起動するためのドライバーも開発中だとしている。",
+  "コメントによると、AI を使った開発を認める点で Asahi Linux と方針が違う。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、Mac のハードウェアで macOS 以外の OS を使いたい人や、AI を使ったオープンソース開発の是非に関心がある人には参考になる話題です。",
+ "discussion": "M1 から M6 までのいろいろな機種で数週間から数か月使い、普段使いできる、バッテリーやスリープも問題ないと評価する報告が複数ありました。一方で、看板が Omarchy であることへの反発は強く、AI 任せの粗い作り（いわゆる vibe coding）や、関係者の政治的な姿勢を理由に避けたいという声が目立ちます。\n\nもう一つの大きな論点は Asahi Linux との関係です。AI の利用を認めたから開発が速いと評価する人がいる一方、手で書いたコードを本家に取り込ませる（upstream する）ことを重んじてきた Asahi の努力が報われないと嘆く人もいます。上流への還元や保守性、法的な扱いを心配する声も出ています。ほかに、ローカルでの LLM 推論の性能、ディスクの暗号化、トラックパッドの使い心地についての質問も多く見られました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"62\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">Aurora Silicon の構成</text><rect x=\"60\" y=\"100\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"180\" y=\"145\" font-size=\"28\" text-anchor=\"middle\" fill=\"#ffffff\">Omarchy Mac</text><rect x=\"330\" y=\"100\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"450\" y=\"145\" font-size=\"28\" text-anchor=\"middle\">Fedora</text><rect x=\"600\" y=\"100\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"720\" y=\"145\" font-size=\"28\" text-anchor=\"middle\">Arch Linux ARM</text><rect x=\"60\" y=\"185\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"180\" y=\"230\" font-size=\"28\" text-anchor=\"middle\">Debian</text><rect x=\"330\" y=\"185\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"450\" y=\"230\" font-size=\"28\" text-anchor=\"middle\">NixOS</text><rect x=\"600\" y=\"185\" width=\"240\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"720\" y=\"230\" font-size=\"28\" text-anchor=\"middle\">Ubuntu 系</text><line x1=\"450\" y1=\"300\" x2=\"450\" y2=\"266\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"60\" y=\"300\" width=\"780\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"450\" y=\"345\" font-size=\"28\" text-anchor=\"middle\">インストーラー（デスクトップを選択）</text><line x1=\"450\" y1=\"415\" x2=\"450\" y2=\"381\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"60\" y=\"415\" width=\"780\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"450\" y=\"460\" font-size=\"28\" text-anchor=\"middle\">カーネル・ドライバーの調整</text><rect x=\"880\" y=\"100\" width=\"260\" height=\"385\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"1010\" y=\"250\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">Windows</text><text x=\"1010\" y=\"305\" font-size=\"28\" text-anchor=\"middle\">直接起動の</text><text x=\"1010\" y=\"345\" font-size=\"28\" text-anchor=\"middle\">ドライバー</text><text x=\"1010\" y=\"400\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">開発中</text><line x1=\"450\" y1=\"540\" x2=\"450\" y2=\"496\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"1010\" y1=\"540\" x2=\"1010\" y2=\"496\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"60\" y=\"540\" width=\"1080\" height=\"80\" rx=\"10\" fill=\"#17211b\"/><text x=\"600\" y=\"591\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffffff\">Apple Silicon Mac（M1〜M6・Neo）</text></g></svg>",
+ "diagram_caption": "Mac のハードの上に重なる Aurora Silicon の層",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

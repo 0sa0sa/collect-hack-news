@@ -1,0 +1,26 @@
+{
+ "id": "0fd7a3ba1332",
+ "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+ "title": "Mistral 5 Architecture Notes",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50952276",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:17:56Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Mistralが新シリーズ「Mistral 5」として、Mistral 5 Flash（総パラメータ422B、1トークンの計算で実際に使うのは24B）と小型のMistral 5 Nano（95B-A7B）を公開した。筆者はこの2モデルの構造を解説している。どちらもNVIDIAのNemotronチームと共同で事前学習されたモデルで、全体の作りはNemotron 3.5 Super VLに近い。そのうえで独自の工夫がいくつかある。\n\n1つ目はハイブリッド構成である。Nanoでは40ブロックのうち8つだけがsoftmax注意（全トークンを見比べる通常の注意機構）を使い、残りの32は線形注意（計算量を抑えた注意の一種）を使う。softmax側はMQA（すべてのクエリヘッドが1組のキーと値を共有する方式）を採用し、DeepSeekのスパース注意にならって、各トークンが参照する位置を最大2,048か所に絞る。線形注意側はGated DeltaNetを変形したGated DeltaProductで、固定サイズの記憶行列を1トークンごとに3回続けて更新する。2つ目はShortcut Latent MoE（MoE＝入力ごとに一部の「専門家」ネットワークだけを動かす仕組み）である。ルーターと専門家が注意モジュールより前の入力を受け取るので、動く11個の専門家のうち10個を注意と並行して計算できる。\n\n性能面では、Artificial Analysisの総合指標でFlashはDeepSeek V4.1 Flash 1214とほぼ同点だった。ただしこの評価ではコンテキスト圧縮が使われず、DeepSeekは試行の約41%で文脈が足りなくなり、失敗として数えられている。各社のコーディング用ツールと組み合わせた指標では、DeepSeekが約6点上回った。筆者がDGX SparkでNanoを動かしたところ速度は約22トークン/秒で、Qwen4の4bit版のほうが約2.5倍速く、使うメモリも少なかった。",
+ "points": [
+  "Mistral 5はFlash（422B-A24B）とNano（95B-A7B）の2モデルで、NVIDIAと共同で事前学習された。",
+  "Nanoは40ブロック中8つだけがsoftmax注意で、残りは線形注意のGated DeltaProductを使う。",
+  "softmax注意はMQAとDeepSeek流のスパース化を組み合わせ、参照する位置を最大2,048に絞る。",
+  "Shortcut Latent MoEでは、11個の専門家のうち10個を注意と並行して計算できる。",
+  "総合指標でFlashはDeepSeek V4.1 Flashとほぼ同点だが、コーディング指標では約6点下回った。"
+ ],
+ "why_you": "既存の複数の手法（スパース注意、DeltaNet、Latent MoE）を組み合わせ、効率のために構造をどう変えたかが細かく読める記事で、設計・アーキテクチャへの関心に直接つながります。",
+ "discussion": "複数の研究所の手法を組み合わせた点を挙げて、技術の公開や共有の大切さを評価する声が目立ちます。一方で、効率のための妥協が使い心地に表れるのではという見方や、Flashは稼働パラメータもKVキャッシュ（過去トークンの計算結果の保存領域）もDeepSeekより大きいのに、それほど賢くないという懐疑的な意見もあります。ベンチマークの文脈切れ問題は評価ツール側の欠陥なので、比較に使うべきではないという指摘もありました。実際に動かした人の報告は分かれており、本番環境ではSparkで約63トークン/秒出ているという声がある一方、別の推論環境では出力が無限ループになったという報告もあります。初期層にほぼゼロのニューロンが多いという分析も共有されていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker><marker id=\"g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Shortcut Latent MoE の並列実行</text><rect x=\"50\" y=\"285\" width=\"220\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"160\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ブロック入力</text><rect x=\"360\" y=\"140\" width=\"340\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"530\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">注意モジュール</text><rect x=\"360\" y=\"430\" width=\"340\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"530\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ルーター＋専門家10個</text><rect x=\"800\" y=\"140\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"960\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">共有専門家</text><rect x=\"800\" y=\"430\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"960\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">出力を合流</text><path d=\"M270,320 L355,210\" stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"/><path d=\"M270,360 L355,470\" stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#g)\"/><path d=\"M700,195 L795,195\" stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"/><path d=\"M960,250 L960,425\" stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"/><path d=\"M700,485 L795,485\" stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#g)\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">専門家10個は注意と並行して計算</text></svg>",
+ "diagram_caption": "専門家の大半を注意と並行して計算できる構造",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

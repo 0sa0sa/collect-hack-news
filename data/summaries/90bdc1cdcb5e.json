@@ -1,0 +1,26 @@
+{
+ "id": "90bdc1cdcb5e",
+ "url": "https://arxiv.org/abs/2612.22869",
+ "title": "SHIGURE: Connecting Software Architecture Analysis and Evolution in One Geometry",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/gigi1h/shigure_connecting_software",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:12:07Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "この論文は、ソフトウェア開発で別々の枠組みとして扱われがちな「設計」「テスト設計」「検証と修復」「仕様変更」を、一つの数学的な空間の中で扱おうとするものです。著者らは、代数的アーキテクチャ理論（AAT）にスキームやスタック（代数幾何で使われる、図形を抽象的に扱うための道具）を取り入れた版を SHIGURE と呼んでいます。SHIGURE では、システムが守るべき規則の集まり（Laws）から、構造・量・許される変更を一つの幾何的な空間として組み立てます。この空間の上で「観測できること」と「許される編集操作」を突き合わせると、実装の候補を一つに絞り込めなくても修復を選べる条件が分かる、と論文は主張しています。逆に、修復を決めるのに十分なテスト入力を探すことや、仕様が変わったときに今の設計をそのまま使えるかを判定することにも使える、としています。\n\n実例として、理論の一部を実装した Rust 製のコマンドラインツール ArchSig を使い、Ethereum のクライアントソフト Geth の EIP-4895 の引き出し処理を、診断から再検証までたどっています。ブロックの生成と再実行にまたがる 3 か所の入金処理を項目ごとに独立してオン・オフできるモデルを考えます。そこで、ある 1 つのアカウントについて各経路での残高の増加合計を 1 回だけ読む場合、異常の数を必ず特定できる金額の列と、コスト最小の修正を決められる金額の列が一致することを証明しています。n 個の項目なら、金額の合計の最小値は (3^n - 1)/2 Gwei（Gwei は Ethereum の通貨単位）です。故障を注入できる Geth のテスト実装に選んだ修正を当てると、試したすべてのケースで出力が EIP-4895 導入時の版と一致したとのことです。ただし、これは「試したケースで」の結果です。\n\nさらに論文では、観測・分業・合成・高次の変形の条件を、リズム、時計、オーディオミキサー、リンク機構といった別の題材にも広げています。そのうえで、固定テストと適応的テスト（結果を見て次の入力を変えるテスト）の違いや、1 次の変形が 2 次まで広げられなくなる障害を整理しています。今回渡されたのは要旨（アブストラクト）だけなので、本文の詳しい定義や証明は分かりません。",
+ "points": [
+  "設計・テスト・修復・仕様変更を、規則の集まりから作る一つの幾何空間で扱う",
+  "実装を一つに特定できなくても修復を選べる条件を、観測と編集操作の対比で示す",
+  "Rust 製 CLI の ArchSig で、Geth の EIP-4895 の引き出し処理を診断から再検証まで追った",
+  "異常を特定できる金額列と最小コストの修正を決める金額列が一致することを証明した",
+  "リズムや時計などにも理論を広げ、固定テストと適応的テストの違いを整理した"
+ ],
+ "why_you": "設計・アーキテクチャへの関心と直接つながる論文です。アーキテクチャの分析を、テストや修復、仕様変更といった後の判断にまで数学的につなげようとしています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>別々の段階を一つの空間で扱う</text><rect x='150' y='130' width='900' height='90' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='188' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12' text-anchor='middle'>規則の集まり（Laws）</text><line x1='600' y1='220' x2='600' y2='280' stroke='#5d6962' stroke-width='4'/><polygon points='588,272 612,272 600,292' fill='#5d6962'/><rect x='100' y='300' width='1000' height='300' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='350' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>一つの幾何空間（SHIGURE）</text><rect x='140' y='400' width='280' height='150' rx='12' fill='#e3eeda'/><text x='280' y='465' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>設計と</text><text x='280' y='505' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>テスト設計</text><rect x='460' y='400' width='280' height='150' rx='12' fill='#e3eeda'/><text x='600' y='465' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>検証と</text><text x='600' y='505' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>修復</text><rect x='780' y='400' width='280' height='150' rx='12' fill='#e3eeda'/><text x='920' y='485' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>仕様変更</text><line x1='420' y1='475' x2='452' y2='475' stroke='#5d6962' stroke-width='4'/><line x1='740' y1='475' x2='772' y2='475' stroke='#5d6962' stroke-width='4'/><text x='600' y='645' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>観測と許される編集の対比で判断</text></svg>",
+ "diagram_caption": "Laws から作った一つの空間で、開発の各段階をつなぐ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

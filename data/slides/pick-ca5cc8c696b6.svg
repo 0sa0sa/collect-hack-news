@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="110" font-size="52" font-weight="700">95B のモデルを GPU 1 枚で動かす</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">よく使う部分を GPU に置き、RTX 3090 で毎秒 102.6 トークン</text>
+
+<rect x="48" y="250" width="280" height="200" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="188" y="300" font-size="30" font-weight="700" text-anchor="middle">MoE モデル</text>
+<text x="188" y="342" font-size="30" font-weight="700" text-anchor="middle" fill="#2f6b12">95B</text>
+<text x="188" y="388" font-size="26" text-anchor="middle" fill="#5d6962">専門家の一部</text>
+<text x="188" y="424" font-size="26" text-anchor="middle" fill="#5d6962">だけ選んで計算</text>
+
+<line x1="328" y1="300" x2="436" y2="272" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="328" y1="400" x2="436" y2="428" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="440" y="220" width="400" height="100" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="262" font-size="30" font-weight="700" text-anchor="middle">GPU のメモリ（VRAM）</text>
+<text x="640" y="302" font-size="26" text-anchor="middle" fill="#2f6b12">よく使う専門家</text>
+
+<rect x="440" y="380" width="400" height="100" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="422" font-size="30" font-weight="700" text-anchor="middle">システム RAM 約64GB</text>
+<text x="640" y="462" font-size="26" text-anchor="middle" fill="#5d6962">残りの専門家</text>
+
+<line x1="620" y1="378" x2="620" y2="324" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<text x="640" y="360" font-size="26" fill="#2f6b12">必要なときに転送</text>
+
+<line x1="840" y1="270" x2="926" y2="270" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="930" y="220" width="302" height="100" rx="14" fill="#2f6b12"/>
+<text x="1081" y="282" font-size="30" font-weight="700" text-anchor="middle" fill="#ffffff">GPU で計算</text>
+
+<rect x="930" y="380" width="302" height="100" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1081" y="420" font-size="26" text-anchor="middle" fill="#5d6962">土台: llama.cpp</text>
+<text x="1081" y="460" font-size="26" text-anchor="middle" fill="#5d6962">＋パッチ 1 つ</text>
+
+<line x1="48" y1="512" x2="1232" y2="512" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="62" cy="551" r="7" fill="#2f6b12"/>
+<text x="84" y="560" font-size="26">繰り返し時は 216.7 トークン/秒</text>
+<circle cx="62" cy="601" r="7" fill="#2f6b12"/>
+<text x="84" y="610" font-size="26">12GB の GPU でも動く</text>
+<circle cx="62" cy="651" r="7" fill="#c4501a"/>
+<text x="84" y="660" font-size="26" fill="#c4501a">重みは作者が量子化したもの</text>
+
+<rect x="760" y="528" width="472" height="144" rx="14" fill="#e3eeda"/>
+<text x="782" y="566" font-size="26" fill="#5d6962">RTX 3090・初回の速度</text>
+<text x="782" y="648" font-size="80" font-weight="700" fill="#2f6b12">102.6</text>
+<text x="1030" y="648" font-size="28" fill="#2f6b12">トークン/秒</text>
+</g>
+</svg>

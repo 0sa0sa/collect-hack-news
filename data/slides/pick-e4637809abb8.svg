@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">ESP32-S3でDECT親機を自作</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="700">数ドルのマイコンの無線をソフトで作り替え、市販の子機と通話できた</text>
+<rect x="48" y="214" width="240" height="210" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="168" y="300" font-size="30" font-weight="700" text-anchor="middle">市販の子機</text>
+<text x="168" y="346" font-size="26" fill="#5d6962" text-anchor="middle">GAP対応</text>
+<text x="168" y="382" font-size="26" fill="#5d6962" text-anchor="middle">(共通規格)</text>
+<line x1="296" y1="330" x2="440" y2="330" stroke="#2f6b12" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="368" y="306" font-size="26" fill="#2f6b12" text-anchor="middle">1.9GHz</text>
+<rect x="448" y="214" width="384" height="210" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="272" font-size="32" font-weight="700" text-anchor="middle">ESP32-S3</text>
+<text x="640" y="316" font-size="26" text-anchor="middle">DECT専用チップなし</text>
+<text x="640" y="354" font-size="26" fill="#5d6962" text-anchor="middle">SDR＝ソフトで無線を制御</text>
+<text x="640" y="392" font-size="26" fill="#5d6962" text-anchor="middle">電波・同期・認証を担当</text>
+<line x1="840" y1="330" x2="968" y2="330" stroke="#2f6b12" stroke-width="4" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="904" y="306" font-size="26" fill="#2f6b12" text-anchor="middle">USB</text>
+<text x="904" y="370" font-size="26" fill="#5d6962" text-anchor="middle">音声</text>
+<rect x="976" y="214" width="256" height="210" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1104" y="272" font-size="30" font-weight="700" text-anchor="middle">PCブリッジ</text>
+<text x="1104" y="316" font-size="26" fill="#5d6962" text-anchor="middle">IP電話(SIP)</text>
+<text x="1104" y="354" font-size="26" fill="#5d6962" text-anchor="middle">音声アシスタント</text>
+<text x="1104" y="392" font-size="26" fill="#5d6962" text-anchor="middle">ネット接続を担当</text>
+<rect x="48" y="462" width="400" height="210" rx="16" fill="#e3eeda"/>
+<text x="248" y="562" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">数ppm</text>
+<text x="248" y="610" font-size="26" text-anchor="middle">同期に必要な時計の精度</text>
+<text x="248" y="648" font-size="26" fill="#5d6962" text-anchor="middle">NTP時計と比べ補正</text>
+<circle cx="510" cy="512" r="8" fill="#2f6b12"/>
+<text x="536" y="522" font-size="28">Wi-Fiは使えず、通信はPC側が担う</text>
+<circle cx="510" cy="580" r="8" fill="#5d6962"/>
+<text x="536" y="590" font-size="28">暗号化と複数台接続はまだない</text>
+<circle cx="510" cy="648" r="8" fill="#c4501a"/>
+<text x="536" y="658" font-size="28" fill="#c4501a">認証のない送信は地域により違法</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "b1277eb1dd2c",
+ "url": "https://thijs.net/posts/epstein-files-unshredded",
+ "title": "Unshredding the Epstein Files",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50930817",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T04:00:27Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "2019年8月12日、FBIはジェフリー・エプスタインの私有島リトル・セント・ジェームズを捜索し、ある建物の机の横でシュレッダーにかけられた紙を見つけました。誰がいつ、なぜ裁断したのかは分かっていません。2021年にはギレーヌ・マクスウェルの裁判に向けて、FBIの鑑識ラボが復元を試みています。紙片を60枚の板に貼ってスキャンし、Matchmakerというソフトで画像をつなぎ合わせました。記録上は2,735片を286のグループにまとめていますが、多くはページの隅の数片をつないだだけでした。ソフトが出した復元率の推定値は22.11%です。\n\n筆者は、米司法省（DOJ）が公開した109ページ分の紙片の写真PDFをOpenAIのモデルGPT-6.3 Astraに渡しました。そして、紙片を1枚ずつ切り出し、両面に印字のある紙片は表と裏を対応づけるよう指示しました。切り出された画像は17,637枚です。作業は複数のエージェント（自律的に作業を進めるAIの実行単位）に分けられ、FBIの部分復元やネット上の既知の情報と照らし合わせながら進められました。たとえば職員名簿では、同じ役職名が2つあり一見どちらの行にも合いそうでしたが、裏面の罫線から配置の誤りが分かったといいます。\n\n最終的に、推定9,774片のうち9,741片を配置し、残りは33片です。ただし4,276片は暫定的な配置としています。結果は171枚のパネルとして公開されています。被害者を守るため、FBIの復元で墨消しされていた箇所は同じように伏せ、メールアドレスや電話番号もDOJの方針に従って伏せたとしています。",
+ "points": [
+  "FBIは2019年の捜索でエプスタインの島からシュレッダー片を押収したが、裁断の経緯は不明",
+  "FBIラボの2021年の復元はMatchmakerを使い、推定復元率は22.11%にとどまった",
+  "筆者はDOJ公開の写真PDFからGPT-6.3 Astraで17,637枚の紙片画像を切り出した",
+  "推定9,774片のうち9,741片を配置したが、そのうち4,276片は暫定的な配置",
+  "FBI側で墨消しされた箇所や連絡先は、DOJの方針に合わせて伏せている"
+ ],
+ "why_you": "一致したトピックはありません。AIを使って大量の断片から元の文書を組み立てた実例として、AIの応用や文書の安全な廃棄に関心のある人には参考になると思われます。",
+ "discussion": "技術的な成果を評価する声は多い一方で、復元の正確さを疑う意見もあります。あるコメントは、手書きの紙片で上下の行はつながるのに中央だけが空白になっている箇所を挙げ、偶然合っただけではないかと指摘しました。ページの見出しのように毎ページ同じ位置にある文字は合いやすい、という指摘もあります。復元された中身については、ありふれた事務書類が中心で一般の人には目新しい情報が少ない、という見方が目立ちます。ほかに、クロスカット式シュレッダーや焼却のほうが安全だという話、ぼかしによる墨消しは復元されやすいという警告、従来の機械学習の手法と比べた利点を問う質問、東ドイツの秘密警察シュタージやイラン革命時の手作業による復元といった前例の紹介がありました。富裕層の責任が問われないことへの諦めや、こうした関心は覗き見にすぎないという批判も見られます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>シュレッダー片をAIで復元する流れ</text><rect x='40' y='180' width='250' height='140' rx='12' fill='#e3eeda'/><text x='165' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>DOJ公開の</text><text x='165' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>写真109ページ</text><rect x='330' y='180' width='250' height='140' rx='12' fill='#e3eeda'/><text x='455' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>紙片を切り出し</text><text x='455' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>17,637枚</text><rect x='620' y='180' width='250' height='140' rx='12' fill='#e3eeda'/><text x='745' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>複数エージェント</text><text x='745' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>で照合</text><rect x='910' y='180' width='250' height='140' rx='12' fill='#2f6b12'/><text x='1035' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>9,741片を配置</text><text x='1035' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>推定9,774片中</text><line x1='290' y1='250' x2='325' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='580' y1='250' x2='615' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='870' y1='250' x2='905' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='150' y='430' width='420' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='360' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>FBIの復元（2021年）</text><text x='360' y='535' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>推定復元率 22.11%</text><rect x='630' y='430' width='420' height='140' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='840' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>暫定的な配置</text><text x='840' y='535' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>4,276片</text></svg>",
+ "diagram_caption": "公開写真からAIで紙片を切り出して照合し、ほぼ全片を配置",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

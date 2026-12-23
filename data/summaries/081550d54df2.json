@@ -1,0 +1,26 @@
+{
+ "id": "081550d54df2",
+ "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+ "title": "\"I can't give you that tokenizer\"",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50999227",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:22:24Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文（Claude との会話の共有ページ）は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。\n\n投稿者は、Anthropic が Claude を AI 研究に使うことを制限したと受け止め、その新しい安全策（ガードレール）がどこまで効くかを試しました。投稿者によると、Anthropic は「従来の機械学習」は対象外だと説明していました。それでも Claude は、トークナイザー（文章を単語や記号などの小さな単位に区切るプログラム）を書いてほしいという単純な依頼を断ったといいます。投稿者は、トークン化は LLM（大規模言語モデル）を理解するための最初の一歩なので、学ぶ人への影響が大きいと懸念しています。投稿者は法律分野の AI 研究組織を運営しており、チームをすでに他社のモデルに移したと書いています。\n\nあるコメントは、Anthropic が 2026年12月18日付の発表で、次の Opus モデルから事前学習データ、トークナイザー、モデル構造、最適化手法（optimizer）、スケーリングに関する作業を、モデルの規模に関係なくブロックし、代わりの応答に切り替える方針を示していたと引用しています。同じ Opus 5.6 で拒否されたという報告がある一方、RTF やシェル用のトークナイザーは書けたという報告もあります。どの依頼が止められるかは一定していないようです。",
+ "points": [
+  "本文は取得できず、内容はコメントからの推測に限られる",
+  "Claude にトークナイザーを書くよう頼んだら拒否されたという投稿",
+  "Anthropic はトークナイザー関連の作業を止める方針を発表済みとされる",
+  "同じモデルでも拒否された例と書けた例があり、挙動が一定しない",
+  "投稿者は自分のチームを他社のモデルへ移したと述べている"
+ ],
+ "why_you": "LLM 開発の基礎であるトークナイザー作りが、AI コーディング支援の利用規約や安全策で制限されうることを示す例で、開発ツールの選び方に直接関係します。",
+ "discussion": "批判が大半です。多くの人は、トークナイザーのような基本的な処理まで止めるのは行き過ぎだと見ています。安全を名目に競合を締め出している、上場した会社が自社の立場を守ろうとしている、という見方も目立ちます。オープンウェイトのモデル（重みが公開されたモデル）やローカル実行、特定の会社に縛られない利用方法に移るべきだという意見も多く、解約や返金を求めるよう呼びかける声もあります。一方で、自分の環境では書けたという報告や、「トークナイザーを書いて」だけでは何を区切るのか分からず依頼として曖昧すぎるという指摘もあります。トークナイザーはそれほど秘密にすべき技術なのかと、純粋に疑問を投げかける人もいます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">同じ依頼でも結果が分かれる</text><rect x=\"60\" y=\"260\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">依頼</text><text x=\"220\" y=\"362\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">トークナイザーを書いて</text><rect x=\"460\" y=\"260\" width=\"280\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Claude</text><text x=\"600\" y=\"362\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">新しい安全策</text><line x1=\"380\" y1=\"330\" x2=\"450\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"830\" y=\"150\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">拒否された</text><text x=\"990\" y=\"248\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">投稿者などの報告</text><rect x=\"830\" y=\"390\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">書けた</text><text x=\"990\" y=\"488\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">一部コメントの報告</text><line x1=\"740\" y1=\"310\" x2=\"820\" y2=\"230\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#b)\"/><line x1=\"740\" y1=\"350\" x2=\"820\" y2=\"435\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#c)\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker><marker id=\"b\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker><marker id=\"c\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">※コメントの報告に基づく</text></svg>",
+ "diagram_caption": "トークナイザーの依頼が拒否される場合と通る場合がある",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

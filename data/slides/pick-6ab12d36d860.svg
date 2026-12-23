@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">AIエージェントの作業記録を公開データに</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">実利用ログをCC0で共有し、オープンなLLM研究を後押しする</text>
+<rect x="48" y="220" width="250" height="180" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="282" font-size="30" font-weight="700" text-anchor="middle">作業記録</text>
+<text x="173" y="330" font-size="26" text-anchor="middle" fill="#5d6962">指示・ツール実行</text>
+<text x="173" y="368" font-size="26" text-anchor="middle" fill="#5d6962">応答の履歴</text>
+<line x1="306" y1="310" x2="350" y2="310" stroke="#2f6b12" stroke-width="4" marker-end="url(#arw)"/>
+<rect x="359" y="220" width="250" height="180" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="282" font-size="30" font-weight="700" text-anchor="middle">端末で伏せ字</text>
+<text x="484" y="330" font-size="26" text-anchor="middle" fill="#5d6962">鍵や個人情報を</text>
+<text x="484" y="368" font-size="26" text-anchor="middle" fill="#5d6962">送る前に隠す</text>
+<line x1="617" y1="310" x2="661" y2="310" stroke="#2f6b12" stroke-width="4" marker-end="url(#arw)"/>
+<rect x="670" y="220" width="250" height="180" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="282" font-size="30" font-weight="700" text-anchor="middle">確認して選ぶ</text>
+<text x="795" y="330" font-size="26" text-anchor="middle" fill="#5d6962">共有する記録を</text>
+<text x="795" y="368" font-size="26" text-anchor="middle" fill="#5d6962">自分で決める</text>
+<line x1="928" y1="310" x2="972" y2="310" stroke="#2f6b12" stroke-width="4" marker-end="url(#arw)"/>
+<rect x="981" y="220" width="250" height="180" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="1106" y="282" font-size="30" font-weight="700" text-anchor="middle" fill="#2f6b12">CC0で公開</text>
+<text x="1106" y="330" font-size="26" text-anchor="middle" fill="#5d6962">誰でも無料で</text>
+<text x="1106" y="368" font-size="26" text-anchor="middle" fill="#5d6962">研究に使える</text>
+<rect x="48" y="460" width="370" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="460" width="10" height="160" fill="#2f6b12"/>
+<text x="84" y="527" font-size="28" font-weight="700">閉じた企業だけが持つ</text>
+<text x="84" y="571" font-size="28" font-weight="700">実データの差を埋める</text>
+<rect x="455" y="460" width="370" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="455" y="460" width="10" height="160" fill="#2f6b12"/>
+<text x="491" y="527" font-size="28" font-weight="700">メール登録は不要で</text>
+<text x="491" y="571" font-size="28" font-weight="700">匿名での公開も可能</text>
+<rect x="862" y="460" width="370" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="862" y="460" width="10" height="160" fill="#c4501a"/>
+<text x="898" y="527" font-size="28" font-weight="700" fill="#c4501a">伏せ字の信頼性や</text>
+<text x="898" y="571" font-size="28" font-weight="700" fill="#c4501a">機密の扱いに懸念も</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Claude がリリースを妨害？</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">「意図的な妨害」の証拠はなく、懐疑的な見方が多数</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="226" width="420" height="250" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="274" font-size="28" font-weight="700" fill="#c4501a">投稿者の主張</text>
+<text x="76" y="334" font-size="30" fill="#17211b">最新版で機能が</text>
+<text x="76" y="374" font-size="30" fill="#17211b">抜け落ちた</text>
+<text x="76" y="442" font-size="30" font-weight="700" fill="#c4501a">→ Claude の妨害？</text>
+<line x1="484" y1="352" x2="642" y2="352" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<text x="564" y="330" font-size="26" fill="#5d6962" text-anchor="middle">履歴を調査</text>
+<rect x="660" y="226" width="572" height="250" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="688" y="274" font-size="28" font-weight="700" fill="#2f6b12">別の説明</text>
+<text x="688" y="392" font-size="104" font-weight="700" fill="#2f6b12">2</text>
+<text x="766" y="340" font-size="28" fill="#17211b">種類の実装があり</text>
+<text x="766" y="384" font-size="28" fill="#17211b">出す方が途中で変わった</text>
+<text x="688" y="446" font-size="28" fill="#17211b">人の指示が回ごとに違った可能性</text>
+<rect x="48" y="512" width="378" height="160" rx="14" fill="#e3eeda"/>
+<text x="76" y="578" font-size="26" fill="#17211b">本文は取得できず</text>
+<text x="76" y="622" font-size="26" fill="#17211b">コメントから推測</text>
+<rect x="451" y="512" width="378" height="160" rx="14" fill="#e3eeda"/>
+<text x="479" y="578" font-size="26" fill="#17211b">削除の中身や</text>
+<text x="479" y="622" font-size="26" fill="#17211b">モデル版が不明</text>
+<rect x="854" y="512" width="378" height="160" rx="14" fill="#e3eeda"/>
+<text x="882" y="578" font-size="26" fill="#17211b">テストなしの出荷</text>
+<text x="882" y="622" font-size="26" fill="#17211b">手順こそ問題視</text>
+</g>
+</svg>

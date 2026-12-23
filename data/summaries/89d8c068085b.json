@@ -1,0 +1,33 @@
+{
+ "id": "89d8c068085b",
+ "url": "https://www.youtube.com/watch?v=LctBimd4ewk",
+ "title": "Devine Lu Linvega - Computers in Amber | Øredev 2026",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/5dlyjb/devine_lu_linvega_computers_amber_oredev",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:06:48Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "これは、帆船で暮らす創作集団 Hundred Rabbits の Devine Lu Linvega が Øredev 2026 で行った講演の動画です。全長 10m の船の上では太陽光発電が 200W しかなく、通信も途切れがちです。その環境でゲームを作るうちに、最新の機器ではなく、Windows 95 や昔の Macintosh のような古い環境でも動くことを目指すようになったと語ります。理由は、Flash や Unity、Apple の開発環境、肥大化し続ける Web など、頼っていた土台が何度も使えなくなったからです。講演者は、実際に古いソフトを残してきたのは企業ではなく海賊版とエミュレーター（昔の機械をソフトで再現するもの）だと指摘します。\n\nそこで手本にしたのが、ゲームを仮想マシン（ソフトで作った架空のコンピューター）用に書き、その仮想マシンを各機種へ移植して長く遊べるようにした例です。IBM などの大規模な保存の取り組みが消えていった一方で、数学者のペアノはあえて簡略化したラテン語で論文を書きました。こうした例から、「仕組みが小さいほど長く残る」と考えます。講演者たちは、印刷できるほど短い仕様の 16 ビット仮想マシンを作りました。C 言語で書いた最初の処理系を捨てて自分自身だけで再構築できるようにし、仮想マシンの中で仮想マシンを動かして結果を照らし合わせる検証も行ったといいます。\n\n更新を重ねるのではなく、ソフトに「温度」を与えて、更新するたびに冷やしていき、最後は凍結して手を入れないという考え方も紹介されました。土台が凍れば、その上のソフトも冷えていくという発想です。最後に講演者は、ソフトの保存は技術だけでなく人のつながりの問題であり、自分の小さな世界に閉じこもるべきではないと締めくくりました。",
+ "points": [
+  "200W の太陽光で暮らす帆船生活が、少ない電力で動くソフト作りにつながった",
+  "Flash や Unity、Web などの土台は何度も変わったり消えたりしてきた",
+  "古いソフトを実際に残してきたのは海賊版とエミュレーターだと講演者は見ている",
+  "印刷できるほど短い仕様の 16 ビット仮想マシンを作り、自分自身だけで再構築できるようにした",
+  "ソフトは更新を重ねず、最後は凍結して手を入れないことを目指すという"
+ ],
+ "why_you": "一致した興味トピックはありません。ソフトを何十年も動かし続けるにはどうすればよいか、依存を減らした設計を考えたい人には参考になる講演です。",
+ "discussion": "渡されたコメントは 1 件だけです。そのコメントは、講演で触れられた Alan Kay らの論文「The Cuneiform Tablets of 2015」を紹介しています。講演と同じテーマを扱っており、そのシステムの技術的な詳細がより詳しく書かれているので一読の価値がある、という内容です。賛否が分かれるような議論はなく、講演の背景にある資料を補う情報が寄せられた形です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">土台が凍れば上も冷える</text><rect x=\"250\" y=\"120\" width=\"600\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"550\" y=\"188\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ゲーム・道具</text><rect x=\"250\" y=\"260\" width=\"600\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"4\"/><text x=\"550\" y=\"328\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">その上のシステム</text><rect x=\"250\" y=\"400\" width=\"600\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"550\" y=\"468\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">小さな仮想マシン</text><line x1=\"950\" y1=\"500\" x2=\"950\" y2=\"140\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"950,120 935,150 965,150\" fill=\"#5d6962\"/><text x=\"980\" y=\"180\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">温かい</text><text x=\"980\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">冷えつつある</text><text x=\"980\" y=\"470\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">凍結済み</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">更新のたびに冷やし、最後は凍結する</text></svg>",
+ "diagram_caption": "凍結した仮想マシンの上で、上の層も冷えていく",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=LctBimd4ewk",
+  "title": "Devine Lu Linvega - Computers in Amber | Øredev 2026",
+  "publisher": "Øredev Conference",
+  "minutes": 40,
+  "captions": "auto"
+ }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+    </marker>
+  </defs>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+    <text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Chicane：AI攻撃におとりで対抗</text>
+    <text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">怪しい通信を偽ページへ流し、本物のアプリを守る無料ツール</text>
+    <line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+    <rect x="64" y="250" width="240" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+    <text x="184" y="298" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">AIエージェント</text>
+    <text x="184" y="336" font-size="26" fill="#5d6962" text-anchor="middle">（攻撃側）</text>
+
+    <line x1="308" y1="305" x2="374" y2="305" stroke="#5d6962" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="380" y="250" width="300" height="110" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+    <text x="530" y="298" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">Chicane</text>
+    <text x="530" y="336" font-size="26" fill="#17211b" text-anchor="middle">中継してルール照合</text>
+
+    <line x1="684" y1="290" x2="812" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="716" y="262" font-size="26" fill="#5d6962">合致</text>
+    <line x1="684" y1="330" x2="812" y2="415" stroke="#5d6962" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="680" y="440" font-size="26" fill="#5d6962">不一致</text>
+
+    <rect x="820" y="225" width="400" height="100" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+    <text x="1020" y="266" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">おとりページ</text>
+    <text x="1020" y="304" font-size="26" fill="#17211b" text-anchor="middle">架空データで応答</text>
+
+    <rect x="820" y="370" width="400" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+    <text x="1020" y="411" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">本物のアプリ</text>
+    <text x="1020" y="449" font-size="26" fill="#5d6962" text-anchor="middle">ルール外だけ届く</text>
+
+    <line x1="64" y1="492" x2="1216" y2="492" stroke="#d8ded9" stroke-width="2"/>
+
+    <circle cx="78" cy="541" r="8" fill="#2f6b12"/>
+    <text x="100" y="551" font-size="28" fill="#17211b">ルールに合う通信は偽ページで応答</text>
+    <circle cx="78" cy="595" r="8" fill="#2f6b12"/>
+    <text x="100" y="605" font-size="28" fill="#17211b">訪問者ごとの偽の鍵で後から追跡</text>
+    <circle cx="78" cy="649" r="8" fill="#2f6b12"/>
+    <text x="100" y="659" font-size="28" fill="#17211b">記録→模擬→確認の3段階で導入</text>
+
+    <rect x="720" y="510" width="496" height="162" rx="12" fill="#e3eeda"/>
+    <text x="968" y="580" font-size="64" font-weight="700" text-anchor="middle"><tspan fill="#c4501a">2</tspan><tspan fill="#5d6962"> → </tspan><tspan fill="#2f6b12">0</tspan></text>
+    <text x="968" y="622" font-size="26" fill="#17211b" text-anchor="middle">侵入に成功したAIモデル数</text>
+    <text x="968" y="656" font-size="26" fill="#5d6962" text-anchor="middle">おとり無効→有効（各1回）</text>
+  </g>
+</svg>

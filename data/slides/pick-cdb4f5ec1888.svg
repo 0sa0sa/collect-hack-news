@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">AIベンチマークを鵜呑みにしない</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">スコアは候補の絞り込みに使い、最後は自分の業務で評価する</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="240" font-size="26" font-weight="700" fill="#c4501a">Before</text>
+<rect x="48" y="256" width="300" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="198" y="320" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">スコア1つで</text>
+<text x="198" y="364" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">即決する</text>
+<line x1="368" y1="226" x2="368" y2="406" stroke="#d8ded9" stroke-width="2"/>
+<text x="388" y="240" font-size="26" font-weight="700" fill="#2f6b12">After</text>
+<rect x="388" y="256" width="248" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="512" y="320" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">スコアで絞る</text>
+<text x="512" y="366" font-size="26" fill="#5d6962" text-anchor="middle">候補を大まかに</text>
+<line x1="640" y1="331" x2="680" y2="331" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="686" y="256" width="248" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="810" y="320" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">トレースを読む</text>
+<text x="810" y="366" font-size="26" fill="#5d6962" text-anchor="middle">解いた過程の記録</text>
+<line x1="938" y1="331" x2="978" y2="331" stroke="#2f6b12" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="984" y="256" width="248" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="1108" y="320" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">業務で評価</text>
+<text x="1108" y="366" font-size="26" fill="#5d6962" text-anchor="middle">独自の評価を作る</text>
+<rect x="48" y="452" width="500" height="220" rx="12" fill="#e3eeda"/>
+<text x="298" y="548" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">数分〜1時間</text>
+<text x="298" y="604" font-size="26" fill="#17211b" text-anchor="middle">1つのベンチマークで</text>
+<text x="298" y="644" font-size="26" fill="#17211b" text-anchor="middle">大きな欠陥が見つかった</text>
+<circle cx="604" cy="498" r="8" fill="#c4501a"/>
+<text x="628" y="508" font-size="28" fill="#17211b">採点の誤りや解けない課題が多数</text>
+<circle cx="604" cy="568" r="8" fill="#c4501a"/>
+<text x="628" y="578" font-size="28" fill="#17211b">作成者とAI企業の利害が絡む</text>
+<circle cx="604" cy="638" r="8" fill="#2f6b12"/>
+<text x="628" y="648" font-size="28" fill="#17211b">判断前に解答過程（トレース）を読む</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "id": "15dbc2df4f9b",
+ "url": "https://arxiv.org/abs/2611.34923",
+ "title": "Mixture-of-Loops Transformer",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50982646",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:18:53Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "ループ型Transformer（同じ層の重みを何周も繰り返して使い、計算を深くする設計）は、表現力が上がる代わりに推論が遅くなります。この論文は「ある周回から次の周回へ何を渡すべきか」を問い直しています。従来は残差ストリーム（各層の出力を足し合わせて運ぶ一本の流れ）だけを渡していました。著者らはこれに加えて、アテンションで計算したキーと値（KV）を「記憶」として渡し、層や周回をまたいで選んで読み直す仕組みを提案し、MoLA（Mixture-of-Loops Attention）と名付けています。\n\nこの仕組みを使うモデル群 MoLT には3種類あります。1つ目の MoLT-R は残差を引き継いで表現力を優先します。2つ目の MoLT-KV は、各周回を最初の埋め込みからやり直し、前の周回の KV は自分より前の位置の分だけを読みます。3つ目の U-MoLT は、記憶をつくる部分（エンコーダ）と予測する部分（デコーダ）を分けています。著者らによると、MoLT-KV では同じ位置での周回間の依存がなくなります。そのため、新しいトークンを1つ生成するたびに層の積み重ねを1回通るだけで済む「MoL decoding」ができるとしています。\n\n著者らの報告では、4000億トークンの事前学習で U-MoLT は OLMo3 を上回りました。比較した規模は 700M、1.5B、3B MoE（入力ごとに一部の専門家層だけを使う構成）です。700M では、同じ検証損失に1.7倍少ないトークンで到達しています。約113M の小型モデルの推論時間は 996.6ms で、ループなしの OLMo3（1,000.6ms）とほぼ同じでした。",
+ "points": [
+  "ループ型Transformerは表現力が高い反面、推論が遅いという弱点がある",
+  "周回の間でKVを記憶として渡し、層や周回をまたいで読み直すMoLAを提案",
+  "MoLT-KVは周回を埋め込みからやり直し、前の位置のKVだけを読む",
+  "これにより、1トークンを1回の通過で生成するMoL decodingが可能になったとしている",
+  "U-MoLTは事前学習でOLMo3を上回り、小型モデルでは推論時間もほぼ同じと報告"
+ ],
+ "why_you": "言語モデルの構造を工夫して、性能と推論速度の両方を改善しようとする研究です。ML分野の新しいアーキテクチャの動向として参考になります。",
+ "discussion": "反応は懐疑的な声が中心です。「ループするTransformerに、さらにMoEを組み合わせただけではないか」「数年前に実用的でなかった理由があるのか」と新しさを問うコメントがありました。「mixtureのmixtureか」と命名を皮肉る声もあります。技術的に踏み込んだコメントは2点を指摘しています。1つは、ループすれば1トークンあたりの計算量が増えるので、トークン効率が上がるのは当然だというものです。このコメントは、追加の計算量を考えると改善幅はかなり小さくなると見積もっています。もう1つは、推論時間の比較がハードウェアの理論性能よりずっと遅いことです。このため、実際には別のオーバーヘッドを測っているのではないかと疑問を投げています。一方で、なぜ重要なのか背景を知りたいという声もあり、論文の要旨の数値を貼って補う人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker><marker id=\"g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"70\" font-size=\"40\" fill=\"#17211b\">ループの間で何を渡すか</text><text x=\"310\" y=\"140\" font-size=\"32\" fill=\"#5d6962\">従来のループ</text><text x=\"890\" y=\"140\" font-size=\"32\" fill=\"#2f6b12\">MoLT-KV</text><rect x=\"110\" y=\"170\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"226\" font-size=\"30\" fill=\"#17211b\">周回 r−1</text><line x1=\"310\" y1=\"260\" x2=\"310\" y2=\"380\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"330\" y=\"330\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"start\">残差を渡す</text><rect x=\"110\" y=\"390\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"446\" font-size=\"30\" fill=\"#17211b\">周回 r</text><text x=\"310\" y=\"560\" font-size=\"30\" fill=\"#c4501a\">周回を順番に実行</text><line x1=\"600\" y1=\"120\" x2=\"600\" y2=\"620\" stroke=\"#e3eeda\" stroke-width=\"3\"/><rect x=\"690\" y=\"170\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"226\" font-size=\"30\" fill=\"#17211b\">周回 r−1</text><line x1=\"890\" y1=\"260\" x2=\"890\" y2=\"380\" stroke=\"#2f6b12\" stroke-width=\"4\" stroke-dasharray=\"10 8\" marker-end=\"url(#g)\"/><text x=\"910\" y=\"315\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"start\">KVを記憶に</text><text x=\"910\" y=\"350\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"start\">（前の位置だけ）</text><rect x=\"690\" y=\"390\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"446\" font-size=\"30\" fill=\"#17211b\">周回 r（埋め込みから）</text><text x=\"890\" y=\"560\" font-size=\"30\" fill=\"#2f6b12\">1回の通過で生成</text></g></svg>",
+ "diagram_caption": "残差の代わりにKVを記憶として渡し、生成時の周回を省く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/2611.34923",
+  "title": "Mixture-of-Loops Transformer",
+  "publisher": "arXiv",
+  "minutes": 40,
+  "captions": null
+ }
+}

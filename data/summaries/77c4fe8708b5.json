@@ -1,0 +1,26 @@
+{
+ "id": "77c4fe8708b5",
+ "url": "https://carette.xyz/posts/money_vs_justice/",
+ "title": "The irony behind Anna's Archive shutdown",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/iqgmqg/irony_behind_anna_s_archive_shutdown",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:13:19Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "シャドーライブラリ（著作権者の許可なく書籍や論文を集めて公開するサイト）の Anna's Archive が、数日前に閉鎖されました。筆者によると、何らかの執行措置でサーバーに入れなくなったように見えますが、誰が行ったのかは名乗り出ていません。筆者はこの件から、2011年に起訴された活動家 Aaron Swartz を思い出したと書いています。Swartz は MIT のネットワーク経由で JSTOR（学術論文のデータベース）から約480万本の論文をダウンロードし、最大35年の禁錮刑に問われました。そして公判が始まる前の2013年に、26歳で自ら命を絶ちました。\n\n一方で筆者は、大手AI企業が同じライブラリを学習データに使った例を挙げます。Meta は Llama の学習のために LibGen や Anna's Archive を torrent でダウンロードしたと指摘されています。Anthropic は LibGen を使ったことで15億ドルの和解金を払いましたが、その学習で作ったモデルは今も提供されていると筆者は述べます。Meta の訴訟では、学習はフェアユース（著作権者の許可なく使える例外）だとする判断が出ました。ただ、判事自身は「原告の主張の仕方が悪かっただけ」という趣旨の限定を付けています。\n\n筆者は、知識を開こうとした個人や団体は潰される一方で、同じデータで利益を得る企業は称賛されると批判し、これを偽善以上のものだと結んでいます。Anna's Archive にも倫理的な問題があったことは、筆者自身も認めています。",
+ "points": [
+  "Anna's Archive が閉鎖された。執行措置と思われるが、誰が行ったかは明らかでない",
+  "筆者は、論文を大量にダウンロードして起訴され、自死した Aaron Swartz の件と重ねている",
+  "Meta と Anthropic は、同じシャドーライブラリを AI の学習に使ったと筆者は指摘している",
+  "Meta の訴訟ではフェアユースとする判断が出たが、判事はその範囲を限定している",
+  "個人は罰せられ、企業は称賛されるという非対称を、筆者は偽善だと批判している"
+ ],
+ "why_you": "一致したトピックはありません。ただ、AI の学習データと著作権の問題、そして知識へのアクセスの格差という、技術と社会が交わる論点を扱った記事です。",
+ "discussion": "多くのコメントは筆者に共感し、「金を持つ者がルールを作り、自分は守らない」という不公平を指摘しています。視覚障害のある人からは、正規に購入した本を自分の読書ソフトで読むために、海賊版を入手し直しているという声がありました。学習に使った後で他の人が使えないよう燃やした、という皮肉もあります。Napster 訴訟と比べて、時代とともに評価が変わったと見る意見も出ています。反対に、閉鎖の原因は Anna's Archive が Spotify の楽曲にまで手を広げたことだという見方もあります。一般の人は、入手困難な本や論文と人気アーティストの新譜をはっきり区別している、という主張です。ほかに、オープンウェイトのモデルを、知識を非常に損失の大きい形で圧縮・保存したものと見る意見や、デジタルデータのコピーを禁じる権利そのものを否定する強い意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">同じ知識、異なる扱い</text><rect x=\"470\" y=\"130\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">論文・書籍</text><text x=\"600\" y=\"212\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">シャドーライブラリ</text><line x1=\"520\" y1=\"230\" x2=\"330\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"230\" x2=\"870\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"80\" y=\"320\" width=\"480\" height=\"290\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">誰でも読めるように</text><text x=\"320\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Swartz：起訴され自死</text><text x=\"320\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Anna's Archive：閉鎖</text><text x=\"320\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">→ 罰せられる</text><rect x=\"640\" y=\"320\" width=\"480\" height=\"290\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">AIの学習に</text><text x=\"880\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Meta：フェアユース判断</text><text x=\"880\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Anthropic：和解金</text><text x=\"880\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">→ モデルは残る</text></svg>",
+ "diagram_caption": "同じ書籍・論文の利用でも、個人と企業で扱いが分かれたという筆者の対比",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

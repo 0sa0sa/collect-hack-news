@@ -1,0 +1,26 @@
+{
+ "id": "8d684f215d0c",
+ "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+ "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51002442",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:23:04Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルによれば、投稿者は自分のWebサイトに対するXSS（悪意あるスクリプトをページに埋め込まれる脆弱性）の監査をClaudeに頼んだものの、「Defense Access」という防御目的向けの利用資格がないことを理由に、最後までやってもらえなかったようです。あるコメントは、投稿者が約737ドルを払ったうえで拒否されたと読み取っていますが、詳しい経緯は本文からは確認できません。\n\nコメント欄には、似た体験談が多く集まっています。自分のリポジトリからビルドしたWASM（ブラウザなどで動くバイナリ形式）のデバッグがCodexの安全機能に止められた例や、セキュリティ研究者向けの制度に入っていてもOpus 5.5の一部のサブエージェントが制限された例が挙がっています。後者の投稿では、OpenAIのDaybreakは同じコードから新しい脆弱性と攻撃コードを見つけたと書かれています。\n\nその一方で、業務でOpusを使ったセキュリティ監査では一度も拒否されなかったという声や、ソースコードを渡すのか、稼働中のサイトに向けるのかで扱いが変わるのではないかという指摘もありました。",
+ "points": [
+  "本文は取得できず、内容は議論のコメントから推し量ったもの",
+  "自分のサイトのXSS監査を、Claudeが利用資格を理由に完了しなかったとされる",
+  "Codexなど他社のモデルでも、自分のコードの解析が止められたという報告が相次いだ",
+  "ソースコードを対象にすれば拒否されにくいという反論や、運用方法を尋ねる声もある",
+  "攻撃者は制限の少ないオープンモデルを使える、という非対称さが論点になった"
+ ],
+ "why_you": "LLMエージェントにセキュリティ監査やデバッグを任せるとき、モデル側の安全制限が業務の妨げになり得ることを示す事例で、AIエージェントやLLM開発でモデルや提供元を選ぶ際の判断材料になります。",
+ "discussion": "大半のコメントはAnthropicに批判的で、正当な防御目的の作業まで拒否するのはおかしいという意見が目立ちます。特に多いのは、攻撃する側は制限の少ないオープンモデル（DeepSeekやGLMなど）を自由に使えるのに、防御する側だけが縛られているという指摘です。中国系のモデルや他社のモデルに乗り換えるという声や、本番の処理を特定のモデルに頼る危うさを挙げる声もありました。反対に、所有を証明できない稼働中のサイトへの監査依頼を止めるのは理解できるという意見、業務では拒否されていないという報告もあります。さらに、オープンモデルも脆弱なコードを書いたり重みが改ざんされたりする恐れがあり、手放しには信頼できないという慎重な指摘も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">議論で指摘された非対称さ</text><rect x=\"80\" y=\"150\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"310\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">防御する側</text><text x=\"310\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">自分のサイトを監査</text><text x=\"310\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">↓</text><text x=\"310\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">最先端モデルに依頼</text><text x=\"310\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">↓</text><text x=\"310\" y=\"505\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">資格不足で拒否</text><rect x=\"660\" y=\"150\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"890\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\">攻撃する側</text><text x=\"890\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">他人のサイトを探る</text><text x=\"890\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">↓</text><text x=\"890\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">オープンモデルを使用</text><text x=\"890\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">↓</text><text x=\"890\" y=\"505\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">制限なく実行</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（コメント欄の主張を図にしたもの）</text></svg>",
+ "diagram_caption": "防御する側だけが縛られるというコメント欄の主張",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

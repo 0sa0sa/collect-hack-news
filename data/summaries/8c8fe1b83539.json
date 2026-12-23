@@ -1,0 +1,26 @@
+{
+ "id": "8c8fe1b83539",
+ "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
+ "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50960211",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:14:12Z",
+ "status": "ok",
+ "reading_minutes": 41,
+ "summary": "この記事は、M5 Max 搭載の MacBook で Linux を動かし、その上で Cyberpunk 2077 を何度も計測した結果の一覧表です。取得できた本文は表だけで、解説の文章はありません。表には 2026年11月18日の深夜から翌日にかけての数百回分の計測が並んでいます。各行には計測名、出力解像度、平均 FPS（1秒あたりに描画できた画面の枚数）、最低 FPS が載っています。解像度は 1024×768 から 3840×2160（4K）まであります。\n\n4K 出力の平均 FPS は、最初の計測で約15でした。設定を変えるたびに少しずつ上がり、後半では25〜29前後になっています。計測名に fg（フレーム生成。描いた画面の間に推定した画面を差し込み、表示枚数を増やす技術）が付いた回は30台後半まで上がっています。低めの解像度では、1920×1200 で約52、1280×720 で約52の回がありました。ただ、取得できた範囲には、タイトルにある「70fps」に当たる行は見つかりません。表が途中で切れているため、どの条件で70fpsが出たのかは本文からは分かりません。\n\n計測名には Proton（Windows のゲームを Linux で動かす互換レイヤー）、FEX（x86 向けのプログラムを ARM の CPU で動かす変換ソフト）、vkd3d、mesa、ファン設定などの語が見えます。こうした部品を一つずつ調整し、そのつど効果を比べていったと思われます。ただし、それぞれの変更の中身は書かれていません。",
+ "points": [
+  "M5 Max 搭載の MacBook で Linux を動かし、Cyberpunk 2077 の計測を数百回繰り返した記録。",
+  "4K 出力の平均 FPS は、初回の約15から調整を重ねて25〜29前後まで上がった。",
+  "フレーム生成を使った回では、4K でも平均30台後半の FPS が出ている。",
+  "1920×1200 や 1280×720 では平均50を超える回もあった。",
+  "取得できた表には「70fps」の行が見当たらず、その条件は本文からは分からない。"
+ ],
+ "why_you": "一致した興味トピックはありません。Apple Silicon の Mac で Linux 経由で Windows 向けの重いゲームを動かす試みとして、ハードウェアや互換レイヤーに関心のある人向けの話題です。",
+ "discussion": "反応は大きく二つに分かれています。一つは「最上位クラスとはいえ、レイトレーシングを有効にしてこのフレームレートなら立派だ」と性能を評価する声です。もう一つは「同じ値段ならゲーミングノートやゲーム機のほうがずっと速い」という費用対効果の批判です。後者には「その指摘は要点を外している」という反論も付いています。Cyberpunk 2077 にはもともと Mac 版があるので比べてみたい、x86 版を FEX で動かしているのか知りたい、という技術的な質問も出ました。投稿者本人と名乗る人が質問を受け付けています。ほかには、AI エージェントによるゲーム移植への期待、別の M4 Pro 機でも Aurora Linux で他のゲームが快適に動いたという報告、画面本来の解像度での計測を求める声がありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">4K出力の平均FPS（抜粋）</text><line x1=\"90\" y1=\"560\" x2=\"1130\" y2=\"560\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"130\" y=\"405\" width=\"180\" height=\"155\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">14.95</text><text x=\"220\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">初回</text><rect x=\"400\" y=\"327\" width=\"180\" height=\"233\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"490\" y=\"312\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">22.52</text><text x=\"490\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">調整の途中</text><rect x=\"670\" y=\"291\" width=\"180\" height=\"269\" fill=\"#2f6b12\"/><text x=\"760\" y=\"276\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">25.91</text><text x=\"760\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">調整の後半</text><rect x=\"940\" y=\"160\" width=\"180\" height=\"400\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"1030\" y=\"145\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">38.59</text><text x=\"1030\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">フレーム生成</text></svg>",
+ "diagram_caption": "4K出力の平均FPSの推移（表の一部を抜粋）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

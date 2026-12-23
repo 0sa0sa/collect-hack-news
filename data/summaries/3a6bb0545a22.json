@@ -1,0 +1,26 @@
+{
+ "id": "3a6bb0545a22",
+ "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+ "title": "Google releases an open-source tool that reduces coding agent token usage",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50967147",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:09:26Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Google Cloud は、AI コーディングエージェント（自分でコードを読み書きして作業を進める AI）が使うトークン（LLM が処理する文字の単位で、利用料金の基準）を減らすためのオープンソースのツール「SpannerCG」を発表しました。同社によると、エージェントは大きなコードベースで grep などを使ってファイルを探すだけで、会話のターンやトークンの 40〜60% を使ってしまうことがあります。しかも、一度読み込んだファイルはその後のターンでも毎回送り直されるので、コストが積み上がっていきます。\n\nSpannerCG は、関数などの定義、呼び出し関係、リポジトリをまたぐ依存関係を解析し、Google のデータベース Spanner の上にコードグラフ（コードのつながりを網の目として表したデータ）を作ります。エージェントは MCP（AI ツールと外部機能をつなぐ共通の規格）を通じてこのグラフに問い合わせ、必要なコード片や呼び出し元、変更が影響する範囲だけを受け取ります。Claude Code、Google Antigravity、OpenAI Codex に対応しているとしています。\n\nGoogle の社内比較では、トークンは最大 50%、ツール呼び出しは最大 65% 減ったとしていますが、効果はコードの構造や言語、モデルの設定によって違うとも書いています。ソースコードは利用者の環境に残し、グラフのメタ情報は利用者自身の Spanner インスタンスに保存する仕組みです。CI/CD（コードの自動テスト・配布の仕組み）で一度インデックスを作っておけば、チーム全員が同じグラフを使えます。",
+ "points": [
+  "SpannerCG はコードをグラフにして Spanner に保存し、MCP 経由でエージェントに渡すツール",
+  "ファイルを総当たりで読む代わりに、必要なコード片だけを問い合わせて取り出す",
+  "Google の社内比較ではトークン最大50%減、ツール呼び出し最大65%減としている",
+  "ソースは手元に残し、グラフ情報は利用者自身の Spanner に置く設計",
+  "CI/CD で一度インデックスを作ればチーム全体で共有でき、差分だけの更新にも対応"
+ ],
+ "why_you": "AI エージェントを大きなコードベースで動かすときに問題になるトークンの消費と、コンテキスト（AI に渡す情報）の管理について、具体的な対策を示した記事です。MCP を使ったツール連携の実例としても参考になります。",
+ "discussion": "冷ややかな反応が目立ちました。多くの人が「Sourcegraph などがすでにやってきたことで新しくない」と指摘しています。また、Spanner という Google のサービスが前提になっている点を問題視する声が多く、「ローカルで動けば十分なのに」「本当のオープンソースではなく、クライアントにすぎない」「タイトルが誤解を招く」といった批判が出ました。一方で、SQLite で動く版がすでにあると指摘し、それを元にした派生版を作ったという報告もありました。効果についても意見が分かれ、「最近のモデルは道具を少なくしたほうが良い結果が出る」「エージェントはこの種のツールを使うよう訓練されていないので、使いたがらない」という疑問が出ています。ほかに、CI で同期したグラフと手元の未コミットの変更がずれる場合を、ベンチマークに含めるべきだという提案もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">コードの探し方の違い</text><rect x=\"60\" y=\"120\" width=\"500\" height=\"480\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\">従来：ファイル探索</text><rect x=\"110\" y=\"215\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#f3f3f3\"/><text x=\"310\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">grep で何度も検索</text><rect x=\"110\" y=\"325\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#f3f3f3\"/><text x=\"310\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ファイルを丸ごと読む</text><rect x=\"110\" y=\"435\" width=\"400\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">毎ターン送り直され</text><text x=\"310\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">トークンが増える</text><rect x=\"640\" y=\"120\" width=\"500\" height=\"480\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">SpannerCG：グラフ照会</text><rect x=\"690\" y=\"215\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#ffffff\"/><text x=\"890\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">コードグラフに問い合わせ</text><rect x=\"690\" y=\"325\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#ffffff\"/><text x=\"890\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">必要な断片と影響範囲</text><rect x=\"690\" y=\"435\" width=\"400\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">トークン最大50%減</text><text x=\"890\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">ツール呼出し最大65%減</text><text x=\"600\" y=\"645\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">数値は Google の社内比較による</text></svg>",
+ "diagram_caption": "総当たりのファイル探索をグラフへの問い合わせに置き換える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

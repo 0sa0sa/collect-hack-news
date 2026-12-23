@@ -1,0 +1,26 @@
+{
+ "id": "64adf28bebc6",
+ "url": "https://news.ycombinator.com/item?id=51002896",
+ "title": "Ask HN: Where did you move to from Claude Code",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51002896",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:24:30Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。この投稿は Hacker News の「Ask HN」（利用者がほかの利用者に質問する形式）で、Claude Code（Anthropic 社のコーディング用 AI エージェント）から乗り換えた先を尋ねたものと思われます。\n\nコメントでよく挙がった乗り換え先は三つあります。OpenAI の Codex と Astra 6.3 というモデルの組み合わせ、Google の Antigravity と Gemini Neon の組み合わせ、そして OpenCode や pi のようなオープンソースのハーネス（モデルに作業をさせる外側の道具）です。ハーネスとモデルを分けて選ぶ人も目立ちました。DeepSeek や Mistral などの安いモデルを使う、小さなモデルに作業の振り分けを任せる、といった工夫で費用が大きく下がったという報告があります。手元のマシンで動かすローカルモデル（Qwen4 など）を併用する人もいます。\n\nコメントから読み取れる乗り換えの理由は、利用枠（週ごとや 5 時間ごとの上限）が厳しいこと、応答が説教くさく感じられること、一つの企業に頼りきりになりたくないこと、などです。一方で、Claude を使い続けている人や、そもそも AI にお金を払わない人のコメントもあります。全員が離れたわけではありません。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かることに限られる",
+  "乗り換え先は Codex＋Astra 6.3 と Antigravity＋Gemini Neon が目立つ",
+  "OpenCode や pi などオープンソースのハーネスに移る人も多い",
+  "安いモデルや作業の自動振り分けで費用を大きく減らしたという報告がある",
+  "利用枠の厳しさや、特定企業への依存を避けたいことが理由に挙がる"
+ ],
+ "why_you": "AI エージェントを使った開発で、どのハーネスとモデルを組み合わせるかを実際の利用者が比べており、道具選びの判断材料になります。",
+ "discussion": "多くの人が、モデルを一つの会社に固定せず、ハーネスとモデルを分けて選ぶ方針を挙げています。最先端の高性能モデルは日常の開発には要らず、安いモデルで十分という意見がある一方で、難しい問題には上位モデルが強いという声もあり、使い分けを勧める人が多いです。Anthropic への強い不信を書いたコメントがある一方、Codex のクラウド版でのデータの扱いを理由に Claude に残ったという人もいます。Antigravity は、モデルは高く評価されていますが、ハーネスや利用枠への不満も出ています。",
+ "diagram_svg": null,
+ "diagram_caption": null,
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

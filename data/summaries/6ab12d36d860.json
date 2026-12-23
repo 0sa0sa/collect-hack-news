@@ -1,0 +1,25 @@
+{
+ "id": "6ab12d36d860",
+ "url": "https://commontraces.org/",
+ "title": "Upload your agent logs to accelerate open-source LLM research",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50996047",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:24:09Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "commontraces は、AIコーディングエージェントの実際の作業記録を利用者から集めて公開する、クラウドソーシングのプロジェクトです。作業記録はトレースと呼ばれ、エージェントへの指示、ツールの実行、応答などの一連の履歴を指します。投稿されたトレースは CC0（著作権を放棄し、パブリックドメインとして誰でも無料で使えるようにする仕組み）で公開されます。個人でも組織でも、自由にダウンロードして使えます。\n\nサイトは背景をこう説明しています。クローズドなAI企業は自社製品を通じて大量の実セッションを見られ、それを学習データに使えます。一方、オープンソースのコミュニティやオープンウェイト（モデルの重みを公開する方式）の開発組織には、そうしたデータがほとんどありません。この差を埋めて、オープンなLLM研究を加速することが目標だとしています。\n\nプライバシーについては、アップロード用のCLIが鍵や個人情報を利用者の端末上で伏せ字にするといいます。共有したくないセッションは、自分のエージェントを使って除外の印を付けられます。アカウント作成にメールアドレスは要らず、匿名で公開すれば作者の情報は保存しないとしています。投稿の手順は次のとおりです。CLIを入れてログインし、エージェントに共有を手伝わせる文面を貼るか、TUI（端末上の操作画面）で共有するセッションを選びます。内容を確認してから公開します。プロジェクト自体もオープンソースです。",
+ "points": [
+  "実際のコーディングエージェントの作業記録を集め、CC0で誰でも使えるよう公開する。",
+  "実利用データを閉じたAI企業だけが持つ状況を変え、オープンなLLM研究を後押しする狙い。",
+  "鍵や個人情報は端末上で伏せ字にされ、匿名で公開することも選べるとしている。",
+  "CLIやTUIで共有するセッションを選び、内容を確認してから公開する手順になっている。"
+ ],
+ "why_you": "AIエージェントやLLM開発に関心のある読者にとって、エージェントの実利用ログをオープンなモデル開発の学習データとして共有する新しい動きを知る材料になります。",
+ "discussion": "構想を歓迎する声がある一方で、懸念も多く出ています。目立つのは、伏せ字処理を信用できるのか、秘密情報が残らないか、共有したトレースから利用者が特定されてアカウント停止につながらないか、という心配です。価値のある記録ほど業務上の機密を含むので共有できない、というジレンマの指摘もあります。実質的には蒸留（大きなモデルの出力で別のモデルを学習させる手法）ではないかという見方や、閉じたモデルは本当の推論過程を見せないので効果は限られるという意見も出ています。意図的に質の悪いトレースが混ぜられる汚染を心配する声もあります。データ量の増え方や保管方法、標準形式の必要性を論じる人もいれば、そもそも有料サービスを解約して別の提供元にお金を回すべきだという主張も見られました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">commontraces の流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"200\" width=\"250\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"165\" y=\"265\">エージェント</text><text x=\"165\" y=\"305\">の作業記録</text><rect x=\"330\" y=\"200\" width=\"250\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"455\" y=\"265\">手元の端末で</text><text x=\"455\" y=\"305\">個人情報を除去</text><rect x=\"620\" y=\"200\" width=\"250\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"745\" y=\"265\">内容を確認</text><text x=\"745\" y=\"305\">して公開</text><rect x=\"910\" y=\"200\" width=\"250\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1035\" y=\"265\" fill=\"#2f6b12\">CC0で</text><text x=\"1035\" y=\"305\" fill=\"#2f6b12\">誰でも利用可</text></g><g stroke=\"#5d6962\" stroke-width=\"4\"><line x1=\"292\" y1=\"275\" x2=\"326\" y2=\"275\" marker-end=\"url(#a)\"/><line x1=\"582\" y1=\"275\" x2=\"616\" y2=\"275\" marker-end=\"url(#a)\"/><line x1=\"872\" y1=\"275\" x2=\"906\" y2=\"275\" marker-end=\"url(#a)\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"40\" y=\"450\" width=\"540\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"520\" fill=\"#5d6962\">閉じた企業は実データを保有</text><rect x=\"620\" y=\"450\" width=\"540\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"520\" fill=\"#2f6b12\">オープン側は共有で補う</text></g></svg>",
+ "diagram_caption": "作業記録が端末で処理され公開されるまで",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

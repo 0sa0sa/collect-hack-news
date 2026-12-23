@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="110" font-size="52" font-weight="bold" fill="#17211b">Starship、両段を塔で回収</text>
+<text x="64" y="165" font-size="30" fill="#2f6b12">1回の飛行で軌道ロケット全体を回収、史上初と報道</text>
+<rect x="64" y="215" width="200" height="235" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="164" y="322" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">打ち上げ</text>
+<text x="164" y="362" font-size="26" fill="#5d6962" text-anchor="middle">12月21日</text>
+<line x1="264" y1="260" x2="326" y2="260" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="264" y1="390" x2="326" y2="390" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="330" y="215" width="360" height="90" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="510" y="270" font-size="26" font-weight="bold" fill="#17211b" text-anchor="middle">1段目 ブースター</text>
+<rect x="330" y="330" width="360" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="510" y="400" font-size="26" font-weight="bold" fill="#17211b" text-anchor="middle">2段目 宇宙船</text>
+<line x1="690" y1="260" x2="756" y2="260" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="690" y1="390" x2="756" y2="390" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="760" y="215" width="472" height="90" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="996" y="270" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">約6.5分後に塔で回収</text>
+<rect x="760" y="330" width="472" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="996" y="380" font-size="26" fill="#17211b" text-anchor="middle">衛星24基を放出し地球14周</text>
+<text x="996" y="422" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">約22.5時間後に塔で回収</text>
+<text x="64" y="495" font-size="26" fill="#5d6962">回収＝発射塔の2本のアーム（通称「箸」）で受け止める</text>
+<circle cx="74" cy="541" r="7" fill="#2f6b12"/>
+<text x="92" y="550" font-size="26" fill="#17211b">両段とも状態良好、再飛行の予定</text>
+<circle cx="74" cy="585" r="7" fill="#2f6b12"/>
+<text x="92" y="594" font-size="26" fill="#17211b">完全再使用ロケットに近づく一歩</text>
+<circle cx="74" cy="629" r="7" fill="#2f6b12"/>
+<text x="92" y="638" font-size="26" fill="#17211b">次の課題は再飛行までの整備速度</text>
+<rect x="700" y="515" width="532" height="157" rx="12" fill="#e3eeda"/>
+<text x="730" y="628" font-size="80" font-weight="bold" fill="#2f6b12">2枚</text>
+<text x="920" y="575" font-size="26" font-weight="bold" fill="#17211b">耐熱タイルの損失</text>
+<text x="920" y="615" font-size="26" fill="#17211b">約1万9千枚のうち</text>
+<text x="920" y="652" font-size="26" fill="#5d6962">（SpaceX発表）</text>
+</g>
+</svg>

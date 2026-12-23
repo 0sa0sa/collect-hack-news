@@ -1,0 +1,26 @@
+{
+ "id": "efb9f0e13094",
+ "url": "https://lobste.rs/s/ptiq4n/i_want_write_good_documentation_how_do_i",
+ "title": "I want to write good documentation, how do I become a better technical writer?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ptiq4n/i_want_write_good_documentation_how_do_i",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:33:40Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。投稿は「良いドキュメントを書きたいが、どうすれば技術文書の書き手として上達できるか」という相談で、元テクニカルライターを含む多くの人が、本や考え方、練習法を勧めています。\n\nよく挙がった本や教材は次のとおりです。Diátaxis（ドキュメントをチュートリアル・手順・リファレンス・解説といった種類に分けて整理する考え方）、Google の無料講座 Technical Writing、Zinsser の『On Writing Well』、Williams らの『Style』、『Docs for Developers』、『Every Page Is Page One』など。あるコメントは、良いドキュメントを「読者が作業に必要な知識から、読者がすでに持っている知識を引いたもの」とする式を紹介し、読者を知ることの大切さを強調しています。\n\n練習法として目立ったのは、ジャンルを問わず多く読むこと、書いた文章を声に出して読むこと、好きな文章を分析してその文体で書き直すこと、実際の読者に読んでもらって確かめることです。機能が「何をするか」だけでなく「いつ・なぜ使うか」を書くべきだという意見や、書いているうちに不要な複雑さに気づいたら、文書ではなく製品を直すべきだという指摘もありました。",
+ "points": [
+  "本文は取得できず、内容はコメントからのみ分かる。",
+  "Diátaxis や Google の技術文書講座、『On Writing Well』などが繰り返し勧められた。",
+  "読者が何を知っていて何が足りないかを見極めることが基本だとされた。",
+  "多く読む、声に出して読む、読者に試してもらうといった練習法が挙がった。",
+  "「いつ・なぜ使うか」を伝え、不要な複雑さは製品側で直すべきだという意見があった。"
+ ],
+ "why_you": "一致した興味トピックはありませんが、ソフトウェアに関わる人なら誰でも書くことになるドキュメントの質を上げるための、実用的な教材と練習法がまとまっています。",
+ "discussion": "コメントはほぼ全員が助言を出す形で、大きな対立はありません。分かれたのは重点の置き方です。Diátaxis のような枠組みを勧める人がいる一方で、「全体の整理には役立つが、個々の文書の書き方の指針としては弱い」「そのまま設計図として使うのは避けたい」という慎重な声もありました。文体については、機械的な文章より人間らしい語り口のほうが読みやすいという意見、ドキュメントは事実の羅列ではなく物語として書くべきだという意見が出ています。LLM（大規模言語モデル）は調べものや校正の相手には使ってよいが、書き手にはしないほうがよいという意見もありました。大学院で論文を書くことや、自分で本を書くことを勧める半分冗談の書き込みもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">技術文書が上達するまでの流れ</text><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"70\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">読む</text><text x=\"220\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">多く読み分析する</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">書く</text><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">読者を想定する</text><rect x=\"830\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">確かめる</text><text x=\"980\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">音読・読者の反応</text><line x1=\"375\" y1=\"300\" x2=\"440\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"300\" x2=\"820\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><path d=\"M980,405 C980,520 220,520 220,410\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">これを繰り返して上達する</text><text x=\"600\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">複雑すぎるなら製品を直す</text></svg>",
+ "diagram_caption": "コメントで勧められた、読む・書く・確かめるの繰り返し",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

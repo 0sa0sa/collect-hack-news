@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">ブラウザで動く0.74 MBの音声合成</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">蒸留と専用エンジンで、品質を保ったまま極小・高速に</text>
+
+<rect x="48" y="226" width="250" height="134" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="173" y="284" font-size="28" text-anchor="middle" font-weight="bold">Kokoro-82M</text>
+<text x="173" y="328" font-size="26" text-anchor="middle" fill="#5d6962">元の大きなモデル</text>
+
+<line x1="304" y1="293" x2="340" y2="293" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="348" y="226" width="250" height="134" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="473" y="284" font-size="28" text-anchor="middle" font-weight="bold">Paradee-8M</text>
+<text x="473" y="328" font-size="26" text-anchor="middle" fill="#5d6962">蒸留で小型化</text>
+
+<line x1="604" y1="293" x2="640" y2="293" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="648" y="226" width="250" height="134" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="773" y="284" font-size="28" text-anchor="middle" font-weight="bold">Heart v4</text>
+<text x="773" y="332" font-size="34" text-anchor="middle" font-weight="bold" fill="#2f6b12">0.74 MB</text>
+
+<text x="48" y="408" font-size="26" fill="#5d6962">蒸留＝大きなモデルの振る舞いを小さなモデルに学ばせる</text>
+<text x="48" y="448" font-size="26" fill="#5d6962">さらに重みを4〜8ビットに圧縮、専用エンジンpdnを自作</text>
+
+<rect x="930" y="220" width="302" height="240" rx="12" fill="#e3eeda"/>
+<text x="1081" y="276" font-size="26" text-anchor="middle">実時間の約</text>
+<text x="1081" y="356" font-size="64" text-anchor="middle" font-weight="bold" fill="#2f6b12">1,300倍</text>
+<text x="1081" y="414" font-size="26" text-anchor="middle" fill="#5d6962">CPU 1コアで生成</text>
+
+<rect x="48" y="492" width="376" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="48" y="492" width="10" height="150" fill="#2f6b12"/>
+<text x="80" y="555" font-size="26">サーバーもGPUも不要</text>
+<text x="80" y="600" font-size="26">ブラウザだけで動く</text>
+
+<rect x="452" y="492" width="376" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="452" y="492" width="10" height="150" fill="#2f6b12"/>
+<text x="484" y="555" font-size="26">自然さ・誤り率は</text>
+<text x="484" y="600" font-size="26">元のモデルと同程度</text>
+
+<rect x="856" y="492" width="376" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="856" y="492" width="10" height="150" fill="#c4501a"/>
+<text x="888" y="555" font-size="26" fill="#c4501a">他の9種の声は約5 MB</text>
+<text x="888" y="600" font-size="26" fill="#c4501a">速さは約80倍どまり</text>
+</g>
+</svg>

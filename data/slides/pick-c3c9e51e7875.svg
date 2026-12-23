@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">WHERE句、DBはどこまで単純化する？</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">多くのDBは条件の単純化が苦手で、無駄な全件読み込みが起きる</text>
+<line x1="48" y1="195" x2="1232" y2="195" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="300" width="320" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="345" font-size="26" fill="#5d6962" text-anchor="middle">決して成り立たない条件</text>
+<text x="208" y="397" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">x &gt; 5 AND x &lt; 3</text>
+<line x1="372" y1="345" x2="432" y2="295" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="372" y1="385" x2="432" y2="435" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="440" y="230" width="380" height="120" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="630" y="280" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">見抜けないDB</text>
+<text x="630" y="323" font-size="26" fill="#17211b" text-anchor="middle">全件を読んでしまう</text>
+<rect x="440" y="380" width="380" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="630" y="430" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">見抜くDB</text>
+<text x="630" y="473" font-size="26" fill="#17211b" text-anchor="middle">読み込みそのものを省く</text>
+<rect x="860" y="230" width="372" height="280" rx="12" fill="#e3eeda"/>
+<text x="1046" y="280" font-size="26" fill="#5d6962" text-anchor="middle">最適に計画できた割合</text>
+<text x="1046" y="395" font-size="110" font-weight="700" fill="#2f6b12" text-anchor="middle">58%</text>
+<text x="1046" y="445" font-size="26" fill="#17211b" text-anchor="middle">最高（Calcite）</text>
+<text x="1046" y="488" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">SQLiteは12%</text>
+<circle cx="62" cy="556" r="7" fill="#2f6b12"/>
+<text x="84" y="565" font-size="26" fill="#17211b">PostgreSQL等は冗長な条件をまとめない</text>
+<circle cx="62" cy="601" r="7" fill="#2f6b12"/>
+<text x="84" y="610" font-size="26" fill="#17211b">条件を組み合わせると成績が大きく下がる</text>
+<circle cx="62" cy="646" r="7" fill="#2f6b12"/>
+<text x="84" y="655" font-size="26" fill="#17211b">著者は矛盾を探す手法DPLL(T)を提案</text>
+</g>
+</svg>

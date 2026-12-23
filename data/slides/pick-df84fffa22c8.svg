@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="52" font-weight="bold">Lustreでmermaid図を描く</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="bold">FFIでPeleを呼び、画面に描く直前に図へ変換する</text>
+
+<rect x="64" y="210" width="240" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="184" y="265" font-size="28" text-anchor="middle" font-weight="bold">mermaid</text>
+<text x="184" y="305" font-size="26" text-anchor="middle" fill="#5d6962">図のテキスト</text>
+
+<rect x="364" y="210" width="240" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="484" y="265" font-size="28" text-anchor="middle" font-weight="bold">Gleam</text>
+<text x="484" y="305" font-size="26" text-anchor="middle" fill="#5d6962">FFIでJSを呼ぶ</text>
+
+<rect x="664" y="210" width="240" height="130" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="784" y="265" font-size="28" text-anchor="middle" font-weight="bold">Pele</text>
+<text x="784" y="305" font-size="26" text-anchor="middle" fill="#2f6b12">SVGに変換</text>
+
+<rect x="964" y="210" width="240" height="130" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1084" y="265" font-size="28" text-anchor="middle" font-weight="bold">図を表示</text>
+<text x="1084" y="305" font-size="26" text-anchor="middle" fill="#5d6962">ブラウザ上</text>
+
+<line x1="308" y1="275" x2="358" y2="275" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="608" y1="275" x2="658" y2="275" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="908" y1="275" x2="958" y2="275" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<text x="64" y="410" font-size="26" fill="#5d6962">いつ実行？</text>
+<rect x="364" y="368" width="840" height="64" rx="12" fill="#e3eeda"/>
+<text x="784" y="410" font-size="26" text-anchor="middle">effect.beforepaint：DOMが整った後・描く直前</text>
+
+<rect x="64" y="480" width="360" height="180" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="92" y="530" font-size="26" fill="#2f6b12" font-weight="bold">01</text>
+<text x="92" y="580" font-size="26">CDNのスクリプトを</text>
+<text x="92" y="622" font-size="26">1つ登録するだけ</text>
+
+<rect x="456" y="480" width="360" height="180" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="484" y="530" font-size="26" fill="#2f6b12" font-weight="bold">02</text>
+<text x="484" y="580" font-size="26">CSS変数で見た目を</text>
+<text x="484" y="622" font-size="26">サイトに合わせる</text>
+
+<rect x="848" y="480" width="360" height="180" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="876" y="530" font-size="26" fill="#2f6b12" font-weight="bold">03</text>
+<text x="876" y="580" font-size="26">ページ移動のたびに</text>
+<text x="876" y="622" font-size="26">図を描き直す</text>
+</g>
+</svg>

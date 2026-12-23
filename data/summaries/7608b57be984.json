@@ -1,0 +1,26 @@
+{
+ "id": "7608b57be984",
+ "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+ "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50955223",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:06:57Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "英国の税務当局HMRC（歳入関税庁）が、2017年に公表されていたOracle WebLogic（企業向けのアプリケーションサーバー製品）の脆弱性CVE-2017-10271を修正しないまま放置し、2023年に侵入されて約850万人分の氏名・住所が盗まれていたことが分かりました。英国のデータ保護当局ICOが、HMRCに対して戒告処分を出しています。盗まれたのはコールセンターの記録で、電話をかけてきた人の氏名、住所、問い合わせた日時が含まれます。\n\nHMRCがこの脆弱性を知ったのは2023年3月です。問題のサーバーがあるデータセンターからまもなく移行する予定だったため、リスクは許容できると判断しました。しかし移行は遅れ、同年8月末ごろから攻撃者が侵入して、10月下旬まで何度もデータを持ち出しました。HMRCは侵入に気づかず、2024年1月に英国のNCSC（国家サイバーセキュリティセンター）から知らされました。HMRC自身の方針では、危険度の高い修正は30日以内に適用することになっていましたが、守られていませんでした。脆弱性スキャンや侵入テスト（攻撃者の立場で弱点を探す検査）も行っておらず、修正が終わったのは2024年12月です。ICOは、この漏えいは防げたと結論づけています。\n\n被害者への通知は今も行われていません。ICOは、データの機微性が低く、通知すると不安を与えかねないことから、通知しない判断は妥当だとしました。一方で、通知がなければ被害者は受けた被害をこの漏えいと結びつけられないかもしれない、とも指摘しています。HMRCは、口座へのアクセスや金銭的な被害は確認されていないと説明し、HMRCを名乗る不審な連絡に注意するよう呼びかけています。",
+ "points": [
+  "HMRCは2017年に公表されたWebLogicの脆弱性を放置し、2023年に侵入された",
+  "移行予定を理由にリスクを「許容」と判断したが、移行は遅れて実行されなかった",
+  "盗まれたのは約850万人の氏名・住所・問い合わせ日時で、侵入を見つけたのはNCSCだった",
+  "自らの30日以内修正方針を守らず、スキャンも侵入テストもしていなかった",
+  "ICOは通知不要の判断を妥当としたが、HMRCは今も被害者に知らせていない"
+ ],
+ "why_you": "一致したトピックはありません。ただ、パッチの先送りや移行の遅れが大規模な漏えいにつながった実例として、システムを運用する人には参考になるはずです。",
+ "discussion": "多くのコメントは、HMRCの組織運営やIT部門の扱いを厳しく批判していて、驚かないという声が目立ちます。特に議論になったのは「機微性が低い」という判断です。氏名・住所・問い合わせ日時は、HMRCを装った詐欺にぴったりの材料だという指摘があり、不安を与えるから通知しないという理屈は相手を見下していて甘い、という批判が出ました。ほかには、データはもう誰でも盗まれている前提で暮らすべきだという諦めた見方、自分でできる対策（米国なら信用情報の凍結など）を尋ねる声、カナダの税務当局の多要素認証と比べる意見がありました。罰金を払っても結局は税金から出るだけだと皮肉る人や、戒告の全文を探す人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">修正の先送りから漏えいまで</text><line x1=\"110\" y1=\"300\" x2=\"1090\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><circle cx=\"130\" cy=\"300\" r=\"14\" fill=\"#5d6962\"/><text x=\"130\" y=\"250\" font-size=\"30\" fill=\"#17211b\">2017年</text><text x=\"130\" y=\"360\" font-size=\"28\" fill=\"#17211b\">脆弱性が</text><text x=\"130\" y=\"400\" font-size=\"28\" fill=\"#17211b\">公表</text><circle cx=\"360\" cy=\"300\" r=\"14\" fill=\"#2f6b12\"/><text x=\"360\" y=\"250\" font-size=\"30\" fill=\"#17211b\">2023年3月</text><text x=\"360\" y=\"360\" font-size=\"28\" fill=\"#17211b\">指摘を受けるも</text><text x=\"360\" y=\"400\" font-size=\"28\" fill=\"#17211b\">「許容」と判断</text><circle cx=\"600\" cy=\"300\" r=\"14\" fill=\"#c4501a\"/><text x=\"600\" y=\"250\" font-size=\"30\" fill=\"#17211b\">2023年秋</text><text x=\"600\" y=\"360\" font-size=\"28\" fill=\"#c4501a\">侵入されて</text><text x=\"600\" y=\"400\" font-size=\"28\" fill=\"#c4501a\">データ持ち出し</text><circle cx=\"840\" cy=\"300\" r=\"14\" fill=\"#2f6b12\"/><text x=\"840\" y=\"250\" font-size=\"30\" fill=\"#17211b\">2024年1月</text><text x=\"840\" y=\"360\" font-size=\"28\" fill=\"#17211b\">NCSCが</text><text x=\"840\" y=\"400\" font-size=\"28\" fill=\"#17211b\">HMRCに通知</text><circle cx=\"1070\" cy=\"300\" r=\"14\" fill=\"#2f6b12\"/><text x=\"1070\" y=\"250\" font-size=\"30\" fill=\"#17211b\">2024年</text><text x=\"1070\" y=\"360\" font-size=\"28\" fill=\"#17211b\">2月〜12月に</text><text x=\"1070\" y=\"400\" font-size=\"28\" fill=\"#17211b\">修正</text></g><rect x=\"250\" y=\"490\" width=\"700\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">約850万人への通知は</text><text x=\"600\" y=\"585\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">今も行われていない</text></svg>",
+ "diagram_caption": "既知の脆弱性を放置してから侵入・修正・未通知に至るまで",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

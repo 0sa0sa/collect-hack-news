@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">小型カメラ基板 Mighty Pro</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">カメラ・距離・位置推定を基板1枚に。予約199ドル</text>
+
+<rect x="48" y="215" width="330" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="213" y="256" font-size="26" text-anchor="middle" fill="#17211b">カメラ（ゆがみにくい）</text>
+<rect x="48" y="295" width="330" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="213" y="336" font-size="26" text-anchor="middle" fill="#17211b">LiDAR（光で距離）</text>
+<rect x="48" y="375" width="330" height="64" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="213" y="416" font-size="26" text-anchor="middle" fill="#17211b">IMU（動きを測る）</text>
+
+<line x1="380" y1="247" x2="426" y2="247" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="380" y1="327" x2="426" y2="327" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="380" y1="407" x2="426" y2="407" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="432" y="215" width="360" height="224" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="612" y="262" font-size="30" font-weight="bold" text-anchor="middle" fill="#2f6b12">1枚の基板</text>
+<text x="612" y="302" font-size="26" text-anchor="middle" fill="#5d6962">33×36×20mm</text>
+<text x="612" y="362" font-size="28" text-anchor="middle" fill="#17211b">自分の位置を推定</text>
+<text x="612" y="402" font-size="26" text-anchor="middle" fill="#5d6962">6DoF VIO・基板上</text>
+
+<line x1="794" y1="327" x2="864" y2="327" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="870" y="235" width="362" height="184" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1051" y="285" font-size="28" font-weight="bold" text-anchor="middle" fill="#17211b">画像・深度・姿勢</text>
+<text x="1051" y="327" font-size="28" text-anchor="middle" fill="#17211b">を同期して出力</text>
+<text x="1051" y="385" font-size="26" text-anchor="middle" fill="#5d6962">USB / UART / Wi-Fi</text>
+
+<line x1="48" y1="470" x2="1232" y2="470" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="507" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="525" font-size="28" fill="#17211b">深度は5cm未満〜9m、暗所でも</text>
+<rect x="48" y="567" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="585" font-size="28" fill="#17211b">PCで実寸付き深度マップも作れる</text>
+<rect x="48" y="627" width="16" height="16" fill="#c4501a"/>
+<text x="80" y="645" font-size="28" fill="#c4501a">精度の具体的な数値は未公開</text>
+
+<rect x="820" y="492" width="412" height="180" rx="14" fill="#e3eeda"/>
+<text x="1026" y="537" font-size="26" text-anchor="middle" fill="#5d6962">第1ロット予約価格</text>
+<text x="1026" y="638" font-size="88" font-weight="bold" text-anchor="middle" fill="#2f6b12">199ドル</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="640" y="105" font-size="52" font-weight="bold" text-anchor="middle">楕円曲線の離散対数が速く解けると主張</text>
+<text x="640" y="163" font-size="30" text-anchor="middle">準指数時間の係数を √12→2 に改良。ただし現時点で実用攻撃ではない</text>
+<rect x="150" y="200" width="360" height="200" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="330" y="252" font-size="28" text-anchor="middle" fill="#c4501a">直前の研究</text>
+<text x="330" y="355" font-size="56" font-weight="bold" text-anchor="middle" fill="#c4501a">√12 ≈ 3.46</text>
+<line x1="525" y1="300" x2="598" y2="300" stroke="#5d6962" stroke-width="6"/>
+<polygon points="598,284 625,300 598,316" fill="#5d6962"/>
+<rect x="640" y="200" width="360" height="200" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="820" y="252" font-size="28" text-anchor="middle" fill="#2f6b12">この論文</text>
+<text x="820" y="375" font-size="110" font-weight="bold" text-anchor="middle" fill="#2f6b12">2</text>
+<text x="640" y="448" font-size="26" text-anchor="middle" fill="#5d6962">L記法 Lq[1/2, ●]：準指数時間の書き方。● が小さいほど速い</text>
+<rect x="48" y="480" width="376" height="192" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="562" font-size="28" text-anchor="middle">位数の分解が既知なら</text>
+<text x="236" y="608" font-size="28" text-anchor="middle">決定的に同じ時間</text>
+<rect x="452" y="480" width="376" height="192" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="562" font-size="28" text-anchor="middle">テータ関数の和の零点</text>
+<text x="640" y="608" font-size="28" text-anchor="middle">から x を復元</text>
+<rect x="856" y="480" width="376" height="192" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1044" y="562" font-size="28" text-anchor="middle" fill="#c4501a">定数が大きく P-256 等</text>
+<text x="1044" y="608" font-size="28" text-anchor="middle" fill="#c4501a">への攻撃は非実用的</text>
+</g>
+</svg>

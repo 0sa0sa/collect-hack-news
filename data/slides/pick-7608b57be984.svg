@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">英国税務当局、放置した穴から漏えい</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">2017年の脆弱性を直さず、約850万人の氏名・住所が盗まれた</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="215" width="212" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="154" y="260" font-size="28" font-weight="700" text-anchor="middle">2017年</text>
+<text x="154" y="302" font-size="26" text-anchor="middle">脆弱性が公表</text>
+<text x="154" y="368" font-size="26" fill="#5d6962" text-anchor="middle">修正方法も公開</text>
+
+<rect x="291" y="215" width="212" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="397" y="260" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">2023年3月</text>
+<text x="397" y="302" font-size="26" text-anchor="middle">把握して放置</text>
+<text x="397" y="368" font-size="26" fill="#5d6962" text-anchor="middle">移行予定で許容</text>
+
+<rect x="534" y="215" width="212" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="260" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">2023年8月</text>
+<text x="640" y="302" font-size="26" text-anchor="middle">侵入される</text>
+<text x="640" y="368" font-size="26" fill="#5d6962" text-anchor="middle">何度も持ち出し</text>
+
+<rect x="777" y="215" width="212" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="883" y="260" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">2024年1月</text>
+<text x="883" y="302" font-size="26" text-anchor="middle">外部が通知</text>
+<text x="883" y="368" font-size="26" fill="#5d6962" text-anchor="middle">国の対策機関</text>
+
+<rect x="1020" y="215" width="212" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1126" y="260" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">2024年12月</text>
+<text x="1126" y="302" font-size="26" text-anchor="middle">やっと修正</text>
+<text x="1126" y="368" font-size="26" fill="#5d6962" text-anchor="middle">防げた漏えい</text>
+
+<line x1="263" y1="270" x2="287" y2="270" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="506" y1="270" x2="530" y2="270" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="749" y1="270" x2="773" y2="270" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="992" y1="270" x2="1016" y2="270" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<line x1="48" y1="400" x2="1232" y2="400" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="62" cy="470" r="8" fill="#2f6b12"/>
+<text x="86" y="480" font-size="28">30日以内の修正方針を守らず</text>
+<circle cx="62" cy="545" r="8" fill="#2f6b12"/>
+<text x="86" y="555" font-size="28">スキャンも侵入テストもせず</text>
+<circle cx="62" cy="620" r="8" fill="#2f6b12"/>
+<text x="86" y="630" font-size="28">被害者には今も通知していない</text>
+
+<rect x="700" y="424" width="532" height="248" rx="12" fill="#e3eeda"/>
+<text x="966" y="472" font-size="26" fill="#5d6962" text-anchor="middle">盗まれた人数</text>
+<text x="966" y="575" font-size="96" font-weight="700" fill="#c4501a" text-anchor="middle">約850万人</text>
+<text x="966" y="634" font-size="26" text-anchor="middle">氏名・住所・問い合わせ日時</text>
+</g>
+</svg>

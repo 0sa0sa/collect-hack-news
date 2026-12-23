@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">AIの安全を法と暗号で確かめる</text>
+<text x="64" y="170" font-size="30" fill="#2f6b12">Anthropicは安全を法律と暗号で確かめる体制を狙う、と著者は読む</text>
+<line x1="64" y1="204" x2="1216" y2="204" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="256" font-size="26" fill="#5d6962">著者が描く「関門の連鎖」</text>
+<rect x="50" y="280" width="156" height="80" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="128" y="330" font-size="28" fill="#17211b" text-anchor="middle">法律</text>
+<rect x="255" y="280" width="156" height="80" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="333" y="330" font-size="28" fill="#17211b" text-anchor="middle">ルール</text>
+<rect x="460" y="280" width="156" height="80" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="538" y="330" font-size="28" fill="#17211b" text-anchor="middle">安全策</text>
+<rect x="665" y="280" width="156" height="80" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="743" y="330" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">暗号の証拠</text>
+<rect x="870" y="280" width="156" height="80" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="948" y="330" font-size="28" fill="#17211b" text-anchor="middle">監査人</text>
+<rect x="1075" y="280" width="156" height="80" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1153" y="330" font-size="28" fill="#17211b" text-anchor="middle">運用許可</text>
+<g stroke="#5d6962" stroke-width="3" marker-end="url(#ar)">
+<line x1="212" y1="320" x2="248" y2="320"/>
+<line x1="417" y1="320" x2="453" y2="320"/>
+<line x1="622" y1="320" x2="658" y2="320"/>
+<line x1="827" y1="320" x2="863" y2="320"/>
+<line x1="1032" y1="320" x2="1068" y2="320"/>
+</g>
+<line x1="743" y1="360" x2="743" y2="395" stroke="#2f6b12" stroke-width="3"/>
+<rect x="340" y="395" width="806" height="62" rx="10" fill="#e3eeda"/>
+<text x="743" y="436" font-size="26" fill="#17211b" text-anchor="middle">FlashProve：中身を隠し「条件を満たす」ことだけ示す</text>
+<circle cx="80" cy="517" r="9" fill="#2f6b12"/>
+<text x="104" y="527" font-size="28" fill="#17211b">FlashProveはモデルを隠して検査実行を証明</text>
+<circle cx="80" cy="572" r="9" fill="#c4501a"/>
+<text x="104" y="582" font-size="28" fill="#c4501a">「実行した」は示せても「効いた」は示せない</text>
+<circle cx="80" cy="627" r="9" fill="#c4501a"/>
+<text x="104" y="637" font-size="28" fill="#17211b">費用を払った大手に有利な参入障壁のおそれ</text>
+</g>
+</svg>

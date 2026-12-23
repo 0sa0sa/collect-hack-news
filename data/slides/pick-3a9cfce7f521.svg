@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">OpenWrt、セキュリティ保守を短縮</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">安定版の修正は次のメジャー版が出るまで。古い版は早めに更新を</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="228" width="772" height="104" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="68" y="250" width="150" height="60" rx="8" fill="#c4501a"/>
+<text x="143" y="291" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">これまで</text>
+<text x="244" y="291" font-size="28">最低1年か次版+半年の長いほう</text>
+<path d="M143 340 L143 366" stroke="#5d6962" stroke-width="4"/>
+<path d="M131 360 L143 376 L155 360 Z" fill="#5d6962"/>
+<rect x="48" y="380" width="772" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<rect x="68" y="402" width="150" height="60" rx="8" fill="#2f6b12"/>
+<text x="143" y="443" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">今後</text>
+<text x="244" y="443" font-size="28" font-weight="700">次のメジャー版が出たら終了</text>
+<rect x="860" y="228" width="372" height="256" rx="12" fill="#e3eeda"/>
+<text x="1046" y="290" font-size="26" fill="#5d6962" text-anchor="middle">現行 25.12 の修正は</text>
+<text x="1046" y="384" font-size="64" fill="#2f6b12" text-anchor="middle" font-weight="700">2027年2月</text>
+<text x="1046" y="444" font-size="26" fill="#5d6962" text-anchor="middle">ごろまで（次版の予定）</text>
+<rect x="48" y="520" width="376" height="152" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="582" font-size="26">保守は main（本流）と</text>
+<text x="72" y="626" font-size="26">最新安定版1系列のみ</text>
+<rect x="452" y="520" width="376" height="152" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="476" y="582" font-size="26" fill="#c4501a" font-weight="700">24.10以前は修正停止</text>
+<text x="476" y="626" font-size="26">25.12へ早めに更新</text>
+<rect x="856" y="520" width="376" height="152" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="880" y="582" font-size="26">背景は人手不足と</text>
+<text x="880" y="626" font-size="26">AIによる報告の急増</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "d1bdcede7454",
+ "url": "https://mistral.ai/news/mistral-5/",
+ "title": "Mistral 5 Nano and Flash",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50940325",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:59:18Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "Mistral AI は、NVIDIA と共同開発した新しいオープンウェイト（モデルの重みが公開されていて、自分の環境で動かせる形）モデル「Mistral 5」のプレビューとして、Nano と Flash の2つを発表した。愛称は「NemoChonks」。どちらも MoE（入力ごとに一部の専門家ネットワークだけを動かす構成）を採っている。Nano はパラメータ（モデルの規模を表す値）が全体で 95B、そのうち実際に動くのが 7B。Flash は全体で 422B、動くのは 24B。事前学習は Mistral と NVIDIA の Nemotron チームが共同で行い、その後の調整（事後学習）は Mistral が担当したという。\n\nMistral によると、Nano は NVIDIA の Hopper GPU 1枚で動く。Flash は AA Intelligence Index（複数の評価をまとめた総合指標）で 40.4 を記録し、DeepSeek や Qwen などの最新モデルに並ぶとしている。自社のモノレポ（多くのプロジェクトのコードを1か所にまとめた保管庫）から作った 200 件のコーディング課題では、Flash が 77% を解いたと主張する。サイバー防御の評価で高い点を取った一方で、悪意ある依頼を断る割合は業界最高の水準だとも述べている。\n\n価格は、100万トークンあたり Flash が入力 0.21 ドル・出力 0.60 ドル、Nano はその半額。ライセンスは MIT ライセンスを改変したもので、大きな収益を上げる企業やモデルのホスティング事業者でなければ無料で使えるとしている。なお、数値の多くは同社自身による評価に基づく。",
+ "points": [
+  "Mistral が NVIDIA と共同開発したオープンウェイトの「Mistral 5」Nano と Flash をプレビュー公開した。",
+  "Nano は全体 95B・動作 7B、Flash は全体 422B・動作 24B の MoE 構成をとる。",
+  "Nano は GPU 1枚で動き、価格あたりの性能が高いと同社は強調している。",
+  "サイバー防御で高い点を取りつつ、悪意ある依頼を断る割合は業界最高と主張している。",
+  "大きく稼ぐ企業やホスティング事業者には利用制限がかかる独自のライセンスになっている。"
+ ],
+ "why_you": "一致した興味トピックはないが、手元の GPU で動かせる高性能なオープンモデルの動きを追う人にとって、比較の目安になる発表である。",
+ "discussion": "好意的な声としては、Nano がローカル（手元のマシン）で使うモデルとして Qwen 系の置き換え候補になるという期待、欧州の研究所が競争に戻ってきたことへの歓迎、実際に使って好印象だったという報告が多い。批判もいくつかある。ライセンスが厳しく、ホスティング事業者は提供できないという指摘。Flash は動作パラメータが多いのに DeepSeek に負けており、キャッシュ料金も割高だという声。重みが公開されている以上、拒否機能を外した版がすぐ出るので、拒否率を誇っても意味がないという意見。事前学習を NVIDIA と共同で行ったことから、Mistral は事後学習中心になったのではという見方。グラフごとに比較相手が違い、都合のよい比較を選んでいるのではという疑いも出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"42\" fill=\"#17211b\">Mistral 5 の2つのモデル</text><rect x=\"70\" y=\"130\" width=\"500\" height=\"380\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#2f6b12\">Nano</text><text x=\"320\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">全体 95B</text><text x=\"320\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">動作するのは 7B</text><text x=\"320\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">GPU 1枚で動作</text><text x=\"320\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">入力 $0.105/M</text><rect x=\"630\" y=\"130\" width=\"500\" height=\"380\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#2f6b12\">Flash</text><text x=\"880\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">全体 422B</text><text x=\"880\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">動作するのは 24B</text><text x=\"880\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AA 総合指標 40.4</text><text x=\"880\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">入力 $0.21/M</text><rect x=\"250\" y=\"560\" width=\"700\" height=\"70\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"606\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">NVIDIA と共同で事前学習</text></svg>",
+ "diagram_caption": "Nano と Flash の規模・特徴・価格の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

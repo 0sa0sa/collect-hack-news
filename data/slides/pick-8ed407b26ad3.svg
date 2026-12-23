@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Offpunk：オフライン優先の文字ブラウザ</text>
+<text x="64" y="172" font-size="30" font-weight="700" fill="#2f6b12">ネットが切れても読み続けられるターミナル用ブラウザ</text>
+<rect x="48" y="220" width="340" height="200" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="278" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">① 取得</text>
+<text x="218" y="338" font-size="26" fill="#5d6962" text-anchor="middle">Web・Gemini</text>
+<text x="218" y="378" font-size="26" fill="#5d6962" text-anchor="middle">Gopher・RSS</text>
+<line x1="396" y1="320" x2="460" y2="320" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="470" y="220" width="340" height="200" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="278" font-size="32" font-weight="700" fill="#17211b" text-anchor="middle">② 手元に保存</text>
+<text x="640" y="338" font-size="26" fill="#5d6962" text-anchor="middle">キャッシュ＝</text>
+<text x="640" y="378" font-size="26" fill="#5d6962" text-anchor="middle">取得済みの控え</text>
+<line x1="818" y1="320" x2="882" y2="320" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="892" y="220" width="340" height="200" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="1062" y="278" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">③ 切断中も閲覧</text>
+<text x="1062" y="338" font-size="26" fill="#5d6962" text-anchor="middle">ターミナル＝</text>
+<text x="1062" y="378" font-size="26" fill="#5d6962" text-anchor="middle">文字だけの画面</text>
+<rect x="48" y="480" width="378" height="150" rx="16" fill="#e3eeda"/>
+<text x="237" y="568" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">Web・Gemini・Gopher対応</text>
+<rect x="451" y="480" width="378" height="150" rx="16" fill="#e3eeda"/>
+<text x="640" y="568" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">RSS購読をリストで管理</text>
+<rect x="854" y="480" width="378" height="150" rx="16" fill="#e3eeda"/>
+<text x="1043" y="568" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">部品3つは単独でも使える</text>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">AIがBSD予想の階数部分を証明と主張</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="bold">楕円曲線の階数＝L関数の零の位数。ただし検証状況は不明</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<text x="60" y="240" font-size="26" fill="#5d6962">楕円曲線 y²=x³+ax+b のすべてで</text>
+<rect x="60" y="262" width="360" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="240" y="325" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">有理点の階数</text>
+<text x="240" y="375" font-size="26" fill="#5d6962" text-anchor="middle">無限の解を生む点の数</text>
+<text x="470" y="355" font-size="64" font-weight="bold" fill="#2f6b12" text-anchor="middle">=</text>
+<rect x="520" y="262" width="340" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="690" y="325" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">L関数の零の位数</text>
+<text x="690" y="375" font-size="26" fill="#5d6962" text-anchor="middle">s=1で何重の零か</text>
+<rect x="60" y="445" width="360" height="62" rx="31" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="240" y="485" font-size="26" fill="#c4501a" text-anchor="middle">1980年代：階数0と1だけ</text>
+<line x1="428" y1="476" x2="510" y2="476" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="520" y="445" width="340" height="62" rx="31" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="690" y="485" font-size="26" fill="#2f6b12" text-anchor="middle">今回：すべて（主張）</text>
+<rect x="900" y="222" width="332" height="300" rx="14" fill="#e3eeda"/>
+<text x="1066" y="340" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">約4割</text>
+<text x="1066" y="392" font-size="26" fill="#17211b" text-anchor="middle">Leanで形式化された</text>
+<text x="1066" y="426" font-size="26" fill="#17211b" text-anchor="middle">主要結果の割合</text>
+<text x="1066" y="470" font-size="26" fill="#5d6962" text-anchor="middle">Lean＝証明を機械で</text>
+<text x="1066" y="502" font-size="26" fill="#5d6962" text-anchor="middle">検証する言語</text>
+<rect x="48" y="555" width="378" height="117" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="555" width="8" height="117" fill="#2f6b12"/>
+<text x="74" y="601" font-size="26" fill="#17211b">約40年未解決だった</text>
+<text x="74" y="641" font-size="26" fill="#17211b">一般の場合を主張</text>
+<rect x="451" y="555" width="378" height="117" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="451" y="555" width="8" height="117" fill="#2f6b12"/>
+<text x="477" y="601" font-size="26" fill="#17211b">OpenAIの社内AIが作成</text>
+<text x="477" y="641" font-size="26" fill="#17211b">「生の研究データ」扱い</text>
+<rect x="854" y="555" width="378" height="117" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="854" y="555" width="8" height="117" fill="#c4501a"/>
+<text x="880" y="601" font-size="26" fill="#17211b">先頭係数まで予言する</text>
+<text x="880" y="641" font-size="26" fill="#17211b">強い形は対象外</text>
+</g>
+</svg>

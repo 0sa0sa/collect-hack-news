@@ -1,0 +1,26 @@
+{
+ "id": "09183d71c14f",
+ "url": "https://luminousmen.com/post/the-joy-of-missing-out/",
+ "title": "The Joy of Missing Out",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/givqzm/joy_missing_out",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:36:39Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "筆者は、毎週のように出る新しいモデルや技術の話題を追い続けても良いエンジニアにはなれず、注意が散るだけだと主張する。LLM（大規模言語モデル）で文章を書く手間がほぼなくなり、情報の量は増えた。それでも、役に立つ情報の割合は増えていないという。筆者は情報を、すぐ古くなる「急ぎの」コンテンツと、何年たっても通用する「エバーグリーン」なコンテンツに分ける。閲覧数を集めやすいのは前者だが、1年後には誰も覚えていないと指摘する。\n\nでは何を信じればよいのか。筆者の答えは、信頼は全部か無しかではないというものだ。安く確かめられる範囲と、間違っていても困らない範囲で信じればよい。設定の小技や「速い」とされるライブラリは、自分のデータを使えば半日ほどで試せる。例として、「40倍速い」という主張が実際の本番クラスタ（複数のサーバーをまとめた運用環境）では2〜3倍程度だった話を挙げる。同じ新モデルを試した2人が逆の結論になった話も紹介し、他人の発表より自分のテストを重く見るべきだとする。アーキテクチャの選択のようにすぐ確かめられないことは他人に頼る。その場合も肩書きでは選ばない。設定や失敗まで見せ、「場合による」の中身を説明する人を選ぶ。\n\n具体策は次のとおり。新しいものは数週間待ち、まだ話題になっていれば手を付ける。サイトをブロックし、購読を減らす。信頼する情報源を2〜3個に絞る。トイレにスマホを持ち込まない。自分で確かめて得た自信は、人から借りた自信と違って失われにくいという。",
+ "points": [
+  "流行を追い続けても良いエンジニアにはならず、注意が散るだけだと筆者は言う",
+  "閲覧数を集めるのはすぐ古くなる「急ぎ」の情報で、長く通用する情報ではない",
+  "信頼は、安く確かめられて間違っても困らない範囲にとどめればよい",
+  "性能の主張や新モデルの評判は、自分のデータで試すと違う結果になることがある",
+  "新しいものは数週間待ち、情報源は設定や失敗も示すものを2〜3個に絞る"
+ ],
+ "why_you": "一致した興味トピックはないが、技術ニュースを毎日読む人にとって、どの情報を追いどれを捨てるかを考える材料になる。",
+ "discussion": "「数週間待ってまだ話題なら手を付ける」という助言には賛成が多い。SNSで流れてくる話題の多くは細かすぎて数か月後には意味がなくなる、という声もあった。一方で、数週間では短すぎて数か月から数年待つべきだ、待てないこと自体が消費のペースが速すぎるしるしだ、という意見も出ている。雑音を減らしたくても、全部遮断すると埋もれた良い情報や新しい書き手を見逃すので、結局戻ってきてしまうという悩みも語られた。ほかに、スマホで何でもすぐ伝えられるせいで会って話す楽しみが減ったという体験談がある。セキュリティソフトがこのサイトをブロックしたという報告や、冒頭の引用にからめた冗談もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='95' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>新しい話題との付き合い方</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle'><rect x='30' y='200' width='250' height='100' rx='12' fill='#e3eeda'/><text x='155' y='260' fill='#17211b'>新しい話題</text><rect x='330' y='200' width='250' height='100' rx='12' fill='#e3eeda'/><text x='455' y='260' fill='#17211b'>数週間待つ</text><rect x='630' y='200' width='250' height='100' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='755' y='260' fill='#17211b'>まだ話題か？</text><rect x='930' y='200' width='250' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='1055' y='260' fill='#5d6962'>読まずに済む</text><rect x='630' y='420' width='250' height='100' rx='12' fill='#e3eeda'/><text x='755' y='480' fill='#17211b'>自分で試す</text><rect x='330' y='420' width='250' height='100' rx='12' fill='#2f6b12'/><text x='455' y='480' fill='#ffffff'>試した分を残す</text><text x='905' y='185' fill='#5d6962'>いいえ</text><text x='800' y='370' text-anchor='start' fill='#2f6b12'>はい</text></g><g stroke='#5d6962' stroke-width='3' fill='none' marker-end='url(#a)'><line x1='282' y1='250' x2='326' y2='250'/><line x1='582' y1='250' x2='626' y2='250'/><line x1='882' y1='250' x2='926' y2='250'/><line x1='755' y1='302' x2='755' y2='416'/><line x1='628' y1='470' x2='584' y2='470'/></g><text x='600' y='615' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>信じるのは安く確かめられる範囲まで</text></svg>",
+ "diagram_caption": "数週間待ち、残った話題だけ自分で試して身につける",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

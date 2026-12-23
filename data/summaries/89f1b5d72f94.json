@@ -1,0 +1,26 @@
+{
+ "id": "89f1b5d72f94",
+ "url": "https://www.daniellitt.com/research-preview/",
+ "title": "Claudnt: A chatbot that refuses every request",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50972693",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:20:31Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は Hacker News の議論のコメントから分かることだけをまとめたものです。タイトルによれば、Claudnt は「あらゆる依頼を断るチャットボット」です。Anthropic の対話 AI「Claude」をもじったパロディのサイトだと思われます。\n\nコメントからは、Claude の画面や製品構成をまねていることがうかがえます。Opus 4.No、Sonnet 4.No、Haiku 4.No のように、モデル名まで「No」を入れて真似たものから選べるようです。Haiku を選ぶと断りの文句が俳句になり、詩を頼むと実際に詩を返すこともあるといいます。「ポッドベイのドアを開けて」と頼むと、映画『2001年宇宙の旅』の人工知能 HAL 9000 にちなんだ返事が返るという報告もありました。\n\n仕組みについては、あるコメントがサイトの説明文を引いています。それによると、返事は前もって書かれた文から選ばれ、選ぶ処理はブラウザ内で行われます。メッセージがどの AI サービスにも送られないともあります。つまり、実際の大規模言語モデル（大量の文章から学習した文章生成 AI）は使われていないと考えられます。誰が作ったのかや作った意図は、本文が取得できなかったため分かりません。",
+ "points": [
+  "本文は取得できず、以下はすべてコメントからの情報である",
+  "Claude をもじり、どんな依頼も断るパロディのチャットボットとみられる",
+  "モデル名を Opus 4.No などとし、Haiku では断りの文句が俳句になる",
+  "コメントによれば返事は書き置きの文から選ばれ、AI サービスには送られない",
+  "HAL 9000 にちなんだ返事など、遊び心のある仕掛けが話題になった"
+ ],
+ "why_you": "一致した興味トピックはありません。AI アシスタントが依頼を断りすぎることを風刺したネタとして、AI 製品の動向を追う人には軽く楽しめる話題です。",
+ "discussion": "大半は面白がる反応でした。HAL 9000 の台詞を引き出したり、「断って」と頼んで「従ったのか断ったのか」を冗談にしたりと、遊んだ結果の報告が目立ちます。モデル名の改名案や「Max プランはどこで申し込める？」といった悪ノリも多く見られました。一方で、本物のボットではなく台本の返事を選ぶだけのページだと気づいてがっかりした人もいます。似た先行例として、何でも拒否するパロディ AI のサイトや、昔の定型文チャットボットを挙げる声もありました。また、本物の AI サービスの拒否の多さや安全対策の厳しさを皮肉るコメントもあり、セキュリティや生物学の分野では実際の Claude と変わらないという冗談も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Claudnt の仕組み（コメントより）</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"240\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ユーザーの依頼</text><line x1=\"360\" y1=\"315\" x2=\"440\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"220\" width=\"320\" height=\"190\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ブラウザ内で</text><text x=\"610\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">定型文から選ぶ</text><line x1=\"770\" y1=\"315\" x2=\"850\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"860\" y=\"240\" width=\"280\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">必ず断る</text><text x=\"610\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">AI サービスには送られない</text></svg>",
+ "diagram_caption": "コメントに引かれた説明による、拒否ボットの仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

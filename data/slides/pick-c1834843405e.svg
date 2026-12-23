@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="102" font-size="52" font-weight="700" fill="#17211b">Meta、海賊版書籍をシードか</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">学習は合法とされたが、今回は「配った」ことが争点</text>
+
+<rect x="48" y="210" width="300" height="160" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="198" y="278" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Anna's Archive</text>
+<text x="198" y="326" font-size="26" fill="#5d6962" text-anchor="middle">海賊版書籍の保管庫</text>
+
+<rect x="490" y="210" width="300" height="160" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="278" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Meta</text>
+<text x="640" y="326" font-size="26" fill="#5d6962" text-anchor="middle">AWS 約2,000台</text>
+
+<rect x="932" y="210" width="300" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1082" y="278" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">他の利用者</text>
+<text x="1082" y="326" font-size="26" fill="#5d6962" text-anchor="middle">BitTorrent</text>
+
+<line x1="354" y1="290" x2="482" y2="290" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<text x="419" y="272" font-size="26" fill="#17211b" text-anchor="middle">取った</text>
+<text x="419" y="328" font-size="26" font-weight="700" fill="#5d6962" text-anchor="middle">333TiB</text>
+
+<line x1="796" y1="290" x2="924" y2="290" stroke="#c4501a" stroke-width="4" marker-end="url(#aw)"/>
+<text x="861" y="272" font-size="26" fill="#c4501a" text-anchor="middle">配った</text>
+<text x="861" y="328" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">82TiB</text>
+
+<text x="640" y="426" font-size="26" fill="#5d6962" text-anchor="middle">シード＝手元のデータを他の利用者へアップロードして配ること</text>
+
+<rect x="48" y="472" width="360" height="200" rx="12" fill="#e3eeda"/>
+<text x="228" y="580" font-size="88" font-weight="700" fill="#c4501a" text-anchor="middle">82TiB</text>
+<text x="228" y="636" font-size="26" fill="#17211b" text-anchor="middle">21か月で配った量</text>
+
+<line x1="448" y1="472" x2="448" y2="672" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="494" cy="512" r="7" fill="#2f6b12"/>
+<text x="516" y="522" font-size="28" fill="#17211b">学習利用は合法と判断済み</text>
+<circle cx="494" cy="578" r="7" fill="#2f6b12"/>
+<text x="516" y="588" font-size="28" fill="#17211b">争点は海賊版を配った行為</text>
+<circle cx="494" cy="644" r="7" fill="#2f6b12"/>
+<text x="516" y="654" font-size="28" fill="#17211b">送らない設定も選べたと原告</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">OpenRouter「Verified ZDR」</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">「保存しない」を約束でなく、監査と試験で確かめる新区分</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="220" width="330" height="240" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="266" font-size="26" font-weight="700" fill="#c4501a">Before：従来のZDR</text>
+<text x="72" y="322" font-size="26" fill="#17211b">契約上の約束だけ</text>
+<text x="72" y="364" font-size="26" fill="#17211b">ログやキャッシュに</text>
+<text x="72" y="406" font-size="26" fill="#17211b">残ることがある</text>
+<line x1="386" y1="340" x2="442" y2="340" stroke="#2f6b12" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="452" y="220" width="378" height="240" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="474" y="266" font-size="26" font-weight="700" fill="#2f6b12">After：Verified ZDR</text>
+<text x="474" y="322" font-size="26" fill="#17211b">監査・審査に通った</text>
+<text x="474" y="364" font-size="26" fill="#17211b">提供元だけに送る</text>
+<text x="474" y="406" font-size="26" fill="#17211b">監査の間も試験で確認</text>
+<rect x="862" y="220" width="370" height="240" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1047" y="272" font-size="26" fill="#5d6962" text-anchor="middle">初日の対象</text>
+<text x="1047" y="386" font-size="120" font-weight="700" fill="#2f6b12" text-anchor="middle">127</text>
+<text x="1047" y="434" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">モデル</text>
+<rect x="48" y="500" width="376" height="160" rx="14" fill="#e3eeda"/>
+<rect x="48" y="500" width="10" height="160" fill="#2f6b12"/>
+<text x="80" y="568" font-size="26" fill="#17211b">四半期ごとの独立監査</text>
+<text x="80" y="612" font-size="26" fill="#17211b">またはStripe審査</text>
+<rect x="452" y="500" width="376" height="160" rx="14" fill="#e3eeda"/>
+<rect x="452" y="500" width="10" height="160" fill="#2f6b12"/>
+<text x="484" y="568" font-size="26" fill="#17211b">コードを追い、データの</text>
+<text x="484" y="612" font-size="26" fill="#17211b">出口を部品ごとに判定</text>
+<rect x="856" y="500" width="376" height="160" rx="14" fill="#e3eeda"/>
+<rect x="856" y="500" width="10" height="160" fill="#2f6b12"/>
+<text x="888" y="568" font-size="26" fill="#17211b">目印の値を流す</text>
+<text x="888" y="612" font-size="26" fill="#17211b">カナリアテストも継続</text>
+</g>
+</svg>

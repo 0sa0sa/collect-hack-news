@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="100" font-size="52" font-weight="700" fill="#17211b">Nitrokey、FIDO L2認証を取得</text>
+<text x="64" y="160" font-size="30" fill="#2f6b12" font-weight="700">オープンソースのセキュリティキーで初めてL2認証を取得</text>
+<rect x="64" y="200" width="512" height="230" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="320" y="262" font-size="36" font-weight="700" fill="#5d6962" text-anchor="middle">Level 1</text>
+<text x="320" y="322" font-size="28" fill="#17211b" text-anchor="middle">仕様どおりに</text>
+<text x="320" y="364" font-size="28" fill="#17211b" text-anchor="middle">動くかを確認</text>
+<line x1="590" y1="315" x2="690" y2="315" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<text x="640" y="362" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">v2.0</text>
+<rect x="704" y="200" width="512" height="230" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="960" y="262" font-size="36" font-weight="700" fill="#2f6b12" text-anchor="middle">Level 2</text>
+<text x="960" y="314" font-size="28" fill="#17211b" text-anchor="middle">認定試験機関が</text>
+<text x="960" y="356" font-size="28" fill="#17211b" text-anchor="middle">攻撃への耐性も確認</text>
+<text x="960" y="398" font-size="26" fill="#5d6962" text-anchor="middle">（OSから隔離して処理）</text>
+<text x="640" y="470" font-size="26" fill="#5d6962" text-anchor="middle">FIDO2：パスワードの代わりに物理キーでログインする規格</text>
+<rect x="64" y="500" width="368" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="64" y="500" width="10" height="172" fill="#c4501a"/>
+<text x="254" y="572" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">利用はMDS登録後</text>
+<text x="254" y="620" font-size="26" fill="#5d6962" text-anchor="middle">（認証器情報の配信）</text>
+<rect x="456" y="500" width="368" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="456" y="500" width="10" height="172" fill="#c4501a"/>
+<text x="646" y="572" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">L2で使うには</text>
+<text x="646" y="620" font-size="26" fill="#5d6962" text-anchor="middle">工場出荷時リセット</text>
+<rect x="848" y="500" width="368" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="848" y="500" width="10" height="172" fill="#2f6b12"/>
+<text x="1038" y="572" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">暗号化をAES-256-GCMへ</text>
+<text x="1038" y="620" font-size="26" fill="#5d6962" text-anchor="middle">CTAP 2.3にも対応</text>
+</g>
+</svg>

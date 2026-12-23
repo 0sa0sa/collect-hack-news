@@ -1,0 +1,26 @@
+{
+ "id": "9283c3f55a57",
+ "url": "https://opencode.ai/changelog/v2.6.0",
+ "title": "Goodbye Electron: Native desktop and web on Rune",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50936753",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:59:53Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "AIエージェントを使って開発作業を進めるツールと思われるOpenCodeが、v2.6.0の変更履歴を公開した。目玉は、デスクトップ版と組み込みのWeb UIを、Electron（Webの技術でデスクトップアプリを作る仕組み）からRust製の基盤Runeへ移したことだ。Runeがどんなものかは本文では説明されていない。開発元は、速さが最大100倍、メモリ使用量はWindowsのタスクマネージャー上でCPU側40MB・GPU側90MB程度まで、インストーラーは最大40%小さくなるとしている。起動時にはChromium（Chromeの土台となるブラウザエンジン）を使わない。v2.5.1からは自動で移行でき、同じアプリをブラウザでも使える。\n\nほかにも変更は多い。GUIプラグインは、ビルドなしの素のJavaScriptで書くPsychoscript方式（実験的）になった。長い会話を自動で要約して縮める自動圧縮は、各社の既定値に合わせて早めに働くようになった。サブエージェント（親エージェントが仕事を任せる子エージェント）は、既定で2段まで入れ子にできる。タブを別ウィンドウへ切り離す機能や、差分だけを落とす更新方式も入った。\n\n互換性が崩れる変更もある。既存のGUIプラグインは書き直しが必要で、beta配布チャンネルは廃止された。動作環境はmacOS 13以降、Windows 10 1803以降、glibc 2.31以降のLinuxに上がった。内蔵ブラウザを有効にしていると、起動後に約134〜186MBのエンジンを裏でダウンロードする。Web UIは新しめのブラウザでないと動かず、cookieを使ったペアリング（ブラウザとサーバーの接続設定）も廃止された。",
+ "points": [
+  "デスクトップ版とWeb UIをElectronからRust製のRuneへ移した",
+  "開発元は最大100倍高速、インストーラー最大40%減としている",
+  "GUIプラグインはビルド不要のPsychoscript方式へ移り、既存品は更新が必要",
+  "会話の自動圧縮の発動点を、各社の既定値に合わせて早めた",
+  "対応OSや対応ブラウザが上がるなど、互換性が崩れる変更が多い"
+ ],
+ "why_you": "メタ情報で一致した興味トピックはない。AI開発ツールやデスクトップアプリの作り方の動向として、参考程度に読める記事。",
+ "discussion": "Electron離れを歓迎する声が目立つ。AIデータセンター向けにメモリ需要が増えて値上がりしたことが、省メモリな作りへの回帰を後押ししているという見方もある。一方で、何でもRustに置き換える流れには疑問も多い。コンパイルが遅い、ビルド成果物でディスクを大きく食う、依存関係が絡み合いやすい、といった理由でGoやTypeScriptに移ったという人もいる。「最大100倍」は誇張で、実際の待ち時間はLLM側が支配的だという指摘や、発表文がAIの書いた誇大な文体だと疑う声もある。利用者の多くはTUI（端末で動く画面）ではないかという疑問も出た。Runeを実際に使った人からは、エージェントに動作確認をさせやすく快適だったという報告がある。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">OpenCode v2.6.0 の基盤の入れ替え</text><rect x=\"80\" y=\"140\" width=\"420\" height=\"440\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"290\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\">これまで</text><rect x=\"120\" y=\"240\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#f2f2f2\"/><text x=\"290\" y=\"296\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Electron</text><rect x=\"120\" y=\"350\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#f2f2f2\"/><text x=\"290\" y=\"406\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">SolidJS の画面</text><rect x=\"120\" y=\"460\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#f2f2f2\"/><text x=\"290\" y=\"516\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">起動時にChromium</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><line x1=\"520\" y1=\"360\" x2=\"670\" y2=\"360\" stroke=\"#2f6b12\" stroke-width=\"6\" marker-end=\"url(#a)\"/><rect x=\"700\" y=\"140\" width=\"420\" height=\"440\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"910\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">v2.6.0</text><rect x=\"740\" y=\"240\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#ffffff\"/><text x=\"910\" y=\"296\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Rust製のRune</text><rect x=\"740\" y=\"350\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#ffffff\"/><text x=\"910\" y=\"406\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">最大100倍高速</text><rect x=\"740\" y=\"460\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#ffffff\"/><text x=\"910\" y=\"516\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ブラウザでも同じ画面</text><text x=\"600\" y=\"635\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">数値は開発元の主張</text></svg>",
+ "diagram_caption": "ElectronからRust製Runeへの移行（数値は開発元の主張）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

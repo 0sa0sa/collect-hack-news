@@ -1,0 +1,26 @@
+{
+ "id": "8ed407b26ad3",
+ "url": "https://offpunk.net/index.html",
+ "title": "Offpunk, an offline-first command-line browser",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/q7ksw3/offpunk_offline_first_command_line",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:54:45Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Offpunk は、ターミナル（文字だけで操作する画面）の中で Web、Gemini、Gopher（いずれもシンプルな文書配信のためのプロトコル）を閲覧し、RSS フィード（サイトの更新情報を配信する仕組み）を購読できるコマンドライン型のブラウザです。最大の特徴は「オフラインファースト」で、ネットにつながっていない状態でも閲覧を続けられるよう設計されています。\n\n公式サイトによると、オンラインでの閲覧に加えてオフラインでの作業、そして「リスト」によるブックマーク整理の機能があります。リストは単純なブックマークのほか、複数のリストやアーカイブの管理、RSS やブログ、gemlog（Gemini 上のブログ）の購読管理に使えます。リストを「凍結」して内容が更新されないようにすることもできます。利用者が自分の使い方を共有するコミュニティのページもあります。\n\n開発者向けには、Offpunk を構成する三つの道具（netcache、ansicat、openk）をそれぞれ単独で自分のプロジェクトに使えると紹介されています。名前から推測すると、取得した内容のキャッシュ、ターミナルでの表示、ファイルを開く処理を担うものと思われますが、具体的な役割は本文からは分かりません。",
+ "points": [
+  "Offpunk はターミナル上で Web・Gemini・Gopher を閲覧できるブラウザ",
+  "オフラインでも閲覧を続けられる「オフラインファースト」の設計",
+  "RSS やブログの購読もブラウザ内のリスト機能で管理できる",
+  "リストは複数作成・アーカイブ・凍結（更新停止）が可能",
+  "netcache・ansicat・openk の三つの道具は単独でも利用できる"
+ ],
+ "why_you": "GUI を持たず文字だけで閲覧体験を組み立てるブラウザで、UI を極限まで簡素にしたときに何が残るかを考える材料になります。",
+ "discussion": "作者本人が質問を受け付けると名乗り出て、5 年間使い続けた振り返り記事も紹介しています。ほかのコメントは概ね好意的です。あるコメントは、複雑な設計でなくても役に立つソフトは作れると教えてくれた最初のソフトだと評価し、ほぼどのディストリビューションにも入っている古い Python で動く点を挙げています。別のコメントは、今のページに集中しながらリンクを順番待ちに積んでおける `tour` という仕組みを面白いとし、他のブラウザでも欲しくなったと述べています。ただし、Firefox のタブ管理拡張のほうが見せ方やリンクの出どころの追跡では優れているかもしれない、とも付け加えています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">Offpunk の構成</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"140\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"190\">Web</text><rect x=\"60\" y=\"240\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"290\">Gemini / Gopher</text><rect x=\"60\" y=\"340\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"390\">RSS フィード</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"160\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"270\" fill=\"#2f6b12\">手元に保存</text><text x=\"600\" y=\"315\" fill=\"#5d6962\">netcache</text><rect x=\"840\" y=\"140\" width=\"300\" height=\"120\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"195\">ターミナルで閲覧</text><text x=\"990\" y=\"235\" fill=\"#5d6962\">ansicat</text><rect x=\"840\" y=\"300\" width=\"300\" height=\"120\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"355\">リストで整理</text><text x=\"990\" y=\"395\" fill=\"#5d6962\">購読・凍結</text></g><line x1=\"360\" y1=\"180\" x2=\"445\" y2=\"250\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"360\" y1=\"280\" x2=\"445\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"360\" y1=\"380\" x2=\"445\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"250\" x2=\"835\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"310\" x2=\"835\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"300\" y=\"500\" width=\"600\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"557\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">オフラインでも読める</text></svg>",
+ "diagram_caption": "各種の情報源を手元に保存し、ターミナルで読む",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

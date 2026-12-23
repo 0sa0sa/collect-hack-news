@@ -1,0 +1,26 @@
+{
+ "id": "ca5cc8c696b6",
+ "url": "https://github.com/V3sr/chonk.cpp",
+ "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50956530",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:03:06Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "chonk.cpp は、Mistral の大規模言語モデル NemoChonk 95B を、VRAM（GPU 専用のメモリ）が 12〜32GB の NVIDIA GPU 1 枚で動かすためのツールです。このモデルは MoE（多数の「専門家」ネットワークのうち、一部だけを選んで計算する構造）です。chonk.cpp は、よく使われる専門家を VRAM に置き、残りをシステム RAM に置いて、必要になったときに GPU へ送ります。llama.cpp（手元の PC で LLM を動かす定番ソフト）に 1 つのパッチを当てた作りです。作者は、通常の GGUF 形式（llama.cpp で使うモデルファイルの形式）のモデルもそのまま動き、元の llama.cpp と出力がほぼ変わらないとしています。\n\nREADME の表では、RTX 3090 で初回のリクエストが 102.6 tok/s、同じプロンプトを繰り返したときが 216.7 tok/s です。RTX 3060 12GB でも 14.9〜28.1 tok/s 出ています。タイトルの 107.9 tok/s という数値は本文には直接出てきません。システム RAM は Q8_0 版で約 64GB が目安です。ほかにも、32 件の同時リクエストをまとめて処理する機能、長い入力を最初に読み込む処理（プリフィル）の高速化、画像入力、Qwen4 など別モデルへの対応が書かれています。\n\n品質については、量子化（重みを少ないビット数に丸めてファイルを小さくすること）による変化を KLD（元のモデルとの出力確率の差）で示し、ずれは小さいとしています。ただし、配布されているのは作者が量子化したファイルです。また、他のツールとの速度比較は、測定環境やプロンプトが違う公開値との比較だと README 自身が断っています。",
+ "points": [
+  "MoE モデルのよく使う専門家だけを VRAM に置き、残りはシステム RAM に置く",
+  "RTX 3090 で初回 102.6 tok/s、同じプロンプトの繰り返しで 216.7 tok/s",
+  "システム RAM は Q8_0 版で約 64GB が目安で、12GB の GPU でも動く",
+  "llama.cpp に 1 つのパッチを当てた構成で、通常の GGUF モデルもそのまま動くとしている",
+  "量子化による品質の変化は KLD で示されているが、重みは作者が量子化したもの"
+ ],
+ "why_you": "95B という大きなモデルを、手元のゲーム用 GPU 1 枚で動かすためのローカル実行ツールです。メモリの置き場所を工夫して速度を上げる具体例として、開発者ツールやローカル実行に関心がある人に直接関わります。",
+ "discussion": "作者とみられる投稿者は、専門家の重みの PCIe 転送を早めに始めるだけで、転送量は同じまま速度が上がったと説明しています。一方で、tok/s は量子化の度合いや文脈長を明記しないと意味がなく、数字を競うと品質を犠牲にしやすいという批判も複数ありました。改変された重みを配布しているので、バックドア（隠された不正な仕掛け）の可能性に注意すべきだという指摘もあります。実際に試した報告は、4090 で 70 tok/s、AMD の GPU で約 60 tok/s とさまざまで、別のエンジンのほうが速かったという計測も寄せられました。API や定額サービスに払う料金と比べて元が取れるかの試算、Strix Halo（大容量メモリを積んだ AMD の小型 PC）や 16GB の GPU で動くかといった質問、文脈長が短いと実用にならないという意見も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#2f6b12'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>よく使う専門家だけを GPU に置く</text><rect x='60' y='150' width='420' height='380' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='270' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>GPU（VRAM）</text><text x='270' y='245' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>12〜32GB</text><rect x='110' y='290' width='320' height='90' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='2'/><text x='270' y='346' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>よく使う専門家</text><rect x='110' y='410' width='320' height='90' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='270' y='466' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>計算を実行</text><rect x='720' y='150' width='420' height='380' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='930' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>システム RAM</text><text x='930' y='245' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>目安 約64GB</text><rect x='770' y='290' width='320' height='210' rx='10' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='930' y='405' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>残りの専門家</text><line x1='710' y1='340' x2='495' y2='340' stroke='#2f6b12' stroke-width='5' marker-end='url(#ah)'/><text x='600' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>必要時に転送</text><text x='600' y='395' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>（PCIe）</text><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>95B の MoE を GPU 1 枚で動かす</text></svg>",
+ "diagram_caption": "よく使う専門家は VRAM、残りは RAM に置き、必要時に転送",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

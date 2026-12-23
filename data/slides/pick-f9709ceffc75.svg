@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">ファームウェアをソースに戻す</text>
+<text x="64" y="172" font-size="30" font-weight="700" fill="#2f6b12">バイナリしかない自由なファームウェアを逆コンパイルでソース化</text>
+<rect x="64" y="230" width="240" height="150" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="184" y="292" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">バイナリ</text>
+<text x="184" y="340" font-size="26" fill="#5d6962" text-anchor="middle">機械が実行する形</text>
+<rect x="368" y="230" width="240" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="488" y="292" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">逆コンパイル</text>
+<text x="488" y="340" font-size="26" fill="#5d6962" text-anchor="middle">人が読める形に</text>
+<rect x="672" y="230" width="240" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="792" y="292" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">名前と注釈</text>
+<text x="792" y="340" font-size="26" fill="#5d6962" text-anchor="middle">関数名・コメント</text>
+<rect x="976" y="230" width="240" height="150" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1096" y="292" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">自由なソース</text>
+<text x="1096" y="340" font-size="26" fill="#17211b" text-anchor="middle">公開して共有</text>
+<line x1="312" y1="305" x2="358" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="616" y1="305" x2="662" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="920" y1="305" x2="966" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="64" y="404" width="1152" height="56" rx="10" fill="#e3eeda"/>
+<text x="640" y="442" font-size="26" fill="#17211b" text-anchor="middle">対象：自由なライセンスでバイナリだけ公開されたもの</text>
+<circle cx="84" cy="520" r="9" fill="#2f6b12"/>
+<text x="110" y="530" font-size="28" fill="#17211b">ライセンスが改変の自由を認める</text>
+<circle cx="84" cy="578" r="9" fill="#2f6b12"/>
+<text x="110" y="588" font-size="28" fill="#17211b">自由なライセンス外のものは対象外</text>
+<circle cx="84" cy="636" r="9" fill="#c4501a"/>
+<text x="110" y="646" font-size="28" fill="#17211b">ソース開示を求めるべきとの批判も</text>
+</g>
+</svg>

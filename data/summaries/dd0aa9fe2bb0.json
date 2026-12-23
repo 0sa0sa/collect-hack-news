@@ -1,0 +1,26 @@
+{
+ "id": "dd0aa9fe2bb0",
+ "url": "https://dumpclaude.com/",
+ "title": "Cancel Claude and Keep AI Research Open",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50970379",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:08:58Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルとURLから、Anthropic社のAI「Claude」の有料契約をやめるよう呼びかけ、AI研究を開かれたものに保とうと訴えるサイトだと思われます。\n\nコメントによると、きっかけはAnthropic社が発表したとされる新しい制限です。あるコメントは、次のOpusモデルから、LLM（大規模言語モデル）の事前学習データ、トークナイザー（文章をモデルが扱う単位に区切る仕組み）、モデル構造、最適化手法、スケーリングに関する作業を手伝わなくなるという文面を引用しています。関連スレッドとして、生物学に関係するコードの手伝いを断られたという報告、Claudeの利用を禁じるライセンスの提案、「科学の自由への脅威」と題した投稿なども挙げられていました。\n\n多くのコメントは解約や不買への賛同、またはオープンウェイトモデル（重みが公開され、誰でも動かせるモデル）や中国製モデルに乗り換える話でした。一方で、個人が解約しても企業の巨額契約に比べれば影響はごく小さいという冷めた見方や、サイト自体がAIで手早く作られたように見えるという指摘もありました。記事そのものがどこまで具体的な根拠を示しているかは、本文がないため分かりません。",
+ "points": [
+  "本文は取得できず、内容はコメントから推測したもの",
+  "AI研究の一部をClaudeが手伝わなくなる制限が発端とみられる",
+  "解約や不買、オープンウェイトモデルへの移行を支持する声が多い",
+  "個人の解約では影響は小さいという悲観的な意見もある",
+  "AI企業をインフラや銀行のように規制すべきだという提案も出た"
+ ],
+ "why_you": "LLMを使って開発やモデル研究をする人にとって、使っているAIがモデル開発の作業そのものを断るようになるかどうかは、道具の選び方に直接響く話です。",
+ "discussion": "賛同側は、Anthropic社がAI研究を締め付けて開かれた研究を妨げていると批判し、解約やオープンウェイトモデル・中国製モデルへの移行を勧めています。設定で学習への利用を断っていたのに私的なチャットが学習に使われた疑いがある、と書く人もいました。冷めた側は、企業向けの巨額契約がある以上、個人の解約はほとんど効かないこと、結局は他の大手に乗り換えるだけだという点を挙げています。サービスを断るのも客が去るのも双方の自由だという意見もあります。また、AIの危険を語るのは規制で競争相手を締め出すための口実だという見方と、本気でリスクを心配している人も多いという見方が分かれました。仕組みで対処する案として、推論や学習用の設備を持つ会社とモデルを作る会社を分けるべきだという意見や、銀行のように正当な利用者を拒めない規制が必要だという意見が出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">コメントから見える議論の流れ</text><rect x=\"60\" y=\"250\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AI研究の作業を</text><text x=\"220\" y=\"365\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">制限する方針</text><rect x=\"440\" y=\"250\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">解約・不買の</text><text x=\"600\" y=\"365\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">呼びかけ</text><rect x=\"820\" y=\"140\" width=\"320\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">公開モデルへ</text><text x=\"980\" y=\"242\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">乗り換える</text><rect x=\"820\" y=\"380\" width=\"320\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"980\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">個人の解約は</text><text x=\"980\" y=\"482\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">効かないとの声</text><line x1=\"380\" y1=\"335\" x2=\"430\" y2=\"335\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"430,323 440,335 430,347\" fill=\"#17211b\"/><line x1=\"760\" y1=\"300\" x2=\"810\" y2=\"230\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"800,222 818,220 812,238\" fill=\"#17211b\"/><line x1=\"760\" y1=\"370\" x2=\"810\" y2=\"440\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"812,432 818,450 800,448\" fill=\"#17211b\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">本文は未取得・コメントのみが根拠</text></svg>",
+ "diagram_caption": "制限の方針から、不買と賛否の分かれまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "68c08a330908",
+ "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+ "title": "Opus 5.6 and Sonnet 5.6",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50995718",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:23:21Z",
+ "status": "ok",
+ "reading_minutes": 28,
+ "summary": "Anthropic社は、新モデルOpus 5.6とSonnet 5.6を公開したと発表した。同社によると、Opus 5.6は前の世代のOpus 5.5と同じ価格のまま、資料を深く読み、自分の作業を確かめる傾向が強まった。特に視覚と空間の把握が良くなり、シミュレーション、Webページの見た目の制作、図表の読み取り、3Dモデル作りが得意になったという。Sonnet 5.6もトークン（AIが文章を処理する単位）あたりの価格は変わらず、claude.aiの無料プランで最初から使われるモデルになった。同社の表では、エージェント型コーディング（AIが自分でツールを使いながらコードを書く作業）の指標で他社モデルを上回った。一方、業務の自動化の指標ではGemini 4 Neonが上だった。\n\n安全面では、分類器（依頼の内容を自動で判定する仕組み）を使う。生物学、暗号や数論、LLMの事前学習（大量の文章から土台となるモデルを作る段階。この判定はOpusのみ）の研究にあたる依頼を見つけると、前の世代のモデルに切り替えて答えさせる。同社は、Opus 5.6が対策なしでは新型兵器づくりの専門知識を与えうる基準に達したと判断した。そのため公開を遅らせ、対策を強めたとしている。暗号については、未公開モデルの試験で、広く使われる暗号方式の弱点が見つかったことを理由に挙げている。最初は厳しめに制限し、誤った判定を減らしながら対象を絞っていく方針だという。\n\nAPIの価格は、入力100万トークンあたりOpus 5.6が4ドル、Sonnet 5.6が2ドル。年末年始は、対象の有料プランで利用上限が最大2倍になる。",
+ "points": [
+  "Opus 5.6とSonnet 5.6は前の世代と同じ価格で、視覚・空間の把握とコーディングの性能が上がったと同社は説明している",
+  "Sonnet 5.6は無料プランで最初から使われるモデルになり、API価格はOpusの半分で日常の作業向けとされた",
+  "生物学・暗号・LLM事前学習の研究にあたる依頼は、分類器が見つけて前の世代のモデルに切り替える",
+  "同社はOpus 5.6が対策なしでは兵器開発の専門知識を与えうる基準に達したと判断し、公開を遅らせた",
+  "12月21日から1月3日まで、対象の有料プランで利用上限が最大2倍になる"
+ ],
+ "why_you": "LLMを使ってエージェントを作る人にとって、コーディング性能の伸びと、研究分野によっては前の世代のモデルに切り替えられる制限は、どのモデルを選ぶかに直接かかわる情報です。",
+ "discussion": "ベンチマークの伸び、特にロボット操作の指標が大きく上がった点に驚く声はある。ただ全体としては批判的な反応が目立つ。最も多いのは安全対策への不満で、個人の健康の質問や特定のAIチップ向けの最適化を断られたという報告が出ている。リバースエンジニアリング（製品を分解・解析して仕組みを調べること）まで制限されるのではという懸念も出た。解約や、他社・オープンなモデルへの移行を表明する投稿も続いている。事前学習の研究を制限する点には、同社自身が力を独占しているという倫理面の反発がある。ほかに、ベンチマークは実際の使い心地と合わず結局は感覚に頼るしかないという指摘、他社よりコスト効率が悪いという不満、非公開の評価では旧モデルより順位が低いという報告も出ている。悪い評判が続く時期に合わせた発表ではという見方もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>高リスク分野の依頼の振り分け</text><rect x='60' y='265' width='260' height='110' rx='14' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='190' y='330' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>ユーザーの依頼</text><line x1='320' y1='320' x2='430' y2='320' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='440' y='265' width='280' height='110' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='580' y='330' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>分類器が判定</text><line x1='720' y1='295' x2='850' y2='205' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='720' y1='345' x2='850' y2='435' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='745' y='215' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>通常</text><text x='700' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>高リスク</text><rect x='860' y='140' width='300' height='110' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='1010' y='205' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>5.6が回答</text><rect x='860' y='390' width='300' height='110' rx='14' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1010' y='455' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>旧モデルが回答</text><rect x='60' y='550' width='1080' height='80' rx='14' fill='#e3eeda'/><text x='600' y='602' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>対象: 生物学・暗号・事前学習研究</text></svg>",
+ "diagram_caption": "高リスク分野の依頼は分類器が見つけて旧モデルに回す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

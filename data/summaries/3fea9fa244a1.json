@@ -1,0 +1,26 @@
+{
+ "id": "3fea9fa244a1",
+ "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+ "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50967788",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:11:29Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "セキュリティ企業の Manifold は、AI エージェントを使った攻撃からウェブサイトや API を守るための無料のオープンソースツール「Chicane」を公開したとしている。名前はレース場で車を減速させる連続カーブに由来する。サイトの前に置くリバースプロキシ（利用者とアプリの間で通信を中継する仕組み）として動き、届いたリクエストを利用者が決めたルールと照らし合わせる。ルールに合ったリクエストには、架空のレコードを載せたおとりのページで応答する。リクエストは本物のアプリには届かず、エージェントが何を読み、何を書き換えようとしたかを観察できる。訪問者ごとに固有の偽の鍵を渡し、後でその鍵が使われたときに、最初に受け取ったセッションまでたどる機能もある。\n\n背景として同社は、攻撃者が複数の AI エージェントに同じ目標を与え、返ってきた応答をもとに次の手を選ばせる攻撃を挙げている。こうした攻撃は単純にブロックしても止まらないという。脆弱性のあるサイトに侵入テストツール Strix を当てた実験では、記録だけのモードでは 2 つのモデルとも侵入に成功した。おとりを有効にすると、どちらも成功しなかった。ただし比較はそれぞれ 1 組の実行だけで、同社自身も条件の違いを断っている。7 日間の実際の通信では、約 17.7 万件のリクエストのうち 701 件がおとりに当たり、その多くはよくあるスキャンだったという。\n\n導入は、ルールに合う通信を記録するだけの Observe、限られたルールで応答を模擬する Shadow、変更がアプリに届いていないことを確かめる Verify の 3 段階で進める。ルールは YAML ファイルに書き、社内の監視ツールのような正規の利用者を誤って巻き込まないか、先に確認することを勧めている。既存のアクセス制御や修正パッチの代わりにはならないとも明記している。",
+ "points": [
+  "Manifold が AI エージェントによる攻撃に備えるおとりツール Chicane をオープンソースで公開した",
+  "ルールに合うリクエストには架空データのページで応答し、本物のアプリには届けない",
+  "訪問者ごとの偽の鍵で、後から不正利用の元のセッションを追跡できる",
+  "同社の実験では、おとりを有効にすると 2 つの AI モデルによる侵入が成功しなかった",
+  "Observe・Shadow・Verify の段階を踏み、正規の利用者を誤って巻き込まないか確かめて導入する"
+ ],
+ "why_you": "AI エージェントによる自動攻撃という新しい脅威に、ハニーポット（攻撃者をおびき寄せるおとり）の考え方で対抗する事例です。ウェブや API の防御に関心がある読者に直接関わります。",
+ "discussion": "懐疑的な意見が目立ちます。仕組みを隠すことに頼る防御の一種であり、新しいモデルや安全制限を外したモデルがいずれ見抜くだろう、という指摘がありました。攻撃側の非公開ツールに Chicane を検出する機能が組み込まれるとの予想や、モデルの学習で対策されていたちごっこになるという見方も出ています。正規の利用者が誤っておとりに誘導される副作用を心配する声もありました。一方で、指紋（見分ける手がかり）を残さないよう作り込めばおとりは有効で、LLM は知識は豊富でも実戦的な勘には乏しい、と前向きに評価するコメントもあります。Cloudflare が標準機能として提供すべきだという意見や、SF 小説の防御プログラムに例える声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Chicane の仕組み</text><rect x=\"40\" y=\"260\" width=\"260\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"170\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">AI エージェント</text><text x=\"170\" y=\"362\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（攻撃側）</text><rect x=\"420\" y=\"250\" width=\"300\" height=\"160\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"570\" y=\"318\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">Chicane</text><text x=\"570\" y=\"362\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ルールで判定</text><line x1=\"300\" y1=\"330\" x2=\"412\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"130\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">おとり</text><text x=\"1000\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">架空データ・偽の鍵</text><rect x=\"840\" y=\"390\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"455\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">本物のアプリ</text><text x=\"1000\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">通常の通信だけ</text><line x1=\"720\" y1=\"300\" x2=\"832\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"720\" y1=\"360\" x2=\"832\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"760\" y=\"235\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">一致</text><text x=\"760\" y=\"455\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">不一致</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">おとりへの操作を記録して観察する</text></svg>",
+ "diagram_caption": "ルールに合う通信だけをおとりへ振り分ける",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

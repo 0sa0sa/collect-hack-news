@@ -1,0 +1,26 @@
+{
+ "id": "b53fe00af744",
+ "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20",
+ "title": "Nitrokey is now  FIDO Level 2 certified",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/3miz8j/nitrokey_is_now_fido_level_2_certified",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:10:52Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Nitrokey社は、自社のセキュリティキー「Nitrokey 3」向けの安定版ファームウェア v2.0 を公開しました。同社によると、このバージョンで小型モデルの Nitrokey 3A Mini が、FIDO2（パスワードの代わりに物理キーでログインする標準規格）の Authenticator Level 2（L2）認証を取得し、オープンソースのセキュリティキーとしては初めての L2 認証品になったとしています。\n\nLevel 1 は仕様どおりに動くことの確認にとどまります。Level 2 では、FIDO Alliance が認定した試験機関が、手軽に大量に仕掛けられる攻撃への耐性まで確かめます。そのためには、PC の OS が乗っ取られても手出しできない隔離された環境で、認証処理全体が動く必要があります。政府や企業が認証済みキーを求める例が増えていますが、これまでは大手メーカーの独自製品がほぼ独占していたと同社は述べています。ただし、L2 を必須とするサービスで実際に使えるのは、認証情報が MDS（FIDO の認証器メタデータ配信の仕組み）に登録されてからです。\n\nほかの変更点として、CTAP 2.3（キーとPCがやり取りする通信手順）への対応、PIN の最小長の設定、毎回 PIN 入力を求める「Always UV」の追加があります。パスキーの保存形式は ChaCha8 から AES-256-GCM による暗号化に変わります。新形式は新しい端末か工場出荷時リセット後にだけ適用され、L2 認証品として使うにはリセットが必要です。OpenPGP と PIV（スマートカード規格）の不具合修正や、真正品かどうかを確かめる確認サイトの公開も含まれています。",
+ "points": [
+  "Nitrokey 3A Mini がファームウェア v2.0 で FIDO2 の L2 認証を取得したと同社は発表",
+  "オープンソースのセキュリティキーとしては初の L2 認証品だとしている",
+  "L2 必須のサービスで使えるのは MDS への登録後になる",
+  "パスキーの暗号化が AES-256-GCM に変わり、L2 として使うには工場出荷時リセットが必要",
+  "CTAP 2.3 対応、PIN 関連の設定追加、OpenPGP・PIV の不具合修正も含む"
+ ],
+ "why_you": "ハードウェアキーによる認証の安全性を第三者が評価する仕組みと、オープンソース製品が公的なセキュリティ要件を満たし始めた動きは、セキュリティ分野の関心に直結します。",
+ "discussion": "コメントは2件だけです。1件は、L2 認証を求めるオーストリアの公的オンライン ID「ID Austria」で、ようやく Nitrokey が使えるようになるはずだと歓迎しています。認証取得が実際の利用場面に直結することを示す具体例です。もう1件は Nitrokey ブランド全体の価格が高すぎると不満を述べ、同社のファイアウォール製品が SSD も無線もなしで 688 ユーロだと例に挙げています。ただしこれは今回のファームウェアや認証の話とは直接関係しない論点です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">L2 対応キーとして使えるまでの流れ</text><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"40\" y=\"260\" width=\"240\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"160\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ファームウェア</text><text x=\"160\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">v2.0 に更新</text><rect x=\"330\" y=\"260\" width=\"240\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"450\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">工場出荷時</text><text x=\"450\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">リセット</text><rect x=\"620\" y=\"260\" width=\"240\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"740\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">MDS に</text><text x=\"740\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">認証が登録</text><rect x=\"910\" y=\"260\" width=\"250\" height=\"150\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"1035\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">L2 必須の</text><text x=\"1035\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">サービスで利用</text><line x1=\"282\" y1=\"335\" x2=\"322\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"572\" y1=\"335\" x2=\"612\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"862\" y1=\"335\" x2=\"902\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"450\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">新形式で保存</text><text x=\"740\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">登録待ち</text></svg>",
+ "diagram_caption": "更新・リセット・MDS 登録を経て L2 対応キーになる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

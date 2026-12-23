@@ -1,0 +1,26 @@
+{
+ "id": "732728792a5d",
+ "url": "https://news.ycombinator.com/item?id=51002983",
+ "title": "I'm canceling my Anthropic Max subscription",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51002983",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:24:24Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめる。タイトルからは、投稿者が Anthropic の上位定額プラン「Max」（Claude を多く使える有料プラン）を解約すると表明した投稿だと思われる。ただし、具体的な理由や経緯は本文からは確認できない。\n\nコメントを見ると、Anthropic が安全対策（セーフガード、危険な用途に悪用されるのを防ぐための制限）を強めたことが不満の中心にあるようだ。数学の未解決問題、高校レベルの化学、Ruby on Rails のテスト実行といったふつうの作業でも、要求を拒まれたり下位のモデルに切り替えられたりしたという体験談が複数ある。チームのアカウントが利用規約違反と判定され、異議を申し立てても退けられたという報告もある。高度な能力を自由に使えるのは一部の選ばれた機関だけになった、と受け止めている人もいる。\n\n一方で、解約を宣言する投稿そのものを冷ややかに見る声や、安全を優先する同社の判断を支持する声も多い。乗り換え先としては Google や OpenAI のモデル、DeepSeek などの中国系モデル、オープンウェイト（重みが公開され手元で動かせる）モデルが挙がっている。",
+ "points": [
+  "本文は取得できず、中身はコメントから推し量れる範囲に限られる。",
+  "不満の中心は、強められた安全制限がふつうの作業まで妨げるという点にある。",
+  "数学や化学、テスト実行で拒否や規約違反の判定を受けたという体験談が出ている。",
+  "乗り換え先として Gemini、OpenAI、DeepSeek、オープンモデルが挙がっている。",
+  "解約宣言は不要だという皮肉や、安全優先を擁護する声も根強い。"
+ ],
+ "why_you": "LLM を使って開発する人にとって、特定のモデル提供元に頼るリスクや、安全制限・利用規約が日々の開発作業にどう響くかを考える材料になる。",
+ "discussion": "反応は大きく分かれている。賛同する側は、安全制限が厳しすぎて化学の話題やテストの実行まで止められると訴え、乗り換え先の情報を交換している。不買を徹底すべきだという強い意見もある。反対側では「空港ではないのだから出発を告げる必要はない」という皮肉が何度も繰り返され、能力を持つ製品を誰にでも提供する義務はない、悪用を防ぐための制限はむしろ妥当だという擁護も目立つ。ほかに、個人向けのサブスクは赤字覚悟の入口商品なので解約しても企業への打撃は小さい、他社もすぐ追いつく、技術者はもう主要な顧客ではなくなったのでは、といった冷静な見方も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">解約表明へのコメントの反応</text><rect x=\"430\" y=\"280\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"342\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Max 解約の表明</text><rect x=\"60\" y=\"130\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"240\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">安全制限が厳しすぎ</text><rect x=\"780\" y=\"130\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"960\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">他社・オープンへ移行</text><rect x=\"60\" y=\"450\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"240\" y=\"512\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">宣言は不要と冷笑</text><rect x=\"780\" y=\"450\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"960\" y=\"512\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">安全優先を擁護</text><line x1=\"430\" y1=\"300\" x2=\"400\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"770\" y1=\"300\" x2=\"800\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"430\" y1=\"360\" x2=\"400\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"770\" y1=\"360\" x2=\"800\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">本文は未取得・コメントから整理</text></svg>",
+ "diagram_caption": "解約表明に対するコメントの主な反応の分かれ方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

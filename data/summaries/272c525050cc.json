@@ -1,0 +1,26 @@
+{
+ "id": "272c525050cc",
+ "url": "https://galatheus-labs.github.io/dawg/paper/tutorial.html",
+ "title": "DAWG – Generating transformer layers from scratch (interactive paper)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50921806",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:03:47Z",
+ "status": "ok",
+ "reading_minutes": 35,
+ "summary": "DAWG（Depth-Autoregressive Weight-Generating Transformer）は、トランスフォーマー（現在の言語モデルの基本構造）の各層の重みを1層ずつ保存せず、小さなネットワークに生成させる試みです。生成役はハイパーネットワーク（別のネットワークの重みを出力するネットワーク）です。記事はブラウザで操作できる対話型の論文になっています。センサー2つで動くロボットの小さな例から始め、24層・幅1,024のモデルまで段階的に組み立てていきます。\n\n仕組みは次のとおりです。まず重み行列を64個ずつの「タイル」に分けます。タイルごとに短いコードを学習し、8つの共有デコーダで64個の重みに展開します。コードは深さ方向の更新ネットワークによって層ごとに少しずつ変わるので、保存するのは最初のコードと共有部品だけで済みます。さらに層ごとに低ランク補正（細い行列2枚の積で全体を少し直す仕組み）を足すと、1層を24回使い回す方式（重み共有）や、それに補正を加えた方式より損失が低くなったと著者は報告しています。\n\n埋め込み（トークンを数値ベクトルにする表）は、語彙表を512次元に分解し、位置表は生成に切り替えました。これでモデル全体の保存パラメータは同じ形の密なモデルの約10.29分の1になり、16ビット換算で約677MiBが約66MiBになりました。ただし予測性能はまだ密なモデルに届きません。また結果は1億トークン規模の短い学習と3つのシードによるものです。",
+ "points": [
+  "層の重みを保存せず、短いタイルコードと共有デコーダから生成する",
+  "コードは深さ方向に更新され、24層分の重みを1組の初期コードから作る",
+  "層ごとの低ランク補正を足すと、重み共有＋LoRAより損失が低かった",
+  "行列のランクが足りるだけでは不十分で、タイル1つあたりの情報量も効いた",
+  "全体の保存量は密なモデルの約10.29分の1。ただし損失は密なモデルに及ばない"
+ ],
+ "why_you": "機械学習モデルの圧縮や構造の理解に関わる研究です。メモリの限られた機器で大きな層の形を保ったままモデルを動かす方法として、MLの動向を追う読者には参考になります。",
+ "discussion": "渡されたトップレベルのコメントは2件だけで、賛否の議論はほとんどありません。1件は投稿者本人による補足とみられます。それによると、24層・約3.55億パラメータの形で層全体を19〜38倍、モデル全体を10.3倍に圧縮できたこと、1台の24GB GPUで13億パラメータ規模の形を約9.5GBで学習できたこと、ページには約450回の学習結果が埋め込まれていることが説明されています。もう1件は、その補足が理由不明で非表示扱いになっているとモデレーターに知らせる内容です。手法の妥当性をめぐる議論は、渡された範囲からは分かりません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>DAWGが層の重みを作る流れ</text><rect x='60' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='210' y='215' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>開始コード</text><line x1='360' y1='205' x2='435' y2='205' stroke='#5d6962' stroke-width='4'/><polygon points='450,205 432,195 432,215' fill='#5d6962'/><rect x='450' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='215' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>深さ更新ネット</text><text x='600' y='305' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>層ごとにコードを更新</text><line x1='750' y1='205' x2='825' y2='205' stroke='#5d6962' stroke-width='4'/><polygon points='840,205 822,195 822,215' fill='#5d6962'/><rect x='840' y='150' width='300' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='215' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>各層のコード</text><line x1='990' y1='260' x2='990' y2='365' stroke='#5d6962' stroke-width='4'/><polygon points='990,380 980,362 1000,362' fill='#5d6962'/><rect x='840' y='380' width='300' height='110' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='990' y='445' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>共有デコーダ</text><line x1='840' y1='435' x2='765' y2='435' stroke='#5d6962' stroke-width='4'/><polygon points='750,435 768,425 768,445' fill='#5d6962'/><rect x='450' y='380' width='300' height='110' rx='12' fill='#2f6b12'/><text x='600' y='445' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#ffffff' text-anchor='middle'>層の重み行列</text><line x1='360' y1='435' x2='435' y2='435' stroke='#5d6962' stroke-width='4'/><polygon points='450,435 432,425 432,445' fill='#5d6962'/><rect x='60' y='380' width='300' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='210' y='445' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>層ごとの補正</text><text x='600' y='600' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12' text-anchor='middle'>保存量は密なモデルの約10.29分の1</text></svg>",
+ "diagram_caption": "コードを深さ方向に更新し、共有デコーダで重みに展開する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Rattleは研究妨害の言語か？</text>
+<text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">妨害の証拠は薄く、初期版で未完成なだけとの見方が多数</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="220" width="500" height="270" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="92" y="268" font-size="28" font-weight="700" fill="#c4501a">元の投稿の主張</text>
+<text x="92" y="314" font-size="30" font-weight="700" fill="#17211b">ML研究を妨げる設計</text>
+<text x="92" y="364" font-size="26" fill="#5d6962">・mmapがない</text>
+<text x="92" y="410" font-size="26" fill="#5d6962">・16ビット浮動小数点がない</text>
+<text x="92" y="456" font-size="26" fill="#5d6962">・SIMDの変換機能が不足</text>
+<text x="640" y="328" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">反論</text>
+<line x1="584" y1="355" x2="680" y2="355" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="680,341 700,355 680,369" fill="#2f6b12"/>
+<rect x="716" y="220" width="500" height="270" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="744" y="268" font-size="28" font-weight="700" fill="#2f6b12">コメントの多数派</text>
+<text x="744" y="314" font-size="30" font-weight="700" fill="#17211b">初期版で未完成なだけ</text>
+<text x="744" y="364" font-size="26" fill="#17211b">・研究プレビュー段階</text>
+<text x="744" y="410" font-size="26" fill="#17211b">・オープンソースで追加可</text>
+<text x="744" y="456" font-size="26" fill="#17211b">・他言語の関数呼出で代替可</text>
+<rect x="64" y="526" width="14" height="14" fill="#2f6b12"/>
+<text x="96" y="543" font-size="26" fill="#17211b">本文は取得できず、コメントからの推測</text>
+<rect x="64" y="582" width="14" height="14" fill="#2f6b12"/>
+<text x="96" y="599" font-size="26" fill="#17211b">開発者談：mmap除外は形式検証のため</text>
+<rect x="64" y="638" width="14" height="14" fill="#2f6b12"/>
+<text x="96" y="655" font-size="26" fill="#17211b">LLMに書かせた分析への批判も多い</text>
+</g>
+</svg>

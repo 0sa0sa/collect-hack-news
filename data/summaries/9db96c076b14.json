@@ -1,0 +1,26 @@
+{
+ "id": "9db96c076b14",
+ "url": "https://galilei.com/research/who-specs-the-provers/",
+ "title": "Rocq4All: A certified kernel for Lean and Rocq",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50950316",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:19:04Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "Lean と Rocq は、数学の定理とその証明を書いて機械で確かめる証明支援系です。どちらも、最後に証明の正しさを判定するのは「カーネル」（証明を表す項の型が正しいかを検査する小さな中核部分）だけです。そのため、信頼する必要があるのはカーネルだけになります。ところが、今の両カーネルには、形式的な仕様も正しさの証明もありません。Galilei Labs が支援するオープンソースの Rocq4All は、この問題に取り組んでいます。型付け規則を Rocq の中で仕様として定義し、その仕様に対して検査器が健全（型の合わない項を受け入れない）かつ完全（正しい項を拒否しない）であることを証明した、と発表しています。\n\n記事はゲーデルの不完全性定理との関係も説明しています。体系は自分の無矛盾性を証明できませんが、検査器が型付け規則を正しく判定することは証明できます。規則そのものが無矛盾であることは、集合論のモデルで別に示したとしています。作り方は段階的です。まず注釈を完全に付けた理論で証明を固めます。次に注釈を減らした構文へ移り、定義の遅延展開やキャッシュなどの最適化を加えました。証明作業には生成AIが使われました。ただし、すべての証明は Rocq と Rocq4All 自身が検査するので、AIを信頼する必要はないと説明しています。\n\nLean 側では Mathlib と CSLib の全体を検査できたとしています。高速版で Mathlib にかかった時間は約54分でした。Lean 標準のカーネルは約45分、無矛盾性だけを証明した con-leche は約15分です。ただし、高速版に入れた最適化の正しさの証明はまだ途中です。証明済みの安全版はかなり遅く、CSLib で2時間半を超えています。",
+ "points": [
+  "Lean と Rocq の両方の証明を検査できる、検証済みカーネル Rocq4All が公開された",
+  "型付け規則を仕様として書き、検査器が健全かつ完全であることを Rocq で証明した",
+  "仕様の無矛盾性は、集合論のモデルを使って別に示したとしている",
+  "Mathlib と CSLib の全体を検査できた。高速版の最適化の正しさの証明は進行中",
+  "生成AIが証明作業を手伝ったが、結果は検査器が確かめるのでAIを信頼する必要はないとしている"
+ ],
+ "why_you": "「型で守る」という考えを、証明支援系のカーネル自体にまで当てはめた例です。仕様さえ信頼すれば、実装は正しいと保証されるという形式検証の典型的な形を、実際の規模で見られます。",
+ "discussion": "好意的な反応がある一方で、批判も目立ちます。あるコメントは、Lean や Rocq の型付け規則はとても大きく複雑だと指摘しました。それを仕様として前提にした正しさの定理はあまり面白くない、より小さな基礎の上で Rocq や Lean の無矛盾性を示すべきだという意見です。人間が証明の各行を読んで理解するのは難しいという素朴な感想もありました。なぜ大手のAI研究所は Rocq ではなく Lean ばかり使うのかという疑問も出ましたが、投稿者自身が後で Rocq の利用例もあると訂正しています。Lean のような形式検証が役立つのはコンパイラや暗号のような基盤ソフトで、一般的なアプリではテストで十分ではないか、という問いもありました。さらに、短期間に数百万行がコミットされていることから、AIで大量生成されたものではないかと強く疑う声もあり、評価は分かれています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>信頼するのは仕様だけ</text><rect x='90' y='170' width='400' height='130' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='290' y='230' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>型付け規則（仕様）</text><text x='290' y='272' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>人が読んで信頼する</text><rect x='710' y='170' width='400' height='130' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='910' y='230' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>検査器</text><text x='910' y='272' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>最適化込みの実装</text><line x1='705' y1='235' x2='500' y2='235' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>健全かつ完全</text><text x='600' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>Rocqで証明</text><rect x='90' y='470' width='400' height='110' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='290' y='536' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>集合論のモデル</text><line x1='290' y1='465' x2='290' y2='310' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='310' y='400' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>無矛盾性を示す</text><rect x='710' y='470' width='400' height='110' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='910' y='536' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Lean / Rocq の証明</text><line x1='910' y1='465' x2='910' y2='310' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='930' y='400' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>検査する</text></svg>",
+ "diagram_caption": "仕様に対して検査器の正しさを証明し、仕様の無矛盾性は集合論モデルで示す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

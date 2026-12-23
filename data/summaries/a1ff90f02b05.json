@@ -1,0 +1,26 @@
+{
+ "id": "a1ff90f02b05",
+ "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+ "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50964854",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:09:41Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめたものです。タイトルによると、この記事は OpenAI と Anthropic の元従業員の話を伝えています。元従業員たちは、両社がAIの安全性（AIが危険な振る舞いをしたり悪用されたりしないようにする取り組み）よりも、競争に勝つことを優先してきたと話しているようです。証言した人数や具体的な中身は、本文がないため分かりません。\n\nコメントには、記事の一節として次の記述を引くものがあります。Claude Opus 4 の公開の約8日前に、ASL-3 というセキュリティ要件が変更されたという内容です。このコメントによると、ASL-3 はモデルの重み（学習済みAIの中身にあたるデータ）が盗まれるのを防ぐための要件です。このコメントは、これはAIの安全性ではなくサイバーセキュリティの話で、記事は両者を混同していると指摘しています。もう一つの指摘として挙げられている、公開時に脱獄（AIの制限をすり抜ける手口）が直っていなかったという件も、どのモデルでも起きることだと述べています。\n\nまた、証言した人物がどこに移るかを挙げて、その主張には別の思惑があるのではないかと疑うコメントもあります。ただし、これらは本文では確かめられないコメント側の主張です。",
+ "points": [
+  "本文は取得できず、タイトルとコメントから分かることだけをまとめている",
+  "元従業員が、両社は安全性より競争に勝つことを優先したと話しているという報道",
+  "Opus 4 公開直前のセキュリティ要件の変更が、記事中の一例としてコメントで引用されている",
+  "その例は安全性ではなくサイバーセキュリティの話だという反論がある",
+  "反応の多くは「営利企業なら当然で驚きはない」という冷ややかなもの"
+ ],
+ "why_you": "LLM を開発・利用する人にとって、大手の研究所が安全性と開発スピードの間でどう判断しているかは、モデルを信頼して業務に組み込めるかどうかに直結する話題です。",
+ "discussion": "最も多いのは「営利企業が勝つことを優先するのは当たり前で、驚きはない」という皮肉まじりの反応です。一方で、「安全性」という言葉そのものを疑う声も目立ちます。安全性を理由に自社による独占やオープンなモデルの規制を求めている、ただの検閲だ、という批判です。これに対し、両社が実際に公開した危険なものの具体例はあるのかと問う人もいます。また、無人でAIを動かす利用者が多い以上、信頼は製品の中心であり、安全性を重んじるのは企業自身の利益にもかなう、という見方もあります。「明確な目標（売上）は、あいまいな目標（災害の回避）より優先されやすい」という構造から説明する意見もありました。同じスレッドの中で「規制が足りない」と「規制が多すぎる」という批判が入り混じっていること自体を指摘する声もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">元従業員の証言をめぐる反応</text><rect x=\"420\" y=\"120\" width=\"360\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"178\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">安全性より勝利を優先</text><line x1=\"600\" y1=\"210\" x2=\"220\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"210\" x2=\"600\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"210\" x2=\"980\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"50\" y=\"300\" width=\"340\" height=\"300\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">驚きはない</text><text x=\"220\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">営利企業なら当然</text><text x=\"220\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">明確な目標が勝つ</text><rect x=\"430\" y=\"300\" width=\"340\" height=\"300\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">安全性への懐疑</text><text x=\"600\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">独占の口実では</text><text x=\"600\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">検閲と同じでは</text><rect x=\"810\" y=\"300\" width=\"340\" height=\"300\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"980\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\">記事への反論</text><text x=\"980\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">被害の実例は？</text><text x=\"980\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">セキュリティと混同</text></svg>",
+ "diagram_caption": "証言をめぐるコメントの3つの立場",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

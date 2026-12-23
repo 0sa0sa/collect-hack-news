@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Opus 5.6のAPIは標準でデータ保持</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">API利用は入力と出力を30日保存。個人プランは変更なし</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="228" width="340" height="68" rx="10" fill="#e3eeda"/>
+<text x="234" y="272" font-size="26" fill="#17211b" text-anchor="middle">API（自分で契約）</text>
+<line x1="408" y1="262" x2="458" y2="262" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="464" y="228" width="400" height="68" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="664" y="272" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">30日保存→原則削除</text>
+
+<rect x="64" y="320" width="340" height="68" rx="10" fill="#e3eeda"/>
+<text x="234" y="364" font-size="26" fill="#17211b" text-anchor="middle">企業顧客</text>
+<line x1="408" y1="354" x2="458" y2="354" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="464" y="320" width="400" height="68" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="664" y="364" font-size="26" fill="#2f6b12" text-anchor="middle">ZDR＝保存なし（申請制）</text>
+
+<rect x="64" y="412" width="340" height="68" rx="10" fill="#e3eeda"/>
+<text x="234" y="456" font-size="26" fill="#17211b" text-anchor="middle">個人プラン・Claude Code</text>
+<line x1="408" y1="446" x2="458" y2="446" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="464" y="412" width="400" height="68" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="664" y="456" font-size="26" fill="#5d6962" text-anchor="middle">これまでと変更なし</text>
+
+<rect x="912" y="228" width="304" height="252" rx="12" fill="#e3eeda"/>
+<text x="1064" y="278" font-size="26" fill="#5d6962" text-anchor="middle">保存期間</text>
+<text x="1064" y="392" font-size="110" font-weight="700" fill="#c4501a" text-anchor="middle">30日</text>
+<text x="1064" y="448" font-size="26" fill="#17211b" text-anchor="middle">自分で契約した場合</text>
+
+<rect x="64" y="520" width="362" height="130" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="245" y="574" font-size="26" fill="#17211b" text-anchor="middle" font-weight="700">理由は安全のため</text>
+<text x="245" y="620" font-size="26" fill="#5d6962" text-anchor="middle">分けた攻撃を見つける</text>
+
+<rect x="459" y="520" width="362" height="130" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="574" font-size="26" fill="#17211b" text-anchor="middle" font-weight="700">EFS＝自社で暗号化保管</text>
+<text x="640" y="620" font-size="26" fill="#5d6962" text-anchor="middle">推奨だが必須ではない</text>
+
+<rect x="854" y="520" width="362" height="130" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1035" y="574" font-size="26" fill="#17211b" text-anchor="middle" font-weight="700">許可なく学習に</text>
+<text x="1035" y="620" font-size="26" fill="#5d6962" text-anchor="middle">使わないと説明</text>
+</g>
+</svg>

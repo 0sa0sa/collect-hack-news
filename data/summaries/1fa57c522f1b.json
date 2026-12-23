@@ -1,0 +1,26 @@
+{
+ "id": "1fa57c522f1b",
+ "url": "https://seanmonstar.com/blog/rising-cost-of-hyper-security/",
+ "title": "The Rising Cost of Securing hyper",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/pejtxv/rising_cost_securing_hyper",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:31:22Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "HTTP を扱うオープンソースのライブラリ hyper のメンテナーが、2026年に急増したセキュリティ報告の対応コストについて書いた記事です。以前は報告が年に10件足らずでしたが、今年は3月の時点で過去のどの年よりも多くなりました。10月からはさらに急増し、11月は1日1件を超え、1日に12件届いた日もありました。今年の86件のうち、アドバイザリ（公式の脆弱性告知）になったのは1件、通常のバグ修正は29件で、残りは誤りとして閉じられました。\n\n筆者によると、今ではほぼすべての報告を LLM（大規模言語モデル）が書いています。数段落で済む内容が本のように長く、深刻度はたいてい「高」とされます。質問を返しても、返ってくるのはまた LLM の文章です。筆者はそのたびにコードや RFC（インターネット標準の仕様書）、過去の議論を読み直し、誤りなら理由を自分で書いて説明します。同じ内容の報告が時期を合わせて重なったり、すでに公開で議論済みの問題が報告されたりもします。添えられた修正案はたいてい浅く、使えないといいます。報告者の多くは初めて見る人で、CVE の件数を実績として掲げる一方、その後はやり取りが途絶えます。\n\n筆者は、バグが直ったぶん正しさは上がったが、致命的なものはなかったと振り返ります。それでも報告は欲しく、LLM に選別させるつもりもないとしています。そのうえで、報告の手柄を重んじる今の仕組みは釣り合いが取れていないと指摘します。作業は大きく増えたのに、スポンサーや顧問契約の支払いは増えていないとも書いています。利用者には、こまめに更新し続けるよう勧めています。",
+ "points": [
+  "hyper へのセキュリティ報告は例年10件未満だったが、2026年は86件に急増した",
+  "86件のうちアドバイザリは1件、バグ修正は29件で、残りは誤りだった",
+  "報告のほとんどは LLM が書いた長文で、深刻度も大げさに書かれがちだ",
+  "誤りの確認と説明はメンテナーが手作業で行い、重複報告も負担を増やしている",
+  "作業量は大きく増えたが、スポンサーなどの資金は増えていない"
+ ],
+ "why_you": "OSS のセキュリティ報告の現場が LLM でどう変わったかを、ネットワークの基盤ライブラリのメンテナーの体験から知ることができ、セキュリティの体制や脆弱性報告の仕組みに関心のある人に関係があります。",
+ "discussion": "コメントは2件だけです。1件は、OSS メンテナーが置かれた最近のセキュリティ事情をうまく言葉にした記事だと評価しています。もう1件は問題をもう一歩進めて考えています。セキュリティへの期待を考えると、今後は LLM にお金を払わなければ OSS を保守できなくなるのではないか、という見方です。その対策として、寄付で運営する OSS 向けの共同の LLM 基盤や、複数のプロジェクトをまとめて受け持つ共同のセキュリティ調査チームを挙げています。個々のメンテナーだけでは解決できず、手を打たなければ OSS の安全性と、OSS に頼る LLM 開発の両方が危うくなる、という主張です。反対意見は出ていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"75\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">LLM 製の報告1件を処理する流れ</text><rect x=\"50\" y=\"150\" width=\"300\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"200\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">長文の報告が届く</text><text x=\"200\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">深刻度は「高」</text><rect x=\"450\" y=\"150\" width=\"300\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">読んで調べ直す</text><text x=\"600\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コード・RFC・履歴</text><rect x=\"850\" y=\"150\" width=\"300\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">判定して返答</text><text x=\"1000\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">すべて手作業</text><line x1=\"355\" y1=\"215\" x2=\"440\" y2=\"215\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"445,215 425,203 425,227\" fill=\"#2f6b12\"/><line x1=\"755\" y1=\"215\" x2=\"840\" y2=\"215\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"845,215 825,203 825,227\" fill=\"#2f6b12\"/><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">2026年の86件の行き先</text><rect x=\"50\" y=\"420\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"220\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">誤りとして終了</text><text x=\"220\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">残りの大半</text><rect x=\"430\" y=\"420\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"4\"/><text x=\"600\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">バグ修正</text><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">29件</text><rect x=\"810\" y=\"420\" width=\"340\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"980\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">アドバイザリ</text><text x=\"980\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">1件</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">作業は増えたが資金は増えていない</text></svg>",
+ "diagram_caption": "報告処理の流れと、2026年の86件の内訳",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

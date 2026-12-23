@@ -1,0 +1,26 @@
+{
+ "id": "2110f7b3c0e9",
+ "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+ "title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50997945",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:27:52Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "セキュリティ企業 Pluto Security のブログによると、VS Code をもとに作られた AI IDE（AI エージェントを組み込んだ開発用エディタ）の一部では、フォルダを開くだけで攻撃者のコードが動く可能性がある。原因は VS Code に最初から入っている JavaScript Debugger の欠陥だ。リポジトリの側から「実行するプログラム」を指定でき、しかもフォルダを信頼するかどうかの確認をすり抜けていた。この確認の仕組みは Restricted Mode（信頼すると答えるまでフォルダ内のものを実行させないモード）と呼ばれる。Microsoft は 2026年11月10日に、この欠陥を CVE-2026-70094 として修正済みだという。\n\n問題は、VS Code のフォーク（元のソフトを複製して独自に開発した派生版）が修正を取り込んでいないことだ。記事の表によると、Cognition の Devin Desktop は12月8日に修正した。一方、Google の Antigravity IDE 2.8.0、Anysphere の Grok Build 3.34.14、Posit の Positron は、検証した時点でまだ脆弱だった。Amazon の Kiro は修正済みの部品を含むものの、記事側の検証では確認できていない。また Antigravity は、約40版前の VS Code を土台にしているという。記事は、この脆弱性を攻撃に使える概念実証コード（PoC）も見つけたとしている。なお、タイトルには Cursor の名前があるが、表に Cursor の行はない。\n\n記事は、開発者の PC がソースコードやクラウドの認証情報への入口になると強調している。そのうえで対策として、アプリの product.json で土台の VS Code の版を確かめること、修正が出るまでは見知らぬリポジトリをブラウザや使い捨ての VM で読むことを勧めている。ただし、攻撃の具体的な手順はほとんど説明しておらず、終盤は自社製品の宣伝になっている。",
+ "points": [
+  "VS Code 内蔵の JavaScript Debugger に、信頼確認の前にプログラムを実行できる欠陥があった",
+  "Microsoft は11月10日に CVE-2026-70094 として修正済み",
+  "Antigravity、Grok Build、Positron は検証時点で修正を取り込んでいなかった",
+  "Devin Desktop は修正済み。Kiro は修正部品を含むが記事側の検証は未確認",
+  "記事は、修正までは不明なリポジトリをブラウザや使い捨て VM で読むよう勧めている"
+ ],
+ "why_you": "開発ツールが攻撃の入口になるというサプライチェーン型のセキュリティ問題です。フォークしたソフトで上流の修正が遅れる危険がよく分かる事例です。",
+ "discussion": "まず、「ゼロクリック」という言い方に疑問が出ている。フォルダを開くこと自体がクリックではないか、という指摘だ。あるコメントは、記事が攻撃の仕組みを説明していないとして中身を補っている。それによると、`.vscode/settings.json` の一部の設定は、ワークスペースを信頼する前から読み込まれる。その一つである `debug.javascript.terminalOptions.executable` で悪意ある実行ファイルを指定できるという。ただしこのコメントは、デバッガを起動するなど利用者の操作がまだ必要ではないか、とも見ている。ほかには、巨額の資金を持つ AI 企業がフォークを上流と同期させることすらできていない、という皮肉が出ている。Grok Build の開発元が報告に返答していない点にも、落胆の声がある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>上流の修正がフォークに届かない</text><rect x='60' y='240' width='340' height='180' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='230' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>VS Code（上流）</text><text x='230' y='365' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>11/10 修正済み</text><line x1='400' y1='330' x2='630' y2='180' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='400' y1='330' x2='630' y2='280' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='400' y1='330' x2='630' y2='380' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='400' y1='330' x2='630' y2='480' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='640' y='145' width='500' height='70' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='890' y='190' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>Devin Desktop：修正済み</text><rect x='640' y='245' width='500' height='70' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='2'/><text x='890' y='290' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>Antigravity：未修正</text><rect x='640' y='345' width='500' height='70' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='2'/><text x='890' y='390' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>Grok Build：未修正</text><rect x='640' y='445' width='500' height='70' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='2'/><text x='890' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>Positron：未修正</text><rect x='60' y='565' width='1080' height='75' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='600' y='613' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>未修正版：フォルダを開くと信頼確認前に実行</text></svg>",
+ "diagram_caption": "VS Code の修正と各 AI IDE の対応状況（記事の検証時点）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

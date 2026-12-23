@@ -1,0 +1,26 @@
+{
+ "id": "f823a7c17941",
+ "url": "https://arxiv.org/abs/2612.26424",
+ "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50946331",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:56:22Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "形式検証（プログラムが仕様どおりに動くことを数学的に証明する手法）は、厳密な保証が得られる一方で、実際に使われている大規模なソフトウェアには適用しにくいとされてきました。この論文は、AIによる数学的推論の進歩でその壁を越えられると主張し、「AlphaProof Code」という枠組みを提案しています。人間とAIエージェントが協力して、Lean（書いた証明が正しいかを機械が確かめる証明支援系）で仕様を書きます。証明そのものは、自律的に動くエージェントが書くという分担です。\n\n著者らはこの枠組みを使い、暗号化メッセージングのプロトコルであるSignalの参照実装（基準になる公式の実装）libsignalを検証しました。検証の対象はソースコードではなく、コンパイル後の機械語（CPUが直接実行する命令列）で、主要なセキュリティ上の性質を証明したとしています。証明はLeanで約400万行あります。その土台は、人間が確認したSignal固有の仕様約1万5000行と、ほかにも使い回せるArmの機械語の意味（各命令が何をするか）の形式化約1万5000行です。\n\n著者らは、広く使われている暗号実装について、手を加えていないコンパイル済みコードのセキュリティを証明したのはこれが初めてだとしています。ただし渡された本文は要旨だけなので、どのセキュリティ性質を証明したのか、どんな前提や限界があるのかは本文からは分かりません。",
+ "points": [
+  "AIエージェントが証明を書く形式検証の枠組み「AlphaProof Code」を提案した。",
+  "Signalの参照実装libsignalを、コンパイル後の機械語のレベルで検証した。",
+  "証明はLeanで約400万行あり、人間が確認した仕様は約1万5000行。",
+  "Armの機械語の意味を約1万5000行で形式化し、再利用できるとしている。",
+  "証明した性質の詳細や前提・限界は、要旨からは分からない。"
+ ],
+ "why_you": "広く使われている暗号メッセージングの実装について、そのセキュリティを機械語のレベルで数学的に保証しようとする研究で、セキュリティへの関心に直接つながります。",
+ "discussion": "コンパイラが改ざんされていても、機械語のレベルで検証すれば見抜けるのではないか、という問いが出ました。いわゆる「trusting trust」問題（コンパイラ自体に仕込まれた不正の問題）です。これに対し、アセンブラやマイクロコードなど、より下の層にも同じ問題があると指摘する古典的な講演を引く声がありました。形式検証の実用化を喜び、AIが生成したコードの信頼性を高める決め手になると期待するコメントも目立ちます。一方で、約1万5000行でArmの命令セット全体を忠実に表せるのか、サイドチャネル攻撃（処理時間などから秘密を盗む攻撃）は範囲外だろう、と疑う声もありました。さらに、AIが生成した証明やLean自体への強い不信、400万行という量ではかえって中身が見通せないという批判もあります。電話番号が必須な点を挙げて、プライバシーの面での不満を述べる話題からそれたコメントもありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 Z' fill='#2f6b12'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>AlphaProof Code の分担</text><rect x='60' y='130' width='480' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='300' y='185' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>人間＋AI：仕様</text><text x='300' y='232' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>約1.5万行</text><rect x='60' y='310' width='480' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='300' y='365' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>AIエージェント：証明</text><text x='300' y='412' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>約400万行（Lean）</text><rect x='680' y='130' width='460' height='310' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='3'/><text x='910' y='265' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>libsignal の</text><text x='910' y='310' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>機械語（未改変）</text><line x1='545' y1='195' x2='668' y2='195' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><line x1='545' y1='375' x2='668' y2='375' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><rect x='60' y='490' width='1080' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='545' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>土台：Arm機械語の意味論</text><text x='600' y='592' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>約1.5万行・再利用可</text></svg>",
+ "diagram_caption": "仕様は人間とAI、証明はAIが書き、機械語を検証する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

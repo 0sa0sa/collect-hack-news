@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Muse Glimmer 1.5 が公開</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">GPU1枚のPCで動く300億パラメータ、エージェントとコードが得意</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<rect x="48" y="240" width="230" height="170" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="163" y="312" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">重みを入手</text>
+<text x="163" y="358" font-size="26" fill="#5d6962" text-anchor="middle">Apache 2.0</text>
+<line x1="282" y1="325" x2="312" y2="325" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="318" y="240" width="230" height="170" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="433" y="312" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">量子化で軽く</text>
+<text x="433" y="358" font-size="26" fill="#c4501a" text-anchor="middle">それでも約17GB</text>
+<line x1="552" y1="325" x2="582" y2="325" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="588" y="240" width="230" height="170" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="703" y="312" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">GPU1枚の</text>
+<text x="703" y="358" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">PC・Macで実行</text>
+<text x="433" y="456" font-size="26" fill="#5d6962" text-anchor="middle">量子化＝数値の精度を下げて軽くすること</text>
+<rect x="860" y="240" width="372" height="230" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1046" y="356" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">300億</text>
+<text x="1046" y="420" font-size="26" fill="#5d6962" text-anchor="middle">モデルの規模を表す数</text>
+<line x1="48" y1="500" x2="1232" y2="500" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="64" cy="543" r="8" fill="#2f6b12"/>
+<text x="88" y="553" font-size="28" fill="#17211b">画像や動画も読めるマルチモーダル</text>
+<circle cx="64" cy="597" r="8" fill="#2f6b12"/>
+<text x="88" y="607" font-size="28" fill="#17211b">反応は好評、ただし密なので遅めの声</text>
+<circle cx="64" cy="651" r="8" fill="#c4501a"/>
+<text x="88" y="661" font-size="28" fill="#17211b">性能の比較はMeta自身の発表値</text>
+</g>
+</svg>

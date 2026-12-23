@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">Rocq4All：証明済みのカーネル</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">Lean と Rocq の検査器が正しく判定することを証明した</text>
+<rect x="48" y="220" width="300" height="170" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="198" y="268" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">仕様</text>
+<text x="198" y="316" font-size="26" fill="#17211b" text-anchor="middle">型付け規則を定義</text>
+<text x="198" y="356" font-size="26" fill="#5d6962" text-anchor="middle">無矛盾性も別に証明</text>
+<line x1="360" y1="305" x2="476" y2="305" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="490" y="220" width="300" height="170" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="640" y="268" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">カーネル</text>
+<text x="640" y="316" font-size="26" fill="#17211b" text-anchor="middle">証明を最後に判定</text>
+<text x="640" y="356" font-size="26" fill="#17211b" text-anchor="middle">ここを証明済みに</text>
+<line x1="802" y1="305" x2="918" y2="305" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="932" y="220" width="300" height="170" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1082" y="268" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">Lean / Rocq</text>
+<text x="1082" y="316" font-size="26" fill="#17211b" text-anchor="middle">の数学の証明を</text>
+<text x="1082" y="356" font-size="26" fill="#17211b" text-anchor="middle">検査する</text>
+<rect x="48" y="416" width="1184" height="56" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="454" font-size="26" fill="#5d6962" text-anchor="middle">健全＝誤りを通さない　　完全＝正しい証明を拒まない</text>
+<circle cx="62" cy="530" r="8" fill="#2f6b12"/>
+<text x="84" y="540" font-size="28" fill="#17211b">仕様に対し健全かつ完全を証明</text>
+<circle cx="62" cy="590" r="8" fill="#2f6b12"/>
+<text x="84" y="600" font-size="28" fill="#17211b">Mathlib と CSLib 全体を検査</text>
+<circle cx="62" cy="650" r="8" fill="#c4501a"/>
+<text x="84" y="660" font-size="28" fill="#17211b">高速版の最適化の証明は進行中</text>
+<rect x="800" y="500" width="432" height="172" rx="14" fill="#e3eeda"/>
+<text x="1016" y="540" font-size="26" fill="#17211b" text-anchor="middle">高速版で Mathlib 全体</text>
+<text x="1016" y="618" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">約54分</text>
+<text x="1016" y="656" font-size="26" fill="#5d6962" text-anchor="middle">標準カーネルは約45分</text>
+</g>
+</svg>

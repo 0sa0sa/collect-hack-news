@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="700">AIの安全装置が技術質問を止める</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">同じ質問でも止まる人と通る人がいて、判定が一定しない</text>
+<rect x="48" y="220" width="340" height="180" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="262" font-size="26" font-weight="700" fill="#2f6b12">質問</text>
+<text x="72" y="304" font-size="26">Huawei GPUで</text>
+<text x="72" y="342" font-size="26">ローカルモデルを</text>
+<text x="72" y="380" font-size="26">動かすには？</text>
+<line x1="392" y1="310" x2="450" y2="310" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="458" y="220" width="340" height="180" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="628" y="272" font-size="30" font-weight="700" text-anchor="middle">セーフガード</text>
+<text x="628" y="322" font-size="26" fill="#5d6962" text-anchor="middle">危険と判断した</text>
+<text x="628" y="360" font-size="26" fill="#5d6962" text-anchor="middle">依頼を止める仕組み</text>
+<line x1="802" y1="290" x2="862" y2="264" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="802" y1="330" x2="862" y2="358" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="868" y="222" width="364" height="78" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="1050" y="272" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">回答が返る</text>
+<rect x="868" y="320" width="364" height="78" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1050" y="370" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">止められる</text>
+<line x1="48" y1="436" x2="1232" y2="436" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="472" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="490" font-size="28">同じ質問でも、通る人と止まる人がいる</text>
+<rect x="48" y="522" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="540" font-size="28">輸出規制の話題が引き金との推測も</text>
+<rect x="48" y="572" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="590" font-size="28">MLやセキュリティ作業でも止まった報告</text>
+<text x="48" y="652" font-size="26" fill="#5d6962">※本文は取得できず、議論のコメントからまとめた内容</text>
+</g>
+</svg>

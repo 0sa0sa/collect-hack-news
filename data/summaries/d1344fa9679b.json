@@ -1,0 +1,33 @@
+{
+ "id": "d1344fa9679b",
+ "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+ "title": "Adobe Must Die",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/r0swnt/adobe_must_die",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:19:33Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "英国の動画制作者 hbomberguy による長編のビデオエッセイで、Adobe が創作ツールをどう支配してきたかを批判している。冒頭では Flash Player を取り上げる。Flash は画像を点の集まりではなく線と座標の数式で表すベクター形式（拡大しても荒れない描き方）を使い、回線の遅い時代にアニメやゲームを軽いファイルで配れたため、2000年代のウェブを支えた。動画によれば、Adobe は Macromedia を買収して Flash を手に入れたが、2017年にサポート終了を発表した。さらに 2021年1月以降は動かなくなる仕組みを組み込み、多くのサイトや作り手の技能が一夜で使えなくなったという。セキュリティ上の理由があったことは本人も認めている。\n\n次の章では、独立した愛好家が作ってきた無料のチュートリアル文化に Adobe が入り込んだと指摘する。「パートナーシップ」と称する案件で信頼の厚い制作者を取り込み、学ぶための動画が宣伝に置き換わっているという。続いて社史をたどり、After Effects、Audition（元は Cool Edit Pro）、Photoshop の権利、競合の Aldus など、多くの製品を自社開発ではなく買収で手に入れたと説明している。\n\n章立てから、この後は独占禁止法の歴史、ソフトの「所有」が終わったこと、Apple と Flash の関係、代わりのツールへと話が進むと分かる。ただし渡された字幕は Aldus 買収のあたりで切れており、それ以降の具体的な主張はここからは分からない。",
+ "points": [
+  "Flash はベクター形式で軽く、2000年代のウェブやゲーム、YouTube の初期を支えたと語る",
+  "Adobe は Flash の提供を終え、2021年1月以降は動かない仕組みまで組み込んだ",
+  "Adobe は公式チャンネルや提携制作者を使い、チュートリアルを宣伝に変えたと批判する",
+  "After Effects、Audition、Photoshop の権利などは買収で手に入れた製品だと指摘する",
+  "後半は独占禁止法や所有の終わりを扱うと章立てから分かるが、字幕は途中までしかない"
+ ],
+ "why_you": "一致した興味トピックはないが、ソフトウェアのサブスク化や大企業による買収と独占、ツールに頼る作り手のリスクに関心がある人には参考になる。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">買収で広がった Adobe の製品群</text><rect x=\"450\" y=\"280\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"600\" y=\"348\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#ffffff\">Adobe</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"70\" y=\"130\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"230\" y=\"172\">Aldus（1994）</text><text x=\"230\" y=\"210\">PageMaker など</text><rect x=\"810\" y=\"130\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"970\" y=\"172\">Photoshop</text><text x=\"970\" y=\"210\">権利を取得（1995）</text><rect x=\"70\" y=\"450\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"230\" y=\"492\">Cool Edit Pro</text><text x=\"230\" y=\"530\">→ Audition（2003）</text><rect x=\"440\" y=\"470\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"512\">After Effects</text><text x=\"600\" y=\"550\">他社から買収</text><rect x=\"810\" y=\"450\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"970\" y=\"492\">Macromedia（2005）</text><text x=\"970\" y=\"530\" fill=\"#c4501a\">Flash → 2020年終了</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><line x1=\"390\" y1=\"200\" x2=\"450\" y2=\"290\"/><line x1=\"810\" y1=\"200\" x2=\"750\" y2=\"290\"/><line x1=\"390\" y1=\"490\" x2=\"450\" y2=\"390\"/><line x1=\"600\" y1=\"470\" x2=\"600\" y2=\"390\"/><line x1=\"810\" y1=\"490\" x2=\"750\" y2=\"390\"/></g><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">自社開発より買収で市場を押さえた、と動画は語る</text></svg>",
+ "diagram_caption": "動画が挙げた Adobe の主な買収と取得",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=5Xhs11FMI0w",
+  "title": "Adobe Must Die.",
+  "publisher": "hbomberguy",
+  "minutes": 272,
+  "captions": "manual"
+ }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">AIがコードを書かなくなった</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">AIの安全装置が普通の開発作業まで止めるという報告が相次ぐ</text>
+<rect x="48" y="200" width="340" height="250" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="248" font-size="30" font-weight="700" text-anchor="middle">開発の依頼</text>
+<text x="218" y="308" font-size="26" text-anchor="middle">論理問題(SAT)の解法</text>
+<text x="218" y="360" font-size="26" text-anchor="middle">DBの性能テスト</text>
+<text x="218" y="412" font-size="26" text-anchor="middle">パスワード処理</text>
+<line x1="392" y1="325" x2="424" y2="325" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="428" y="200" width="360" height="250" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="608" y="290" font-size="34" font-weight="700" fill="#2f6b12" text-anchor="middle">安全装置</text>
+<text x="608" y="350" font-size="26" fill="#5d6962" text-anchor="middle">危険な依頼を</text>
+<text x="608" y="388" font-size="26" fill="#5d6962" text-anchor="middle">止める仕組み</text>
+<line x1="792" y1="325" x2="824" y2="325" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="828" y="200" width="404" height="250" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1030" y="290" font-size="34" font-weight="700" fill="#c4501a" text-anchor="middle">コードを書かない</text>
+<text x="1030" y="350" font-size="26" text-anchor="middle">「暗号に関わる」と拒否</text>
+<text x="1030" y="400" font-size="26" fill="#5d6962" text-anchor="middle">ここ数日で増えたとの声</text>
+<rect x="48" y="478" width="373" height="140" rx="14" fill="#e3eeda"/>
+<text x="234" y="536" font-size="26" text-anchor="middle">SAT・暗号の作業で</text>
+<text x="234" y="578" font-size="26" font-weight="700" text-anchor="middle">拒否が多発</text>
+<rect x="453" y="478" width="373" height="140" rx="14" fill="#e3eeda"/>
+<text x="640" y="536" font-size="26" text-anchor="middle">無関係なテストでも</text>
+<text x="640" y="578" font-size="26" font-weight="700" text-anchor="middle">止まる例</text>
+<rect x="859" y="478" width="373" height="140" rx="14" fill="#e3eeda"/>
+<text x="1046" y="536" font-size="26" text-anchor="middle">回避策は</text>
+<text x="1046" y="578" font-size="26" font-weight="700" text-anchor="middle">別モデルへの切り替え</text>
+<text x="48" y="664" font-size="26" fill="#5d6962">※本文は取得できず、コメントからの推測</text>
+</g>
+</svg>

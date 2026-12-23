@@ -1,0 +1,26 @@
+{
+ "id": "c4b2d4ae63dc",
+ "url": "https://seriot.ch/security/macos_securityd_system.html",
+ "title": "macOS securityd hands the System keychain master key to any process",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/qfliod/macos_securityd_hands_system_keychain",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:56:00Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "macOS の securityd（キーチェーン＝パスワードや秘密鍵を保管する仕組み、を管理するシステムのプログラム）に、System キーチェーンのマスターキーを任意のローカルプロセスへ渡してしまう欠陥がありました。記事によれば、古い CSSM API（旧来の暗号処理用インターフェース）の CSSM_DeriveKey を資格情報なし（cred = NULL）で呼ぶだけで成功します。確認ダイアログは出ず、管理者でないユーザーやサンドボックス（アプリの権限を制限する仕組み）内のプロセスからでも通るとしています。対象は macOS 15.7.4 から 27.3 beta 2 までで、27.3 で修正済みです。\n\n原因は、マスターキーを取り出す関数が資格情報の引数を受け取りながら一度も使っていないことです。直前のコメントには「資格情報を再検証するため」と書かれていますが、実際には保存済みの資格情報で解錠されます。また、System キーチェーンかどうかの判定は、クライアントが渡したパスの先頭を比べているだけです。そのため /var/db/SystemKey から確認なしで自動的に解錠されます。\n\n取り出した鍵があれば、securityd を通さずにキーチェーンのファイルをオフラインで復号できます。作者の実証コードでは Wi-Fi のパスワードを平文で取り出しています。ほかにも VPN のパスワード、Active Directory の参加用資格情報、MDM（組織による端末管理）の登録トークンや秘密鍵、Bluetooth のペアリング情報、証明書の秘密鍵が漏れうるとしています。",
+ "points": [
+  "CSSM_DeriveKey を資格情報なしで呼ぶだけで System キーチェーンのマスターキーが取れた",
+  "確認ダイアログなしで、非管理者やサンドボックス内のプロセスからも成功した",
+  "原因は、鍵を取り出す関数が受け取った資格情報を検証していなかったこと",
+  "取り出した鍵で、Wi-Fi・VPN のパスワードや秘密鍵をオフラインで復号できる",
+  "macOS 15.7.4〜27.3 beta 2 が影響を受け、27.3 で修正された"
+ ],
+ "why_you": "OS の中で権限の境界がどう崩れるかを示す具体例で、Wi-Fi・VPN の資格情報が漏れるというネットワークセキュリティへの影響もあるため、セキュリティ・ネットワークに関心がある読者に関係します。",
+ "discussion": "コメントは 3 件と少なく、技術的な反論や深い議論はありません。1 件は、NULL を渡すだけで通ってしまう点を、NULL を「10 億ドルの過ち」と呼ぶ有名な表現にからめて皮肉っています。別の 1 件は、macOS 15 で修正されていないことを残念がり、15 を「まともな最後の版」と評価しています。もう 1 件は、コードのコメントが守るべきセキュリティ上の約束をはっきり書いているのに、すぐ次の行がそれを守っていない点を皮肉交じりに指摘しています。全体として、単純なミスの重大さに呆れる反応が中心です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">資格情報なしで鍵が渡る流れ</text><rect x=\"40\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"205\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">ローカルプロセス</text><text x=\"205\" y=\"265\" font-size=\"28\" text-anchor=\"middle\">cred=NULL で要求</text><rect x=\"435\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">securityd</text><text x=\"600\" y=\"265\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">資格情報を未確認</text><rect x=\"830\" y=\"160\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"995\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">System キーチェーン</text><text x=\"995\" y=\"265\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">マスターキー</text><rect x=\"830\" y=\"430\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"995\" y=\"490\" font-size=\"28\" text-anchor=\"middle\">鍵ファイルを</text><text x=\"995\" y=\"535\" font-size=\"28\" text-anchor=\"middle\">オフライン復号</text><rect x=\"435\" y=\"430\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"490\" font-size=\"28\" text-anchor=\"middle\">Wi-Fi・VPN の</text><text x=\"600\" y=\"535\" font-size=\"28\" text-anchor=\"middle\">パスワードや秘密鍵</text><rect x=\"40\" y=\"430\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"205\" y=\"490\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">確認ダイアログなし</text><text x=\"205\" y=\"535\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">非管理者でも成功</text></g><g stroke=\"#2f6b12\" stroke-width=\"4\" fill=\"none\"><line x1=\"372\" y1=\"230\" x2=\"430\" y2=\"230\" marker-end=\"url(#ah)\"/><line x1=\"767\" y1=\"230\" x2=\"825\" y2=\"230\" marker-end=\"url(#ah)\"/><line x1=\"995\" y1=\"302\" x2=\"995\" y2=\"424\" marker-end=\"url(#ah)\"/><line x1=\"828\" y1=\"500\" x2=\"770\" y2=\"500\" marker-end=\"url(#ah)\"/></g></svg>",
+ "diagram_caption": "NULL の資格情報でマスターキーが取れ、秘密が復号される",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

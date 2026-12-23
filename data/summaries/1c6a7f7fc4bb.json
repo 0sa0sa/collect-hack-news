@@ -1,0 +1,26 @@
+{
+ "id": "1c6a7f7fc4bb",
+ "url": "https://github.com/hitxueliang/cancel-without-pain",
+ "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50977377",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:19:01Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "GitHub で公開された、サブスクリプションなどを解約したり返金を求めたりするための情報をまとめた一覧です。動画配信、通信会社、ジム、航空会社、銀行、ソフトウェアなど多くのサービスについて、3 種類の情報を表にしています。直接の解約ページ、電話の自動音声で何と言えばリテンション窓口（解約を引き止める担当部署）につながるか、そして法律やカード会社のルールに基づく返金の道筋です。タイトルでは 51 件、本文では 58 件と書かれていて、件数が一致していません。最終確認日は 2026 年 12 月 21 日とされています。\n\n各行には対象地域と最終確認日が付いています。米国の Reg E（口座からの定期引き落としを止める権利を定めた規則）やカード会社の返金理由コードと、EU の 14 日間クーリングオフ、EU261（航空便の遅延・欠航の補償規則）、英国・豪州・カナダの消費者法を分けて書いているのが特徴です。Adobe のプラン変更で返金期間が始まり直す手順や、YouTube TV の値上げに合わせた安いプランへの切り替えなど、具体的な手順もあります。そのまま貼り付けて使える文面例は TEMPLATES.md にまとめられています。\n\n作者は、既存の解約支援アプリの多くが銀行のログイン情報や月額料金を求める点を問題にしています。この一覧はログイン不要・無料で、MIT ライセンスです。一方で README では、作者の運営と思われる外部サイトの無料ツールや、MCP サーバー（Claude などの AI ツールから外部データを使うための仕組み）版も紹介しています。",
+ "points": [
+  "多数のサービスについて直接の解約ページと引き止め窓口へのつなぎ方を表にまとめている",
+  "米国のカード・銀行ルールと EU・英国などの消費者法を地域別に分けて書いている",
+  "各行に最終確認日を付け、情報が古くなっていないか判断できるようにしている",
+  "そのまま貼り付けて使える返金請求や解約の文面例を別ファイルで用意している",
+  "MIT ライセンスで無料だが、README には作者の外部サイトの宣伝も多く含まれる"
+ ],
+ "why_you": "解約の情報を Markdown と JSON で公開し、MCP サーバーとして Claude Desktop や Cursor から使えるようにしている点が、開発者ツールの話題につながります。",
+ "discussion": "実際に役立ったという声があり、YouTube TV の安いプランを知って月 18 ドル節約できたという報告も出ています。英国の Sky では、サービス対象外の住所へ引っ越す手続きにすれば解約金を払わずに済むという補足も寄せられました。地域別ルールの区別と確認日の記録が長く使える一覧の鍵だという意見や、こうした一覧が必要なこと自体がおかしいという感想もあります。一方で、同梱されている「ローンチ戦略」の文書を見て注目集めが目的ではないかと疑う声や、作者のサイトへの遠回しな宣伝が気になるという指摘もあり、評価は有用性と宣伝臭さの間で分かれています。EU の航空便補償について同じような資料を求める声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">解約・返金の 3 つのルート</text><rect x=\"450\" y=\"130\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"186\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">サービスごとの行</text><line x1=\"600\" y1=\"220\" x2=\"600\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"220\" y1=\"270\" x2=\"980\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"220\" y1=\"270\" x2=\"220\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"270\" x2=\"600\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"980\" y1=\"270\" x2=\"980\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"60\" y=\"320\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">直接の解約ページ</text><text x=\"220\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">隠れた導線を回避</text><rect x=\"440\" y=\"320\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">引き止め窓口へ</text><text x=\"600\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">音声案内で言う語</text><rect x=\"820\" y=\"320\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">法令・カード返金</text><text x=\"980\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">期限と根拠を明記</text><rect x=\"160\" y=\"530\" width=\"880\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"586\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">各行に 地域 と 最終確認日 を記録</text></svg>",
+ "diagram_caption": "各サービスについて 3 種類の解約・返金ルートを整理",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "c521006bdae9",
+ "url": "https://github.com/anthropics/rattle",
+ "title": "Anthropic's Rattle Language",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50953345",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:01:18Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Rattle は、Anthropic が研究用の試作として公開したプログラミング言語です。書き方は Rust に似ています。依存型（値によって変わる性質を型として表せる仕組み）を備えています。関数には、呼び出す前に満たすべき条件と、終わった後に成り立つ条件を契約として書きます。その契約を証明することで、プログラムが正しく動くことを機械的に確かめます。目標は3つあります。ソースから実行ファイルのバイト列までを通しで検証すること、Rust の約10倍速いデバッグビルド、そして LLVM の O3（最も強い最適化設定）に並ぶ性能の検証済み最適化器です。\n\n仕組みはこうです。まず、コンパイラの中間表現である MIR に厳密な意味を定めます。契約はその MIR の上で証明すべき課題に変換されます。MIR から x86 Linux 向けの実行ファイルを作る各段階（バックエンド）は、元のプログラムの意味を変えないことを自ら証明します。契約と証明は、同時に公開された独自の型理論・証明支援系（証明を計算機で検査する道具）の AnTT で書きます。x86 と Linux の形式モデルも含まれます。成果の例として、libdeflate より約1.5倍速い検証済みの zlib、Lean の数学ライブラリ Mathlib のほぼ全体を AnTT に移したもの、モデル上での Linux の起動が挙げられています。\n\nただし、保守はされず、セキュリティ監査も受けていないと明記されています。ソースから MIR への変換は証明がなく、正しいと信頼する前提です。モデルが実機と一致するかも、証明ではなくテストで確かめています。こうした既知の穴が一覧になっています。Anthropic は、LLM が大半のコードを書く時代には形式検証が欠かせないと考えている、としています。",
+ "points": [
+  "Anthropic が公開した、Rust 風で依存型を持つ研究用の言語",
+  "関数の前提と結果を契約として書き、証明で正しさを確かめる",
+  "中間表現から x86 実行ファイルまでを検証済みの段階で変換する",
+  "ソースから中間表現への変換や、モデルと実機の一致は証明されていない",
+  "保守も監査もされておらず、本番での利用は控えるよう明記されている"
+ ],
+ "why_you": "LLM がコードの大半を書く前提で、AI が証明づくりを手伝い、その正しさを機械で保証するという考えから作られた言語です。AI エージェントによる開発の信頼性をどう確保するかという問題に直接関わります。",
+ "discussion": "強い保証を持つ言語は長年求められてきたとして、期待する声があります。一方で、README が分かりにくいという批判もあります。CompCert（検証済み C コンパイラ）のように体系立った説明がなく、コンパイラ検証の前提がはっきりしないという指摘もあります。「保守しない」という但し書きは、冗談の種にもなっています。人間がコードを読まなくなる未来を歓迎する人と、不気味に感じる人や、人間に分かりやすいことも大事だと考える人で意見が分かれています。既存のプロジェクトを育てればよいのにという声や、自作の似た言語を紹介する投稿も目立ちます。Anthropic が依存ライブラリを書き直して安全性を確かめる取り組みから生まれたのではないか、という推測も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>Rattle の検証の流れ</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='40' y='170' width='230' height='150' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='155' y='237'>ソース</text><text x='155' y='277'>＋契約</text><rect x='336' y='170' width='230' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='451' y='237'>MIR</text><text x='451' y='277'>形式的な意味</text><rect x='632' y='170' width='230' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='747' y='237'>検証済み</text><text x='747' y='277'>バックエンド</text><rect x='928' y='170' width='230' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1043' y='237'>x86 Linux</text><text x='1043' y='277'>実行ファイル</text></g><g stroke='#5d6962' stroke-width='3' marker-end='url(#a)'><line x1='274' y1='245' x2='330' y2='245'/><line x1='570' y1='245' x2='626' y2='245'/><line x1='866' y1='245' x2='922' y2='245'/></g><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle'><text x='303' y='370' fill='#c4501a'>信頼前提</text><text x='599' y='370' fill='#2f6b12'>証明で保証</text><text x='895' y='370' fill='#2f6b12'>証明で保証</text></g><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='40' y='430' width='540' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='310' y='495'>AnTT：契約と証明を書く土台</text><rect x='620' y='430' width='540' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='890' y='495'>x86とLinuxの形式モデル</text><text x='890' y='610' fill='#c4501a'>実機との一致はテストで確認</text></g></svg>",
+ "diagram_caption": "ソースから実行ファイルまでの検証の範囲と前提",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

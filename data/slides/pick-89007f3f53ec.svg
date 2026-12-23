@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">TLA+検査器はTLCの先へ進め</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">TLCで検査できない機能こそ、新しい検査器が挑む場所</text>
+<rect x="48" y="210" width="320" height="260" rx="12" fill="#e3eeda"/>
+<text x="208" y="255" font-size="26" fill="#5d6962" text-anchor="middle">2026年の検査器数</text>
+<text x="208" y="362" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">2→22</text>
+<text x="208" y="405" font-size="26" fill="#17211b" text-anchor="middle">年初 → 年末</text>
+<text x="208" y="448" font-size="26" fill="#5d6962" text-anchor="middle">＝全状態を調べる道具</text>
+<rect x="400" y="210" width="340" height="260" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="570" y="255" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">いまの検査器</text>
+<text x="424" y="305" font-size="26" fill="#17211b">TLCと結果を照合</text>
+<text x="424" y="343" font-size="26" fill="#17211b">して正しさを確認</text>
+<text x="424" y="398" font-size="26" fill="#5d6962">→ TLCと同じことを</text>
+<text x="424" y="436" font-size="26" fill="#5d6962">速くやるだけ</text>
+<line x1="752" y1="340" x2="790" y2="340" stroke="#2f6b12" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="800" y="210" width="432" height="260" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1016" y="255" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">挑んでほしい未開拓</text>
+<text x="824" y="303" font-size="26" fill="#17211b"><tspan font-weight="700">\EE</tspan>  変数を隠したまま</text>
+<text x="824" y="340" font-size="26" fill="#17211b">実装が設計どおりか確認</text>
+<text x="824" y="392" font-size="26" fill="#17211b"><tspan font-weight="700">-+-</tspan>  1状態長く成り立つ</text>
+<text x="824" y="440" font-size="26" fill="#17211b">実数・実時間のモジュール</text>
+<line x1="48" y1="500" x2="1232" y2="500" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="522" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="540" font-size="28" fill="#17211b">差分テスト頼みでTLC以上にならない</text>
+<rect x="48" y="578" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="596" font-size="28" fill="#17211b">答え合わせ不可で難しいと筆者も認める</text>
+<rect x="48" y="634" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="652" font-size="28" fill="#17211b">証明の前に速く誤りを潰す価値は残る</text>
+</g>
+</svg>

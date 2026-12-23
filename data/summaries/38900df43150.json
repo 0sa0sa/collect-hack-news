@@ -1,0 +1,26 @@
+{
+ "id": "38900df43150",
+ "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+ "title": "I got a live feed of everyone's Gemini chat titles",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50980867",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:16:15Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "ウィーンのセキュリティ研究者が、Google の AI チャット gemini.google.com で、他人のチャットのタイトルをリアルタイムに受け取れる欠陥を見つけたと報告した記事です。元々は IDOR（ID を指定するだけで他人のデータに触れてしまう欠陥）がないかを調べていました。時間のかかるタスクが終わるとブラウザに通知が届きますが、これは Google 内部の配信サービス Punctual が担っています。ブラウザは「watch」という購読を登録し、受け取りたい更新を「オブジェクトパス」の先頭部分で指定します。この指定に自分のユーザー ID が入っていたことに筆者は目を付けました。\n\nユーザー ID の絞り込みを外して購読すると、エラーにならず、他人のチャットの更新が流れてきました。ログアウトした状態で、Cookie も認証トークンもなくても同じでした。Punctual にはアクセス制御そのものはあり、非公開のデータを求めると拒否されます。ところが Gemini の通知は所有者が「公開」扱いになっていました。パス内のユーザー ID は配信先を絞る目印として使われていただけで、データを非公開にする役目は果たしていなかったわけです。届いた更新には、プロンプトから自動で付けられたチャットのタイトルが入っていました。タスクの実行中から含まれていたうえ、利用者ごとに固定の仮名 ID も付いていました。このため、同じ人の複数の相談内容を結び付けることもできました。ただし、プロンプトの全文や Gemini の回答は含まれていなかったとしています。\n\nGoogle は報告から約 70 日後に修正済みとしました。筆者が再びテストすると、購読の登録は今も通るものの、他人のイベントは届かなくなっていました。筆者は、修正を確かめるテストでは、チャットの持ち主側にだけ更新が届いていることも合わせて見るべきだと述べています。",
+ "points": [
+  "Gemini の非同期通知の購読で、ユーザー ID の絞り込みを外せた",
+  "ログアウト状態でも、他人のチャットのタイトルと ID が流れてきた",
+  "通知の所有者が公開扱いで、パス内のユーザー ID は保護になっていなかった",
+  "利用者ごとの固定の仮名 ID で、同じ人の相談をまとめて追えた",
+  "約 70 日後に修正され、再テストでは他人のイベントは届かなかった"
+ ],
+ "why_you": "LLM チャットサービスのタイトル自動生成や非同期タスク通知といった周辺機能が、プライバシー漏えいの経路になった実例です。AI エージェントや LLM アプリを作る人にとって、通知や配信の権限設計を見直すきっかけになります。",
+ "discussion": "多くのコメントが、Google ほどの企業でこれほど単純な欠陥が本番に出たこと、修正に 70 日以上かかったことに驚き、批判しています。AI によるコード生成やレビュー不足のせいだと皮肉る声も目立ちました。報奨金（コメントでは 31,337 ドルとされる）については、影響の大きさに比べて低すぎるという意見と、十分な額だという意見に分かれました。技術面では、リアルタイムの pub/sub（発行・購読型の配信）に細かい権限管理を組み込むのは昔から難しいという指摘がありました。ほかに、企業向けアカウントも影響を受けたのかを気にする声や、他の地域でも同じだったのかを問う声も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>購読の絞り込みを外すと他人の通知が届いた</text><rect x='60' y='250' width='300' height='150' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='210' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>未ログインの</text><text x='210' y='360' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>ブラウザ</text><rect x='450' y='230' width='300' height='190' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='600' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Punctual</text><text x='600' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>所有者=公開扱い</text><text x='600' y='390' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>認証確認なし</text><rect x='840' y='250' width='300' height='150' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='990' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>他人のチャット</text><text x='990' y='360' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>タイトルとID</text><line x1='360' y1='325' x2='440' y2='325' stroke='#17211b' stroke-width='4'/><polygon points='440,312 450,325 440,338' fill='#17211b'/><line x1='750' y1='325' x2='830' y2='325' stroke='#c4501a' stroke-width='4'/><polygon points='830,312 840,325 830,338' fill='#c4501a'/><text x='400' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ユーザーID指定を省略</text><text x='800' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>仮名IDで同一人物も判明</text><text x='600' y='590' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>パス内のIDは目印で、保護ではなかった</text></svg>",
+ "diagram_caption": "絞り込みのない購読で他人のチャットのタイトルが流れた仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

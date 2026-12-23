@@ -1,0 +1,26 @@
+{
+ "id": "782dfd538b96",
+ "url": "https://sshu.sh/",
+ "title": "SSHush – a policy-aware SSH agent",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50970919",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:09:31Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "SSHush は、macOS 向けの「ポリシーを理解する」SSH エージェント（SSH の秘密鍵を預かり、接続時の署名を代わりに行う常駐プログラム）です。オープンソースの初期プレビュー版です。自分の権限で動くものなら何でもエージェントに署名を頼めます。コーディング用 AI エージェント、エディタ拡張、追加したパッケージのインストールスクリプトも例外ではありません。この問題に対し SSHush は、鍵を使う前に毎回「誰が・何のために」使おうとしているかを示し、許可するかどうかと許可する期間を利用者に選ばせます。\n\n要求ごとに、呼び出し元のアプリ、署名者付きのプロセスの連なり、接続先サーバー（登録済みのホスト鍵で照合）、リポジトリを表示します。Touch ID で一度承認すると、Mac をロックするまでそのターミナルやアプリには再承認なしで署名します。範囲を特定のリポジトリに絞ることもできます。VM やコンテナ内からの要求は毎回確認します。Claude Code、Codex、Cursor Agent は、シェル経由で git を動かしていても名前で見分けられ、毎回確認する設定にできます。鍵ごとに使えるサーバーを決めておけば、それ以外への要求は拒否されます。\n\n使える鍵は、手元の既存の鍵、Secure Enclave（Mac 内蔵の安全な鍵保管領域）を使う鍵、YubiKey の PIV 鍵（スマートカード規格の鍵）です。サーバー側の変更は不要で、コミット署名にも対応します。配布されているビルド済みアプリはまだなく、自分で手元でビルドします。必要なのは Apple silicon と macOS 26 です。作者は、まだセキュリティ監査を受けていないため、古い鍵を予備として残すよう勧めています。",
+ "points": [
+  "SSH 鍵を使おうとするアプリ、プロセスの連なり、接続先、リポジトリを表示してから承認を求める",
+  "Touch ID の承認は Mac をロックするまで有効で、リポジトリ単位にも絞れる",
+  "主要な AI コーディングエージェントを見分け、毎回確認させる設定ができる",
+  "鍵ごとに使えるサーバーを決め、それ以外への署名要求は拒否する",
+  "初期プレビューで監査前のため、作者は既存の鍵を予備に残すよう勧めている"
+ ],
+ "why_you": "AI コーディングエージェントが勝手に git push したり SSH 鍵を使ったりする危険への対策を扱っています。エージェントを開発に使う人の権限管理に直接関わる話です。",
+ "discussion": "評価は割れています。前向きな声には、エージェント向けのアクセス制御には工夫の余地が大きいという意見や、1Password の SSH エージェントにこういう機能がほしいという要望がありました。一方で、Secure Enclave と Touch ID で接続ごとに確認する既存ツール Secretive で十分だという指摘もあります。技術面の疑問も出ています。エージェントを VM やリモートで動かし SSH エージェント転送（鍵の利用を別ホストへ中継する機能）を使うと、呼び出し元の情報が届かないのではという点、プロセス情報が偽装されないかという点です。あるコメントは、SSH エージェントにはどのリポジトリへのアクセスかを確実に知る手段がなく、うたい文句どおりの強い保護はできないと批判しました。AI が生成したアプリに鍵を預けたくないという、冗談まじりの不信感も目立ちます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">SSHush が鍵の利用を仲介する流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"40\" y=\"150\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"190\" y=\"200\" text-anchor=\"middle\">AIエージェント</text><rect x=\"40\" y=\"260\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"190\" y=\"310\" text-anchor=\"middle\">エディタ拡張</text><rect x=\"40\" y=\"370\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"190\" y=\"420\" text-anchor=\"middle\">インストール処理</text><rect x=\"430\" y=\"150\" width=\"340\" height=\"300\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"200\" text-anchor=\"middle\" fill=\"#2f6b12\" font-size=\"34\">SSHush</text><text x=\"600\" y=\"260\" text-anchor=\"middle\">呼び出し元を確認</text><text x=\"600\" y=\"310\" text-anchor=\"middle\">接続先・リポジトリ</text><text x=\"600\" y=\"360\" text-anchor=\"middle\">鍵ごとのルール</text><text x=\"600\" y=\"410\" text-anchor=\"middle\">Touch ID で承認</text><rect x=\"860\" y=\"190\" width=\"300\" height=\"90\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"245\" text-anchor=\"middle\">鍵で署名</text><rect x=\"860\" y=\"330\" width=\"300\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1010\" y=\"385\" text-anchor=\"middle\" fill=\"#c4501a\">対象外は拒否</text><text x=\"600\" y=\"560\" text-anchor=\"middle\" fill=\"#5d6962\">鍵の保管: Secure Enclave / YubiKey / 既存の鍵</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"340\" y1=\"190\" x2=\"425\" y2=\"260\"/><line x1=\"340\" y1=\"300\" x2=\"425\" y2=\"300\"/><line x1=\"340\" y1=\"410\" x2=\"425\" y2=\"340\"/><line x1=\"770\" y1=\"270\" x2=\"855\" y2=\"240\"/><line x1=\"770\" y1=\"340\" x2=\"855\" y2=\"370\"/></g></svg>",
+ "diagram_caption": "鍵を使う前に呼び出し元と接続先を確かめて承認する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

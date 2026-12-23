@@ -1,0 +1,26 @@
+{
+ "id": "8567cad49db4",
+ "url": "https://www.selfawaresoup.com/notes/2026/12/21/the-death-of-flash/",
+ "title": "The Death of Flash",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/e5wpnr/death_flash",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:34:29Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "筆者は1990年代末から2023年までウェブ開発者として働いてきた人物です。ある動画クリエイターが公開した、Flash（かつてウェブ上でアニメーションやゲームを動かすのに広く使われた、Adobeのブラウザ用プラグイン技術）の歴史を扱う4.5時間の動画を高く評価しています。そのうえで、Flashを終わらせたのは主にスティーブ・ジョブズだという描き方には異を唱えています。iPhoneのブラウザがプラグインを認めず、Flashが動かなかったこと、ジョブズがAdobeと個人的に対立していたことは、筆者も事実として認めています。\n\n筆者によると、2000年代にブラウザはソフトウェアを動かす土台として成熟していきました。JavaScriptやjQuery（JavaScriptを書きやすくするライブラリ）の普及で、ページ全体を読み込み直さずに一部だけ書き換える作りが広まりました。ブラウザ各社は新しいHTMLタグやJavaScript API（ブラウザの機能を呼び出す窓口）を競って追加し、開発者はpolyfill（まだ実装されていない機能を代わりに再現する部品）で足りない部分を補いました。一方でFlashは、セキュリティ上の穴が多く、アニメーションとプログラミングを1つの道具に詰め込んだせいでどちらも中途半端な、負債になっていたと筆者は見ています。\n\n開発者たちは、Flashを使わない版の実装に必要な手間をプロダクトマネージャーに説明して納得してもらい、うまくいかなければ責任を負い、講演で新しいAPIを広めてきました。筆者は、ジョブズが反Flashを掲げたときには衰退はすでに進んでおり、彼の後押しは終わりを数年早めた程度だと主張します。そして、一人の「偉人」にすべてを帰する歴史の語り方は単純すぎると批判しています。",
+ "points": [
+  "筆者はFlashの終焉をジョブズ一人の功績とする語り方に反論している",
+  "2000年代にブラウザとJavaScriptが成熟し、Flashに代わる手段が育っていた",
+  "Flashは脆弱性が多く、開発環境としても中途半端だったと筆者は見ている",
+  "多くの開発者が、Flashを使わない実装や講演を通して置き換えを地道に進めた",
+  "ジョブズの後押しは衰退を早めただけで主因ではない、というのが筆者の結論"
+ ],
+ "why_you": "一致した興味トピックはありません。ウェブ標準の歴史や、技術が廃れていく経緯に関心がある人向けの読み物です。",
+ "discussion": "コメントの意見は分かれています。HTML5（ウェブの新しい標準）への移行でベクター形式のアニメやウェブゲームの文化が失われ、今も代わりがないと嘆く声がありました。Flashは技術者でない人の創作ツールでもあり、その入口がなくなったという指摘です。反対に、CPUを大量に使う独自技術でほとんどの場面では邪魔だったので、消えてよかったという声もあります。Android上のFlashは操作しにくく電池も早く減り、モバイルで通用しなかったことこそ本当の要因だという意見も出ました。ジョブズの2010年の公開書簡については、プラットフォームとして公式にFlashを締め出した最初の例であり、その約18か月後にAdobeがモバイル版を打ち切ったとして、彼の役割を大きく見る人もいます。仕様がオープンなら悪くない基盤だったという声もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Flashを終わらせたのは誰か</text><text x='300' y='150' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>よくある語り方</text><rect x='70' y='220' width='460' height='90' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='300' y='276' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>ジョブズの反Flash</text><line x1='300' y1='310' x2='300' y2='530' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='70' y='540' width='460' height='80' rx='12' fill='#e3eeda'/><text x='300' y='591' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Flashの終焉</text><line x1='600' y1='130' x2='600' y2='630' stroke='#e3eeda' stroke-width='3'/><text x='900' y='150' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>筆者の見方</text><rect x='650' y='180' width='500' height='62' rx='10' fill='#e3eeda'/><text x='900' y='222' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ブラウザの成熟</text><rect x='650' y='258' width='500' height='62' rx='10' fill='#e3eeda'/><text x='900' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>JavaScriptの進化</text><rect x='650' y='336' width='500' height='62' rx='10' fill='#e3eeda'/><text x='900' y='378' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>開発者の置き換え作業</text><rect x='650' y='414' width='500' height='62' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='900' y='456' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>最後にジョブズの後押し</text><line x1='900' y1='476' x2='900' y2='532' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='650' y='540' width='500' height='80' rx='12' fill='#2f6b12'/><text x='900' y='591' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#ffffff'>Flashの終焉</text></svg>",
+ "diagram_caption": "Flash終焉の要因：一人の英雄譚と筆者の見方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

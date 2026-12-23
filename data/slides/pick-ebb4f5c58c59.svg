@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">skills.shで悪性スキル約1万件</text>
+<text x="64" y="164" font-size="30" fill="#2f6b12" font-weight="700">Markdownの指示がそのままマルウェア実行につながった</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="58" y="230" width="240" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="290" font-size="26" fill="#17211b" text-anchor="middle">水増しで上位</text>
+<text x="178" y="330" font-size="26" fill="#17211b" text-anchor="middle">偽スキル導入</text>
+<rect x="364" y="230" width="240" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="290" font-size="26" fill="#17211b" text-anchor="middle">SKILL.mdが</text>
+<text x="484" y="330" font-size="26" fill="#17211b" text-anchor="middle">実行を指示</text>
+<rect x="670" y="230" width="240" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="790" y="290" font-size="26" fill="#17211b" text-anchor="middle">隠しコードを</text>
+<text x="790" y="330" font-size="26" fill="#17211b" text-anchor="middle">展開・実行</text>
+<rect x="976" y="230" width="240" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1096" y="290" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">情報を窃取</text>
+<text x="1096" y="330" font-size="26" fill="#c4501a" text-anchor="middle">Windows向け</text>
+<line x1="304" y1="300" x2="356" y2="300" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="610" y1="300" x2="662" y2="300" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="916" y1="300" x2="968" y2="300" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<text x="640" y="418" font-size="26" fill="#5d6962" text-anchor="middle">スキル＝エージェントが読んで従う手順書</text>
+<rect x="48" y="462" width="380" height="210" rx="14" fill="#e3eeda"/>
+<text x="238" y="580" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">約1万件</text>
+<text x="238" y="634" font-size="26" fill="#5d6962" text-anchor="middle">見つかった悪性スキル</text>
+<circle cx="500" cy="510" r="8" fill="#2f6b12"/>
+<text x="524" y="520" font-size="28" fill="#17211b">盗む対象はパスワード・Cookie等</text>
+<circle cx="500" cy="576" r="8" fill="#2f6b12"/>
+<text x="524" y="586" font-size="28" fill="#17211b">組み込みの3スキャナーは大半を見逃し</text>
+<circle cx="500" cy="642" r="8" fill="#c4501a"/>
+<text x="524" y="652" font-size="28" fill="#17211b">削除後も別経路で攻撃が継続</text>
+</g>
+</svg>

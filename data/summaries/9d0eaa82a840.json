@@ -1,0 +1,26 @@
+{
+ "id": "9d0eaa82a840",
+ "url": "https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/",
+ "title": "Migrating from HCP Terraform to OpenTofu: What We Learned",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/vcymlg/migrating_from_hcp_terraform_opentofu",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:28:37Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "DNSサービスを提供するDNSimpleが、インフラをコードで管理する仕組みを移した経緯をまとめた記事です。移行元はHCP Terraform（HashiCorp社の、Terraformを実行し状態を保管するサービス）、移行先はOpenTofu（同じ設定言語とプロバイダーを使えるIaCツール）です。2026年12月9日〜15日、HCP Terraformは不正アクセスの調査のため約5日半停止しました。同社のサービスは止まりませんでしたが、レビューを通す通常の手順ではインフラを変更できなくなりました。状態ファイル（ツールが管理している実物の記録）も取り出せなくなりました。以前から移行を検討していたこともあり、3,000を超えるリソースを数日で移しました。\n\n新しい構成では、状態をAmazon S3に置き、KMSの鍵で二重に暗号化します。計画と適用はSemaphore UIで人が手で実行します。停止中に移した最初のリポジトリは状態が手元になく、import block（既存の実物をコード上の定義に対応づける記述）をスクリプトで全リソース分作りました。DNSのリポジトリだけで1,724個です。設定とAPIで値の書き方が違う、停止中に手で変えた箇所がある、トークンの権限が足りない、といった落とし穴が続きました。移行前に作られたブランチが、状態を置くバケットの削除を計画していたこともありました。\n\nサービスの復旧後は、状態ファイルを `tofu state push` で移し、プロバイダーの参照先を書き換えるだけで済みました。筆者はこれが最も楽だったとしています。HCP側のワークスペースを消すときは注意が要ります。destroy計画を流すと実インフラまで壊れるので、force deleteを使うよう勧めています。",
+ "points": [
+  "HCP Terraformが約5日半止まり、DNSimpleは状態ファイルを取り出せず、インフラを変更できなくなった。",
+  "状態をS3に置いてKMSで二重に暗号化し、OpenTofuで3,000超のリソースを管理する構成に移った。",
+  "停止中はimport blockを生成して状態を作り直し、設定とAPIの表記のずれなどに苦労した。",
+  "復旧後は状態ファイルをstate pushで移し、プロバイダーの参照を書き換えるだけで済んだ。",
+  "移行前に作ったブランチは削除を計画しうるので、rebaseしてから計画し直すべきだとしている。"
+ ],
+ "why_you": "インフラ・クラウドの運用で、状態を外部サービス一つに預けると単一障害点になります。その危うさと、復旧の具体的な手順が分かる実例です。",
+ "discussion": "コメントは3件と少なく、論点は分かれています。一つは、OpenTofuに移らなくても状態ファイルは自分で管理できると指摘し、自分で管理していない運用があること自体を今回初めて知ったと述べています。別のコメントは、望む状態だけを書いてAIエージェントに実現方法を任せる「Infrastructure as Intent」が次の流れになると見ています。もう一つは、興味深い詳細はあるものの、記事の一部はLLMで書かれていると批判しています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='75' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>状態の移し方は2通り</text><rect x='50' y='270' width='300' height='130' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='200' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>HCP Terraform</text><text x='200' y='368' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>約5日半停止</text><rect x='440' y='140' width='440' height='150' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='660' y='202' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>停止中に移行</text><text x='660' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>importで状態を再構築</text><rect x='440' y='385' width='440' height='150' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='660' y='447' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>復旧後に移行</text><text x='660' y='495' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>state pushで移す</text><rect x='960' y='270' width='200' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1060' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>OpenTofu</text><text x='1060' y='368' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>S3に状態</text><line x1='350' y1='315' x2='432' y2='225' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='350' y1='355' x2='432' y2='450' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='880' y1='215' x2='952' y2='310' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='880' y1='460' x2='952' y2='360' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><text x='600' y='620' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>状態の控えは自分で持つ</text></svg>",
+ "diagram_caption": "停止中は状態を再構築、復旧後は状態ファイルを移した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

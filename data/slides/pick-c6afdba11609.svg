@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 Z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">プライバシー対策が確認画面で弾かれる</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">対策拡張を使う人ほど確認を通れないという報告が多い</text>
+
+<rect x="48" y="206" width="360" height="110" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="228" y="254" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">対策拡張を使う人</text>
+<text x="228" y="292" font-size="26" fill="#5d6962" text-anchor="middle">見分けられるのを防ぐ</text>
+
+<rect x="48" y="346" width="360" height="110" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="228" y="394" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">本物のブラウザ</text>
+<text x="228" y="432" font-size="26" fill="#5d6962" text-anchor="middle">を使うボット</text>
+
+<rect x="500" y="206" width="280" height="250" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="296" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Cloudflare</text>
+<text x="640" y="338" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">の確認画面</text>
+<text x="640" y="390" font-size="26" fill="#5d6962" text-anchor="middle">ボットを防ぐ関門</text>
+
+<rect x="872" y="206" width="360" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1052" y="254" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">確認が終わらない</text>
+<text x="1052" y="292" font-size="26" fill="#5d6962" text-anchor="middle">締め出される</text>
+
+<rect x="872" y="346" width="360" height="110" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1052" y="394" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">通過できる</text>
+<text x="1052" y="432" font-size="26" fill="#5d6962" text-anchor="middle">対策の効果は薄い</text>
+
+<line x1="412" y1="261" x2="494" y2="261" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="412" y1="401" x2="494" y2="401" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="784" y1="261" x2="866" y2="261" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="784" y1="401" x2="866" y2="401" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="48" y="488" width="1184" height="184" rx="12" fill="#e3eeda"/>
+<circle cx="88" cy="531" r="7" fill="#2f6b12"/>
+<text x="112" y="541" font-size="28" fill="#17211b">本文は画像で、内容はコメントからの推測</text>
+<circle cx="88" cy="587" r="7" fill="#2f6b12"/>
+<text x="112" y="597" font-size="28" fill="#17211b">AIクローラー対策が必要な運営者もいる</text>
+<circle cx="88" cy="643" r="7" fill="#2f6b12"/>
+<text x="112" y="653" font-size="28" fill="#17211b">画面が本当にCloudflareのものか疑う声も</text>
+</g>
+</svg>

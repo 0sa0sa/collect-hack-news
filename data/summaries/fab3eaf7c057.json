@@ -1,0 +1,26 @@
+{
+ "id": "fab3eaf7c057",
+ "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+ "title": "Google got Gemini back to the frontier",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51012173",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:30:06Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Google の公式ブログに載った、Gemini の事後学習（ベースモデルを作った後に、望む振る舞いへ仕上げる追加学習）を率いる Google DeepMind の担当 VP へのインタビュー記事です。本人は、1 年前の Gemini 3 は強かったものの、エージェント型コーディング（AI が自分で手順を考えてコードを書き進める使い方）が広まったときには足りない点があったと認めています。そこで、コーディング用とエージェント用のデータ、事後学習の手順、評価の仕組みを一から作り直したと説明しています。反復が速い小型モデル（Flash 3.5〜3.8）で改善を素早く繰り返し、並行して進めていた大規模な事前学習の新ベースモデルにその学びを当てはめたことが、ここ数か月の連続リリースにつながったとしています。\n\nGoogle は振る舞いの調整を工学の問題として扱っているそうです。途中で投げ出す「under-service」と、頼まれていないことまでやる「overreach」の両方を測り、Neon は Carbon と比べてそれぞれ 43%、13% 減ったと述べています。社内では 10 万人を超えるエンジニアがエージェント中心の働き方に移っており、毎日のブラインドテスト（どのモデルか伏せて比べる試験）で壊れたものを翌日の学習課題にしているとのことです。新しい Helium は、Hydrogen と同じ水準の知能を出力トークン 40% 以上少なく実現したとしています。\n\n安全面では、サンドボックス（隔離された実行環境）と権限の境界、プロンプトインジェクション（隠された悪意ある指示）の検知、行動と推理過程の自動監視を組み合わせているそうです。思考過程（chain of thought）の中身を理由にモデルを罰しない方針を取ることで、推理を隠さず監視できる状態に保っているとしています。ここに挙がった数値は、どれも Google 自身の社内評価にもとづく主張です。",
+ "points": [
+  "Gemini 3 にはエージェント型コーディングの面で弱点があったと、Google 自身が認めた",
+  "小型モデルで素早く反復し、その学びを並行して進めていた新ベースモデルに当てはめた",
+  "途中で投げ出すことと頼まれていないことまでやることの両方を測り、Neon で減らしたとしている",
+  "社内エンジニア 10 万人以上の毎日のテスト結果を、翌日の学習課題にしている",
+  "思考過程を理由にモデルを罰しないことで、推理を監視できる状態に保つ方針"
+ ],
+ "why_you": "AI エージェントの作り方そのもの（データ、事後学習、評価の仕組み）と、投げ出しや逸脱を測る評価の考え方が書かれているので、LLM 開発とテスト・品質のどちらに関心があっても参考になります。",
+ "discussion": "反応は割れています。安全性について大人びた語り口だと好意的に見る声や、Neon が最新で的確だったという使用体験がある一方、多くのコメントは懐疑的です。他の研究所が真似できる具体的な話がない、ただの PR インタビューだ、文章が AI で書かれたように読める、といった批判が目立ちます。投稿タイトルが元の記事と違うという指摘もありました。最前線にいるかどうかについては、他社の最新モデルの方が上だ、発表してもすぐには使えない、といった反論が複数あります。ほかに、アカウント停止への不安、個人データを握る企業に仕事の AI を任せることへのためらい、モデル別に分かれた料金体系を面白がる声も見られました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"85\" font-size=\"40\" font-weight=\"bold\">Gemini を最前線に戻した進め方</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"203\" font-size=\"28\">小型モデルで高速反復</text><text x=\"220\" y=\"243\" font-size=\"28\" fill=\"#5d6962\">Flash 3.5〜3.8</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"203\" font-size=\"28\">学びを</text><text x=\"600\" y=\"243\" font-size=\"28\">新ベースモデルへ</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"120\" rx=\"14\" fill=\"#2f6b12\"/><text x=\"980\" y=\"220\" font-size=\"28\" fill=\"#ffffff\">連続リリース</text><line x1=\"380\" y1=\"210\" x2=\"434\" y2=\"210\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"210\" x2=\"814\" y2=\"210\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"440\" y=\"320\" width=\"320\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"375\" font-size=\"28\" fill=\"#5d6962\">大規模事前学習（並行）</text><line x1=\"600\" y1=\"320\" x2=\"600\" y2=\"277\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"280\" y=\"480\" width=\"640\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"535\" font-size=\"28\">社内エンジニア10万人の毎日の検証</text><text x=\"600\" y=\"580\" font-size=\"28\" fill=\"#c4501a\">失敗が翌日の学習課題に</text><polyline points=\"980,270 980,545 927,545\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><polyline points=\"280,545 220,545 220,277\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "小型モデルでの反復と社内フィードバックの循環",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

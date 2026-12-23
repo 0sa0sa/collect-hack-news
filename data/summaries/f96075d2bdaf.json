@@ -1,0 +1,26 @@
+{
+ "id": "f96075d2bdaf",
+ "url": "https://blogs.gnome.org/ignapk/2026/12/07/flatpak-stf-finalizing-terminal-intent/",
+ "title": "Now you can change GNOME default terminal",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ix3r0y/now_you_can_change_gnome_default_terminal",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:03:18Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "GNOMEで、システム全体の既定の端末エミュレーター（コマンドを打ち込むための画面アプリ）を利用者が選べるようになりつつある。これはFlatpak（アプリを隔離して配布・実行する仕組み）関連の取り組みの一部で、筆者は9月の報告に続く進捗としてこの記事を書いている。中心にあるのは「Intent」という考え方だ。「端末を開く」といった要求を、どのアプリが受け持つかを標準の方法で決める仕組みで、今回はその端末版にあたる「Terminal Intent」の仕様が、GNOMEとKDEの開発者による何度もの見直しを経て採択された。\n\n仕様が決まったことで実装が進んだ。GLibでは開発版の2.91.0で対応が取り込まれた。端末アプリのPtyxisは対応済みで、Nightly版で試せる。GNOME Consoleの実装はレビューを待っている。GNOME Settingsには既定の端末を変えるドロップダウンが入り、見分けやすいようにアイコンも付いた。将来ほかのIntentの受け持ちアプリも変えられるよう、拡張しやすい作りにしたという。GNOME ShellでAlt+F2を押して出る「コマンドの実行」ダイアログも、Ctrlを押しながら実行して結果を端末に出すときに、この仕組みに従うようになった。\n\n筆者は、試せるように専用のGNOME OSイメージを用意している。残っている作業は、各端末アプリの対応、Consoleの実装の受け入れ、ファイルマネージャーNautilusからフォルダーを端末で開く機能のレビューだ。それが済めば、ほかのIntentに取りかかる予定としている。",
+ "points": [
+  "GNOMEとKDEの開発者が見直しを重ね、端末用のIntent仕様が採択された",
+  "GLibは開発版2.91.0でこの仕組みに対応した",
+  "GNOME Settingsで、システム全体の既定の端末を選べるようになった",
+  "Ptyxisは対応済み、GNOME ConsoleとFilesの実装はレビュー中",
+  "Alt+F2の「コマンドの実行」も、選んだ既定の端末を使うようになった"
+ ],
+ "why_you": "毎日使う端末アプリを自分で選べるかどうかは、ローカルで作業する開発者の環境づくりに直接かかわる。デスクトップ側に標準の仕組みができたことは、開発者ツールの選択肢を広げる話といえる。",
+ "discussion": "反応は、皮肉と歓迎に分かれている。複数のコメントは、ユーザーが端末を開きたいことがあると2026年になってようやくGNOMEとKDEが正式に合意した、と冗談めかして書いている。対応の遅さを笑う声だ。あるコメントはさらに踏み込み、GNOMEは使い勝手の面でもほかのソフトとの連携の面でも昔から遅れていると批判した。標準のGNOME Terminalは機能が乏しいのだから、端末を変えられるようになるまでにここまで時間がかかるべきではなかった、という意見だ。一方で、Flatpakやfreedesktopの仕組みはとても良くなってきており、もっと多くの人に気づいてほしいと前向きに評価するコメントもある。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">Terminal Intentの流れ</text><rect x=\"40\" y=\"150\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"205\" font-size=\"28\" text-anchor=\"middle\">Shell（Alt+F2）</text><rect x=\"40\" y=\"290\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"345\" font-size=\"28\" text-anchor=\"middle\">Files（レビュー中）</text><rect x=\"40\" y=\"430\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"485\" font-size=\"28\" text-anchor=\"middle\">その他のアプリ</text><rect x=\"450\" y=\"250\" width=\"300\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"325\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">Terminal Intent</text><text x=\"600\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">GLib 2.91.0</text><rect x=\"450\" y=\"500\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"555\" font-size=\"28\" text-anchor=\"middle\">Settingsで既定を選択</text><line x1=\"600\" y1=\"500\" x2=\"600\" y2=\"432\" stroke=\"#5d6962\" stroke-width=\"3\"/><polygon points=\"600,422 590,440 610,440\" fill=\"#5d6962\"/><rect x=\"860\" y=\"210\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"265\" font-size=\"28\" text-anchor=\"middle\">Ptyxis（対応済み）</text><rect x=\"860\" y=\"370\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"425\" font-size=\"28\" text-anchor=\"middle\">Console（審査中）</text><g stroke=\"#5d6962\" stroke-width=\"3\"><line x1=\"340\" y1=\"195\" x2=\"440\" y2=\"300\"/><line x1=\"340\" y1=\"335\" x2=\"440\" y2=\"335\"/><line x1=\"340\" y1=\"475\" x2=\"440\" y2=\"370\"/><line x1=\"750\" y1=\"310\" x2=\"850\" y2=\"258\"/><line x1=\"750\" y1=\"360\" x2=\"850\" y2=\"412\"/></g><polygon points=\"850,335 832,325 832,345\" transform=\"translate(-400,0)\" fill=\"#5d6962\"/><polygon points=\"860,255 840,256 848,272\" fill=\"#5d6962\"/><polygon points=\"860,416 848,398 840,414\" fill=\"#5d6962\"/></g></svg>",
+ "diagram_caption": "アプリの「端末を開く」要求を、既定の端末へ振り分ける",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

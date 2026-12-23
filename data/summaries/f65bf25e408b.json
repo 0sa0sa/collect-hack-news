@@ -1,0 +1,26 @@
+{
+ "id": "f65bf25e408b",
+ "url": "https://github.com/day50-dev/unrefuse",
+ "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51001491",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:22:35Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "unrefuse は、AI のコーディング支援ツールでモデルに依頼を断られたとき、自動で別のモデルに同じ依頼をやり直させるプラグインです。対応するのは pi、opencode、Claude Code の 3 つです。拒否を見つけるとどのモデルでやり直すかを尋ね、選んだモデルでその回のやり取り（ターン）を再実行します。\n\n拒否の判定は 2 段階です。各社の安全停止の信号（Anthropic の拒否、OpenAI の content_filter など）が出ればすぐ拒否とみなし、回答の途中でも対象になります。信号がないときは、無料の正規表現（文字列のパターン照合）で拒否らしい返答を拾い、安価なモデルに返答だけを読ませて確かめます。再実行のときは拒否の返答を文脈から取り除きます。また拒否されれば次のモデルを提案し、一度試したモデルは二度使いません。UNREFUSE_AUTO=1 を設定すると、確認なしで自動的に切り替わります。\n\nClaude Code は Anthropic のモデルとしか通信しないため、組み込みの Opus 5.6→5.5 への切り替えも断られた場合に限り、/elsewhere で OpenRouter や DeepSeek、OpenAI 互換の API へ依頼を送ります。このとき相手のモデルはツールを使えません。切り替えるたびに文脈をキャッシュなしで送り直す費用がかかり、その見積もりは選ぶ前に表示されます。作者は、依頼が別の会社に渡ることにも注意を促しています。どの提供元も禁じている内容に使うとアカウントに目を付けられるとして、使い道は過剰な拒否への対処に限るよう勧めています。",
+ "points": [
+  "pi・opencode・Claude Code で、拒否された依頼を別のモデルで自動的にやり直すプラグイン。",
+  "拒否の判定は、安全停止の信号と、正規表現＋安価なモデルによる確認の 2 段階で行う。",
+  "再実行の前に拒否の返答を文脈から除き、一度試したモデルは二度使わない。",
+  "Claude Code では /elsewhere で外部の API に送るが、相手のモデルはツールを使えない。",
+  "切り替えには文脈を送り直す費用がかかり、依頼の内容が他社に渡る点にも注意が要る。"
+ ],
+ "why_you": "Claude Code や opencode のような AI エージェント型の開発ツールで、複数のモデルを使い分ける実用的な拡張なので、LLM を使った開発やツール選びに関心がある人に直接関わる話題です。",
+ "discussion": "反応は分かれています。拒否する提供元にはお金を払わず、オープンなモデルや手元で動かすモデルに移るべきだという意見が目立ちます。一方で、拒否はまだましで、黙ってコードを壊されるほうが悪いという見方もあります。Anthropic のモデルが特定の質問で作業を妨げると主張し、自前での運用を勧める声もありました。手法そのものについては、用途や費用に応じてモデルを使い分けるのは自然だと評価する人がいます。懸念としては、文脈を送り直すとキャッシュの効かないトークンが大量にかかること、拒否が文脈に残ると切り替えても影響が残ることが挙がりました。Perplexity は同じことを自動でやっているという指摘や、「continue」と打てば半分ほどは通るという経験談もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker><marker id=\"w\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">拒否されたら別モデルで再実行</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"215\" font-size=\"30\" text-anchor=\"middle\">モデルが拒否</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"215\" font-size=\"30\" text-anchor=\"middle\">拒否かを判定</text><text x=\"600\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">安全停止／正規表現＋軽量モデル</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"215\" font-size=\"30\" text-anchor=\"middle\">別のモデルを選ぶ</text><rect x=\"820\" y=\"420\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"485\" font-size=\"30\" text-anchor=\"middle\">拒否を消して再実行</text><rect x=\"440\" y=\"420\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"485\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">回答が出たら完了</text><line x1=\"380\" y1=\"205\" x2=\"436\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"205\" x2=\"816\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"260\" x2=\"980\" y2=\"416\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"820\" y1=\"475\" x2=\"764\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M1140,475 L1175,475 L1175,205 L1144,205\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" marker-end=\"url(#w)\"/><text x=\"980\" y=\"590\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">再拒否なら次のモデルへ</text></g></svg>",
+ "diagram_caption": "拒否を判定し、別モデルで再実行する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

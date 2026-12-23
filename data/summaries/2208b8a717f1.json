@@ -1,0 +1,26 @@
+{
+ "id": "2208b8a717f1",
+ "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+ "title": "It's already too late",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50978627",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:19:44Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "筆者は、Anthropic が最近出した危険性を強調する発信を、宣伝のための戦略だと批判している。同社は知識が公に広まることを危険だとしながら、自社の内部モデルにはその制限をかけていない。筆者はこの矛盾を指摘する。本当に制限だけが目的なら黙って実施するはずだとし、わざと反発を招く形で発表したのは注目を集めるためだと見ている。以前の「Mythos は一般公開しない」という件も同じ手口だったという。株価を押し上げる効果はあったが、そのモデルはすでにオープンなモデルに追い越されたと筆者は主張する。\n\n後半は、AI が経済をどう変えるかについての見方である。AI が自分より賢くなれば、同じくらい優秀なソフトウェアエンジニアをはるかに安く雇えるようになるという。絵・音楽・映像の仕事も同じだとする。筆者は体験も挙げている。会計士が作った自分の税務申告書を ChatGPT に読ませたところ、重大な誤りが 5 つ見つかったという。そこから、デジタルなものの値段はゼロに向かうと述べる。知的財産（IP。著作権や特許など、アイデアや作品への権利）に頼り、工場などの資産をあまり持たない事業は成り立たなくなるという。Anthropic 自身もそれに当てはまると皮肉っている。\n\n筆者は自分の事業にも触れている。物理的な製品を作る comma はまだ有望だが、tinygrad のソフトウェア面は価値がゼロになり得ると認める。デフレ（物価が下がり続けること）は自分を含め誰にとってもつらいとしている。それでも知的財産という考え方を強い言葉で否定し、「サイバーマルクス主義」へようこそ、と締めくくっている。",
+ "points": [
+  "Anthropic の危険性の強調は、制限よりも反発と注目を狙った戦略だと筆者は見ている",
+  "一般公開されなかった Mythos も、今はオープンなモデルに追い越されたと主張している",
+  "AI でソフトウェアや創作の仕事のコストが大きく下がり、デジタルの価格はゼロに向かうという",
+  "知的財産に頼る事業は終わると述べ、Anthropic 自身もその一つだと皮肉っている",
+  "筆者は、自社の tinygrad のソフトウェア面も価値がゼロになり得ると認めている"
+ ],
+ "why_you": "一致したトピックはありません。ただし、AI がソフトウェアや知的財産の価値をどう変えるかという大きな論点を、強い立場から描いた意見記事として読めます。",
+ "discussion": "賛否がはっきり分かれている。知的財産はもともと脆い、共有されるべきだという筆者の見方には賛同する声がある。一方で反論も多い。経済の分析が弱いという指摘や、中国経済が好調だという主張を統計を挙げて否定するコメントがある。ほかにも次のような反論が出ている。\n\n- 公開されているのは「オープンウェイト」（学習済みの重みだけを公開したもの）で、オープンソースではない\n- Mythos は今もオープンなモデルより上だ\n- 大事なのはモデルの能力より、どれだけ確実に動くかだ\n- 税務の逸話は具体的な文脈が欠けている\n\n熟練者が LLM を使ったときと素人が使ったときの差は残り、ソフトウェアの正確さや効率を上げる仕事はむしろ増えるという意見もある。Anthropic の発表は、誤解を防ぐために正直に公表したものだと擁護する声もある。悲観を広めること自体への批判や、問題は知的財産ではなく資本主義だという声も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"90\" font-size=\"40\" text-anchor=\"middle\">筆者が描く「IP 経済の終わり」</text><rect x=\"60\" y=\"190\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"265\" font-size=\"30\" text-anchor=\"middle\">AI の能力向上</text><rect x=\"440\" y=\"190\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"265\" font-size=\"30\" text-anchor=\"middle\">デジタルが無料に</text><rect x=\"820\" y=\"190\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"265\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">IP 依存の事業崩壊</text><line x1=\"385\" y1=\"255\" x2=\"432\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><line x1=\"765\" y1=\"255\" x2=\"812\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"600\" y=\"405\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">筆者自身の事業では</text><rect x=\"80\" y=\"440\" width=\"480\" height=\"160\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"510\" font-size=\"30\" text-anchor=\"middle\">ソフト：tinygrad</text><text x=\"320\" y=\"560\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">価値がゼロに向かう</text><rect x=\"640\" y=\"440\" width=\"480\" height=\"160\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"510\" font-size=\"30\" text-anchor=\"middle\">物理製品：comma</text><text x=\"880\" y=\"560\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">AI では作れず残る</text></g></svg>",
+ "diagram_caption": "AI がデジタルの価値を下げ、物理製品だけが残るという筆者の見立て",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

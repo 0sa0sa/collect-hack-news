@@ -1,0 +1,26 @@
+{
+ "id": "a12e1f21befa",
+ "url": "https://artingh.com/posts/introducing-htc/index.html",
+ "title": "Introducing HTC, The Haskell Typechecker",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/epyska/introducing_htc_haskell_typechecker",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:05:49Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "HTC は、Haskell の型検査器（プログラムの型の整合性を確かめる部分）を新たに作ったものです。作者は、Simon Peyton Jones 氏、Richard Eisenberg 氏と共同で作った形式化（型付け規則を数学的に書き下したもの）に基づいていると説明しています。現在の標準処理系 GHC の型検査器は柔軟で解説も充実しています。一方で、多くの論文の成果を積み重ねてできたため、機能同士がどう影響し合うかを見通しにくいといいます。高速化の工夫や Template Haskell への対応のために、コードが読みにくくなっている箇所もあるそうです。対象は表層の言語だけで、内部の中間言語 Core は扱いません。\n\nHTC は読みやすさを最優先にしています。論文の判断（型付けの規則の型）ごとに関数が 1 つあり、規則の前提ごとにコードの 1 行が対応する作りです。例として関数適用の規則 Expr-App の実装が載っています。対応する拡張は、GADTs（型情報を持つデータ型）、RankNTypes、ImpredicativeTypes、各種パターン拡張など多岐にわたります。今後の構想には、型クラス、モジュール、実行系、線形型、依存型などが挙がっています。なお、本文では名前を「The Haskell Compiler」とも書いており、タイトルの「Typechecker」と表記が揃っていません。\n\n作者が一番の特長に挙げるのは、型検査の導出木（どの規則をどう適用したかを木の形で記録したもの）を出力できることです。型エラーやアサーション失敗が起きた場合でも木を組み立て、Miso 製の Web アプリでノードをたどれます。各ノードで変数が何に具体化されたかも確認できます。",
+ "points": [
+  "HTC は、共同研究の形式化に基づく新しい Haskell 型検査器である",
+  "論文の規則と関数・コード行が一対一に対応するよう書かれている",
+  "GHC は論文の積み重ねで、機能同士の関係が見えにくいのが動機",
+  "GADTs や RankNTypes など多数の拡張に対応している",
+  "失敗時も含め導出木を生成し、Web アプリで閲覧できる"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、型システムの研究と実装をつなぐ試みとして、言語処理系や関数型プログラミングに関心がある人には参考になる記事です。",
+ "discussion": "コメントは 1 件だけで、好意的な内容です。GHC の型システムは非常に複雑で、脱糖（構文を単純な形に変換すること）の前に型検査をするため、表層の複雑さをすべて型検査器が引き受けていると指摘しています。そのうえで、2011 年の論文 OutsideIn(X) が全体の記述を試みたものの、実際の実装とはずれが残っていたと振り返っています。HTC が実行可能な仕様になっている点を評価し、型検査中に導出を出力する別の型検査器を見た覚えがあるとして、心当たりのある人に情報を求めています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">HTC：規則とコードが一対一</text><rect x=\"80\" y=\"150\" width=\"420\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"290\" y=\"220\" font-size=\"32\" text-anchor=\"middle\">形式化の論文</text><text x=\"290\" y=\"270\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">判断・規則・前提</text><text x=\"290\" y=\"315\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">例: Expr-App</text><rect x=\"700\" y=\"150\" width=\"420\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"910\" y=\"220\" font-size=\"32\" text-anchor=\"middle\">HTC の実装</text><text x=\"910\" y=\"270\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">関数・等式・行</text><text x=\"910\" y=\"315\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">例: tcExpr</text><line x1=\"510\" y1=\"250\" x2=\"690\" y2=\"250\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">一対一</text><line x1=\"910\" y1=\"360\" x2=\"910\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"935\" y=\"415\" font-size=\"28\" fill=\"#5d6962\">withDeriv</text><rect x=\"700\" y=\"460\" width=\"420\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"910\" y=\"520\" font-size=\"32\" text-anchor=\"middle\">導出木を生成</text><text x=\"910\" y=\"565\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">失敗時も記録</text><line x1=\"690\" y1=\"530\" x2=\"510\" y2=\"530\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"80\" y=\"460\" width=\"420\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"290\" y=\"520\" font-size=\"32\" text-anchor=\"middle\">Web アプリで閲覧</text><text x=\"290\" y=\"565\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Miso 製</text></g></svg>",
+ "diagram_caption": "論文の規則と実装が対応し、導出木を出力できる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

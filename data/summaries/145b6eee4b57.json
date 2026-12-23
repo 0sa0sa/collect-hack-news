@@ -1,0 +1,26 @@
+{
+ "id": "145b6eee4b57",
+ "url": "https://goodrag.design/",
+ "title": "Good Rag: Typography details and meticulous typesetting",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50959387",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:27:08Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Good Rag は、左揃えの文章の右端にできる凸凹（タイポグラフィでは「ラグ」と呼ぶ）を整えるためのツールです。印刷物ではデザイナーが一行ずつ改行位置や字間を手で調整して整えてきました。しかし Web では画面幅が変わると手作業の改行が崩れるため、ほとんど手が付けられてこなかったと作者は説明しています。\n\nGood Rag は文章を両端揃えの長方形に押し込むのではありません。段落全体を見て、字間（トラッキング）、語間、改行位置の組み合わせをバランスよく選び直します。初期設定では字間は ±20（1/1000 em 単位）、語間は ±20% の範囲に収めます。こうして書体の持ち味を保ち、本文の言葉そのものは変えないとしています。Web では段落の幅が変わるたびに組み直されるため、スマートフォンでも大きな画面でも整った右端を保てるといいます。\n\n使い方はいくつかあります。開発中のブラウザでは、ラグの悪い段落が赤く表示されます。そこで調整し、「Copy changes」で変更をコピーしてコードに反映します。AI エージェント向けの「スキル」も用意されていて、エージェントを通じて Figma や InDesign の文書も整えられます（専用の Figma プラグインはまだない）。ブラウザ用パッケージは MIT ライセンスで、商用でも無料で使えます。",
+ "points": [
+  "左揃えの文章の右端の凸凹（ラグ）を、字間・語間・改行の微調整で整えるツール。",
+  "段落全体を評価し、字間 ±20/1000em・語間 ±20% の範囲で調整するのが初期設定。",
+  "画面幅が変わるたびに組み直すため、手作業の改行と違ってどの画面でも崩れにくい。",
+  "本文の言葉や書体は変えず、改行位置と余白の調整だけを行うとしている。",
+  "ブラウザ用パッケージは MIT ライセンス。エージェント経由で Figma などにも対応する。"
+ ],
+ "why_you": "画面幅に応じて段落全体を組み直す「レスポンシブな組版」という設計の考え方が、Web の表示をどう作るかというアーキテクチャの話題につながります。",
+ "discussion": "反応は分かれています。肯定的なコメントは、Web の組版はまだ工夫の余地が大きいとして、Web 版の InDesign に近づく一歩だと歓迎しています。一方で、印刷向けの技法をブラウザ設定やズームで表示が変わる Web に持ち込むのは筋が悪い、という根本的な批判もありました。CSS の `text-wrap: pretty`（ブラウザに改行位置を整えさせる指定）で十分ではという指摘や、ハイフネーション（単語の途中で区切る処理）の方が効くのではという意見も出ています。ほかに、CPU 負荷を知りたいという声、サイト自体の文字が小さくコントラストが低いという皮肉、字間を変えること自体が嫌いという意見、デモを見ても何をするツールか分からないという感想もありました。類似のライブラリや関連動画を紹介するコメントもあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">右端の凸凹（ラグ）を整える</text><rect x=\"60\" y=\"120\" width=\"420\" height=\"380\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"270\" y=\"165\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">調整前</text><rect x=\"100\" y=\"200\" width=\"340\" height=\"22\" fill=\"#5d6962\"/><rect x=\"100\" y=\"245\" width=\"180\" height=\"22\" fill=\"#5d6962\"/><rect x=\"100\" y=\"290\" width=\"330\" height=\"22\" fill=\"#5d6962\"/><rect x=\"100\" y=\"335\" width=\"200\" height=\"22\" fill=\"#5d6962\"/><rect x=\"100\" y=\"380\" width=\"345\" height=\"22\" fill=\"#5d6962\"/><rect x=\"100\" y=\"425\" width=\"60\" height=\"22\" fill=\"#c4501a\"/><text x=\"270\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">深いへこみ・孤立語</text><rect x=\"720\" y=\"120\" width=\"420\" height=\"380\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"930\" y=\"165\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">調整後</text><rect x=\"760\" y=\"200\" width=\"330\" height=\"22\" fill=\"#2f6b12\"/><rect x=\"760\" y=\"245\" width=\"300\" height=\"22\" fill=\"#2f6b12\"/><rect x=\"760\" y=\"290\" width=\"325\" height=\"22\" fill=\"#2f6b12\"/><rect x=\"760\" y=\"335\" width=\"295\" height=\"22\" fill=\"#2f6b12\"/><rect x=\"760\" y=\"380\" width=\"320\" height=\"22\" fill=\"#2f6b12\"/><rect x=\"760\" y=\"425\" width=\"240\" height=\"22\" fill=\"#2f6b12\"/><text x=\"930\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">穏やかなリズム</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#17211b\"/></marker></defs><line x1=\"500\" y1=\"310\" x2=\"700\" y2=\"310\" stroke=\"#17211b\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">段落全体で</text><text x=\"600\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">組み直す</text><rect x=\"60\" y=\"540\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"230\" y=\"597\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">字間 ±20/1000em</text><rect x=\"430\" y=\"540\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"597\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">語間 ±20%</text><rect x=\"800\" y=\"540\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"970\" y=\"597\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">改行位置の選び直し</text></svg>",
+ "diagram_caption": "字間・語間・改行を少しずつ変えて右端の凸凹を整える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

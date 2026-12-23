@@ -1,0 +1,26 @@
+{
+ "id": "ce97a8d30294",
+ "url": "https://news.ycombinator.com/item?id=51010756",
+ "title": "Ask HN: Are you going to stop using Claude at work?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51010756",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:30:35Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この投稿は、掲示板 Hacker News の「Ask HN」（利用者が他の利用者に質問するコーナー）で出された、仕事で Claude を使うのをやめるかという問いです。本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめています。コメントによると、Anthropic が特定の分野で Claude の使い方に制限をかけ始めたことがきっかけのようです。名前が挙がっている分野は、セキュリティ研究、機械学習、生物兵器などです。ただし、制限の正確な中身は本文がないため分かりません。\n\n「やめる」と答えた人は多く、Gemini 系のモデル、Deepseek、オープンモデル（重みが公開され自前で動かせるモデル）、ローカル環境で動かすモデルに移ったと書いています。理由はさまざまです。一つは、セーフガード（危険な使い方を防ぐための拒否の仕組み）が仕事の邪魔になるという不満です。セキュリティの仕事をする人は、ファームウェア解析を断られたと書き、モデルがわざと手を抜くのではないかという不信も示しています。ほかに、一社が重要な技術を独占しようとしていることへの反発、データ保持の条件、料金への不満が挙がっています。\n\n一方で、「やめない」と答えた人も少なくありません。理由は、今でも最も性能が高いこと、自分の仕事は制限される分野に関係しないこと、安全のための制限に賛成していることです。どのモデルを使うかは会社の契約で決まるので、個人では選べないという声もあります。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かる範囲に限られる",
+  "Anthropic が特定分野で利用を制限したことが議論のきっかけとみられる",
+  "やめる派は Gemini、Deepseek、オープンモデル、ローカルモデルへの乗り換えを挙げる",
+  "セキュリティ分野の人からは、拒否が多い、手を抜かれそうだという不信が目立つ",
+  "続ける派は性能の高さ、制限が自分の仕事に関係ないこと、安全方針への賛成を挙げる"
+ ],
+ "why_you": "AIエージェントやLLMを使って開発する人にとって、提供元の方針が変わると仕事の道具が使えなくなるという話です。複数のモデルを切り替えられるようにしておく大切さを考えるきっかけになります。",
+ "discussion": "反応は大きく分かれています。やめる派がやや多く、提供元の方針で仕事が止まるリスクと、一社への依存を問題にしています。モデルの切り替えは30分ほどで済むし、他社のほうが安くて品質も十分だという声もあります。続ける派は、Claude の性能はまだ一番だと見ており、安全のための制限は筋が通っているとして支持しています。中立的な立場では、どの企業も利益で動くので倫理で選んでも意味がない、使いやすく安いものを使うだけだという冷めた意見があります。会社の契約で決まるので個人には選べないという人や、騒いでいる声が大きいだけですぐに戻るだろうという見方もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">仕事で Claude を使い続けるか</text><rect x=\"80\" y=\"140\" width=\"480\" height=\"470\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#c4501a\">やめる派</text><text x=\"120\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・拒否が仕事を妨げる</text><text x=\"120\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・手抜きへの不信</text><text x=\"120\" y=\"400\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・独占への反発</text><text x=\"120\" y=\"460\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・他社が安く十分</text><text x=\"120\" y=\"540\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">→ Gemini・オープンモデル</text><rect x=\"640\" y=\"140\" width=\"480\" height=\"470\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">続ける派</text><text x=\"680\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・性能が最も高い</text><text x=\"680\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・制限分野と無関係</text><text x=\"680\" y=\"400\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・安全方針に賛成</text><text x=\"680\" y=\"460\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・会社が選ぶので不可</text><text x=\"680\" y=\"540\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">→ 併用しつつ継続</text></svg>",
+ "diagram_caption": "コメントに見る、やめる派と続ける派の主な理由",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

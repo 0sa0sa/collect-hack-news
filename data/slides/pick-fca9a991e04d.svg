@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">Go、耐量子暗号へ移行</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">NSA勧告を受け、Go 1.27.5 / 1.26.12 へ更新を</text>
+<line x1="48" y1="186" x2="1232" y2="186" stroke="#d8ded9" stroke-width="2"/>
+<text x="375" y="228" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">Before</text>
+<text x="690" y="228" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">After（更新後）</text>
+<text x="48" y="278" font-size="26" fill="#17211b">通信の</text>
+<text x="48" y="312" font-size="26" fill="#17211b">鍵交換</text>
+<rect x="250" y="240" width="250" height="90" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="375" y="294" font-size="26" fill="#17211b" text-anchor="middle">X25519/P-256</text>
+<line x1="510" y1="285" x2="546" y2="285" stroke="#5d6962" stroke-width="4"/>
+<path d="M546 275 L560 285 L546 295 Z" fill="#5d6962"/>
+<rect x="560" y="240" width="260" height="90" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="690" y="276" font-size="26" fill="#17211b" text-anchor="middle">X25519MLKEM768</text>
+<text x="690" y="312" font-size="26" fill="#17211b" text-anchor="middle">+ P-384</text>
+<text x="48" y="383" font-size="26" fill="#17211b">改ざん検査</text>
+<text x="48" y="417" font-size="26" fill="#17211b">の署名</text>
+<rect x="250" y="345" width="250" height="90" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="375" y="399" font-size="26" fill="#17211b" text-anchor="middle">Ed25519</text>
+<line x1="510" y1="390" x2="546" y2="390" stroke="#5d6962" stroke-width="4"/>
+<path d="M546 380 L560 390 L546 400 Z" fill="#5d6962"/>
+<rect x="560" y="345" width="260" height="90" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="690" y="381" font-size="26" fill="#17211b" text-anchor="middle">Ed25519</text>
+<text x="690" y="417" font-size="26" fill="#17211b" text-anchor="middle">+ ML-DSA-44</text>
+<text x="48" y="474" font-size="26" fill="#5d6962">耐量子＝量子計算機でも破られにくい</text>
+<rect x="860" y="210" width="372" height="270" rx="12" fill="#e3eeda"/>
+<text x="1046" y="262" font-size="28" fill="#17211b" text-anchor="middle" font-weight="700">代償：CPU負荷</text>
+<text x="1046" y="370" font-size="96" fill="#c4501a" text-anchor="middle" font-weight="700">+175%</text>
+<text x="1046" y="422" font-size="26" fill="#5d6962" text-anchor="middle">接続開始1回あたり</text>
+<text x="1046" y="456" font-size="26" fill="#5d6962" text-anchor="middle">（最大・クライアント側）</text>
+<rect x="48" y="508" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="508" width="10" height="150" fill="#2f6b12"/>
+<text x="246" y="572" font-size="26" fill="#17211b" text-anchor="middle">TLSは耐量子鍵交換</text>
+<text x="246" y="612" font-size="26" fill="#17211b" text-anchor="middle">とP-384だけ送る</text>
+<rect x="451" y="508" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="451" y="508" width="10" height="150" fill="#2f6b12"/>
+<text x="645" y="572" font-size="26" fill="#17211b" text-anchor="middle">依存の改ざん検査に</text>
+<text x="645" y="612" font-size="26" fill="#17211b" text-anchor="middle">耐量子署名を追加</text>
+<rect x="854" y="508" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="854" y="508" width="10" height="150" fill="#c4501a"/>
+<text x="1048" y="572" font-size="26" fill="#17211b" text-anchor="middle">公的証明書の耐量子</text>
+<text x="1048" y="612" font-size="26" fill="#17211b" text-anchor="middle">認証はまだ使えない</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">都市ごとのHN仲間地図</text>
+<text x="48" y="165" font-size="30" font-weight="bold" fill="#2f6b12">同じ街の仲間は見つかるが、連絡する手段がない</text>
+<text x="48" y="212" font-size="26" fill="#5d6962">※記事本文は取得できず、コメントから推測</text>
+
+<rect x="48" y="250" width="251" height="180" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173.5" y="320" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">① 登録</text>
+<text x="173.5" y="368" font-size="26" fill="#5d6962" text-anchor="middle">住む都市を</text>
+<text x="173.5" y="402" font-size="26" fill="#5d6962" text-anchor="middle">登録する</text>
+
+<rect x="359" y="250" width="251" height="180" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484.5" y="300" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">② 本人確認</text>
+<text x="484.5" y="350" font-size="26" fill="#5d6962" text-anchor="middle">HNの自己紹介欄</text>
+<text x="484.5" y="388" font-size="26" fill="#5d6962" text-anchor="middle">に文を書く</text>
+
+<rect x="670" y="250" width="251" height="180" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795.5" y="300" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">③ 地図に表示</text>
+<text x="795.5" y="350" font-size="26" fill="#5d6962" text-anchor="middle">同じ都市の</text>
+<text x="795.5" y="388" font-size="26" fill="#5d6962" text-anchor="middle">仲間が見える</text>
+
+<rect x="981" y="250" width="251" height="180" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1106.5" y="300" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">④ 連絡不可</text>
+<text x="1106.5" y="350" font-size="26" fill="#c4501a" text-anchor="middle">DM機能なし</text>
+<text x="1106.5" y="388" font-size="26" fill="#c4501a" text-anchor="middle">イベント機能なし</text>
+
+<line x1="305" y1="340" x2="351" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="616" y1="340" x2="662" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="927" y1="340" x2="973" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="48" y="490" width="378" height="170" rx="12" fill="#e3eeda"/>
+<text x="78" y="535" font-size="26" font-weight="bold" fill="#2f6b12">要点 1</text>
+<text x="78" y="583" font-size="28" fill="#17211b">HN利用者を</text>
+<text x="78" y="625" font-size="28" fill="#17211b">都市別に地図表示</text>
+
+<rect x="451" y="490" width="378" height="170" rx="12" fill="#e3eeda" stroke="#c4501a" stroke-width="3"/>
+<text x="481" y="535" font-size="26" font-weight="bold" fill="#c4501a">要点 2（最大の不満）</text>
+<text x="481" y="583" font-size="28" font-weight="bold" fill="#17211b">見つけた後の</text>
+<text x="481" y="625" font-size="28" font-weight="bold" fill="#17211b">連絡手段がない</text>
+
+<rect x="854" y="490" width="378" height="170" rx="12" fill="#e3eeda"/>
+<text x="884" y="535" font-size="26" font-weight="bold" fill="#2f6b12">要点 3</text>
+<text x="884" y="583" font-size="28" fill="#17211b">大文字小文字など</text>
+<text x="884" y="625" font-size="28" fill="#17211b">不具合の報告多数</text>
+</g>
+</svg>

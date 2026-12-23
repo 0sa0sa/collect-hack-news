@@ -1,0 +1,26 @@
+{
+ "id": "4aadaedbd178",
+ "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+ "title": "Expanding our safeguards on AI research",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50960304",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:02:11Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Anthropic は、Claude を AI 研究に使うことへの安全策を広げると発表した。次の Opus モデルからは、LLM（大規模言語モデル）を作る最初の段階である事前学習に関わる作業をブロックする。対象は学習データ、トークナイザー（文章を処理の単位に区切る仕組み）、モデルの構造、最適化手法、スケーリングの研究である。ブロックされたことは利用者に表示され、アプリでは自動で以前のモデルに切り替わる。API では切り替えを選んで使う形になる。さらに Fable 5.2 からは、公開するモデルの学習方法を変えて、LLM の研究開発の能力が伸びる速さを抑えているという。どちらも、この分野で Opus 5.5 の水準を大きく超えないようにするための措置だと同社は説明している。\n\n同社が理由に挙げるのは「計算量乗数」（同じ性能を少ないチップで得られるようにするアルゴリズムの改良）である。チップと違ってアイデアは一度広まると取り戻せず、AI がこれを短い時間で見つけられるようになってきた。同社は、これが広まると三つのリスクがあるとしている。安全策のない危険なモデルが広まること、人間の手を離れて AI が自分を改良し続けること、そして中国が追いつくことである。\n\n一方で、社内の研究用モデルにはこの制限がない。同社は、発見を自社の中で管理し、検証し、必要なら開発を遅らせられる点が違いだと説明している。また、6 月に利用者へ知らせずに回答を弱める安全策を出したことは誤りだったと認めた。そのうえで、すべての開発元に待機期間を課す法律を支持するとしている。",
+ "points": [
+  "次の Opus から、LLM の事前学習に関する研究をブロックし、以前のモデルに切り替える",
+  "Fable 5.2 から、学習方法を変えて AI 研究開発の能力の伸びそのものを抑えている",
+  "計算量乗数というアイデアは広まると取り戻せない、というのが主な理由とされる",
+  "社内の研究用モデルは制限なしで、発見を管理できるかが違いだと同社は説明している",
+  "LLM 以外の機械学習や一般的なコーディングは対象外だが、誤ってブロックされることもありうる"
+ ],
+ "why_you": "AI エージェントや LLM の開発に Claude を使っている人は、事前学習やモデル構造の作業が今後ブロックされる可能性がある。どのモデルを使うかの判断に直接かかわる発表である。",
+ "discussion": "コメントの大半は強く反発している。「競合に使わせないためではないか」「学習データを広く集めておきながら事前学習を禁じるのは矛盾している」「社内モデルだけ制限がないのは二重基準だ」といった批判が多い。解約を表明する人や、他社のモデルやオープンウェイトモデル（重みが公開されたモデル）に移ると書く人も目立つ。最近の進歩の中心とされる強化学習ではなく、なぜ事前学習を止めるのかという疑問も出ている。以前のモデルへの切り替えと、学習によって知識を抑えることの関係が分かりにくいという指摘もある。少数だが、収益への打撃を受け入れて原則を貫いたと評価し、他社も続くべきだという意見もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle'><text x='600' y='75' font-size='40' fill='#17211b' font-weight='bold'>Claude の AI 研究への安全策</text><rect x='50' y='115' width='540' height='465' rx='16' fill='#e3eeda'/><text x='320' y='165' font-size='32' fill='#2f6b12' font-weight='bold'>公開モデルでの対策</text><rect x='90' y='195' width='460' height='70' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='320' y='240' font-size='28' fill='#17211b'>事前学習の研究依頼</text><line x1='320' y1='265' x2='320' y2='292' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/><rect x='90' y='298' width='460' height='70' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='320' y='343' font-size='28' fill='#c4501a'>ブロック（表示あり）</text><line x1='320' y1='368' x2='320' y2='395' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/><rect x='90' y='401' width='460' height='70' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='320' y='446' font-size='28' fill='#17211b'>以前のモデルで続行</text><rect x='90' y='492' width='460' height='66' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='2'/><text x='320' y='535' font-size='28' fill='#2f6b12'>＋学習で伸び自体を抑制</text><rect x='630' y='115' width='520' height='465' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='890' y='165' font-size='32' fill='#17211b' font-weight='bold'>防ぎたいリスク</text><rect x='670' y='195' width='440' height='70' rx='10' fill='#e3eeda'/><text x='890' y='240' font-size='28' fill='#17211b'>危険なモデルの拡散</text><rect x='670' y='298' width='440' height='70' rx='10' fill='#e3eeda'/><text x='890' y='343' font-size='28' fill='#17211b'>人の手を離れた自己改良</text><rect x='670' y='401' width='440' height='70' rx='10' fill='#e3eeda'/><text x='890' y='446' font-size='28' fill='#17211b'>中国の追い上げ</text><text x='890' y='535' font-size='28' fill='#5d6962'>起点は計算量乗数の拡散</text><text x='600' y='635' font-size='28' fill='#5d6962'>社内の研究用モデルには制限なし</text></g></svg>",
+ "diagram_caption": "公開モデルへの二つの対策と、防ぎたい三つのリスク",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

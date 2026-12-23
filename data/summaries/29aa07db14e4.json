@@ -1,0 +1,26 @@
+{
+ "id": "29aa07db14e4",
+ "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+ "title": "Anthropic's developer backlash has officially broken a GitHub record",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50983734",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:16:11Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。話題の中心は、Anthropic が GitHub に公開したリポジトリ「Rattle」です。コメントによると、Rattle は形式検証（プログラムが正しく動くことを数学的に証明する手法）や型理論（プログラムの型を数学的に扱う理論）を土台にした新しい言語、または実験的なコードと思われます。そこに付いた Pull Request #27 のコメントに反応が殺到しました。タイトルの「GitHub の記録」が何の記録なのかは、本文がないため分かりません。\n\nこの PR を書いたのは、形式検証の分野で10年以上働いてきたという研究者です。AI と検証の組み合わせ自体は歓迎しつつ、元になった理論を作った研究者に事前の相談がなかったこと、学会などの研究コミュニティとの対話がなかったことを残念だと書いています。投稿者はのちに文面を更新し、引用を求めているのではなく、産業界と学術界の協力のあり方への失望を伝えたかったと説明しました。\n\nコメントからは、この件が単独の不満ではないことも読み取れます。数学研究をめぐる AI 企業のふるまいや、Anthropic の安全性をめぐる姿勢など、ここ最近たまっていた反感とつながって広がったように見えます。",
+ "points": [
+  "本文は取得できず、内容はコメントから読み取れる範囲に限られる",
+  "Anthropic の Rattle リポジトリの PR #27 に批判が集まった",
+  "批判の要点は、理論の元になった研究者との事前の対話がなかったこと",
+  "投稿者は後から、引用ではなく産学の関係を問題にしていると補足した",
+  "公開済みの研究を使うのに許可は要らない、という反論が多数を占めた"
+ ],
+ "why_you": "AI エージェントや LLM の開発元が、研究コミュニティや開発者とどう付き合うかが問われた出来事です。AI と形式検証を組み合わせる動きの一例としても関係があります。",
+ "discussion": "多数派は批判に否定的でした。公開された研究を土台に作るのは研究の本来の目的であり、オープンソースのコードを出すのに学者の許可は要らないという意見が目立ちます。冗談めかして皮肉るコメントも多くありました。一方で、Anthropic への不信を理由に PR に同調する声もあります。たとえば、自社モデルを機械学習研究に使うことを禁じながら他人の成果は使うという矛盾、LLM そのものが先行研究を取り込む仕組みであること、安全性を口実に競争を抑えているのではという疑いです。反発が急に広がったことについて、組織的な動きではと疑う声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">Rattle の PR をめぐる対立</text><rect x=\"400\" y=\"130\" width=\"400\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"180\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">PR #27 の批判</text><text x=\"600\" y=\"220\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">研究者に相談なし</text><line x1=\"520\" y1=\"240\" x2=\"320\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"240\" x2=\"880\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"80\" y=\"360\" width=\"480\" height=\"230\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"415\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">多数派：反論</text><text x=\"320\" y=\"475\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">公開研究は使ってよい</text><text x=\"320\" y=\"530\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">許可は不要</text><rect x=\"640\" y=\"360\" width=\"480\" height=\"230\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"415\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\" text-anchor=\"middle\">少数派：同調</text><text x=\"880\" y=\"475\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">産学の関係が悪い</text><text x=\"880\" y=\"530\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">企業への不信</text></svg>",
+ "diagram_caption": "PR の批判に対する反論と同調の分かれ方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "b17202be9d9c",
+ "url": "https://mightycamera.com/pro",
+ "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50939404",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:12:57Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "「Mighty Pro」は、ドローンやロボット向けの小型カメラ基板です。作者が Hacker News の「Show HN」（自作したものを紹介する投稿）で公開しました。33×36×20mm の基板に、次の3つをまとめています。\n\n- 1280×800 のカラーのグローバルシャッターカメラ（全画素を同時に露光するので、速く動いても画像がゆがみにくい方式）\n- 54×42 ゾーンの dToF LiDAR（光が跳ね返ってくるまでの時間を直接測って距離を出すセンサー）\n- IMU（加速度と回転の速さを測るセンサー）\n\n基板の上では、6DoF（位置と向きの6つの自由度）の VIO（カメラ画像と IMU を組み合わせて自分の位置を推定する手法）がリアルタイムで動きます。カラー画像・深度・姿勢を同期させて、USB、UART/MAVLink（ドローンでよく使われる通信規約）、Wi-Fi で送り出せるとしています。深度は 5cm 未満から 9m まで測れ、模様のない壁や暗い場所でも使えるとのことです。さらに PC 側で相対深度モデル（AI で物の前後関係を推定するモデル）と組み合わせれば、最大 1280×800 の細かい深度マップを、実際の寸法の尺度付きで作れるとしています。\n\n価格は第1ロットの予約で 199 ドルです。前のモデル Mighty V1（モノクロで深度センサーなし）は 89 ドルでした。出荷前ならいつでも全額返金するとしています。ただし、タイトルにある SLAM（周りの地図を作りながら自分の位置を推定する技術）の性能や、距離の精度を示す具体的な数値は、ページには載っていません。",
+ "points": [
+  "カラーのグローバルシャッターカメラ、dToF LiDAR、IMU を 33×36×20mm の基板1枚にまとめた。",
+  "6DoF の自己位置推定を基板上で動かし、画像・深度・姿勢を同期して出力する。",
+  "深度は 5cm 未満から 9m までで、模様のない壁や暗い場所でも測れるとしている。",
+  "PC 側の処理で、最大 1280×800 の実寸付き深度マップを作れるとしている。",
+  "第1ロットの予約価格は 199 ドル。精度などの具体的な数値はページに載っていない。"
+ ],
+ "why_you": "開発者が自分のドローンやロボットに組み込める基板で、位置推定をカメラの上で動かし、結果を USB などで手元の PC に直接送れます。この点が「開発者ツール・ローカル実行」の興味につながります。",
+ "discussion": "技術的な質問が多く寄せられました。センサーの方式、レーザーの波長、測れる距離、消費電力、精度、基板の計算能力などです。一方で、ベンチマークを見せてほしいという声もあります。あるコメントは、使われている LiDAR の部品を特定の型番だと推測していました。\n\n価格の受け止め方は分かれています。数十台使いたいが大量に買うには高い、送料と輸入費がかさむという意見があります。逆に、開発と製造の手間を考えれば安いという意見もあります。\n\nほかに、次のような論点が出ました。\n\n- まだ予約段階で、製品にはなっていないという指摘。これに対し、作者は以前の製品を予定どおり出荷したという証言もある。\n- 開発が止まったときに備えて、ファームウェアを公開してほしいという要望。\n- 兵器などに悪用されるおそれへの懸念。\n- 製品写真で指紋にモザイクがかけてあることへの反応。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>1枚の基板で画像・深度・位置を同期</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'><rect x='60' y='150' width='320' height='100' rx='12' fill='#e3eeda'/><text x='220' y='210' text-anchor='middle'>カラーカメラ</text><rect x='60' y='290' width='320' height='100' rx='12' fill='#e3eeda'/><text x='220' y='350' text-anchor='middle'>dToF LiDAR</text><rect x='60' y='430' width='320' height='100' rx='12' fill='#e3eeda'/><text x='220' y='490' text-anchor='middle'>IMU</text><rect x='470' y='200' width='300' height='280' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='620' y='300' text-anchor='middle' fill='#2f6b12' font-size='34'>Mighty Pro</text><text x='620' y='350' text-anchor='middle'>基板上で</text><text x='620' y='395' text-anchor='middle'>6DoF VIO</text><rect x='860' y='200' width='290' height='280' rx='16' fill='#e3eeda'/><text x='1005' y='280' text-anchor='middle'>画像+深度+姿勢</text><text x='1005' y='340' text-anchor='middle' fill='#5d6962'>USB / UART</text><text x='1005' y='385' text-anchor='middle' fill='#5d6962'>Wi-Fi</text><text x='1005' y='440' text-anchor='middle'>ドローン・ロボット</text></g><path d='M380,200 L465,280' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><path d='M380,340 L465,340' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><path d='M380,480 L465,400' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><path d='M770,340 L855,340' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/></svg>",
+ "diagram_caption": "3つのセンサーを1枚にまとめ、同期したデータを送る仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

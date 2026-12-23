@@ -1,0 +1,26 @@
+{
+ "id": "c1834843405e",
+ "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months",
+ "title": "Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50998128",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:28:06Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "米Meta社が、海賊版書籍の巨大な保管庫「Anna's Archive」から本をBitTorrent（利用者同士でファイルの断片を融通し合う配布の仕組み）でダウンロードしていただけでなく、同時にシード（手元のデータを他の利用者へアップロードして配ること）もしていた。出版社や著者がそう主張して訴えていると、記事は報じています。訴えによると、期間は2022年10月から2024年6月までの21か月です。Metaは約2,000台のAWS（Amazonのクラウドサーバー）を使い、約333TiBをダウンロードし、そのうち約82TiBをシードしたと、原告側の専門家は見積もっています。\n\n裁判所は以前、Metaが著作物をAIモデルLlamaの学習に使ったこと自体は合法と判断していました。今回の争点は配布の側面です。Metaは「シードしていなければ違法ではない」と主張してきました。これに対し原告は、使われたソフトはどれもアップロードせずにダウンロードできたこと、競合のOpenAIもそうしていたことを挙げ、Metaが自らシードする設定にしたと指摘しています。\n\n記事は背景にも触れています。Anna's Archiveは今回の提訴と同じ日に閉鎖されました。同サイトはAI企業に1社20万ドルで収蔵物へのアクセスを売っていたとされます。また、Anthropicなどの企業が紙の本を買い、背表紙を切って読み取ったあと廃棄する形で電子化を進めていることも紹介しています。",
+ "points": [
+  "MetaがAnna's Archiveから書籍を落とす際、BitTorrentでシードもしていたと訴えられた",
+  "約2,000台のAWSを使い、21か月で約333TiBを取得し約82TiBを配ったと原告側は推計している",
+  "学習利用は合法とされたが、今回は海賊版を配った行為そのものが争点になっている",
+  "原告は、アップロードしない設定も可能で、OpenAIはそうしていたと指摘している",
+  "Anna's Archiveは提訴と同じ日に閉鎖され、AI企業にアクセスを販売していたとされる"
+ ],
+ "why_you": "約2,000台のAWSサーバーで大量のP2P転送を動かしたとされる件で、クラウド基盤の使われ方や、その責任がAmazon側にも及びうるかという点で、インフラ・クラウドへの関心とつながります。",
+ "discussion": "コメントの反応はまとまっていません。皮肉まじりに「Metaが珍しく良いことをした」「アーカイブを支えた」と持ち上げる声がある一方で、多くの人は二重基準に怒っています。個人がMP3や論文を少し落としただけで人生を壊されるのに、大企業は見逃されるという不満です。AI企業が学習に使い終えた直後にLibgenやAnna's Archiveが消えたのは偶然ではない、と疑う意見も複数ありました。シードの有無は本質ではなく、取った量のほうが配った量よりずっと多いうえ、企業ぐるみの組織的な侵害は刑事罰の対象にすべきだという主張もあります。ほかには、改ざんした本を混ぜて学習データを汚すという仮定の話や、Anna's Archiveがアクセスを売っていた点への批判も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">訴状が描くデータの流れ</text><rect x=\"80\" y=\"200\" width=\"360\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"260\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Anna's Archive</text><text x=\"260\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">P2Pの利用者たち</text><rect x=\"760\" y=\"200\" width=\"360\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"940\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">Meta</text><text x=\"940\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">AWS 約2,000台</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><line x1=\"450\" y1=\"250\" x2=\"750\" y2=\"250\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">取得 約333TiB</text><line x1=\"750\" y1=\"350\" x2=\"450\" y2=\"350\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#b)\"/><text x=\"600\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">シード 約82TiB</text><text x=\"600\" y=\"520\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2022年10月〜2024年6月（21か月）</text><text x=\"600\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">争点は「配ったこと」</text></svg>",
+ "diagram_caption": "原告が主張する、Metaによる取得とシードの量と期間",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

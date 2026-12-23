@@ -1,0 +1,26 @@
+{
+ "id": "21579439e6f8",
+ "url": "https://developer.bosch-homecomfortgroup.com/",
+ "title": "Bosch launches official heat pump APIs for local and remote access",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51005157",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:35:07Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Bosch Home Comfort Group（暖房・空調機器を手がける Bosch のグループ）が、ヒートポンプ（空気などから熱をくみ上げて暖房や給湯に使う機器）向けの開発者サイトを公開しました。外部のアプリやスマートホームから、Bosch の機器のデータを読んだり設定を変えたりできます。紹介されている API（ソフト同士がやり取りするための窓口）は大きく 3 つです。\n\n個人向けの「Open Web API」は、インターネット経由でアプリから温度・運転モード・スケジュールを読み書きできます。非商用に限られ、REST API（Web の標準的な通信方式を使う API）で、1 日 1,000 回まで呼び出せます。サポートは GitHub のコミュニティで受けます。「Partner Web API」は設置業者などのパートナー向けで、顧客のヒートポンプやボイラーをクラウドから遠隔で管理し、故障に早めに対応するためのものです。「Open Local API」は、インターネットにつながず家庭内ネットワークだけで動作値を読み取れます。\n\nパートナー向けには、現地での連携手段も挙げられています。エネルギー管理システムとの連携（ドイツの法令 §14a EnWG に沿った電力制限への対応を含む）、KNX（ビルや住宅の設備制御で使われる通信規格）からの制御、ビル管理システムとの有線でのデータ交換などです。エアコンや空気清浄機を家庭内ネットワークから操作する機能も紹介されています。ただ、本文からは対応機種や提供開始時期は分かりません。",
+ "points": [
+  "Bosch がヒートポンプなどを外部から操作できる公式 API を公開した",
+  "個人向けの Open Web API は非商用で読み書きでき、1日1,000回まで",
+  "Open Local API はネット接続なしで家庭内ネットワークから動作値を読める",
+  "パートナー向けには遠隔管理や KNX・ビル管理との連携も用意されている",
+  "ドイツの §14a EnWG に沿った電力制限への対応にも触れている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、メーカーが家電の公式 API を開くことの良し悪しやスマートホーム連携に関心がある人には、参考になる事例です。",
+ "discussion": "評価は大きく分かれています。歓迎する側は、メーカー公式の API はめずらしく、Vaillant のようにデータをクラウドに閉じ込めるメーカーよりましだと見ています。ESP32 や Modbus 変換器などで自作の連携をしてきた経験を語る人も目立ちます。一方で、「ローカル」をうたいながら家庭内で使える API は読み取りだけで、書き込みはクラウド経由になる予定らしいことへの不満が多く出ました。また、遠隔操作できる暖房機器を大量にネットにつなぐと攻撃の的になるという懸念が繰り返し語られ、AI を使ったハッキングが広がる今は時期が悪いという声もあります。メーカーが後で API をやめてしまう可能性を警戒し、VPN の内側だけで使うよう勧める意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" font-weight=\"bold\" text-anchor=\"middle\">Boschヒートポンプへの接続口</text><text x=\"220\" y=\"132\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">クラウド経由</text><text x=\"980\" y=\"132\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">家庭内・現地</text><rect x=\"40\" y=\"155\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"215\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">Open Web API</text><text x=\"220\" y=\"265\" font-size=\"28\" text-anchor=\"middle\">読み書き 1日1000回</text><rect x=\"40\" y=\"385\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"445\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">Partner Web API</text><text x=\"220\" y=\"495\" font-size=\"28\" text-anchor=\"middle\">顧客の機器を遠隔管理</text><rect x=\"800\" y=\"155\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"215\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">Open Local API</text><text x=\"980\" y=\"265\" font-size=\"28\" text-anchor=\"middle\">LAN内で値を読む</text><rect x=\"800\" y=\"385\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"445\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\">パートナー現地連携</text><text x=\"980\" y=\"495\" font-size=\"28\" text-anchor=\"middle\">KNX・ビル管理</text><rect x=\"460\" y=\"255\" width=\"280\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"335\" font-size=\"36\" font-weight=\"bold\" text-anchor=\"middle\">ヒートポンプ</text><text x=\"600\" y=\"385\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">ボイラーなど</text><line x1=\"400\" y1=\"230\" x2=\"458\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"400\" y1=\"460\" x2=\"458\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"800\" y1=\"230\" x2=\"742\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"800\" y1=\"460\" x2=\"742\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"615\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">個人向けローカルAPIは読み取り中心</text></g></svg>",
+ "diagram_caption": "クラウド経由と家庭内・現地からの4つの接続口",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

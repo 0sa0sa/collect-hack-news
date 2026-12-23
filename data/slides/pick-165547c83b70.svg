@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">PHPのシェル用エスケープに穴</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">古い多バイト文字コードで記号が素通りし、コマンド実行に至る</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="225" width="220" height="230" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="174" y="282" font-size="26" fill="#5d6962" text-anchor="middle">入力の</text>
+<text x="174" y="318" font-size="26" fill="#5d6962" text-anchor="middle">バイト列</text>
+<text x="174" y="392" font-size="44" font-weight="700" fill="#17211b" text-anchor="middle">B5 7C</text>
+
+<path d="M288,300 L334,272" stroke="#5d6962" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<path d="M288,380 L334,404" stroke="#5d6962" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+
+<rect x="340" y="215" width="470" height="115" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="364" y="262" font-size="26" font-weight="700" fill="#17211b">PHP（GBKとして読む）</text>
+<text x="364" y="306" font-size="26" fill="#17211b">1文字と見て無害化せず通す</text>
+
+<rect x="340" y="350" width="470" height="115" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="364" y="397" font-size="26" font-weight="700" fill="#17211b">シェル（1バイトずつ読む）</text>
+<text x="364" y="441" font-size="26" font-weight="700" fill="#c4501a">7C＝「|」パイプとして実行</text>
+
+<rect x="850" y="215" width="366" height="250" rx="14" fill="#e3eeda"/>
+<text x="1033" y="268" font-size="26" fill="#5d6962" text-anchor="middle">問題のコードは</text>
+<text x="1033" y="376" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">5.2.6</text>
+<text x="1033" y="432" font-size="26" fill="#17211b" text-anchor="middle">PHPのこの版から存在</text>
+
+<rect x="64" y="500" width="365" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="500" width="10" height="172" fill="#c4501a"/>
+<text x="96" y="572" font-size="28" fill="#17211b">認証なしで</text>
+<text x="96" y="620" font-size="28" fill="#17211b">任意コマンド実行</text>
+
+<rect x="457" y="500" width="365" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="457" y="500" width="10" height="172" fill="#2f6b12"/>
+<text x="489" y="572" font-size="28" fill="#17211b">mail() の第5引数</text>
+<text x="489" y="620" font-size="28" fill="#17211b">などが攻撃の入口</text>
+
+<rect x="850" y="500" width="366" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="850" y="500" width="10" height="172" fill="#2f6b12"/>
+<text x="882" y="572" font-size="28" fill="#17211b">対策はC/UTF-8統一</text>
+<text x="882" y="620" font-size="28" fill="#17211b">シェルを介さず起動</text>
+</g>
+</svg>

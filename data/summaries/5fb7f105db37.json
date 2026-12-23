@@ -1,0 +1,26 @@
+{
+ "id": "5fb7f105db37",
+ "url": "https://www.anthropic.com/conjectures",
+ "title": "Claude Conjectures",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50938868",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:53:59Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "Anthropic社は、AIのClaudeを使って公開されている生物学データを調べ、新しい発見の候補を数万件見つけたと発表しました。そのうち有望な数百件を「Claude Conjectures」という公開カタログにまとめ、研究者がこれを実験で確かめられるよう、最大1億ドルの助成金を用意するとしています。ここでいう「予想（conjecture）」とは、強い証拠はあるものの実験ではまだ確かめられていない主張のことです。同社は、それぞれの予想を社内の科学者が磨き上げたと説明しています。\n\n候補の探索では、数千のClaudeエージェント（自律的に作業を進めるAI）が、ゲノム（生物の全遺伝情報）やタンパク質構造の公開データを分析しました。DNAの生の配列をそのまま読ませて目立つパターンを探させる「genome gazing」という方法や、配列が違っても形の似たタンパク質を速く比べるアルゴリズムが使われ、後者は「VIA-align」という名前でオープンソースとして公開されます。見つかった手がかりは、別のエージェントによる批評や再現、文献との照合を経てから、人間の科学者との議論で絞り込まれます。\n\nカタログには、3文字ずつではなく8文字ずつ読まれる遺伝暗号や、サメの鋭い嗅覚を説明できるかもしれない受容体の一群、自然界にある遺伝子編集の仕組みなどが並んでいます。同社は自社のラボで4件について予備的な裏付けを得たとしています。一方で、誤っているものや既に知られているものも含まれうることは同社自身も認めています。助成は1件あたり現金12万ドルと、Claudeのクレジット10万ドルです。",
+ "points": [
+  "数千のClaudeエージェントが公開ゲノムデータを調べ、発見候補を数万件出した",
+  "有望な数百件を、実験で未検証の「予想」として公開カタログにまとめた",
+  "予想を実験で検証する研究者に、総額で最大1億ドルを助成する",
+  "タンパク質の形を比べるツールVIA-alignとデータベースmgdbを公開した",
+  "自社ラボで4件に予備的な裏付けを得たが、誤りや既知のものも含まれうる"
+ ],
+ "why_you": "多数のLLMエージェントが役割を分け、互いに批評や再現をし合いながら探索を進めた事例です。エージェント設計を大規模に応用した実例として参考になります。",
+ "discussion": "評価ははっきり分かれています。前向きな意見としては、「モデルが十分に良くなれば、大量に動かすだけでノイズを上回る本物の信号が出てくる」というものや、科学的発見に向けた能力の公開を歓迎する声があります。一方で批判も多く出ています。「量で押し切ったAIの粗製品（slop）を科学者に確認させているだけだ」という見方や、「conjecture」は結局ただの仮説ではないかという用語への疑問がありました。ウェットラボ（実験室）の作業を研究者にやらせ、成果を商業化するつもりだという指摘や、権力が一社に集中することへの警戒も目立ちます。実務の面では、1件12万ドルでは消耗品や質量分析の費用にとても足りないという声、データセンターの外の実験が律速段階になるという意見がありました。生物学関連の質問がClaudeの安全制限で拒否されることへの不満も多く寄せられています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">発見候補が「予想」になるまで</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"40\" y=\"170\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"235\" fill=\"#17211b\">公開ゲノムデータ</text><rect x=\"430\" y=\"170\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"235\" fill=\"#17211b\">数千のエージェント探索</text><rect x=\"820\" y=\"170\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"235\" fill=\"#17211b\">エージェント間で批評</text><rect x=\"820\" y=\"420\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"485\" fill=\"#17211b\">科学者と議論・精練</text><rect x=\"430\" y=\"420\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"485\" fill=\"#2f6b12\">予想カタログ公開</text><rect x=\"40\" y=\"420\" width=\"340\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"210\" y=\"485\" fill=\"#c4501a\">助成金で実験検証</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#ar)\"><line x1=\"382\" y1=\"225\" x2=\"426\" y2=\"225\"/><line x1=\"772\" y1=\"225\" x2=\"816\" y2=\"225\"/><line x1=\"990\" y1=\"282\" x2=\"990\" y2=\"416\"/><line x1=\"818\" y1=\"475\" x2=\"774\" y2=\"475\"/><line x1=\"428\" y1=\"475\" x2=\"384\" y2=\"475\"/></g><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">実験で確かめるまでは「予想」のまま</text></svg>",
+ "diagram_caption": "AIエージェントの探索から実験検証までの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

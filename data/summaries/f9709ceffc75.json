@@ -1,0 +1,26 @@
+{
+ "id": "f9709ceffc75",
+ "url": "https://freethefirmware.org/",
+ "title": "Free the Firmware",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50987260",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:27:29Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "FreeTheFirmware.org は、ファームウェア（機器に組み込まれた制御用ソフト）を対象にしたリバースエンジニアリング（解析して仕組みを読み解くこと）の呼びかけサイトです。対象は、GNU GPL（利用・改変・再配布の自由を保証するライセンス）などの自由ソフトウェアのライセンスで配布されているのに、ソースコードがなくバイナリ（機械が直接実行する形式）しか出回っていないものです。これをソースコードに戻すことを目指しています。\n\nサイトの主張はこうです。ライセンスがすでに研究・改変・共有の自由を認めている以上、そうしたバイナリを逆コンパイル（機械語を人が読めるコードに戻すこと）しても法的な障害はない。逆コンパイルした結果に意味のある関数名・変数名を付け、コメントで説明を加えれば、それは自由なソースコードになる、としています。対象は、著作権者が自由なライセンスでバイナリだけを公開したものに限ります。そうでないファームウェアは、使える成果を作るにはクリーンルーム方式（解析する人と実装する人を分ける手法）が必要になるため、対象外としています。\n\n参加の仕方として、次のような分担が挙げられています。候補のファームウェアと、それが自由なライセンスで公開された証拠を探す。逆アセンブラなどで処理を読み解く。チップや通信規約の知識を生かして謎の定数に名前を付ける。名前やコメントを見直し、初心者にも読めるようにする。サイトには Free Software Song の替え歌も載っています。",
+ "points": [
+  "自由なライセンスなのにバイナリしかないファームウェアのソース化を目指す",
+  "ライセンスが改変の自由を認めるので逆コンパイルに法的障害はないと主張",
+  "名前とコメントを付けた逆コンパイル結果を自由なソースコードとして公開する",
+  "自由なライセンスで公開されていないファームウェアは対象外としている",
+  "候補探し、機械語の解読、ハードの知識、説明の見直しで参加を募っている"
+ ],
+ "why_you": "機器の中で動くファームウェアを読める形にする取り組みで、ブラックボックスになりがちなネットワーク機器などのセキュリティを検証する土台につながります。",
+ "discussion": "目的には賛同する声がある一方で、批判も目立ちます。サイトの作りが AI に頼った雑なものに見えるという意見があります。また、候補として挙がったものを確かめても参照先のライセンスファイルが見当たらない、という指摘もありました。GPL はソースの配布を求めるので、バイナリだけの配布はそもそもライセンス違反であり、解析するより配布元に開示を求めたり違反として通報したりすべきだという意見もあります。さらに、署名されたコードしか動かない機器では解読しても意味が薄い、対象は古くて目立たないものばかりで優先順位付けが要る、という実用面の疑問も出ています。オープンなファームウェアを開発・支援したり、規制を求めたりするほうがよいという代案もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>バイナリを読めるソースへ</text><rect x='60' y='250' width='300' height='180' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='3'/><text x='210' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>バイナリだけ</text><text x='210' y='375' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ライセンスは自由</text><rect x='450' y='250' width='300' height='180' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>逆コンパイル</text><text x='600' y='375' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>名前と注釈を付ける</text><rect x='840' y='250' width='300' height='180' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='990' y='325' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>自由なソース</text><text x='990' y='375' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>誰でも読める</text><line x1='365' y1='340' x2='440' y2='340' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='755' y1='340' x2='830' y2='340' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='560' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>非自由ライセンスは対象外</text></svg>",
+ "diagram_caption": "自由なライセンスのバイナリを解析しソース化する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

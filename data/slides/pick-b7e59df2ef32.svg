@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">yubikey-agent、耐量子SSH鍵に対応</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="bold">機種ごとに鍵を作り、サーバーごとに最も強い鍵を選ぶ</text>
+<line x1="48" y1="198" x2="1232" y2="198" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="222" width="340" height="250" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="266" font-size="28" font-weight="bold" fill="#c4501a">以前</text>
+<text x="72" y="316" font-size="28" font-weight="bold">P-256鍵 1本</text>
+<text x="72" y="360" font-size="26">→ 全サーバー共通</text>
+<text x="72" y="408" font-size="26" fill="#c4501a">量子計算機で</text>
+<text x="72" y="444" font-size="26" fill="#c4501a">破られるおそれ</text>
+
+<line x1="396" y1="347" x2="432" y2="347" stroke="#5d6962" stroke-width="4" marker-end="url(#ag)"/>
+
+<rect x="440" y="222" width="792" height="250" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="464" y="266" font-size="28" font-weight="bold" fill="#2f6b12">v0.2.0</text>
+<rect x="464" y="290" width="180" height="120" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="554" y="342" font-size="28" font-weight="bold" text-anchor="middle">YubiKey</text>
+<text x="554" y="384" font-size="26" text-anchor="middle" fill="#5d6962">4 / 5 / 6</text>
+<line x1="650" y1="350" x2="688" y2="350" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="696" y="282" width="210" height="40" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="801" y="312" font-size="26" text-anchor="middle">鍵 A</text>
+<rect x="696" y="330" width="210" height="40" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="801" y="360" font-size="26" text-anchor="middle">鍵 B</text>
+<rect x="696" y="378" width="210" height="40" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="801" y="408" font-size="26" text-anchor="middle">鍵 C</text>
+<line x1="912" y1="302" x2="984" y2="314" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="912" y1="350" x2="984" y2="380" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="992" y="286" width="216" height="56" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="1100" y="324" font-size="26" text-anchor="middle">サーバーA</text>
+<rect x="992" y="354" width="216" height="56" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="1100" y="392" font-size="26" text-anchor="middle">サーバーB</text>
+<text x="464" y="454" font-size="26" fill="#5d6962">耐量子の鍵＝署名方式ML-DSA＋従来の楕円曲線</text>
+
+<rect x="48" y="496" width="320" height="176" rx="14" fill="#e3eeda"/>
+<text x="208" y="598" font-size="84" font-weight="bold" fill="#2f6b12" text-anchor="middle">半日</text>
+<text x="208" y="648" font-size="26" text-anchor="middle" fill="#5d6962">テストを作った時間</text>
+
+<rect x="400" y="496" width="832" height="52" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="424" y="532" font-size="28" font-weight="bold" fill="#2f6b12">1</text>
+<text x="464" y="532" font-size="28">弱い鍵で決まるので1台に鍵は1本</text>
+<rect x="400" y="558" width="832" height="52" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="424" y="594" font-size="28" font-weight="bold" fill="#2f6b12">2</text>
+<text x="464" y="594" font-size="28">鍵の片方はハード内、片方はPIN保護</text>
+<rect x="400" y="620" width="832" height="52" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="424" y="656" font-size="28" font-weight="bold" fill="#2f6b12">3</text>
+<text x="464" y="656" font-size="28">偽のYubiKeyで実機と照合テスト</text>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">小さな仕組みほど長く残る</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">依存を減らし、最後は凍結する小さな仮想マシンでソフトを残す</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="324" y="252" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">Before：既存の土台に頼る</text>
+<rect x="124" y="272" width="400" height="60" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="324" y="312" font-size="28" fill="#17211b" text-anchor="middle">ソフト</text>
+<rect x="124" y="372" width="400" height="60" fill="#ffffff" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="324" y="412" font-size="28" fill="#c4501a" text-anchor="middle">Flash・Unity・Web</text>
+<text x="324" y="474" font-size="26" fill="#c4501a" text-anchor="middle">土台が消えるとソフトも消える</text>
+
+<line x1="612" y1="352" x2="664" y2="352" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<text x="956" y="252" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">After：小さな仮想マシンに載せる</text>
+<rect x="756" y="272" width="400" height="60" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="956" y="312" font-size="28" fill="#17211b" text-anchor="middle">ソフト</text>
+<rect x="756" y="372" width="400" height="60" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="956" y="412" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">16 ビット仮想マシン</text>
+<text x="956" y="474" font-size="26" fill="#5d6962" text-anchor="middle">＝ソフトで作った架空の機械</text>
+
+<line x1="48" y1="510" x2="1232" y2="510" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="540" width="14" height="14" fill="#2f6b12"/>
+<text x="78" y="557" font-size="28" fill="#17211b">頼った土台は何度も消えた</text>
+<rect x="48" y="592" width="14" height="14" fill="#2f6b12"/>
+<text x="78" y="609" font-size="28" fill="#17211b">仕様は印刷できるほど短く</text>
+<rect x="48" y="644" width="14" height="14" fill="#2f6b12"/>
+<text x="78" y="661" font-size="28" fill="#17211b">更新ごとに冷やし最後は凍結</text>
+
+<rect x="860" y="530" width="372" height="142" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1046" y="614" font-size="76" font-weight="bold" fill="#2f6b12" text-anchor="middle">200W</text>
+<text x="1046" y="654" font-size="26" fill="#5d6962" text-anchor="middle">帆船の太陽光発電</text>
+</g>
+</svg>

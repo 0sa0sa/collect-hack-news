@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Opus 5.5 が生物系コードを一律拒否</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12">健常者の血液データ解析でも安全機構に止められた</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="228" width="320" height="196" rx="14" fill="#e3eeda"/>
+<text x="224" y="282" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">研究者の依頼</text>
+<text x="224" y="340" font-size="26" fill="#17211b" text-anchor="middle">血液細胞データの</text>
+<text x="224" y="380" font-size="26" fill="#17211b" text-anchor="middle">解析コード</text>
+<line x1="396" y1="326" x2="468" y2="326" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="480" y="228" width="320" height="196" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="640" y="282" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">セーフガード</text>
+<text x="640" y="340" font-size="26" fill="#5d6962" text-anchor="middle">危険な用途を防ぐ</text>
+<text x="640" y="380" font-size="26" fill="#5d6962" text-anchor="middle">安全機構</text>
+<line x1="812" y1="326" x2="884" y2="326" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="896" y="228" width="320" height="196" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1056" y="282" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">「[bio]」で拒否</text>
+<text x="1056" y="340" font-size="26" fill="#17211b" text-anchor="middle">コードに</text>
+<text x="1056" y="380" font-size="26" fill="#17211b" text-anchor="middle">手を付けない</text>
+<circle cx="84" cy="510" r="8" fill="#2f6b12"/>
+<text x="108" y="520" font-size="28" fill="#17211b">健常者の定常データだけを扱っていた</text>
+<circle cx="84" cy="572" r="8" fill="#2f6b12"/>
+<text x="108" y="582" font-size="28" fill="#17211b">研究費申請の下調べでも拒否された</text>
+<circle cx="84" cy="634" r="8" fill="#2f6b12"/>
+<text x="108" y="644" font-size="28" fill="#17211b">別モデル Fable 5.2 は今のところ使える</text>
+<rect x="824" y="468" width="392" height="204" rx="14" fill="#e3eeda"/>
+<text x="1020" y="548" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">約2か月</text>
+<text x="1020" y="600" font-size="26" fill="#17211b" text-anchor="middle">問題なく使えた後に</text>
+<text x="1020" y="642" font-size="26" fill="#c4501a" text-anchor="middle">数日前から拒否</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "bddc48a2f186",
+ "url": "https://verne.sh/goodbye-anthropic/",
+ "title": "Goodbye, Anthropic",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50983207",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:15:46Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "筆者は2024年3月からAnthropicのAIサービスを使い続け、合計5,945.90ドルと数百時間を費やしてきた利用者です。この記事で筆者は、Claudeの最上位プランをすべて解約し、データを書き出してアプリを削除したと書いています。筆者はふだん、最先端の知能を使えることはお金に代えがたいとして、あらゆるAIサービスで最も高いプランを契約してきました。過去にも腹を立てたことはありましたが、得られる利益が大きすぎるので離れずにいた、と振り返っています。\n\nきっかけはAnthropicの「最新の発表」だといいます。本文では、今回の対象がLLMの事前学習（大量の文章でモデルを最初に訓練する工程）に関する話題だと示されていますが、発表の具体的な中身は書かれていません。筆者は、一企業が自分の話してよいこと、考えてよいことをその都度決めるのは受け入れられないと主張します。今日は事前学習でも、明日は別の話題になるかもしれないという懸念です。\n\n筆者は、自分の選択でAnthropicの方針が変わるとは思っていないと認めています。そのうえで、同社が自分たちの正しさを確信して犠牲もいとわない姿勢こそが危険だと結んでいます。フロントエンドのデザインでは代わりになるものがないのは惜しいとしつつ、利便性よりも離れることを選んだと書いています。",
+ "points": [
+  "筆者は2024年3月から約5,946ドルを払ってきたClaudeの全プランを解約した",
+  "きっかけはLLMの事前学習に関わるAnthropicの最新発表だが、本文に詳細はない",
+  "一企業に話題や思考の範囲を決められることへの拒否感が理由だとしている",
+  "自分たちの正しさを確信して犠牲もいとわない企業の姿勢こそ危険だと批判した",
+  "フロントエンドのデザイン性能では代わりがないことも認めている"
+ ],
+ "why_you": "AIエージェントやLLMを使った開発では、提供元の利用方針しだいでできる作業が変わります。この記事は、特定の企業のモデルに頼るリスクを利用者の立場から考える材料になります。",
+ "discussion": "コメント欄では、筆者に共感して解約や格下げをしたという声が目立ちました。オープンなモデルや他社のサービスに移ったという報告や、オープンソースのCLIで置き換えられないかという提案もありました。一方で、他人のサービスを好きな目的に使えるのが当然だと考えるのはおかしいという意見や、最先端のモデルを無制限に広めるのは安全保障の面で危険なので判断としては理解できる、という擁護も出ています。ほかにも、競合企業による宣伝ではないかという疑い、次に良いモデルが出れば戻るだろうという冷めた見方、似た投稿が多すぎるという不満が見られました。肝心の発表が何なのか分からないと尋ねるコメントも複数ありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">筆者が天秤にかけたもの</text><line x1=\"200\" y1=\"300\" x2=\"1000\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"6\"/><polygon points=\"600,330 560,420 640,420\" fill=\"#5d6962\"/><rect x=\"90\" y=\"170\" width=\"380\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"280\" y=\"222\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">最先端モデルの利便性</text><text x=\"280\" y=\"264\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">約5,946ドル・数百時間</text><rect x=\"730\" y=\"370\" width=\"380\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"920\" y=\"422\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">企業による話題の制限</text><text x=\"920\" y=\"464\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">事前学習の話題から</text><rect x=\"360\" y=\"540\" width=\"480\" height=\"80\" rx=\"16\" fill=\"#17211b\"/><text x=\"600\" y=\"592\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\">結論: 全プランを解約</text></svg>",
+ "diagram_caption": "利便性よりも、企業に制限されたくないことを選んだ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "d508df498860",
+ "url": "https://news.ycombinator.com/item?id=50927980",
+ "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50927980",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:59:09Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Hacker News の「Tell HN」（利用者が情報を共有する形式の投稿）で、カナダで法案C-22が成立したと伝えている。投稿は、カナダ市民自由協会（CCLA、市民の権利を守る活動をする団体）の説明を引用している。それによると、政府はメッセージアプリ、スマートホーム機器、ノートPC、スマートフォンなど、あらゆるデジタルサービスに監視の仕組みを組み込むよう命じられるようになる。命令に裁判所の許可は要らず、秘密のまま出せる。企業は利用者全員の位置、やり取りした相手、使ったアプリを記録し、最大6か月保存するよう求められる可能性があるという。\n\n投稿によると、政府は同じ日に、AIを使ったサイバー攻撃で重要な企業やインフラが止まる場合に備え、現金や物資を手元に置くよう市民に呼びかけていた。こうした中、カナダのVPN（通信を暗号化して利用者の経路を隠すサービス）事業者 Windscribe は、法律に従わずカナダから撤退すると発表した。法案には議会の野党がすべて反対したとされる。\n\nタイトルは「企業が去りつつある」としているが、本文で撤退をはっきり示しているのは Windscribe の1社だけで、ほかの企業の動きは本文からは分からない。法案の条文は渡されておらず、内容はCCLAの説明に頼っている点にも注意が必要だ。",
+ "points": [
+  "カナダで法案C-22が成立したとHNの投稿が伝えている",
+  "政府が裁判所の許可なしに、秘密のまま監視機能の組み込みを命じられるとCCLAは説明している",
+  "位置・やり取りの相手・アプリの利用を最大6か月保存させられる可能性がある",
+  "VPN事業者のWindscribeは従わずにカナダから撤退すると発表した",
+  "本文で撤退を明言したのは1社だけで、「企業が去る」は投稿側の表現である"
+ ],
+ "why_you": "今回の記事は、読者の興味トピックのどれにも一致していない。ただ、使っているアプリやVPNが特定の国の法律でどう変わるかを知る例として、プライバシーに関心のある人には参考になる。",
+ "discussion": "怒りや失望を表すコメントが多い。Tailscale、1Password、Signal などカナダに関係するサービスへの影響を心配する声が目立つ。政府のために作らせた傍受の入り口が攻撃者に悪用されうる、という指摘も多い。米国で盗聴用に義務づけられた設備から侵入された例を挙げる人もいる。権利章典8条（不当な捜索の禁止）に反するとして、最高裁で争われるとの見方もある。一方で冷静な意見もある。英国・豪州・米国・EUにはすでに似た法律があり、豪州では撤退をほのめかした企業も結局残ったという。撤退を表明したのは実際には1社だけだという指摘や、企業はもともと追跡しているので政府が見られても危険は大きく変わらない、という反論も出ている。Windscribe側を名乗るコメントは、法案は3月に提出され、ほとんど報道されないまま通過したと述べている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker><marker id='w' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#c4501a'/></marker></defs><text x='600' y='95' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>法案C-22で求められること</text><rect x='40' y='180' width='260' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='170' y='262' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>カナダ政府</text><rect x='420' y='180' width='340' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='590' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>デジタルサービス</text><text x='590' y='285' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>監視機能を組み込む</text><rect x='880' y='180' width='280' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1020' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>位置・交流相手</text><text x='1020' y='285' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>アプリ利用を記録</text><line x1='300' y1='250' x2='415' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='760' y1='250' x2='875' y2='250' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='590' y='385' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>司法の許可なし・秘密裏に</text><text x='1020' y='385' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>最大6か月保存</text><line x1='590' y1='405' x2='590' y2='505' stroke='#c4501a' stroke-width='4' stroke-dasharray='10 8' marker-end='url(#w)'/><rect x='340' y='510' width='500' height='90' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='590' y='566' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Windscribeは撤退を表明</text></svg>",
+ "diagram_caption": "政府の命令から記録・保存まで、法案C-22の仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

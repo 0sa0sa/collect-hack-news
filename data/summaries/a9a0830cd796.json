@@ -1,0 +1,33 @@
+{
+ "id": "a9a0830cd796",
+ "url": "https://openai.com/index/gpt-ada-physics/",
+ "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50990663",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:26:14Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "OpenAI社は、新しい限定提供プログラム「Voyager」で最初に使えるモデル GPT‑Ada を物理学者が使い、2本のプレプリント（査読前の論文）で長年の課題を前進させたとしている。1本目はM理論（重力と量子力学をまとめる有力候補の理論）の中に、加速膨張する宇宙（ド・ジッター時空）のモデルを作ったもの。2本目は標準模型（素粒子と力の理論）を、空間だけを格子に区切り時間は連続のまま扱う方法である。左右の「手」の性質をもつ粒子を格子に置くと不要な相棒が出てしまうが、低エネルギーではそれが現れないことを原理的に示したという。2本目については記事の説明しか根拠がない。\n\n1本目の論文によると、モデルはねじれた7次元の空間に、負の張力をもつ面（OM5面）、フラックス（余剰次元を貫く場）、カシミールエネルギー（有限の空間で量子的な真空のエネルギーがずれる効果）などを組み合わせている。二段構えの釣り合いで余剰次元を安定させ、エネルギーが正の極小を見つけた。ただしこれは有効場理論（EFT、低エネルギーで近似的に扱う枠組み）の標準的な仮定の下での結論で、著者は精度の保証を「数値的」なものとしている。記事は「最も単純なモデル」と強調するが、論文の言い方は精密に解析しやすいという程度にとどまる。\n\nAIの役割について、論文はモデル名を挙げずに「最先端のOpenAIモデル」と書き、Astra など複数のモデルも使ったとしている。記事の書き方とは少し食い違う。研究者は解析の戦略を助言し、計算を Mathematica などで検算した。一部は Lean（証明を機械で確かめる言語）でも検証している。著者自身は、既存の要素を新しく組み合わせた成果だと位置づけている。なお著者の一人は OpenAI に所属している。",
+ "points": [
+  "OpenAI社は、GPT‑Adaの助けで物理学の長年の課題2つが前進したと発表した",
+  "1本目はM理論で、加速膨張する宇宙のモデルを二段構えの釣り合いで安定させた",
+  "その安定性は有効場理論の標準的な仮定の下での結論で、無条件の証明ではない",
+  "論文はモデル名を挙げず、研究者の助言と検算を重ねて得た成果だと説明している",
+  "2本目は標準模型を空間格子と連続時間で扱い、不要な粒子を除く方法を示した"
+ ],
+ "why_you": "研究者がLLMに方針や解析の戦略を与えて結果を引き出し、別の手段で検算するという、人とAIが協働する具体例です。最新モデルを一部の相手にだけ提供する動きも分かります。",
+ "discussion": "多くのコメントは、成果そのものよりアクセスの限られ方に反発している。最先端のモデルを選ばれた企業や研究者にだけ提供するのは技術の囲い込みだ、という批判や皮肉が目立つ。Voyager のようにモデルごとに新しいプログラム名を付けることや、GPT‑3 時代の名前を使い回す命名を茶化す声もある。中身については、これは物理ではなく数学ではないか、弦理論は物理と言えるのか、という懐疑がある。専門家に意義を説明してほしいという声とともに、批判的なブログ記事へのリンクも貼られた。ほかに、ゲーム開発で他社モデルと比べた使用感や、IPO向けの宣伝だという冷めた見方も出ている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='62' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>ド・ジッター模型ができるまで</text><text x='300' y='118' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>研究者</text><text x='900' y='118' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>AIモデル</text><rect x='80' y='140' width='440' height='70' rx='10' fill='#e3eeda'/><text x='300' y='187' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>狙いと出発点を指示</text><rect x='680' y='240' width='440' height='70' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='900' y='287' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>新しいモデル案を生成</text><rect x='80' y='340' width='440' height='70' rx='10' fill='#e3eeda'/><text x='300' y='387' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>解析の戦略を助言</text><rect x='680' y='440' width='440' height='70' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='900' y='487' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>安定性の議論と数値計算</text><rect x='80' y='540' width='440' height='70' rx='10' fill='#e3eeda'/><text x='300' y='587' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>別の手段で検算</text><line x1='520' y1='180' x2='674' y2='268' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/><line x1='680' y1='282' x2='526' y2='370' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/><line x1='520' y1='380' x2='674' y2='468' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/><line x1='680' y1='482' x2='526' y2='570' stroke='#5d6962' stroke-width='3' marker-end='url(#ah)'/></svg>",
+ "diagram_caption": "論文が述べる研究者とAIの分担の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/2612.30255",
+  "title": "A Frontier de Sitter model in M theory",
+  "publisher": "arXiv",
+  "minutes": 33,
+  "captions": null
+ }
+}

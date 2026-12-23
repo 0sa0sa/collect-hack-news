@@ -1,0 +1,26 @@
+{
+ "id": "c5e295ce66ae",
+ "url": "https://whiteboard.build/",
+ "title": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50941287",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:57:41Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Whiteboard は、YC W26（スタートアップ支援の Y Combinator の 2026 年冬期採択）の企業がベータ版として出したコードレビューツールです。プルリクエスト（コード変更をレビューしてもらうための提案）を、図や動画が入った、操作できる RFC（設計提案書）のようなページに変えます。最初に動画やアーキテクチャ図を見て、図をクリックすると地図を拡大するように下のコード差分へ降りていけます。AI エージェントの作業記録（トレース）も読め、要件や設計判断が、もとになったプロンプトなどの根拠にリンクされます。\n\n使い方は二通りあります。エージェントが wb CLI や MCP（AI エージェントと外部ツールをつなぐ仕組み）を使ってコードと一緒に作業記録や根拠を送り、説明ページを組み立てる方法と、Whiteboard がホストするエージェントに作らせる方法です。決まりとして、どの図も下のコードにリンクし、要件や判断についての記述はすべて出典にリンクさせます。差分表示には Rust で書いた AST（コードの構造を木で表したもの）ベースの独自ライブラリを使い、変更のない部分は折りたたまれます。図・ページ・コードの行にコメントでき、GitHub App を入れるとプルリクエストのスレッドと同期します。\n\n料金は、オープンソースと 5 人未満の組織なら無料です。チーム向けは 1 月 31 日まで無料で、その後は 1 人月 20 ドルとしています。サインインには GitHub が必要です。デスクトップ版はすでにオープンソースで、本体のソースはセキュリティ強化のあとで公開する予定、セルフホスト版はアルファ段階だそうです。",
+ "points": [
+  "プルリクエストを図や動画付きの、操作できる設計説明ページに変える",
+  "図をクリックすると、地図を拡大するようにコード差分まで降りていける",
+  "要件や設計判断は、プロンプトなどの根拠へのリンクが必須になっている",
+  "エージェントが wb CLI や MCP で作業記録を送り、説明ページを作る",
+  "OSS と 5 人未満は無料。チーム版は 2 月から 1 人月 20 ドル"
+ ],
+ "why_you": "AI エージェントに書かせた大きな変更を人がどう読むかという、開発者ツールの新しい課題に向けた製品です。CLI や MCP で手元のエージェントとつなぐ点や、セルフホストとソース公開の予定も、ローカル実行に関心のある人には気になるところです。",
+ "discussion": "UI の出来を褒める声と、自分の AI 生成 PR を理解するのに役立つという声がありました。一方で疑問も多く出ています。AI が設計をでっち上げていないことをどう確かめるのか、エージェントが細部を詰め込みすぎて全体像が見えにくくならないか、といった点です。そもそも 1 万行の PR を受け入れること自体がおかしいという原則論や、レビューもエージェントがするようになれば市場は縮むという見方もあります。ほかに、GitHub 以外で使えない点、有料顧客がいるのか、スキルやプラグインで代わりが作れるのではないか、という指摘もありました。先に説明資料を作ってからエージェントに実装させる、逆向きの使い方を紹介する人もいます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>PR を地図のように拡大して読む</text><rect x='120' y='120' width='560' height='110' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='400' y='188' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>動画・アーキテクチャ図</text><rect x='120' y='300' width='560' height='110' rx='14' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='400' y='368' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>要件・設計判断の説明</text><rect x='120' y='480' width='560' height='110' rx='14' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='400' y='548' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>コードの差分（AST）</text><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker><marker id='b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><line x1='400' y1='232' x2='400' y2='294' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><line x1='400' y1='412' x2='400' y2='474' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><text x='420' y='272' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>クリックで拡大</text><text x='420' y='452' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>クリックで拡大</text><rect x='800' y='300' width='300' height='110' rx='14' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='950' y='348' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>根拠</text><text x='950' y='390' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>プロンプト・作業記録</text><line x1='794' y1='355' x2='688' y2='355' stroke='#5d6962' stroke-width='4' stroke-dasharray='10 8' marker-end='url(#b)'/><text x='950' y='460' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>記述は必ずリンク</text></svg>",
+ "diagram_caption": "図から差分へ降りていき、記述は根拠にリンクする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

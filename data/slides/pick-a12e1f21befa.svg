@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">HTC：読める Haskell 型検査器</text>
+<text x="48" y="164" font-size="30" font-weight="700" fill="#2f6b12">論文の規則とコードを1対1で対応させ、導出木まで見せる</text>
+<text x="48" y="243" font-size="26" font-weight="700" fill="#c4501a">Before: GHC</text>
+<text x="440" y="243" font-size="26" font-weight="700" fill="#2f6b12">After: HTC</text>
+<rect x="48" y="262" width="320" height="214" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="208" y="330" font-size="28" text-anchor="middle" fill="#17211b">論文を積み重ね</text>
+<text x="208" y="395" font-size="28" text-anchor="middle" fill="#c4501a">機能の関係が</text>
+<text x="208" y="437" font-size="28" text-anchor="middle" fill="#c4501a">見えにくい</text>
+<line x1="376" y1="369" x2="428" y2="369" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="440" y="262" width="230" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="555" y="318" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">論文の規則</text>
+<text x="555" y="360" font-size="26" text-anchor="middle" fill="#5d6962">型付けの判断</text>
+<line x1="674" y1="327" x2="714" y2="327" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="720" y="262" width="230" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="835" y="318" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">関数 1つ</text>
+<text x="835" y="360" font-size="26" text-anchor="middle" fill="#5d6962">規則ごと</text>
+<line x1="954" y1="327" x2="994" y2="327" stroke="#5d6962" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="1000" y="262" width="230" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1115" y="318" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">コード 1行</text>
+<text x="1115" y="360" font-size="26" text-anchor="middle" fill="#5d6962">前提1つごと</text>
+<rect x="440" y="410" width="790" height="66" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="835" y="453" font-size="26" text-anchor="middle" fill="#17211b">導出木＝規則の適用記録 → Web アプリで閲覧</text>
+<line x1="48" y1="500" x2="1232" y2="500" stroke="#d8ded9" stroke-width="2"/>
+<text x="180" y="612" font-size="110" font-weight="700" text-anchor="middle" fill="#2f6b12">1:1</text>
+<text x="180" y="660" font-size="26" text-anchor="middle" fill="#5d6962">規則とコード</text>
+<text x="390" y="555" font-size="28" fill="#17211b">・型検査＝型の整合性を確かめる処理</text>
+<text x="390" y="608" font-size="28" fill="#17211b">・GADTs など多数の拡張に対応</text>
+<text x="390" y="661" font-size="28" fill="#17211b">・型エラー時も導出木を Web で確認</text>
+</g>
+</svg>

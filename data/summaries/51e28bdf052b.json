@@ -1,0 +1,33 @@
+{
+ "id": "51e28bdf052b",
+ "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+ "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50972208",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:11:00Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "OpenAIがGitHubで公開した原稿のひとつを紹介する記事です。原稿は、Q上（有理数の範囲）のすべての楕円曲線について次のことを証明したと主張しています。楕円曲線とは y²=x³+ax+b の形の方程式で表される曲線です。その有理数解の「階数」（解を無限に生み出す、独立な点の個数）は、L関数（素数ごとに解の数を数えて作る関数）が s=1 で何重の零になるかという次数に等しい、というものです。これはクレイ数学研究所のミレニアム懸賞問題のひとつ、バーチ・スウィナートン＝ダイアー予想（BSD予想）の中心部分にあたります。1980年代に階数0と1の場合は示されていましたが、一般の場合は約40年間未解決でした。\n\n大元のリポジトリの説明によると、原稿は名前を伏せたOpenAIの社内モデルが作ったものです。同社はこれを完成した論文ではなく「生の研究データ」と位置づけ、功績や先行研究の判断は数学界に全面的に委ねるとしています。収録された756本のうち、Lean（証明をコンピュータで検証できる言語）で形式化されたのは主要結果の約4割です。形式化されていない結果には誤りがありうる、とも明記しています。紹介ページには「Formalized in Lean」とある一方、コメントには証明本体の形式化が見当たらないという指摘があり、この結果がどこまで検証済みかは渡された資料からは分かりません。\n\nなお、示したと主張しているのは階数の等式だけです。L関数の先頭の係数まで予言する、より強い形のBSD予想は含まれていません。原稿は800ページを超えるというコメントもあります。",
+ "points": [
+  "すべての楕円曲線で、有理点の階数とL関数のs=1での零の位数が等しいと主張している",
+  "ミレニアム懸賞問題として出題されたBSD予想の、階数の等式の部分にあたる",
+  "原稿はOpenAIの非公開社内モデルが作り、同社は「生の研究データ」としている",
+  "Leanによる形式化は主要結果の約4割にとどまり、この証明の検証状況ははっきりしない",
+  "L関数の先頭係数を予言する、より強い形の予想は対象外である"
+ ],
+ "why_you": "本文はセキュリティやネットワークには触れておらず、興味トピックとのつながりは薄い記事です。AIが高度な証明を出せるようになったという流れを知る材料として読むのがよいと思われます。",
+ "discussion": "コメントの多くは、AIによる数学の進み方の速さへの驚きや祝福です。「残りのミレニアム問題もすぐ解ける」と予想する声もあります。一方で慎重な指摘も目立ちます。Leanでの形式化が本当にあるのか、公式発表はあるのかを問うコメントや、これは完全なBSD予想ではなく階数の部分だけだと補足するコメントです。人間の数学者の役割が失われることを嘆く声や、AIの開発を止めるべきだという声もあります。逆に、AIの話ばかりで数学そのものの議論がないと不満を述べる人もいて、そもそも中身を論じられる人間はまだいないという見方も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#17211b\">BSD予想：階数の等式</text><rect x=\"80\" y=\"150\" width=\"440\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"300\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">楕円曲線の有理点</text><text x=\"300\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" font-weight=\"bold\" fill=\"#2f6b12\">階数 r</text><text x=\"300\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">独立な有理点の個数</text><text x=\"600\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"72\" font-weight=\"bold\" fill=\"#2f6b12\">＝</text><rect x=\"680\" y=\"150\" width=\"440\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"900\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">L関数 L(E,s)</text><text x=\"900\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" font-weight=\"bold\" fill=\"#2f6b12\">零の位数</text><text x=\"900\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">s=1 で何重の零か</text><rect x=\"80\" y=\"430\" width=\"500\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"478\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">今回の主張</text><text x=\"330\" y=\"524\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">すべての楕円曲線で成立</text><rect x=\"620\" y=\"430\" width=\"500\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"870\" y=\"478\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">対象外</text><text x=\"870\" y=\"524\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">先頭係数の公式（強い形）</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">AIが生成した原稿・検証は途上</text></svg>",
+ "diagram_caption": "楕円曲線の階数とL関数の零の位数が一致するという主張とその範囲",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://github.com/openai/math",
+  "title": "GitHub - openai/math",
+  "publisher": "GitHub",
+  "minutes": 2,
+  "captions": null
+ }
+}

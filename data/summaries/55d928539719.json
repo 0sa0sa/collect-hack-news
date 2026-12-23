@@ -1,0 +1,26 @@
+{
+ "id": "55d928539719",
+ "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+ "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50999634",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:25:20Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Anthropic が Claude Sonnet 5.6 と Opus 5.6 を公開した。著者によると、価格は前のモデルと同じで、能力は大きく上がったように見える。年末年始は有料利用者の利用上限が 2 倍になり、上限の無料リセットも 1 回ある。Sonnet 5.6 は一般向けアプリの無料プランの標準モデルになった。著者はこれで、無料で使えるモデルの最前線になったと見ている。\n\nただし話題の中心は、直前に発表された利用制限のほうだ。次の Opus から、LLM の事前学習（大量のテキストで土台となるモデルを作る段階）の研究には協力しなくなる。同社の共同創業者の一人は理由をこう説明する。同じ計算量でより強いモデルを作る工夫（compute multiplier）をモデルが簡単に見つけられるようになると、危険が一気に広がるからだという。著者はこの方針を、AI が AI 研究を加速させる再帰的自己改善への警戒だと読む。そのうえで、外の研究者に追いつかせないための「はしごの引き上げ」にも見えると書いている。反発は大きく、Anthropic だけを利用対象から外すライセンス MITNC-1.0 がすでに約 11,000 のリポジトリで使われているという。\n\n著者は実際にも試している。Opus 5.6 には、サンフランシスコ空港の建物が立ち上がって巨大ロボットになり歩き回るアニメーションを作らせた。モデルは物理のもっともらしさを重く見て、重心を表示するモードまで加えた。「最大限 AI っぽい動画」を作らせた課題では、画像生成も音声入力も使える GPT-6.3 Astra に比べて不利だった。それでも、作った音を画像に描き出し、視覚で音量を確かめるという工夫を見せた。",
+ "points": [
+  "Sonnet 5.6 と Opus 5.6 は価格据え置きのまま、能力が大きく上がったと著者は見ている",
+  "次の Opus から LLM の事前学習研究への協力をやめる方針が、強い反発を招いた",
+  "著者は安全上の理由を紹介しつつ、他社に追いつかせないための制限にも見えると指摘する",
+  "Anthropic を除外する MITNC-1.0 ライセンスが約 11,000 リポジトリに広がったという",
+  "Opus 5.6 は音を画像化して視覚で確認するなど、制約の中で工夫する様子を見せた"
+ ],
+ "why_you": "AI エージェントや LLM を使って開発する人には、最新モデルの実力に加えて、提供元が用途を制限しうるという事実が、どのモデルに頼るかを考える材料になる。",
+ "discussion": "作品の出来には評価が分かれる。ペリカンの動画や空港ロボットは笑えるほど見事だと好評な一方で、「AI っぽい動画」は Astra に劣るという声がある。いちばん多いのは利用制限への批判だ。数学の研究がほぼできなくなった、自社のモデルだけ制限なしで使うのは身勝手だ、解約が増えるだろう、料金を払っても使える用途を提供元に決められるのは危うい、といった意見が並ぶ。規制で競合を締め出したいのではという見方や、Anthropic のクローラー（Web を巡回してデータを集めるプログラム）を空回りさせる仕組みの紹介もあった。ほかにも、ペリカンは定番の題材なので対策済みで評価の意味が薄いという指摘や、DeepSeek の新モデルで同じ空港動画を安く再現したという報告が出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Claude 5.6 の二つの顔</text><rect x=\"80\" y=\"140\" width=\"480\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"207\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">性能の向上</text><rect x=\"640\" y=\"140\" width=\"480\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"207\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">利用の制限</text><line x1=\"320\" y1=\"255\" x2=\"320\" y2=\"305\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"880\" y1=\"255\" x2=\"880\" y2=\"305\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"80\" y=\"315\" width=\"480\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"372\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">価格据え置きで大幅強化</text><rect x=\"80\" y=\"425\" width=\"480\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"482\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Sonnet 5.6 が無料枠に</text><rect x=\"640\" y=\"315\" width=\"480\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"880\" y=\"372\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">事前学習の研究を遮断</text><rect x=\"640\" y=\"425\" width=\"480\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"880\" y=\"482\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">理由: AI研究の加速を警戒</text><line x1=\"880\" y1=\"520\" x2=\"880\" y2=\"560\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"640\" y=\"570\" width=\"480\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"622\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">反発: MITNC-1.0</text></svg>",
+ "diagram_caption": "性能は大きく上がったが、研究用途の制限が反発を招いた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

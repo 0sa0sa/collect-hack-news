@@ -1,0 +1,26 @@
+{
+ "id": "4e846de3aa9e",
+ "url": "https://github.com/jonathanmuller/NoModem",
+ "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50947421",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:04:44Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "NoModem は、Wi-Fi と Bluetooth 用のマイコン ESP32-S3（約5ドル）だけで LTE（4G の携帯通信）につなぐオープンソースのプロジェクトです。専用のモデムチップも SIM カードも使いません。S3 の Wi-Fi 無線を SDR（ソフトウェア無線。電波を I/Q 信号という数値の列として直接扱う仕組み）として使います。土台にした esp-sdr に送信機能を足し、オープンソースの LTE ソフト srsRAN の一部を使って信号処理と通信手順を実装しました。SIM の代わりには SoftSIM（SIM の中身をファイルにしたもの）を使います。アプリからは普通の ESP-IDF のネットワークインターフェースに見えるので、Wi-Fi のときと同じように UDP や TCP のソケットで通信できます。\n\n240MHz のコア 2 つと 512KB の RAM で、1ms 単位の厳しいリアルタイム処理、FFT、復号、上り信号の生成をこなします。ボードの水晶の周波数のずれも、基地局の電波を基準に補正します。作者によると、最新のテストでは 24 回すべてで接続し、IP アドレスを受け取り、DNS・UDP・TCP の通信ができました。ただし相手は研究室の試験用セルで、公衆の基地局ではありません。制約もあります。リンクは約 1 分で切れて自動で再接続し、小さなパケット 1 つの送信に 0.4〜2 秒かかり、MTU（1 回に送れる最大の大きさ）は 80 バイトです。接続先のセルはビルド時に設定する必要があり、20MHz 幅のセルへの対応はまだ実験段階です。\n\n受信だけのセルスキャナはボード単体で動き、周囲のセルのバンド、ID、事業者などを表示します。一方、送信には免許が必要な周波数を使うため、作者は「シールドした研究室で、許可を得た試験用セルに対してのみ」と強調しています。送信はどのビルドでも初期状態でオフです。ライセンスは AGPL-3.0 です。",
+ "points": [
+  "ESP32-S3 の Wi-Fi 無線をソフトウェア無線として使い、LTE をすべてソフトで処理する",
+  "SIM カードの代わりに SoftSIM（SIM の中身をファイルにしたもの）で認証する",
+  "作者のテストでは研究室の試験用セルに 24 回中 24 回接続し、DNS・UDP・TCP 通信に成功",
+  "リンクは約1分で切れる、1パケットの送信に最大2秒、MTU は 80 バイトと制約が大きい",
+  "送信は免許周波数を使うため研究室のみ。受信だけのセルスキャナは単体で動く"
+ ],
+ "why_you": "一致したトピックはありませんが、安価なマイコンで本来は専用チップが担う処理をソフトで置き換えた例として、組み込みや無線に興味のある人の参考になります。",
+ "discussion": "多くのコメントは、TV チューナーを SDR に転用した RTL-SDR を引き合いに出して、手元のハードを活かした巧妙なハックだと称賛しています。240MHz の CPU で LTE を処理できることに驚く声がある一方、昔の低価格携帯電話も信号処理の多くをソフトで行っていたので理論上は不思議ではない、という指摘もあります。懐疑的な意見としては、「モデムなし」の表現は不正確（モデムがソフトで実装されているだけ）、送信は研究室外では違法で実用的でない、試験環境が高価、ドキュメントが AI で書かれている、AGPL に注意、などが挙がりました。さらに、受信だけでも位置を推定できること、IMEI や eSIM のなりすまし、エアギャップ（ネットワークから物理的に切り離した環境）を破られる危険性といったセキュリティの懸念も議論されています。Espressif が正式に認証を取れば、安価な IoT 用の通信手段になるという期待もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">モデムもSIMもなしでLTE接続</text><rect x=\"60\" y=\"110\" width=\"560\" height=\"490\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"340\" y=\"160\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">ESP32-S3（約5ドル）</text><rect x=\"100\" y=\"195\" width=\"480\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"340\" y=\"256\" font-size=\"30\" text-anchor=\"middle\">SoftSIM（ファイル）</text><rect x=\"100\" y=\"320\" width=\"480\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"340\" y=\"381\" font-size=\"30\" text-anchor=\"middle\">LTEスタック（ソフト）</text><rect x=\"100\" y=\"445\" width=\"480\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"340\" y=\"506\" font-size=\"30\" text-anchor=\"middle\">Wi-Fi無線をSDRに</text><rect x=\"760\" y=\"200\" width=\"380\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"261\" font-size=\"30\" text-anchor=\"middle\">試験用LTEセル</text><rect x=\"760\" y=\"400\" width=\"380\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"461\" font-size=\"30\" text-anchor=\"middle\">事業者の網・IP通信</text><path d=\"M585,495 L670,495 L670,250 L752,250\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/><line x1=\"950\" y1=\"308\" x2=\"950\" y2=\"392\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"648\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">不要：モデムチップ・SIMカード</text></g></svg>",
+ "diagram_caption": "ESP32-S3 単体でソフト処理し LTE 網につなぐ構成",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

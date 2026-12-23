@@ -1,0 +1,26 @@
+{
+ "id": "df12dd8c98cf",
+ "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+ "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50984235",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:17:08Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルによると、コンサルティング会社 EY の調査で、従業員の 58% が AI エージェント（指示を受けて自律的に作業を進める AI）の出力を確認する手間の方が大きいと答えたとされています。あるコメントが引用した記事の一節によれば、58% という数字は「AI の仕事を確認するほうが自分でやるより手間がかかると思う」と答えた人の割合です。この結果は、AI を多く使えばそのまま生産性が上がるという前提を問い直すものとして紹介されていたようです。\n\n同じコメントによると、調査は 2026 年 8〜9 月に 70 か国以上、19 業種の従業員 2 万 1500 人を対象に行われ、回答者の半数は現場の担当者、3 割は中間管理職、2 割は経営層でした。一方で、EY 社内の従業員だけを対象にした調査だと指摘するコメントもあり、対象の範囲はコメントの間でも食い違っています。本文がないため、どちらが正しいかは分かりません。\n\nタイトルの元になった EY の発表は、AI はどこでも使われているのに、仕事のやり方そのものを作り直していない職場では価値が失われている、という趣旨だと URL からは推測されます。ただし、具体的な提言の中身は本文からは確認できません。",
+ "points": [
+  "本文は取得できず、内容はタイトルとコメントからの推測にとどまる",
+  "58%が、AIの出力確認は自分で作業するより手間がかかると回答したとされる",
+  "コメントによれば、70か国以上の2万1500人を対象にした調査",
+  "EY社内の調査にすぎないと指摘するコメントもあり、対象範囲は不明確",
+  "AIを使えばそのまま生産性が上がるという前提を問い直す内容とみられる"
+ ],
+ "why_you": "AIエージェントを開発・活用する立場では、出力の検証コストが生産性向上を打ち消しうるという問題は、設計段階から考えるべき論点です。",
+ "discussion": "多くのコメントは、確認の負担が大きいことに実感をもって同意しています。レビューは自分で書くより難しい、確認し続けると疲れる、P≠NP 問題（答えの検証が作るより易しいとは限らない）になぞらえられる、といった意見が出ました。実際には確認を省いている人が多く、小規模サービスの品質が落ちていると嘆く声もあります。一方で、事前に設計を詰めておく、まず方針を要約させてから読む、テストやリンター（コードの機械的な検査）で検証を自動化する、といった工夫で負担は減らせるという反論もありました。調査自体については、感覚を集めただけで厳密さに欠けるという批判や、対象が偏っているという指摘が出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">どちらが手間か</text><rect x=\"90\" y=\"160\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">自分で作業する</text><rect x=\"670\" y=\"160\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">AIに任せる</text><line x1=\"890\" y1=\"270\" x2=\"890\" y2=\"355\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"876,350 904,350 890,372\" fill=\"#5d6962\"/><rect x=\"670\" y=\"380\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">出力を理解し確認</text><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">確認の方が重いと感じる人が多い</text></svg>",
+ "diagram_caption": "AIに任せても、出力を確認する負担が残る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

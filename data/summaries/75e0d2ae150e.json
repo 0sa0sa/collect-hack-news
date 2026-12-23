@@ -1,0 +1,26 @@
+{
+ "id": "75e0d2ae150e",
+ "url": "https://daniel.haxx.se/blog/2026/12/21/curl-2026-unwrapped-with-graphs/",
+ "title": "Curl 2026 unwrapped with graphs",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/xplxoo/curl_2026_unwrapped_with_graphs",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:35:49Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "curl（URLを指定してデータを送受信するコマンドと、その機能を他のソフトに組み込むためのライブラリ libcurl）のリード開発者が、2026年をグラフで振り返った記事です。今年はプロジェクト30周年でした。インストール数は推定約300億、動作が確認されたOSは112種類としています。正式版の前に試験版（リリース候補）を3回出す手順に変えた結果、リリース直後の不具合を直す緊急版を今年は一度も出さずに7回リリースできました。性能を測る仕組みも導入し、ほぼすべての面で速く、少ないメモリで動くようになったそうです。コミット数（変更の記録の数）は過去最多でした。\n\n一方、新機能は少なめでした。脆弱性報告とバグ修正に追われていたためです。2月にバグバウンティ（脆弱性の発見者に報奨金を払う制度）をやめましたが、春から報告が急増し、今ではほぼすべてがAIを使ったものだといいます。7月は休みを取り、その後は深刻度が低〜中の脆弱性を公開の場で扱う方針に切り替えました。幸い、見つかるのは低深刻度のものが中心です。筆者は、報告される脆弱性の「平均の古さ」が下がり始めれば波の山を越えたと判断できると考えており、最近その兆しがあるとしています。対策はテストを増やすことと、コードを単純にすること。AIツールのおかげで新しい貢献者も急に増えました。\n\nサイトの転送量は年に約1000TBで、その99%超はボットです。寄付で集めた資金は12万4000ドル。筆者は週55時間働いていますが、サポート契約を結ぶ企業は驚くほど少ないと書いています。",
+ "points": [
+  "2026年は緊急の修正版を一度も出さず、7回のリリースを行った",
+  "性能測定の仕組みを入れたことで、ほぼ全面的に高速化・省メモリ化が進んだ",
+  "脆弱性報告が急増し、ほぼすべてがAIを使ったものになった",
+  "AIツールの後押しで新しい貢献者が数か月で急増した",
+  "サイトの転送量の99%超はボットで、企業による資金面の支えはまだ少ない"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AIがオープンソースの脆弱性報告や貢献者の層をどう変えているかを、広く使われているプロジェクトの実データで見られる記事です。",
+ "discussion": "コメントは2件だけで、大きな議論にはなっていません。1件は、筆者が週55時間働き続けていることを引用し、ずっと楽しく報われる仕事であってほしいと願いつつ、その働き方の重さに驚いています。もう1件は冗談めかして、curl の活発さはコミット数ではなくコマンドラインオプションの数で測るものだと書き、オプション数の推移を示す公式ダッシュボードを紹介しています。機能がどんどん増えていくことへの軽い皮肉とも読めます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">curlの2026年：AIで変わった流れ</text><rect x=\"40\" y=\"250\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"210\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AI支援の脆弱性報告</text><rect x=\"440\" y=\"250\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"610\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">報告・確認数が急増</text><rect x=\"840\" y=\"170\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">バグ修正が加速</text><rect x=\"840\" y=\"350\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">新規貢献者が急増</text><line x1=\"380\" y1=\"310\" x2=\"432\" y2=\"310\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"295\" x2=\"832\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"325\" x2=\"832\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"200\" y=\"520\" width=\"800\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"576\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">対策：テスト増と複雑さ削減</text><line x1=\"610\" y1=\"370\" x2=\"610\" y2=\"512\" stroke=\"#5d6962\" stroke-width=\"4\" stroke-dasharray=\"10 8\" marker-end=\"url(#a)\"/></svg>",
+ "diagram_caption": "AIを使った報告の急増がバグ修正と新規参加を押し上げた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">Anthropic の PR に批判殺到</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">批判の的は「事前の対話不足」。多数派は「許可は不要」と反論</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="232" width="340" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="292" font-size="32" font-weight="700" text-anchor="middle">元の理論</text>
+<text x="218" y="340" font-size="26" fill="#5d6962" text-anchor="middle">公開済みの研究</text>
+
+<line x1="396" y1="302" x2="460" y2="302" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="470" y="232" width="340" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="292" font-size="32" font-weight="700" text-anchor="middle">Rattle</text>
+<text x="640" y="340" font-size="26" fill="#5d6962" text-anchor="middle">Anthropic が公開</text>
+
+<line x1="818" y1="302" x2="882" y2="302" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="892" y="232" width="340" height="140" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1062" y="292" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">PR 27</text>
+<text x="1062" y="340" font-size="26" fill="#c4501a" text-anchor="middle">批判が殺到</text>
+
+<text x="640" y="430" font-size="26" fill="#5d6962" text-anchor="middle">形式検証＝プログラムの正しさを数学で証明する手法</text>
+
+<rect x="48" y="500" width="370" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="233" y="560" font-size="28" text-anchor="middle">批判：理論の研究者に</text>
+<text x="233" y="606" font-size="28" text-anchor="middle">事前の相談がなかった</text>
+
+<rect x="455" y="500" width="370" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="560" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">多数派の反論：</text>
+<text x="640" y="606" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">公開研究に許可は不要</text>
+
+<rect x="862" y="500" width="370" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1047" y="560" font-size="28" fill="#5d6962" text-anchor="middle">注意：記事本文は未取得</text>
+<text x="1047" y="606" font-size="28" fill="#5d6962" text-anchor="middle">コメントからの推測</text>
+</g>
+</svg>

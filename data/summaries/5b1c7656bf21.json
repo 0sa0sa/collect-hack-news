@@ -1,0 +1,26 @@
+{
+ "id": "5b1c7656bf21",
+ "url": "https://mistral.ai/news/mistral-discovery/",
+ "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51008586",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:32:56Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Mistral AI は、科学的発見に特化した新しい研究チーム兼パートナーシップ「Mistral Discovery」を発表した。分野の科学者、AI 研究者、エンジニアを集め、ベル研究所にならって基礎的な難問に取り組むという。同社によると、最先端の AI モデルを研究者が使えるかどうかは、今は一部の企業に左右されている。同社はこれを問題とし、オープンウェイト（モデルの重みを公開し、誰でも手元で動かせる方式）を軸に「科学の主権」を掲げる。チームは数か月前から十数人で活動しており、来年は大きく増やすとしている。\n\n取り組みは二つある。一つは物理世界のシミュレーション（計算機上での再現）の新しい道具づくり。例として、量子効果の強い物質の性質を予測するニューラルネットの論文（エコール・ポリテクニークとの共同）、CERN と大型加速器の衝突シミュレーションで物理モデルを作る意向表明、ASML との流れ場予測、車の衝突時の変形を予測する Crashtral を挙げる。もう一つは科学的推論で、Mistral 5 Flash と Nano が物理・数学のベンチマーク（性能比較用の問題集）でオープンウェイトの首位に立ち、一部では Claude Fable 5.1 を上回ったと同社は主張している。国際数学オリンピックでは Flash が 1 ドル未満の費用で満点を取ったとしている。\n\nほかに、手法・データセット・思考過程を公開する方針、CNRS や INRIA と進める数学データセットの公開、研究者の募集も告知した。性能や費用の数字はどれも同社の発表で、第三者が検証したかどうかは本文からは分からない。",
+ "points": [
+  "Mistral が科学的発見に特化した研究チーム「Mistral Discovery」を発表した",
+  "量子物質や車の衝突などを予測する、機械学習を使ったシミュレーション手法を開発している",
+  "Flash と Nano が物理・数学の指標でオープンウェイト首位だと同社は主張している",
+  "CNRS、INRIA、CERN、ASML などと連携し、数学データセットを公開で作る",
+  "手法・データ・思考過程を公開し、ノートPCでも動く安い推論を目指すとしている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、オープンな AI モデルが研究の現場でどう使われるかに関心がある人には、方向性をつかむ手がかりになる発表です。",
+ "discussion": "多くのコメントは好意的です。米国にも中国にも属さないオープンウェイトの選択肢として歓迎し、小さな Nano を手元で動かせることや、有料プランへの乗り換えを報告する声もありました。一方で、都合のよいベンチマークだけを選んで比べている、論文や発見の実績では他社に及ばない、という批判もあります。OpenAI の似た提携プログラムとの違いは重みが公開されているかどうかだけでは、という指摘も出ました。ほかに、コーディング性能や検閲の度合いを尋ねる質問、専用ツール Vibe に縛られたくないという要望、どの生物学の進歩を指すのかという疑問がありました。衝突予測モデルで多数の設計を比べると、予測誤差で勝ったように見える案を選んでしまうおそれがある、という懸念も挙がっています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='70' font-size='40' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Mistral Discovery の二本柱</text><rect x='380' y='115' width='440' height='90' rx='12' fill='#2f6b12'/><text x='600' y='172' font-size='34' text-anchor='middle' fill='#ffffff' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Mistral Discovery</text><line x1='500' y1='205' x2='330' y2='290' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='700' y1='205' x2='870' y2='290' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='80' y='295' width='480' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='320' y='350' font-size='32' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>物理世界の新しい道具</text><text x='320' y='398' font-size='28' text-anchor='middle' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>量子物質・衝突予測など</text><rect x='640' y='295' width='480' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='880' y='350' font-size='32' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>安く速い科学的推論</text><text x='880' y='398' font-size='28' text-anchor='middle' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Mistral 5 Flash・Nano</text><line x1='320' y1='425' x2='420' y2='495' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='880' y1='425' x2='780' y2='495' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='80' y='500' width='1040' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='555' font-size='32' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>手法・データ・思考過程を公開</text><text x='600' y='603' font-size='28' text-anchor='middle' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>CNRS・INRIA・CERN などと連携</text></svg>",
+ "diagram_caption": "物理シミュレーションと科学的推論を、公開と連携で支える構図",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

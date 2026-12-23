@@ -1,0 +1,26 @@
+{
+ "id": "c3c9e51e7875",
+ "url": "https://theconsensus.dev/p/2026/12/13/databases-dont-simplify-where-filters.html?focus=1",
+ "title": "How well does your favorite database simplify a WHERE filter?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/fi3g6k/how_well_does_your_favorite_database",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:28:21Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "主要なデータベースが、SQL の WHERE 句（取り出す行を絞り込む条件）を実行前にどこまで単純にできるかを調べた記事です。たとえば x > 5 AND x > 3 は x > 5 にまとめられますが、PostgreSQL 19、SQLite 3.55、MySQL 26.10 はこれに気づきません。x > 5 AND x < 3 のように決して成り立たない条件でも、インデックス（検索を速める索引）がなければ全件を読むフルテーブルスキャンを行います。一方、DuckDB、ClickHouse、DataFusion、CockroachDB と、constraint_exclusion を有効にした PostgreSQL は矛盾を見抜き、読み込みそのものを省きます。\n\n最大 57 のルールで試すと、最適な実行計画を立てられた割合は Calcite 58%、CockroachDB 54%、DuckDB 51% が上位で、SQLite は 12% でした。分析向けの DB ほど成績が良い傾向がありますが、p AND NOT p を DuckDB と ClickHouse は見逃し、MySQL は見抜くといった例外もあります。また、ルールを組み合わせると成績は下がり、矛盾の横に OR id = 7 を置くだけで見逃す例があります。著者は、多くの DB が事前に用意したパターンで書き換えているためだとしています。\n\n代わりの方法として、著者は DPLL(T)（条件を仮定して進み、各「理論」が矛盾を報告したら引き返すことで、論理式が成り立ちうるかを判定する手法）を提案しています。作業量に上限を設ければ、意地の悪い入力でも従来の書き換えより悪くはならないといいます。検査用のクエリと参照実装は Delphi リポジトリで公開されています。",
+ "points": [
+  "x > 5 AND x > 3 のような冗長な条件を PostgreSQL・MySQL・SQLite はまとめない",
+  "x > 5 AND x < 3 の矛盾を DuckDB や CockroachDB などは見抜き、スキャンを省く",
+  "最適に計画できた割合は Calcite 58% が最高で、SQLite は 12% だった",
+  "ルールを組み合わせた条件では、多くの DB で成績が大きく下がる",
+  "著者は DPLL(T) による単純化を提案し、参照実装を Delphi で公開している"
+ ],
+ "why_you": "データベースの選び方やクエリの書き方が、無駄な全件スキャンを避けられるかどうかに直結します。インフラのコストや性能に関心がある人には実用的な比較です。",
+ "discussion": "あるコメントは、SQLite が報告を「バグではない」として閉じた件を、記事への興味深い反論として紹介しています。批判的な意見もあり、ありえない条件を実際に実行しても害は小さく、最適化にかかるコストが実行時間を上回るならやる理由がないと指摘しています。本当に評価するなら、実際の DB にこの機能を組み込んで A/B テストすべきだという主張です。別のコメントは、Z3 のようなソルバー（論理式を自動で解くツール）で完全に検証するより、安いコストで 9 割のケースを拾うほうが現実的だというトレードオフを述べつつ、多くの DB を横断して調べたこと自体は好意的に評価しています。ページが白く表示される場合はリーダーモードを試すよう勧める声もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#17211b'>矛盾した条件をDBは見抜けるか</text><rect x='60' y='125' width='460' height='200' rx='16' fill='#e3eeda'/><text x='290' y='185' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#17211b'>単純な矛盾</text><text x='290' y='255' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>x &gt; 5 AND x &lt; 3</text><rect x='700' y='105' width='440' height='110' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='920' y='150' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2f6b12'>スキャン省略</text><text x='920' y='193' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>DuckDB・ClickHouse等</text><rect x='700' y='235' width='440' height='110' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='920' y='280' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#c4501a'>全件スキャン</text><text x='920' y='323' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>SQLite・MySQL等</text><line x1='520' y1='215' x2='695' y2='162' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='520' y1='240' x2='695' y2='288' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='60' y='400' width='460' height='220' rx='16' fill='#e3eeda'/><text x='290' y='455' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#17211b'>組み合わせた矛盾</text><text x='290' y='522' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>(x&gt;5 OR id=7)</text><text x='290' y='572' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>AND (x&lt;3 OR id=7)</text><rect x='700' y='455' width='440' height='110' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='920' y='500' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#c4501a'>全件スキャン</text><text x='920' y='543' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>DuckDB・ClickHouseも</text><line x1='520' y1='510' x2='695' y2='510' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/></svg>",
+ "diagram_caption": "単純な矛盾は見抜けても、組み合わせると見逃すDBがある",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

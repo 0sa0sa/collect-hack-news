@@ -1,0 +1,26 @@
+{
+ "id": "2874c8d5e21b",
+ "url": "https://openai.com/index/voyager/",
+ "title": "OpenAI Voyager",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50990681",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:25:19Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "OpenAI は、開発中の最先端 AI 能力を企業や研究機関に先に提供する新しいプログラム「OpenAI Voyager」を発表した。提供するだけでなく、パートナーと一緒に新しい能力を作ることもあるという。参加は申し込み制で、まず少数の組織から始める。最初に提供するモデルは GPT-Ada で、Codex（同社のコーディング支援ツール）、API、提携先のプラットフォームで使えるとしている。パートナーとの取り組みで分かったことは、誰でも使える一般向けモデルの改良にも生かすという。\n\n同社が示した事例は幅広い。仕様書だけをもとに 64 ビットの RISC-V CPU コア（オープンな命令セットに基づく CPU）を一から設計させたところ、条件を満たした設計の推定性能は参照コアの平均 5.0 倍だったという。GPU カーネル（GPU 上で動く計算処理）の最適化では、同じ処理量に必要なハードウェア費用を大きく減らせる可能性を示した。ほかにも、Blender での 3D シーン生成、実機ロボットの操作、マツダと進めた空気抵抗を減らす設計、出来事の起こりやすさの予測が挙げられている。さらに、1 人のエンジニアが約 70 体のエージェントを動かし、2 日で JavaScript エンジンを作ったとしている。このエンジンは safe Rust（メモリの安全をコンパイラが保証する書き方）だけで書かれている。\n\n安全面について同社は、GPT-Ada がサイバーセキュリティの分野で自社のリスク評価の枠組みの最上位「Critical」に達すると説明している。そのため、用途ごとに審査したうえで利用を認める方針だ。なお、紹介された数値はどれも OpenAI 自身の発表で、外部の検証が付いているのは一部のベンチマークだけである。",
+ "points": [
+  "OpenAI は最先端の AI 能力を選んだ企業・研究機関に先に提供する Voyager を始めた。",
+  "最初に提供されるのは GPT-Ada で、用途ごとの審査を通った相手だけが使える。",
+  "CPU 設計、GPU 最適化、ロボット操作などで、従来のモデルを上回ったと同社はしている。",
+  "約 70 体のエージェントが 2 日で JavaScript エンジンを作った事例も示された。",
+  "一般向けモデルにいつ取り入れられるかは、本文からは分からない。"
+ ],
+ "why_you": "多数のエージェントを指揮して大きなソフトウェアを作る事例や Codex での提供など、AI エージェントと LLM 開発の最前線が、限られた相手にだけ開かれつつあることを示す発表です。",
+ "discussion": "多くのコメントは、最良のモデルが資金のある企業だけのものになる「二層構造」を批判している。Anthropic が以前に行った同じような限定提供と比べる声や、権力の集中を防ぐという OpenAI の原則と矛盾するという指摘も目立つ。発表の数字を疑う意見もあり、テストの通過率が高くても実用に耐える証明にはならないという声や、動画の説明は誤解を招くという声がある。パートナーのアイデアや知的財産が吸い上げられるのではという警戒も多い。一方で、すでにあった段階的な提供を正式な制度にしただけで、むしろ透明になったと評価する意見もある。蒸留（他社が出力を使って自社モデルを学習させること）を防ぐのが狙いではないかという推測や、オープンなモデルや中国勢に期待する声も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">OpenAI Voyager の仕組み</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">開発中のモデル</text><text x=\"210\" y=\"316\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">GPT-Ada など</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">用途ごとに審査</text><text x=\"600\" y=\"316\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">許可制</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">企業・研究機関</text><text x=\"990\" y=\"316\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">まず少数から</text><line x1=\"360\" y1=\"280\" x2=\"442\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"280\" x2=\"832\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"480\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"552\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">一般向けモデル</text><path d=\"M990,360 L990,540 L758,540\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\" stroke-dasharray=\"10 8\" marker-end=\"url(#a)\"/><text x=\"1010\" y=\"460\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">知見を反映</text><text x=\"1010\" y=\"500\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（時期未定）</text></svg>",
+ "diagram_caption": "Voyager で先に提供し、得た知見を一般モデルに生かす流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

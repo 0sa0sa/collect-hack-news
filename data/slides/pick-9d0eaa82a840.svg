@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">HCP TerraformからOpenTofuへ移行</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">状態を外部サービス1つに預けると単一障害点になる</text>
+<line x1="48" y1="194" x2="1232" y2="194" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="226" width="370" height="246" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="70" y="270" font-size="28" font-weight="700" fill="#c4501a">Before</text>
+<line x1="70" y1="288" x2="396" y2="288" stroke="#d8ded9" stroke-width="2"/>
+<text x="70" y="330" font-size="26" fill="#17211b">HCP Terraformが</text>
+<text x="70" y="374" font-size="26" fill="#17211b">状態（実物の記録）を保管</text>
+<text x="70" y="418" font-size="26" font-weight="700" fill="#c4501a">約5日半停止で変更不可</text>
+<text x="70" y="458" font-size="26" fill="#5d6962">状態も取り出せない</text>
+<line x1="428" y1="349" x2="462" y2="349" stroke="#5d6962" stroke-width="4"/>
+<polygon points="462,337 480,349 462,361" fill="#5d6962"/>
+<rect x="490" y="226" width="358" height="246" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="512" y="270" font-size="28" font-weight="700" fill="#2f6b12">After</text>
+<line x1="512" y1="288" x2="826" y2="288" stroke="#d8ded9" stroke-width="2"/>
+<text x="512" y="330" font-size="26" fill="#17211b">OpenTofuで管理</text>
+<text x="512" y="374" font-size="26" fill="#17211b">状態はS3に自分で保管</text>
+<text x="512" y="418" font-size="26" fill="#17211b">KMSの鍵で二重に暗号化</text>
+<text x="512" y="458" font-size="26" fill="#17211b">計画・適用は手で実行</text>
+<rect x="880" y="226" width="352" height="246" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1056" y="340" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">3,000超</text>
+<text x="1056" y="398" font-size="26" fill="#17211b" text-anchor="middle">のリソースを</text>
+<text x="1056" y="440" font-size="26" fill="#17211b" text-anchor="middle">数日で移した</text>
+<rect x="48" y="520" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="538" font-size="28" fill="#17211b">停止中は実物から状態を作り直した</text>
+<rect x="48" y="574" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="592" font-size="28" fill="#17211b">復旧後は状態ファイルを移すだけ</text>
+<rect x="48" y="628" width="16" height="16" fill="#c4501a"/>
+<text x="80" y="646" font-size="28" fill="#17211b">古いブランチは削除を計画しうる</text>
+</g>
+</svg>

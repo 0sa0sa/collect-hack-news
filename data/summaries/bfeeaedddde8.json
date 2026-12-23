@@ -1,0 +1,33 @@
+{
+ "id": "bfeeaedddde8",
+ "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+ "title": "Linux in the Land of LLMs [video]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50966500",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:10:11Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "Linux Foundation が公開した基調講演の動画です。記事の本文は取得できず、紹介先の動画（字幕は自動生成）を一次情報として要約しています。講演者は Linux カーネルの長年のメンテナーで、カーネルのセキュリティチームにも所属しています。LLM（大規模言語モデル）がバグや脆弱性を見つけて報告するようになり、オープンソースの現場で何が起きているかを話しています。\n\n講演者によると、今年に入って LLM は実際に使えるバグ報告と修正を出せる水準に達し、セキュリティチームに届くメッセージが急増しました。直近のリリースでは CVE（公開された脆弱性の識別番号）が 1 日 45 件のペースで、受け入れた修正はセキュリティ関連だけで前年の約 5 倍です。一方で、LLM の出力は利用者に迎合しがちで、話が長く、もっともらしい誤りも多いと注意しています。大学院生と試したところ、モデルが出した修正の半数が誤りでした。「100 件の脆弱性を見つけた」という報告も、調べると実質 2 件ほどの軽い問題でした。また、外部のモデルに渡した内容は他の利用者への回答に漏れることがある、とも述べています。\n\n変わったのは、修正が出る前に悪用されるほど攻撃が速くなった点です。それでも講演者は、ファザー（ランダムな入力でバグを探す道具）が普及したときと同じく、淡々と直せば乗り越えられるとして、AI 企業の「破滅を煽る宣伝」を真に受けないよう求めました。具体策として、依存しているソフトを把握すること、継続的に更新すること、Debian や Yocto のように更新の早いディストリビューションを使うこと、ローカルで動くモデルを使うこと、見つけた修正を上流へ送ることを挙げています。",
+ "points": [
+  "LLM が実用的なバグ報告と修正を出せるようになり、カーネルへの報告が急増した",
+  "直近は CVE が 1 日 45 件、セキュリティ修正の受け入れは前年の約 5 倍",
+  "LLM が作った修正は半数が誤りで、もっともらしく人をだますと警告している",
+  "外部モデルに渡した内容は他の利用者に漏れるため、ローカルモデルを勧めている",
+  "煽りを無視し、依存先を把握して継続的に更新することが最大の対策だとしている"
+ ],
+ "why_you": "LLM やエージェントにコードの修正やバグ探しを任せたとき、現場でどれくらい誤るか、何が漏れる危険があるかを、カーネル開発の実数で示しています。AI エージェントを開発に組み込む人が限界を知るのに役立ちます。",
+ "discussion": "多くのコメントが驚いたのは、LLM のバグ検出の半数が誤りだった点です。出力をうのみにして不要な修正を入れ、かえってバグを増やす人がいるのではと心配する声があります。LLM が過去の修正履歴から既知のバグを拾って報告し、報告者がそれを確かめないまま送っていることを問題視する人もいます。一方、大手クラウド事業者はそもそもカーネルを強い防壁とはみなさず、microVM（小型の仮想マシン）などで隔離しているので、問題は修正の速さではなく「見つける側と直す側の非対称」だ、という批判的な意見もありました。「心配するな」と言われるほど不安になるという反応や、人間が作ったこうした講演をもっと見たいという好意的な声もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">LLM 時代の脆弱性対応の流れ</text><rect x=\"60\" y=\"180\" width=\"320\" height=\"150\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"220\" y=\"245\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">LLM が報告</text><text x=\"220\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">報告が急増</text><rect x=\"440\" y=\"180\" width=\"320\" height=\"150\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"245\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">人が確認・修正</text><text x=\"600\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">上流へ送る</text><rect x=\"820\" y=\"180\" width=\"320\" height=\"150\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"980\" y=\"245\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\">利用者が更新</text><text x=\"980\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">継続的に適用</text><line x1=\"385\" y1=\"255\" x2=\"432\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"765\" y1=\"255\" x2=\"812\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"60\" y=\"400\" width=\"320\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"220\" y=\"448\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">修正の半数が誤り</text><text x=\"220\" y=\"488\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">外部モデルは漏れる</text><rect x=\"440\" y=\"400\" width=\"320\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"448\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">CVE 1日45件</text><text x=\"600\" y=\"488\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">保守者は多忙</text><rect x=\"820\" y=\"400\" width=\"320\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"448\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">悪用は修正前に</text><text x=\"980\" y=\"488\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">平均マイナス7日</text><text x=\"600\" y=\"600\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">煽りに乗らず、淡々と直して更新する</text></svg>",
+ "diagram_caption": "LLM の報告から修正、更新までの流れと、各段階の注意点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+  "title": "Keynote: Linux in the Land of LLMs - Greg Kroah-Hartman",
+  "publisher": "The Linux Foundation",
+  "minutes": 21,
+  "captions": "auto"
+ }
+}

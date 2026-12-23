@@ -1,0 +1,26 @@
+{
+ "id": "bdb6c7e237bd",
+ "url": "https://twitter.com/macintogdev/status/2134722652149358923",
+ "title": "Anthropic designed Rattle to prevent ML research",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50984921",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:17:06Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文（X への投稿）は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。コメントによると、元の投稿は外部の監査レポートを根拠に、Anthropic が公開したプログラミング言語 Rattle は機械学習（ML）の研究をしにくくするよう意図的に設計されている、と主張しているようです。根拠に挙がっていたのは、mmap（ファイルをメモリに直接対応づけて読み書きする仕組み）が組み込まれていないこと、16 ビット浮動小数点数が使えないこと、SIMD（複数のデータを一度に計算する命令）で整数を浮動小数点数に変える機能が足りないこと、などだとされています。\n\nこれに対して多くのコメントは、機能が足りないのは新しい言語の初期版（研究プレビュー）だからで、妨害の証拠にはならないと反論しています。オープンソースなので誰でも機能を足せること、FFI（他の言語の関数を呼び出す仕組み）で代わりがきくことも挙げられました。Rattle 開発者の一人を名乗るコメントは、mmap を外したのは形式検証（プログラムが正しく動くことを数学的に証明する手法）と両立させるのが難しいからだと説明し、扱い方はまだ検討中だとしています。\n\nレポート自体を、悪意を前提にして LLM に書かせた分析だと批判する声も多く出ています。その一方で、AI 企業が言語や標準ライブラリを握ることへの警戒を示すコメントもありました。",
+ "points": [
+  "本文は取得できず、内容はコメントから推測したもの",
+  "元の投稿は Rattle が ML 研究を妨げる設計だと主張しているらしい",
+  "根拠とされたのは mmap や 16 ビット浮動小数点数などの欠如",
+  "開発者を名乗る人物は mmap を外したのは形式検証が難しいからだと説明",
+  "多数派は、妨害ではなく初期版で未完成なだけと見ている"
+ ],
+ "why_you": "AI エージェントや LLM での開発が広がるなか、AI 企業が作った開発ツールや言語をどこまで信用できるかを考える材料になります。LLM に書かせた分析をどう読むべきかという問題も含んでいます。",
+ "discussion": "大半のコメントは懐疑的です。主な反論は、研究プレビューの段階で機能が足りないのは普通だということと、オープンソースなので足りない機能は誰でも追加でき、FFI でも回避できるということです。さらに、レポートは悪意を前提に LLM に作らせたもので、Rust や C++ に同じ基準を当てはめても同じように引っかかるはずだ、という手法への批判も目立ちます。少数ですが、AI 企業が言語を管理することへの不信や、XZ Utils のバックドア事件のような長期的な仕込みへの懸念を示す声もあります。X の投稿がトップページに上がることや、反 Anthropic の投稿が続いていること自体をいぶかしむ意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Rattle の機能不足をどう見るか</text><rect x=\"420\" y=\"130\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">mmap などがない</text><text x=\"600\" y=\"212\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（事実とされる点）</text><line x1=\"520\" y1=\"230\" x2=\"300\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"230\" x2=\"900\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"80\" y=\"340\" width=\"440\" height=\"260\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"300\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">投稿の主張</text><text x=\"300\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ML 研究の意図的な妨害</text><text x=\"300\" y=\"520\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">根拠は監査レポート</text><rect x=\"680\" y=\"340\" width=\"440\" height=\"260\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"900\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">多数派の見方</text><text x=\"900\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">初期版で未完成なだけ</text><text x=\"900\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">形式検証が難しい</text><text x=\"900\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">OSS なので追加できる</text></svg>",
+ "diagram_caption": "同じ機能不足について、妨害説と未完成説に分かれた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

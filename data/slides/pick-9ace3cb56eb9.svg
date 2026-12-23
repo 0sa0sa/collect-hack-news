@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="110" font-size="52" font-weight="bold" fill="#17211b">欧州の無料・耐量子認証局Magnolia</text>
+<text x="48" y="168" font-size="30" font-weight="bold" fill="#2f6b12">証明書を永久無料で発行し、MTC形式で耐量子署名を小さく運ぶ</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="258" font-size="26" fill="#5d6962">証明書のサイズ（ML-DSA-44の場合）</text>
+<text x="48" y="305" font-size="26" fill="#17211b">従来の証明書チェーン</text>
+<rect x="48" y="318" width="700" height="50" fill="#c4501a"/>
+<text x="72" y="354" font-size="30" font-weight="bold" fill="#ffffff">約13.3kB</text>
+<text x="48" y="415" font-size="26" fill="#17211b">MTC形式</text>
+<rect x="48" y="428" width="121" height="50" fill="#2f6b12"/>
+<text x="193" y="472" font-size="48" font-weight="bold" fill="#2f6b12">約2,300バイト</text>
+<rect x="48" y="505" width="752" height="167" fill="#e3eeda"/>
+<text x="72" y="550" font-size="26" fill="#17211b">耐量子署名：量子計算機でも破られにくいが、</text>
+<text x="72" y="595" font-size="26" fill="#17211b">鍵も署名も大きく、通信と保存が重い</text>
+<text x="72" y="640" font-size="26" fill="#17211b">MTC：多数の証明書をマークル木でまとめる形式</text>
+<rect x="840" y="240" width="392" height="120" fill="#e3eeda"/>
+<rect x="840" y="240" width="8" height="120" fill="#2f6b12"/>
+<text x="868" y="290" font-size="28" fill="#17211b">ACMEで事前登録</text>
+<text x="868" y="332" font-size="28" fill="#17211b">なしに自動発行</text>
+<rect x="840" y="384" width="392" height="120" fill="#e3eeda"/>
+<rect x="840" y="384" width="8" height="120" fill="#2f6b12"/>
+<text x="868" y="434" font-size="28" fill="#17211b">証明書は永久に無料</text>
+<text x="868" y="476" font-size="28" fill="#17211b">利用者に課金しない</text>
+<rect x="840" y="528" width="392" height="120" fill="#e3eeda"/>
+<rect x="840" y="528" width="8" height="120" fill="#2f6b12"/>
+<text x="868" y="578" font-size="28" fill="#17211b">運用・鍵・方針を</text>
+<text x="868" y="620" font-size="28" fill="#17211b">すべて欧州に置く</text>
+</g>
+</svg>

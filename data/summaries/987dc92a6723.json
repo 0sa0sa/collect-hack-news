@@ -1,0 +1,26 @@
+{
+ "id": "987dc92a6723",
+ "url": "https://news.ycombinator.com/item?id=50950472",
+ "title": "Ask HN: Should HN have its own /meet page?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50950472",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:07:13Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "HN（Hacker News、技術者向けのニュース共有・議論サイト）の利用者が近くに住むほかの利用者を見つけて会えるようにする非公式サイト「meet.hn」の作者が、同じ機能をHN本体に「/meet」として組み込むべきかを問いかけた投稿です。作者によると、2024年9月に相談したとき、HNの管理者は「長期的には検討の余地がある」と答えたそうです。\n\n作者は、AIブームの今こそアイデアが大事で、良いアイデアは人との交流から生まれやすいと主張しています。さらに、HNに/meetがないことで世の中は機会を逃しているとまで述べています。例として、Zapier（業務自動化サービスの会社）の共同創業者たちが、meet.hnに似たサイトを通じて出会ったと語っている過去のコメントを挙げています。\n\n本文はこの問題提起だけで、具体的な仕様や実装の案は書かれていません。公式機能にしたときの運営の負担や安全面の扱いも、本文からは分かりません。",
+ "points": [
+  "meet.hnの作者が、同じ機能をHN本体に/meetとして入れることを提案した",
+  "2024年に管理者は「長期的には検討の余地がある」と答えたと作者は書いている",
+  "作者は、AI時代こそ人との出会いが良いアイデアにつながると主張している",
+  "Zapierの共同創業者が似たサイトで出会った例を挙げている",
+  "具体的な仕様や運営の負担については、本文では触れていない"
+ ],
+ "why_you": "一致したトピックは設定されていません。技術者コミュニティの運営や、オンラインの交流をどう対面につなげるかに関心がある人向けの話題です。",
+ "discussion": "「Yes」と短く賛成するコメントが多く、ネット上で知り合った人との出会いが人生を変えた、コロナ禍で減ったミートアップを立て直すきっかけになる、といった声があります。一方で、HNは今のままで完璧だから変えないでほしい、ニュースを読みに来ているだけで人と会う気はない、という反対も目立ちます。慎重な意見としては、地元と投稿履歴が結び付いて身元が特定される心配、運営側の法的責任や管理の負担、HNは利用を促す仕組みを持たないところが良い、という指摘がありました。代わりの案として、利用者がまず「Meet HN:」というスレッドを立てて需要を示す方法、決まった日時と公共の場所だけを掲示する2600（ハッカー雑誌の定例会）方式、DM機能を先に作る案などが出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">HN本体に /meet を入れるか</text><rect x=\"80\" y=\"150\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\"/><text x=\"230\" y=\"205\" font-size=\"30\" text-anchor=\"middle\">非公式の</text><text x=\"230\" y=\"245\" font-size=\"30\" text-anchor=\"middle\">meet.hn</text><path d=\"M390 210 L800 210\" stroke=\"#2f6b12\" stroke-width=\"5\" fill=\"none\" marker-end=\"url(#a)\"/><text x=\"595\" y=\"190\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">公式機能にする提案</text><rect x=\"820\" y=\"150\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"220\" font-size=\"32\" text-anchor=\"middle\">HN本体の /meet</text><rect x=\"80\" y=\"340\" width=\"500\" height=\"280\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"395\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">賛成の声</text><text x=\"120\" y=\"455\" font-size=\"28\">・人との出会いがアイデアに</text><text x=\"120\" y=\"510\" font-size=\"28\">・減ったミートアップの再生</text><text x=\"120\" y=\"565\" font-size=\"28\">・近くの利用者が見つかる</text><rect x=\"620\" y=\"340\" width=\"500\" height=\"280\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"870\" y=\"395\" font-size=\"32\" text-anchor=\"middle\" fill=\"#c4501a\">懸念の声</text><text x=\"660\" y=\"455\" font-size=\"28\">・身元が特定されやすい</text><text x=\"660\" y=\"510\" font-size=\"28\">・運営の負担と法的責任</text><text x=\"660\" y=\"565\" font-size=\"28\">・今のHNのままでよい</text></g><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#2f6b12\"/></marker></defs></svg>",
+ "diagram_caption": "非公式サイトを公式機能にする提案と賛否",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

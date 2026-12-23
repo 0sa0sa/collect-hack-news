@@ -1,0 +1,26 @@
+{
+ "id": "09739d761cc8",
+ "url": "https://news.ycombinator.com/item?id=50968353",
+ "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50968353",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:12:36Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "生物医学の研究者（ポスドク）が、Anthropic の AI モデル Opus 5.5 が「生物学に近い」コードの作業をすべて拒むようになったと報告した投稿。投稿者のグループは、健康なドナーの血液細胞データを計算で解析し、深層学習モデルを訓練している。研究チーム向けの割引プラン「Claude For Science」を契約し、約2か月は問題なく使えていた。ところが数日前から、セーフガード（危険な用途を防ぐための安全機構）がセッションを検知したというメッセージと「[bio]」という分類しか返ってこなくなり、コードにまったく手を付けなくなったという。\n\n投稿者は、扱っているのは健常者の定常状態のデータだけで、バイオセーフティ（生物学的な危険を防ぐ管理）の面で問題になる理由はないと主張している。汎用的なバイオインフォマティクス（生物のデータを計算で扱う分野）ツールの開発に向けて計算資源を求める研究費申請書があり、その下調べを頼んだときも失敗したという。一方で、別のモデルの Fable 5.2 は今のところ使えているとしている。\n\n投稿者は、どの AI 企業にも肩入れしておらず、いつ使えなくなってもおかしくないことは分かっていると述べ、教訓めいた結論は出していない。拒否が起きる具体的な仕組みや基準は、本文からは分からない。",
+ "points": [
+  "生物医学の研究者が、Opus 5.5 が生物系のコードを一律に拒むと報告した",
+  "健常者の血液細胞データを解析するだけの作業でも「[bio]」で止められたという",
+  "研究者向けの割引プランで約2か月は問題なく使えたが、数日前から悪化した",
+  "汎用ツールの研究費申請の下調べでも失敗したという",
+  "別モデルの Fable 5.2 は今のところ使えると投稿者は述べている"
+ ],
+ "why_you": "一致した興味トピックはないが、AI のコーディング支援を研究や業務で使う人にとって、安全機構による誤検知が実際の作業を止めてしまう例として参考になる。",
+ "discussion": "生物、化学、医学物理、セキュリティ、さらには台所掃除の化学まで、似たような拒否にあったという報告が多く寄せられた。拒否されること以上に、通ったり通らなかったりする不安定さが問題だという声がある。コミットメッセージにあった「oncolytic virus」が原因で、毎回止められていた例も挙がった。代わりに OpenAI、Gemini、DeepSeek、オープンウェイト（重みが公開された）モデルを勧める人が多い。研究者向けの認証プログラムを紹介する人がいる一方で、実際には機能していないという反論もある。自社の研究と競合させないためではないかという推測や、返金や消費者保護を求める意見も出た。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>生物系コードへの一律拒否</text><rect x='60' y='200' width='320' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='220' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>研究者のコード</text><text x='220' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>血液細胞の解析</text><line x1='380' y1='270' x2='466' y2='270' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='470' y='200' width='300' height='140' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='620' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Opus 5.5</text><text x='620' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>セーフガード</text><line x1='770' y1='270' x2='856' y2='270' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='860' y='200' width='290' height='140' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='1005' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>作業を拒否</text><text x='1005' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>分類は[bio]のみ</text><polyline points='220,340 220,500 466,500' fill='none' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='470' y='440' width='300' height='120' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='620' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Fable 5.2</text><text x='620' y='532' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>今のところ動く</text></svg>",
+ "diagram_caption": "Opus 5.5 は拒否し、Fable 5.2 は動く状況",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

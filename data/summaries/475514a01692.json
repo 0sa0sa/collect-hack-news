@@ -1,0 +1,26 @@
+{
+ "id": "475514a01692",
+ "url": "https://unsung.aresluna.org/the-idea-was-so-cool-i-just-had-to-try-it/",
+ "title": "The idea was so cool, I just had to try it",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ehd2d8/idea_was_so_cool_i_just_had_try_it",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:20:04Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "1990年代後半、Panic社はMac用のmp3プレーヤー「Audion」を作る際、四角いウィンドウではなく、自由な形で見た目にもこだわったプレーヤーを目指しました。当時のMac OSは任意の形のウィンドウを扱えましたが、透明度は1ビットしかなく、各ピクセルは「完全に見える」か「完全に透明」かのどちらかでした。そのため、背景にふわっと溶け込む影のような半透明の表現（アルファチャンネル、ピクセルごとの透明度の情報）は不可能だと考えられていました。\n\nそこで共同創業者の一人が「偽装する」方法を考え出しました。ウィンドウを出す前にその下にあるデスクトップを画面から取り込み、画面外でスキン（外観の画像）と合成してから、不透明なウィンドウとして表示するというものです。ウィンドウを動かすときは移動先を予測して背景を取り直し、合成し直しました。本来OSの合成処理（コンポジター）がやる仕事を、アプリ自身が肩代わりしたことになります。代わりに処理が重くなったほか、下にあるアプリの表示が変わっても検知できず、古い画面の一部が残ってしまうという弱点もありました。\n\n記事では、ユーザーが作った多彩なスキンも紹介されています。Excelのウィンドウやゴミ箱に見せかけたもの、画面の隅に置く小さなものなどです。Panicは2016年にスキンをアーカイブとして公開し、2021年には現在のmacOS向けにAudionを復刻しました。記事の最後には、エミュレーター上で当時のAudionを動かす手順も載っています。",
+ "points": [
+  "当時のMac OSでは透明度が1ビットで、半透明のウィンドウは作れないとされていた",
+  "Audionは背景を取り込み、画面外で合成して表示することで半透明を偽装した",
+  "下にあるアプリの表示が変わると、古い背景が残ってしまう弱点があった",
+  "表計算ソフトやゴミ箱に見せかけた、ユーザー製のスキンが多く作られた",
+  "Panicは2016年にスキンを公開保存し、2021年に現行macOS向けに復刻した"
+ ],
+ "why_you": "一致したトピックはありませんが、OSの制約をアプリ側の工夫で乗り越えたハックの実例として、UIや描画の仕組みに関心のある人に向いた話です。",
+ "discussion": "全体として好意的な反応が多く見られます。あるコメントは、X11（Linuxなどで使われる表示の仕組み）でも同じくデスクトップの画面を取り込んで半透明の通知を作ったと、自分の経験を紹介しています。表計算ソフトを装ったスキンに笑ったという声や、画面の隅に置くスキンを今でも使いたいという声もありました。Panicによる詳しい経緯の記事を勧める人もいます。一方で、技術としてはすごいが、ドラッグ時の遅れや表示の乱れが起きるくらいなら、最初の画像にあったギザギザの縁のほうがよいという、実用面からの懐疑的な意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">Audionの半透明ウィンドウの偽装</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"275\" font-size=\"30\" text-anchor=\"middle\">① 下の背景を</text><text x=\"210\" y=\"320\" font-size=\"30\" text-anchor=\"middle\">取り込む</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"275\" font-size=\"30\" text-anchor=\"middle\">② 画面外で</text><text x=\"600\" y=\"320\" font-size=\"30\" text-anchor=\"middle\">スキンと合成</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"275\" font-size=\"30\" text-anchor=\"middle\">③ 不透明な窓で</text><text x=\"990\" y=\"320\" font-size=\"30\" text-anchor=\"middle\">表示する</text><line x1=\"365\" y1=\"285\" x2=\"442\" y2=\"285\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"285\" x2=\"832\" y2=\"285\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"460\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">移動のたびに移動先を予測して①〜③をやり直す</text><rect x=\"240\" y=\"520\" width=\"720\" height=\"90\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"577\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">弱点: 背景が変わっても気づけない</text></g></svg>",
+ "diagram_caption": "背景を取り込み、合成して半透明に見せる仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

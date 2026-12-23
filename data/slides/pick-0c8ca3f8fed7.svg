@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">軽量で速い Gemini Helium</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">前モデルの最高性能に並び、出力40%減・低コストの軽量モデル</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="174" y="232" width="400" height="112" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="374" y="280" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Gemini Neon</text>
+<text x="374" y="322" font-size="26" fill="#5d6962" text-anchor="middle">大きなモデル：計画</text>
+
+<line x1="300" y1="346" x2="146" y2="432" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="374" y1="346" x2="374" y2="432" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="448" y1="346" x2="602" y2="432" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="48" y="440" width="196" height="120" rx="14" fill="#e3eeda"/>
+<text x="146" y="490" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">Helium</text>
+<text x="146" y="530" font-size="26" fill="#17211b" text-anchor="middle">調査</text>
+<rect x="276" y="440" width="196" height="120" rx="14" fill="#e3eeda"/>
+<text x="374" y="490" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">Helium</text>
+<text x="374" y="530" font-size="26" fill="#17211b" text-anchor="middle">実装</text>
+<rect x="504" y="440" width="196" height="120" rx="14" fill="#e3eeda"/>
+<text x="602" y="490" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">Helium</text>
+<text x="602" y="530" font-size="26" fill="#17211b" text-anchor="middle">調査</text>
+
+<text x="374" y="612" font-size="26" fill="#5d6962" text-anchor="middle">並列サブエージェント＝同時に動く補助AI</text>
+
+<rect x="740" y="232" width="492" height="208" rx="14" fill="#e3eeda"/>
+<text x="776" y="356" font-size="120" font-weight="700" fill="#2f6b12">40%</text>
+<text x="1036" y="356" font-size="40" font-weight="700" fill="#2f6b12">以上減</text>
+<text x="776" y="408" font-size="26" fill="#17211b">出力トークン（生成する文の量）</text>
+
+<circle cx="756" cy="494" r="8" fill="#2f6b12"/>
+<text x="778" y="503" font-size="26" fill="#17211b">標準設定で前モデル最高値に並ぶ</text>
+<circle cx="756" cy="558" r="8" fill="#2f6b12"/>
+<text x="778" y="567" font-size="26" fill="#17211b">入力100万トークン1.50ドル</text>
+<circle cx="756" cy="622" r="8" fill="#c4501a"/>
+<text x="778" y="631" font-size="26" fill="#17211b">数値の多くはGoogle社内評価</text>
+</g>
+</svg>

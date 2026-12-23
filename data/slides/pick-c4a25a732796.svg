@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">ATor：トレントの生存を一覧化</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">シーダー数で危ないトレントを見つけ、先に守れる</text>
+<text x="48" y="228" font-size="26" fill="#5d6962">シーダー＝完全なデータを持って配る参加者</text>
+<rect x="48" y="260" width="281" height="170" rx="12" fill="#c4501a"/>
+<text x="188.5" y="330" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Dead</text>
+<text x="188.5" y="385" font-size="30" fill="#ffffff" text-anchor="middle">0人</text>
+<rect x="349" y="260" width="281" height="170" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="489.5" y="330" font-size="34" font-weight="700" fill="#c4501a" text-anchor="middle">Critical</text>
+<text x="489.5" y="385" font-size="30" fill="#c4501a" text-anchor="middle">1〜2人</text>
+<rect x="650" y="260" width="281" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="790.5" y="330" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">Endangered</text>
+<text x="790.5" y="385" font-size="30" fill="#17211b" text-anchor="middle">3〜5人</text>
+<rect x="951" y="260" width="281" height="170" rx="12" fill="#2f6b12"/>
+<text x="1091.5" y="330" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Healthy</text>
+<text x="1091.5" y="385" font-size="30" fill="#ffffff" text-anchor="middle">6人以上</text>
+<text x="48" y="485" font-size="26" font-weight="700" fill="#c4501a">危険</text>
+<line x1="130" y1="476" x2="1150" y2="476" stroke="#d8ded9" stroke-width="4"/>
+<polygon points="122,476 142,466 142,486" fill="#c4501a"/>
+<polygon points="1158,476 1138,466 1138,486" fill="#2f6b12"/>
+<text x="1232" y="485" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="end">安全</text>
+<rect x="48" y="530" width="376" height="110" rx="12" fill="#e3eeda"/>
+<text x="236" y="595" font-size="26" fill="#17211b" text-anchor="middle">危険度・提供元で絞り込み</text>
+<rect x="452" y="530" width="376" height="110" rx="12" fill="#e3eeda"/>
+<text x="640" y="595" font-size="26" fill="#17211b" text-anchor="middle">リンクやCSVを一括出力</text>
+<rect x="856" y="530" width="376" height="110" rx="12" fill="#e3eeda"/>
+<text x="1044" y="595" font-size="26" fill="#17211b" text-anchor="middle">古い版はシード候補外</text>
+</g>
+</svg>

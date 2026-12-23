@@ -1,0 +1,26 @@
+{
+ "id": "df84fffa22c8",
+ "url": "https://blog.kacaii.dev/3n46vsd6u3k2t",
+ "title": "Rendering mermaid diagrams with Lustre",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/6hs1qz/rendering_mermaid_diagrams_with_lustre",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:58:03Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Gleam（型を持つ関数型言語）のWebフレームワークであるLustreで作ったブログで、mermaid（テキストで図を書く記法）のコードブロックを図として表示させた手順を紹介する記事。筆者は図の描画に、Peleという小さなJavaScriptライブラリを使っている。lustre_dev_toolsを使っている場合は、設定ファイルにCDN上のスクリプトを1つ登録するだけでよい。ビルド時にHTMLへ読み込まれ、コードのどこからでも使えるpeleオブジェクトができる。\n\nライブラリの呼び出しには、GleamのFFI（他の言語で書いた関数をGleamから呼ぶ仕組み）を使う。まずJavaScriptのファイルに、mermaidクラスの付いたpre要素を探して中身をSVGの図に描き換える関数を書く。次にGleam側で、external属性を使ってファイル名と関数名を指定し、その関数を宣言する。図の見た目はCSS変数で調整でき、サイトのデザインに合わせられるという。\n\nDOM（ページの要素を木の形で表したもの）の準備が終わる前に書き換えようとすると失敗するおそれがある。これを避けるため、Lustreのeffect.before_paintを使い、仮想DOM（実際の画面に反映する前の要素の木）が整ったあと、画面に描く直前に処理を走らせる。筆者はページを移動するたびに、この処理を他の処理とまとめて実行するようにした。使用例として、サイトが起動時に複数の情報源へまとめて問い合わせ、返ってきた応答を読み取ってModel（アプリの状態）を更新する流れをフローチャートで示している。",
+ "points": [
+  "Lustre製のブログでmermaidのコードブロックを図として描画した手順の紹介。",
+  "描画にはPeleという小さなJavaScriptライブラリを使い、CDNから読み込む。",
+  "GleamのFFIで、pre.mermaid要素をSVGに描き換えるJS関数を呼び出す。",
+  "effect.before_paintを使い、DOMが整ってから画面に描く直前に実行する。",
+  "ページを移動するたびに描画処理が走るよう、他の処理とまとめて実行している。"
+ ],
+ "why_you": "ブラウザ上でテキストからSVGの図を生成して表示する話で、Webグラフィックスの身近な使い方として、描画のタイミングをどう制御するかが参考になる。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">mermaid図が描かれるまで</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"180\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"250\">ページ移動</text><rect x=\"340\" y=\"180\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"460\" y=\"235\">before_paint</text><text x=\"460\" y=\"275\">で実行</text><rect x=\"620\" y=\"180\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"740\" y=\"235\">FFIで</text><text x=\"740\" y=\"275\">JS関数を呼ぶ</text><rect x=\"900\" y=\"180\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1020\" y=\"235\" fill=\"#ffffff\">Peleが</text><text x=\"1020\" y=\"275\" fill=\"#ffffff\">SVGを描画</text></g><line x1=\"300\" y1=\"240\" x2=\"336\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"240\" x2=\"616\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"860\" y1=\"240\" x2=\"896\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"200\" y=\"420\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"370\" y=\"475\" fill=\"#17211b\">pre.mermaid の</text><text x=\"370\" y=\"515\" fill=\"#17211b\">テキスト</text><rect x=\"660\" y=\"420\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"830\" y=\"495\" fill=\"#2f6b12\">図（SVG）</text><text x=\"600\" y=\"620\" fill=\"#c4501a\">DOMが整ってから描くのが要点</text></g><line x1=\"540\" y1=\"480\" x2=\"656\" y2=\"480\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/></svg>",
+ "diagram_caption": "ページ移動から画面に描く直前にmermaid図をSVG化する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

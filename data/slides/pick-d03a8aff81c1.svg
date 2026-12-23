@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Google、3D頭部モデルGNMを公開</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">顔・表情・向きを別々に操れる頭部モデルが、商用でも無料で使える</text>
+<rect x="48" y="260" width="200" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="148" y="322" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">写真・動画</text>
+<text x="148" y="362" font-size="26" fill="#5d6962" text-anchor="middle">実写から</text>
+<line x1="256" y1="330" x2="310" y2="330" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="318" y="260" width="260" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="448" y="322" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">知覚スタック</text>
+<text x="448" y="362" font-size="26" fill="#5d6962" text-anchor="middle">パラメータを推定</text>
+<line x1="586" y1="330" x2="640" y2="330" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="648" y="205" width="300" height="250" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="798" y="247" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">GNM Head（頭部）</text>
+<rect x="672" y="265" width="252" height="46" rx="23" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="798" y="297" font-size="26" fill="#17211b" text-anchor="middle">顔立ち（個人差）</text>
+<rect x="672" y="321" width="252" height="46" rx="23" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="798" y="353" font-size="26" fill="#17211b" text-anchor="middle">表情</text>
+<rect x="672" y="377" width="252" height="46" rx="23" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="798" y="409" font-size="26" fill="#17211b" text-anchor="middle">頭の向き</text>
+<line x1="956" y1="330" x2="1010" y2="330" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="1018" y="260" width="214" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1125" y="322" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">3Dの頭</text>
+<text x="1125" y="362" font-size="26" fill="#5d6962" text-anchor="middle">目・歯・舌も</text>
+<line x1="48" y1="484" x2="1232" y2="484" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="60" cy="526" r="7" fill="#2f6b12"/>
+<text x="80" y="536" font-size="28" fill="#17211b">全身版 GNM Body はプレビュー段階</text>
+<circle cx="60" cy="581" r="7" fill="#2f6b12"/>
+<text x="80" y="591" font-size="28" fill="#17211b">写真や動画から3Dを復元する道具も付属</text>
+<circle cx="60" cy="636" r="7" fill="#2f6b12"/>
+<text x="80" y="646" font-size="28" fill="#17211b">将来は頭と体を一つのモデルに統合</text>
+<rect x="720" y="504" width="512" height="168" rx="14" fill="#e3eeda"/>
+<text x="976" y="584" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">Apache 2.0</text>
+<text x="976" y="638" font-size="28" fill="#17211b" text-anchor="middle">研究も商用も無料</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "090a5198b0ae",
+ "url": "https://news.ycombinator.com/item?id=50975131",
+ "title": "Show HN: A web browser for going down rabbit holes",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50975131",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:08:51Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "個人開発者が、タブの代わりに「無限キャンバス」（上下左右にどこまでも広げられる作業面）の上でWebページを開くブラウザ「Canvas Browser」をShow HN（自作物を紹介するHacker Newsの投稿形式）で公開した。作者は仕事でキャンバス型のUIを扱ううちに、同じ操作感をWeb閲覧に持ち込めないかと考えたという。\n\nOptionキーを押しながらリンクをクリックすると、新しいページが元のページの隣に開く。ページは移動やサイズ変更ができ、ズームアウトすれば調べものの道筋全体を見渡せる。スペースキーで「Focus mode」に切り替えると、通常のブラウザのように閲覧できる。作者の狙いはタブを減らすことではなく、「なぜそのページを開いたのか」を後から思い出せるようにすることだとしている。\n\n現時点では無料で、対応はmacOS 15以降のApple silicon機だけ。作者は他のOSへの対応を最優先にしている。アプリ本体はSwift、キャンバスの描画エンジンはRust、Webページの表示はChromium（Google Chromeの土台になっているオープンソースのブラウザ）で作られている。作者自身も、全員にとって良いUIかは分からないとしつつ、深い調査には役立っていると述べている。",
+ "points": [
+  "タブの代わりに無限キャンバス上でページを開き、リンク元の隣に新しいページを置く",
+  "ズームアウトで閲覧の経路全体を見渡せ、Focus modeで普通の閲覧にも戻れる",
+  "狙いはタブを減らすことでなく、開いた理由を後から思い出せるようにすること",
+  "macOS 15以降のApple silicon機のみ対応で、他OSへの対応が最優先",
+  "Swift、Rust製のキャンバスエンジン、Chromiumを組み合わせて作られている"
+ ],
+ "why_you": "ブラウザという身近なツールのUIを作り直す試みで、フロントエンド・UIの設計に関心がある人に向いている。SwiftとRustとChromiumを組み合わせたローカルアプリの構成も、開発者ツールの作り方として参考になる。",
+ "discussion": "「調べた道筋を失わずに済む」という問題意識には共感する声が多い。一方で、独立したブラウザにせず既存ブラウザの拡張機能やWebアプリにすべきだという意見がいくつも出た。オープンソースでないこと、macOS限定なこと、順番待ちリストがあることへの批判もある。技術面では、ページを大量に開いたときのメモリやリソース消費（全部を常に描画しているのか）を気にする質問が目立った。UXについては、新しく開いたページを手で配置するのは面倒で、閲覧履歴から木構造の図を自動で作れば足りるという指摘がある。キャンバス上でスクロールが止まる、ログイン状態が保存されないといった不具合の報告も出た。Tree Style Tabs、tldraw、Project Xanaduなど、似た発想の先例を挙げるコメントも多かった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">タブ型とキャンバス型の違い</text><text x=\"300\" y=\"140\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\" text-anchor=\"middle\">従来のタブ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"200\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#5d6962\"/><text x=\"115\" y=\"240\">A</text><rect x=\"180\" y=\"200\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#5d6962\"/><text x=\"235\" y=\"240\">B</text><rect x=\"300\" y=\"200\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#5d6962\"/><text x=\"355\" y=\"240\">C</text><rect x=\"420\" y=\"200\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#5d6962\"/><text x=\"475\" y=\"240\">D</text><text x=\"300\" y=\"360\" fill=\"#c4501a\">横一列に並ぶだけ</text><text x=\"300\" y=\"410\" fill=\"#c4501a\">開いた理由を忘れがち</text></g><line x1=\"600\" y1=\"120\" x2=\"600\" y2=\"620\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"900\" y=\"140\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">無限キャンバス</text><g stroke=\"#2f6b12\" stroke-width=\"3\"><line x1=\"900\" y1=\"250\" x2=\"760\" y2=\"360\"/><line x1=\"900\" y1=\"250\" x2=\"1040\" y2=\"360\"/><line x1=\"1040\" y1=\"390\" x2=\"1040\" y2=\"480\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"845\" y=\"200\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#2f6b12\"/><text x=\"900\" y=\"240\">A</text><rect x=\"705\" y=\"340\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#2f6b12\"/><text x=\"760\" y=\"380\">B</text><rect x=\"985\" y=\"340\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#2f6b12\"/><text x=\"1040\" y=\"380\">C</text><rect x=\"985\" y=\"470\" width=\"110\" height=\"60\" fill=\"#e3eeda\" stroke=\"#2f6b12\"/><text x=\"1040\" y=\"510\">D</text><text x=\"900\" y=\"590\" fill=\"#2f6b12\">リンク元の隣に開く</text></g></svg>",
+ "diagram_caption": "タブの一列表示と、リンク元とつながったキャンバス表示",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="bold" fill="#17211b">curl の2026年をグラフで振り返る</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12">緊急修正ゼロで7回リリース。一方でAI報告が急増</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="258" font-size="26" fill="#5d6962">変えたリリース手順</text>
+<rect x="64" y="285" width="220" height="90" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="174" y="342" font-size="30" text-anchor="middle" fill="#17211b">試験版 ×3</text>
+<text x="174" y="420" font-size="26" text-anchor="middle" fill="#5d6962">正式版の前に</text>
+<line x1="292" y1="330" x2="330" y2="330" stroke="#5d6962" stroke-width="4"/>
+<polygon points="336,330 322,320 322,340" fill="#5d6962"/>
+<rect x="344" y="285" width="180" height="90" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="434" y="342" font-size="30" text-anchor="middle" fill="#17211b">正式版</text>
+<text x="434" y="420" font-size="26" text-anchor="middle" fill="#5d6962">年7回</text>
+<line x1="532" y1="330" x2="570" y2="330" stroke="#5d6962" stroke-width="4"/>
+<polygon points="576,330 562,320 562,340" fill="#5d6962"/>
+<rect x="584" y="285" width="240" height="90" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="704" y="342" font-size="30" text-anchor="middle" font-weight="bold" fill="#2f6b12">緊急版 0回</text>
+<text x="704" y="420" font-size="26" text-anchor="middle" fill="#5d6962">直後の不具合直し</text>
+<rect x="872" y="230" width="344" height="240" rx="16" fill="#e3eeda"/>
+<text x="1044" y="275" font-size="26" text-anchor="middle" fill="#5d6962">2026年</text>
+<text x="1044" y="385" font-size="120" font-weight="bold" text-anchor="middle" fill="#2f6b12">7回</text>
+<text x="1044" y="440" font-size="26" text-anchor="middle" fill="#17211b">緊急版なしのリリース</text>
+<rect x="64" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="84" y="570" font-size="26" fill="#17211b">性能測定を導入</text>
+<text x="84" y="612" font-size="26" fill="#17211b">ほぼ全面で高速・省メモリ</text>
+<rect x="456" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="476" y="570" font-size="26" fill="#c4501a">安全上の欠陥の報告が急増</text>
+<text x="476" y="612" font-size="26" fill="#17211b">ほぼ全てAIを使ったもの</text>
+<rect x="848" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="868" y="570" font-size="26" fill="#17211b">転送量の99%超はボット</text>
+<text x="868" y="612" font-size="26" fill="#17211b">企業の資金支援は少ない</text>
+</g>
+</svg>

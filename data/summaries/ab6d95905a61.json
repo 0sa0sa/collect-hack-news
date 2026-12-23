@@ -1,0 +1,26 @@
+{
+ "id": "ab6d95905a61",
+ "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+ "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51010508",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:30:12Z",
+ "status": "ok",
+ "reading_minutes": 22,
+ "summary": "この記事は、Anthropic が公開した新しいプログラミング言語 Rattle のソースを既存のオープンソース（OSS）と突き合わせ、コードの出どころを調べた監査レポートです。取得できた本文の中心は third_party フォルダ（外部由来のコードを置く場所）の一覧です。移植元ごとに行数、ライセンス、シンボリックリンク（別の場所のファイルを指す参照）の数が並んでいます。タイトルにある「7割が OSS 由来、新規は 6% 未満」という集計は取得した本文には含まれていません。コメントでの引用からうかがえるだけです。\n\n具体例として、Rust 標準ライブラリにある SipHash（ハッシュ関数の一種）の実装と、Rattle の対応ファイルを並べています。Rattle の NOTICE（第三者コードの帰属を記すファイル）自身に、以前の版では一部を元のコードの記憶から書いたとあります。そのファイルは 12 月 14 日に third_party の下へリンクされたとされます。文字列探索 memchr の Two-Way 法も、元のヘッダを付けずに書き直された例として挙がっています。ただし記事自身も、SipHash の回転定数は公開仕様から来たもので、Two-Way は公開済みのアルゴリズムだと注記しています。\n\nほかに cranelift（機械語を生成するコード生成器）約 4.7k 行、hashbrown（ハッシュ表）約 2.7k 行など、多くの移植が並びます。一方で serde や tokio など大半のライブラリは、NOTICE に設計の参考として名前があるだけです。これらは重複コード 0 行に分類されています。",
+ "points": [
+  "Rattle のソースを OSS と照合し、出どころを一覧にした監査レポート",
+  "NOTICE 自身が、以前の版では一部を Rust のコードの記憶から書いたと記している",
+  "SipHash や Two-Way 法は公開仕様・公開アルゴリズムだと記事も注記している",
+  "cranelift や hashbrown など、数百〜数千行単位の移植が third_party に置かれている",
+  "大半のライブラリは設計の参考として NOTICE に載るだけで、重複コードは 0 行"
+ ],
+ "why_you": "AI 企業が LLM を使って大規模に作ったコードに、どれだけ既存 OSS が流れ込んでいるかを検証した例です。AI エージェントによる開発や開発者ツールのライセンス問題に関心がある人には、具体的な判断材料になります。",
+ "discussion": "批判的な意見と、記事の手法を疑う意見に分かれています。「盗用する機械が盗用した」「著作権ロンダリングだ」という反応もあります。一方で、普通のソフトも大半は OSS 依存なので驚くことではない、という声も目立ちます。手法への反論も強く、third_party やテスト、証明まで総数に含めて分母を大きくしながら、Anthropic が書いたテストや証明は新規コードとして数えていない、と指摘されています。記事自体が AI で書かれた読みにくい文章だという批判もあります。研究プレビュー段階のものを叩きすぎだという擁護がある一方、自社モデルだけが得意な言語で開発者を囲い込むことへの懸念も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Rattle の外部由来コードの3分類</text><rect x=\"440\" y=\"130\" width=\"320\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"187\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">既存の OSS</text><line x1=\"520\" y1=\"220\" x2=\"200\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"220\" x2=\"600\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"680\" y1=\"220\" x2=\"1000\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"350\" width=\"320\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"220\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">記憶から書き直し</text><text x=\"220\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">元ヘッダなし</text><text x=\"220\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: sip, memchr</text><rect x=\"440\" y=\"350\" width=\"320\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">移植して配置</text><text x=\"600\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">third_party へ</text><text x=\"600\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: cranelift</text><rect x=\"820\" y=\"350\" width=\"320\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"980\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">設計の参考のみ</text><text x=\"980\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">重複コード 0 行</text><text x=\"980\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: serde, tokio</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">どれも NOTICE に帰属を記載</text></svg>",
+ "diagram_caption": "OSS 由来コードが Rattle に入った三つの経路",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

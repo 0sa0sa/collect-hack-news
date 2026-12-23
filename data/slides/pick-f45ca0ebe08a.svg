@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Wixへのドメイン移管で締め出し</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">投稿者の話では、Wixが返金後にドメインを自社のものと主張</text>
+
+<rect x="48" y="196" width="260" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="262" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">① 移管</text>
+<text x="178" y="310" font-size="26" fill="#17211b" text-anchor="middle">他社からWixへ</text>
+
+<rect x="356" y="196" width="260" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="262" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">② 返金して</text>
+<text x="486" y="310" font-size="26" fill="#17211b" text-anchor="middle">アカウント凍結</text>
+
+<rect x="664" y="196" width="260" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="794" y="262" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">③ 書類提出</text>
+<text x="794" y="304" font-size="26" fill="#17211b" text-anchor="middle">それでも解除なし</text>
+<text x="794" y="342" font-size="26" fill="#17211b" text-anchor="middle">移管用コード出ず</text>
+
+<rect x="972" y="196" width="260" height="176" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1102" y="250" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">④ Wixの主張</text>
+<text x="1102" y="298" font-size="26" fill="#c4501a" text-anchor="middle">「ドメインは</text>
+<text x="1102" y="338" font-size="26" fill="#c4501a" text-anchor="middle">当社のもの」</text>
+
+<line x1="312" y1="284" x2="350" y2="284" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="620" y1="284" x2="658" y2="284" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="928" y1="284" x2="966" y2="284" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="48" y="392" width="1184" height="60" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="432" font-size="26" fill="#5d6962" text-anchor="middle">多くのコメント：移管が失敗なら、ドメインは元の事業者に戻るはず</text>
+
+<rect x="48" y="478" width="400" height="194" rx="14" fill="#e3eeda"/>
+<text x="248" y="582" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">2〜3週間</text>
+<text x="248" y="638" font-size="26" fill="#5d6962" text-anchor="middle">苦情先ICANNの返事間隔</text>
+
+<circle cx="500" cy="530" r="8" fill="#2f6b12"/>
+<text x="524" y="540" font-size="28" fill="#17211b">身分証を普通のメールで送れと要求</text>
+<circle cx="500" cy="586" r="8" fill="#2f6b12"/>
+<text x="524" y="596" font-size="28" fill="#17211b">名義一致の書類でも凍結は解けず</text>
+<circle cx="500" cy="642" r="8" fill="#2f6b12"/>
+<text x="524" y="652" font-size="28" fill="#17211b">教訓：登録先とホスティングを分ける</text>
+</g>
+</svg>

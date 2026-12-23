@@ -1,0 +1,26 @@
+{
+ "id": "331d0d77e447",
+ "url": "https://alastair.is/apple-has-a-private-css-property-to-add-liquid-glass-effects-to-web-content/",
+ "title": "Apple has a private CSS property to add Liquid Glass effects to web content",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/xl2iuk/apple_has_private_css_property_add_liquid",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:27:31Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "WebKit（Safari などの土台になっているブラウザエンジン）の変更履歴を追いかけている筆者が、Apple 独自の CSS プロパティ `-apple-visual-effect` を見つけたと報告する記事です。iOS 26 では `-apple-system-glass-material` のような値で Liquid Glass（2025年の WWDC で発表された、すりガラス風の新しい UI 表現）をかけられます。それより前のバージョンでも、`-apple-system-blur-material-thin` のような値で標準のぼかし素材を使えるとしています。きっかけは、WWDC の翌日に出た、ぼかし素材の名前を「glass」に改める変更でした。\n\nこのプロパティは普通の Web ページでは効きません。アプリに Web 表示を組み込む WKWebView（iOS アプリ内でWebページを表示する部品）でも、初期状態では無効です。WKPreferences の非公開設定 useSystemAppearance を有効にする必要があり、使えば App Store の審査は通らないと筆者は書いています。筆者は実際に設定を書き換えて動くことを確かめました。CSS の機能判定の仕組みで、対応している環境だけガラス効果に切り替える書き方ができる点も評価しています。\n\n筆者の結論は、外部の開発者には使えないので実用上の意味はないというものです。ただ、Apple が作った以上は自社のどこかで使っているはずで、それに誰も気づいていないことが大事だとみています。アプリ内の Web 表示は評判が悪いけれど、うまく溶け込んだものは気づかれないだけではないか、というのが筆者の仮説です。",
+ "points": [
+  "Apple には Liquid Glass などの効果を Web 表示にかける独自 CSS プロパティがある。",
+  "通常の Web では効かず、アプリ内でも非公開設定を有効にしないと使えない。",
+  "非公開設定を使えば App Store の審査に通らないため、外部の開発者は使えない。",
+  "CSS の機能判定で、対応環境だけガラス効果に切り替える書き方ができる。",
+  "筆者は、気づかれずに溶け込んだアプリ内 Web 表示が身近にあるはずだと推測する。"
+ ],
+ "why_you": "Web 技術で作った画面をネイティブ UI のように見せる方法の話で、フロントエンドや UI の実装に関心がある人にとって、プラットフォーム独自の CSS 拡張の実例になります。",
+ "discussion": "反応は分かれています。Apple がどこかで使っているはずという筆者の推論に対しては、社内評価のために作られただけで、いずれ消されるかもしれないという冷めた見方がありました。ベンダー独自の CSS には反対で、CSS は統一されるべきだという声もあります。実際にアプリで Web 表示を使っている立場からは、自分たちも使いたいのに Apple だけに閉じているのは競争を妨げるという不満が出ました。また、見た目が自然でも、スクリーンリーダーの利用者ならフォーカスの動きや読み上げ方の違いで Web 表示だとすぐ分かる、という指摘もあります。記事内のリンクに付いた参照元パラメータを問題視するコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ガラス効果の CSS が効く条件</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Apple 独自の</text><text x=\"210\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">CSS プロパティ</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">非公開設定を</text><text x=\"600\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">有効にする</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">アプリ内表示で</text><text x=\"990\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ガラス効果</text><line x1=\"360\" y1=\"275\" x2=\"440\" y2=\"275\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"440,263 450,275 440,287\" fill=\"#5d6962\"/><line x1=\"750\" y1=\"275\" x2=\"830\" y2=\"275\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"830,263 840,275 830,287\" fill=\"#5d6962\"/><rect x=\"160\" y=\"440\" width=\"380\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"350\" y=\"505\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">通常の Web では無効</text><rect x=\"660\" y=\"440\" width=\"380\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"850\" y=\"505\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">使うと審査に通らない</text><line x1=\"600\" y1=\"350\" x2=\"800\" y2=\"432\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/></svg>",
+ "diagram_caption": "独自 CSS は非公開設定があるときだけアプリ内で効く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

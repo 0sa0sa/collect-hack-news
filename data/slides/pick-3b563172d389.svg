@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="bold">Apple IIe の ROM を一から書き直し</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="bold">挙動だけを手がかりに作り直し、MIT で自由に配れる ROM に</text>
+<text x="48" y="232" font-size="26" fill="#5d6962">クリーンルーム方式＝元のコードを見ずに作る</text>
+<rect x="48" y="256" width="250" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="304" font-size="30" font-weight="bold" text-anchor="middle">調査</text>
+<text x="173" y="348" font-size="26" text-anchor="middle">元 ROM を</text>
+<text x="173" y="384" font-size="26" text-anchor="middle">動かして測る</text>
+<rect x="359" y="256" width="250" height="160" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="484" y="304" font-size="30" font-weight="bold" text-anchor="middle" fill="#2f6b12">契約</text>
+<text x="484" y="348" font-size="26" text-anchor="middle">挙動を</text>
+<text x="484" y="384" font-size="26" text-anchor="middle">テストに記録</text>
+<rect x="670" y="256" width="250" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="304" font-size="30" font-weight="bold" text-anchor="middle">実装</text>
+<text x="795" y="348" font-size="26" text-anchor="middle">資料と仕様</text>
+<text x="795" y="384" font-size="26" text-anchor="middle">だけで書く</text>
+<rect x="981" y="256" width="250" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1106" y="304" font-size="30" font-weight="bold" text-anchor="middle">審査</text>
+<text x="1106" y="348" font-size="26" text-anchor="middle">コピーの</text>
+<text x="1106" y="384" font-size="26" text-anchor="middle">混入を確認</text>
+<line x1="306" y1="336" x2="351" y2="336" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="617" y1="336" x2="662" y2="336" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="928" y1="336" x2="973" y2="336" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="48" y1="440" x2="1232" y2="440" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="460" width="360" height="212" rx="16" fill="#e3eeda"/>
+<text x="228" y="572" font-size="96" font-weight="bold" text-anchor="middle" fill="#2f6b12">16KiB</text>
+<text x="228" y="632" font-size="26" text-anchor="middle" fill="#5d6962">書き直した基本プログラム</text>
+<circle cx="466" cy="502" r="9" fill="#2f6b12"/>
+<text x="490" y="512" font-size="28">ROM を差し替えるだけで動く</text>
+<circle cx="466" cy="568" r="9" fill="#2f6b12"/>
+<text x="490" y="578" font-size="28">BASIC 中核は MIT 公開版を移植</text>
+<circle cx="466" cy="634" r="9" fill="#c4501a"/>
+<text x="490" y="644" font-size="28">法的保証はなく、LLM 汚染を疑う声</text>
+</g>
+</svg>

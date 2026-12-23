@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">フォルダを開くだけで攻撃コードが動く</text>
+<text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">VS Code の修正を、派生版の AI IDE が取り込めていない</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="250" width="300" height="230" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="214" y="322" font-size="36" font-weight="700" fill="#17211b" text-anchor="middle">VS Code</text>
+<text x="214" y="372" font-size="26" fill="#5d6962" text-anchor="middle">元のソフト</text>
+<text x="214" y="428" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">11月10日に修正</text>
+<text x="426" y="330" font-size="26" fill="#5d6962" text-anchor="middle">反映？</text>
+<line x1="380" y1="365" x2="472" y2="365" stroke="#5d6962" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="490" y="236" font-size="26" fill="#5d6962">派生版（フォーク）の AI IDE</text>
+<rect x="490" y="256" width="410" height="72" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="512" y="302" font-size="26" font-weight="700" fill="#2f6b12">修正済み<tspan font-weight="400" fill="#17211b" dx="16">Devin Desktop</tspan></text>
+<rect x="490" y="344" width="410" height="136" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="512" y="384" font-size="26" font-weight="700" fill="#c4501a">検証時点で未修正</text>
+<text x="512" y="422" font-size="26" fill="#17211b">Antigravity・Grok Build</text>
+<text x="512" y="460" font-size="26" fill="#17211b">Positron</text>
+<rect x="940" y="250" width="292" height="230" rx="12" fill="#e3eeda"/>
+<text x="1086" y="298" font-size="26" fill="#17211b" text-anchor="middle">Antigravity の土台</text>
+<text x="1086" y="390" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">約40版</text>
+<text x="1086" y="444" font-size="26" fill="#17211b" text-anchor="middle">古い VS Code</text>
+<line x1="48" y1="508" x2="1232" y2="508" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="78" cy="550" r="8" fill="#2f6b12"/>
+<text x="100" y="560" font-size="28" fill="#17211b">信頼確認の前に指定プログラムが動く欠陥</text>
+<circle cx="78" cy="602" r="8" fill="#2f6b12"/>
+<text x="100" y="612" font-size="28" fill="#17211b">開発者 PC はコードや認証情報の入口</text>
+<circle cx="78" cy="654" r="8" fill="#2f6b12"/>
+<text x="100" y="664" font-size="28" fill="#17211b">修正まで見知らぬリポジトリは使い捨て VM で</text>
+</g>
+</svg>

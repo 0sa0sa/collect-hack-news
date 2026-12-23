@@ -1,0 +1,26 @@
+{
+ "id": "112fd52cc381",
+ "url": "https://changelog.complete.org/archives/45354-using-a-terminal-built-in-1983-showed-me-systemd-is-hooking-into-bash-to-silently-reveal-machine-information",
+ "title": "Using a Terminal Built in 1983 Showed Me systemd Is Hooking Into bash To Silently Reveal Machine Information",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/xqvw36/using_terminal_built_1983_showed_me",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:57:10Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "筆者は1983年製のシリアル端末 ADDS Viewpoint/3A+（画面とキーボードだけを持ち、シリアル線でコンピュータにつなぐ機器）を古い Alpha マシンのコンソールにして、Debian sid（Debian の開発版）を入れた。すると起動直後から画面に意味不明な文字列が出て、ログインするとシェルがほとんど使えなくなった。調べると原因は systemd（Linux の起動やサービスを管理するソフト）だった。systemd が /etc/profile.d に 80-systemd-osc-context.sh というスクリプトを置き、bash がプロンプトを出すときとコマンドを実行する直前に処理を差し込んでいた。\n\nこのスクリプトは、UAPI.15 という仕様にある OSC 3008 を端末へ送る。OSC はエスケープシーケンス（端末への指示を表す特殊な文字列）の一種で、OSC 3008 は「いまどの文脈でコマンドが動いているか」を端末に伝える。VT220 以降の端末は OSC を読み飛ばすが、VT100 やそれより古い端末はそのまま文字として表示してしまう。スクリプト冒頭に書かれた手順で無効にしても、systemd を更新すると元に戻った。\n\n筆者は問題を二つ挙げている。一つは互換性で、いちばん広く使われている VT100 互換の環境や minicom（シリアル通信ソフト）で画面が乱れ、script(1)（端末の入出力を記録するコマンド）のログも読みにくくなる。もう一つは安全性だ。この信号には認証がないので、外から紛れ込んだ文字列で端末の表示や右クリックメニューの操作を偽装されるおそれがある。さらに、文書で「機密」と扱うよう書かれている machine-id（マシン固有の識別子）まで端末に送っている。完全に止める手順は簡単ではないため、別の記事で説明するとしている。",
+ "points": [
+  "1983年製のシリアル端末で Debian sid を動かすと、画面に謎の文字列が出てシェルがほぼ使えなくなった。",
+  "原因は systemd が置いたスクリプトで、bash のプロンプト処理に OSC 3008 を出す処理を足していた。",
+  "VT220 以降の端末は OSC を無視するが、VT100 以前の端末はそのまま画面に表示してしまう。",
+  "案内どおりに無効にしても、systemd を更新すると元に戻った。",
+  "認証のない信号であることと、機密とされる machine-id を送っていることも問題だと筆者は見ている。"
+ ],
+ "why_you": "自分のマシンのシェルの設定に、パッケージが知らないうちに処理を足していることがある、という事例です。ターミナルの表示がおかしいときや、script のログが乱れるときに疑う場所の参考になります。",
+ "discussion": "技術的な指摘がいくつか出ています。terminfo（端末の機能を記したデータベース）には「OSC に対応しているか」を表す項目がないため、筆者の言う「terminfo で吸収できたはず」には無理がある、という反論がありました。多くのプログラムは、対応しない端末は OSC を読み飛ばす前提で送っており、systemd や Rust・Go 製のツールの多くはそもそも termcap を読まないという指摘もあります。VT520/525 も一部の OSC に対応しているという訂正もありました。対策としては、screen や tmux を挟む、小さなプログラムかシリアル線の中継機器で OSC を取り除く、といった案が出ています。手で /etc のファイルを消させる無効化の手順は、パッケージ管理の仕組みと相性が悪いという批判がありました。Ubuntu などには同じファイルがなく、sid 特有の問題ではないかという報告もあります。端末とシェルの仕組み全体が古すぎるという意見も見られます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\">systemd の信号が古い端末で見える仕組み</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"220\" font-size=\"30\">systemd の設定</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"220\" font-size=\"30\">bash に処理を追加</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"220\" font-size=\"30\">OSC 3008 を出力</text><line x1=\"380\" y1=\"210\" x2=\"432\" y2=\"210\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"210\" x2=\"812\" y2=\"210\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"270\" x2=\"380\" y2=\"412\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"270\" x2=\"840\" y2=\"412\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"160\" y=\"420\" width=\"400\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"360\" y=\"480\" font-size=\"30\">VT220 以降の端末</text><text x=\"360\" y=\"530\" font-size=\"30\" fill=\"#2f6b12\">読み飛ばされる</text><rect x=\"640\" y=\"420\" width=\"400\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"840\" y=\"480\" font-size=\"30\">VT100 以前の端末</text><text x=\"840\" y=\"530\" font-size=\"30\" fill=\"#c4501a\">文字として表示</text><text x=\"600\" y=\"630\" font-size=\"28\" fill=\"#c4501a\">信号には machine-id も含まれる</text></g></svg>",
+ "diagram_caption": "systemd の OSC 信号が古い端末では文字として出る流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

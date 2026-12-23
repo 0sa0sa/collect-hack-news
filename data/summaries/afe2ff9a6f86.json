@@ -1,0 +1,26 @@
+{
+ "id": "afe2ff9a6f86",
+ "url": "https://portwatch-vi.xyz/",
+ "title": "GTA VI Now Playable at 30 FPS on Linux",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50957790",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:05:19Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "このページは「PortWatch」というサイトです。流出した Xbox Series 向けの GTA VI のビルドを PC で動かそうとする試みを集め、一つの物差しで採点・比較しています。対象になる試みは3種類あります。再コンパイル（別の環境向けにプログラムを作り直すこと）、エミュレーション（元の機械をソフトで再現して動かすこと）、移植です。「PortWatch Lab」に集まったテスターの報告をもとに、ビルドの順位表、Mod（有志による追加・改造ソフト）、流出をめぐるニュース、手持ちの PC で何 fps 出るかの見積もりを載せています。\n\nなお、記事のタイトルは「Linux で 30fps で遊べる」です。しかし本文の冒頭は「PC で動くか？ まだ」となっていて、Linux や 30fps という具体的な記述は本文からは確認できません。\n\n採点のしかたは独自です。最初の30%は段階を順に上る仕組みで、どの段階も一つ前の段階が前提になり、「Playable（最後まで遊べる状態）」に届くと30%です。残りの70%はフレームレート、Xbox Series X の見た目にどれだけ近いか、必要なメモリ量の3つで測ります。100%は「中程度の PC で本体並みの見た目を 30fps で出せる状態」と決められています。ある段階に到達したと認めるには3人以上の報告が必要で、「In the world」より上の段階ではスクリーンショットかログも求められます。また、Playable に届くまでは残り70%の項目は採点しません。",
+ "points": [
+  "流出した GTA VI の Xbox 版を PC で動かす試みを、一つの物差しで採点するサイト",
+  "最初の30%は段階を順に上る方式で、Playable（遊べる状態）に届くと30%になる",
+  "残りの70%はフレームレート、Xbox 版の見た目への近さ、必要メモリで評価する",
+  "段階の認定には3人以上の報告が必要で、上の段階では証拠の画像かログが要る",
+  "タイトルは「Linux で30fps」だが、本文の冒頭は「まだ PC では動かない」としている"
+ ],
+ "why_you": "読者の興味トピックとの一致はありません。AI を使った大規模なソフト移植や、ゲームと知的財産をめぐる話題に関心がある人には参考になると思われます。",
+ "discussion": "性能の報告がまず多く、40fps 以上出た、フレーム生成（AI で中間のコマを作って補う技術）を使えばさらに上がる、といった声が並びます。一方で、平均 fps だけでなく、ときどき大きく落ち込む場面の指標も見たいという要望もありました。\n\n賛否は大きく分かれています。開発元に早く公式の PC 版を出してほしい、AI を使った共同開発の事例として面白い、と評価する人がいます。逆に、知的財産の盗用を祝うのはおかしい、法律による保護を壊せば小さなオープンソース（ソースコードが公開されたソフト）の作者も守られなくなる、と警告する人もいます。ほかに、サイト自体が AI に任せて作られたように見えるという指摘や、作り方やテストの質を問う意見、規制が強まるだろうという予想も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"85\" font-size=\"40\" text-anchor=\"middle\" fill=\"#17211b\">進捗バーの決まり方</text><rect x=\"100\" y=\"140\" width=\"300\" height=\"90\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><rect x=\"400\" y=\"140\" width=\"700\" height=\"90\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"196\" font-size=\"32\" text-anchor=\"middle\" fill=\"#17211b\">到達 30%</text><text x=\"750\" y=\"196\" font-size=\"32\" text-anchor=\"middle\" fill=\"#17211b\">遊びやすさ 70%</text><rect x=\"100\" y=\"280\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"250\" y=\"330\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">段階を順に上る</text><line x1=\"250\" y1=\"362\" x2=\"250\" y2=\"405\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"238,400 262,400 250,418\" fill=\"#5d6962\"/><rect x=\"100\" y=\"420\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"250\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">Playableで到達</text><text x=\"250\" y=\"560\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">3人以上で認定</text><rect x=\"440\" y=\"280\" width=\"660\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"770\" y=\"323\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">フレームレート</text><rect x=\"440\" y=\"362\" width=\"660\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"770\" y=\"405\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">Xbox版の見た目への近さ</text><rect x=\"440\" y=\"444\" width=\"660\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"770\" y=\"487\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\">必要なメモリ量</text><text x=\"770\" y=\"560\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">Playable後だけ評価</text><text x=\"600\" y=\"635\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">100%＝中程度のPCで本体並み30fps</text></g></svg>",
+ "diagram_caption": "到達段階が30%、遊びやすさの3項目が70%を占める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

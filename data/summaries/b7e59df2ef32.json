@@ -1,0 +1,26 @@
+{
+ "id": "b7e59df2ef32",
+ "url": "https://words.filippo.io/yubikey-agent-pqc/",
+ "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50984249",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:18:20Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "YubiKey（USBに挿して使う認証用のハードウェアキー）でSSHログインを扱うツール「yubikey-agent」のv0.2.0が公開されました。量子コンピュータで破られるおそれのある256ビット楕円曲線暗号から移る必要が出てきたためです。新版はポスト量子暗号（量子計算機でも解読が難しいとされる暗号）を使うSSH鍵に対応し、現行のYubiKey 4/5と今後出るYubiKey 6の両方で使えます。\n\n以前は全サーバーにNIST P-256の鍵1本で済ませていました。いまは「これ一択」と言える鍵の形式がありません。OpenSSHが対応する耐量子鍵はML-DSA（耐量子の署名方式）と従来の楕円曲線を組み合わせたハイブリッド鍵で、組み合わせる曲線をハードウェアが扱えるかどうかは機種で違います。そこで機種に合わせて数種類の鍵を作り、サーバーごとに対応する中で最も強い鍵を選ぶ方式にしました。認証は登録した中で一番弱い鍵の強さで決まるので、同じサーバーに複数の鍵を登録しないよう注意を促しています。\n\nハイブリッド鍵は、片方をハードウェア内に置き、もう片方をPINで守った領域に暗号化して保存します。テストでは偽のYubiKeyをソフトウェアで作り、実機と同じ応答を返すかを並べて確かめる仕組みを入れました。作者は、コーディングエージェントがなければ現実的でない作業だったと書いています。ほかに、複数のYubiKeyを同時に使えるようになり、他のツールとの併用やLinuxでの使い勝手も改善されました。",
+ "points": [
+  "yubikey-agent v0.2.0がポスト量子暗号のSSH鍵に対応した",
+  "機種ごとに数種類の鍵を作り、サーバーごとに最も強い対応鍵を選ぶ方式になった",
+  "認証は一番弱い鍵で決まるため、1台のサーバーに複数の鍵を登録しないことが大切",
+  "ハイブリッド鍵は片方をハードウェアに、もう片方をPINで守った暗号化領域に置く",
+  "偽のYubiKeyで自動テストを可能にし、作業にはコーディングエージェントを使った"
+ ],
+ "why_you": "本題はSSH鍵の耐量子化ですが、ハードウェアを再現する偽物を作って実機と照合するテストを、コーディングエージェントのおかげで半日で作れたという、AIエージェントを開発に使った実例が含まれています。",
+ "discussion": "反応は前向きなものが中心で、すぐに動いたという声もあります。一方で疑問もいくつか出ています。新しいYubiKey 6ならML-DSAとP-384の両方をハードウェアで扱えるべきでは、という指摘や、ML-DSAより別の耐量子署名SLH-DSAに移るべきでは、という意見がありました。何年もOpenPGP経由でRSA 4096を使ってきたが何が問題なのか、と尋ねる人もいます。標準のOpenSSHとssh-agentもYubiKeyに対応しているので、この機能をOpenSSH本体に取り込む予定があるのか、ないならなぜかを説明してほしいという要望も出ています。FIDO鍵として楕円曲線の側を載せる形でOpenSSHが対応するかを問うコメントや、他社のハードウェアキーでの対応状況を紹介するコメントもありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>YubiKeyの世代ごとに作るSSH鍵</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle'><rect x='40' y='110' width='360' height='70' fill='#2f6b12'/><text x='220' y='155' fill='#ffffff'>旧YubiKey</text><rect x='420' y='110' width='360' height='70' fill='#2f6b12'/><text x='600' y='155' fill='#ffffff'>YubiKey 5.7以降</text><rect x='800' y='110' width='360' height='70' fill='#2f6b12'/><text x='980' y='155' fill='#ffffff'>YubiKey 6</text><rect x='40' y='210' width='360' height='80' fill='#e3eeda'/><text x='220' y='260' fill='#17211b'>mldsa87-p384</text><rect x='40' y='310' width='360' height='80' fill='#e3eeda'/><text x='220' y='360' fill='#5d6962'>ecdsa nistp384</text><rect x='420' y='210' width='360' height='80' fill='#e3eeda'/><text x='600' y='260' fill='#17211b'>mldsa87-p384</text><rect x='420' y='310' width='360' height='80' fill='#e3eeda'/><text x='600' y='360' fill='#17211b'>mldsa44-ed25519</text><rect x='420' y='410' width='360' height='80' fill='#e3eeda'/><text x='600' y='460' fill='#5d6962'>ecdsa nistp384</text><rect x='800' y='210' width='360' height='80' fill='#e3eeda'/><text x='980' y='260' fill='#17211b'>mldsa44-ed25519</text><rect x='800' y='310' width='360' height='80' fill='#e3eeda'/><text x='980' y='360' fill='#5d6962'>ecdsa nistp384</text><rect x='300' y='550' width='600' height='80' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='600' font-size='32' fill='#c4501a'>サーバーには最強の1本だけ登録</text></g></svg>",
+ "diagram_caption": "機種ごとに作る鍵の組み合わせと登録の原則",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

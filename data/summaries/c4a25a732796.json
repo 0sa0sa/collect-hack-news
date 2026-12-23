@@ -1,0 +1,26 @@
+{
+ "id": "c4a25a732796",
+ "url": "https://project-elyx.github.io/ATor/",
+ "title": "Anna's Archive Torrent Swarm Triage",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50955002",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:03:47Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "ATor は、Anna's Archive が配っている大量のトレント（P2P でファイルを分け合って配る仕組み）が、それぞれどれだけ生き残っているかを一覧にするダッシュボードです。コメントによると、Anna's Archive は書籍などを集めたアーカイブです。各トレントは、シーダー（完全なデータを持って配っている参加者）の数で 4 段階に分けられます。0 人が「Dead」、1〜2 人が「Critical」、3〜5 人が「Endangered」、6 人以上が「Healthy」です。段階ごとのトレント数と容量（TB）が集計されます。\n\n一覧は危険度、提供元、本体かメタデータか、で絞り込めます。並べ替えは、シーダー数、Anna's Formula と呼ばれる独自の指標、サイズ、シーダー数の減り幅でできます。表にはリーチャー（ダウンロード中の参加者）の数、推移、基準値、スコアも並びます。表示中のトレントは、マグネットリンク（トレントを開くためのリンク）や CSV でまとめて書き出せます。新しい版に置き換えられた古いトレントは「Obsolete」として分けて表示され、シード候補の計算からは外されます。今あるコレクションを先にシードしてほしい、という作りです。\n\n取得した本文はデータ読み込み前の画面で、実際の件数や容量の数値は分かりませんでした。",
+ "points": [
+  "Anna's Archive の各トレントの生存状況を一覧にするダッシュボード。",
+  "シーダー数で Dead・Critical・Endangered・Healthy の 4 段階に分ける。",
+  "危険度・提供元・種類で絞り込め、シーダー数や独自スコアで並べ替えられる。",
+  "選んだトレントのマグネットリンクや CSV をまとめて書き出せる。",
+  "置き換え済みの古いトレントはシード候補の計算から外して表示する。"
+ ],
+ "why_you": "一致したトピックはありません。分散保存やデジタル資料の保存に関心がある読者には、P2P で大きなアーカイブを守る実例として参考になります。",
+ "discussion": "数 GB からでも保存に協力できる道具として歓迎する声が多くありました。シードボックス（シード専用の貸しサーバー）や手持ちのディスクを提供すると書く人も目立ちます。保存の仕組みについては、トレントを数千個並べるやり方は長く続かず、IPFS のような分散ストレージ（保管する断片を自分で選ばない方式）の方が良いという意見がありました。また「Dead」という名前は、シーダーがいなくても多くの部分が手に入る場合があるので誤解を招く、と改名を求める指摘もあります。法的な危険（VPN の使い方、過去に訴えられた経験）や、GitHub で公開しているとすぐ削除されるのではという心配も出ました。AI 企業がこうしたデータを使ったことを皮肉る声や、蔵書の品質（OCR の誤り、重複）を疑う少数意見もあります。更新の速いフォークや、Transmission と連携して自動でシードする CLI を紹介する人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">シーダー数で分ける4つの危険度</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><rect x=\"60\" y=\"180\" width=\"250\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"185\" y=\"260\" font-size=\"36\" fill=\"#c4501a\">Dead</text><text x=\"185\" y=\"330\" font-size=\"30\" fill=\"#17211b\">0人</text><rect x=\"340\" y=\"180\" width=\"250\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"465\" y=\"260\" font-size=\"36\" fill=\"#c4501a\">Critical</text><text x=\"465\" y=\"330\" font-size=\"30\" fill=\"#17211b\">1〜2人</text><rect x=\"620\" y=\"180\" width=\"250\" height=\"220\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"745\" y=\"260\" font-size=\"36\" fill=\"#5d6962\">Endangered</text><text x=\"745\" y=\"330\" font-size=\"30\" fill=\"#17211b\">3〜5人</text><rect x=\"900\" y=\"180\" width=\"250\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1025\" y=\"260\" font-size=\"36\" fill=\"#2f6b12\">Healthy</text><text x=\"1025\" y=\"330\" font-size=\"30\" fill=\"#17211b\">6人以上</text><line x1=\"1100\" y1=\"490\" x2=\"110\" y2=\"490\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"560\" font-size=\"30\" fill=\"#17211b\">左ほど優先してシードしてほしい</text></g><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs></svg>",
+ "diagram_caption": "シーダー数による4段階と、シードする優先順位",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

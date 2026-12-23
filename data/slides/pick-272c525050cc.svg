@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">DAWG：層の重みを生成して圧縮</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">重みを小さなコードから作り、保存量を約10分の1に</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="222" width="200" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="148" y="264" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">初期コード</text>
+<text x="148" y="302" font-size="26" fill="#5d6962" text-anchor="middle">1組だけ保存</text>
+<rect x="334" y="222" width="200" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="434" y="264" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">24層分の</text>
+<text x="434" y="302" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">コード</text>
+<rect x="620" y="222" width="200" height="104" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="720" y="264" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">重み行列</text>
+<text x="720" y="302" font-size="26" fill="#5d6962" text-anchor="middle">タイルで復元</text>
+<line x1="254" y1="274" x2="326" y2="274" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="540" y1="274" x2="612" y2="274" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<text x="291" y="368" font-size="26" fill="#2f6b12" text-anchor="middle">深さ方向に更新</text>
+<text x="577" y="368" font-size="26" fill="#2f6b12" text-anchor="middle">共有デコーダで展開</text>
+<text x="48" y="418" font-size="26" fill="#5d6962">タイル＝重み64個のまとまり</text>
+<text x="48" y="456" font-size="26" fill="#5d6962">デコーダ＝コードを重みに戻す部品（8個）</text>
+<rect x="860" y="222" width="372" height="240" rx="16" fill="#e3eeda"/>
+<text x="1046" y="270" font-size="26" fill="#17211b" text-anchor="middle">保存量は密なモデルの約</text>
+<text x="1046" y="360" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">1/10.29</text>
+<text x="1046" y="420" font-size="26" fill="#5d6962" text-anchor="middle">677MiB → 66MiB</text>
+<line x1="48" y1="484" x2="1232" y2="484" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="64" cy="531" r="8" fill="#2f6b12"/>
+<text x="88" y="540" font-size="26" fill="#17211b">層の重みを保存せず、短いコードから生成</text>
+<circle cx="64" cy="583" r="8" fill="#2f6b12"/>
+<text x="88" y="592" font-size="26" fill="#17211b">層ごとの補正で、重み共有方式より低損失</text>
+<circle cx="64" cy="635" r="8" fill="#c4501a"/>
+<text x="88" y="644" font-size="26" fill="#c4501a">ただし予測性能はまだ密なモデルに届かない</text>
+<text x="1232" y="644" font-size="26" fill="#5d6962" text-anchor="end">※1億トークン規模・3シード</text>
+</g>
+</svg>

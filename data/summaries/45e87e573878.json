@@ -1,0 +1,26 @@
+{
+ "id": "45e87e573878",
+ "url": "https://tokyobrief.com/articles/japan-smartphone-act-one-year-app-fees-choice-screens",
+ "title": "Japan's smartphone act at one year: app fees fall, 4% switched browser or search",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50983461",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:18:15Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "日本のスマホ新法（スマートフォンのアプリ市場に競争を促す法律）は2025年12月18日に全面施行されました。公正取引委員会（JFTC）は施行から1年たった2026年12月18日に報告書を出し、手数料に競争の圧力が生まれ、率が下がったとしています。Appleのアプリ内課金は26%、代替決済は21%です。Google Playは2026年9月30日に30%から25%へ下げ、代替決済は20%です。一方で開発者からは、手数料の中身や水準をさらに改善してほしい、参入の条件が分かりにくい、という声も出ています。\n\niPhoneでもAltStoreやEpic Gamesなど複数の代替アプリストアが始まりました。Androidでは、登録ストアからの導入手順が8段階から4段階に減っています。一方、既定のブラウザや検索エンジンを選ばせる選択画面は数千万台に表示されましたが、乗り換えた人は約4%でした。約4,000人への調査では、ブラウザの質問に答えたiPhoneの410人のうち81.7%が元のまま、4.1%が乗り換えました。残りは「どれを選んだか覚えていない」人です。報告書はこの割合を表に載せず、記事が引き算で推計しています。記事は当初この点を説明しておらず、後で訂正しました。\n\nAppleはiOS 26.2から、WebKit（iPhoneのSafariが使う表示エンジン）以外のエンジンを使うための申請を受け付けています。ただ、そうしたブラウザはまだ配布されていません。JFTCは事業者と180回面談しており、違反があれば調査し、施行から約3年後に法を見直すとしています。なお報告書は、各社の対応の記述は法的な判断ではないと断っています。",
+ "points": [
+  "施行1年でApple・Googleともアプリ内課金の手数料を日本で引き下げた",
+  "iPhoneでも複数の代替アプリストアが始まり、Androidは導入手順を半分にした",
+  "選択画面で既定のブラウザや検索を乗り換えた人は約4%にとどまった",
+  "回答者の1〜2割弱は何を選んだか覚えておらず、記事が割合を推計した",
+  "WebKit以外のエンジンを使うiOSブラウザは申請可能だが、まだ配布例はない"
+ ],
+ "why_you": "ブラウザの選択画面や、WebKit以外の表示エンジンがiOSに入れるかは、フロントエンド開発者が対応すべきブラウザの顔ぶれに直接かかわります。",
+ "discussion": "4%という数字の評価が分かれています。25人に1人なら身近に乗り換えた人がいる水準で、障害が多い中では健闘だという声があります。逆に、Appleが法をすり抜けた1年だったという厳しい見方もあります。調査の回答が数百人しかないのに小数点まで示している点や、「覚えていない」人が多い点を疑問視するコメントも目立ちます。ほかの論点としては、Android の選択肢に Firefox がないこと、非WebKitブラウザがまだないこと、手数料がなお高いことが挙がっています。自分用のアプリを入れるのにも有料の開発者登録とAppleの審査が要り、1か月以上かかったという体験談もありました。小規模な開発者にとっては手数料より見つけてもらうことのほうが課題だ、という声もあります。さらに、Firefoxを既定にすると政府の税関連サイトが使えないという指摘や、この媒体はAIが記事を書いていると明かしている、という注意もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"100\" y=\"85\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">選択画面で既定を変えた人は約4%</text><text x=\"100\" y=\"175\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">iPhone のブラウザ（410人）</text><rect x=\"100\" y=\"195\" width=\"817\" height=\"80\" fill=\"#e3eeda\"/><rect x=\"917\" y=\"195\" width=\"41\" height=\"80\" fill=\"#2f6b12\"/><rect x=\"958\" y=\"195\" width=\"142\" height=\"80\" fill=\"#5d6962\"/><text x=\"130\" y=\"246\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">元のまま 81.7%</text><text x=\"1029\" y=\"246\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">14.2%</text><line x1=\"937\" y1=\"275\" x2=\"937\" y2=\"305\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"937\" y=\"338\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">乗り換え 4.1%</text><text x=\"100\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Android のブラウザ（322人）</text><rect x=\"100\" y=\"430\" width=\"773\" height=\"80\" fill=\"#e3eeda\"/><rect x=\"873\" y=\"430\" width=\"50\" height=\"80\" fill=\"#2f6b12\"/><rect x=\"923\" y=\"430\" width=\"177\" height=\"80\" fill=\"#5d6962\"/><text x=\"130\" y=\"481\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">元のまま 77.3%</text><text x=\"1011\" y=\"481\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">17.7%</text><line x1=\"898\" y1=\"510\" x2=\"898\" y2=\"540\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"898\" y=\"573\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">乗り換え 5.0%</text><rect x=\"100\" y=\"607\" width=\"30\" height=\"30\" fill=\"#5d6962\"/><text x=\"145\" y=\"632\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">覚えていない（記事による推計）</text></svg>",
+ "diagram_caption": "JFTC調査でのブラウザ選択画面の回答内訳",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

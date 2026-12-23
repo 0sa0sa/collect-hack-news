@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">GPT‑Adaで物理の難問が前進</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">AIと研究者の協働で2つの課題が前進。ただし仮定付き</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="215" width="250" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">研究者</text>
+<text x="173" y="318" font-size="26" fill="#5d6962" text-anchor="middle">方針を与える</text>
+<rect x="359" y="215" width="250" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">AIモデル</text>
+<text x="484" y="318" font-size="26" fill="#5d6962" text-anchor="middle">解析・計算</text>
+<rect x="670" y="215" width="250" height="140" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">検算</text>
+<text x="795" y="318" font-size="26" fill="#5d6962" text-anchor="middle">別の手段で確認</text>
+<rect x="981" y="215" width="250" height="140" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1106" y="272" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">プレプリント</text>
+<text x="1106" y="318" font-size="26" fill="#5d6962" text-anchor="middle">査読前の論文</text>
+<line x1="304" y1="285" x2="352" y2="285" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="615" y1="285" x2="663" y2="285" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="926" y1="285" x2="974" y2="285" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="48" y="400" width="320" height="272" rx="14" fill="#e3eeda"/>
+<text x="208" y="555" font-size="150" font-weight="700" fill="#2f6b12" text-anchor="middle">2</text>
+<text x="208" y="606" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">長年の課題が前進</text>
+<text x="208" y="646" font-size="26" fill="#5d6962" text-anchor="middle">（論文2本）</text>
+<circle cx="430" cy="446" r="10" fill="#2f6b12"/>
+<text x="458" y="456" font-size="28" fill="#17211b">M理論で加速膨張する宇宙を安定化</text>
+<circle cx="430" cy="536" r="10" fill="#2f6b12"/>
+<text x="458" y="546" font-size="28" fill="#17211b">標準模型を格子で扱い不要な粒子を除く</text>
+<circle cx="430" cy="626" r="10" fill="#c4501a"/>
+<text x="458" y="636" font-size="28" fill="#c4501a">安定性は近似の仮定付きで無条件でない</text>
+</g>
+</svg>

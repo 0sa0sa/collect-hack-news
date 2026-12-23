@@ -1,0 +1,26 @@
+{
+ "id": "373dc4385dbf",
+ "url": "https://sparcero.com/apis/eu-uk-exchanges/",
+ "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50987780",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:29:07Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "欧州の規制 MiFID II（EU の金融商品市場に関するルール）を根拠に、EU と英国の取引所の約定データを無料の API として提供するサービスの紹介です。MiFID II と MiFIR（その運用を定めた規則）の下では、取引所は約定ごとの価格・数量・時刻といった取引後のデータを、15 分経過したら誰でも無料で見られるように公開しなければなりません。サービスは各取引所が配信しているこの遅延データを集め、一つの JSON 形式にそろえて返します。\n\n対象は 38 の取引所で、株式だけでなく ETF、債券、ワラント、オプション、先物も含みます。取得できるのは、最新価格（全銘柄を一括ダウンロード、または一度に最大 500 銘柄を指定）、日中の全約定、1 分〜1 時間足のローソク足、日次の OHLCV（始値・高値・安値・終値・出来高）です。どの価格にも ISIN（銘柄を識別する国際コード）と取引所の名前が付きます。履歴はほとんどの取引所で 2025 年 9〜10 月から保存されていて、後から加わった取引所はもっと遅い日付から始まります。呼び出しは API キーを付けた HTTPS の GET だけで、SDK などは要りません。\n\nデータは商用製品にも使え、再配布もできます。ただし条件があり、データそのものにお金を取ってはいけません。英国のデータを有料サービスで使う場合は、取引所の許諾が別に必要です。運営側は、これは要約で法的助言ではないと断っています。",
+ "points": [
+  "MiFID II では、15 分経った約定データを無料で公開することが取引所に義務づけられている",
+  "EU・英国の 38 取引所のデータを集め、統一した JSON の API で返す",
+  "株式のほか、ETF・債券・デリバティブも含め、最新価格・全約定・足データを出す",
+  "履歴は多くの取引所で 2025 年秋からで、それより古いデータはない",
+  "商用利用と再配布はできるが、データそのものの販売はできない"
+ ],
+ "why_you": "インストール不要で、HTTPS の GET だけで使える無料のデータ API です。手元で金融データの分析やバックテストのツールを作る開発者には使いやすい素材になります。",
+ "discussion": "多くのコメントは取り組みを評価し、EU の規制が良い結果を生んだ例だと喜ぶ声もありました。一方で、15 分遅れの無料データは昔から Yahoo などにもあったのに何が違うのか、遅延のない情報源があるのにわざわざ使う理由がない、という懐疑的な意見もありました。具体的な質問としては、ポーランドやハンガリーなどが含まれていない理由、古い履歴を追加する予定、オープンソースかどうか、暗号資産の規制 MiCA でも同じことができるかなどが挙がっています。ほかにも、データに暗号署名を付けて改ざんを防ぐ仕組みが要るという指摘、HTTP ではなく MQTT（軽量な配信プロトコル）で流すべきだという提案、ルーマニアの一部銘柄が見つからないという報告、宣伝文が AI 生成のようだという皮肉がありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">MiFID II の公開データを一つの API に</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"200\" width=\"300\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"260\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">EU・英国の</text><text x=\"210\" y=\"305\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">38 取引所</text><text x=\"210\" y=\"380\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">約定データを</text><text x=\"210\" y=\"420\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">無料公開の義務</text><line x1=\"370\" y1=\"350\" x2=\"470\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"420\" y=\"320\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">15分遅延</text><rect x=\"480\" y=\"200\" width=\"300\" height=\"300\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"630\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">Sparcero</text><text x=\"630\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">収集して</text><text x=\"630\" y=\"400\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">JSON に統一</text><line x1=\"790\" y1=\"350\" x2=\"890\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"900\" y=\"170\" width=\"250\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1025\" y=\"220\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">最新価格</text><rect x=\"900\" y=\"270\" width=\"250\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1025\" y=\"320\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">全約定ログ</text><rect x=\"900\" y=\"370\" width=\"250\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1025\" y=\"420\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">足・OHLCV</text><text x=\"600\" y=\"590\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">商用利用・再配布は可、データそのものの販売は不可</text></svg>",
+ "diagram_caption": "取引所が無料公開する遅延データを集め、API で配る仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="52" font-weight="700">Apple Silicon の Mac で Linux</text>
+<text x="64" y="170" font-size="30" font-weight="700" fill="#2f6b12">M1〜M6 の Mac で Linux を動かす OSS がベータ版を公開</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="230" width="340" height="220" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="234" y="300" font-size="34" font-weight="700" text-anchor="middle">Mac</text>
+<text x="234" y="350" font-size="28" text-anchor="middle">Apple Silicon</text>
+<text x="234" y="400" font-size="26" fill="#5d6962" text-anchor="middle">（Apple 製チップ）</text>
+<line x1="412" y1="340" x2="460" y2="340" stroke="#2f6b12" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="470" y="230" width="340" height="220" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="300" font-size="30" font-weight="700" text-anchor="middle">カーネルと</text>
+<text x="640" y="350" font-size="30" font-weight="700" text-anchor="middle">ドライバーを調整</text>
+<text x="640" y="400" font-size="26" fill="#5d6962" text-anchor="middle">ハードを動かすソフト</text>
+<line x1="818" y1="340" x2="866" y2="340" stroke="#2f6b12" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="876" y="230" width="340" height="220" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1046" y="300" font-size="30" font-weight="700" text-anchor="middle">インストーラーで</text>
+<text x="1046" y="350" font-size="30" font-weight="700" text-anchor="middle">Linux を選ぶ</text>
+<text x="1046" y="400" font-size="26" fill="#5d6962" text-anchor="middle">Omarchy Mac ほか</text>
+<rect x="64" y="492" width="340" height="180" rx="16" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="234" y="598" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">M1〜M6</text>
+<text x="234" y="646" font-size="26" fill="#5d6962" text-anchor="middle">が対象のチップ</text>
+<circle cx="460" cy="526" r="8" fill="#2f6b12"/>
+<text x="484" y="536" font-size="28">画面・音・Wi-Fi を使えるよう調整</text>
+<circle cx="460" cy="582" r="8" fill="#2f6b12"/>
+<text x="484" y="592" font-size="28">Windows の直接起動も開発中</text>
+<circle cx="460" cy="638" r="8" fill="#2f6b12"/>
+<text x="484" y="648" font-size="28">Asahi Linux とは別のプロジェクト</text>
+</g>
+</svg>

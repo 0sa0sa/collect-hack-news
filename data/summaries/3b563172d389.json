@@ -1,0 +1,26 @@
+{
+ "id": "3b563172d389",
+ "url": "https://openii.gs/",
+ "title": "Show HN: 99% compatible MIT-licensed cleanroom implementation of Apple IIe ROM",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50936289",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:58:26Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "OpenII は、1980年代のパソコン Apple IIe（拡張版）のマザーボードに載っている 16KiB のファームウェア（電源投入時に最初に動く、ROM に焼かれた基本プログラム）を、一から書き直した代替品です。MIT ライセンス（自由に複製・改変できる緩い条件）で公開されています。元の ROM には、起動処理、画面表示やキーボードの基本ルーチン、Monitor（機械語を操作する道具）、80桁表示、グラフィックス、BASIC が入っています。ソフトはこれらを決まったアドレスで呼び出すので、OpenII はその呼び出し口と動きを同じに保ち、ROM を差し替えるだけで使えるようにしています。キーボード用や文字表示用など他の ROM は、今のところ元のままです。\n\n作り方はクリーンルーム方式（元のコードを見ずに挙動だけから作り直す手法）です。元の ROM を動かして挙動を測る「調査」、公開資料と審査済みの仕様だけを見て書く「実装」、コピーが混じっていないか確かめる「審査」の3役を分けています。挙動は「契約」と呼ぶテストとして記録されます。さらに、元の ROM とチェックサム（データの照合値）が一致するイメージはビルドで拒否されます。ただし作者自身も、これは独自に作った証拠であって法的な保証ではないとしています。BASIC の中核部分は、2025年に Microsoft が MIT で公開した 6502 用 BASIC のソースを機械的に移植したものです。\n\n現状は、DOS 3.3 と ProDOS のエミュレータ上での起動、80桁表示、BASIC とグラフィックスまで進んでいます。いまは実際のソフト群を使った修正と実機での検証に取り組んでいる段階です。タイトルにある「99%互換」という数字の根拠は、本文からは分かりません。",
+ "points": [
+  "Apple IIe の 16KiB の基本ファームウェアを MIT ライセンスで一から書き直した",
+  "ソフトが呼ぶ固定アドレスと挙動を保ち、ROM を差し替えるだけで使える",
+  "調査・実装・審査の3役を分け、挙動をテスト化した「契約」でつなぐ",
+  "BASIC 中核は Microsoft が2025年に MIT で公開した6502版を移植",
+  "作者は法的保証ではないとし、コメントでは LLM 利用による汚染を疑う声が多い"
+ ],
+ "why_you": "Apple II のエミュレータを手元で動かすには、これまで著作権のある ROM を別途入手する必要がありました。OpenII なら自由に同梱できるため、ローカルで動かす開発・検証環境づくりに直接役立ちます。",
+ "discussion": "いちばん多いのは、「クリーンルーム」と呼べるのかという疑問です。コメントからは、実装に LLM（Claude）が使われたと受け取られていることがうかがえます。そのうえで、元の ROM のコードは当時のマニュアルや雑誌に掲載されて広く出回っており、学習データに含まれている可能性が高い、という指摘が複数あります。学習データを確かめられない以上クリーンルームとは言えない、という厳しい意見もあります。サイトの AI らしい文体への不満も出ています。一方で、メーカーがもう支援していない機器の ROM が自由に使えないこと自体がおかしいとして、取り組みを支持する声もあります。ほかには、ハードウェアの初期化手順のように書き方がほぼ一つに決まるコードは事実と同じで著作権の対象外ではないか、という問いかけや、子どもの頃に Apple II で学んだという思い出話もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker></defs><text x='600' y='90' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>OpenII のクリーンルーム体制</text><rect x='50' y='190' width='280' height='170' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='190' y='255' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#17211b' text-anchor='middle'>調査</text><text x='190' y='310' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>元ROMを動かし計測</text><rect x='460' y='190' width='280' height='170' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='600' y='255' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#17211b' text-anchor='middle'>審査</text><text x='600' y='310' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>コピー混入を確認</text><rect x='870' y='190' width='280' height='170' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1010' y='255' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#17211b' text-anchor='middle'>実装</text><text x='1010' y='310' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>公開資料と契約のみ</text><line x1='335' y1='275' x2='452' y2='275' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><line x1='745' y1='275' x2='862' y2='275' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><text x='395' y='165' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12' text-anchor='middle'>挙動の事実だけ</text><text x='805' y='165' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12' text-anchor='middle'>審査済みの契約</text><path d='M1010,365 L1010,450 L190,450 L190,372' fill='none' stroke='#2f6b12' stroke-width='4' stroke-dasharray='12 8' marker-end='url(#ah)'/><text x='600' y='500' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>必要な事実を契約で質問</text><text x='600' y='605' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>ROMのバイトや命令列は渡さない</text></svg>",
+ "diagram_caption": "3役を分け、挙動の事実だけを実装役に渡す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

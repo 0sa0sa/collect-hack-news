@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">シュレッダー片をAIで復元</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="700">推定9,774片のうち9,741片をAIが配置した</text>
+<rect x="48" y="205" width="672" height="170" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="250" font-size="26" font-weight="700" fill="#c4501a">Before｜2021年 FBIラボ</text>
+<text x="76" y="296" font-size="26">ソフトで紙片の画像をつなぐ</text>
+<text x="76" y="346" font-size="30" font-weight="700" fill="#c4501a">推定復元率 22.11%</text>
+<line x1="384" y1="383" x2="384" y2="428" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<text x="410" y="417" font-size="26" fill="#5d6962">AIに写真PDFを渡す</text>
+<rect x="48" y="440" width="672" height="200" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="76" y="485" font-size="26" font-weight="700" fill="#2f6b12">After｜GPT-6.3 Astra</text>
+<text x="76" y="530" font-size="26">複数のエージェントで分担</text>
+<text x="76" y="570" font-size="26" fill="#5d6962">（エージェント＝自律的に動くAI）</text>
+<text x="76" y="615" font-size="26">裏面の罫線で配置の誤りに気づく</text>
+<text x="780" y="245" font-size="26" fill="#5d6962">配置できた紙片</text>
+<text x="780" y="340" font-size="96" font-weight="700" fill="#2f6b12">9,741片</text>
+<text x="780" y="388" font-size="26" fill="#5d6962">推定9,774片中・残り33片</text>
+<line x1="780" y1="420" x2="1232" y2="420" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="792" cy="471" r="7" fill="#2f6b12"/>
+<text x="812" y="480" font-size="26">写真から紙片17,637枚を抽出</text>
+<circle cx="792" cy="531" r="7" fill="#c4501a"/>
+<text x="812" y="540" font-size="26">4,276片はまだ暫定の配置</text>
+<circle cx="792" cy="591" r="7" fill="#2f6b12"/>
+<text x="812" y="600" font-size="26">墨消し箇所と連絡先は伏せた</text>
+</g>
+</svg>

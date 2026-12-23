@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">Gleamの8年</text>
+<text x="48" y="166" font-size="30" font-weight="bold" fill="#2f6b12">Gleamは実際の仕事で使われる言語になった</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="236" width="340" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="298" font-size="30" font-weight="bold" text-anchor="middle">1.0リリース</text>
+<text x="218" y="342" font-size="26" text-anchor="middle" fill="#5d6962">最初の節目</text>
+<line x1="396" y1="306" x2="460" y2="306" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="470" y="236" width="340" height="140" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="640" y="298" font-size="30" font-weight="bold" text-anchor="middle" fill="#2f6b12">有償の仕事</text>
+<text x="640" y="342" font-size="26" text-anchor="middle">実運用が始まった</text>
+<line x1="818" y1="306" x2="882" y2="306" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="892" y="236" width="340" height="140" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1062" y="298" font-size="30" font-weight="bold" text-anchor="middle">次回Gathering</text>
+<text x="1062" y="342" font-size="26" text-anchor="middle" fill="#5d6962">2027年2月 ロンドン</text>
+<text x="640" y="424" font-size="26" text-anchor="middle" fill="#5d6962">Gleam＝Erlangの実行環境で動く、型付きの関数型言語</text>
+<rect x="48" y="464" width="360" height="208" rx="12" fill="#e3eeda"/>
+<text x="228" y="510" font-size="26" text-anchor="middle" fill="#5d6962">有償の仕事の依頼</text>
+<text x="228" y="640" text-anchor="middle" font-weight="bold" fill="#2f6b12"><tspan font-size="130">7</tspan><tspan font-size="56">件</tspan></text>
+<rect x="456" y="500" width="14" height="14" fill="#2f6b12"/>
+<text x="488" y="518" font-size="28">初の公式カンファレンスに約60人</text>
+<rect x="456" y="562" width="14" height="14" fill="#2f6b12"/>
+<text x="488" y="580" font-size="28">愛される言語の調査で2位、1位はRust</text>
+<rect x="456" y="624" width="14" height="14" fill="#2f6b12"/>
+<text x="488" y="642" font-size="28">筆者はスタートアップを全部Gleamで</text>
+</g>
+</svg>

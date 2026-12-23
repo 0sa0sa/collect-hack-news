@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="700" fill="#17211b">SSHush：AIにSSH鍵を勝手に使わせない</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12">鍵を使う前に「誰が・何のために」を示し、許可を利用者が選ぶ</text>
+<rect x="48" y="215" width="290" height="210" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="193" y="257" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">鍵を頼むもの</text>
+<text x="193" y="305" font-size="26" fill="#17211b" text-anchor="middle">AIエージェント</text>
+<text x="193" y="350" font-size="26" fill="#17211b" text-anchor="middle">エディタ拡張</text>
+<text x="193" y="395" font-size="26" fill="#17211b" text-anchor="middle">導入スクリプト</text>
+<line x1="348" y1="320" x2="410" y2="320" stroke="#5d6962" stroke-width="4" marker-end="url(#arw)"/>
+<rect x="420" y="215" width="440" height="210" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="257" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">SSHush が示す</text>
+<text x="640" y="305" font-size="26" fill="#17211b" text-anchor="middle">呼び出し元のアプリ</text>
+<text x="640" y="350" font-size="26" fill="#17211b" text-anchor="middle">プロセスの連なり</text>
+<text x="640" y="395" font-size="26" fill="#17211b" text-anchor="middle">接続先サーバー・リポジトリ</text>
+<line x1="870" y1="300" x2="922" y2="262" stroke="#5d6962" stroke-width="4" marker-end="url(#arw)"/>
+<line x1="870" y1="340" x2="922" y2="378" stroke="#5d6962" stroke-width="4" marker-end="url(#arw)"/>
+<rect x="932" y="215" width="300" height="90" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1082" y="270" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">Touch ID で許可</text>
+<rect x="932" y="335" width="300" height="90" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1082" y="390" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">許可外は拒否</text>
+<text x="640" y="478" font-size="26" fill="#5d6962" text-anchor="middle">SSHエージェント：鍵を預かり、接続時の署名を代わりに行う</text>
+<rect x="48" y="530" width="384" height="96" rx="14" fill="#e3eeda"/>
+<text x="240" y="588" font-size="26" fill="#17211b" text-anchor="middle">使い手と接続先を見て承認</text>
+<rect x="448" y="530" width="384" height="96" rx="14" fill="#e3eeda"/>
+<text x="640" y="588" font-size="26" fill="#17211b" text-anchor="middle">鍵ごとに使える先を限定</text>
+<rect x="848" y="530" width="384" height="96" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1040" y="588" font-size="26" fill="#c4501a" text-anchor="middle">監査前。古い鍵は予備に</text>
+</g>
+</svg>

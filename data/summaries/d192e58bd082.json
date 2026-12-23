@@ -1,0 +1,26 @@
+{
+ "id": "d192e58bd082",
+ "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+ "title": "New versions of CockroachDB are going to be closed source",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50957123",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:07:50Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "CockroachDB（複数の拠点にまたがって動く分散SQLデータベース）を開発するCockroach Labsは、今後の新しいバージョンのソースコードを公開リポジトリに載せない方針を発表した。同社のストレージエンジンPebbleも非公開での開発に移る。同社は当初オープンソースとして公開し、2019年にBusiness Source License、2024年に独自のCockroachDB Software Licenseへと移行してきた。それでもこれまでは、ソースを誰でも読める「ソースアベイラブル」の状態を保っていた。同社によれば、ライセンスの条件そのものは変わらない。既存のリポジトリも消さずに残すが、今後は更新しないという。\n\n同社は理由を二つ挙げている。一つはセキュリティで、大規模言語モデルを使えばコードの解析が速く大規模にできるため、修正が行き渡る前に脆弱性が見つかり悪用されうるとしている。本文は「Mythos」での経験に触れているが、それが何を指すかは本文からは分からない。もう一つは法的な保護の揺らぎで、AIで保護されたソフトウェアを機能的に再現する例がすでに出てきており、著作権でコードを守れるかが不透明になっているという。\n\n一方で同社は、errorsやapdなどの汎用Goライブラリは今後もオープンソースで保守し、GoやgRPCなどへの貢献も続けるとしている。内部の仕組みを調べたり不具合を報告したりするのに公開コードを使ってきた利用者向けには、FAQを用意したと説明している。",
+ "points": [
+  "CockroachDBとPebbleの新バージョンのソースは今後公開されない",
+  "ライセンス条件は変わらず、既存のリポジトリは更新されないまま残る",
+  "同社はAIによる脆弱性の発見が加速していることを主な理由に挙げる",
+  "AIによる機能的な複製で著作権の保護が揺らいでいることも理由とする",
+  "汎用Goライブラリのオープンソース保守は続けるとしている"
+ ],
+ "why_you": "一致した興味トピックはないが、AIの普及がオープンソースやソース公開の考え方を変えつつある一例として、ソフトウェアの公開方針に関心がある人には参考になる。",
+ "discussion": "コメントの多くは、セキュリティを理由にすることに否定的だ。AIはバイナリの解析も得意なので、ソースを隠しても防御にはならない「隠すことによるセキュリティ」にすぎないという指摘が目立つ。リバースエンジニアリングを仕事にしているという投稿者は、ソースよりバイナリのほうが脆弱性を見つけやすいとまで述べている。本音は収益のためで、正直に言うべきだという声も多い。一方で、AIで仕様をなぞった再実装が簡単になり、ライセンスでは守れなくなったという同社の懸念には一理あるとする意見もある。他社でも同じ動きが続くと予想する人や、Redisのようにコミュニティ版のフォークへ利用者が移ると見る人、Yugabyteなど競合製品に有利だと見る人もいる。Apache-2.0に再ライセンスされた旧版のフォークがすでに存在することも話題になった。発表自体は数か月前のものだという指摘もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>CockroachDBの公開方針の変遷</text><line x1='100' y1='330' x2='1100' y2='330' stroke='#5d6962' stroke-width='4'/><rect x='70' y='180' width='240' height='110' rx='12' fill='#e3eeda'/><text x='190' y='228' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>当初</text><text x='190' y='268' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>オープンソース</text><rect x='340' y='180' width='240' height='110' rx='12' fill='#e3eeda'/><text x='460' y='228' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>2019年</text><text x='460' y='268' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>BSLへ移行</text><rect x='610' y='180' width='240' height='110' rx='12' fill='#e3eeda'/><text x='730' y='228' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>2024年</text><text x='730' y='268' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>独自ライセンス</text><rect x='880' y='180' width='250' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='1005' y='228' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>今後</text><text x='1005' y='268' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>ソース非公開</text><text x='600' y='420' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>同社が挙げる理由</text><rect x='170' y='460' width='400' height='120' rx='12' fill='#e3eeda'/><text x='370' y='512' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>AIによる</text><text x='370' y='552' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>脆弱性発見の加速</text><rect x='630' y='460' width='400' height='120' rx='12' fill='#e3eeda'/><text x='830' y='512' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>AIによる複製で</text><text x='830' y='552' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>著作権が不透明に</text></svg>",
+ "diagram_caption": "オープンソースから非公開化までの流れと同社の挙げる理由",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

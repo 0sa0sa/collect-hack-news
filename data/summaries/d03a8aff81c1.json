@@ -1,0 +1,26 @@
+{
+ "id": "d03a8aff81c1",
+ "url": "https://google.github.io/GNM/",
+ "title": "GNM – Google's new open-source 3D digital human head engine",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50997015",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:28:44Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "GNM は、Google が公開した 3D の人体モデルの一式です。中心になるのは「パラメトリック統計モデル」（少ない数のパラメータを変えるだけで、さまざまな人の形や動きを作れる数理モデル）で、正確さと網羅性で最高水準を目指すとしています。名前は人間のゲノムにちなみ、「ジーノーム」と読みます。\n\n中心は GNM Head です。頭部のモデルで、顔立ちの個人差（identity）、表情、頭の向きをそれぞれ独立に操作できます。眼球・歯・舌も個別に動かせます。全身版の GNM Body はプレビュー公開の段階です。Head と同じ API と表情の表し方を使い、個人差だけは別に扱います。いずれは頭と体をまとめた一つのモデルにする予定だとしています。あわせて「知覚スタック」も公開されています。実際の写真や動画から、モデルのパラメータを推定して 3D を復元するための画像認識・機械学習のモジュール群です。\n\nコードとモデルデータは GitHub で開発されています。Apache 2.0（商用利用も認める緩いオープンソースライセンス）で公開され、研究にも商用にも無料で使えます。本文のインストール例は Python 3.13 です。一方、コメントには 3.12 以上で動くという説明があり、記述が食い違っています。",
+ "points": [
+  "Google が 3D の頭部・全身の人体モデル GNM と周辺ツールを公開した",
+  "顔立ち・表情・頭の向きを別々に操作でき、目・歯・舌も個別に動かせる",
+  "全身モデルはプレビュー版。将来は頭と体を統合したモデルにする予定",
+  "写真や動画からモデルのパラメータを推定する「知覚スタック」も付属する",
+  "Apache 2.0 で公開され、商用でも無料で使える"
+ ],
+ "why_you": "デジタルヒューマンや XR キャラクターの土台になる 3D 頭部モデルが、商用でも自由に使える形で公開されました。3D・Web グラフィックスで人物を扱う人には、すぐ試せる素材になります。",
+ "discussion": "肯定的なコメントの多くは、商用で使えるライセンスと、単眼の映像から動かせる点を評価しています。あるコメントは、729 点の顔追跡や OpenXR の 68 種類の表情ブレンドシェイプ（顔の形を混ぜ合わせて表情を作る仕組み）を出力できる点を紹介しています。旧 MediaPipe からの進化だとする声や、Apple の ARKit に並ぶかと問う声もあります。画像生成 AI にポーズの参考として渡す使い方を挙げる人もいます。一方で、デモ映像の顎や歯が伸び縮みする様子を不気味だと言う人がいます。しわが表現されず実物と差があると指摘する人もいます。本人確認の回避やカメラオフ会議の代役といった冗談、Meet 利用者のモデルが作られるのではという懸念も出ています。MakeHuman や Meta の sam-3d-body と比べるとどうか、という質問もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">GNM のしくみ</text><rect x=\"60\" y=\"260\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"180\" y=\"335\" font-size=\"30\" text-anchor=\"middle\">写真・動画</text><line x1=\"300\" y1=\"325\" x2=\"362\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"370\" y=\"260\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"520\" y=\"318\" font-size=\"30\" text-anchor=\"middle\" font-weight=\"bold\">知覚スタック</text><text x=\"520\" y=\"362\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">パラメータを推定</text><line x1=\"670\" y1=\"325\" x2=\"732\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"740\" y=\"170\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"940\" y=\"226\" font-size=\"30\" text-anchor=\"middle\">個人差（顔の形）</text><rect x=\"740\" y=\"280\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"940\" y=\"336\" font-size=\"30\" text-anchor=\"middle\">表情</text><rect x=\"740\" y=\"390\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"940\" y=\"446\" font-size=\"30\" text-anchor=\"middle\">姿勢・目・歯・舌</text><text x=\"940\" y=\"150\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">別々に操作できる</text><line x1=\"940\" y1=\"480\" x2=\"940\" y2=\"522\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"740\" y=\"530\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"940\" y=\"586\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffffff\" font-weight=\"bold\">GNM Head / Body</text><text x=\"60\" y=\"590\" font-size=\"30\" fill=\"#2f6b12\">Apache 2.0 で公開</text></g></svg>",
+ "diagram_caption": "画像から、別々に操作できる 3D 人体パラメータを推定する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">Claudeでの事前学習作業をブロック</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">次期Opusから、LLMの事前学習に関わる作業を止める</text>
+<rect x="48" y="200" width="572" height="300" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="76" y="248" font-size="30" font-weight="700" fill="#c4501a">ブロック対象（LLMの土台づくり）</text>
+<line x1="76" y1="266" x2="592" y2="266" stroke="#d8ded9" stroke-width="2"/>
+<text x="76" y="310" font-size="26">・事前学習データ</text>
+<text x="76" y="354" font-size="26">・トークナイザー（文を区切る仕組み）</text>
+<text x="76" y="398" font-size="26">・モデル構造・最適化手法</text>
+<text x="76" y="442" font-size="26">・スケーリング</text>
+<text x="76" y="482" font-size="26" fill="#5d6962">モデルの規模は問わない</text>
+<rect x="660" y="200" width="572" height="300" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="688" y="248" font-size="30" font-weight="700" fill="#2f6b12">対象外</text>
+<line x1="688" y1="266" x2="1204" y2="266" stroke="#d8ded9" stroke-width="2"/>
+<text x="688" y="310" font-size="26">・金融や不正検知などの機械学習</text>
+<text x="688" y="354" font-size="26">・強化学習（大半）</text>
+<text x="688" y="398" font-size="26">・GPU上の計算処理（大半）</text>
+<text x="688" y="442" font-size="26">・社内の研究モデル</text>
+<text x="688" y="482" font-size="26" fill="#5d6962">将来は対象を広げる可能性</text>
+<circle cx="62" cy="551" r="7" fill="#2f6b12"/>
+<text x="82" y="560" font-size="26">ブロックは表示され旧モデルに自動切替</text>
+<circle cx="62" cy="603" r="7" fill="#2f6b12"/>
+<text x="82" y="612" font-size="26">LLM開発に使う人はツール選びに影響</text>
+<circle cx="62" cy="655" r="7" fill="#c4501a"/>
+<text x="82" y="664" font-size="26">研究の妨げ・力の集中と批判が多い</text>
+<rect x="760" y="528" width="472" height="144" rx="16" fill="#e3eeda"/>
+<text x="788" y="576" font-size="34" font-weight="700" fill="#2f6b12">理由は「計算倍率」</text>
+<text x="788" y="616" font-size="26">少ないチップで同じ性能を</text>
+<text x="788" y="652" font-size="26">得る改良を広めないため</text>
+</g>
+</svg>

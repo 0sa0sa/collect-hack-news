@@ -1,0 +1,33 @@
+{
+ "id": "c0ec22234093",
+ "url": "https://lwn.net/Articles/1115634/",
+ "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51006467",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:31:38Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "家庭用ルーターなどで動くLinuxディストリビューションOpenWrtの25.12.7が公開されました。LWNの短い記事は公式のリリース告知を紹介したもので、ここでは告知を一次情報として扱います。最も重い問題は、ウェブ管理画面を配信する組み込みウェブサーバーuhttpdにありました。管理画面LuCIが使う/ubusという窓口（JSON-RPC、ネットワーク越しに機器の機能を呼び出す仕組み）の処理でヒープ（実行中に使うメモリ領域）が壊れ、認証なしにroot権限でコマンドを実行できます。OpenWrtはCVSS（脆弱性の深刻度を0〜10で表す指標）9.8の「Critical」と評価しており、報告者は25.12.6で実際に攻撃できることを示しました。\n\n標準のファイアウォールはWAN（インターネット側）からuhttpdへの接続を遮断します。そのため攻撃者はLANか、管理画面に届く別のネットワークにいる必要があります。uhttpdではこのほか、数回のリクエストでスクリプトの処理枠をすべて埋めてしまうサービス妨害も修正されました。あわせて、1つの接続元が使える処理枠の数を制限する設定が加わっています。\n\n既定で有効な部品の修正も多く入りました。対象はdnsmasq（DNSとDHCPのサーバー）、odhcpd、busybox、hostapd（Wi-Fiのアクセスポイント機能）、procd、SSHサーバーのdropbearなどです。dropbearでは、ECDSA署名にかかる時間の差から秘密鍵を取り出せる問題が直されました。OpenWrtは、本体の更新と導入済みパッケージの更新を強く勧めています。",
+ "points": [
+  "OpenWrt 25.12.7で、uhttpdの認証不要のroot権限コマンド実行（CVSS 9.8）が修正された",
+  "原因は管理画面LuCIが使う/ubus窓口のlist処理で起きるヒープ破壊",
+  "標準設定ではWANから届かないが、LANなど管理画面に届く場所からは攻撃できる",
+  "dnsmasq、busybox、hostapd、dropbearなど既定で有効な部品も多数修正された",
+  "公式は本体の更新と、導入済みパッケージの更新を強く勧めている"
+ ],
+ "why_you": "広く使われるルーターOS（ルーター用の基本ソフト）で、LAN内から認証なしにrootを取られる脆弱性が見つかりました。セキュリティとネットワークの両方に直接関わる話題です。",
+ "discussion": "更新を急ぐ人が多く、アップデートサーバーが混み合って待たされたという報告が続きました。前のリリースから約2か月空いていて脆弱性の修正がたまっていたとして、リリースの間隔を短くすべきだという声もあり、待ちきれずに開発版へ切り替えた人もいます。小さなウェブサーバーで認証なしの遠隔実行が起きたことに落胆し、信頼できない機器が多い今のLANでは管理画面に届く範囲を絞るべきだという意見がありました。一方で「LANからだけなら大騒ぎするほどではない」と冷めた見方もあります。そのほか、管理画面をインターネットに公開せずVPNを使うべきだという助言や、手動で更新するときは入れていたパッケージを控えておくようにという注意、更新でPPPoE（ネット回線の接続方式）の設定が消える不満、入門用のおすすめ機種を尋ねる質問が出ました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">uhttpdの脆弱性に届く経路</text><rect x=\"60\" y=\"150\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"200\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">WAN側の攻撃者</text><rect x=\"470\" y=\"150\" width=\"260\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">標準FWで遮断</text><line x1=\"340\" y1=\"205\" x2=\"462\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"60\" y=\"380\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"200\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">LAN側の攻撃者</text><rect x=\"440\" y=\"380\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"428\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">uhttpd /ubus</text><text x=\"600\" y=\"468\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ヒープ破壊</text><rect x=\"860\" y=\"380\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"428\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">rootで実行</text><text x=\"1000\" y=\"468\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">認証不要</text><line x1=\"340\" y1=\"435\" x2=\"432\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"435\" x2=\"852\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"360\" y=\"560\" width=\"480\" height=\"80\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"611\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">25.12.7への更新で修正</text></svg>",
+ "diagram_caption": "WANは標準設定で遮断、LANからはroot奪取の恐れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html",
+  "title": "lists.openwrt.org",
+  "publisher": "lists.openwrt.org",
+  "minutes": 18,
+  "captions": null
+ }
+}

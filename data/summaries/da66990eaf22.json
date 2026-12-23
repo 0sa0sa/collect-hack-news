@@ -1,0 +1,26 @@
+{
+ "id": "da66990eaf22",
+ "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+ "title": "Brilliant Computer Chip Diné Weaving",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/21rcfi/brilliant_computer_chip_dine_weaving",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:21:40Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "ナバホ（ディネ）の織り手マリルー・シュルツ氏が、1967年のチップ「LM100」を約1000倍に拡大して織った新作を発表しました。LM100は、単一チップで作られた初めての電圧レギュレータ（電子回路が必要とする一定の電圧を作る部品）です。それまでは多くの部品を組み合わせて作っていた回路を、小さなチップ1つに置き換えました。シュルツ氏は伝統的な縦型の織機を使い、細い単糸の羊毛とアニリン染料（合成染料）で鮮やかな色を出しています。染めなどの準備を含めて2か月ほどかかりました。黒と白の線が交わる部分は、糸をグレーに替えて表しています。\n\n筆者は同じ設計のチップ「LM300」の金属ケースを開け、中のダイ（回路を作り込んだシリコン片）の模様が織物と一致することを確かめました。顕微鏡で見える色は、表面の薄い酸化膜で起きる光の干渉によるものです。トランジスタ（電気の流れを制御する素子）を互いに隔てるリングが、織物では壁のような模様になっています。チップの仕組みは天秤にたとえられます。温度の影響を抑えた基準電圧と出力電圧を2つのトランジスタで比べ、大きな出力トランジスタが余分な電圧を熱に変えて出力を調整します。トランジスタは全部で12個です。\n\n記事は、アナログIC技術の草分けで、いたずら好きでも知られた設計者ロバート・ワイドラーの逸話も紹介しています。また、330万個のトランジスタを持つPentiumを織った以前の作品と並べ、チップが急速に複雑になってきたことを示しています。",
+ "points": [
+  "ナバホの織り手シュルツ氏が、1967年のチップLM100を約1000倍の大きさで織物にした。",
+  "LM100は単一チップで作られた初の電圧レギュレータで、回路を簡単で安くした。",
+  "筆者は同じ設計のLM300を開封し、ダイの模様が織物と一致することを確かめた。",
+  "基準電圧と出力電圧を天秤のように比べ、出力トランジスタが電圧を調整する。",
+  "12個のトランジスタのLM100と330万個のPentiumの織物の対比が、チップの進化を示す。"
+ ],
+ "why_you": "一致した興味トピックはありません。半導体の歴史やアナログ回路の基本を、伝統工芸という意外な入口から知りたい人に向いた記事です。",
+ "discussion": "渡されたコメントは1件だけで、賛否が分かれるような議論にはなっていません。そのコメントは、織物の話だと思って読み始めたのにアナログ回路について面白いことをいくつも学べた、と意外さを喜んでいます。あわせて、織物の細かさに驚いています。工芸作品の紹介と、チップの開封や回路の解説を組み合わせた構成が、技術に関心のある読者にも好意的に受け止められていることがうかがえます。ただ、コメントが1件だけなので、全体の傾向とまでは言えません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\" fill=\"#17211b\"><text x=\"600\" y=\"90\" font-size=\"40\" font-weight=\"bold\">LM100：天秤のように電圧を保つ</text><rect x=\"80\" y=\"160\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"212\" font-size=\"32\" font-weight=\"bold\">基準電圧</text><text x=\"250\" y=\"255\" font-size=\"28\" fill=\"#5d6962\">ツェナーダイオード</text><rect x=\"780\" y=\"160\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"212\" font-size=\"32\" font-weight=\"bold\">出力電圧</text><text x=\"950\" y=\"255\" font-size=\"28\" fill=\"#5d6962\">回路へ供給</text><rect x=\"430\" y=\"340\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"392\" font-size=\"32\" font-weight=\"bold\" fill=\"#2f6b12\">比較（差動対）</text><text x=\"600\" y=\"435\" font-size=\"28\" fill=\"#5d6962\">天秤の役</text><rect x=\"430\" y=\"520\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"572\" font-size=\"32\" font-weight=\"bold\">出力トランジスタ</text><text x=\"600\" y=\"615\" font-size=\"28\" fill=\"#c4501a\">余分を熱に変える</text><line x1=\"250\" y1=\"280\" x2=\"428\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"850\" y1=\"280\" x2=\"772\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"880\" y=\"345\" font-size=\"28\" fill=\"#5d6962\">帰還</text><line x1=\"600\" y1=\"460\" x2=\"600\" y2=\"516\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><polyline points=\"770,580 1040,580 1040,284\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"1100\" y=\"440\" font-size=\"28\" fill=\"#5d6962\">調整</text></g></svg>",
+ "diagram_caption": "基準と出力を比べ、出力トランジスタで調整する仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

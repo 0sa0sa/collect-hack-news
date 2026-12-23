@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="108" font-size="52" font-weight="700">Electronから離れたか？</text>
+<text x="64" y="166" font-size="30" font-weight="700" fill="#2f6b12">人気アプリの大半は、今もElectronのまま</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="228" width="360" height="432" rx="16" fill="#e3eeda"/>
+<text x="244" y="290" font-size="28" text-anchor="middle" font-weight="700">ネイティブ化した</text>
+<text x="244" y="330" font-size="28" text-anchor="middle" font-weight="700">アプリの割合</text>
+<text x="244" y="470" font-size="120" text-anchor="middle" font-weight="700" fill="#2f6b12">7.8%</text>
+<text x="244" y="530" font-size="26" text-anchor="middle" fill="#5d6962">人気で重み付けした集計</text>
+<text x="244" y="600" font-size="26" text-anchor="middle" fill="#c4501a" font-weight="700">上位25では2つだけ</text>
+<rect x="464" y="240" width="300" height="200" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="614" y="290" font-size="34" text-anchor="middle" font-weight="700">Electron</text>
+<text x="614" y="333" font-size="26" text-anchor="middle" fill="#5d6962">ウェブ技術で</text>
+<text x="614" y="368" font-size="26" text-anchor="middle" fill="#5d6962">アプリを作る枠組み</text>
+<text x="614" y="415" font-size="26" text-anchor="middle" font-weight="700" fill="#c4501a">大半がここに残る</text>
+<line x1="768" y1="320" x2="852" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="768" y1="360" x2="852" y2="395" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="862" y="236" width="354" height="96" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1039" y="276" font-size="30" text-anchor="middle" font-weight="700">Webview利用</text>
+<text x="1039" y="314" font-size="26" text-anchor="middle" fill="#5d6962">中身はウェブのまま</text>
+<rect x="862" y="348" width="354" height="96" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1039" y="388" font-size="30" text-anchor="middle" font-weight="700" fill="#2f6b12">ネイティブ化</text>
+<text x="1039" y="426" font-size="26" text-anchor="middle" fill="#5d6962">例: Unity Hub</text>
+<circle cx="484" cy="520" r="18" fill="#2f6b12"/>
+<text x="484" y="529" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+<text x="520" y="530" font-size="28">残る理由：ウェブ版とコード共有</text>
+<circle cx="484" cy="580" r="18" fill="#2f6b12"/>
+<text x="484" y="589" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+<text x="520" y="590" font-size="28">draw.ioはWebKitで逆にメモリ増</text>
+<circle cx="484" cy="640" r="18" fill="#2f6b12"/>
+<text x="484" y="649" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+<text x="520" y="650" font-size="28">Unity Hubは起動が約10倍速に</text>
+</g>
+</svg>

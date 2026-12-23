@@ -1,0 +1,26 @@
+{
+ "id": "e4fd2078f438",
+ "url": "https://mesmer.tools/free-tools/tts-generator",
+ "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51000025",
+ "picked_on": "2026-12-22",
+ "fetched_at": "2026-12-23T04:29:19Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "ブラウザの中だけで動く、とても小さく速い英語の音声合成（TTS、文字を読み上げ音声にする技術）のデモです。出発点は、Kokoro-82M という音声合成モデルの「af_heart」という声を 760 万パラメータに蒸留（大きなモデルの振る舞いを小さなモデルに学ばせること）した Paradee-8M v1.1 です。作者はこれをさらに小さくし、最新の Heart v4 ではモデル・エンジン・発音辞書を合わせて約 0.74 MB に収めました。デスクトップ CPU の 1 コアで、実時間の約 1,300 倍の速さで音声を作れるとしています。\n\n速くするために、作者は段階的に手を入れました。信号処理の書き直し、重みを 4〜8 ビットに詰める量子化（数値を少ないビットで表して軽くすること）、ネットワークの幅を減らす再蒸留、LSTM（順番に処理する再帰型の層）をやめてストリーミング（全体を待たず少しずつ再生すること）に対応させる、といった工夫です。さらに onnxruntime-web（約 21.6 MB）の代わりに、このモデル専用の WebAssembly エンジン pdn を自作しました。そのうえで、品質指標の UTMOS（自然さの推定値）や音声認識による単語誤り率が、元のモデルとほぼ変わらないことを示しています。\n\nこのほか、別のモデル Phonon-31m-en から蒸留した 9 種類の声（各 5 MB 前後、実時間の約 80 倍）もあります。すべて端末の中で処理され、入力した文字は外に送られません。モデルとエンジンは Apache-2.0 で公開され、静的ファイルを読み込むだけで自分のサイトにも組み込めます。",
+ "points": [
+  "Kokoro 由来の声を、モデル・エンジン・辞書込みで約 0.74 MB まで小さくした",
+  "デスクトップ CPU の 1 コアで実時間の約 1,300 倍、最初の音は数ミリ秒で出る",
+  "専用の WebAssembly エンジン pdn を自作し、onnxruntime-web より大幅に軽くした",
+  "作者の測定では、自然さの推定値と単語誤り率は元のモデルと同程度を保っている",
+  "9 種類の追加の声は 1 つ約 5 MB と大きく、速さも実時間の約 80 倍にとどまる"
+ ],
+ "why_you": "サーバーも GPU も使わず、ブラウザや手元の CPU だけで動く TTS です。ローカルで実行したい開発者が、静的ファイルを組み込むだけで使えます。",
+ "discussion": "蒸留でここまで小さくできたことへの驚きが目立ちます。ライセンスが Apache-2.0 で実際に使いやすい点や、Linux の読み上げ基盤や家庭用アシスタントに組み込んだという報告も好意的に受け止められています。一方で、「machines」などの読み間違いがある、会話や引用部分の抑揚が不自然、v3 と v4 は以前の版より歪みが目立つ、という指摘もあります。また、0.7 MB や 1,300 倍という数字は Heart の声だけで、ほかの 9 種類の声は 10 倍以上遅い、と注意を促すコメントもありました。英語しか対応していないこと、音程や間の指定ができないこと、ソースコードが公開されているかを尋ねる声もあります。作者は、自動化された探索で最適化を進めたと説明しています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">蒸留と専用エンジンで小さく速く</text><rect x=\"60\" y=\"180\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"255\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">Kokoro-82M</text><text x=\"210\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">元のモデル</text><rect x=\"450\" y=\"180\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"255\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">Paradee v1.1</text><text x=\"600\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">8.46 MB・15倍</text><rect x=\"840\" y=\"180\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"5\"/><text x=\"990\" y=\"255\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">Heart v4</text><text x=\"990\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">0.74 MB・1326倍</text><line x1=\"360\" y1=\"280\" x2=\"440\" y2=\"280\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"440,268 450,280 440,292\" fill=\"#17211b\"/><line x1=\"750\" y1=\"280\" x2=\"830\" y2=\"280\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"830,268 840,280 830,292\" fill=\"#17211b\"/><text x=\"405\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">蒸留</text><text x=\"795\" y=\"430\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">改良を重ねる</text><rect x=\"200\" y=\"500\" width=\"800\" height=\"110\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"545\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">量子化・幅の削減・ストリーミング</text><text x=\"600\" y=\"590\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">自作 WASM エンジン pdn</text></svg>",
+ "diagram_caption": "元のモデルから Heart v4 までの小型化と高速化の流れ（倍率は実時間比）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

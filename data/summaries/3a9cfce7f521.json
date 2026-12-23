@@ -1,0 +1,26 @@
+{
+ "id": "3a9cfce7f521",
+ "url": "https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452",
+ "title": "OpenWrt: Changes to the Security Support Policy",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/okzh0p/openwrt_changes_security_support_policy",
+ "picked_on": "2026-12-19",
+ "fetched_at": "2026-12-23T04:02:28Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "OpenWrt（家庭用ルーターなどで使われるオープンソースのファームウェア）が、安定版のセキュリティサポート期間を短くすると発表しました。これまでは「リリースから最低1年」か「次のメジャー版が出てから半年」の長いほうまで修正を出していました。今後は、次のメジャー版が出た時点でサポートを終えます。保守の対象は、開発の本流である main ブランチと、最新の安定版1系列だけになります。\n\n現行の 25.12 は、次のメジャー版（2027年2月ごろの予定）が出るまで修正を受けます。24.10 は2026年9月にすでにサポートを終えており、24.10 以前を使う人には早めの更新を求めています。25.12 に対応していない機器は、買い替えを勧めています。wiki のセキュリティ勧告一覧の更新もやめ、今後はリリースノートや GitHub Security Advisories で知らせます。\n\n理由は、少人数のボランティアだけでは古い版を十分に保守できないことです。担当者は、どの変更がセキュリティ修正なのかを見分けて過去の版に移す（バックポートする）作業が特に難しいと説明しています。CVE（脆弱性に付く共通の識別番号）が付かない修正も多いからです。さらに、AI の活用で本物の脆弱性報告が急増していることも挙げています。長期サポートが必要な企業には、Debian LTS のような有償の仕組みを作ってほしいとしています。",
+ "points": [
+  "安定版のサポートは、次のメジャー版が出るまでに短くなる",
+  "保守の対象は main ブランチと最新の安定版1系列だけになる",
+  "24.10 以前は修正が止まっており、25.12 への更新を強く勧めている",
+  "CVE が付かない修正も多く、セキュリティ修正の特定とバックポートが難しい",
+  "AI による脆弱性報告の急増と、ボランティアの人手不足が背景にある"
+ ],
+ "why_you": "広く使われているルーター用ファームウェアの脆弱性対応方針が大きく変わる話です。セキュリティとネットワーク機器の運用の両方に直接かかわります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">安定版のサポート期間の変更</text><rect x=\"80\" y=\"150\" width=\"480\" height=\"420\" rx=\"16\" fill=\"#f3f5f4\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"320\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\">これまで</text><text x=\"320\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">リリースから最低1年</text><text x=\"320\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">または</text><text x=\"320\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">次の版から半年</text><text x=\"320\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（長いほう）</text><path d=\"M580 360 L620 360\" stroke=\"#2f6b12\" stroke-width=\"6\"/><path d=\"M615 340 L645 360 L615 380 Z\" fill=\"#2f6b12\"/><rect x=\"660\" y=\"150\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">これから</text><text x=\"890\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">次のメジャー版が</text><text x=\"890\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">出るまで</text><text x=\"890\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">保守対象は</text><text x=\"890\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">main＋安定版1系列</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">24.10 以前は修正なし → 25.12 へ更新を</text></svg>",
+ "diagram_caption": "旧方針と新方針でのサポート期間の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "47151b684c76",
+ "url": "https://opendingo.com/research/2026-11-popular-websites",
+ "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50961743",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:14:39Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "OpenDingo（サイトのセキュリティとプライバシーを無料で採点するサービス）が、2026年11〜12月にEUから40,215サイトを調べた報告です。クッキーバナー（追跡への同意を訪問者に求める表示）が出たのは13,235サイトでした。そのうち「Reject all（すべて拒否）」のクリックが受け付けられたと確認できた9,260サイトの42%で、Google AnalyticsやMeta Pixelなど有名な追跡サービスがクリック後も読み込まれ続けました。全体の約半数は、訪問者が選ぶ前から追跡を読み込んでいました。\n\nどれだけ止まるかはサービスで大きく違います。バナーの表示中に読み込まれていたサービスが拒否後にまた読み込まれた割合は、HubSpotで87%、Microsoft Clarityで79%、Google Analyticsで46%、Adobe Analyticsで27%でした。ドメイン別に見ると、拒否後も追跡が続いた割合はEU・EEAの国別ドメインで34%、.comで44%、.ukで54%です（.ukは対象が少ないため不確か）。数えたのは有名なサービスだけなので、これらの数字は下限だと報告は述べています。なお初版の「33%」は、クリックが確認できないサイトも数に入れていたため、のちに訂正されています。\n\nセキュリティ面の調査もあります。28%が既知の欠陥を持つJavaScriptライブラリを使っていました。12.5%は、CISA（米国のサイバーセキュリティ機関）の「実際に悪用された脆弱性」一覧に載っているXSS（他人のスクリプトを埋め込まれる欠陥）を抱えたjQuery 3.5未満を使っていました。総合評価でDかFだったサイトは48%です。",
+ "points": [
+  "拒否のクリックが確認できた9,260サイトの42%で、有名な追跡サービスが読み込まれ続けた",
+  "全体の約半数は、訪問者が選ぶ前から追跡サービスを読み込んでいた",
+  "拒否後にまた読み込まれた割合は、HubSpotの87%からAdobe Analyticsの27%まで幅がある",
+  "EU・EEAのドメインは拒否後の追跡が34%と少なく、.comは44%、.ukは54%",
+  "12.5%が悪用例のある欠陥を抱えた古いjQueryを使い、48%の評価がDかFだった"
+ ],
+ "why_you": "メタ情報で一致したトピックはありません。ウェブのプライバシー規制が実際に守られているかを数字で確かめた調査なので、ウェブ開発やセキュリティに関心がある人の参考になると思われます。",
+ "discussion": "「驚かない」「クッキーバナーは茶番だ」という反応が多く、当局への通報や重い罰金を求める声も出ています。一方で報告への批判もあります。法律の細部を理解していない（国によっては拒否後のGoogle Analyticsも違法ではないという主張）、プライバシーの報告にjQueryの脆弱性を混ぜるのはおかしい、自社スキャナーの宣伝に見える、といったものです。原因については、悪意より、同意の状態を外部のタグに渡す実装を開発者が知らないせいだという見方が目立ちます。自衛策としてuBlock Origin、Firefoxのコンテナ機能、ローカルプロキシが挙がる一方、バナーという仕組みそのものを廃止すべきだという意見もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"110\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">「すべて拒否」のあとも続く追跡</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"40\" y=\"250\" width=\"250\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"165\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">調べたサイト</text><text x=\"165\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">40,215</text><line x1=\"295\" y1=\"350\" x2=\"325\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"330\" y=\"250\" width=\"250\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"455\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">バナーあり</text><text x=\"455\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">13,235</text><line x1=\"585\" y1=\"350\" x2=\"615\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"620\" y=\"250\" width=\"250\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"745\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">拒否を確認</text><text x=\"745\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">9,260</text><line x1=\"875\" y1=\"350\" x2=\"905\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"910\" y=\"250\" width=\"250\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"1035\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">拒否後も追跡</text><text x=\"1035\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#c4501a\">3,877</text><text x=\"1035\" y=\"520\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">確認できた中の42%</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">数えたのは有名な追跡サービスだけ</text></svg>",
+ "diagram_caption": "調べたサイトから「拒否後も追跡」までの絞り込み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

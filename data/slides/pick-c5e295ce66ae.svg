@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">PRを図で読むレビューツール</text>
+<text x="64" y="164" font-size="30" fill="#2f6b12">巨大なPRを、根拠つきの図と動画から読める設計説明ページに変える</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="240" width="496" height="80" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="312" y="291" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">動画・設計図</text>
+<line x1="200" y1="326" x2="200" y2="372" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="232" y="358" font-size="26" fill="#5d6962">クリックで拡大</text>
+<rect x="64" y="380" width="496" height="80" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="312" y="431" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">要件・設計判断</text>
+<line x1="200" y1="466" x2="200" y2="512" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="232" y="498" font-size="26" fill="#5d6962">さらに拡大</text>
+<rect x="64" y="520" width="496" height="80" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="312" y="571" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">コード差分</text>
+<line x1="560" y1="420" x2="604" y2="420" stroke="#5d6962" stroke-width="3" stroke-dasharray="6 6"/>
+<rect x="604" y="360" width="176" height="120" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<text x="692" y="410" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">根拠</text>
+<text x="692" y="448" font-size="26" fill="#5d6962" text-anchor="middle">プロンプト</text>
+<text x="64" y="650" font-size="26" fill="#5d6962">図はすべて下のコードにつながる</text>
+<text x="828" y="310" font-size="96" font-weight="700" fill="#2f6b12">1万行</text>
+<text x="828" y="356" font-size="26" fill="#5d6962">のPRを人が読むために</text>
+<rect x="828" y="390" width="388" height="72" rx="12" fill="#e3eeda"/>
+<text x="852" y="436" font-size="26" fill="#17211b">図から差分へ降りて読む</text>
+<rect x="828" y="480" width="388" height="72" rx="12" fill="#e3eeda"/>
+<text x="852" y="526" font-size="26" fill="#17211b">判断は根拠リンクが必須</text>
+<rect x="828" y="570" width="388" height="72" rx="12" fill="#e3eeda"/>
+<text x="852" y="616" font-size="26" fill="#17211b">OSSと5人未満は無料</text>
+</g>
+</svg>

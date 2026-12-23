@@ -1,0 +1,26 @@
+{
+ "id": "da8dd97f6a02",
+ "url": "https://github.com/jordanful/supergif",
+ "title": "Show HN: Supergif – Rethinking GIF compression 38 years later",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50950997",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:12:01Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Supergif は、Rust で一から作られた新しい GIF エンコーダー（動画などを GIF ファイルに変換するソフト）です。いちばんの特徴は、色を選ぶときに「その画素を圧縮するとどれだけのデータ量になるか」を判断材料にする点です。出力は標準の GIF89a 形式（広く使われている GIF の規格）のままなので、普通のビューアーやブラウザーでそのまま表示できます。\n\n仕組みは三つあります。シーンごとに色のパレット（GIF で使える最大 256 色の一覧）を作ること、前のフレームから変わっていない部分を使い回すこと、そして残りの部分を描くときに圧縮器が効率よく保存できる画素の並びを探すことです。作者によると、野生動物、動きの速い映像、画面録画などの 5 秒のクリップ 11 本で比べたところ、同程度の画質で gifski より 25.8%、FFmpeg より 30.7%、FFmpeg に gifsicle の --lossy=80 を組み合わせた場合より 32.2% 小さくなったとしています。README の夕焼けの例では、gifski の 4.54 MB に対して 3.42 MB でした。\n\nHomebrew でインストールでき、Python と FFmpeg が必要です。--rate オプションで細かさとファイルサイズのバランスを変えられます。ただし、変換中は動画全体をメモリに読み込むため、まずは短いクリップで試すよう勧めています。",
+ "points": [
+  "Rust 製の新しい GIF エンコーダーで、出力は標準の GIF89a 形式のまま",
+  "画素ごとの圧縮コストを見ながら色を選ぶのが中心のアイデア",
+  "シーンごとのパレット作成と、変わらない部分の使い回しを組み合わせる",
+  "作者の計測では、同程度の画質で他の主要ツールより 26〜32% 小さい",
+  "--rate で画質とサイズを調整できるが、動画全体をメモリに読み込む"
+ ],
+ "why_you": "Homebrew で入れてローカルで動かす CLI の開発者ツールで、画面録画を GIF にして README やドキュメントに載せる場面で直接役立ちます。",
+ "discussion": "圧縮器が得意な並びに合わせて色を選ぶという発想は、巧妙だと好意的に受け止められています。一方で、気になる点もいくつか出ています。デモは確かに小さいが空にノイズが見えるという指摘、変わらない部分をどう判定しているのかという質問、エンコード速度を尋ねる声がありました。ほかにも、対話型ベンチマークには gifski との比較しかなく FFmpeg や gifsicle が載っていないこと、表の「削減率」の読み方が分かりにくいことが挙がっています。そもそも数 MB の GIF ではなく動画形式を使うべきだという否定的な意見や、APNG との比較、Windows 版を求める声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Supergif が GIF を小さくする流れ</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"200\" width=\"220\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"170\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">元の動画</text><rect x=\"340\" y=\"140\" width=\"360\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"520\" y=\"197\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">シーンごとのパレット</text><rect x=\"340\" y=\"250\" width=\"360\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"520\" y=\"307\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">変化なし部分を再利用</text><rect x=\"340\" y=\"360\" width=\"360\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"520\" y=\"417\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">圧縮しやすい色を選ぶ</text><rect x=\"770\" y=\"200\" width=\"370\" height=\"120\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"955\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">標準 GIF89a</text><text x=\"955\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">26〜32% 小さく</text><line x1=\"280\" y1=\"260\" x2=\"335\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"700\" y1=\"260\" x2=\"765\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">画素ごとの圧縮コストで色を決める</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">削減率は作者の計測（同程度の画質で比較）</text></svg>",
+ "diagram_caption": "3 つの工夫を組み合わせて標準 GIF を小さくする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">macOS キーチェーンの鍵が誰でも取れた</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">資格情報を空にするだけで System の鍵が渡った。27.3 で修正</text>
+
+<rect x="48" y="205" width="250" height="210" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="68" y="255" font-size="26" font-weight="700" fill="#17211b">任意のプロセス</text>
+<text x="68" y="295" font-size="26" fill="#5d6962">非管理者・</text>
+<text x="68" y="335" font-size="26" fill="#5d6962">サンドボックス内</text>
+<text x="68" y="375" font-size="26" fill="#c4501a">cred=NULL で依頼</text>
+
+<line x1="300" y1="310" x2="341" y2="310" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="343" y="205" width="280" height="210" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="363" y="255" font-size="28" font-weight="700" fill="#c4501a">securityd</text>
+<text x="363" y="295" font-size="26" fill="#5d6962">鍵の管理役</text>
+<text x="363" y="335" font-size="26" fill="#17211b">渡された資格情報を</text>
+<text x="363" y="375" font-size="26" fill="#17211b">見ていない</text>
+
+<line x1="625" y1="310" x2="666" y2="310" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="668" y="205" width="240" height="210" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="688" y="270" font-size="28" font-weight="700" fill="#17211b">マスターキー</text>
+<text x="688" y="320" font-size="26" fill="#17211b">System</text>
+<text x="688" y="360" font-size="26" fill="#17211b">キーチェーンの鍵</text>
+
+<line x1="910" y1="310" x2="951" y2="310" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="953" y="205" width="279" height="210" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="973" y="255" font-size="26" font-weight="700" fill="#c4501a">オフラインで復号</text>
+<text x="973" y="295" font-size="26" fill="#17211b">Wi-Fi・VPN の</text>
+<text x="973" y="335" font-size="26" fill="#17211b">パスワード</text>
+<text x="973" y="375" font-size="26" fill="#17211b">証明書の秘密鍵</text>
+
+<line x1="48" y1="440" x2="1232" y2="440" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="62" cy="511" r="7" fill="#2f6b12"/>
+<text x="84" y="520" font-size="28" fill="#17211b">資格情報なしで鍵が取れた</text>
+<circle cx="62" cy="573" r="7" fill="#2f6b12"/>
+<text x="84" y="582" font-size="28" fill="#17211b">確認なし・非管理者でも成功</text>
+<circle cx="62" cy="635" r="7" fill="#2f6b12"/>
+<text x="84" y="644" font-size="28" fill="#17211b">Wi-Fi・VPN の秘密が漏れうる</text>
+
+<rect x="700" y="462" width="532" height="210" rx="14" fill="#e3eeda"/>
+<text x="730" y="508" font-size="28" fill="#5d6962">修正されたバージョン</text>
+<text x="730" y="598" font-size="72" font-weight="700" fill="#2f6b12">macOS 27.3</text>
+<text x="730" y="648" font-size="26" fill="#c4501a">影響: 15.7.4〜27.3 beta 2</text>
+</g>
+</svg>

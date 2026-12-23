@@ -1,0 +1,26 @@
+{
+ "id": "f45ca0ebe08a",
+ "url": "https://news.ycombinator.com/item?id=50962809",
+ "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50962809",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:12:45Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "あるHacker Newsの投稿者が、長年持っている.comドメインを別のレジストラ（ドメインを登録・管理する事業者）からWixへ移したところトラブルになり、助言を求めています。移管が終わった後、Wixはその支払いを返金し、投稿者のアカウントを凍結しました。投稿者にとって唯一のアカウントで、操作したのはこの移管だけだったといいます。Wixはさらに、身分証と銀行カードの写真を安全とはいえない普通のメールで送るよう求めました。KYC（本人確認）用の安全なアップロード方法を出してほしいと頼んでも断られたそうです。\n\n投稿者は、登録者名義と完全に一致する書類を送りました。それでもWixは凍結を解かず、Auth Code（EPPコード。ドメインを他社へ移すときに必要な認証コード）も渡していません。ICANN（ドメイン名の仕組みを統括する団体）に苦情を出しましたが、返事は2〜3週間に1度だけです。そのたびに、Wixにコードを請求したことを示す証拠を追加で求められています。\n\nいまWixは、返金したのだからドメインはもう投稿者のものではなくWixのものだ、と主張しているそうです。投稿者は、同じような締め出しを解決できた人がいないか尋ねています。ここまではすべて投稿者側の説明で、Wixの言い分は本文からは分かりません。",
+ "points": [
+  "他社からWixへドメインを移した直後、Wixが返金してアカウントを凍結した",
+  "身分証とカード写真を普通のメールで送るよう求められ、安全な提出方法は断られた",
+  "名義が一致する書類を出しても、凍結解除もEPPコードの発行もされていない",
+  "ICANNへの苦情は返事が2〜3週間おきで、追加の証拠を何度も求められている",
+  "Wixは、返金したのでドメインは自社のものになったと主張しているという"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、自分のドメインを持っている人が、レジストラを選ぶときや移管するときの危険を知る事例になります。",
+ "discussion": "多くのコメントは、Wixの主張はおかしいと見ています。ドメインの仕事に長く関わってきたというコメントは、移管先が拒否して返金したなら移管は失敗扱いになり、ドメインは元のレジストラに戻るはずだと説明しました。具体的な対処法としては、ICANNのオンブズマンに連絡する、.comを管理する運営会社に掛け合う、元のレジストラに移管紛争の手続きを頼む、Wixの法務部門に直接連絡する、などが挙がりました。一般的な教訓として多かったのは、ホスティング会社とドメイン登録先を分ける、登録だけを本業にしているレジストラを使う、という意見です。一方で、問題は支払いが不正対策で取り消されたことにあるのではないか、制裁対象の国や名義が関係していないか、商標の絡みがあるのでは、と詳しい情報を求める慎重な声もありました。投稿者を狙った詐欺の可能性を指摘するコメントや、会社の所在国を理由にした批判もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Wixへのドメイン移管で起きたこと</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='60' y='120' width='560' height='76' rx='10' fill='#e3eeda'/><text x='340' y='168'>他社からWixへ移管</text><rect x='60' y='220' width='560' height='76' rx='10' fill='#e3eeda'/><text x='340' y='268'>返金・アカウント凍結</text><rect x='60' y='320' width='560' height='76' rx='10' fill='#e3eeda'/><text x='340' y='368'>身分証とカード写真を提出</text><rect x='60' y='420' width='560' height='76' rx='10' fill='#e3eeda'/><text x='340' y='468'>解除もEPPコードも拒否</text><rect x='60' y='520' width='560' height='76' rx='10' fill='#e3eeda'/><text x='340' y='568'>ICANNに苦情、返答は遅い</text></g><g stroke='#5d6962' stroke-width='3' marker-end='url(#a)'><line x1='340' y1='198' x2='340' y2='216'/><line x1='340' y1='298' x2='340' y2='316'/><line x1='340' y1='398' x2='340' y2='416'/><line x1='340' y1='498' x2='340' y2='516'/></g><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' text-anchor='middle'><rect x='700' y='140' width='440' height='200' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='920' y='195' font-size='32' fill='#c4501a'>Wixの主張</text><text x='920' y='250' font-size='28' fill='#17211b'>返金したので</text><text x='920' y='295' font-size='28' fill='#17211b'>ドメインは当社のもの</text><rect x='700' y='380' width='440' height='200' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='920' y='435' font-size='32' fill='#2f6b12'>コメントの見解</text><text x='920' y='490' font-size='28' fill='#17211b'>返金なら移管は失敗</text><text x='920' y='535' font-size='28' fill='#17211b'>元のレジストラに戻る</text></g></svg>",
+ "diagram_caption": "移管から締め出しまでの流れと、食い違う二つの見方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

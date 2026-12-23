@@ -1,0 +1,26 @@
+{
+ "id": "b366571665d4",
+ "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+ "title": "Don't pay Claude API rates",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50971112",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:08:25Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "筆者は、自作のベンチマーク（モデルの性能を測るテスト）で各社のモデルを比べようとした。ところが Anthropic の API（従量課金でモデルを呼び出す窓口）は費用のわりに成績が振るわず、Claude を比較対象から外したという。そのうえで、性能が同じなら Claude を API の料金で使う理由は乏しいと主張している。\n\n根拠にしたのは、Artificial Analysis が多数のベンチマークをまとめて算出する Intelligence Index だ。公開されている散布図では、性能と費用の両面で他に負けていない「パレート最前線」に乗る Claude は Fable 5.2 だけで、それも最高スコアを取ったからにすぎない。筆者は、一般的な対数の費用軸では価格差が実感しにくいと指摘する。そこで 1 タスクあたりの費用を線形の軸で描き直した。すると 0.25〜25 ドルの予算帯では OpenAI のモデルが最も得で、Fable 5.2 は GPT-6.3 Astra の 4.3 倍の費用でスコアが 0.74 高いだけだったという。\n\nトークン（モデルが処理する文字の単位）あたりの単価は両社で同じだ。差を生んでいるのは、Claude が同じ作業に多くのトークンを使う点だとしている。一方で筆者は、ベンチマークは当てにならない面があること、別の指標（Vals Index）なら Claude の評価は高いこと、競合が補助金で安くなっている可能性があることも認めている。結論も自ら「疑わしい」と添えている。",
+ "points": [
+  "筆者は Claude の API は費用対性能が悪いとして、自作ベンチマークの比較から外した",
+  "Intelligence Index のパレート最前線に乗る Claude は Fable 5.2 だけだった",
+  "1タスクの費用を線形軸で見ると、0.25〜25ドルの予算帯では OpenAI が最も得",
+  "トークン単価は同じで、差は Claude の消費トークンの多さから生じているという",
+  "別の指標では Claude の評価が高いことや、競合の補助金の可能性も筆者は認めている"
+ ],
+ "why_you": "LLM を組み込んだアプリやエージェントを作るとき、どのモデルを API で使うかは費用に直結する。タスク単価で比べるという見方は、モデル選びの判断材料になる。",
+ "discussion": "コメントの論点は主に三つに分かれた。一つ目はベンチマークへの疑問だ。「タスク」がベンチマークの設問にすぎず、実務の長い対話とは費用の出方が違うという指摘がある。実際の利用データでは Opus のタスク単価はそれほど高くないという反論や、自分の課題で評価すべきだという声も出た。二つ目は料金体系で、月額のサブスクリプションは API の数分の一から数十分の一で使えるという声が多い。claude -p を使ってサブスクリプション内で済ませる工夫も紹介された。三つ目は乗り換え先で、Gemini、DeepSeek、ローカルモデルで十分だという報告が多い。Anthropic の振る舞いを強く批判する感情的な投稿も目立った。一方で、品質ではまだ Claude が上だという意見や、実際のコードベースでの作業には強いという意見もあり、評価は分かれている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">価格差はトークン消費量から生じる</text><rect x=\"60\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"210\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">トークン単価</text><text x=\"210\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">両社とも同じ</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">1タスクの消費量</text><text x=\"600\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">Claudeが多い</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"990\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">タスク単価</text><text x=\"990\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">大きな差が出る</text><line x1=\"365\" y1=\"300\" x2=\"440\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"5\"/><polygon points=\"440,288 445,300 440,312 450,300\" fill=\"#5d6962\"/><polygon points=\"430,286 450,300 430,314\" fill=\"#5d6962\"/><line x1=\"755\" y1=\"300\" x2=\"830\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"5\"/><polygon points=\"820,286 840,300 820,314\" fill=\"#5d6962\"/><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">比べるならタスク単価で</text><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">費用軸は対数より線形で見る</text></svg>",
+ "diagram_caption": "単価が同じでも消費量の差でタスク費用が開く",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

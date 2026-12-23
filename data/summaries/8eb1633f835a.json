@@ -1,0 +1,26 @@
+{
+ "id": "8eb1633f835a",
+ "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+ "title": "OpenRouter Introduces \"Verified ZDR\"",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51012951",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:32:13Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "OpenRouter（多数のAIモデル提供元へのリクエストを一つの窓口から振り分けるサービス）は、ZDR（Zero Data Retention、送った入力や出力を提供元が保存しないこと）の上位区分として「Verified ZDR」を始めたと発表した。設定で有効にすると、条件を満たす提供元だけにリクエストが送られる。初日の対象は127モデルだという。同社は問題点として次を挙げている。従来のZDRは契約上の約束にすぎない。アクセスログ、クラッシュダンプ、期限のないキャッシュなどから、提供元に悪意がなくてもデータが残ることがある。\n\n対象になる道は二つある。一つは、承認された監査会社による四半期ごとの独立監査で、最初の例はModalとされる。監査はリクエストの経路全体をソースコードを中心に追う。ログ、メトリクス、キャッシュ、派生データなど、データがメモリの外に出る経路を調べ、部品ごとに「適合／不適合／判定不能」で評価する。費用は提供元が監査会社に直接払い、報告書の全文はOpenRouterにも同時に届く。もう一つはStripeのベンダーセキュリティ審査に通ることで、同社はGoogle Vertex、Amazon Bedrock、OpenAIなどを例に挙げている。\n\nほかに同社は、カナリアテスト（目印になる固有の値を流し、保存や漏えいの兆候を探す方法）を全エンドポイントで続けているとしている。監査はシステムの作りを確かめ、カナリアは監査と監査の間の実際の振る舞いを確かめる、という説明だ。不正利用対策のための保持（Safety Retention）は、これとは別の設定として扱われる。",
+ "points": [
+  "OpenRouterが、従来のZDRより厳しい条件の「Verified ZDR」区分を導入した",
+  "条件は四半期ごとの独立監査か、Stripeのベンダーセキュリティ審査に通ること",
+  "監査はコード中心に経路全体を追い、データがメモリの外に出る経路を部品ごとに判定する",
+  "監査費は提供元が払うが、報告書の全文はOpenRouterにも直接届く仕組みとしている",
+  "監査とは別に、目印の値を流すカナリアテストを全エンドポイントで続けているという"
+ ],
+ "why_you": "「約束」ではなく「確かめる」ことでデータ保護を担保しようとする取り組みで、検証で守るという関心に近い。ただし中身は人による監査と試験で、形式検証や暗号による数学的な保証ではない点が対照的だ。",
+ "discussion": "懐疑的な声が目立つ。「ゼロ」と名乗りながら不正対策の保持などの例外を認めている点、監査はある時点のスナップショットにすぎず監査の時だけ設定を変えればすり抜けられる点、提供元が監査費を払うのは利益相反ではないかという点が繰り返し指摘された。プロンプトから取り出したメタデータの保持が禁じられていないこと、リクエストをまたぐ入力キャッシュとKVキャッシュの規定が矛盾しうることを挙げる人もいる。多くの人は、TEE（ハードウェアで隔離した実行環境）や暗号で検証可能にすべきで、本当のZDRはローカル実行だけだと主張した。一方で、前進として歓迎する声、自分で作っていた信頼できる提供元のリストの代わりになるという声、大規模に運用するなら現実的な短期解だという声もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#17211b'>OpenRouterのデータ保持の4段階</text><rect x='41' y='430' width='260' height='130' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='171' y='482' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#17211b'>暫定</text><text x='171' y='530' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>既定では不使用</text><rect x='327' y='370' width='260' height='190' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='457' y='422' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#17211b'>安全目的保持</text><text x='457' y='472' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>不正対策のみ保持</text><text x='457' y='512' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>利用は任意</text><rect x='613' y='310' width='260' height='250' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='743' y='362' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#17211b'>Standard ZDR</text><text x='743' y='412' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>自己申告</text><text x='743' y='452' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>＋カナリア試験</text><rect x='899' y='250' width='260' height='310' rx='12' fill='#2f6b12'/><text x='1029' y='302' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#ffffff'>Verified ZDR</text><text x='1029' y='362' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>Standardに加え</text><text x='1029' y='412' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>四半期の独立監査</text><text x='1029' y='452' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>または</text><text x='1029' y='492' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#ffffff'>Stripe審査</text><line x1='80' y1='615' x2='1100' y2='615' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='655' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>確認の手段が増える</text></svg>",
+ "diagram_caption": "Verified ZDRは自己申告と試験に独立監査を加えた最上位",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

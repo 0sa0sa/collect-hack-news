@@ -1,0 +1,26 @@
+{
+ "id": "89007f3f53ec",
+ "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/",
+ "title": "My challenge to everyone making TLA+ model checkers",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51012902",
+ "picked_on": "2026-12-23",
+ "fetched_at": "2026-12-23T04:32:33Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "TLA+（システムの設計を数学的に書き、誤りがないか機械で調べるための仕様記述言語）のモデル検査器（仕様が取りうる状態をすべてたどって誤りを探す道具）は、2026年の初めには公式のTLCとApalacheの2つしかなかった。それが年末には22個に増えている。多くはAIエージェントの力を借りて作られ、TLCより100倍、なかには4,500倍速いとうたうものもある。ただ筆者によると、エージェントは同じ仕様をTLCにもかけて結果を突き合わせる差分テストで正しさを確かめている。そのため新しい検査器は「TLCにできることを速くやる」以上にはならず、筆者にはそこが物足りない。\n\nそこで筆者は、TLCが検査できないTLA+の機能に挑んでほしいと呼びかける。一番期待しているのは\\EE（時間をまたいだ存在量化）だ。これがあれば、実装の仕様が抽象的な仕様を正しく詳しくしたもの（詳細化）であることを、変数の対応を全部書かなくても、一部の変数を隠したまま確かめられる。このほかに次のものを挙げている。ある式が別の式より少なくとも1状態長く成り立つことを表す -+->。実数と実時間のモジュール。<><<A>>_v のように、TLCが扱える式とわずかに違うだけで扱えなくなる式。意味は同じなのに、条件を並べる順番によってTLCが落ちる問題。知人からの要望として、ある状態にたどり着けるかの検査や、公平性条件の妥当性を自動で確かめる機能も紹介している。\n\n筆者自身、これらは「TLCと一致するか」を正しさの基準に使えないぶん難しく、使っている既存の仕様もないので作る動機も弱いと認めている。それでも、これからは証明の時代だという意見に対しては、モデル検査は無駄にならないと反論する。Raftのモデルを証明するのにAPI料金1200ドルと数時間かかった経験を挙げ、証明に取りかかる前に高速な検査で仕様の誤りを潰しておく価値を説いている。",
+ "points": [
+  "TLA+のモデル検査器は2026年の1年で2個から22個に増え、多くが大幅な高速化をうたう",
+  "新しい検査器はTLCとの差分テストで正しさを確かめるため、TLCと同じことしかできない",
+  "筆者は、TLCが検査できない\\EEや-+->、実数・実時間などの実装に挑むよう求めている",
+  "これらはTLCを答え合わせに使えず、使う既存仕様もないので難しいと筆者は認めている",
+  "証明が主流になっても、証明の前に仕様の誤りを速く見つけるモデル検査には価値があるとする"
+ ],
+ "why_you": "形式検証に関心がある読者には、AIで検査器が量産されている今、どこに本当の未開拓分野が残っているかを具体的に知る手がかりになる。",
+ "discussion": "反応は分かれた。TLA+では検査の速さはもともと問題ではなく、証明システムのTLAPSなど別の手段もあるという声がある。一方で、Javaへの依存を避けたい人からは、単一バイナリで動き、TLCと同じ結果を速く出す新しい検査器を歓迎する声も出た。あるコメントは、TLCも次の状態の計算をバイトコードやGPU向けにコンパイルすれば、Javaのままで100倍近く速くなるはずだと指摘する。AIが生成した実装にはTLCでできない最適化は見当たらず、そもそも人が考えて作っているのではなく既存のアルゴリズムをAIに書かせているだけだ、とも述べている。自作言語でLeanの証明を生成しているという開発者は、存在量化と詳細化の対応づけの自動化に関心を示した。Apalacheは独自の機能を持つが、記事が挙げた機能を完全に実装したものはないという補足もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">速さより、検査できる範囲を広げる</text><rect x=\"60\" y=\"130\" width=\"500\" height=\"420\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"310\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">TLCが検査できる範囲</text><rect x=\"100\" y=\"230\" width=\"420\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"292\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">新しい検査器</text><text x=\"310\" y=\"342\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">同じ範囲を高速化</text><text x=\"310\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">正しさの基準は</text><text x=\"310\" y=\"494\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">TLCとの一致</text><line x1=\"565\" y1=\"340\" x2=\"670\" y2=\"340\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"618\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">挑戦</text><rect x=\"680\" y=\"130\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"910\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">TLCが未対応の機能</text><text x=\"730\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">\\EE（存在量化）</text><text x=\"730\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">-+-> 演算子</text><text x=\"730\" y=\"405\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">実数・実時間</text><text x=\"730\" y=\"475\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">扱えない式の形</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ここではTLCで答え合わせできない</text></svg>",
+ "diagram_caption": "新しい検査器はTLCと同じ範囲を速くするだけで、その外側が手つかず",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

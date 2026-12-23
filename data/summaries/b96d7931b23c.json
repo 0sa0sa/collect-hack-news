@@ -1,0 +1,26 @@
+{
+ "id": "b96d7931b23c",
+ "url": "https://lwn.net/SubscriberLink/1113183/274435b7696666a2/",
+ "title": "Git prepares for its 3.0 release",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/irw4qu/git_prepares_for_its_3_0_release",
+ "picked_on": "2026-12-20",
+ "fetched_at": "2026-12-23T04:13:34Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Gitの開発チームは、12月15日にGit v2.98.0の2回目のリリース候補を公開しました。今回は新機能に加えて、以前から計画されているバージョン3.0への準備作業を多く含みます。番号を2.56から2.98へ飛ばしたのは、2.x系がもうすぐ終わることを示すためです。2027年4月には最後の2.x系として長期サポート版の2.99が出る予定で、3.0も同じ時期に公開されます。\n\n3.0の大きな変更は、新しく作るリポジトリの既定のハッシュ方式（データから固定長の識別子を作る計算方法）をSHA-1からSHA-256に変えることです。SHA-1は、同じハッシュを持つ別の内容を作る「衝突」の費用が下がっており、レビュー済みのコミットを悪意のある内容に差し替えられるおそれがあります。ただしLinus Torvalds氏など、現実の脅威かどうか疑う人もいます。問題は互換性です。SHA-256のリポジトリはSHA-1のリポジトリとpush・pullできません。対応表を使って変換しながらやり取りする仕組みを議論中ですが、サブモジュールのような細かいケースがあり、3.0までに十分テストできるかは分からない、と記事は見ています。\n\nほかにも、オブジェクトストア（コミットなどの保存場所）の保存方式を差し替えられる設定や、Gitをライブラリとして使いやすくする整理が進んでいます。日常的な改善としては、Julia Evans氏が書き直した初心者向けチュートリアルや、複数のコミットを1つにまとめる新しい`git history squash`コマンドも入りました。",
+ "points": [
+  "Git v2.98.0の2回目のリリース候補が公開され、3.0への準備が多く入った",
+  "2027年4月に長期サポート版2.99と3.0を同時に出す予定",
+  "3.0では新しいリポジトリの既定のハッシュがSHA-256になる",
+  "SHA-1とSHA-256のリポジトリ間でやり取りする仕組みはまだ開発中",
+  "保存方式を差し替えられる設定や、git history squashなどの新機能も入った"
+ ],
+ "why_you": "一致したトピックはありませんが、Gitを使う人なら誰でも、3.0でのハッシュ方式の変更と互換性の問題に影響を受ける可能性があります。",
+ "discussion": "コメントは個々の機能への反応が中心で、大きな対立は見られません。Julia Evans氏の新しいチュートリアルを歓迎する声や、`git history squash`は積み重ねたプルリクエスト（stacked PR）で修正用のコミットをまとめるのに便利そうだという声がありました。一方で、2つのハッシュ方式を両方扱えるリポジトリは要らないという意見もあります。変換は簡単なので一度変換すれば済み、複雑な仕組みをずっと抱え続けるほうが負担だという主張です。また、メジャー番号には意味を持たせないはずなのについ意味を込めてしまう、というバージョン番号への皮肉や、libgit2が長くGitライブラリの定番だったのにという指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Git 3.0へのリリース計画</text><line x1=\"120\" y1=\"250\" x2=\"760\" y2=\"250\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"160\" cy=\"250\" r=\"16\" fill=\"#5d6962\"/><text x=\"160\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">2.56</text><text x=\"300\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">番号を飛ばす</text><circle cx=\"440\" cy=\"250\" r=\"16\" fill=\"#2f6b12\"/><text x=\"440\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">2.98</text><text x=\"440\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">2026年12月 RC</text><line x1=\"760\" y1=\"250\" x2=\"860\" y2=\"170\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"760\" y1=\"250\" x2=\"860\" y2=\"400\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"640\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">2027年4月</text><rect x=\"860\" y=\"120\" width=\"280\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1000\" y=\"162\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">2.99</text><text x=\"1000\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">長期サポート版</text><rect x=\"860\" y=\"330\" width=\"280\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1000\" y=\"372\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">3.0</text><text x=\"1000\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">互換性を壊す変更</text><rect x=\"80\" y=\"470\" width=\"700\" height=\"160\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"110\" y=\"515\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">3.0の主な変更</text><text x=\"110\" y=\"560\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・既定がSHA-256に</text><text x=\"110\" y=\"603\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・refの保存はreftable形式に</text><rect x=\"820\" y=\"470\" width=\"320\" height=\"160\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">課題: SHA-1と</text><text x=\"980\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">相互にやり取り不可</text></svg>",
+ "diagram_caption": "2.98の後、2027年4月に2.99と3.0を同時に公開",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

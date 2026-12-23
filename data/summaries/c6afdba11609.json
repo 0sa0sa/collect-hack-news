@@ -1,0 +1,26 @@
+{
+ "id": "c6afdba11609",
+ "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+ "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50975635",
+ "picked_on": "2026-12-21",
+ "fetched_at": "2026-12-23T04:19:47Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この投稿のリンク先は画像で、本文は取得できませんでした。以下は議論のコメントから分かることだけをまとめたものです。\n\nコメントによると、画像はCloudflare（Webサイトの前に置かれ、不正アクセスやボットを防ぐサービス）の確認画面か、それに似た画面のようです。フィンガープリント（ブラウザの設定や描画結果の違いから利用者を見分ける技術）を防ぐ拡張機能を使うと、身元を隠しているように見えて怪しまれる、という趣旨の説明が表示されていたと思われます。複数の人が、Firefox系のブラウザや、JShelterなどのプライバシー保護拡張を使うと確認画面が終わらずに繰り返される、と報告しています。一方で、画面の作りが雑なので本当にCloudflareのものか分からず、Cloudflareの確認を使った別サイトが独自のチェックを足しているだけでは、と疑う声もあります。\n\n背景には、AIのクローラー（Webを自動で巡回してデータを集めるプログラム）による大量アクセスがあります。サイトを運営する側からは、ボットを防ぐ手段として欠かせないという声が出ています。ただ、本物のブラウザと家庭用回線を使えばボットでも確認を通れるという指摘もあり、結果としてプライバシーを重視する普通の利用者ばかりが締め出されている、という不満が目立ちます。",
+ "points": [
+  "本文は画像のため取得できず、内容はコメントからの推測にとどまる",
+  "フィンガープリント対策の拡張を使うと、Cloudflareの確認を通れないという報告が多い",
+  "画面が本当にCloudflareのものかを疑う声もある",
+  "AIクローラーの大量アクセスに悩み、対策が必要だというサイト運営者もいる",
+  "本物のブラウザを使えばボットは通れ、困るのは一般の利用者だという指摘がある"
+ ],
+ "why_you": "一致したトピックはありません。Webのプライバシーやボット対策、AIクローラーの問題に関心がある人には参考になる議論です。",
+ "discussion": "多くのコメントはCloudflareに批判的です。プライバシーを守ろうとすること自体を怪しいと扱うのはおかしい、一社に誰がサイトに入れるかを任せすぎだ、VPNやTorを使う人が締め出される、といった意見が並びます。一方で、AIクローラーや住宅用プロキシ（一般家庭の回線を経由させる中継サービス）から大量のアクセスを受ける運営者は、ほかに有効な手段がないと訴えています。ボットは本物のブラウザで確認を通れるので、この対策は効果が薄いという指摘もありました。画像の真偽を確かめたいという声も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" fill=\"#17211b\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">コメントが語る締め出しの流れ</text><rect x=\"60\" y=\"200\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">指紋対策の拡張</text><text x=\"220\" y=\"305\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">を使う利用者</text><rect x=\"440\" y=\"200\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">確認画面で</text><text x=\"600\" y=\"305\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">怪しいと判定</text><rect x=\"820\" y=\"200\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"980\" y=\"260\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">確認が繰り返し</text><text x=\"980\" y=\"305\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">閲覧できない</text><path d=\"M380 270 L430 270\" stroke=\"#2f6b12\" stroke-width=\"5\"/><path d=\"M430 258 L440 270 L430 282 Z\" fill=\"#2f6b12\"/><path d=\"M760 270 L810 270\" stroke=\"#2f6b12\" stroke-width=\"5\"/><path d=\"M810 258 L820 270 L810 282 Z\" fill=\"#2f6b12\"/><rect x=\"300\" y=\"440\" width=\"600\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"500\" font-size=\"28\" text-anchor=\"middle\" fill=\"#17211b\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">本物のブラウザのボット</text><text x=\"600\" y=\"545\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\">は通過できるとの指摘</text></svg>",
+ "diagram_caption": "コメントで報告された、プライバシー重視の利用者が締め出される流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

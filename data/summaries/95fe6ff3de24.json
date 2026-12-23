@@ -1,0 +1,26 @@
+{
+ "id": "95fe6ff3de24",
+ "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+ "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50938539",
+ "picked_on": "2026-12-18",
+ "fetched_at": "2026-12-23T03:54:01Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "ラトビアのリガにいる2人のチームが、Google Cloud（GCP、Googleのクラウドサービス群）のプロジェクトを丸ごと止められた経緯を書いた記事。チームは、駐車場や整備工場あてにかかってきた電話にAIが出てゲートを開ける音声エージェントを運営している。深夜に届いたメールは、Gemini（GoogleのAIモデル）の使い方が規約第17条に違反している「疑い」があるとだけ伝え、何が問題なのかは書いていなかった。止まったのはGeminiだけではない。Cloud Run、Firestore（データベース）、Firebase Auth（ログイン機能）、Secret Manager（APIキーなどの秘密情報の保管庫）まで、プロジェクト内のすべてが使えなくなった。同じプロジェクトに置いていた復元機能も役に立たなかった。\n\n筆者は、普段から通話の一部を流していたAzureにバックエンドのコンテナを移し、起きてから72分で通話を戻した。データベースは、開発用の模擬環境であるFirestoreエミュレータを本番で動かしてしのいだ。ゲートの通行許可リストは、顧客から受け取ったExcelと、AIコーディング支援ツールの履歴に残っていたスクリプトから作り直した。ログインはメールで送る6桁コード方式に替えた。それでも通話履歴などは取り出せないままになった。\n\n筆者が得た教訓は3つ。同じアカウント内のバックアップは自分のミスからは守ってくれるが、事業者による停止からは守ってくれない。予備の事業者は、実際にトラフィックを流していてこそ役に立つ。ログインの仕組みは、データと違って他の情報源から作り直せない。HNに投稿した約2時間後にGoogleの担当者から連絡があり、プロジェクトは元に戻った。ただ、何が違反と判断されたのかは今も分からないという。",
+ "points": [
+  "Geminiの規約違反の「疑い」を理由に、GCPプロジェクトが理由の説明なしで丸ごと止められた",
+  "DB、ログイン、秘密情報、同じ場所のバックアップまで、すべてにアクセスできなくなった",
+  "普段から一部の通話を流していたAzureへ移し、起床から72分で電話応対を戻した",
+  "許可リストは顧客のExcelとAIツールの履歴から作り直し、ログインはメールコード方式に替えた",
+  "HNへの投稿から約2時間で復旧したが、何が違反とされたのかは分からないまま"
+ ],
+ "why_you": "LLMのAPIを自社サービスに組み込む開発者にとって、AIの利用規約違反の疑いだけでクラウド基盤全体が止まりうるという、現実的な運用リスクの事例になっています。",
+ "discussion": "多くのコメントは、自動判定だけで理由も示さずに事業を止めるGoogleのやり方を批判している。人による確認やデータを持ち出す権利を義務づける法規制を求める声も目立つ。アカウントごと締め出されるのを恐れてGeminiやGCPを避けている、OpenRouterなどを経由して使っているという人が多い。Googleが「違反があっても止めるのはそのサービスだけ」と説明していた点との食い違いを指摘する人もいる。一方で、1つの事業者に依存しFirebaseで縛られた筆者の設計を責める意見、止められたのはアカウントではなく1つのプロジェクトだけだと冷静に見る意見もある。HNで話題になって初めて対応してもらえる構図は不公平だという声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">止まったもの・助けになったもの</text><rect x=\"60\" y=\"120\" width=\"500\" height=\"500\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"310\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">GCPプロジェクト内（全停止）</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><text x=\"110\" y=\"250\">Firestore（データベース）</text><text x=\"110\" y=\"310\">Firebase Auth（ログイン）</text><text x=\"110\" y=\"370\">Secret Manager</text><text x=\"110\" y=\"430\">Cloud Run・Storage</text><text x=\"110\" y=\"490\">同じ場所のバックアップ</text></g><text x=\"310\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">理由は「違反の疑い」のみ</text><rect x=\"640\" y=\"120\" width=\"500\" height=\"500\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"890\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">外にあったもの（復旧の足場）</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><text x=\"690\" y=\"250\">Azure（実際に稼働中）</text><text x=\"690\" y=\"310\">git上のエージェント設定</text><text x=\"690\" y=\"370\">別業者のDNS</text><text x=\"690\" y=\"430\">電話番号</text><text x=\"690\" y=\"490\">顧客のExcel・AI履歴</text></g><text x=\"890\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">起床から72分で通話復旧</text></svg>",
+ "diagram_caption": "プロジェクト内はすべて止まり、外にあったもので復旧した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

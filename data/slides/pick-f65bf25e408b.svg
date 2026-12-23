@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="bold" fill="#17211b">拒否されたら別モデルでやり直す</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12">AIに断られた依頼を、別のモデルで自動再実行するプラグイン</text>
+<rect x="48" y="222" width="248" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="172" y="292" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">依頼</text>
+<text x="172" y="338" font-size="26" fill="#5d6962" text-anchor="middle">コード作業</text>
+<rect x="360" y="222" width="248" height="160" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="484" y="292" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">モデルが拒否</text>
+<text x="484" y="338" font-size="26" fill="#c4501a" text-anchor="middle">「できません」</text>
+<rect x="672" y="222" width="248" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="796" y="292" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">拒否を判定</text>
+<text x="796" y="338" font-size="26" fill="#5d6962" text-anchor="middle">2段階で確認</text>
+<rect x="984" y="222" width="248" height="160" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1108" y="292" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">別モデルで</text>
+<text x="1108" y="338" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">やり直す</text>
+<line x1="302" y1="302" x2="352" y2="302" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="614" y1="302" x2="664" y2="302" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="926" y1="302" x2="976" y2="302" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="48" y1="422" x2="1232" y2="422" stroke="#d8ded9" stroke-width="2"/>
+<rect x="56" y="476" width="16" height="16" fill="#2f6b12"/>
+<text x="92" y="494" font-size="28" fill="#17211b">拒否の返答は文脈から除いて再実行</text>
+<rect x="56" y="550" width="16" height="16" fill="#2f6b12"/>
+<text x="92" y="568" font-size="28" fill="#17211b">一度試したモデルは二度使わない</text>
+<rect x="56" y="624" width="16" height="16" fill="#c4501a"/>
+<text x="92" y="642" font-size="28" fill="#17211b">外部送信は費用増・内容が他社へ</text>
+<rect x="800" y="452" width="432" height="220" rx="12" fill="#e3eeda"/>
+<text x="1016" y="500" font-size="28" fill="#5d6962" text-anchor="middle">対応ツール</text>
+<text x="1016" y="610" font-size="110" font-weight="bold" fill="#2f6b12" text-anchor="middle">3</text>
+<text x="1016" y="652" font-size="26" fill="#17211b" text-anchor="middle">pi・opencode・Claude Code</text>
+</g>
+</svg>
