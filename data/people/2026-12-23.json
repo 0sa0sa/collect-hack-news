@@ -1,29 +1,29 @@
 {
   "day": "2026-12-23",
   "since": "2026-12-21T15:55:52.000Z",
-  "until": "2026-12-23T04:24:57.510Z",
+  "until": "2026-12-23T04:39:05.545Z",
   "model": "claude-opus-5-5",
-  "prompt_version": "people-report.v2",
-  "overview": "Anthropic が Claude Opus 5.6 と Sonnet 5.6 を公開し、エンジニアの投稿の多くがこの 2 モデルの話題でした。性能改善やパフォーマンス改善での成果を報告する声が多い一方で、遅さや、長いセッションで慎重になりすぎる点を指摘する声もありました。OpenAI はセキュリティ向けの GPT-6.2 Cyber とゲーム開発向けの GPT-Ada を、Mistral は Voxtral 3.1 と研究チーム Mistral Discovery を発表しました。推論基盤では、OpenRouter と Vercel の AI Gateway がそれぞれバッチ処理の実績や新機能を伝えています。",
+  "prompt_version": "people-report.v3",
+  "overview": "Anthropic が Claude Opus 5.6 と Sonnet 5.6 を公開し、多くのエンジニアがすぐに試した結果を投稿しました。性能を上げる作業、3D、長時間のコーディングで評価する声が多い一方、遅さや長いセッションでの慎重すぎる動き、新しい利用ポリシーへの批判も出ています。OpenAI は脆弱性対応向けの GPT-6.2 Cyber などを、Mistral は Voxtral 3.1 と研究チーム Mistral Discovery を、Moonshot AI は Kimi K3.2 Flash を発表しました。形式手法の分野では、Harmonic の Aristotle が C++ に対応し、Axiom が代数幾何の定理 BCHM を Lean で形式化しました。Hillel Wayne は TLA+ モデル検査器の作り手に向けて提案を出しています。",
   "people": [
     {
       "handle": "claudeai",
       "name": "Claude",
       "about": "Anthropic の Claude 公式",
       "posts": 8,
-      "summary": "Claude Opus 5.6 と Claude Sonnet 5.6 を発表しました。Opus 5.6 は Opus 5.5 から特に視覚と空間認識が向上し、Sonnet 5.6 は大量の処理をより安定してこなせると説明しています。よく使うサイトのログイン情報を保存し、Claude がサインインして作業を続けられる機能を、米国の Pro・Max・Ultra プランでベータ提供し始めました。初期設定では、サインインのたびにパスキーで承認します。物体を説明し、シミュレーションで試してから印刷や組み立てができる Claude 3D Builds もベータ公開しました。",
+      "summary": "Claude Opus 5.6 と Claude Sonnet 5.6 を発表しました。Opus 5.6 は Opus 5.5 より、特に画像の理解と空間の把握が良くなったと述べています。Sonnet 5.6 は大量の処理を任せたときの安定性が上がったとしています。ほかに、サイトのログイン情報を保存して Claude がサインインできる機能をベータで出しました（米国の Pro・Max・Ultra プラン、Mac と iOS）。物体を説明するとシミュレーションで試せる「Claude 3D Builds」もベータで公開しました。",
       "highlights": [
         {
           "url": "https://x.com/claudeai/status/2135097186740224220",
-          "note": "Opus 5.6 は視覚と空間認識、Sonnet 5.6 は大量処理での安定性が向上したと説明しています。"
+          "note": "Opus 5.6 は画像と空間の理解で、Sonnet 5.6 は大量処理での安定性で前の版より良くなったと説明しています。"
         },
         {
           "url": "https://x.com/claudeai/status/2135407515081064800",
-          "note": "ログイン保存機能を米国の Pro・Max・Ultra でベータ提供します。Mac と iOS の Claude と Claude Duet で使えます。"
+          "note": "ログイン情報を保存してサインインを任せる機能を、米国の Pro・Max・Ultra プラン向けにベータで出しました。標準ではサインインのたびにパスキーで承認します。"
         },
         {
           "url": "https://x.com/claudeai/status/2135497794446372898",
-          "note": "説明した物体をシミュレーションで試し、印刷や組み立てにつなげる Claude 3D Builds のベータを公開しました。"
+          "note": "説明した物体をシミュレーションで試してから印刷や組み立てに進める Claude 3D Builds をベータで公開しました。"
         }
       ],
       "group": "org"
@@ -33,19 +33,19 @@
       "name": "Anthropic",
       "about": "Claude を作る AI 企業",
       "posts": 5,
-      "summary": "Claude Opus 5.6 と Sonnet 5.6 の公開を伝えました。モデルをアラインメントする訓練方法と、その効果の評価方法についての技術解説を公開しています。新しい社内フロンティアモデルについて、安全性などの作業には使えても、より高性能なモデルの開発には使えない期間を 14 日間設けた試験の結果を共有しました。あわせて、AI が Anthropic の研究をどう変えているかの最新データも公開しています。ある物理学者が Claude と協力して、ダークマターの候補であるアクシオンを探した事例のゲスト記事も紹介しました。",
+      "summary": "モデルのアラインメントをどう訓練し、その効果をどう評価しているかの技術解説を公開しました。社内の新しいフロンティアモデルを 14 日間、安全性などの作業には使えるが、より強いモデルの開発には使えないようにする試験を行い、その結果を共有しています。AI が社内の研究をどう変えているかの最新データも出しました。物理学者が Claude と協力して暗黒物質の候補アクシオンを探したゲスト記事も載せています。",
       "highlights": [
         {
           "url": "https://x.com/AnthropicAI/status/2135163825662177436",
-          "note": "AI の自己改善に速度制限をかける 14 日間の試験の結果を、他の研究所や政策立案者向けに共有しました。"
+          "note": "AI の自己改善に速度制限をかける 14 日間の試験の結果を、他の研究所や政策担当者向けに公開しました。"
         },
         {
           "url": "https://x.com/AnthropicAI/status/2135070130212159638",
-          "note": "アラインメントの訓練方法と評価方法の技術解説を公開しました（anthropic.com の記事へのリンク）。"
+          "note": "アラインメントの訓練と評価の方法をまとめた技術解説を公開しました。"
         },
         {
-          "url": "https://x.com/AnthropicAI/status/2135433803820892562",
-          "note": "理論、計算、実験設計の各段階で Claude をアクシオン探索に使ったゲスト記事です。"
+          "url": "https://x.com/AnthropicAI/status/2135163826941436372",
+          "note": "AI が Anthropic 社内の研究をどう変えているかの最新データを公開しました。"
         }
       ],
       "group": "org"
@@ -55,19 +55,19 @@
       "name": "Theo",
       "about": "t3 stack の作者、開発者向け YouTube",
       "posts": 35,
-      "summary": "Opus 5.6 を事前に試し、自分の標準モデルにすると述べています。4 日かけて Opus 5.6 にゲームを作らせ、ブラウザ版を公開しました。また、Anthropic の新しい言語 Rattle で TypeScript コンパイラを書き直した実験を npm と GitHub に公開しています。長所にはパフォーマンス改善の粘り強さと時間の流れの理解を、短所には人の顔の表現、文章作成、遅さを挙げています。Opus 5.6 に移るときは CLAUDE.md を削除するよう勧めており、普段は high、深く検証させたいときは xhigh を使い、max は使わないと述べています。",
+      "summary": "Opus 5.6 を事前に試し、これを自分の標準モデルにすると述べています。性能を上げる修正を粘り強く続ける力と、時間や予定の扱いが大きく良くなったと評価しています。弱点としては、人の顔の描写、宣伝文の文章、会話の質が Opus 5.5 より少し落ちる点、動作の遅さを挙げています。Opus 5.6 に切り替えるなら CLAUDE.md は消したほうがよいと勧めています。Opus 5.6 で TypeScript コンパイラを Anthropic の新言語 Rattle に書き直して ts-rattle として公開し、Rust 版の tsc-rs も最速の実用レベルの TypeScript コンパイラになったと述べています。",
       "highlights": [
         {
           "url": "https://x.com/theo/status/2135111257858650139",
-          "note": "パフォーマンス改善の力と時間の理解が大きく上がったなど、Opus 5.6 を試した所感をまとめています。"
+          "note": "Opus 5.6 は性能改善の作業と時間の理解で大きく伸びたという観察をまとめています。"
         },
         {
-          "url": "https://x.com/theo/status/2135116259197145310",
-          "note": "人の顔の表現、会話のしやすさ、文章作成などを Opus 5.6 の弱点として挙げています。"
+          "url": "https://x.com/theo/status/2135112875991805995",
+          "note": "Opus 5.6 では CLAUDE.md が役に立つより害になりやすいので、消すよう勧めています。"
         },
         {
           "url": "https://x.com/theo/status/2135124182983995529",
-          "note": "Rattle で書いた TypeScript コンパイラの実験 ts-rattle を GitHub と npm に公開しました。"
+          "note": "Opus 5.6 で作った Rattle 製の TypeScript コンパイラ ts-rattle を npm と GitHub で公開しました（本人はまだ使っていないと注記）。"
         }
       ],
       "group": "engineer"
@@ -77,41 +77,19 @@
       "name": "OpenAI",
       "about": "ChatGPT・GPT を作る AI 企業",
       "posts": 7,
-      "summary": "脆弱性の発見、パッチ作成、修正のレッドチーミングに向けたモデル GPT-6.2 Cyber を発表しました。修正前後のバイナリだけを使う Binary ExploitBench では、ほぼすべてのケースで動くエクスプロイトを作れたと報告しています。推論を伴う社内の研究ジョブには、承認済みのセーフティケースを必須にしたことも説明しました。ほかに、GPT-6.3 Astra と Company Screeners による ChatGPT for Financial Services の強化と、OpenAI Voyager プログラム最初のモデルである GPT-Ada でゲームを 2 本作った事例を伝えています。",
+      "summary": "脆弱性を見つけ、パッチを書き、公開前にその修正を攻撃側から試すためのモデル GPT-6.2 Cyber を発表しました。新しいベンチマーク Binary ExploitBench では、修正前後のバイナリだけからほぼすべてのケースで動く攻撃コードを作れたと報告しています。推論を使う社内の研究はすべて、承認済みの「安全性ケース」を必要とするようにしたと説明しました。ほかに、GPT-6.3 Astra を使った ChatGPT for Financial Services の強化と、ゲーム開発向けのモデル GPT-Ada も紹介しています。",
       "highlights": [
         {
           "url": "https://x.com/OpenAI/status/2135114759423078503",
-          "note": "エクスプロイト発見、パッチ作成、修正の検証に向けた GPT-6.2 Cyber を発表しました。"
+          "note": "脆弱性の発見、パッチ作成、修正の検証まで行う GPT-6.2 Cyber を発表しました。"
+        },
+        {
+          "url": "https://x.com/OpenAI/status/2135114762719764548",
+          "note": "Binary ExploitBench で、修正前後のバイナリだけからほぼ毎回動く攻撃コードを作れたと報告しています。"
         },
         {
           "url": "https://x.com/OpenAI/status/2135455971493441626",
-          "note": "推論を伴う研究ジョブにセーフティケースを必須にしたことと、その運用の変化を説明しています（openai.com の記事）。"
-        },
-        {
-          "url": "https://x.com/OpenAI/status/2135495906405532006",
-          "note": "GPT-Ada を使い、2 週間でゲームを 2 本作ったと紹介しています。"
-        }
-      ],
-      "group": "org"
-    },
-    {
-      "handle": "OpenRouter",
-      "name": "OpenRouter",
-      "about": "多数の LLM を 1 つの API で使える中継サービス",
-      "posts": 16,
-      "summary": "Claude Opus 5.6 と Sonnet 5.6 を、5.5 と同じトークン単価で提供開始しました。Batch API は 9 月のベータ開始以来、9 億 8,460 万リクエスト、3.10T トークンを処理しました。対象は 137 モデル、13 プロバイダーで、所要時間の中央値は 7.0 分です。米国内だけでルーティングと推論を行う Auto Router（米国でホストされた 157 モデルから選択）や、Machine Payments Protocol を使ってエージェントがクレジットを購入する機能も公開しました。推論のサプライチェーン全体での安全対策や、主要モデルへのリクエストの大半が xhigh 未満の推論レベルで送られているという分析も共有しています。",
-      "highlights": [
-        {
-          "url": "https://x.com/OpenRouter/status/2135106567611822242",
-          "note": "Opus 5.6 と Sonnet 5.6 を 5.5 と同じ価格で提供開始しました。FrontierCode 2.0 のスコア向上も紹介しています。"
-        },
-        {
-          "url": "https://x.com/OpenRouter/status/2135506808592818628",
-          "note": "Batch API の処理実績と、半額の非同期推論の状況を報告しています。"
-        },
-        {
-          "url": "https://x.com/OpenRouter/status/2135095482070577561",
-          "note": "Auto Router で米国内に限定したルーティングを使えるようにしました。"
+          "note": "推論を使う研究には根拠にもとづく安全性ケースの承認を必須にしたと説明し、黒塗りした実例も出しています。"
         }
       ],
       "group": "org"
@@ -121,81 +99,99 @@
       "name": "Mistral",
       "about": "フランスの AI 企業",
       "posts": 7,
-      "summary": "Mistral 5 が Artificial Analysis などの指標で新しいパレートフロンティアに達したとする、ベンチマークのまとめを投稿しました。スイスのプライベートバンキング業務を扱う Turiq Bench では、Flash が 83 点で Claude Fable 5.2（82 点）と並び、コストは約 70 分の 1 だったと紹介しています。多言語の文字起こし・音声モデル Voxtral 3.1 を発表し、Voxtral Small Transcribe 3.1 の誤りは ElevenLabs Scribe v3 より 37% 少ないとしています。オープンな形で科学を加速する AI を作る研究チーム、Mistral Discovery も立ち上げました。",
+      "summary": "Mistral 5 のベンチマーク結果をまとめ、Artificial Analysis などの指標で性能とコストの釣り合いが最も良いと主張しています。スイスのプライベートバンキング業務のベンチマークでは、Mistral 5 Flash が 83 点で Claude Fable 5.2（82 点）と並び、コストは約 70 分の 1 だった、という他社の結果を紹介しました。文字起こしと音声のモデル Voxtral 3.1 を発表し、データを欧州・米国・自社サーバーに置ける点を強調しています。科学向けの AI をオープンに作る研究チーム Mistral Discovery も立ち上げました。",
       "highlights": [
         {
           "url": "https://x.com/MistralAI/status/2135110060615356871",
-          "note": "データを欧州・米国・自社サーバーに置ける多言語文字起こし・音声モデル Voxtral 3.1 を発表しました。"
+          "note": "保存先の地域を選べる多言語の文字起こし・音声モデル Voxtral 3.1 を発表しました。"
+        },
+        {
+          "url": "https://x.com/MistralAI/status/2135110063702319468",
+          "note": "Voxtral Small Transcribe 3.1 は ElevenLabs Scribe v3 より誤りが 37% 少なく、試した 21 言語すべてで上回ったとしています。"
         },
         {
           "url": "https://x.com/MistralAI/status/2135411818650534072",
-          "note": "オープンに科学を加速する AI を目指す研究チーム Mistral Discovery を発表しました。"
-        },
-        {
-          "url": "https://x.com/MistralAI/status/2135053643032436922",
-          "note": "Turiq Bench で Flash が Claude Fable 5.2 と同等の点を、約 70 分の 1 のコストで出したと紹介しています。"
+          "note": "少数の企業が科学者の使える AI を決めている状況を批判し、オープンな研究チーム Mistral Discovery を立ち上げました。"
         }
       ],
       "group": "org"
-    },
-    {
-      "handle": "jarredsumner",
-      "name": "Jarred Sumner",
-      "about": "Bun の作者。Anthropic",
-      "posts": 4,
-      "summary": "Opus 5.6 は、Bun の AoT コンパイルを出荷できる水準に仕上げた最初のモデルだと述べています。以前のモデルでは、バイナリが肥大化する、JIT より大幅に遅い、コンパイルに時間がかかりすぎる、のいずれかだったそうです。一方で、長いセッションではメモリ用のルールを増やして慎重になりすぎることがあり、ルールを全部消すよう指示してよいと助言しています。次のバージョンの Bun では、`bun check` が 1.4 倍速くなると伝えています。",
-      "highlights": [
-        {
-          "url": "https://x.com/jarredsumner/status/2135204360569401418",
-          "note": "Opus 5.6 で初めて Bun の AoT コンパイルを出荷できる水準になったと述べています。"
-        },
-        {
-          "url": "https://x.com/jarredsumner/status/2135108593687150805",
-          "note": "長いセッションではルールを溜め込んで慎重になりすぎると指摘しています。"
-        },
-        {
-          "url": "https://x.com/jarredsumner/status/2135112015110979739",
-          "note": "次のバージョンで `bun check` が 1.4 倍速くなると伝えています。"
-        }
-      ],
-      "group": "engineer"
     },
     {
       "handle": "simonw",
       "name": "Simon Willison",
       "about": "Datasette の作者、Django の共同作者",
       "posts": 3,
-      "summary": "Opus 5.6 に、SFO 空港のターミナルが巨大ロボットになって歩く 3D アニメーションを作らせ、生成された HTML ページを公開しました。レビュー記事では、動画生成で Opus が GPT-6.3 Astra に追いついたと評価しています。そのうえで、新モデルの話題は Anthropic の新しい利用ポリシーにかき消されていると述べています。",
+      "summary": "Opus 5.6 は 3D が得意と聞き、SFO 空港のターミナルが立ち上がって巨大ロボットになるアニメーションを作らせ、その HTML を公開しました。レビュー記事では、動画の作成で Opus が GPT-6.3 Astra に追いついたと評価しています。ただし、新しいモデルよりも Anthropic の新しい利用ポリシーのほうが大きな話題になっていると述べています。",
       "highlights": [
         {
           "url": "https://x.com/simonw/status/2135160944611459135",
-          "note": "Opus と Sonnet 5.6 のレビュー記事です。利用ポリシーの変更が新モデルより大きな話題になっていると指摘しています。"
+          "note": "Opus と Sonnet 5.6 のレビューで、モデルの性能よりも新しい利用ポリシーが問題だと書いています。"
         },
         {
           "url": "https://x.com/simonw/status/2135105522978464079",
-          "note": "Opus 5.6 が作った空港ロボットのアニメーションの HTML ページへのリンクです。"
+          "note": "Opus 5.6 が作った、空港がロボットになるアニメーションの HTML ページを公開しました。"
         }
       ],
       "group": "engineer"
+    },
+    {
+      "handle": "jarredsumner",
+      "name": "Jarred Sumner",
+      "about": "Bun の作者。Anthropic",
+      "posts": 4,
+      "summary": "Opus 5.6 は Bun の AoT コンパイルを出荷できる品質にした最初のモデルだと述べています。以前のモデルでは、バイナリが大きくなる、JIT より遅い、コンパイルに時間がかかる、のどれかだったそうです。弱点として、長いセッションではメモリーに小さなルールを書き足して慎重になりすぎ、何も出荷できなくなることがあると指摘し、ルールを全部消させるよう勧めています。次の Bun では `bun check` が 1.4 倍速くなるとも告知しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/jarredsumner/status/2135204360569401418",
+          "note": "Opus 5.6 で初めて Bun の AoT が出荷できる品質になったと述べています。"
+        },
+        {
+          "url": "https://x.com/jarredsumner/status/2135108593687150805",
+          "note": "長いセッションではメモリーのルールのせいで慎重になりすぎることがあり、ルールを消すよう勧めています。"
+        },
+        {
+          "url": "https://x.com/jarredsumner/status/2135112015110979739",
+          "note": "次の版の Bun で `bun check` が 1.4 倍速くなると告知しました。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "OpenRouter",
+      "name": "OpenRouter",
+      "about": "多数の LLM を 1 つの API で使える中継サービス",
+      "posts": 16,
+      "summary": "Claude Opus 5.6 と Sonnet 5.6 の提供を 5.5 と同じトークン単価で始めました。Anthropic の報告として、FrontierCode 2.0 で Sonnet が 15% から 47%、Opus が 31% から 56% に伸びた数字を紹介しています。Batch API はベータ以降に 9 億 8,460 万リクエスト、3.10 兆トークンを処理したと報告しました。半額で、所要時間の中央値は 7.0 分です。ほかに、米国内だけでルーティングと推論を行う Auto Router、推論の供給網全体での安全対策、エージェントが残高をチャージできる機能を出しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenRouter/status/2135106567611822242",
+          "note": "Claude Opus 5.6 と Sonnet 5.6 の提供を、5.5 と同じ単価で始めました。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2135506808592818628",
+          "note": "Batch API の累計処理量（9 億 8,460 万リクエスト、137 モデル）、半額の料金、所要時間の中央値 7.0 分を報告しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2135417884537164045",
+          "note": "ベンチマークは xhigh で比べることが多いが、実際のリクエストの大半はそれより低い effort で使われていると指摘しています。"
+        }
+      ],
+      "group": "org"
     },
     {
       "handle": "bcherny",
       "name": "Boris Cherny",
       "about": "Anthropic で Claude Code を作っている",
       "posts": 3,
-      "summary": "Claude Code の利用量を 1 月 3 日まで最大 2 倍にすると伝えました。いまのソフトウェアの時代について、プログラミング、チームの作り方、計画の時間軸が変わりつつあるという考えを書いたエッセイを公開しています。エッセイ中のグラフのソースも GitHub で公開しました。",
+      "summary": "1 月 3 日まで Claude Code の利用枠を最大 2 倍にすると告知しました。ソフトウェアの時代が変わりつつあるという考えを、「software singularity」というエッセイにまとめています。プログラミング、チームの作り方、計画の時間軸、目標の大きさが変わっていると述べています。最初の図のソースは GitHub で公開しています。",
       "highlights": [
         {
           "url": "https://x.com/bcherny/status/2135160262756123032",
-          "note": "ソフトウェアの作り方の変化について考えをまとめたエッセイを公開しました。"
+          "note": "ソフトウェア開発の進め方が変わりつつあるという考えをまとめたエッセイを公開しました。"
         },
         {
           "url": "https://x.com/bcherny/status/2135104183485501802",
-          "note": "Claude Code の利用量を 1 月 3 日まで最大 2 倍にすると案内しています。"
-        },
-        {
-          "url": "https://x.com/bcherny/status/2135160429538423287",
-          "note": "エッセイ中のグラフのソースを GitHub で公開しました。"
+          "note": "1 月 3 日まで Claude Code の利用枠を最大 2 倍にすると告知しました。"
         }
       ],
       "group": "engineer"
@@ -205,15 +201,15 @@
       "name": "Addy Osmani",
       "about": "Anthropic の Claude Code チーム",
       "posts": 4,
-      "summary": "新しい Opus について、自分の作業を検証する力が高い点を最も評価していると述べています。問題全体とテスト方法を渡して任せる使い方を勧めており、視覚的なタスクでも大きく向上したとしています。Boris Cherny のエッセイを引き、ソフトウェア開発の主な仕事はコードを書くことから、何を作るべきかを言葉にすることへ移っているという考えに賛同しました。",
+      "summary": "新しい Opus について、自分の作業を自分で確認する点が一番良いと述べています。問題全体と結果を試す方法を渡して任せるとよいそうです。画像や見た目に関わる作業も大きく良くなったとしています。Boris Cherny のエッセイから、今のソフトウェア開発で大変なのはコードを書くことより、何を作るかを言葉にすることだという部分を引いて紹介しました。",
       "highlights": [
         {
           "url": "https://x.com/addyosmani/status/2135098444289307101",
-          "note": "Opus 5.6 は自分の作業を検証する力が高く、視覚的なタスクにも強いと評価しています。"
+          "note": "Opus 5.6 は自分の作業を確認するので、問題と検証方法を渡して任せるよう勧めています。"
         },
         {
           "url": "https://x.com/addyosmani/status/2135477690685902962",
-          "note": "何を作るかを言葉にすることが開発の中心になったという、Boris Cherny のエッセイの一節を取り上げています。"
+          "note": "Boris Cherny のエッセイを引き、作業の中心はコードを書くことから、何を作るかを言葉にすることへ移ったと紹介しています。"
         }
       ],
       "group": "engineer"
@@ -223,19 +219,15 @@
       "name": "swyx",
       "about": "AI エンジニアリングのニュースレターとポッドキャスト",
       "posts": 3,
-      "summary": "Opus 5.6 の以前のコードネームは model 6 で、社内モデルと公開モデルの差はそれほど大きくないとの見方を示しています。Sonnet 5.6 は性能の伸びが傾向を下回り、Opus と同じコスト帯ではパレート劣位だと述べています。micro1 による OpenHands の買収（1 億ドル超）については、GitHub のスター 1 つあたり 1,000 ドル超と計算しました。GPT-Ada がループ型トランスフォーマーを使っている可能性を伝える報道を引き、思考の連鎖より強い手法だが、アラインメントの面で懸念があるという意見を述べています。",
+      "summary": "Opus 5.6 の内部コード名は model 6 で、その次の model 7 との差は大きくないと見ています。Sonnet は性能の伸びが傾向より低く、Opus と同じ価格帯では見劣りするという意見です。micro1 による OpenHands 買収（1 億ドル超）を、GitHub のスター 1 つあたり 1,000 ドル以上と計算しました。GPT-Ada がループ型 Transformer を使っているという報道を受け、内部表現での推論は chain of thought よりずっと強く、アラインメントの面では懸念があると述べています。",
       "highlights": [
         {
           "url": "https://x.com/swyx/status/2135134970553528709",
-          "note": "Opus 5.6 の位置づけと、Sonnet 5.6 がコスト対性能で見劣りするという分析です。"
-        },
-        {
-          "url": "https://x.com/swyx/status/2135089834607911418",
-          "note": "OpenHands の買収額を、スター 1 つあたり、エンジニア 1 人あたりの金額に換算しています。"
+          "note": "Opus 5.6 と次世代モデルの差、Sonnet の位置づけについての自分の見方を書いています。"
         },
         {
           "url": "https://x.com/swyx/status/2135582415393566933",
-          "note": "GPT-Ada のループ型トランスフォーマーの報道に触れ、アラインメントへの影響を懸念しています。"
+          "note": "GPT-Ada のループ型 Transformer の報道を受け、内部表現での推論が chain of thought より強いという見方を示しています。"
         }
       ],
       "group": "engineer"
@@ -245,19 +237,15 @@
       "name": "pi",
       "about": "コーディングエージェント pi",
       "posts": 12,
-      "summary": "コーディングエージェント Pi のデスクトップアプリ Pi Roam を公開しました。生成型 UI を備え、Pi Roam の中で作ったものは Pi が理解するため、頼むだけで作り変え続けられると説明しています。同じマシンにサーバーを入れ、マシンが起動していれば任意の端末のブラウザから Pi を使えます。ほかの人を招待することもできます。Radius では 12 月 31 日まで Mistral 5 Flash と Nano を 50% 引きで提供しています。",
+      "summary": "コーディングエージェント Pi のデスクトップアプリ Pi Roam を公開しました（パブリックアルファ）。生成 UI を持ち、Pi Roam の中で作ったものは Pi が理解するので、頼むだけで変更を続けられると説明しています。同じマシンにサーバーを入れるので、マシンが動いていれば任意のブラウザから Pi を使えます。他の人を招待することもできます。",
       "highlights": [
         {
           "url": "https://x.com/pidotdev/status/2135086931742728508",
-          "note": "Pi Roam の機能（生成型 UI、ブラウザからのリモート利用、招待）を説明しています。"
+          "note": "Pi Roam の仕組みを説明しています。生成 UI、ブラウザから使えるサーバー、他の人の招待です。"
         },
         {
           "url": "https://x.com/pidotdev/status/2135081581295677926",
-          "note": "Pi Roam の中では IDE のようなものも作れ、頼むだけで変更し続けられると述べています。"
-        },
-        {
-          "url": "https://x.com/pidotdev/status/2135058615635677524",
-          "note": "Pi Roam の公開告知です（pi.dev/roam へのリンク）。"
+          "note": "Pi Roam の中で作ったものは Pi が理解するので、IDE のようなものも作って変え続けられると述べています。"
         }
       ],
       "group": "org"
@@ -267,97 +255,209 @@
       "name": "OpenAI Developers",
       "about": "Codex と OpenAI Platform の開発者向け公式",
       "posts": 2,
-      "summary": "OpenAI API の Fast mode で、GPT-6.3 Astra の出力速度の中央値が 48% 上がったと報告しました。Vercel の AI Gateway で実際のトラフィックを測った値で、12 月 16 日の 124 tokens/s が 18 日に 183 tokens/s になっています。Codex で GPT-6.3 Astra を使い、品質改善、persistent mode での 3D シーン作成、UI デザイン、音声・動画の理解を見せるデモ動画も紹介しました。",
+      "summary": "OpenAI API の Fast モードで、GPT-6.3 Astra の出力速度の中央値が 48% 上がったと報告しました。Vercel の AI Gateway の実際のトラフィックで、12 月 16 日の毎秒 124 トークンから 18 日には 183 トークンになったそうです。Codex で GPT-6.3 Astra を使うデモ動画も紹介しています。内容はコードの品質改善、persistent モードでの 3D シーン作成、UI デザイン、音声・動画の理解です。",
       "highlights": [
         {
           "url": "https://x.com/OpenAIDevs/status/2135080508904329337",
-          "note": "Fast mode での GPT-6.3 Astra の出力速度の中央値が 48% 上がったと報告しています。"
+          "note": "Fast モードの GPT-6.3 Astra の出力速度が毎秒 124 トークンから 183 トークンに上がったと報告しています。"
         },
         {
           "url": "https://x.com/OpenAIDevs/status/2135097340235219289",
-          "note": "Codex で GPT-6.3 Astra の主な機能を見せるデモ動画を紹介しています。"
+          "note": "Codex で GPT-6.3 Astra を使い、persistent モードや音声・動画の理解を試すデモを紹介しています。"
         }
       ],
       "group": "org"
-    },
-    {
-      "handle": "mitchellh",
-      "name": "Mitchell Hashimoto",
-      "about": "ターミナル Ghostty の作者、HashiCorp の共同創業者",
-      "posts": 2,
-      "summary": "Rex で初めて、ターミナル以外のブロックをデモしました。ファイルシステムブラウザとデータビューアを Block SDK だけで実装しており、サーバーやクライアントが事前に知らなくても実行時に登録できます。カスタムブロックは Lua だけでも作れ、独自メソッド、イベント処理、キーバインド、UI 描画、再起動後も残る状態の保存に対応していると説明しています。ブロックのプロトコルは JSON ベースです。",
-      "highlights": [
-        {
-          "url": "https://x.com/mitchellh/status/2135139540893577598",
-          "note": "Block SDK で作ったターミナル以外のブロックを Rex で実演しています。"
-        },
-        {
-          "url": "https://x.com/mitchellh/status/2135149987374027048",
-          "note": "Lua でカスタムブロックを作れることと、その機能を紹介しています。"
-        }
-      ],
-      "group": "engineer"
     },
     {
       "handle": "Kimi_Moonshot",
       "name": "Kimi",
       "about": "Moonshot AI のモデル Kimi",
       "posts": 1,
-      "summary": "日常業務向けの最初の Flash モデル、Kimi K3.2 Flash を発表しました。速度とコスト効率を重視したモデルで、100 万トークンのコンテキストと、画像・動画の入力に対応しています。Kimi Work、Kimi Code、Kimi.ai、Kimi アプリで同日から順次提供します。",
+      "summary": "日常の作業向けで、速さとコストを重視した初の Flash モデル Kimi K3.2 Flash を発表しました。コンテキストは 100 万トークンで、画像と動画をそのまま入力できます。Kimi Work、Kimi Code、Web 版、アプリで順に提供を始めています。",
       "highlights": [
         {
           "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
-          "note": "100 万トークンのコンテキストと画像・動画入力に対応した Kimi K3.2 Flash を発表しました（技術ブログへのリンクあり）。"
+          "note": "100 万トークンのコンテキストで、画像・動画を入力できる Kimi K3.2 Flash を発表し、技術ブログへのリンクも載せています。"
         }
       ],
       "group": "org"
     },
     {
-      "handle": "rauchg",
-      "name": "Guillermo Rauch",
-      "about": "Vercel の CEO",
+      "handle": "HarmonicMath",
+      "name": "Harmonic",
+      "about": "Lean で数学の証明を書く AI の会社",
       "posts": 3,
-      "summary": "Vercel の AI Gateway でバッチ処理がベータ提供されたことを取り上げました。リアルタイム推論は成行注文、バッチは指値注文にあたり、時間と引き換えに最大 50% 安くなる（上乗せ 0%）と説明しています。また、見栄えのよい 3D 生成はいずれありふれたものになるという意見も述べています。",
+      "summary": "コード検証の AI Aristotle が C++ に対応したと発表しました。フロンティア AI が見落とすバグを見つけ、正しさを証明した修正を出せると説明しています。Fast Company の取材記事も紹介しました。Lean と検証のボトルネックが話題で、失敗が重大な結果を生む分野（航空機、スマートコントラクト、チップ設計）では検証が欠かせないという趣旨です。",
       "highlights": [
         {
-          "url": "https://x.com/rauchg/status/2135517524351672738",
-          "note": "AI Gateway のバッチ処理ベータを、注文方式のたとえで説明しています。"
+          "url": "https://x.com/HarmonicMath/status/2135042724390633567",
+          "note": "Aristotle が C++ に対応し、証明つきの修正を出せると発表しました。"
         },
         {
-          "url": "https://x.com/rauchg/status/2135132422383812937",
-          "note": "3D 生成はやがてありふれたものになり、モデル選びの基準にすべきではないという意見です。"
+          "url": "https://x.com/HarmonicMath/status/2135042848747835822",
+          "note": "Aristotle の C++ 検証のドキュメントへのリンクです。"
+        },
+        {
+          "url": "https://x.com/HarmonicMath/status/2135451133816541217",
+          "note": "Lean と検証のボトルネックを扱った Fast Company の記事を紹介しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "AxiomMathAI",
+      "name": "Axiom",
+      "about": "Lean で形式化した数学とコードの AI の会社",
+      "posts": 7,
+      "summary": "代数多様体の広いクラスについて、どの次元でも極小モデルが存在することを示した 2010 年の定理 BCHM を Lean で形式化し、公開しました。人の手による証明が約 1 万 5,000 ページある有限単純群の分類を形式化したという紹介も引いています。CEO のインタビューで、重要なソフトウェアの検証を扱い、OpenSSL を題材に検証の効果を語ったと告知しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135057722106384548",
+          "note": "極小モデルの存在を示した定理 BCHM の Lean による形式化を公開しました。"
+        },
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135104683526222250",
+          "note": "約 1 万 5,000 ページの有限単純群の分類を形式化したという紹介を引いています。"
+        },
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135519551605587990",
+          "note": "AI と形式検証を組み合わせる会社だと説明し、OpenSSL の検証を扱ったインタビューを紹介しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "hillelogram",
+      "name": "Hillel Wayne",
+      "about": "TLA+・Alloy の教育者。コード全体の形式検証はたいていのソフトには高すぎると書いている",
+      "posts": 4,
+      "summary": "ニュースレターで、次世代の TLA+ モデル検査器を作っている人たちに提案しています。「既存の仕様を速く検査する」ことだけを考えず、「どんな新しい TLA+ の機能を扱えるようになるか」を考えてほしい、という内容です。",
+      "highlights": [
+        {
+          "url": "https://x.com/hillelogram/status/2135424267550372152",
+          "note": "TLA+ モデル検査器は速さだけでなく、新しい機能を扱えるようにすることも目指すべきだと書いたニュースレターです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "MarcJBrooker",
+      "name": "Marc Brooker",
+      "about": "AWS のエンジニア。形式手法は遅延・コスト・過負荷の問いには答えないと書いている",
+      "posts": 1,
+      "summary": "実システムをボタン一つでモデル検査する手法 Specular の論文について、Murat Demirbas が書いた解説を勧めています。論文のアブレーション実験で、よく出る疑問に答えが出ていると述べています。この手法は実際にバグを見つけていて、見つけたバグを確かめるためだけにモデル検査器を使っているわけではない、という点です。",
+      "highlights": [
+        {
+          "url": "https://x.com/MarcJBrooker/status/2135044368440439140",
+          "note": "Specular の論文の解説を勧め、この手法は実際にバグを見つけていることがアブレーションで示されたと述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "danluu",
+      "name": "Dan Luu",
+      "about": "CPU 検証の経験があるエッセイスト。信頼性を生むのは推論よりテストだと書いている",
+      "posts": 2,
+      "summary": "Opus 5.6 に、バンクーバーの街をできるだけ大げさに作らせた結果を公開しました。Blender と three.js、あるいは Unreal Engine という定番の構成を使わず、独自の仕組みを作ったのが面白かったと述べています。一方で、プロンプトの要求が大きすぎたとも書いています。メモリを使いすぎて iPhone では動かず、M3 Max では問題ないものの M1 Pro では動きが悪いそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/danluu/status/2135251978267840560",
+          "note": "Opus 5.6 がバンクーバーを定番ではない独自の方法で作った結果を公開しています。"
+        },
+        {
+          "url": "https://x.com/danluu/status/2135251980021047508",
+          "note": "作ったものはメモリを使いすぎ、iPhone や性能の低い GPU ではうまく動かないと報告しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "TaliaRinger",
+      "name": "Talia Ringer",
+      "about": "証明工学の研究者",
+      "posts": 6,
+      "summary": "Anthropic の新しい利用制限に批判的な意見を書いています。AI 研究のほかの部分を LLM の事前学習の研究と切り分けることはできない、と主張しています。同意なく集めたデータで学習し、専門家を超えた作業を「危険」として自社だけに残している、とも批判しました。オープンウェイトの AI コミュニティを規制しようとする政治の動きについても、誤った情報にもとづいていると述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/TaliaRinger/status/2135094047555588338",
+          "note": "AI 研究と LLM の事前学習の研究は切り分けられないとして、利用制限の線引きを批判しています。"
+        },
+        {
+          "url": "https://x.com/TaliaRinger/status/2135095013868503451",
+          "note": "Anthropic のデータ利用と、能力を自社だけに残すやり方を批判する意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "AntithesisHQ",
+      "name": "Antithesis",
+      "about": "決定的シミュレーションでテストする会社",
+      "posts": 6,
+      "summary": "研究用のファザーが JPEG XL ファイルを何もない状態から生成した例を紹介しました。年末の期間に Antithesis を 14 日間無料で使える枠を出しています。導入はプロンプトをエージェントに貼るだけでできるとしています。Kiro へのワンクリック導入と、OCaml SDK の提供も告知しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/AntithesisHQ/status/2135044988912521217",
+          "note": "自社の研究用ファザーが JPEG XL を何もない状態から生成した例を紹介しています。"
+        },
+        {
+          "url": "https://x.com/AntithesisHQ/status/2135431943390974177",
+          "note": "Antithesis を 14 日間無料で試せる枠を出しました。"
+        },
+        {
+          "url": "https://x.com/AntithesisHQ/status/2135462391810834933",
+          "note": "Antithesis の OCaml SDK が出たと告知しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "mitchellh",
+      "name": "Mitchell Hashimoto",
+      "about": "ターミナル Ghostty の作者、HashiCorp の共同創業者",
+      "posts": 2,
+      "summary": "Rex で初めて、ターミナル以外のブロックを動かすデモを見せました。ファイルシステムブラウザとデータビューアを Block SDK だけで作り、実行時に登録しているので、サーバーやクライアントはそれらを事前に知らないと説明しています。カスタムブロックは Lua だけでも書けます。メソッド、イベント処理、キーバインド、UI の描画、再起動をまたぐ状態の保存に対応しています。ブロックのプロトコルは JSON だそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/mitchellh/status/2135139540893577598",
+          "note": "Rex で Block SDK を使ったターミナル以外のブロックを、実行時に登録して動かすデモです。"
+        },
+        {
+          "url": "https://x.com/mitchellh/status/2135149987374027048",
+          "note": "カスタムブロックを Lua だけで書けることと、できることの範囲を説明しています。"
         }
       ],
       "group": "engineer"
-    },
-    {
-      "handle": "SpaceXSI",
-      "name": "SpaceX Super Intelligence",
-      "about": "Grok を作る（旧 xAI）",
-      "posts": 2,
-      "summary": "業界全体でリスクを早く見つけ、安全対策を強めるため、Frontier Model Forum に加わったと発表しました。The Forrester Wave の Agentic Development Platforms 部門（2026 年第 4 四半期）で Leader に選ばれたことも伝えています。",
-      "highlights": [
-        {
-          "url": "https://x.com/SpaceXSI/status/2135090250452173173",
-          "note": "NVIDIA とともに Frontier Model Forum に参加したと発表しました。"
-        }
-      ],
-      "group": "org"
     },
     {
       "handle": "kentcdodds",
       "name": "Kent C. Dodds",
       "about": "React とテストの教育者",
       "posts": 6,
-      "summary": "形式検証ライブラリが急に増えてきたと述べ、PR が使われなくなる流れの中で、意図どおりに実装されたかを確かめる手段として注目しています。GPT-6.3 Astra を persistent で使うのが気に入っていると書きました。作業の終わりにエージェントへ何が大変だったかを尋ねるという、自分の手法をまとめた投稿も紹介しています。",
+      "summary": "形式検証のライブラリが急に増えてきたと述べ、前から予想していたとしています。インタビューの要点として紹介された、エージェントとの作業のコツに賛同しました。毎回のセッションの終わりに、エージェントに何が作業を難しくしたかを聞き、それを夜間の修正ジョブにする、というものです。GPT-6.3 Astra の persistent モードも気に入っていると書いています。",
       "highlights": [
         {
           "url": "https://x.com/kentcdodds/status/2135168877122461903",
-          "note": "形式検証ライブラリが増えていることを、PR がなくなる流れと結びつけています。"
+          "note": "PR がなくなりつつある流れの中で、形式検証のライブラリが増えていると述べています。"
         },
         {
           "url": "https://x.com/kentcdodds/status/2135402686497562991",
-          "note": "エージェントに作業の難しかった点を尋ね、それを夜間の修正作業にするという手法のまとめを紹介しています。"
+          "note": "エージェントに作業の難しかった点を聞き、夜間の修正ジョブにつなげるコツに賛同しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 3,
+      "summary": "Vercel の AI Gateway でバッチ処理がベータになったことを受け、AI Gateway が世界の「トークン取引所」に近づいたと述べています。リアルタイム推論は成行注文で、バッチは時間と引き換えに最大 50% 安くなる指値注文だとたとえています（上乗せは 0%）。見栄えのよい 3D 生成は本質ではなく、自分で管理できるモデルを選ぶべきだという意見も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2135517524351672738",
+          "note": "AI Gateway のバッチ処理（最大 50% 安く、上乗せ 0%）を指値注文にたとえて紹介しています。"
         }
       ],
       "group": "engineer"
@@ -367,11 +467,11 @@
       "name": "Google DeepMind",
       "about": "Google の AI 研究部門",
       "posts": 1,
-      "summary": "自律的に動く AI を安全に保つための組み込み防御、セキュリティ監督エージェントの初期評価を公開しました。既存の安全対策と並行して動き、ルールベースのコードと、必要な場面だけ使う AI の推論を組み合わせてエージェントの行動を検査すると説明しています。",
+      "summary": "自律的に動く AI 向けに組み込まれたセキュリティ監視エージェントの、初期評価を公開しました。既存の安全策と並べて使い、ルールベースのコードと必要なときだけの AI の推論を組み合わせて、エージェントの行動を検査すると説明しています。",
       "highlights": [
         {
           "url": "https://x.com/GoogleDeepMind/status/2135379373309960493",
-          "note": "ルールベースと AI の推論を組み合わせたセキュリティ監督エージェントの初期評価を共有しました。"
+          "note": "ルールと AI の推論を組み合わせて行動を検査するセキュリティ監視エージェントの初期評価を公開しました。"
         }
       ],
       "group": "org"
@@ -381,28 +481,70 @@
       "name": "antirez",
       "about": "Redis の作者",
       "posts": 2,
-      "summary": "LLM の重みの量子化手法をまとめた別の技術記事を取り上げ、DwarfStar の Q2 量子化でも試す価値があると述べています。予備実験では、Mistral の 2 ビット量子化が大きく改善し、35GB の Nano ファイルで 7.60% 向上したと報告しました。DeepSeek 4.1 Flash での改善は限定的だったとしています。",
+      "summary": "LLM の重みの量子化について、ある開発チームの技術記事を紹介しました。DwarfStar の Q2 量子化でも試す価値があると述べています。自分の予備実験では、Mistral の 2 ビット量子化が大きく良くなったそうです（35GB の Nano ファイルで 7.60%）。DeepSeek 4.1 Flash での改善は限られていたと報告しています。",
       "highlights": [
         {
           "url": "https://x.com/antirez/status/2135438949581566235",
-          "note": "Mistral の 2 ビット量子化で 7.60% の改善が出たという予備実験の結果です。"
+          "note": "Mistral の 2 ビット量子化が 7.60% 改善し、DeepSeek では改善が限られたという予備実験の結果です。"
         }
       ],
       "group": "engineer"
+    },
+    {
+      "handle": "SpaceXSI",
+      "name": "SpaceX Super Intelligence",
+      "about": "Grok を作る（旧 xAI）",
+      "posts": 2,
+      "summary": "NVIDIA とともに Frontier Model Forum に参加し、業界全体でリスクを早く見つけて安全策を強めることに協力すると発表しました。Forrester Wave のエージェント開発プラットフォーム部門（2026 年第 4 四半期）でリーダーに選ばれたことも告知しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/SpaceXSI/status/2135090250452173173",
+          "note": "Frontier Model Forum に参加したと発表しました。"
+        }
+      ],
+      "group": "org"
     },
     {
       "handle": "ollama",
       "name": "Ollama",
       "about": "LLM を手元で動かすツール",
       "posts": 3,
-      "summary": "Cloudflare の判定モデル Clef 2 を Ollama Cloud で提供開始しました。`ollama run clef-2:cloud` で実行でき、API からも使えます。データをクラウドに送れない医療現場などで、ローカルモデルが使われている事例も紹介しています。",
+      "summary": "Cloudflare の判定モデル Clef 2 を Ollama Cloud で使えるようにしました。`ollama run clef-2:cloud` で動かせます。患者データをクラウドに送れない診療所で、手元のモデルを使って目の病気を調べる事例などを紹介する番組も告知しています。",
       "highlights": [
         {
           "url": "https://x.com/ollama/status/2135507874205839532",
-          "note": "Clef 2 を Ollama Cloud で使えるようにしました。"
+          "note": "Cloudflare の判定モデル Clef 2 を Ollama Cloud で提供し始めました。"
         }
       ],
       "group": "org"
+    },
+    {
+      "handle": "galois",
+      "name": "Galois",
+      "about": "形式手法の研究開発企業",
+      "posts": 1,
+      "summary": "AI と形式手法がそれぞれ何を持ち寄り、どう協力できるかを説明する 90 秒以内の短いアニメーションを公開しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/galois/status/2135138529655296029",
+          "note": "AI と形式手法の組み合わせを説明する短いアニメーションへのリンクです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "leanprover",
+      "name": "Lean",
+      "about": "定理証明系 Lean の公式",
+      "posts": 1,
+      "summary": "Lean 4 カーネルの効率を競う Lean Kernel Challenge の第 1 段階の参加者をたたえました。参加者がカーネルの効率を大きく改善したことと、リーダーボードとレポートの公開を伝える投稿を引いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/leanprover/status/2135064111461609541",
+          "note": "Lean Kernel Challenge 第 1 段階の結果とリーダーボードの公開を伝えています。"
+        }
+      ],
+      "group": "verification"
     }
   ],
   "quiet": [
@@ -414,6 +556,11 @@
     "AIatMeta",
     "huggingface",
     "GitHubCopilot",
+    "muratdemirbas",
+    "miike",
+    "Leonard41111588",
+    "ilyasergey",
+    "RanjitJhala",
     "poteto",
     "karpathy",
     "thorstenball",
