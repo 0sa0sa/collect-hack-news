@@ -1,0 +1,26 @@
+{
+ "id": "eec68738c985",
+ "url": "https://www.itmedia.co.jp/news/article/2612/21/2000003799/2",
+ "title": "全社員の年収一律50万円アップ、Claude＆Copilotで実現 京都の旅館が実践する驚きのAI活用",
+ "source": "x",
+ "discussion_url": "https://www.itmedia.co.jp/news/article/2612/21/2000003799/2",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:32:04Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "京都で旅館などの宿泊施設を運営するNazunaが、生成AIのClaudeとCopilotで業務の工数（作業にかかる手間と時間）を減らし、浮いた分で全社員の年収を一律50万円上げた、という記事です。渡された本文は記事の2ページ目だけなので、AIを具体的にどの業務にどう使ったかは、ここからは分かりません。\n\n2ページ目は、賃上げに踏み切った理由と、その費用を取り戻せているかを扱っています。取材を受けた渡邊さんによると、ホテル業界は離職率が全業界で最も高い水準にあり、給与の低さがその一因です。同社は以前から年収を上げたいと考えており、2年ほど前には年間休日を120日に増やしていました。もう一つの理由は、現場に成果を返さないと、AIを使うのが上層部だけになるという考えです。AIの利用料に人件費の増加も重なり、収支は今のところ「トントンぐらい」だそうです。それでも最低年収を上げてから応募が大きく増え、来年開業する新店の採用費を抑えることで回収できる見込みとしています。\n\n次の取り組みとして、チェックイン・チェックアウトの予定、食事の提供、空室、支払い、広告データを使った売上シミュレーションをまとめた基幹システム（業務の中心になる社内システム）のプロトタイプをAIで作っています。そのAI生成コードを開発会社に渡して開発を頼んだところ、一から作るよりずっと早いと言われたそうです。将来は、接客中の会話を録音して分析することも考えています。",
+ "points": [
+  "京都の宿泊事業者NazunaがAIで工数を減らし、全社員の年収を一律50万円上げた",
+  "背景には、宿泊業の離職率の高さ、低い給与、入職者の少なさがある",
+  "成果を現場に返さないと、AIを使うのは上層部だけになるという考えもあった",
+  "収支は今はトントンだが、応募が増え、採用費の抑制で回収できる見込み",
+  "社長がAIで基幹システムのプロトタイプを作り、コードごと開発会社に渡している"
+ ],
+ "why_you": "LLMを業務に入れた成果を賃上げに回し、現場に使ってもらう動機にした事例です。非エンジニアの経営者がAIでプロトタイプを作り、開発会社に渡すという、AI開発の実務での使い方も載っています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">AIの効率化を賃上げに回す循環</text><rect x=\"100\" y=\"170\" width=\"440\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"241\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AIで業務の工数削減</text><rect x=\"660\" y=\"170\" width=\"440\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"241\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">全社員の年収を一律アップ</text><rect x=\"660\" y=\"440\" width=\"440\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"511\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">応募増で採用単価を抑制</text><rect x=\"100\" y=\"440\" width=\"440\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"511\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">現場がAIを使う動機に</text><line x1=\"545\" y1=\"230\" x2=\"650\" y2=\"230\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"880\" y1=\"295\" x2=\"880\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"730\" y1=\"295\" x2=\"510\" y2=\"432\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"320\" y1=\"435\" x2=\"320\" y2=\"300\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"880\" y=\"615\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">今はトントン、新店採用で回収へ</text></svg>",
+ "diagram_caption": "工数削減を賃上げに回し、採用と現場の利用につなげる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

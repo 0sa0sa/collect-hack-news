@@ -1,0 +1,26 @@
+{
+ "id": "042335b186e0",
+ "url": "https://velumesh.jp/blog/blog-2026-09-16.html",
+ "title": "「Tailscaleやめたい」の7つの技術的指摘を2026年9月時点で再検証 | Velumesh",
+ "source": "x",
+ "discussion_url": "https://velumesh.jp/blog/blog-2026-09-16.html",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:32:17Z",
+ "status": "ok",
+ "reading_minutes": 50,
+ "summary": "Tailscale（WireGuard を使ったメッシュ型 VPN サービス）の日本正規代理店である Velumesh が、2026年5月に公開された「Tailscaleやめたい」という記事を再検証した記事です。元記事の7つの指摘（Linux の DNS 設定、EDNS、100.64.0.0/10、netfilter、MTU、アクセス制御、SSO）を26件の主張に分けました。それぞれを公式文書、GitHub の Issue や PR、現行のソースコード、RFC と照らし合わせ、2026年9月時点で判定しています。結果は、事実誤認・解釈違いが12件、設計上の考え方の違いが8件、現在も未解決が4件、当時は正しかったが修正済みが2件でした。\n\n修正済みの代表は EDNS（DNS の拡張仕様）の問題です。クライアントが伝えた受信サイズを超えても、TC bit（応答が切り詰められたことを示す印）を立てていませんでした。この問題は2026年1月にマージされた PR で直っています。一方で、RFC 6891 違反とした引用文はその RFC に存在しないと判定しています。ECS（クライアントの所在地を DNS に伝える仕組み）を書き換えているという主張も、該当するコードがないとして退けています。未解決として残るのは3点です。Linux では送信元が 100.64.0.0/10 のパケットを範囲を絞らずに一律で捨てること、resolv.conf の ndots などの options が消えること、Calico などと fwmark（パケットに付ける印）がぶつかることです。\n\nSSO の強制と、ACL で deny を書けないことは、意図的な設計だと位置づけています。特に SSO については、認証情報の漏洩に関する統計を引いて擁護しています。ただし筆者は販売代理店で、この部分は同社自身の評価だと記事の中で断っています。",
+ "points": [
+  "26件の主張のうち、事実誤認12件、考え方の違い8件、未解決4件、修正済み2件と判定した。",
+  "EDNS のサイズを超えても TC bit を立てなかった不具合は、2026年1月の PR で修正済み。",
+  "100.64/10 を捨てるルールの対象は送信元で、専用の属性で無効化できるが範囲は絞れない。",
+  "resolv.conf の options が消える問題と、Calico との fwmark の衝突は現在も未解決。",
+  "筆者は正規代理店で、SSO の強制を擁護する部分は同社の評価だと明記している。"
+ ],
+ "why_you": "他人の不具合報告を一次資料と照らし、主張ごとに「修正済み」「誤認」「仕様」「未解決」に分ける手順は、仕様と実装のずれを確かめる品質保証の作業そのものです。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"85\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">元記事の26件の主張の判定</text><rect x=\"80\" y=\"140\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">事実誤認・解釈違い</text><text x=\"330\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#17211b\">12件</text><rect x=\"620\" y=\"140\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"870\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">設計上の考え方の違い</text><text x=\"870\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#2f6b12\">8件</text><rect x=\"80\" y=\"370\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"330\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">現在も未解決</text><text x=\"330\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#c4501a\">4件</text><rect x=\"620\" y=\"370\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"870\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">当時は正しく修正済み</text><text x=\"870\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#5d6962\">2件</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">未解決の例: CGNAT の drop・ndots・fwmark</text></svg>",
+ "diagram_caption": "7つの指摘を26件の主張に分けた判定の内訳",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

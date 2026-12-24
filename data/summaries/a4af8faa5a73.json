@@ -1,0 +1,26 @@
+{
+ "id": "a4af8faa5a73",
+ "url": "https://zenn.dev/lambda_funtaro/articles/lean4-spec-and-impl-separation",
+ "title": "AI が書いたコードを人間はどこまで把握すべきか？ Lean 4 と PBT から考える仕様と実装を揃える工夫",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/lambda_funtaro/articles/lean4-spec-and-impl-separation",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:31:33Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "AI が大量のコードを書くようになったいま、人間はどこまで読めばよいのか。この記事は、その境界を「勘」ではなく論理で決める方法を考えます。きっかけとして挙げているのが、2026 年末に公開されたというリーマン予想の Lean 4 証明（約 1,700 万行）です。記事によれば、誰も全行を読まずに翌日には正しいと確信できました。人間が読むべき数行の命題と、カーネル（証明を機械的に確かめる中核部分）が検査する膨大な中身が、はっきり分かれていたからだと説明しています。\n\n普通の言語では、遅いけれど明らかに正しい定義（べき乗の再帰など）を高速な繰り返し二乗法に書き換えると、元の定義がコードから消えます。著者はこれを、実装が仕様の役割まで兼ねてしまう問題として指摘しています。Lean 4 では依存型（値を含む条件を型に書ける仕組み）を使い、「結果は x^n に等しい」という仕様を返り値の型に書いたまま、中身だけを速くできます。ずれがあればコンパイルが通りません。明細の各行に残高を付ける処理のような業務ロジックでも、同じ形で書けることを示しています。\n\nTypeScript などで毎回証明を書くのは現実的ではありません。そこで記事は、素朴な定義を「擬似的な型」として残す方法を提案します。高速な実装との一致を差分 PBT（ランダムな入力で 2 つの実装の結果を比べるテスト）で確かめ、これをコンパイルの代わりと見なします。ただし PBT は有限回の試行にすぎません。副作用が混ざらないことも前提になります。どんな入力でも誤りが許されない中核部分だけを Lean 4 の証明に任せる、という使い分けを勧めています。",
+ "points": [
+  "人間が読むのは数行の仕様だけにして、膨大な実装は機械検証に任せる、という分け方を提案している",
+  "高速化のために書き換えると素朴な定義がコードから消え、実装が仕様の役割まで兼ねてしまう",
+  "Lean 4 では仕様を返り値の型に書いたまま、中身だけを高速な処理にできる",
+  "TypeScript でも、素朴な仕様関数と実装を fast-check の差分 PBT で突き合わせれば代わりになる",
+  "PBT は試行回数が有限なので、誤りが許されない中核部分だけを形式証明に絞るよう勧めている"
+ ],
+ "why_you": "仕様をテストや型でどう守るかという関心に対して、差分 PBT と Lean 4 の依存型をつないで考える具体的な設計論になっています。形式検証を日常の開発にどこまで持ち込めるかを考える材料になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">仕様と実装を分けて人間の負担を絞る</text><rect x=\"80\" y=\"150\" width=\"300\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">仕様（数行）</text><text x=\"230\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">人間が読んで把握</text><rect x=\"820\" y=\"150\" width=\"300\" height=\"180\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"970\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">高速な実装</text><text x=\"970\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">AI に任せてよい</text><rect x=\"420\" y=\"170\" width=\"360\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"600\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">機械が一致を検査</text><text x=\"600\" y=\"275\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">仕様 ＝ 実装 ？</text><line x1=\"380\" y1=\"240\" x2=\"420\" y2=\"240\" stroke=\"#17211b\" stroke-width=\"3\"/><line x1=\"780\" y1=\"240\" x2=\"820\" y2=\"240\" stroke=\"#17211b\" stroke-width=\"3\"/><rect x=\"80\" y=\"400\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">Lean 4</text><text x=\"330\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">型に仕様を書き証明</text><text x=\"330\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">全入力で保証</text><rect x=\"620\" y=\"400\" width=\"500\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"870\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">TypeScript など</text><text x=\"870\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">差分 PBT で突き合わせ</text><text x=\"870\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">有限回の試行</text></svg>",
+ "diagram_caption": "人間は仕様だけを読み、実装との一致は機械に確かめさせる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

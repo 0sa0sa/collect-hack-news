@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="bold" fill="#17211b">AI のコード、人間はどこまで読む？</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">人が読むのは数行の仕様だけ。膨大な実装は機械に確かめさせる</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="230" width="260" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="178" y="298" font-size="36" font-weight="bold" fill="#17211b" text-anchor="middle">仕様</text>
+<text x="178" y="345" font-size="28" fill="#5d6962" text-anchor="middle">数行・素朴な定義</text>
+<text x="178" y="425" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">人が読む</text>
+<line x1="318" y1="305" x2="476" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="398" y="285" font-size="26" fill="#17211b" text-anchor="middle">一致を確認</text>
+<text x="398" y="345" font-size="26" fill="#c4501a" text-anchor="middle">ずれたら失敗</text>
+<rect x="488" y="230" width="330" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="653" y="298" font-size="36" font-weight="bold" fill="#17211b" text-anchor="middle">実装</text>
+<text x="653" y="345" font-size="28" fill="#5d6962" text-anchor="middle">大量・高速化版</text>
+<text x="653" y="425" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">機械が検査（型・テスト）</text>
+<rect x="860" y="220" width="372" height="250" rx="12" fill="#e3eeda"/>
+<text x="1046" y="270" font-size="26" fill="#5d6962" text-anchor="middle">リーマン予想の Lean 4 証明</text>
+<text x="1046" y="360" text-anchor="middle" fill="#2f6b12" font-weight="bold"><tspan font-size="32">約</tspan><tspan font-size="72">1,700万</tspan><tspan font-size="32">行</tspan></text>
+<text x="1046" y="410" font-size="26" fill="#17211b" text-anchor="middle">誰も全行を読まずに</text>
+<text x="1046" y="446" font-size="26" fill="#17211b" text-anchor="middle">翌日には正しいと確信</text>
+<rect x="48" y="510" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="510" width="8" height="150" fill="#2f6b12"/>
+<text x="76" y="572" font-size="28" fill="#17211b">Lean 4 は仕様を型に残し</text>
+<text x="76" y="618" font-size="28" fill="#17211b">中身だけ高速化できる</text>
+<rect x="451" y="510" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="451" y="510" width="8" height="150" fill="#2f6b12"/>
+<text x="479" y="572" font-size="28" fill="#17211b">普通の言語は素朴版と</text>
+<text x="479" y="618" font-size="28" fill="#17211b">高速版を乱数で比較</text>
+<rect x="854" y="510" width="378" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="854" y="510" width="8" height="150" fill="#c4501a"/>
+<text x="882" y="572" font-size="28" fill="#17211b">テストは試行が有限</text>
+<text x="882" y="618" font-size="28" fill="#17211b">核心だけ数学的に証明</text>
+</g>
+</svg>

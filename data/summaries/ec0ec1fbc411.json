@@ -1,0 +1,26 @@
+{
+ "id": "ec0ec1fbc411",
+ "url": "https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user",
+ "title": "普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:33:39Z",
+ "status": "ok",
+ "reading_minutes": 25,
+ "summary": "GitHub Actions の macOS 用 runner（CI のジョブを実行するマシン）は利用料が高く、PR のたびにビルドやテストを回すと費用がかさみます。この記事は、普段使っている Mac に CI 専用の標準ユーザ（管理者権限のないユーザ）を作り、そのユーザで self-hosted runner（自分で用意したマシンでジョブを動かす仕組み）を動かすことで、費用を抑える方法を紹介しています。ユーザを分けるので、開発者の gh の認証情報や SSH 鍵は CI 側に渡りません。一方で、/Applications にある Xcode やインストール済みの Simulator runtime は両方のユーザで共用できます。runner は GitHub へ HTTPS でロングポーリング（応答を長く待つ問い合わせ）を送ってジョブを受け取るため、受信用のポートを開ける必要もありません。\n\n手順は、CI ユーザの作成、登録用トークンでの runner 登録、LaunchAgent（ログイン時に処理を自動で起動する macOS の仕組み）で runner を起動する設定、workflow の runs-on をカスタムラベルに変更、の 4 段階です。メンバー全員の Mac に同じラベルを付けると、空いている Mac にジョブが自動で割り振られます。作業を自動化する Codex 向けのスキル一式も公開されています。\n\n著者は、費用を許容できるなら GitHub-hosted runner が望ましいとしています。そのうえで、開発用 Mac、CI 専用 Mac、VM、GitHub-hosted runner の 4 つの構成をリスクごとに比べ、前のジョブで残ったコードが次のジョブに影響することや、localhost を共有することといった限界も示しています。補足として、複数の runner の動かし方、Tart を使った VM との違い、pmset でスリープを止める方法、nice と renice で CPU の優先度を下げる方法も扱っています。",
+ "points": [
+  "macOS runner の費用を抑えるため、普段使いの Mac で self-hosted runner を動かす",
+  "CI 用の標準ユーザを作り、個人の認証情報や SSH 鍵を CI から切り離す",
+  "Xcode や Simulator runtime はユーザ間で共用でき、入れ直さなくてよい",
+  "共通ラベルを付けたメンバーの Mac に、ジョブが空き状況に応じて自動で割り振られる",
+  "同じ環境を使い続けるリスクや localhost の共有など、セキュリティ上の限界も比較している"
+ ],
+ "why_you": "CI の実行環境を手元の Mac に移す話なので、「開発者ツール・ローカル実行」の関心に直接つながります。ローカルのリソースをクラウドの代わりに使うときに、何と引き換えになるのかを具体的に知ることができます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"60\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">1 台の Mac でユーザを分けて CI を動かす</text><rect x=\"660\" y=\"100\" width=\"420\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"870\" y=\"151\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">GitHub Actions</text><rect x=\"60\" y=\"220\" width=\"1080\" height=\"420\" rx=\"16\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"90\" y=\"268\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">普段使っている Mac</text><line x1=\"870\" y1=\"300\" x2=\"870\" y2=\"192\" stroke=\"#2f6b12\" stroke-width=\"4\"/><polygon points=\"870,182 858,204 882,204\" fill=\"#2f6b12\"/><text x=\"850\" y=\"268\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">HTTPS で待ち受け</text><rect x=\"100\" y=\"300\" width=\"460\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"330\" y=\"352\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" font-weight=\"bold\">開発ユーザ</text><text x=\"330\" y=\"408\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">普段の作業</text><text x=\"330\" y=\"458\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">gh 認証・SSH 鍵</text><line x1=\"600\" y1=\"300\" x2=\"600\" y2=\"500\" stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/><rect x=\"640\" y=\"300\" width=\"460\" height=\"200\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"870\" y=\"352\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" font-weight=\"bold\">CI 用の標準ユーザ</text><text x=\"870\" y=\"408\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">self-hosted runner</text><text x=\"870\" y=\"458\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">個人の認証情報なし</text><rect x=\"100\" y=\"530\" width=\"1000\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"581\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Xcode と Simulator は共用</text></svg>",
+ "diagram_caption": "CI ユーザが runner を動かし、Xcode は共用する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

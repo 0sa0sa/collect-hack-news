@@ -1,0 +1,26 @@
+{
+ "id": "dca2032cc599",
+ "url": "https://zenn.dev/ubie_dev/articles/38c9bbda6bac75",
+ "title": "脆弱性対応を自律的に行うSecurity Factoryを構築する",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/ubie_dev/articles/38c9bbda6bac75",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:33:17Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "Ubie の CTO が、脆弱性への対応を人の手を介さずに進める社内の仕組み「Security Factory」のうち、見つかった脆弱性を自動で修正する側の構成と運用を紹介した記事です。著者は、AI のおかげで重大な脆弱性が速く見つかるようになり、人手だけでは対応しきれなくなったことを背景に挙げています。扱う対象は自社コードへの侵入テストの結果、依存ライブラリやコンテナイメージの脆弱性アドバイザリ（公開された脆弱性情報）、外部ベンダーの侵害や情報漏えいです。仕組みはこれらを拾い、自社への影響を調べ、修正の pull request を作るか担当部署へ報告するところまでを行います。\n\n中心にいるのは、Grok Bot の上に作ったコーディネーター役の Slack bot です。この bot は自分では調査も修正もせず、権限も必要最小限にしています。影響の判定は、もとから社内にあったセキュリティ調査・インフラ調査・SaaS 台帳の各 bot に読み取り専用で頼みます。修正はクラウドエージェント基盤 Remoco の上で動く Uvin が担当します。Uvin は CI（自動テスト）がすべて通るまで自分で直し、そのあと人がレビューします。修正を頼む前には、直ったバージョンが実際に公開されているかを確かめます。pull request はリポジトリごとに 1 つにまとめ、CODEOWNERS やレビュー履歴をもとに担当者を割り当てます。\n\n定期ルーティンが「待ち」の項目を少しずつ先へ進めます。経緯は GitHub の issue、Slack のダイジェスト、HTML レポートに残します。運用してわかったこととして、調査は専門の bot に任せること、手順を小さなスキルに分けて一つずつテストすること、postmortem（失敗の振り返り）をしながら直し続けることが挙げられています。",
+ "points": [
+  "コーディネーター bot は指揮と取りまとめだけを行い、調査も修正も他の bot に任せる",
+  "影響の調査は既存の専門 bot が読み取り専用で行い、修正は Uvin が担当する",
+  "修正版が実際に公開されているかを確かめてから修正を頼み、空振りを防ぐ",
+  "サプライチェーン対策として minimum-release-age を基本にし、検証は隔離した環境で行う",
+  "経緯は GitHub issue、Slack、HTML レポートに残し、postmortem で改善を続ける"
+ ],
+ "why_you": "脆弱性アドバイザリやベンダー側の侵害への対応を AI エージェントで自動化した実例で、セキュリティ運用の設計（権限の分け方、監査の記録）を考えるときの参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"62\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">Security Factory の役割分担</text><rect x=\"40\" y=\"250\" width=\"260\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"170\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">定期ルーティン</text><text x=\"170\" y=\"338\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">検知と追跡</text><rect x=\"420\" y=\"230\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"290\" font-size=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">コーディネーター</text><text x=\"600\" y=\"336\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Grok Bot・指揮のみ</text><rect x=\"850\" y=\"110\" width=\"320\" height=\"200\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1010\" y=\"150\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"bold\">調査 bot（読取専用）</text><text x=\"1010\" y=\"200\" font-size=\"28\" text-anchor=\"middle\">セキュリティ調査</text><text x=\"1010\" y=\"242\" font-size=\"28\" text-anchor=\"middle\">インフラ調査</text><text x=\"1010\" y=\"284\" font-size=\"28\" text-anchor=\"middle\">SaaS 台帳</text><rect x=\"850\" y=\"380\" width=\"320\" height=\"100\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1010\" y=\"422\" font-size=\"28\" text-anchor=\"middle\" font-weight=\"bold\">Uvin（修正）</text><text x=\"1010\" y=\"460\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">CI が通るまで修正</text><rect x=\"850\" y=\"545\" width=\"320\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1010\" y=\"600\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">人が PR をレビュー</text><rect x=\"420\" y=\"520\" width=\"360\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"580\" font-size=\"28\" text-anchor=\"middle\">GitHub issue に記録</text><line x1=\"300\" y1=\"305\" x2=\"414\" y2=\"305\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"270\" x2=\"844\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"345\" x2=\"844\" y2=\"425\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"1010\" y1=\"480\" x2=\"1010\" y2=\"539\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"380\" x2=\"600\" y2=\"514\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "コーディネーターが調査と修正を専門の bot に振り分け、人はレビューに集中する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

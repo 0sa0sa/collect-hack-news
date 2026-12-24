@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">普段使いの Mac で CI を回す</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">CI 専用ユーザで runner を動かせば、費用を抑えつつ鍵を守れる</text>
+<rect x="48" y="200" width="772" height="270" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="240" font-size="26" fill="#5d6962">普段使いの Mac</text>
+<rect x="72" y="258" width="352" height="112" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="248" y="302" font-size="28" font-weight="700" text-anchor="middle">開発者ユーザ</text>
+<text x="248" y="348" font-size="26" fill="#5d6962" text-anchor="middle">gh 認証・SSH 鍵</text>
+<line x1="438" y1="262" x2="438" y2="366" stroke="#c4501a" stroke-width="6"/>
+<rect x="452" y="258" width="344" height="112" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="624" y="302" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">CI 用ユーザ</text>
+<text x="624" y="348" font-size="26" text-anchor="middle">runner（権限なし）</text>
+<rect x="72" y="390" width="724" height="60" rx="12" fill="#e3eeda"/>
+<text x="434" y="430" font-size="26" text-anchor="middle">共用: /Applications の Xcode・Simulator</text>
+<rect x="920" y="258" width="312" height="112" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1076" y="302" font-size="30" font-weight="700" text-anchor="middle">GitHub</text>
+<text x="1076" y="348" font-size="26" fill="#5d6962" text-anchor="middle">ジョブを配る</text>
+<line x1="800" y1="298" x2="900" y2="298" stroke="#2f6b12" stroke-width="4"/>
+<polygon points="912,298 896,288 896,308" fill="#2f6b12"/>
+<line x1="832" y1="334" x2="912" y2="334" stroke="#5d6962" stroke-width="4"/>
+<polygon points="816,334 832,324 832,344" fill="#5d6962"/>
+<text x="1076" y="414" font-size="26" text-anchor="middle" fill="#2f6b12">HTTPS で取りに行く</text>
+<text x="1076" y="452" font-size="26" text-anchor="middle" fill="#5d6962">受信ポート不要</text>
+<rect x="48" y="496" width="400" height="176" rx="16" fill="#e3eeda"/>
+<text x="248" y="608" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">4<tspan font-size="40"> 段階</tspan></text>
+<text x="248" y="652" font-size="26" fill="#5d6962" text-anchor="middle">で導入できる</text>
+<rect x="488" y="526" width="14" height="14" fill="#2f6b12"/>
+<text x="516" y="544" font-size="28">鍵や認証情報は CI に渡らない</text>
+<rect x="488" y="582" width="14" height="14" fill="#2f6b12"/>
+<text x="516" y="600" font-size="28">Xcode は入れ直さず共用できる</text>
+<rect x="488" y="638" width="14" height="14" fill="#c4501a"/>
+<text x="516" y="656" font-size="28"><tspan fill="#c4501a" font-weight="700">注意:</tspan> ジョブ間で環境が残る</text>
+</g>
+</svg>

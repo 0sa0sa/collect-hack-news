@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">JetBrains、IDEの次の形</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="bold">価値はエディタでなく、コードを理解するエンジンにある</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<rect x="48" y="240" width="210" height="200" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="153" y="285" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="bold">Before</text>
+<text x="153" y="340" font-size="28" text-anchor="middle">従来のIDE</text>
+<text x="153" y="385" font-size="28" text-anchor="middle">画面が中心</text>
+<line x1="266" y1="340" x2="322" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<text x="450" y="266" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="bold">After</text>
+<rect x="330" y="280" width="240" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="450" y="333" font-size="28" text-anchor="middle" font-weight="bold">コードエンジン</text>
+<text x="450" y="375" font-size="26" fill="#5d6962" text-anchor="middle">構造を正確に理解</text>
+<line x1="572" y1="318" x2="616" y2="290" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="572" y1="362" x2="616" y2="390" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="620" y="240" width="200" height="90" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="720" y="276" font-size="26" text-anchor="middle">人向け</text>
+<text x="720" y="314" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="bold">Focus</text>
+<rect x="620" y="350" width="200" height="90" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="720" y="386" font-size="26" text-anchor="middle">AI向け</text>
+<text x="720" y="424" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="bold">IDE CLI</text>
+<rect x="860" y="230" width="372" height="210" rx="12" fill="#e3eeda"/>
+<text x="1046" y="276" font-size="26" fill="#5d6962" text-anchor="middle">Netflix の検証</text>
+<text x="1046" y="366" font-size="72" fill="#2f6b12" text-anchor="middle" font-weight="bold">20〜30%</text>
+<text x="1046" y="416" font-size="26" text-anchor="middle">トークンと時間が減少</text>
+<rect x="48" y="490" width="376" height="164" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="560" font-size="26" text-anchor="middle">従来型IDEは</text>
+<text x="236" y="604" font-size="26" text-anchor="middle">役目を終えつつある</text>
+<rect x="452" y="490" width="376" height="164" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="560" font-size="26" text-anchor="middle">IDE CLI で</text>
+<text x="640" y="604" font-size="26" text-anchor="middle">画面なしで直接呼べる</text>
+<rect x="856" y="490" width="376" height="164" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="560" font-size="26" text-anchor="middle">Focus は無料の軽量版</text>
+<text x="1044" y="604" font-size="26" text-anchor="middle">来年早々に早期公開</text>
+</g>
+</svg>

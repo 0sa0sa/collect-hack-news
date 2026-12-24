@@ -1,0 +1,33 @@
+{
+ "id": "472b59aeb884",
+ "url": "https://thenewstack.io/jetbrains-agentic-sdlc-announcement/",
+ "title": "JetBrains says the IDE is “going away.” Here’s what it’s building instead.",
+ "source": "x",
+ "discussion_url": "https://thenewstack.io/jetbrains-agentic-sdlc-announcement/",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:31:49Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "JetBrains は公式ブログで、エージェント（自律的に作業する AI）がコードの大半を書く時代になり、従来の IDE（統合開発環境）は「消えつつある」と認めた。そのうえで今後の戦略を示している。同社によれば、IDE の価値の中心はエディタ画面ではなく、コードインテリジェンス（シンボルの解決、使用箇所の検索、型チェックなど、コードの構造を正確に理解する機能）にある。これを人とエージェントの両方に、どこでも届けるという方針だ。\n\n新製品は二つ予告された。一つ目は IDE CLI で、エージェントが IDE の画面を開かずに、ターミナルや CI（ビルドやテストを自動で回す仕組み）から同社のコードエンジンを呼び出せる。Netflix は同じような仕組みを自前で作り、Claude Code や Codex につないで試した。自社の Java・Kotlin コードで実際の作業をさせたところ、使うトークンと時間はおおむね 20〜30% 減り、正確さは保たれるか良くなったと、JetBrains は紹介している。二つ目は JetBrains Focus という新しいワークスペースだ。Air（同社のエージェント運用システム）を組み込んだ無料の軽量エディタを土台にし、言語ごとのコードインテリジェンスやデバッガはプラグインで追加する。\n\nFocus は来年早々に早期アクセスを始め、同社は IDE 開発の重心を少しずつ Focus に移すとしている。既存の IntelliJ IDEA などは当面そのまま使え、ライセンスは対応するプラグインに引き継げるという。記事はほかに、反応が賛否に分かれたこと、C#・C++ は当初対応しない可能性があること、2 月からの値上げにも触れている。ただし、これらは公式発表にはない記事側の情報だ。また記事は Netflix の検証時期を 2026 年 7〜8 月としているが、公式発表には時期が書かれていない。",
+ "points": [
+  "JetBrains は、エディタ中心の従来型 IDE は役目を終えつつあると公式に認めた",
+  "価値の中心はコードを正確に理解するエンジンにあり、それを人とエージェントに届ける方針",
+  "IDE CLI は IDE の画面なしで、エージェントがコードエンジンを直接呼び出せる道具",
+  "Netflix の検証では、エージェントのトークンと時間がおおむね 20〜30% 減ったと同社は説明",
+  "新しい Focus は無料の軽量エディタにプラグインで機能を足す形で、来年早々に早期アクセス開始"
+ ],
+ "why_you": "AI エージェントがコードを書く前提で、IDE の役割がどう変わるかを示した発表です。テキスト検索に頼るエージェントに、コードの構造を正確に理解するエンジンを渡すと効率が上がるという、エージェント開発の実際の論点に直結しています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">一つのエンジンを、どこでも使う</text><rect x=\"400\" y=\"270\" width=\"400\" height=\"130\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"600\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">コードインテリジェンス</text><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">（コード理解エンジン）</text><rect x=\"60\" y=\"490\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">IDE CLI</text><text x=\"220\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">エージェント向け</text><rect x=\"440\" y=\"490\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">JetBrains Focus</text><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">人の作業場</text><rect x=\"820\" y=\"490\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">他のエディタ</text><text x=\"980\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">VS Code など</text><line x1=\"500\" y1=\"400\" x2=\"260\" y2=\"488\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"600\" y1=\"400\" x2=\"600\" y2=\"488\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"700\" y1=\"400\" x2=\"940\" y2=\"488\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"120\" y=\"120\" width=\"360\" height=\"100\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"300\" y=\"163\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">これまで</text><text x=\"300\" y=\"203\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">IDE の中だけ</text><line x1=\"490\" y1=\"170\" x2=\"700\" y2=\"170\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"700,158 724,170 700,182\" fill=\"#5d6962\"/><rect x=\"730\" y=\"120\" width=\"360\" height=\"100\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"910\" y=\"163\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">これから</text><text x=\"910\" y=\"203\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">どこでも使える</text></svg>",
+ "diagram_caption": "コード理解エンジンを人とエージェントの両方に届ける構想",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/",
+  "title": "Redefining the IDE: Intelligence, Delivered Everywhere - The JetBrains Blog",
+  "publisher": "The JetBrains Blog",
+  "minutes": 9,
+  "captions": null
+ }
+}

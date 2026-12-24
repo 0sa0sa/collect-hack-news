@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">インフラ目線のCloudflare入門</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">DNSでCloudflareが間に入り、近い拠点が中継する</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="230" width="240" height="120" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="168" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ブラウザー</text>
+<text x="168" y="322" font-size="26" fill="#5d6962" text-anchor="middle">閲覧者</text>
+
+<rect x="470" y="230" width="340" height="120" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Cloudflare</text>
+<text x="640" y="322" font-size="26" fill="#2f6b12" text-anchor="middle">同じIPの近い拠点</text>
+
+<rect x="992" y="230" width="240" height="120" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1112" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">オリジン</text>
+<text x="1112" y="322" font-size="26" fill="#5d6962" text-anchor="middle">自社サーバー</text>
+
+<line x1="296" y1="300" x2="460" y2="300" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="379" y="280" font-size="26" fill="#17211b" text-anchor="middle">区間①</text>
+<line x1="818" y1="300" x2="982" y2="300" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="901" y="280" font-size="26" fill="#17211b" text-anchor="middle">区間②</text>
+
+<rect x="300" y="384" width="460" height="60" rx="30" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="530" y="424" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">Flexible → 区間②が平文</text>
+<rect x="790" y="384" width="442" height="60" rx="30" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1011" y="424" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">推奨は Full (strict)</text>
+
+<rect x="48" y="480" width="352" height="192" rx="16" fill="#e3eeda"/>
+<text x="224" y="588" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">4系統</text>
+<text x="224" y="640" font-size="26" fill="#17211b" text-anchor="middle">製品を経路で分類</text>
+
+<circle cx="452" cy="516" r="8" fill="#2f6b12"/>
+<text x="476" y="526" font-size="28" fill="#17211b">リージョン選択不要、Anycastで近くへ</text>
+<circle cx="452" cy="576" r="8" fill="#2f6b12"/>
+<text x="476" y="586" font-size="28" fill="#17211b">DNSがCloudflareのIPを返し中継</text>
+<circle cx="452" cy="636" r="8" fill="#2f6b12"/>
+<text x="476" y="646" font-size="28" fill="#17211b">オリジン直アクセスは3つの方法で防ぐ</text>
+</g>
+</svg>

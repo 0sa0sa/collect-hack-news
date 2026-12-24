@@ -1,0 +1,26 @@
+{
+ "id": "3ce7d5de9c4e",
+ "url": "https://lens.maximos.work/",
+ "title": "Lens: the browser your iPhone deserves",
+ "source": "x",
+ "discussion_url": "https://lens.maximos.work/",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:32:36Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Lens は iPhone 向けの Web ブラウザで、紹介ページは検索、閲覧、プライバシー、開発者向け機能の 4 つを大きく打ち出している。いちばん目立つのはサイト内検索で、サイト名を入力してスペースを 2 回押すと、そのサイトの中だけを検索できる。前にそのサイトで調べた語句もすぐ呼び出せる。検索エンジンは DuckDuckGo、Brave、Kagi、Ecosia、Google、Bing などから選べ、自分で検索アドレスを追加することもできる。\n\n閲覧まわりでは、Apple Intelligence（Apple の端末上で動く AI 機能）がページを数行に要約する機能がある。ただし動くのは頼んだときだけだという。ほかに、50 以上の言語への端末上での翻訳、色やフォントを選べるリーダー表示、ダークモードのないサイトを暗く表示する機能もある。1 日開いていないタブは自動でアーカイブに移る。入力途中のフォームは、ページが落ちても内容が戻るとしている。Perplexity、ChatGPT、Claude、Google AI Mode の呼び出し欄は最初は無効で、自分で選んでタップするまで何も送らないと説明している。\n\n開発者向けの機能もそろっている。要素をタップするとボックスの大きさ、余白、フォント、色のコントラストが見られる。コンソールで JavaScript を実行したり、HTML を表示したりもできる。サイトごとに JavaScript を止めたり、独自の CSS（見た目を指定する言語）を足したりできるほか、Mac の Safari から Lens のページを調べることもできる。Mac 版にも触れているが、価格や対応 OS などは本文からは分からない。",
+ "points": [
+  "サイト名の後にスペースを2回押すと、そのサイトの中だけを検索できる",
+  "要約や翻訳は端末上で処理し、AI チャットは選んでタップするまで送信しない",
+  "1日見ないタブは自動でアーカイブされ、書きかけのフォームは復元される",
+  "要素の検査、コンソール、HTML 表示など開発者ツールを iPhone 上で使える",
+  "サイトごとに JavaScript の無効化や独自 CSS の追加ができる"
+ ],
+ "why_you": "要素の余白やフォント、コントラストの確認、ブレークポイントの把握、独自 CSS の追加を iPhone 上でできるので、モバイル表示の UI を確かめたいフロントエンドの作業と相性がよいです。ブラウザそのものの UI 設計としても参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Lens が打ち出す4つの柱</text><rect x=\"90\" y=\"130\" width=\"480\" height=\"230\" rx=\"20\" fill=\"#e3eeda\"/><text x=\"330\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">検索</text><text x=\"330\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">スペース2回でサイト内検索</text><text x=\"330\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">検索エンジンを選べる</text><rect x=\"630\" y=\"130\" width=\"480\" height=\"230\" rx=\"20\" fill=\"#e3eeda\"/><text x=\"870\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">閲覧</text><text x=\"870\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">要約・翻訳・リーダー</text><text x=\"870\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">タブは自動でアーカイブ</text><rect x=\"90\" y=\"400\" width=\"480\" height=\"230\" rx=\"20\" fill=\"#e3eeda\"/><text x=\"330\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">プライバシー</text><text x=\"330\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ブロック・要素の非表示</text><text x=\"330\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">AI は選ぶまでオフ</text><rect x=\"630\" y=\"400\" width=\"480\" height=\"230\" rx=\"20\" fill=\"#e3eeda\"/><text x=\"870\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">開発者ツール</text><text x=\"870\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">要素検査・コンソール</text><text x=\"870\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">独自CSS・JS無効化</text></svg>",
+ "diagram_caption": "iPhone向けブラウザLensの主な機能の4分類",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

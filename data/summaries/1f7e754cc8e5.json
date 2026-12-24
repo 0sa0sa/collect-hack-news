@@ -1,0 +1,26 @@
+{
+ "id": "1f7e754cc8e5",
+ "url": "https://yoshikiito.net/blog/archives/spec-is-nani/",
+ "title": "ソフトウェア開発における仕様って何なのかがわからなくなってきている - テストウフ",
+ "source": "x",
+ "discussion_url": "https://yoshikiito.net/blog/archives/spec-is-nani/",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:32:19Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "テストや品質をテーマに書いている筆者が、生成AI時代のソフトウェア開発で「仕様」という言葉が人によって全く違う意味で使われていて、話が噛み合わないと感じている、と書いたエッセイです。結論は出さない、と筆者自身が断っています。きっかけは、X上のある投稿でした。そこでは仕様が「markdownでなんとなく書かれたドキュメント」くらいの意味で使われており、筆者はこの言葉の使い方に目を留めました。\n\n最近は、仕様駆動開発（仕様を先に書き、それをもとに実装する進め方）、ガードレール（逸脱を防ぐ柵）としてのE2Eテスト（利用者の操作を端から端まで通して確かめるテスト）、受け入れテスト駆動開発（受け入れ条件を先にテストとして決める手法）など、AIに欲しいものを伝えて実装させるやり方がいろいろ語られています。筆者は、これらの議論で言う「仕様」が、かなり細かいものから、ざっくりした文書までばらばらだと指摘します。さらに、仕様を「AIに渡す要求」として扱う場合、AIの能力が上がるにつれて、その抽象度（どこまで細かく書くか）が少しずつ上がってきているとも見ています。\n\nその結果、仕様駆動開発でいう仕様も、受け入れ条件（アクセプタンスクライテリア）も、ガードレールとしてのE2Eテストも、結局は「期待するふるまいを、ほどほどの抽象度で自然言語で書いたもの」という点で同じではないか、と筆者は考えます。形式的仕様記述（数学的に厳密な記法で仕様を書くこと）やAIエージェント向けの記述言語が広まれば状況は変わるかもしれない、と問いを投げかけて締めくくっています。",
+ "points": [
+  "生成AI時代の開発では、「仕様」という言葉の意味が人によってばらばらだと筆者は感じている。",
+  "細かい定義を考える人もいれば、markdownのざっくりした文書を思い浮かべる人もいる。",
+  "AIに渡す要求としての仕様は、AIの能力向上とともに抽象度が上がってきていると見ている。",
+  "仕様駆動、受け入れテスト駆動、E2Eテストの話は、実は同じものを指しているのではと問う。",
+  "形式的仕様記述やエージェント向け言語が広まれば変わるかもしれない、と結論は保留している。"
+ ],
+ "why_you": "テスト・品質・仕様に関心のある読者にとって、AI時代に「仕様」「受け入れ条件」「E2Eテスト」の境目があいまいになっているという指摘は、自分のチームで使う言葉の定義を見直すきっかけになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">呼び名は違っても中身は同じ？</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">仕様駆動開発の仕様</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">受け入れ条件</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">柵としてのE2Eテスト</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><line x1=\"220\" y1=\"265\" x2=\"500\" y2=\"405\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"600\" y1=\"265\" x2=\"600\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"265\" x2=\"700\" y2=\"405\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"260\" y=\"415\" width=\"680\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">期待するふるまいを</text><text x=\"600\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">自然言語で書いたもの</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">AIの進歩で抽象度がじわじわ上がる</text></svg>",
+ "diagram_caption": "3つの手法の「仕様」は、実は同じものを指していないか",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "d7726cd7333b",
+ "url": "https://blogs.networld.co.jp/entry/2026/12/22/162514",
+ "title": "インフラエンジニアのためのCloudflare入門 - ネットワールド らぼ",
+ "source": "x",
+ "discussion_url": "https://blogs.networld.co.jp/entry/2026/12/22/162514",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T00:33:37Z",
+ "status": "ok",
+ "reading_minutes": 21,
+ "summary": "サーバーや仮想化、AWS を担当してきたインフラエンジニアが、Cloudflare の製品群を通信経路のどこに入るかで整理した入門記事です。筆者は製品を4系統に分けています。Web サイトの閲覧者と自社サーバーの間に入る「アプリケーションサービス」（DNS、CDN、WAF など）、社員の PC と社内アプリやインターネットの間に入る「Zero Trust」、拠点やデータセンターどうしをつなぐ「ネットワークサービス」、Cloudflare 上でコードを動かす「開発者プラットフォーム」（Workers など）です。公式ドキュメントに書かれていることと、筆者が自分で確かめたことを分けて書いています。\n\nCloudflare では、AWS のように動かす地域（リージョン）を選ぶ必要がありません。世界各地の拠点が同じ IP アドレスを持ち、インターネットの経路制御で近い拠点に通信が届きます。この方式を Anycast と呼びます。どの拠点が応答したかは、応答ヘッダー cf-ray の末尾にある空港コード（東京なら NRT など）で確認できます。Web サイトの場合は、DNS がオリジン（自社の Web サーバー）ではなく Cloudflare の IP アドレスを返します。これによって Cloudflare がリバースプロキシ（サーバーの手前で通信を受けて中継する仕組み）として間に入ります。プロキシするかどうかは DNS レコードごとに設定します。\n\n接続は「ブラウザーと Cloudflare」「Cloudflare とオリジン」の2区間に分かれ、それぞれが別の TLS 接続です。Flexible というモードでは後ろの区間が暗号化されない HTTP になるため、筆者は Full (strict) を勧めています。ほかに、VDI のゲートウェイや GSLB（DNS の応答で接続先の拠点を振り分ける仕組み）に例えた説明、WAF が効かないときの確認点、オリジンに直接アクセスされるのを防ぐ3つの方法もまとめています。",
+ "points": [
+  "Cloudflare の製品を、通信経路のどこに入るかで4系統に分けて整理している",
+  "リージョンは選ばず、Anycast で閲覧者に近い拠点へ通信が届く",
+  "DNS が Cloudflare の IP を返すことで、リバースプロキシとして間に入る",
+  "接続は2区間に分かれ、Flexible では後ろの区間が平文になるので注意がいる",
+  "オリジンへの直接アクセスは、IP 制限・証明書の検証・Tunnel で防げる"
+ ],
+ "why_you": "インフラ・クラウドに関心がある人向けに、AWS や VDI の知識と比べながら Cloudflare の仕組みを説明しています。導入前に全体像をつかむのに役立ちます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Cloudflare が通信に入る仕組み</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><rect x=\"40\" y=\"250\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"190\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ブラウザー</text><rect x=\"450\" y=\"250\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Cloudflare拠点</text><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">TLS終端・キャッシュ</text><rect x=\"860\" y=\"250\" width=\"300\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1010\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">オリジン</text><line x1=\"345\" y1=\"335\" x2=\"442\" y2=\"335\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"335\" x2=\"852\" y2=\"335\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"395\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">② 区間1</text><text x=\"395\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">HTTPS</text><text x=\"805\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">③ 区間2</text><text x=\"805\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">モード次第</text><rect x=\"40\" y=\"520\" width=\"710\" height=\"90\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"395\" y=\"577\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">① DNSが拠点のIPを返す</text><text x=\"1010\" y=\"577\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">Flexibleは平文</text></svg>",
+ "diagram_caption": "DNS で通信を拠点に向け、接続は2区間に分かれる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
