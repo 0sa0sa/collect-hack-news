@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ディスク上のサイズ（MB）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ 3,915,065 棟。展開すると 1,470 MB の GeoJSON。Parquet の 99.2% は形（geometry）の列</text>
+<line x1="470.0" y1="160" x2="470.0" y2="570" stroke="#e5e5e5"/>
+<text x="470.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="587.5" y1="160" x2="587.5" y2="570" stroke="#e5e5e5"/>
+<text x="587.5" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="705.0" y1="160" x2="705.0" y2="570" stroke="#e5e5e5"/>
+<text x="705.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="822.5" y1="160" x2="822.5" y2="570" stroke="#e5e5e5"/>
+<text x="822.5" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="940.0" y1="160" x2="940.0" y2="570" stroke="#e5e5e5"/>
+<text x="940.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<text x="940.0" y="622.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">MB</text>
+<text x="454.0" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">圧縮 CSV（144 ファイル）</text>
+<rect x="470" y="184" width="411.3" height="32" fill="#257de0"><title>圧縮 CSV（144 ファイル）: 350.064 MB</title></rect>
+<text x="891.3" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">350.1 MB</text>
+<text x="470.0" y="246.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">gzip 圧縮の GeoJSON 行</text>
+<text x="454.0" y="357.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Parquet ZSTD レベル 22</text>
+<rect x="470" y="334" width="296.3" height="32" fill="#f47230"><title>Parquet ZSTD レベル 22: 252.156 MB</title></rect>
+<text x="776.3" y="357.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">252.2 MB（0.72 倍）</text>
+<text x="470.0" y="396.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">1 ファイル。記事の設定</text>
+<text x="454.0" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Parquet ZSTD レベル 3</text>
+<rect x="470" y="484" width="355.3" height="32" fill="#f7a56f"><title>Parquet ZSTD レベル 3: 302.362 MB</title></rect>
+<text x="835.3" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">302.4 MB（0.86 倍）</text>
+<text x="470.0" y="546.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">1 ファイル。対照</text>
+</svg>

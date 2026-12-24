@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">Parquet への変換にかかった時間（秒、3 回の中央値）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">毎回新しいプロセスで COPY。元が取れるのは集計 13.0 回目（レベル 22）、2.3 回目（レベル 3）</text>
+<line x1="470.0" y1="160" x2="470.0" y2="570" stroke="#e5e5e5"/>
+<text x="470.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="564.0" y1="160" x2="564.0" y2="570" stroke="#e5e5e5"/>
+<text x="564.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="658.0" y1="160" x2="658.0" y2="570" stroke="#e5e5e5"/>
+<text x="658.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="752.0" y1="160" x2="752.0" y2="570" stroke="#e5e5e5"/>
+<text x="752.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="846.0" y1="160" x2="846.0" y2="570" stroke="#e5e5e5"/>
+<text x="846.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="940.0" y1="160" x2="940.0" y2="570" stroke="#e5e5e5"/>
+<text x="940.0" y="596.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">25</text>
+<text x="940.0" y="622.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">秒</text>
+<text x="454.0" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">ZSTD レベル 22（記事の設定）</text>
+<rect x="470" y="184" width="451.1" height="32" fill="#f47230"><title>ZSTD レベル 22（記事の設定）: 23.9949 秒</title></rect>
+<text x="931.1" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">24.0 秒</text>
+<text x="470.0" y="246.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">3 回 23.9〜24.8 秒、最大メモリ（中央値）601 MB</text>
+<text x="454.0" y="357.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">ZSTD レベル 3（対照）</text>
+<rect x="470" y="334" width="79.8" height="32" fill="#f7a56f"><title>ZSTD レベル 3（対照）: 4.24619 秒</title></rect>
+<text x="559.8" y="357.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">4.2 秒</text>
+<text x="470.0" y="396.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">3 回 4.2〜4.4 秒、最大メモリ（中央値）546 MB</text>
+<text x="454.0" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">参考: Before の集計 1 回</text>
+<rect x="470" y="484" width="35.8" height="32" fill="#257de0"><title>参考: Before の集計 1 回: 1.90293 秒</title></rect>
+<text x="515.8" y="507.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">1.90 秒</text>
+<text x="470.0" y="546.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">4 つの集計の中央値の平均</text>
+</svg>

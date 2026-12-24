@@ -1,0 +1,146 @@
+{
+ "title": "DuckDB で建物データを Parquet にまとめて計る（ターミナル実演）",
+ "scenes": [
+  {
+   "id": "install-duckdb",
+   "kind": "demo",
+   "heading": "DuckDB を入れる",
+   "lines": [
+    "まずは Before、ダウンロードしたままのファイルを読む側なのだ。",
+    "最初のコマンドで、固定した DuckDB をネット無しで入れているのだ。",
+    "出力の「duckdb 2.0.1」の行で、版が合っていると分かるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "start",
+    "to": "before-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "count-files",
+   "kind": "demo",
+   "heading": "作業量を数える",
+   "lines": [
+    "inventory.py で、144 ファイル、合計 350.1 MB と出たのだ。",
+    "Python の gzip で数えた行数は 391 万 5,065 行なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "query-csv",
+   "kind": "demo",
+   "heading": "圧縮 CSV に集計",
+   "lines": [
+    "timing.py で、4 つの集計を圧縮 CSV に直接流しているのだ。",
+    "各行の median の数字を見てほしいのだ。",
+    "件数だけでも 1,299.2 ミリ秒、形の集計は 2,549.1 ミリ秒なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-summary",
+   "kind": "demo",
+   "heading": "Before のまとめ",
+   "lines": [
+    "どの集計も、毎回 gzip を展開して JSON を読み直すので遅いのだ。",
+    "ここから After、Parquet にまとめる側に移るのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-sum",
+    "to": "after-1"
+   },
+   "figure": null
+  },
+  {
+   "id": "install-again",
+   "kind": "demo",
+   "heading": "同じ版で比べる",
+   "lines": [
+    "After でも、同じ DuckDB 2.0.1 を入れ直しているのだ。",
+    "道具を揃えて、違いはファイル形式だけにするためなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-1",
+    "to": "after-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "convert",
+   "kind": "demo",
+   "heading": "Parquet に変換",
+   "lines": [
+    "convert.py で、COPY を使って Parquet 1 ファイルに書き出すのだ。",
+    "圧縮レベル 22 と 3 を、交互に 3 回ずつ流しているのだ。",
+    "レベル 22 は約 24 秒で 252.2 MB、レベル 3 は約 4.2 秒なのだ。",
+    "最大メモリは 536〜615 MB で、2 GB の上限には余裕があるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-answers",
+   "kind": "demo",
+   "heading": "答え合わせ",
+   "lines": [
+    "check.py で、両方の答えが同じかを 1 つずつ比べているのだ。",
+    "行の頭が全部「ok」で、最後に「0 mismatches」と出たのだ。",
+    "速くなっても答えは変わっていない、と確かめられたのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "query-parquet",
+   "kind": "demo",
+   "heading": "Parquet に集計",
+   "lines": [
+    "同じ 4 つの集計を Parquet に流すと、件数は 0.7 ミリ秒なのだ。",
+    "形を全部読む集計でも 184.9 ミリ秒で済んでいるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "compare",
+   "kind": "demo",
+   "heading": "並べて比べる",
+   "lines": [
+    "compare.py の出力で、速さは 14 倍から 1,777 倍と分かるのだ。",
+    "サイズは 0.72 倍、元が取れるのはレベル 22 で 13 回目なのだ。",
+    "何度も集計するデータなら、変換する価値があるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "end"
+   },
+   "figure": null
+  }
+ ]
+}

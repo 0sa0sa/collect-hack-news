@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">DuckDBで391万棟をParquet化</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">1回変換すれば集計は14〜1,777倍速く、サイズは0.72倍</text>
+<line x1="48" y1="194" x2="1232" y2="194" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="222" width="430" height="220" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="263" y="262" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">Before</text>
+<text x="263" y="310" font-size="30" fill="#17211b" text-anchor="middle">圧縮CSV 144ファイル</text>
+<text x="263" y="366" font-size="40" font-weight="700" fill="#c4501a" text-anchor="middle">350.1 MB</text>
+<text x="263" y="414" font-size="26" fill="#5d6962" text-anchor="middle">毎回展開して読み直す</text>
+<text x="640" y="306" font-size="26" fill="#17211b" text-anchor="middle">1回だけ変換</text>
+<line x1="500" y1="332" x2="764" y2="332" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="780,332 756,318 756,346" fill="#2f6b12"/>
+<text x="640" y="376" font-size="26" fill="#5d6962" text-anchor="middle">24.0秒</text>
+<rect x="802" y="222" width="430" height="220" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1017" y="262" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">After</text>
+<text x="1017" y="310" font-size="30" fill="#17211b" text-anchor="middle">Parquet 1ファイル</text>
+<text x="1017" y="366" font-size="40" font-weight="700" fill="#2f6b12" text-anchor="middle">252.2 MB</text>
+<text x="1017" y="414" font-size="26" fill="#5d6962" text-anchor="middle">必要な列だけ読める形式</text>
+<circle cx="62" cy="511" r="8" fill="#2f6b12"/>
+<text x="84" y="521" font-size="28" fill="#17211b">形まで全部読む集計でも14倍速い</text>
+<circle cx="62" cy="577" r="8" fill="#2f6b12"/>
+<text x="84" y="587" font-size="28" fill="#17211b">変換24秒は集計13回目で元が取れる</text>
+<circle cx="62" cy="643" r="8" fill="#2f6b12"/>
+<text x="84" y="653" font-size="28" fill="#17211b">答えは4つの集計すべて一致</text>
+<rect x="760" y="472" width="472" height="200" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="996" y="514" font-size="26" fill="#5d6962" text-anchor="middle">集計の速さ</text>
+<text x="996" y="598" font-size="68" font-weight="700" fill="#2f6b12" text-anchor="middle">14〜1,777倍</text>
+<text x="996" y="648" font-size="26" fill="#5d6962" text-anchor="middle">4種類の集計（中央値）</text>
+</g>
+</svg>

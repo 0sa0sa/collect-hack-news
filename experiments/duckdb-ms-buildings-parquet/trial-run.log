@@ -1,0 +1,60 @@
+# First full 'uv run digest term duckdb-ms-buildings-parquet' run (2026-12-24), before the geometry_bytes query was added.
+# Kept for run-to-run variance; the post's numbers come from sandbox/out/duckdb-ms-buildings-parquet/ (the second run).
+$ pip download -q --no-deps --only-binary=:all: --require-hashes -r requirements.txt -d /work/cache/wheels
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+$ python3 -I fetch.py
+manifest 2026-11-12: 144 files for Estonia, Latvia, Lithuania
+on disk: 144 files, 350.1 MB
+[before 1] $ pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import duckdb; print("duckdb", duckdb.__version__)'
+duckdb 2.0.1
+[exit 0, 0.37 s]
+[before 2] $ python3 inventory.py results/before/inventory.json
+144 files in 3 regions, 350.1 MB gzipped (1470.1 MB uncompressed)
+file sizes: smallest 0.2 KB, median 1.55 MB, largest 15.1 MB; 10 files under 100 KB
+lines counted with Python gzip: 3,915,065 {'Estonia': 725941, 'Latvia': 1141816, 'Lithuania': 2047308}
+wrote results/before/inventory.json
+[exit 0, 5.45 s]
+[before 3] $ python3 timing.py --src csv --out results/before/timing.json
+count            median    1239.3 ms  (min 1231.3, max 1305.2, 10 runs)  -> [(3915065,)]
+has_values       median    1982.3 ms  (min 1956.7, max 2115.3, 10 runs)  -> [(3915065, 297998, 314524)]
+confidence_bins  median    1630.3 ms  (min 1624.0, max 1681.7, 10 runs)  -> [(None, 3600541), (0.3, 1)] …
+wrote results/before/timing.json
+[exit 0, 53.83 s]
+[after 1] $ pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import duckdb; print("duckdb", duckdb.__version__)'
+duckdb 2.0.1
+[exit 0, 0.17 s]
+[after 2] $ python3 convert.py --out results/after/convert.json
+run 1 level 22:  22.74 s, peak 585 MB, 252.2 MB written
+run 1 level  3:   9.09 s, peak 525 MB, 302.3 MB written
+run 2 level 22:  22.85 s, peak 621 MB, 252.2 MB written
+run 2 level  3:   4.09 s, peak 554 MB, 302.4 MB written
+run 3 level 22:  22.66 s, peak 622 MB, 252.2 MB written
+run 3 level  3:   4.02 s, peak 574 MB, 302.4 MB written
+wrote results/after/convert.json
+[exit 0, 85.90 s]
+[after 3] $ python3 check.py /work/out/bench/results/before/inventory.json
+ok       count (gz CSV = Parquet): [(3915065,)]
+ok       has_values (gz CSV = Parquet): [(3915065, 297998, 314524)]
+ok       confidence_bins (gz CSV = Parquet): 9 rows, sum 3,915,065
+ok       rows (Python gzip lines = Parquet): 3915065
+ok       rows per region (Python gzip = Parquet): {'Estonia': 725941, 'Latvia': 1141816, 'Lithuania': 2047308}
+ok       Parquet codecs: ['ZSTD']
+ok       NULL geometries in Parquet: 0
+0 mismatches
+[exit 0, 5.14 s]
+[after 4] $ python3 timing.py --src parquet --out results/after/timing.json
+count            median       0.6 ms  (min 0.6, max 0.8, 10 runs)  -> [(3915065,)]
+has_values       median       5.5 ms  (min 5.2, max 6.1, 10 runs)  -> [(3915065, 297998, 314524)]
+confidence_bins  median       8.2 ms  (min 8.0, max 16.0, 10 runs)  -> [(None, 3600541), (0.3, 1)] …
+wrote results/after/timing.json
+[exit 0, 0.23 s]
+[after 5] $ python3 ../compare.py /work/out/bench/results/before results/after
+on disk: 144 gz files 350.1 MB -> 1 Parquet file 252.2 MB at level 22 (0.72x), 302.4 MB at level 3 (0.86x); geometry is 99.2%
+count              1239.3 ms ->     0.6 ms  (2025x)
+has_values         1982.3 ms ->     5.5 ms  (361x)
+confidence_bins    1630.3 ms ->     8.2 ms  (199x)
+convert level 22: median 22.7 s (min 22.7, max 22.9), peak RSS 621 MB; pays off after 14.1 queries
+convert level 3 : median 4.1 s (min 4.0, max 9.1), peak RSS 554 MB; pays off after 2.5 queries
+wrote results/after/compare.json
+[exit 0, 0.01 s]

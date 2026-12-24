@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">同じ 4 つの集計にかかった時間（ms、対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">1 回の空打ちのあと 10 回。印は中央値、線は最小〜最大。右端は Before ÷ After（中央値の比）</text>
+<circle cx="368" cy="134" r="7" fill="#257de0"/>
+<text x="384.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">Before（圧縮 CSV を直接）</text>
+<rect x="690" y="127" width="14" height="14" fill="#f47230"/>
+<text x="712.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">After（Parquet 1 ファイル）</text>
+<line x1="360.0" y1="190" x2="360.0" y2="660" stroke="#e5e5e5"/>
+<text x="360.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.1 ms</text>
+<line x1="496.0" y1="190" x2="496.0" y2="660" stroke="#e5e5e5"/>
+<text x="496.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 ms</text>
+<line x1="632.0" y1="190" x2="632.0" y2="660" stroke="#e5e5e5"/>
+<text x="632.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<line x1="768.0" y1="190" x2="768.0" y2="660" stroke="#e5e5e5"/>
+<text x="768.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<line x1="904.0" y1="190" x2="904.0" y2="660" stroke="#e5e5e5"/>
+<text x="904.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1000 ms</text>
+<line x1="1040.0" y1="190" x2="1040.0" y2="660" stroke="#e5e5e5"/>
+<text x="1040.0" y="686.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10000 ms</text>
+<text x="1160.0" y="180.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">Before ÷ After</text>
+<text x="344.0" y="236.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">件数 count(*)</text>
+<line x1="918.0" y1="216" x2="921.5" y2="216" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="919.5" cy="216" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>count before: 1299.2 ms</title></circle>
+<text x="933.5" y="222.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">1,299.2</text>
+<line x1="467.0" y1="244" x2="513.3" y2="244" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<rect x="470.5" y="237" width="14" height="14" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>count after: 0.7 ms</title></rect>
+<text x="491.5" y="250.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">0.7</text>
+<text x="1160.0" y="237.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">1,777×</text>
+<text x="344.0" y="366.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">高さ・信頼度がある件数</text>
+<line x1="946.5" y1="346" x2="948.4" y2="346" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="947.3" cy="346" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>has_values before: 2082.7 ms</title></circle>
+<text x="961.3" y="352.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">2,082.7</text>
+<line x1="601.2" y1="374" x2="612.2" y2="374" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<rect x="599.0" y="367" width="14" height="14" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>has_values after: 6.4 ms</title></rect>
+<text x="620.0" y="380.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">6.4</text>
+<text x="1160.0" y="367.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">323×</text>
+<text x="344.0" y="496.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">信頼度の分布（0.1 刻み）</text>
+<line x1="934.1" y1="476" x2="938.1" y2="476" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="934.7" cy="476" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>confidence_bins before: 1680.7 ms</title></circle>
+<text x="948.7" y="482.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">1,680.7</text>
+<line x1="623.6" y1="504" x2="680.7" y2="504" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<rect x="619.5" y="497" width="14" height="14" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>confidence_bins after: 9.1 ms</title></rect>
+<text x="640.5" y="510.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">9.1</text>
+<text x="1160.0" y="497.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">184×</text>
+<text x="344.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">形の WKB バイト数の合計</text>
+<line x1="958.9" y1="606" x2="961.1" y2="606" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="959.3" cy="606" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>geometry_bytes before: 2549.1 ms</title></circle>
+<text x="973.3" y="612.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">2,549.1</text>
+<line x1="801.1" y1="634" x2="807.4" y2="634" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<rect x="797.3" y="627" width="14" height="14" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>geometry_bytes after: 184.9 ms</title></rect>
+<text x="818.3" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">184.9</text>
+<text x="1160.0" y="627.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">14×</text>
+</svg>

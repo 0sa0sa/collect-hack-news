@@ -1,0 +1,64 @@
+# Same DuckDB (the official 2.0.1 wheel from PyPI), same 144 files of Microsoft's building
+# footprints for Estonia, Latvia and Lithuania, same container (2 CPUs, 2 GB, --network none).
+# before: query the gzipped GeoJSON-lines files as downloaded (every query parses them again)
+# after:  COPY them once into one ZSTD Parquet file (the article's settings), query that
+# `uv run digest term duckdb-ms-buildings-parquet`.
+title = "DuckDB で 144 個の圧縮 CSV を 1 つの Parquet にまとめると、何が速く・小さくなるか"
+
+[fetch]  # the only phase with network: pinned wheel (version + sha256) and the data, into .cache/term/
+cmd = ["pip download -q --no-deps --only-binary=:all: --require-hashes -r requirements.txt -d /work/cache/wheels",
+       "python3 -I fetch.py"]
+
+[[side]]
+name = "before"
+title = "Before: ダウンロードしたままの圧縮 CSV（144 ファイル）を毎回読む"
+dir = "bench"
+show = ["bench/common.py#L15-L38"]
+artifacts = ["bench/results/before/*"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import duckdb; print(\"duckdb\", duckdb.__version__)'"
+  expect = "duckdb 2.0.1"
+
+  [[side.step]]
+  title = "ファイル数・サイズを数え、Python の gzip で行数を数える（作業量の確認）"
+  cmd = "python3 inventory.py results/before/inventory.json"
+  expect = "wrote results/before/inventory.json"
+
+  [[side.step]]
+  title = "4 種類の集計を、圧縮 CSV に直接 1+10 回ずつ流して計る"
+  cmd = "python3 timing.py --src csv --out results/before/timing.json"
+  expect = "wrote results/before/timing.json"
+
+[[side]]
+name = "after"
+title = "After: COPY で ZSTD の Parquet 1 ファイルにまとめてから読む"
+dir = "bench"
+show = ["bench/common.py#L40-L48"]
+artifacts = ["bench/results/after/*"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import duckdb; print(\"duckdb\", duckdb.__version__)'"
+  expect = "duckdb 2.0.1"
+
+  [[side.step]]
+  title = "Parquet へ変換する（ZSTD レベル 22 と対照のレベル 3、各 3 回、毎回新しいプロセス）"
+  cmd = "python3 convert.py --out results/after/convert.json"
+  expect = "wrote results/after/convert.json"
+
+  [[side.step]]
+  title = "答え合わせ: 行数・地域別の行数・4 つの集計結果が圧縮 CSV と一致するか"
+  cmd = "python3 check.py /work/out/bench/results/before/inventory.json"
+  expect = "0 mismatches"
+
+  [[side.step]]
+  title = "同じ 4 種類の集計を、Parquet に 1+10 回ずつ流して計る"
+  cmd = "python3 timing.py --src parquet --out results/after/timing.json"
+  expect = "wrote results/after/timing.json"
+
+  [[side.step]]
+  title = "Before と並べて、サイズ・速さの比・変換の元が取れる回数をまとめる"
+  cmd = "python3 ../compare.py /work/out/bench/results/before results/after"
+  expect = "wrote results/after/compare.json"

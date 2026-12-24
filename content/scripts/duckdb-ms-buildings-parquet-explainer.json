@@ -1,0 +1,216 @@
+{
+  "title": "建物データ391万棟を DuckDB で Parquet にまとめたら、何がどれだけ変わるか",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "圧縮ファイルとパーケイ",
+      "lines": [
+        "マイクロソフトが公開している建物データを、ダックDBで集計してみたのだ。",
+        "圧縮ファイルのまま読む場合と、パーケイに変換した場合を比べるのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "pre-row-col",
+      "kind": "diagram",
+      "heading": "行で並べるか列で並べるか",
+      "lines": [
+        "まず、ファイルの形式の話なのだ。",
+        "シーエスブイは、データを1行ずつ並べて保存するのだ。",
+        "パーケイは列ごとにまとめて圧縮するから、必要な列だけ読めるのだ。",
+        "さらに件数などの情報を、ファイルの末尾に書いておくのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>行で並べるか、列で並べるか</text><text x='330' y='170' font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'>CSV：1行ずつ</text><rect x='80' y='200' width='500' height='56' rx='8' fill='#e2e8f0'/><text x='330' y='238' font-size='26' fill='#0f172a' text-anchor='middle'>建物1｜高さ｜信頼度｜形</text><rect x='80' y='270' width='500' height='56' rx='8' fill='#e2e8f0'/><text x='330' y='308' font-size='26' fill='#0f172a' text-anchor='middle'>建物2｜高さ｜信頼度｜形</text><rect x='80' y='340' width='500' height='56' rx='8' fill='#e2e8f0'/><text x='330' y='378' font-size='26' fill='#0f172a' text-anchor='middle'>建物3｜高さ｜信頼度｜形</text><rect x='80' y='410' width='500' height='56' rx='8' fill='#e2e8f0'/><text x='330' y='448' font-size='26' fill='#0f172a' text-anchor='middle'>建物4｜高さ｜信頼度｜形</text><text x='960' y='170' font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'>Parquet：列ごと</text><rect x='720' y='200' width='140' height='266' rx='8' fill='#2563eb'/><text x='790' y='343' font-size='28' fill='#ffffff' text-anchor='middle'>高さ</text><rect x='880' y='200' width='140' height='266' rx='8' fill='#e2e8f0'/><text x='950' y='343' font-size='28' fill='#0f172a' text-anchor='middle'>信頼度</text><rect x='1040' y='200' width='160' height='266' rx='8' fill='#e2e8f0'/><text x='1120' y='343' font-size='28' fill='#0f172a' text-anchor='middle'>形</text><text x='960' y='520' font-size='28' fill='#2563eb' text-anchor='middle'>高さだけなら、この列だけ読む</text><rect x='80' y='580' width='1120' height='80' rx='10' fill='#f1f5f9' stroke='#64748b'/><text x='640' y='632' font-size='28' fill='#0f172a' text-anchor='middle'>末尾に件数・最小・最大を記録</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "CSV は行ごと、Parquet は列ごとに保存する",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "pre-gzip-json",
+      "kind": "diagram",
+      "heading": "今回のファイルの中身",
+      "lines": [
+        "今回のデータは、建物の輪郭を表すジェイソンが1行に1棟ずつ並んだものなのだ。",
+        "それをジージップで圧縮していて、拡張子はシーエスブイでも中身は表ではないのだ。",
+        "ジージップは、先頭から順に展開しないと読めないのだ。",
+        "だから集計のたびに、全部を展開し直すことになるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>今回のファイルの中身</text><rect x='60' y='200' width='320' height='180' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='220' y='275' font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'>圧縮ファイル</text><text x='220' y='325' font-size='26' fill='#64748b' text-anchor='middle'>.csv.gz × 144個</text><rect x='480' y='200' width='320' height='180' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='275' font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'>先頭から展開</text><text x='640' y='325' font-size='26' fill='#64748b' text-anchor='middle'>展開後 1,470 MB</text><rect x='900' y='200' width='320' height='180' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1060' y='275' font-size='30' font-weight='bold' fill='#0f172a' text-anchor='middle'>JSON の行</text><text x='1060' y='325' font-size='26' fill='#64748b' text-anchor='middle'>1行 = 建物1棟</text><line x1='385' y1='290' x2='474' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='805' y1='290' x2='894' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='60' y='460' width='1160' height='90' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='515' font-size='28' fill='#0f172a' text-anchor='middle'>拡張子は CSV でも、中身は表ではない</text><text x='640' y='630' font-size='30' font-weight='bold' fill='#dc2626' text-anchor='middle'>集計のたびに、全部を展開し直す</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "中身は gzip で圧縮した GeoJSON の行",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "pre-duckdb",
+      "kind": "diagram",
+      "heading": "DuckDB と圧縮レベル",
+      "lines": [
+        "ダックDBは、パソコンの中で動く分析用のデータベースなのだ。",
+        "サーバーはいらず、ファイルを取り込まずにそのまま集計できるのだ。",
+        "パーケイの圧縮方式はゼットスタンダードで、レベルを1から22で選べるのだ。",
+        "レベルが高いほど小さくなるけど、圧縮に時間がかかるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>DuckDB と圧縮レベル</text><text x='80' y='200' font-size='28' fill='#0f172a'>・サーバー不要</text><text x='80' y='260' font-size='28' fill='#0f172a'>・pip で入る</text><rect x='440' y='150' width='400' height='140' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='210' font-size='36' font-weight='bold' fill='#0f172a' text-anchor='middle'>DuckDB</text><text x='640' y='260' font-size='26' fill='#0f172a' text-anchor='middle'>パソコンの中で動くSQL</text><line x1='845' y1='225' x2='914' y2='225' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><text x='1060' y='125' font-size='26' fill='#64748b' text-anchor='middle'>取り込まずに SELECT</text><rect x='920' y='140' width='280' height='50' rx='8' fill='#f1f5f9'/><text x='1060' y='175' font-size='26' fill='#0f172a' text-anchor='middle'>CSV</text><rect x='920' y='200' width='280' height='50' rx='8' fill='#f1f5f9'/><text x='1060' y='235' font-size='26' fill='#0f172a' text-anchor='middle'>JSON</text><rect x='920' y='260' width='280' height='50' rx='8' fill='#f1f5f9'/><text x='1060' y='295' font-size='26' fill='#0f172a' text-anchor='middle'>Parquet</text><text x='80' y='410' font-size='30' font-weight='bold' fill='#0f172a'>ZSTD の圧縮レベル</text><rect x='160' y='460' width='960' height='40' rx='20' fill='#e2e8f0'/><circle cx='251' cy='480' r='14' fill='#64748b'/><circle cx='1120' cy='480' r='14' fill='#2563eb'/><text x='160' y='545' font-size='26' fill='#0f172a' text-anchor='middle'>1</text><text x='251' y='545' font-size='26' fill='#0f172a' text-anchor='middle'>3</text><text x='1120' y='545' font-size='26' fill='#0f172a' text-anchor='middle'>22</text><text x='160' y='595' font-size='26' fill='#64748b'>速い・大きい</text><text x='1120' y='595' font-size='26' fill='#64748b' text-anchor='end'>遅い・小さい</text><text x='640' y='660' font-size='26' fill='#64748b' text-anchor='middle'>展開の速さはあまり変わらない</text></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "why-no-timing",
+      "kind": "diagram",
+      "heading": "元記事に時間がない",
+      "lines": [
+        "元の記事は、世界の建物13億棟以上をパーケイにまとめていたのだ。",
+        "手順は細かく書いてあるけど、かかった時間の数字は載っていなかったのだ。",
+        "そこで小さな地域で同じ変換をして、前後の差を測ったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>元記事にあるもの・ないもの</text><text x='60' y='160' font-size='28' fill='#64748b'>元記事：30,108 ファイル → 108 GB の Parquet</text><rect x='60' y='200' width='560' height='400' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='340' y='265' font-size='32' font-weight='bold' fill='#0f172a' text-anchor='middle'>載っている</text><text x='100' y='345' font-size='28' fill='#0f172a'>○ 変換の手順と設定</text><text x='100' y='420' font-size='28' fill='#0f172a'>○ サイズ 108 GB</text><text x='100' y='495' font-size='28' fill='#0f172a'>○ 件数 13億9,721万棟</text><rect x='660' y='200' width='560' height='400' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='265' font-size='32' font-weight='bold' fill='#dc2626' text-anchor='middle'>載っていない</text><text x='700' y='345' font-size='28' fill='#0f172a'>× 変換にかかった時間</text><text x='700' y='420' font-size='28' fill='#0f172a'>× 集計にかかった時間</text><text x='700' y='495' font-size='28' fill='#0f172a'>× 元が取れる回数</text><text x='640' y='670' font-size='30' font-weight='bold' fill='#2563eb' text-anchor='middle'>→ 小さな地域で同じ変換をして測る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "元記事は手順が詳しいが、時間の数字がない",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "setup",
+      "kind": "diagram",
+      "heading": "比べ方",
+      "lines": [
+        "使ったのは、エストニア、ラトビア、リトアニアの144ファイルなのだ。",
+        "全部で391万5065棟、圧縮したままで350.1メガバイトあるのだ。",
+        "ビフォーは、圧縮ファイルに毎回そのままSQLを流すのだ。",
+        "アフターは、一度だけパーケイ1ファイルに変換してから、同じSQLを流すのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>Before と After の比べ方</text><text x='60' y='150' font-size='28' fill='#64748b'>3か国・144ファイル・391万5,065棟</text><rect x='60' y='200' width='200' height='120' rx='12' fill='#0f172a'/><text x='160' y='272' font-size='32' font-weight='bold' fill='#ffffff' text-anchor='middle'>Before</text><rect x='300' y='200' width='300' height='120' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='450' y='272' font-size='28' fill='#0f172a' text-anchor='middle'>圧縮 144個</text><line x1='605' y1='260' x2='674' y2='260' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='680' y='200' width='540' height='120' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='950' y='272' font-size='28' fill='#0f172a' text-anchor='middle'>毎回展開して同じSQL ×4</text><rect x='60' y='390' width='200' height='120' rx='12' fill='#2563eb'/><text x='160' y='462' font-size='32' font-weight='bold' fill='#ffffff' text-anchor='middle'>After</text><rect x='300' y='390' width='200' height='120' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='400' y='462' font-size='28' fill='#0f172a' text-anchor='middle'>圧縮 144個</text><line x1='505' y1='450' x2='554' y2='450' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='560' y='390' width='260' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='690' y='445' font-size='28' fill='#0f172a' text-anchor='middle'>1回だけ変換</text><text x='690' y='485' font-size='26' fill='#64748b' text-anchor='middle'>ZSTD レベル22</text><line x1='825' y1='450' x2='874' y2='450' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='880' y='390' width='340' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1050' y='445' font-size='28' fill='#0f172a' text-anchor='middle'>Parquet 1個</text><text x='1050' y='485' font-size='26' fill='#0f172a' text-anchor='middle'>同じSQL ×4</text><rect x='60' y='590' width='1160' height='80' rx='12' fill='#f1f5f9'/><text x='640' y='642' font-size='28' fill='#0f172a' text-anchor='middle'>同じ箱：CPU 2個・メモリ 2 GB</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じ144ファイルと同じSQLで、読み方だけを変える",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "圧縮ファイルを直接集計",
+      "lines": [
+        "まず、ファイル数と行数を数えて、作業量を確かめているのだ。",
+        "最小0.2キロバイトから最大15.1メガバイトまで、144ファイルあるのだ。",
+        "次に4種類の集計を、それぞれ10回ずつ計っているのだ。",
+        "どの集計も、1回に1.3秒から2.5秒ほどかかっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-convert",
+      "kind": "demo",
+      "heading": "パーケイへ変換",
+      "lines": [
+        "ここではパーケイへの変換を、レベル22とレベル3で3回ずつ流しているのだ。",
+        "レベル22は1回およそ24秒、レベル3はおよそ4.2秒なのだ。",
+        "メモリは最大でも615メガバイトで、上限の2ギガには余裕があるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-check",
+      "kind": "demo",
+      "heading": "答え合わせと再計測",
+      "lines": [
+        "答え合わせでは、行数も4つの集計も、全部オーケーと出ているのだ。",
+        "最後の行はゼロ・ミスマッチ、つまり食い違いはひとつもないのだ。",
+        "同じ集計をパーケイに流すと、0.7ミリ秒から184.9ミリ秒で終わったのだ。",
+        "10回ずつ計っても、全体で2.3秒ほどしかかかっていないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "result-queries",
+      "kind": "diagram",
+      "heading": "4つの集計の速さ",
+      "lines": [
+        "速さの比は、件数が1777倍、形を読む集計が14倍だったのだ。",
+        "件数は、パーケイだと末尾の情報を読むだけで答えが出るのだ。",
+        "だから1777倍は、中身を読まずに済む効果なのだ。",
+        "両方とも形を全部読む14倍が、いちばん公平に近い比較なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>4つの集計の速さ（比）</text><text x='1220' y='90' font-size='26' fill='#64748b' text-anchor='end'>対数目盛</text><text x='330' y='196' font-size='28' fill='#0f172a' text-anchor='end'>件数</text><text x='330' y='228' font-size='26' fill='#64748b' text-anchor='end'>1299 → 0.7 ms</text><rect x='360' y='170' width='650' height='60' rx='6' fill='#94a3b8'/><text x='1026' y='212' font-size='30' font-weight='bold' fill='#0f172a'>1,777倍</text><text x='330' y='306' font-size='28' fill='#0f172a' text-anchor='end'>値がある件数</text><text x='330' y='338' font-size='26' fill='#64748b' text-anchor='end'>2083 → 6.4 ms</text><rect x='360' y='280' width='502' height='60' rx='6' fill='#94a3b8'/><text x='878' y='322' font-size='30' font-weight='bold' fill='#0f172a'>323倍</text><text x='330' y='416' font-size='28' fill='#0f172a' text-anchor='end'>信頼度の分布</text><text x='330' y='448' font-size='26' fill='#64748b' text-anchor='end'>1681 → 9.1 ms</text><rect x='360' y='390' width='452' height='60' rx='6' fill='#94a3b8'/><text x='828' y='432' font-size='30' font-weight='bold' fill='#0f172a'>184倍</text><text x='330' y='526' font-size='28' fill='#0f172a' text-anchor='end'>形のバイト数</text><text x='330' y='558' font-size='26' fill='#64748b' text-anchor='end'>2549 → 185 ms</text><rect x='360' y='500' width='230' height='60' rx='6' fill='#2563eb'/><text x='606' y='542' font-size='30' font-weight='bold' fill='#2563eb'>14倍</text><text x='60' y='650' font-size='28' fill='#2563eb'>形を全部読む集計が、いちばん公平な比較</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "速さの比。形の列を読む集計だけ14倍に縮む",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "result-size-convert",
+      "kind": "diagram",
+      "heading": "サイズと元が取れる回数",
+      "lines": [
+        "サイズは350.1メガから、レベル22で252.2メガ、0.72倍になったのだ。",
+        "思ったほどは縮まず、中身の99.2%は建物の形の列なのだ。",
+        "変換の時間を考えると、元が取れるのはレベル22で集計13回目なのだ。",
+        "レベル3なら変換は4.2秒で済み、2.3回目で取り返せるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>サイズと元が取れる回数</text><text x='80' y='155' font-size='28' font-weight='bold' fill='#0f172a'>ディスク上のサイズ</text><rect x='110' y='220' width='110' height='380' fill='#94a3b8'/><text x='165' y='205' font-size='26' fill='#0f172a' text-anchor='middle'>350.1 MB</text><rect x='260' y='326' width='110' height='274' fill='#2563eb'/><text x='315' y='311' font-size='26' fill='#0f172a' text-anchor='middle'>252.2 MB</text><text x='315' y='470' font-size='28' font-weight='bold' fill='#ffffff' text-anchor='middle'>0.72倍</text><rect x='410' y='272' width='110' height='328' fill='#93c5fd'/><text x='465' y='257' font-size='26' fill='#0f172a' text-anchor='middle'>302.4 MB</text><text x='465' y='450' font-size='28' font-weight='bold' fill='#0f172a' text-anchor='middle'>0.86倍</text><line x1='90' y1='600' x2='560' y2='600' stroke='#64748b' stroke-width='2'/><text x='165' y='640' font-size='26' fill='#0f172a' text-anchor='middle'>圧縮CSV</text><text x='315' y='640' font-size='26' fill='#0f172a' text-anchor='middle'>レベル22</text><text x='465' y='640' font-size='26' fill='#0f172a' text-anchor='middle'>レベル3</text><text x='660' y='155' font-size='28' font-weight='bold' fill='#0f172a'>変換の手間</text><text x='900' y='230' font-size='26' fill='#64748b' text-anchor='middle'>変換時間</text><text x='1100' y='230' font-size='26' fill='#64748b' text-anchor='middle'>元が取れる</text><line x1='660' y1='250' x2='1220' y2='250' stroke='#64748b' stroke-width='2'/><text x='670' y='320' font-size='28' font-weight='bold' fill='#0f172a'>レベル22</text><text x='900' y='320' font-size='32' fill='#0f172a' text-anchor='middle'>24.0秒</text><text x='1100' y='320' font-size='32' font-weight='bold' fill='#2563eb' text-anchor='middle'>13回目</text><line x1='660' y1='350' x2='1220' y2='350' stroke='#e2e8f0' stroke-width='2'/><text x='670' y='420' font-size='28' font-weight='bold' fill='#0f172a'>レベル3</text><text x='900' y='420' font-size='32' fill='#0f172a' text-anchor='middle'>4.2秒</text><text x='1100' y='420' font-size='32' font-weight='bold' fill='#2563eb' text-anchor='middle'>2.3回目</text><line x1='660' y1='450' x2='1220' y2='450' stroke='#e2e8f0' stroke-width='2'/><rect x='660' y='530' width='560' height='90' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='587' font-size='28' fill='#dc2626' text-anchor='middle'>1〜2回ならCSVのままが早い</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "サイズは0.72倍。変換の元が取れるのは13回目",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "what-numbers-mean",
+      "kind": "diagram",
+      "heading": "数字が示さないこと",
+      "lines": [
+        "この結果は、同じ機械と同じSQLで比べた数字なのだ。",
+        "でも元記事がしていた、位置での並べ替えは試していないのだ。",
+        "ファイルはキャッシュに載っていて、冷えたディスクの速さは測っていないのだ。",
+        "CPU2個と小さな地域だけなので、世界全体では比が変わるはずなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='140' width='560' height='500' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='205' font-size='32' font-weight='bold' fill='#2563eb' text-anchor='middle'>示すこと</text><text x='90' y='285' font-size='28' fill='#0f172a'>・小さな列は2〜3桁速い</text><text x='90' y='365' font-size='28' fill='#0f172a'>・形を全部読んでも14倍</text><text x='90' y='445' font-size='28' fill='#0f172a'>・答えはすべて一致</text><text x='90' y='525' font-size='28' fill='#0f172a'>・1,777倍は中身を読まない効果</text><rect x='660' y='140' width='560' height='500' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='205' font-size='32' font-weight='bold' fill='#dc2626' text-anchor='middle'>示さないこと</text><text x='690' y='285' font-size='28' fill='#0f172a'>・位置での並べ替えはなし</text><text x='690' y='365' font-size='28' fill='#0f172a'>・冷えたディスクは未計測</text><text x='690' y='445' font-size='28' fill='#0f172a'>・CPU 2個・3か国だけ</text><text x='690' y='525' font-size='28' fill='#0f172a'>・ホストは完全に静かでない</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "比の大きさの中身と、今回測っていないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "何度も集計するデータなら、パーケイに変換する価値があるのだ。",
+        "小ささを優先するならレベル22、手早さならレベル3なのだ。",
+        "1回か2回しか流さないなら、圧縮ファイルのまま読むほうが早いのだ。",
+        "答えは、両方の方式ですべて一致したのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-size='40' font-weight='bold' fill='#0f172a'>まとめ</text><rect x='60' y='150' width='360' height='260' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='240' y='255' font-size='44' font-weight='bold' fill='#2563eb' text-anchor='middle'>14〜1,777倍</text><text x='240' y='325' font-size='28' fill='#0f172a' text-anchor='middle'>集計が速くなる</text><text x='240' y='372' font-size='26' fill='#64748b' text-anchor='middle'>形を読むと14倍</text><rect x='460' y='150' width='360' height='260' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='255' font-size='48' font-weight='bold' fill='#2563eb' text-anchor='middle'>0.72倍</text><text x='640' y='325' font-size='28' fill='#0f172a' text-anchor='middle'>ファイルが小さく</text><text x='640' y='372' font-size='26' fill='#64748b' text-anchor='middle'>レベル22で252.2 MB</text><rect x='860' y='150' width='360' height='260' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1040' y='255' font-size='48' font-weight='bold' fill='#2563eb' text-anchor='middle'>13回目</text><text x='1040' y='325' font-size='28' fill='#0f172a' text-anchor='middle'>変換の元が取れる</text><text x='1040' y='372' font-size='26' fill='#64748b' text-anchor='middle'>レベル3なら2.3回目</text><text x='60' y='490' font-size='30' font-weight='bold' fill='#dc2626'>限界</text><rect x='60' y='520' width='1160' height='120' rx='14' fill='#fef2f2'/><text x='640' y='592' font-size='28' fill='#0f172a' text-anchor='middle'>並べ替えなし・キャッシュ済み・3か国だけ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "速さ・サイズ・元が取れる回数と、今回の限界",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
