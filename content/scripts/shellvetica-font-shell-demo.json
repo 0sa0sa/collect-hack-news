@@ -1,0 +1,134 @@
+{
+  "title": "フォントの中のシェルは bash と同じ答えを返すか",
+  "scenes": [
+    {
+      "id": "before-setup",
+      "kind": "demo",
+      "heading": "準備とハッシュ確認",
+      "lines": [
+        "まずは本物のバッシュ側、ビフォーの手順から始めるのだ。",
+        "固定したパッケージを、ネットワークなしで入れているのだ。",
+        "出力の一行目は、フォントファイルのハッシュ値なのだ。",
+        "次の行で、ハーフバズ 15.0.0 が使えると分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bash-run",
+      "kind": "demo",
+      "heading": "bash で 10 コマンド",
+      "lines": [
+        "フォントの中の CSV ファイルを三つ取り出したのだ。",
+        "各行の最後が ok で、フォント自身の行数とも合っているのだ。",
+        "同じ 10 コマンドをバッシュで 3 回ずつ動かしたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-screen-7",
+      "kind": "demo",
+      "heading": "7 コマンドの画面",
+      "lines": [
+        "ここからアフター、同じコマンドをフォントに打つのだ。",
+        "まず 7 コマンドを一つのセッションにつなげて打ったのだ。",
+        "出力には、307 グリフ、41 キロバイトの画面とあるのだ。",
+        "この 7 コマンドまでは、全部正しい答えが描かれるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-match",
+      "kind": "demo",
+      "heading": "一致は 90%",
+      "lines": [
+        "10 コマンドをフォントで整形し、バッシュと突き合わせたのだ。",
+        "最後の行数を数えるコマンドだけ DIFF、フォントは 7 だけなのだ。",
+        "一致は 30 回中 27 回、90 パーセントなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-screen-8",
+      "kind": "demo",
+      "heading": "8 コマンド目で停止",
+      "lines": [
+        "次は 8 コマンド目を足した画面を描いたのだ。",
+        "グリフは 491 個に増えたけど、8 つ目の出力は空なのだ。",
+        "代わりにフォントが赤い「Out of memory」を描くのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build",
+      "kind": "demo",
+      "heading": "2 通りのビルド",
+      "lines": [
+        "ハーフバズを、演算の上限だけ変えて 2 通りにビルドしたのだ。",
+        "片方は、上限を 256 倍にしてあるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-limit",
+      "kind": "demo",
+      "heading": "壊れる行を探す",
+      "lines": [
+        "3 つの整形器で、何コマンド目で壊れるかを調べたのだ。",
+        "10 コマンドは 8、true は 20 と、打つ内容で止まる行が違うのだ。",
+        "上限 256 倍でも同じ行。原因はハーフバズではないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "整形時間を測る",
+      "lines": [
+        "画面の各行は、行数ごとの整形時間の中央値なのだ。",
+        "10 コマンドは 1 行 5.5 ミリ秒、40 行で 43.5 ミリ秒なのだ。",
+        "普通のフォント FreeMono は、40 行でも 0.0099 ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

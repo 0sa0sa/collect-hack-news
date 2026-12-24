@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="110" font-size="52" font-weight="bold" fill="#17211b">フォントの中のシェルは bash と同じか</text>
+<text x="48" y="166" font-size="30" font-weight="bold" fill="#2f6b12">30回中27回が bash と一致。長く打つとフォント自身が止まる</text>
+<line x1="48" y1="198" x2="1232" y2="198" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="270" width="180" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="138" y="340" font-size="28" text-anchor="middle" fill="#17211b">同じ</text>
+<text x="138" y="380" font-size="28" text-anchor="middle" fill="#17211b">10コマンド</text>
+
+<rect x="280" y="236" width="300" height="96" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="430" y="294" font-size="28" text-anchor="middle" fill="#17211b">本物の bash で実行</text>
+
+<rect x="280" y="362" width="300" height="112" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="430" y="408" font-size="28" text-anchor="middle" fill="#17211b">フォントだけで実行</text>
+<text x="430" y="448" font-size="26" text-anchor="middle" fill="#5d6962">（HarfBuzz で描画）</text>
+
+<rect x="620" y="290" width="140" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="690" y="342" font-size="28" text-anchor="middle" fill="#17211b">出力を</text>
+<text x="690" y="380" font-size="28" text-anchor="middle" fill="#17211b">比較</text>
+
+<line x1="228" y1="330" x2="274" y2="290" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="228" y1="370" x2="274" y2="414" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="580" y1="284" x2="614" y2="320" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="580" y1="418" x2="614" y2="382" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+
+<rect x="800" y="230" width="432" height="244" rx="16" fill="#e3eeda"/>
+<text x="1016" y="282" font-size="28" text-anchor="middle" fill="#17211b">bash と1文字も違わず</text>
+<text x="1016" y="394" font-size="120" font-weight="bold" text-anchor="middle" fill="#2f6b12">90%</text>
+<text x="1016" y="446" font-size="28" text-anchor="middle" fill="#5d6962">30回中27回</text>
+
+<line x1="48" y1="502" x2="1232" y2="502" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="522" width="20" height="20" fill="#2f6b12"/>
+<text x="88" y="542" font-size="28" fill="#17211b">違いは wc -l がファイル名を出さない点だけ</text>
+<rect x="48" y="574" width="20" height="20" fill="#c4501a"/>
+<text x="88" y="594" font-size="28" fill="#17211b">8〜20行目でフォント自身がメモリ切れ</text>
+<rect x="48" y="626" width="20" height="20" fill="#2f6b12"/>
+<text x="88" y="646" font-size="28" fill="#17211b">HarfBuzz の上限を256倍にしても同じ</text>
+</g>
+</svg>

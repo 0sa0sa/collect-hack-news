@@ -1,0 +1,70 @@
+# Shellvetica (https://eieio.games/shellvetica/): a Unix-like shell that lives in a font's shaping rules.
+# Before: 10 commands in a real bash + GNU coreutils. After: the same 10 typed into the font and shaped
+# with HarfBuzz (uharfbuzz). Same files (copied out of the font), same container (2 CPUs, 2 GB).
+# `uv run digest term shellvetica-font-shell`
+title = "フォントの中のシェルは、本物の bash と同じ答えを返すか"
+
+[fetch]  # the only phase with network: the font + licence from the author's page, wheels and HarfBuzz sources, all SHA-256 pinned
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "本物の bash と coreutils で 10 コマンド"
+show = ["lab/workload.py#L5-L16"]
+artifacts = ["results/before/*"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、フォントのハッシュを確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r requirements.txt 2>&1 | grep -v -e notice -e WARNING -e PATH; sha256sum /work/cache/font/Shellvetica.ttf; python3 -c 'import uharfbuzz as hb; print(\"uharfbuzz\", hb.__version__, \"HarfBuzz\", hb.version_string())'"
+  expect = "uharfbuzz 0.57.0 HarfBuzz 15.0.0"
+
+  [[side.step]]
+  title = "フォントの中の data/*.csv を取り出し、フォント自身の wc で検算"
+  cmd = "python3 lab/dumpfs.py /tmp/fs"
+  expect = "dump checked against the font's wc"
+
+  [[side.step]]
+  title = "同じ 10 コマンドを bash で 3 回ずつ実行"
+  cmd = "python3 lab/real.py /tmp/fs --reps 3 --out results/before/outputs.json"
+  expect = "10 commands x 3 runs -> results/before/outputs.json"
+
+[[side]]
+name = "after"
+title = "同じ 10 コマンドをフォントに打ち込み、HarfBuzz で整形"
+show = ["lab/sv.py#L22-L27"]
+artifacts = ["results/after/*"]
+
+  [[side.step]]
+  title = "7 コマンドを 1 つのセッションに打ち込んだ画面を描く"
+  cmd = "python3 lab/render.py results/after/screen-7.svg 'echo hello world' 'echo hello world | cut -d \" \" -f 2' 'echo shellvetica | tr a-z A-Z' 'seq 5 7 | head -2' 'grep 81 data/unsorted.csv' 'grep -c 2 data/to-dedup.csv' 'sort -n data/unsorted.csv | tail -2'"
+  expect = "7 commands"
+
+  [[side.step]]
+  title = "10 コマンドを 1 つずつフォントで 3 回ずつ実行"
+  cmd = "python3 lab/font.py --reps 3 --out results/after/outputs.json"
+  expect = "10 commands x 3 runs, 0 broken"
+
+  [[side.step]]
+  title = "bash の出力と 1 行ずつ突き合わせる"
+  cmd = "python3 lab/compare.py /work/out/results/before/outputs.json results/after/outputs.json --out results/after/match.json"
+  expect = "exact match"
+
+  [[side.step]]
+  title = "8 コマンド目を足した画面を描く"
+  cmd = "python3 lab/render.py results/after/screen-8.svg 'echo hello world' 'echo hello world | cut -d \" \" -f 2' 'echo shellvetica | tr a-z A-Z' 'seq 5 7 | head -2' 'grep 81 data/unsorted.csv' 'grep -c 2 data/to-dedup.csv' 'sort -n data/unsorted.csv | tail -2' 'sort data/to-dedup.csv | uniq | wc -l'"
+  expect = "8 commands"
+
+  [[side.step]]
+  title = "HarfBuzz 15.0.0 をソースから 2 通りにビルド（演算の上限だけ違う）"
+  cmd = "bash lab/build-hb.sh"
+  expect = "built bin/hbshape-ops"
+
+  [[side.step]]
+  title = "何コマンド目で壊れるか: 3 つの整形器 × 5 種類の打ち込み"
+  cmd = "python3 lab/limit.py --max 40 --out results/after/limit.json"
+  expect = "c-stock agrees with the uharfbuzz wheel"
+
+  [[side.step]]
+  title = "セッションの長さと整形時間・メモリ（対照: FreeMono）"
+  cmd = "python3 lab/bench.py --reps 20 --mem-reps 5 --out results/after/bench.json"
+  expect = "peak RSS rise freemono    40 commands"

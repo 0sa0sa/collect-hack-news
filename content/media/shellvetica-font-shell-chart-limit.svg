@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="56.0" font-family="Noto Sans CJK JP, sans-serif" font-size="31" fill="#191919" text-anchor="start" font-weight="700">「Out of memory」が出るまでに動いたコマンド数</text>
+<text x="50.0" y="90.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">同じコマンドを 1 行ずつ足していき、最初に壊れた行の 1 つ手前まで。HarfBuzz の演算上限を 256 倍にしても同じ値</text>
+<line x1="420.0" y1="140" x2="420.0" y2="610" stroke="#e5e5e5"/>
+<text x="420.0" y="638.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="565.0" y1="140" x2="565.0" y2="610" stroke="#e5e5e5"/>
+<text x="565.0" y="638.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="710.0" y1="140" x2="710.0" y2="610" stroke="#e5e5e5"/>
+<text x="710.0" y="638.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="855.0" y1="140" x2="855.0" y2="610" stroke="#e5e5e5"/>
+<text x="855.0" y="638.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="1000.0" y1="140" x2="1000.0" y2="610" stroke="#e5e5e5"/>
+<text x="1000.0" y="638.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="710.0" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">動いたコマンド数（行）</text>
+<text x="402.0" y="200.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">true（何もしない）</text>
+<rect x="420" y="176" width="551.0" height="36" rx="4" fill="#f47230"/>
+<text x="983.0" y="202.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">19（20 行目で停止）</text>
+<text x="402.0" y="292.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">echo hello world</text>
+<rect x="420" y="268" width="406.0" height="36" rx="4" fill="#f47230"/>
+<text x="838.0" y="294.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">14（15 行目で停止）</text>
+<text x="402.0" y="384.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">echo a | cat（パイプ 1 本）</text>
+<rect x="420" y="360" width="261.0" height="36" rx="4" fill="#f47230"/>
+<text x="693.0" y="386.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">9（10 行目で停止）</text>
+<text x="402.0" y="476.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">記事向け 10 コマンドの繰り返し</text>
+<rect x="420" y="452" width="203.0" height="36" rx="4" fill="#f47230"/>
+<text x="635.0" y="478.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">7（8 行目で停止）</text>
+<text x="402.0" y="568.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">echo と 30 文字</text>
+<rect x="420" y="544" width="174.0" height="36" rx="4" fill="#f47230"/>
+<text x="606.0" y="570.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">6（7 行目で停止）</text>
+</svg>
