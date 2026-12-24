@@ -2,6 +2,8 @@
 # group "org": official accounts of LLM companies and AI tools (added 2026-12-23 at the operator's request).
 # group "verification": formal methods and verification people, critics of formal methods first (added 2026-12-23;
 #   the operator asked for experts and values people who have argued against formal methods; each "about" cites the stance).
+#   On 2026-12-25 the operator asked to add the formal-methods people they had recently followed on X;
+#   hatsugai, y_taka_23, NyxFoundation and bendlang came from that list, filtered by bio.
 # group "engineer" (the default): engineers the operator chose on 2026-12-23.
 # The operator agreed to publish these names and handles; the privacy gate refuses any other handle in data/people/.
 # `about` comes from each profile as checked on 2026-12-23; keep it to their public role.
@@ -202,6 +204,30 @@ group = "verification"
 handle = "AxiomMathAI"
 name = "Axiom"
 about = "Lean で形式化した数学とコードの AI の会社"
+group = "verification"
+
+[[person]]
+handle = "hatsugai"
+name = "hatsugai"
+about = "形式手法のセミナーの主催者。NII トップエスイーの「モデル検査特論」講師。CSP・Isabelle・Alloy"
+group = "verification"
+
+[[person]]
+handle = "y_taka_23"
+name = "チェシャ猫"
+about = "Kubernetes と Haskell のエンジニア。形式手法・モデル検査・定理証明について登壇・執筆している"
+group = "verification"
+
+[[person]]
+handle = "NyxFoundation"
+name = "Nyx Foundation"
+about = "イーサリアムに特化した研究機関。形式検証とホワイトハッキングを研究している"
+group = "verification"
+
+[[person]]
+handle = "bendlang"
+name = "Bend Lang"
+about = "AI の誤りを証明で防ぐとうたうプログラミング言語 Bend の公式"
 group = "verification"
 
 [[person]]
