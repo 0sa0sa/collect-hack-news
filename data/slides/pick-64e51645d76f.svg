@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Codexがコードでの作曲を拒否？</text>
+<text x="64" y="168" font-size="30" font-weight="700" fill="#2f6b12">音声スキルの一文が作曲を禁じた疑い。意図か誤りかは不明</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="257" width="300" height="90" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="214" y="312" font-size="28" fill="#17211b" text-anchor="middle">コードで作曲を依頼</text>
+<line x1="366" y1="302" x2="400" y2="302" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+
+<rect x="404" y="232" width="460" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="634" y="274" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">Codex（コーディングAI）</text>
+<rect x="424" y="292" width="420" height="94" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="634" y="330" font-size="26" fill="#17211b" text-anchor="middle">音声スキル＝追加の指示書</text>
+<text x="634" y="368" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">「自分で作曲しない」</text>
+
+<line x1="866" y1="302" x2="900" y2="302" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="904" y="257" width="312" height="90" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1060" y="313" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">作曲を拒否</text>
+
+<text x="214" y="465" font-size="26" fill="#5d6962" text-anchor="middle">別の使い方では</text>
+<rect x="404" y="424" width="460" height="64" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="634" y="465" font-size="26" fill="#17211b" text-anchor="middle">API経由・他社モデル</text>
+<line x1="866" y1="456" x2="900" y2="456" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="904" y="424" width="312" height="64" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1060" y="466" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">作曲できた</text>
+
+<rect x="64" y="520" width="368" height="140" rx="12" fill="#e3eeda"/>
+<text x="248" y="580" font-size="26" fill="#17211b" text-anchor="middle">本文は取得できず</text>
+<text x="248" y="622" font-size="26" fill="#17211b" text-anchor="middle">コメントからの推測</text>
+<rect x="448" y="520" width="368" height="140" rx="12" fill="#e3eeda"/>
+<text x="632" y="580" font-size="26" fill="#17211b" text-anchor="middle">プラグイン無効でも</text>
+<text x="632" y="622" font-size="26" fill="#17211b" text-anchor="middle">拒否が続いた</text>
+<rect x="832" y="520" width="368" height="140" rx="12" fill="#e3eeda"/>
+<text x="1016" y="580" font-size="26" fill="#17211b" text-anchor="middle">指示文が強すぎると</text>
+<text x="1016" y="622" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">挙動を縛る教訓</text>
+</g>
+</svg>

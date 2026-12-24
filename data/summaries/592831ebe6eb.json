@@ -1,0 +1,26 @@
+{
+ "id": "592831ebe6eb",
+ "url": "https://mackgrenfell.com/berlin-wall",
+ "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51035998",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T22:10:16Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。この記事は、ベルリンの壁のうち約5.3kmを3Dで再現し、1984年当時の落書きを壁面に描き直してWebブラウザで見られるようにした個人プロジェクトの紹介だと思われます。コメントからは、閲覧者が壁に沿って移動したり、ズームしたりできること、ページ内の位置をURLで指定できること、各所で元になった当時の写真を参照できることがうかがえます。\n\n一方で、落書きは元の写真をそのまま使わず、描き直した形で表示されているようです。コメントからは、作者が写真の著作権を気にしてこの方法を選んだと読み取れます。その結果、元写真と比べて落書きが単純になり、量も少ないという指摘が複数ありました。\n\n技術面でも指摘があります。角の付近で移動やズームがカクつくこと、敷石の表示に z-fighting（3D描画で同じ位置に重なった面がちらつく現象）が出ること、ブラウザの戻るボタンが効かなくなることです。また、制作の大部分にAI（Claude）を使ったのに、タイトルが「I rebuilt」となっている点を問題にするコメントもありました。どこまでAIを使ったのかは、本文からは分かりません。",
+ "points": [
+  "本文は取得できず、内容はコメントから推測したものである",
+  "ベルリンの壁約5.3kmと1984年の落書きを3Dで再現したWeb作品だと思われる",
+  "落書きは元写真を使わず描き直しており、単純化されているとの指摘が多い",
+  "カクつき、z-fighting、戻るボタンが効かないといった技術的な不具合が報告された",
+  "AIで作ったのに「自分が作った」とするタイトルに反発する声があった"
+ ],
+ "why_you": "ブラウザ上で長い街並みを3Dで見せるWebグラフィックスの作品で、描画のちらつきや操作性の課題も含め、3D・Web表現に関心のある読者に参考になります。AIを開発ツールとして使うことの是非もコメントで議論されています。",
+ "discussion": "評価は大きく分かれています。ベルリン在住の人などから「誰かに作ってほしかった」という声や、見た目や操作感を褒める声がある一方、落書きの再現が元写真に比べて物足りず、作品の核が失われているという批判も目立ちます。元写真を壁に投影する、権利者に許可を取るといった提案や、40年前の壁の落書きにまで著作権を気にしなければならない状況を嘆く声もありました。さらに、AIで作ったものを「I built」と称する風潮への反発、個人の落書きを消費できるコンテンツに変えてしまうことへの違和感、物理的に作ったわけではないのに「rebuilt」と書くのは不正確だという指摘もありました。壁の破片を持っている人の思い出話や、東西ドイツの現状についての話題も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">3Dのベルリンの壁をめぐる反応</text><rect x=\"460\" y=\"140\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">壁を3Dで再現</text><text x=\"600\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">落書きは描き直し</text><line x1=\"520\" y1=\"250\" x2=\"260\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"250\" x2=\"600\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"250\" x2=\"940\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"80\" y=\"360\" width=\"340\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">評価</text><text x=\"250\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">規模感がつかめる</text><text x=\"250\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">見た目が美しい</text><rect x=\"430\" y=\"360\" width=\"340\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">再現の質</text><text x=\"600\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">落書きが単純化</text><text x=\"600\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ちらつき・操作不良</text><rect x=\"780\" y=\"360\" width=\"340\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"950\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">作り方・姿勢</text><text x=\"950\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">AI製で「自作」?</text><text x=\"950\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">著作権への配慮</text></svg>",
+ "diagram_caption": "コメントで出た評価と批判の三つの軸",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

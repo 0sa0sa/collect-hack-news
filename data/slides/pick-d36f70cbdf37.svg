@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">オランダでMeta眼鏡の販売禁止</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">周りの人のデータを同意なく送る設計がGDPR違反とされた</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="230" width="240" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="168" y="300" font-size="30" text-anchor="middle" fill="#17211b">周りの人</text>
+
+<line x1="292" y1="290" x2="382" y2="290" stroke="#5d6962" stroke-width="4" marker-end="url(#ag)"/>
+<text x="337" y="272" font-size="26" text-anchor="middle" fill="#5d6962">撮影</text>
+
+<rect x="388" y="230" width="280" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="528" y="284" font-size="30" font-weight="bold" text-anchor="middle" fill="#17211b">Meta眼鏡</text>
+<text x="528" y="324" font-size="26" text-anchor="middle" fill="#5d6962">カメラ+AI付き</text>
+
+<line x1="672" y1="290" x2="842" y2="290" stroke="#c4501a" stroke-width="4" marker-end="url(#aw)"/>
+<text x="757" y="272" font-size="26" text-anchor="middle" fill="#c4501a">同意なく</text>
+<text x="757" y="328" font-size="26" text-anchor="middle" fill="#c4501a">送信</text>
+
+<rect x="848" y="230" width="384" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1040" y="284" font-size="30" font-weight="bold" text-anchor="middle" fill="#17211b">Metaのサーバー</text>
+<text x="1040" y="324" font-size="26" text-anchor="middle" fill="#c4501a">目的・範囲の説明なし</text>
+
+<rect x="48" y="378" width="1184" height="72" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="424" font-size="30" font-weight="bold" text-anchor="middle" fill="#2f6b12">地裁の仮処分：GDPR違反 → オランダで販売禁止</text>
+
+<text x="48" y="530" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> 控訴しても判決の効力は止まらない</text>
+<text x="48" y="590" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> 映像・音声のAI学習への利用も禁止</text>
+<text x="48" y="650" font-size="26" fill="#17211b"><tspan fill="#2f6b12" font-weight="bold">●</tspan> 「顔をぼかす」主張は原告側が否定</text>
+
+<rect x="800" y="482" width="432" height="190" rx="12" fill="#e3eeda"/>
+<text x="1016" y="526" font-size="26" text-anchor="middle" fill="#5d6962">従わない場合の制裁金</text>
+<text x="1016" y="600" font-size="60" font-weight="bold" text-anchor="middle" fill="#c4501a">最大1000万ユーロ</text>
+<text x="1016" y="648" font-size="26" text-anchor="middle" fill="#17211b">1日10万ユーロずつ</text>
+</g>
+</svg>

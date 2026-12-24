@@ -1,0 +1,26 @@
+{
+ "id": "2ef3dca1e259",
+ "url": "https://news.ycombinator.com/item?id=51018893",
+ "title": "Ask HN: Anyone here run A/B tests in physical stores?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51018893",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:11:38Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文（質問の投稿そのもの）は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。あるコメントの引用によると、投稿者は以前の職場でWebサイトのA/Bテスト（利用者を2グループに分け、別々の案を見せて結果を比べる実験）を多く担当しており、同じことを実店舗でどうやるのかを尋ねたようです。\n\nコメントでは、いくつかのやり方が挙がりました。時期をずらしてAとBを順に試す方法、店舗や地域ごとに案を分けて商圏（店に客が来る範囲）の違いを統計的に補正する方法、同じ商品を棚の端と通常の棚に置いてバーコードで売れ行きを分ける方法などです。実店舗向けの広告に関わった人は、年齢層や所得といった店ごとの客層が似た店どうしで販促物を比べることは実際にあり、新商品を全国に広げる前の地域テストとして使われることが多いと述べています。\n\n大企業で実験と効果測定を担当してきたという人は、基本の考え方はWebと同じで、実験の単位が利用者ではなく店舗や物流拠点になるだけだと説明しています。そのうえで、単位の数が少ないため小さな効果は統計的に見分けにくいことや、客が別の店へ移るといった波及効果が結果をゆがめる点を難しさとして挙げています。",
+ "points": [
+  "本文は取得できず、内容はコメントから読み取れる範囲に限られる",
+  "時期をずらす、店舗や地域で分けるなどの方法が提案された",
+  "実店舗では客層の似た店どうしを比べ、新商品の地域テストに使う例がある",
+  "実験の単位が店舗になるため数が少なく、小さな差は検出しにくい",
+  "客が別の店へ流れるといった波及効果にも注意が要るとの指摘がある"
+ ],
+ "why_you": "Webで使われるA/Bテストという検証手法を、条件をそろえにくい実世界へどう持ち込むかという話題で、テストや品質の確かめ方に関心がある読者には実験設計の考え方を広げる材料になります。",
+ "discussion": "多くのコメントは「完全なランダム化は難しいが工夫はできる」という立場で、具体的な手法を出し合っています。統計の観点からは、きれいな実験ができなくても観察データに回帰分析（複数の要因が結果に与える影響を推定する手法）を当てはめ、測れる変数をできるだけ入れれば学べることは多いという意見がありました。ある博物館の運営者は、客の少ない曜日に入場無料を試して来場者が大きく増えた例を紹介し、規模が小さいので数%の差は検出できないが、大きな効果があるかどうかを見るだけなら十分だと書いています。店の配置はブランド側がお金を払って決めることも多く、売上の最大化だけが目的ではないという指摘もありました。一方、利用者に知らせず同意も得ずに実験するのは非倫理的だという批判も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">実店舗でA/Bを比べる主な方法</text><rect x=\"60\" y=\"140\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">時期で分ける</text><text x=\"230\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">先にA、後でB</text><rect x=\"430\" y=\"140\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">店舗で分ける</text><text x=\"600\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">似た客層の店を比較</text><rect x=\"800\" y=\"140\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">観察データ分析</text><text x=\"970\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">回帰で要因を補正</text><line x1=\"230\" y1=\"370\" x2=\"230\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"600\" y1=\"370\" x2=\"600\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"970\" y1=\"370\" x2=\"970\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"60\" y=\"440\" width=\"1080\" height=\"180\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">共通の難しさ</text><text x=\"330\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">比べる単位が少ない</text><text x=\"870\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">客が他店へ移る波及</text></svg>",
+ "diagram_caption": "コメントで挙がった比較の方法と共通する難しさ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

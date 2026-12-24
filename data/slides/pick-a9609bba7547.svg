@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">SXMLでHTMLを正しく出す</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">XML用の出力はHTMLに合わない。HTML規則の専用手続きで解決</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="226" width="280" height="200" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="188" y="306" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">S式で書く</text>
+<text x="188" y="350" font-size="26" fill="#5d6962" text-anchor="middle">（括弧の入れ子）</text>
+<path d="M328,276 L414,276" stroke="#5d6962" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<path d="M328,376 L414,376" stroke="#5d6962" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="420" y="226" width="812" height="100" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="448" y="266" font-size="26" font-weight="bold" fill="#c4501a">Before　標準の sxml-&gt;xml</text>
+<text x="448" y="308" font-size="26" fill="#17211b">script が自己終了・© が変換されない</text>
+<rect x="420" y="326" width="812" height="100" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="448" y="366" font-size="26" font-weight="bold" fill="#2f6b12">After　自作の sxml-&gt;html</text>
+<text x="448" y="408" font-size="26" fill="#17211b">void要素（閉じタグ無し）を区別・名前付き表記へ</text>
+<circle cx="62" cy="530" r="7" fill="#2f6b12"/>
+<text x="84" y="540" font-size="28" fill="#17211b">SXML＝XMLをS式で書く仕組み</text>
+<circle cx="62" cy="590" r="7" fill="#2f6b12"/>
+<text x="84" y="600" font-size="28" fill="#17211b">原因はバグでなくHTMLとXMLの文法差</text>
+<circle cx="62" cy="650" r="7" fill="#2f6b12"/>
+<text x="84" y="660" font-size="28" fill="#17211b">自作の sxml-&gt;html をLGPLで公開</text>
+<rect x="820" y="490" width="412" height="182" rx="12" fill="#e3eeda"/>
+<text x="1026" y="590" font-size="76" font-weight="bold" fill="#2f6b12" text-anchor="middle">約250行</text>
+<text x="1026" y="642" font-size="26" fill="#5d6962" text-anchor="middle">記号などの変換表</text>
+</g>
+</svg>

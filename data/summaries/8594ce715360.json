@@ -1,0 +1,26 @@
+{
+ "id": "8594ce715360",
+ "url": "https://www.fermionresearch.com/research/neutrino-2/",
+ "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51033885",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:13:39Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "Fermion Researchは、Thinking Machines LabのInkling-2-Miniをもとにした推論モデル「Neutrino-2」を公開した。パラメータ数は264億。重みを2ビット未満に量子化（数値を少ないビット数で表して容量を減らす手法）し、ファイルを4.8GBに収めたという。16ビットの重みの約11分の1、公式配布版の約4分の1にあたる。元のモデルは、ネットワークの同じ部分を何度も繰り返して計算する「ループ型」の構造をしている。そのため誤差が積み重なりやすく、圧縮が特に難しいと同社は説明している。\n\n同社の測定では、9つのベンチマークの平均で公式版の98.8%の正答率を保った。MATH-500では同点で、HumanEval+や関数呼び出しのBFCLでは公式版を上回った。11,689件の評価プロンプトで、同じ出力を延々と繰り返す状態に一度も陥らなかったともしている。一方、大学院レベルの科学問題を集めたGPQA-Diamondでは公式版の約92%にとどまる。どう圧縮したのかという具体的な手法は、本文ではほとんど説明されていない。\n\n速度については、ファンのない16GBのM5 MacBook Airで最大毎秒102トークンが出たとしている。これは投機的デコーディング（小さな補助モデルが先読みした候補を本体がまとめて検証する高速化）を使った場合の数字で、補助なしでは毎秒44.4トークンだった。速さの鍵は独自のMetal・NEON・CUDA用カーネルで、圧縮した重みを展開せずに直接読むという。KVキャッシュ（それまでの文脈の計算結果を保存する領域）を圧縮するFermion-KVも公開し、13万トークンの文脈がメモリ6.3GBに収まるとしている。重みは独自ライセンスで配布され、一定規模を超える企業は商用契約が必要になる。",
+ "points": [
+  "264億パラメータの推論モデルを2ビット未満に量子化し、4.8GBに収めたと発表した",
+  "同社の測定では、9つのベンチマーク平均で公式版の98.8%の精度を保ったとしている",
+  "M5 MacBook Airで、補助モデルを使うと最大毎秒102トークン、使わないと44.4トークン",
+  "KVキャッシュの圧縮により、13万トークンの文脈がメモリ6.3GBに収まるという",
+  "圧縮の手法は非公開に近く、ライセンスでは大企業に商用契約を求めている"
+ ],
+ "why_you": "一致した興味トピックはありません。手元のPCで大きなモデルを動かす量子化や、推論を速くする工夫に関心がある人に参考になる記事です。",
+ "discussion": "反応は期待と懐疑に分かれた。M5やM4 Proで公称に近い速度を再現できたという報告がある一方で、次のような不具合の報告も出ている。M1 Proでは遅い、`--kv auto` が使えずエラーになる、Linux版でファイルが足りない、3090で同じ思考を繰り返す。批判で多かったのは三つ。一つ目は「frontier」という呼び方が誇張だという声。二つ目は、中身は既存モデルの量子化にすぎず、圧縮手法も実行環境も非公開だという指摘。三つ目はライセンスが本当にオープンとは言えないという点で、元モデルのApache-2.0とどう両立するのかを問う声もあった。ほかに、比較相手が古いモデルに偏っているという指摘や、ページの文章がAIで書かれたようだという不満も見られた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">同じ264億パラメータのファイル容量</text><text x=\"300\" y=\"190\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">16ビット重み</text><rect x=\"330\" y=\"155\" width=\"760\" height=\"50\" fill=\"#5d6962\"/><text x=\"1080\" y=\"190\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">52.1 GB</text><text x=\"300\" y=\"300\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">公式配布版</text><rect x=\"330\" y=\"265\" width=\"284\" height=\"50\" fill=\"#5d6962\"/><text x=\"634\" y=\"300\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">19.5 GB</text><text x=\"300\" y=\"410\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Neutrino-2</text><rect x=\"330\" y=\"375\" width=\"70\" height=\"50\" fill=\"#2f6b12\"/><text x=\"420\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">4.8 GB（約11分の1）</text><rect x=\"120\" y=\"500\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"340\" y=\"568\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">精度は公式版の98.8%</text><rect x=\"640\" y=\"500\" width=\"440\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"860\" y=\"568\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">M5 Airで最大102 tok/s</text></svg>",
+ "diagram_caption": "容量の比較と、同社が示した精度・速度",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">クリスマス曲を鳴らす6ビットの楽譜</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12">古いメロディICの曲データを再構成。ただし2曲は旋律が怪しい</text>
+<line x1="64" y1="190" x2="1216" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="240" font-size="26" font-weight="700" fill="#17211b">1語 ＝ 6ビット</text>
+<rect x="64" y="258" width="90" height="80" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<rect x="154" y="258" width="90" height="80" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<rect x="244" y="258" width="90" height="80" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<rect x="334" y="258" width="90" height="80" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<rect x="424" y="258" width="90" height="80" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<rect x="514" y="258" width="90" height="80" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="244" y="380" font-size="26" fill="#2f6b12" text-anchor="middle">音の高さ 4ビット</text>
+<text x="514" y="380" font-size="26" fill="#5d6962" text-anchor="middle">長さ 2ビット</text>
+<defs>
+<marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ay" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<path d="M612 285 L690 285" stroke="#2f6b12" stroke-width="4" fill="none" marker-end="url(#ag)"/>
+<path d="M612 315 L650 315 L650 420 L690 420" stroke="#5d6962" stroke-width="4" fill="none" marker-end="url(#ay)"/>
+<rect x="700" y="232" width="516" height="110" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="724" y="278" font-size="28" font-weight="700" fill="#17211b">周波数 ＝ 32768 ÷ N</text>
+<text x="724" y="322" font-size="26" fill="#5d6962">N＝回路でビットをずらす回数</text>
+<rect x="700" y="378" width="516" height="84" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="724" y="430" font-size="28" fill="#17211b">長さ：8分・4分・2分音符</text>
+<rect x="64" y="494" width="360" height="178" rx="12" fill="#e3eeda"/>
+<text x="90" y="590" font-size="88" font-weight="700" fill="#2f6b12">17<tspan font-size="36">セント</tspan></text>
+<text x="90" y="644" font-size="26" fill="#5d6962">いちばん大きい音のズレ</text>
+<circle cx="484" cy="532" r="8" fill="#2f6b12"/>
+<text x="506" y="542" font-size="28" fill="#17211b">曲データは「再構成」で実物か不明</text>
+<circle cx="484" cy="589" r="8" fill="#2f6b12"/>
+<text x="506" y="599" font-size="28" fill="#17211b">3曲を並べ、末尾で先頭にループ</text>
+<circle cx="484" cy="646" r="8" fill="#c4501a"/>
+<text x="506" y="656" font-size="28" fill="#c4501a">2・3曲目は旋律が違うと指摘</text>
+</g>
+</svg>

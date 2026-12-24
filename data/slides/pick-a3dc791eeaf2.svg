@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">オープンモデルの始め方</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">部品は差し替え可能。まずは少額のAPIで試すのが近道</text>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="220" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ハーネス</text>
+<text x="173" y="330" font-size="26" fill="#5d6962" text-anchor="middle">道具を動かす</text>
+<line x1="302" y1="295" x2="338" y2="295" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="343" y="220" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="468" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">推論API</text>
+<text x="468" y="330" font-size="26" fill="#5d6962" text-anchor="middle">モデルを呼ぶ</text>
+<line x1="597" y1="295" x2="633" y2="295" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="638" y="220" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="763" y="282" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">モデル</text>
+<text x="763" y="330" font-size="26" fill="#5d6962" text-anchor="middle">答えを考える</text>
+<text x="173" y="416" font-size="26" fill="#c4501a" text-anchor="middle">権限に注意</text>
+<text x="468" y="416" font-size="26" fill="#c4501a" text-anchor="middle">監視・ログはここ</text>
+<text x="763" y="416" font-size="26" fill="#5d6962" text-anchor="middle">コードは含まない</text>
+<rect x="928" y="220" width="304" height="210" rx="14" fill="#e3eeda"/>
+<text x="1080" y="268" font-size="26" fill="#5d6962" text-anchor="middle">まず入れる額</text>
+<text x="1080" y="350" font-size="64" font-weight="700" fill="#2f6b12" text-anchor="middle">$10〜20</text>
+<text x="1080" y="404" font-size="26" fill="#17211b" text-anchor="middle">OpenRouterに</text>
+<line x1="48" y1="462" x2="1232" y2="462" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="64" cy="518" r="9" fill="#2f6b12"/>
+<text x="88" y="528" font-size="28" fill="#17211b">大型モデルはAPIに少額入れて試す</text>
+<circle cx="64" cy="582" r="9" fill="#2f6b12"/>
+<text x="88" y="592" font-size="28" fill="#17211b">手元ならLM Studioと量子化版（軽量化）</text>
+<circle cx="64" cy="646" r="9" fill="#c4501a"/>
+<text x="88" y="656" font-size="28" fill="#17211b">危険は重みでなくハーネスの権限</text>
+</g>
+</svg>

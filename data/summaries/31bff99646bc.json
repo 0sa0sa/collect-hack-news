@@ -1,0 +1,26 @@
+{
+ "id": "31bff99646bc",
+ "url": "https://gram-editor.com/posts/release-3.8.0/",
+ "title": "Gram 3.8.0 released",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/pct003/gram_3_8_0_released",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:12:22Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Gram（コードエディタ Zed から分かれて開発されているエディタ）のバージョン 3.8.0 が 2026年12月21日に公開されました。前回の 3.7.0 から 400 件を超える変更が入った大型リリースです。作者は、フォーク後に Zed 側で入った変更のうちまだ取り込んでいない 8000 件超を表にまとめました。そこから不要なものを外して約 4000 件に絞り、実際の不具合を直すものや取り込みやすいものを 12 月に少しずつ移植しました。そのため今回の変更の多くは、この 1 年の Zed の修正や小さな機能です。\n\n互換性に影響しうる変更もあります。mermaid（テキストで図を書く記法）の表示機能が削除されました。作者は、需要の多くは意味の薄い図を大量に生成する用途だろうと見ています。また、元のライブラリの保守を続けたくなかったことも理由に挙げています。Vim モードと Helix モードでは一部のキー割り当てが変わり、Windows 版は単体の実行ファイルから、システム全体向けとユーザー向けの 2 種類の .msi インストーラに変わりました。\n\nほかの主な変更は、描画性能の改善、JPEG XL と AVIF 画像の表示、dev container（開発環境をコンテナにまとめる仕組み）の基本的な対応です。端末が高温のときに描画頻度を下げる機能、ロケールに合わせた日付表示、Zig 言語対応の修正も入りました。公開後には言語サーバー設定画面の不具合を直した 3.8.1 も出ています。",
+ "points": [
+  "Zed から分かれたエディタ Gram の 3.8.0 が公開され、変更は 400 件を超える",
+  "変更の多くは、フォーク後に Zed で入った修正や小機能を選んで移植したもの",
+  "mermaid 図の表示機能を削除し、Vim・Helix モードの一部キー割り当ても変更した",
+  "Windows 版はシステム全体向けとユーザー向けの 2 種類の .msi インストーラに変わった",
+  "JPEG XL・AVIF 画像の表示、dev container の基本対応、高温時の描画抑制が加わった"
+ ],
+ "why_you": "ローカルで動く開発者ツールの話題です。フォークしたエディタが元のプロジェクトの変更をどう選んで取り込むか、その保守の実例として読めます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Zed の変更を Gram に取り込む流れ</text><rect x=\"60\" y=\"220\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">未取り込みの</text><text x=\"210\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Zed の変更</text><text x=\"210\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">8000 件超</text><rect x=\"450\" y=\"220\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">不要なものを</text><text x=\"600\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">除外</text><text x=\"600\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">約 4000 件</text><rect x=\"840\" y=\"220\" width=\"300\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">選んで移植</text><text x=\"990\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Gram 3.8.0</text><text x=\"990\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">変更 400 件超</text><path d=\"M370 320 L438 320\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M440 320 L422 308 L422 332 Z\" fill=\"#17211b\"/><path d=\"M760 320 L828 320\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M830 320 L812 308 L812 332 Z\" fill=\"#17211b\"/><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">実際の不具合修正や移植しやすいものを優先</text></svg>",
+ "diagram_caption": "Zed の未取り込み変更を絞り込み、3.8.0 に移植した流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Neutrino-2：26Bを4.8GBに</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="700">264億パラメータを4.8GBに圧縮、精度98.8%を維持</text>
+<rect x="48" y="220" width="240" height="200" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="168" y="290" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">Before</text>
+<text x="168" y="340" font-size="26" fill="#17211b" text-anchor="middle">16ビット重み</text>
+<text x="168" y="385" font-size="26" fill="#5d6962" text-anchor="middle">約11倍の容量</text>
+<line x1="305" y1="320" x2="478" y2="320" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="478,306 500,320 478,334" fill="#2f6b12"/>
+<text x="400" y="295" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">量子化</text>
+<text x="400" y="368" font-size="26" fill="#17211b" text-anchor="middle">2ビット未満</text>
+<rect x="515" y="220" width="240" height="200" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="635" y="290" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">After</text>
+<text x="635" y="352" font-size="52" fill="#17211b" text-anchor="middle" font-weight="700">4.8GB</text>
+<text x="635" y="395" font-size="26" fill="#5d6962" text-anchor="middle">約1/11</text>
+<text x="48" y="465" font-size="26" fill="#5d6962">量子化＝数値を少ないビット数で表し容量を減らす</text>
+<line x1="800" y1="220" x2="800" y2="420" stroke="#d8ded9" stroke-width="2"/>
+<text x="1016" y="330" font-size="96" fill="#2f6b12" text-anchor="middle" font-weight="700">98.8%</text>
+<text x="1016" y="375" font-size="26" fill="#17211b" text-anchor="middle">9ベンチ平均の正答率</text>
+<text x="1016" y="412" font-size="26" fill="#5d6962" text-anchor="middle">（公式版比・同社測定）</text>
+<line x1="48" y1="492" x2="1232" y2="492" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="535" r="7" fill="#2f6b12"/>
+<text x="84" y="545" font-size="28" fill="#17211b">M5 Airで最大毎秒102トークン</text>
+<circle cx="62" cy="587" r="7" fill="#2f6b12"/>
+<text x="84" y="597" font-size="28" fill="#17211b">13万トークンの文脈がメモリ6.3GB</text>
+<circle cx="62" cy="639" r="7" fill="#c4501a"/>
+<text x="84" y="649" font-size="28" fill="#17211b">手法は非公開・大企業は商用契約</text>
+</g>
+</svg>

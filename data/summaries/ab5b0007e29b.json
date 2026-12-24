@@ -1,0 +1,26 @@
+{
+ "id": "ab5b0007e29b",
+ "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+ "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:17:22Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "Jeff Geerling氏は、Ampere Altra Max（128コアのArmサーバー向けCPU）を積んだワークステーションThelio AstraとRaspberry Pi 5で、macOS 27をネイティブ起動させた。Apple Silicon以外のArm機でAppleのXNUカーネル（macOSの中核）を直接動かすもので、筆者はこれを「Arm版Hackintosh（Mac以外の機械でmacOSを動かすこと）」の復活と位置づけている。土台はPectinとProject Malumという2つのプロジェクトで、筆者はさらに、AMD製の単体GPU向けにMetal（Appleのグラフィックス・計算API）のドライバWindfallをAIの手を借りて書いた。対応はPolaris、RDNA2、RDNA3で、RDNA3はApple自身も対応したことがない世代だという。\n\nベンチマークでは、Pi 5に載せたRX 580が小さなLLMの文章生成で素のM4 Mac miniを上回り、Astra上のRX 6700 XTはMetalの計算性能でM4 Proを上回った。CPUは、Appleが固定で設けている64コアの上限をカーネルの改造で外し、126コアを動かしてFP64（倍精度の浮動小数点演算）で1.6テラフロップスに達した。いっぽうで1コアあたりの性能は低く、アプリの起動は遅い。描画の不具合も数百件を直す必要があった。\n\n使うにはSIP（macOSのシステム保護機能）を切る必要があり、Appleのサポートもない。Apple TVやMessagesなどのサービスは動かない。筆者は、安価なmacOSのCI（自動ビルド・テスト）機やPCIeを多く使う実験に向くとしている。",
+ "points": [
+  "Apple Silicon以外のArm機（Thelio AstraとPi 5）でmacOS 27が起動した",
+  "筆者はAMD製GPU向けのMetalドライバWindfallをAIの助けを借りて作った",
+  "64コアの上限をカーネル改造で外し、126コアで1.6TFLOPSを出した",
+  "LLMの文章生成やMetalの計算で、一部のM4搭載機を上回る結果が出た",
+  "SIPを切る必要があり、Appleのサポートはなく、一部のサービスも動かない"
+ ],
+ "why_you": "一致したトピックは特にない。ただ、ハードウェアの改造、GPUドライバの開発、LLMの推論性能、AIを使ったドライバ開発に関心がある読者には参考になる事例だと思われる。",
+ "discussion": "反応は大きく2つに分かれた。ひとつは、Hackintoshの文化が復活したことを歓迎する声と、文化そのものに懐疑的な声。もうひとつは、macOSを他の機械で動かすよりAppleのハードウェアでLinuxを動かしたい、という声で、こちらが目立った。macOSの使い勝手や最近の方針を批判する意見が多い一方で、ネイティブアプリを作る土台としてのmacOSの良さを評価するコメントもある。OSの更新のたびにカーネルへのパッチが手間になる点や、SFP28のNICがまだ試されていない点を指摘する現実的な意見もあった。LLMを使うことでハードウェアの移植や保守が身近になったとみる人も多く、別の移植プロジェクトの紹介や、Metalの適合テストを勧めるコメントもあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Arm版Hackintoshの構成</text><rect x=\"300\" y=\"110\" width=\"600\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"167\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">macOS 27（XNUカーネル）</text><rect x=\"120\" y=\"260\" width=\"440\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"340\" y=\"317\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Pectin / Project Malum</text><rect x=\"640\" y=\"260\" width=\"440\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"860\" y=\"317\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Windfall（Metal）</text><line x1=\"340\" y1=\"260\" x2=\"500\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"860\" y1=\"260\" x2=\"700\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"120\" y=\"420\" width=\"440\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"340\" y=\"477\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Thelio Astra / Pi 5</text><rect x=\"640\" y=\"420\" width=\"440\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"860\" y=\"477\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AMD製GPU（PCIe）</text><line x1=\"340\" y1=\"420\" x2=\"340\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"860\" y1=\"420\" x2=\"860\" y2=\"350\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">SIP無効・Appleのサポートなし</text></svg>",
+ "diagram_caption": "Apple以外のArm機でmacOSとMetalを動かす構成",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

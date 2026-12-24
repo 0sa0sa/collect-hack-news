@@ -1,0 +1,26 @@
+{
+ "id": "147ded1e3e6f",
+ "url": "https://adam.am/saysans/",
+ "title": "Show HN: Say Sans – see how English sounds",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51028540",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:13:09Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Say Sans は、英語の綴りの上に「どう発音するか」のヒントを表示するフォントです。ページ上の入力欄に好きな英文を打つと、文字の上に小さな読み仮名のような記号が付きます。たとえば million の上には「milyon」に相当するヒントが出て、綴りと音のずれがひと目で分かる仕組みです。ヒントの量はスライダーで減らせますが、本文の文字の位置は変わらないと説明されています。\n\nヒントの書き方には決まりがあります。母音は aa（cat の a）、ee（see の ee）、eye（night の i）、oo（moon の oo）など 15 種類で、それぞれ常に同じ音を表します。子音も ch、sh、th、zh などで書き、ks や ts のような組み合わせもまとめて示します。あくまでフォント（文字の形を収めたファイル）として動くので、登録は不要で、入力した文字が外部に送られることもないとしています。\n\nファイルは 1 MB ほどの zip で、Web サイト用の形式も入っています。Mac や Windows では普通のフォントとしてインストールでき、ヒントを載せるために行間を 1.7 程度空けるよう勧めています。ライセンスは SIL Open Font License（商用でも無料で使えるフォント向けライセンス）です。どうやってフォント単体で単語ごとの読みを切り替えているのかは、本文からは分かりません。",
+ "points": [
+  "英語の綴りの上に発音のヒントを重ねて表示するフォント。",
+  "ヒントは母音 15 種類と子音・組み合わせの記号で、常に同じ音を表す。",
+  "登録不要で、入力した文字が外部に送られることはないとしている。",
+  "Mac や Windows で普通にインストールでき、Web 用の形式も同梱されている。",
+  "SIL Open Font License で、個人・商用とも無料で使える。"
+ ],
+ "why_you": "インストールすればローカルで動き、データを外部に送らない手軽なツールで、Web にも組み込めるため、開発者ツール・ローカル実行への関心とつながります。",
+ "discussion": "英語を母語としない人や、子どもに英語を教える親からの歓迎の声が多く、ディスレクシア（読み書きの学習障害）の子に役立ちそうだという意見もありました。一方で、IPA（国際音声記号）を使わない理由を問う声が目立ちます。ヒント自体の読み方をすでに知っている前提になっている、という指摘です。hyperbole の末尾の e を発音しないと表示するなどの誤りや、record のような同じ綴りで読みが違う語をフォントがどう見分けるのかという疑問も出ました。HTML の ruby 要素（ふりがな用のタグ）で実現すべきでは、という提案や、ページの文章が AI に書かせたものに見えるという不満、アメリカ英語の発音が前提だという注意もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">綴りの上に発音ヒントを重ねる</text><rect x=\"120\" y=\"170\" width=\"420\" height=\"380\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"330\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">ふつうの綴り</text><text x=\"330\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#17211b\">million</text><text x=\"330\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">読み方が分からない</text><line x1=\"560\" y1=\"360\" x2=\"630\" y2=\"360\" stroke=\"#2f6b12\" stroke-width=\"6\"/><polygon points=\"630,340 660,360 630,380\" fill=\"#2f6b12\"/><rect x=\"680\" y=\"170\" width=\"420\" height=\"380\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"890\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">Say Sans で表示</text><text x=\"890\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">y</text><text x=\"890\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"64\" fill=\"#17211b\">million</text><text x=\"890\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">milyon と読めると分かる</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">フォント単体で動き、入力は外部に送られない</text></svg>",
+ "diagram_caption": "綴りの上に読み方のヒントを出すフォントの仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

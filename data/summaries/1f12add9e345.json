@@ -1,0 +1,26 @@
+{
+ "id": "1f12add9e345",
+ "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+ "title": "OpenAI has banned composing music in Codex",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51036911",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T22:10:00Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルは、OpenAI のコーディング用 AI エージェント「Codex」で作曲ができなくなった、という Reddit の投稿を指しています。あるコメントの報告では、コードや楽譜の形で 5 秒の曲を頼んでも、どのモデルも「オリジナル曲の生成には Sound プラグインが必要」と答えて断ったそうです。新しい Sound プラグイン（`audiogen`）を設定で無効にし、自分で書いた指示を足しても結果は同じだったといいます。\n\n一方で、原因は利用規約による禁止ではないという見方も多く出ています。SKILL.md（エージェントに読み込ませる手順書のファイル）に、作曲を自分でしないよう指示する一文が入っているだけではないか、という指摘です。ターミナル版の Codex で余計な設定を使わずに試したら MIDI ファイル（演奏情報を記録する形式）まで作れた、API では制限されていないようだ、という報告もあります。OpenAI がこの件にどう答えたかは本文からは分かりません。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かることに限られる。",
+  "Codex で作曲を頼むと Sound プラグインが必要だとして断られる、という報告がある。",
+  "プラグインを無効にしても断られたというコメントがある。",
+  "SKILL.md の指示によるもので、意図的な禁止ではなく不具合だという見方も多い。",
+  "ターミナル版や API では作曲コードを作れたという報告もある。"
+ ],
+ "why_you": "エージェントの振る舞いは、モデルだけでなくハーネス（モデルを包む実行環境）側のスキルやプラグインの指示で大きく変わります。その実例として、AI エージェントや LLM 開発に関心のある読者に役立つ話です。",
+ "discussion": "反応は大きく二つに分かれています。一つは強い反発で、AI 企業が制限を増やし続けている、分野ごとに有料の追加プランを売るための布石ではないか、オープンウェイトのモデル（重みが公開されたモデル）に乗り換えるべきだ、という声です。著作権訴訟を避けるためではないか、音声なら透かしを入れられるが MIDI や楽譜では入れられないからではないか、という推測もありました。もう一つは冷静な見方で、制御をサーバー側ではなく SKILL.md に書いている時点で本気の禁止ではなく単なるミスだ、と指摘しています。ほかにも、デスクトップ版に同梱された余計なスキルのせいでエージェントが賢くなくなるという実体験や、そもそも AI に作曲させること自体に反対だという意見が出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">作曲を頼んだときの報告の違い</text><rect x=\"60\" y=\"270\" width=\"260\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"342\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">作曲を依頼</text><line x1=\"320\" y1=\"310\" x2=\"470\" y2=\"210\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"320\" y1=\"350\" x2=\"470\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"480\" y=\"140\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"640\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Codex の</text><text x=\"640\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">スキル指示あり</text><rect x=\"480\" y=\"390\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"640\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">素の環境</text><text x=\"640\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">（TUI・API）</text><line x1=\"800\" y1=\"205\" x2=\"890\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"800\" y1=\"455\" x2=\"890\" y2=\"455\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"1010\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">断られる</text><text x=\"1010\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">作曲できた</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コメントの報告に基づく</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs></svg>",
+ "diagram_caption": "実行環境によって作曲を断られたり作れたりする（報告ベース）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "9a935d1b4130",
+ "url": "https://wikimile.com/",
+ "title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51034656",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:12:53Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Wikimileは、実在する場所のWikipedia記事を「カード」として集める、iPhoneとAndroid向けの歩行ゲームです。カードはその場所まで歩いて行かないと開けません。観光ガイドが取り上げない路地や古い通り、屋根の上の像といった場所も、Wikipediaの記事があればカードになります。カードには写真、短い紹介文、元記事へのリンクが付いていて、現地で詳しく読むこともできます。\n\n仕組みは歩数と結びついています。2,000歩で1マイルがたまり、1マイルでカードを1枚開けます。いちばん珍しいLegendaryは10マイル必要です。現地にいるときに使える無料の開封回数も毎日もらえます。集めたカードは自分の街の地図に記録され、寺院・市場・駅などのセットをそろえるとバッジがもらえます。週ごとに友人と収集数を競うランキングもあります。\n\nカードは250の国と地域で約64万枚あり、有名な場所ほど珍しい扱いになります。iPhone版はApp Storeで無料です。Android版はGoogle Playの審査がまだ終わっていないため、APK（アプリを手動で入れるためのファイル）で配られています。",
+ "points": [
+  "実在の場所のWikipedia記事を、現地まで歩いて開けるカードとして集めるゲーム",
+  "2,000歩で1マイル、1マイルでカード1枚。Legendaryは10マイル必要",
+  "集めたカードは街の地図に記録され、種類ごとのセットをそろえるとバッジがもらえる",
+  "250の国と地域で約64万枚。有名な場所ほど珍しいカードになる",
+  "iPhoneはApp Storeで無料。AndroidはPlay審査待ちのためAPKで配布"
+ ],
+ "why_you": "公開されているWikipediaのデータをスマホの位置情報と歩数計に結びつけ、個人開発でゲームにした例です。開発者ツールやアプリ作りに関心のある読者にとって、既存データをどう製品にするかの参考になります。",
+ "discussion": "反応はおおむね好意的で、ついに誰かが作ってくれた、という声や、旅先にいることに意味がある点をPokémon Goより評価する声がありました。似たジャンルが好きな人からは、Wikipedia記事をそのまま使うより人手やAIで選んだほうがよいことや、集めてランキングを競う以外の遊びも必要だという提案が出ています。WikipediaにもともとあるNearby（近くの記事を表示する機能）をゲームにしたもの、と見る意見もありました。一方で、位置情報がサーバーに送られ期限なく保存されるとプライバシーポリシーに書かれている点や、要求する端末の権限が多い点を気にするコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">歩いてカードを開ける仕組み</text><rect x=\"60\" y=\"240\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">2,000歩</text><text x=\"210\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">歩く</text><rect x=\"450\" y=\"240\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">1マイル</text><text x=\"600\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">たまる</text><rect x=\"840\" y=\"240\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"990\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">カード1枚</text><text x=\"990\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">を開ける</text><path d=\"M370 315 L435 315\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M435 303 L450 315 L435 327 Z\" fill=\"#17211b\"/><path d=\"M760 315 L825 315\" stroke=\"#17211b\" stroke-width=\"4\"/><path d=\"M825 303 L840 315 L825 327 Z\" fill=\"#17211b\"/><rect x=\"840\" y=\"450\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"498\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">Legendaryは</text><text x=\"990\" y=\"538\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">10マイル</text><rect x=\"60\" y=\"450\" width=\"690\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"405\" y=\"498\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">中身は現地のWikipedia記事</text><text x=\"405\" y=\"538\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">写真・紹介文・記事へのリンク</text></svg>",
+ "diagram_caption": "歩数がマイルになり、マイルでその場所のカードを開ける",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

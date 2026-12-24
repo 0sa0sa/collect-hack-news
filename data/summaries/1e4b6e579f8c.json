@@ -1,0 +1,26 @@
+{
+ "id": "1e4b6e579f8c",
+ "url": "https://quin.fyi/posts/skymall.html",
+ "title": "What the hell happened to SkyMall's IP addresses?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/92kjv2/what_hell_happened_skymall_s_ip_addresses",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:15:02Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "筆者は、5つの地域インターネットレジストリ（IPアドレスの割り当てを地域ごとに管理する組織）が公開しているIPアドレスの移転記録を集めてSQLiteに入れる自作のコマンドラインツール「ipstory」を作りました。それを使って、すでに消えた企業のIPアドレスがどこへ行ったのかを調べています。きっかけはEnronでした。Enronのアドレス256個は、倒産企業の残り物を買い取るOak Point Partnersに移り、わずか51日後に別の組織へ転売されていました。\n\nOak Pointへの移転記録を一覧で見ると、BordersやMontgomery Wardなどに混じって、機内誌のカタログで知られるSkyMallがありました。SkyMallのアドレス2,048個（/21というまとまり）は2021年5月にOak Pointへ移り、48日後にSpaceXへ渡っています。現在のネットワーク名はStarlink用のものです。筆者は、機内Wi-Fiから元SkyMallのアドレスで買い物をした人がいるのではと面白がっています。\n\nほかにも、Toys \"R\" UsやSears、Kmartのアドレス計393,216個がAmazonに渡った例や、Searsのアドレスが今も「SEARSNET」という名前のまま残っている例を紹介しています。一方で、名前が似ているだけの別組織を同じものと読み違えたり、異なるアドレス範囲を同じものと勘違いしたりした自分の失敗も、ユーモアを交えて書いています。",
+ "points": [
+  "自作ツールipstoryで、5つの地域レジストリのIPアドレス移転記録を検索できるようにした",
+  "倒産企業の資産を買うOak Point Partnersが、多くの企業のIPアドレスを引き取っていた",
+  "SkyMallのアドレス2,048個は、Oak Pointを経由してSpaceXのStarlinkへ渡った",
+  "Toys \"R\" Us、Sears、Kmartのアドレス計393,216個がAmazonに移っていた",
+  "名前の似た別組織や別のアドレス範囲を取り違えた失敗談も添えている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、インターネットの基盤となる資源が企業の倒産を経てどう売買されるのかを、具体的な例でたどれる記事です。",
+ "discussion": "コメントは少なく、どれも好意的です。インターネットの基盤にまつわるこうした発見の話をもっと聞きたい、という感想や、短い称賛がありました。Toys \"R\" UsのアドレスがAmazonに渡った箇所を引用して、意外さを示したらしいコメントもありますが、文が途中で切れていて全体の意図は分かりません。読みながらある作品を連想したという一言もありました。賛否が分かれるような議論はなく、読み物として楽しまれています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">SkyMallのIPアドレスの行き先</text><text x=\"600\" y=\"145\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">204.48.8.0/21（2,048個）</text><rect x=\"60\" y=\"260\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">SkyMall</text><text x=\"210\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">2015年に破産</text><rect x=\"450\" y=\"260\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">Oak Point</text><text x=\"600\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">倒産資産の買い手</text><rect x=\"840\" y=\"260\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">SpaceX</text><text x=\"990\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">Starlink用</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#17211b\"/></marker></defs><line x1=\"365\" y1=\"335\" x2=\"440\" y2=\"335\" stroke=\"#17211b\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"335\" x2=\"830\" y2=\"335\" stroke=\"#17211b\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"405\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2021年5月</text><text x=\"795\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2021年6月</text><text x=\"600\" y=\"580\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">移転からわずか48日で転売</text></svg>",
+ "diagram_caption": "SkyMallのアドレスはOak Pointを経てStarlinkへ渡った",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

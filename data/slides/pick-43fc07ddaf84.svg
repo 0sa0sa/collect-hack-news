@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">Codexが作曲を断り始めた</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12">音声機能Sound追加後、MIDI・楽譜・コードでの作曲を拒否</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="48" y="262" font-size="26" font-weight="bold" fill="#2f6b12">以前</text>
+<rect x="48" y="280" width="320" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="340" font-size="26" fill="#17211b" text-anchor="middle">オリジナル曲を作って</text>
+<line x1="378" y1="330" x2="448" y2="330" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="460" y="280" width="340" height="100" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="630" y="320" font-size="26" fill="#17211b" text-anchor="middle">MIDI・楽譜・コードで</text>
+<text x="630" y="358" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">作曲できた</text>
+
+<text x="48" y="432" font-size="26" font-weight="bold" fill="#c4501a">Sound（音声生成）追加後</text>
+<rect x="48" y="450" width="320" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="510" font-size="26" fill="#17211b" text-anchor="middle">オリジナル曲を作って</text>
+<line x1="378" y1="500" x2="448" y2="500" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="460" y="450" width="340" height="100" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="630" y="492" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">作曲を拒否</text>
+<text x="630" y="530" font-size="26" fill="#17211b" text-anchor="middle">代わりにWAV音声を作る</text>
+
+<text x="48" y="612" font-size="26" fill="#5d6962">MIDI＝音の高さ・長さを記録する演奏データ</text>
+<text x="48" y="652" font-size="26" fill="#5d6962">WAV＝録音済みの音声。一音ずつ直せない</text>
+
+<text x="840" y="262" font-size="30" font-weight="bold" fill="#17211b">要点</text>
+<rect x="840" y="280" width="392" height="110" rx="12" fill="#e3eeda"/>
+<text x="864" y="325" font-size="26" fill="#17211b">Soundを切っても</text>
+<text x="864" y="363" font-size="26" fill="#17211b">拒否が続く報告</text>
+<rect x="840" y="410" width="392" height="110" rx="12" fill="#e3eeda"/>
+<text x="864" y="455" font-size="26" fill="#17211b">生成音声では</text>
+<text x="864" y="493" font-size="26" fill="#17211b">一音ずつ直せない</text>
+<rect x="840" y="540" width="392" height="110" rx="12" fill="#e3eeda"/>
+<text x="864" y="585" font-size="26" fill="#17211b">API経由では</text>
+<text x="864" y="623" font-size="26" fill="#17211b">作曲できた例も</text>
+</g>
+</svg>

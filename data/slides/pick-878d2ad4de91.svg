@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="98" font-size="52" font-weight="700" fill="#17211b">強化学習のしくみ入門</text>
+<text x="48" y="152" font-size="30" fill="#2f6b12">報酬の合計を最大にする行動の決め方を、試行錯誤で学ぶ</text>
+<path d="M201,250 L201,225 L623,225 L623,246" fill="none" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="412" y="210" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">行動</text>
+<path d="M623,350 L623,380 L201,380 L201,354" fill="none" stroke="#5d6962" stroke-width="4" marker-end="url(#ah2)"/>
+<text x="412" y="420" font-size="26" font-weight="700" fill="#5d6962" text-anchor="middle">報酬・次の状態</text>
+<rect x="56" y="250" width="290" height="100" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="201" y="292" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">エージェント</text>
+<text x="201" y="330" font-size="26" fill="#5d6962" text-anchor="middle">学んで行動する主体</text>
+<rect x="486" y="250" width="274" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="623" y="292" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">環境</text>
+<text x="623" y="330" font-size="26" fill="#5d6962" text-anchor="middle">行動に応じて変化</text>
+<rect x="808" y="190" width="424" height="244" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="832" y="232" font-size="28" font-weight="700" fill="#17211b">代表的な解き方</text>
+<rect x="824" y="250" width="392" height="80" rx="8" fill="#e3eeda"/>
+<text x="840" y="282" font-size="26" fill="#5d6962">環境の仕組みが分かる</text>
+<text x="840" y="316" font-size="26" font-weight="700" fill="#2f6b12">→ 動的計画法</text>
+<rect x="824" y="340" width="392" height="80" rx="8" fill="#e3eeda"/>
+<text x="840" y="372" font-size="26" fill="#5d6962">分からない</text>
+<text x="840" y="406" font-size="26" font-weight="700" fill="#2f6b12">→ モンテカルロ法・TD学習</text>
+<rect x="48" y="480" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="540" font-size="28" font-weight="700" fill="#17211b">MDPとして問題を書く</text>
+<text x="72" y="590" font-size="26" fill="#5d6962">未来は今の状態で決まる</text>
+<rect x="451" y="480" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="475" y="540" font-size="28" font-weight="700" fill="#17211b">ベルマン方程式が土台</text>
+<text x="475" y="590" font-size="26" fill="#5d6962">価値＝今の報酬＋次の価値</text>
+<rect x="854" y="480" width="378" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="878" y="540" font-size="28" font-weight="700" fill="#17211b">DQN＝Q学習＋深層学習</text>
+<text x="878" y="590" font-size="26" fill="#5d6962">経験再生で学習を安定化</text>
+</g>
+</svg>

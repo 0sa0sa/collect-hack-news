@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">AIが指数時間仮説を反証</text>
+<text x="64" y="172" font-size="30" fill="#2f6b12" font-weight="700">3SATが総当たりより速く解け、数百の理論結果が土台を失った</text>
+<text x="64" y="246" font-size="26" fill="#c4501a">ETH（仮説）：3SATは総当たりより速く解けない → 反証</text>
+<rect x="64" y="272" width="258" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="193" y="316" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">3SAT</text>
+<text x="193" y="362" font-size="26" fill="#5d6962" text-anchor="middle">規則を全部満たす</text>
+<text x="193" y="400" font-size="26" fill="#5d6962" text-anchor="middle">組み合わせ探し</text>
+<line x1="326" y1="352" x2="356" y2="352" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="362" y="272" width="258" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="491" y="316" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">パーマネント</text>
+<text x="491" y="362" font-size="26" fill="#5d6962" text-anchor="middle">行列の成分から</text>
+<text x="491" y="400" font-size="26" fill="#5d6962" text-anchor="middle">決まる値に変換</text>
+<line x1="624" y1="352" x2="654" y2="352" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="660" y="272" width="258" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="789" y="316" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">補間</text>
+<text x="789" y="362" font-size="26" fill="#5d6962" text-anchor="middle">計算しやすい点の</text>
+<text x="789" y="400" font-size="26" fill="#5d6962" text-anchor="middle">値から組み立て</text>
+<line x1="922" y1="352" x2="952" y2="352" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="958" y="272" width="258" height="160" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1087" y="316" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">準指数時間</text>
+<text x="1087" y="362" font-size="26" fill="#17211b" text-anchor="middle">総当たりより</text>
+<text x="1087" y="400" font-size="26" fill="#17211b" text-anchor="middle">速く解ける</text>
+<line x1="64" y1="462" x2="1216" y2="462" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="78" cy="510" r="8" fill="#2f6b12"/>
+<text x="100" y="520" font-size="28" fill="#17211b">2社のAIがそれぞれ別に反証した</text>
+<circle cx="78" cy="574" r="8" fill="#2f6b12"/>
+<text x="100" y="584" font-size="28" fill="#17211b">暗号の問題でも高速化の論文が出始めた</text>
+<circle cx="78" cy="638" r="8" fill="#2f6b12"/>
+<text x="100" y="648" font-size="28" fill="#17211b">P≠NPは健在、だが確信は揺らいだ</text>
+<rect x="840" y="482" width="376" height="190" rx="12" fill="#e3eeda"/>
+<text x="1028" y="584" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">数百以上</text>
+<text x="1028" y="640" font-size="26" fill="#17211b" text-anchor="middle">前提を失った理論結果</text>
+</g>
+</svg>

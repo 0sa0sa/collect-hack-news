@@ -1,0 +1,316 @@
+{
+  "day": "2026-12-25",
+  "since": "2026-12-23T22:05:12.663Z",
+  "until": "2026-12-24T22:06:35.964Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "企業側では、Mistral が Mistral 5 公開の 1 週間後に Vibe のハーネスを改善し、OpenRouter が 3D 生成 API（アルファ版）と 2 つの新しいベンチマークを追加しました。OpenAI は ChatGPT と Codex の音声生成を改善しています。形式検証では、Lean の高速な証明チェッカー Doppio が公開されました。アセンブリのレベルまで検証されており、Leonardo de Moura と Marc Brooker が紹介しています。エンジニアの間では「AI にコードを書かせると技術者としての力を失う」という投稿が議論になりました。Theo と poteto はエージェントを使う側に立って反論しています。一方で Theo は、ストレージ削減のような深い最適化はまだ人間の分析が必要だとも書いています。",
+  "people": [
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 31,
+      "summary": "T3 Code の SQLite の保存方法を見直し、一番使っている利用者（本人）で容量をおよそ 80% 減らしたと報告しました。Opus・Astra・Neon には約 30% の削減案しか出せず、80% に届くには自分で使用量を分析し、計測用のツールを作る必要があったと述べています。また、自分の Opus 5.6 のプロンプトを評価セットにしたところ、medium が high より高いスコアだったそうです。そのほか、エージェントに webhook を使わせて main ブランチの CI 破損を 5 分以内に直す仕組み、Bitbucket Data Center 対応、Copilot 連携の作り直しを紹介しました。意見としては「大半の作業でエージェントより自分のコードが上だと思う人は、半年で職を失う」と主張しています。さらに、オープンウェイトの最良モデルより上に 10 のモデル系列があることを残念だと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2135899342976512427",
+          "note": "既存モデルでは約 30% の削減が限界で、80% 削減には人間による深い分析と計測が必要だったと説明しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136019536705200493",
+          "note": "Opus 5.6 で自分のプロンプトを評価したところ、medium が high を上回ったと報告しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136175494228033739",
+          "note": "1 日に 100 件以上の PR が入るリポジトリで、エージェントと webhook を使って CI の破損を 5 分以内に直すようにしたと述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "OpenRouter",
+      "name": "OpenRouter",
+      "about": "多数の LLM を 1 つの API で使える中継サービス",
+      "posts": 8,
+      "summary": "3D Generation API をアルファ版として公開しました。テキストや画像から 3D アセットを 1 つの API で生成できます。最初のモデルは Tencent の HY 3D 3.6 です。2M 面・4K テクスチャの .glb を出力でき、料金はテキストからの生成が $1.40、画像からの生成が $1.30 です。ほかに、Personality（8 つの特性を採点）と MisalignmentBench という 2 つのベンチマークを各モデルのページに追加しました。OpenRouter MCP は、MCP Apps を使って動画・画像・音声をクライアントのチャット内で表示できるようになりました。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenRouter/status/2136135079894393031",
+          "note": "3D Generation API（アルファ版）を、Tencent の HY 3D 3.6 から提供開始すると発表しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2136160242581053544",
+          "note": "文体を測る Personality と、長いエージェント作業での振る舞いを見る MisalignmentBench を追加したと発表しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2136202696961171615",
+          "note": "OpenRouter MCP が動画・画像・音声・非同期ジョブをチャット内に表示できるようになりました（リンクは MCP の案内ページ）。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "MarcJBrooker",
+      "name": "Marc Brooker",
+      "about": "AWS のエンジニア。形式手法は遅延・コスト・過負荷の問いには答えないと書いている",
+      "posts": 2,
+      "summary": "Lean の証明チェッカー Doppio を紹介しました。検証済みの Lean 証明チェッカーとしては最速だと述べています。開発には「検証に導かれたプログラム最適化」という手法を使いました。最適化のたびに、受理する証明が既存のチェッカー con-leche と一致することを Lean で証明します。これにより、性能と正しさのトレードオフを緩められると主張しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/MarcJBrooker/status/2136154486330781816",
+          "note": "Doppio を、正しさを保ったまま計算資源を節約する最速の検証済みチェッカーとして紹介しています（リンクは公式ページ）。"
+        },
+        {
+          "url": "https://x.com/MarcJBrooker/status/2136154491720454648",
+          "note": "最適化ごとに既存チェッカーと同じ証明を受理することを Lean で証明する手法を説明しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "Leonard41111588",
+      "name": "Leonardo de Moura",
+      "about": "定理証明系 Lean と SMT ソルバ Z3 の作者",
+      "posts": 1,
+      "summary": "同僚が開発した Lean 用の高効率なチェッカー Doppio を紹介しました。このチェッカーはアセンブリのレベルまで検証されていると述べています。2027 年の方向性を示すものだという見方も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/Leonard41111588/status/2136127041523380339",
+          "note": "アセンブリのレベルまで検証された Lean チェッカー Doppio の公開を伝えています（リンクは公式ページ）。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "MistralAI",
+      "name": "Mistral",
+      "about": "フランスの AI 企業",
+      "posts": 1,
+      "summary": "Mistral 5 の 1 週間後に、Vibe 用の改善したハーネスを公開しました。Artificial Analysis Coding Agent Index のスコアは、Nano が 31 から 42、Flash が 43 から 47 に上がったと発表しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/MistralAI/status/2136113685974421903",
+          "note": "Vibe のハーネスを改善し、コーディングエージェント指標で Nano と Flash のスコアが上がったと発表しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "OpenAIDevs",
+      "name": "OpenAI Developers",
+      "about": "Codex と OpenAI Platform の開発者向け公式",
+      "posts": 1,
+      "summary": "ChatGPT と Codex の音声生成を改善したと発表しました。効果音、環境音、インストゥルメンタル音楽、話し声を、高音質のステレオで生成して重ねられます。ゲームや動画での利用を想定しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+          "note": "ChatGPT と Codex で、効果音・音楽・音声を高音質のステレオで生成できるようになったと発表しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "GoogleDeepMind",
+      "name": "Google DeepMind",
+      "about": "Google の AI 研究部門",
+      "posts": 2,
+      "summary": "Antigravity の新しい Human-Robot Interaction プラグインを紹介しました。音声トラックから拍に合わせたロボットの動きを作れます。デモでは、Gemini Helium が 4 台の小型ロボットのダンスを振り付けています。",
+      "highlights": [
+        {
+          "url": "https://x.com/GoogleDeepMind/status/2136144985380864079",
+          "note": "Antigravity の新プラグインで、音声から拍に合わせたロボットの動きを作るデモを紹介しています。"
+        },
+        {
+          "url": "https://x.com/GoogleDeepMind/status/2136146048070357460",
+          "note": "詳しい説明として Google for Developers Blog の記事へリンクしています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 3,
+      "summary": "Vercel の vgpu を高く評価しました。vgpu は、GPU がない環境でもコーディングエージェントが 3D グラフィックスを描画・デバッグできるようにするライブラリです。また、Token Pass の今期の利用量を全プランでリセットし、ZDR 付きの GLM 5.4 を追加したと告知しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2136168276157997320",
+          "note": "エージェント向けに設計された WebGPU ライブラリ vgpu を紹介しています。"
+        },
+        {
+          "url": "https://x.com/rauchg/status/2136188289069822334",
+          "note": "Token Pass の利用量のリセットと、GLM 5.4 の追加を告知しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "muratdemirbas",
+      "name": "Murat Demirbas",
+      "about": "TLA+ と分散システムの研究者。仕様が誤れば LLM の「構成的に正しい」実装も誤ると書いている",
+      "posts": 2,
+      "summary": "2026 年のブログ記事から選んだまとめを公開しました。テーマは文章術、TLA+ などの形式手法、システム、AI です。新しい記事として、Rust で書かれた実際の分散システムを詳細化（refinement）で検証する REFLEX の解説も公開しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/muratdemirbas/status/2136214677239837151",
+          "note": "Rust の分散システムを詳細化で検証する REFLEX を解説するブログ記事へのリンクです。"
+        },
+        {
+          "url": "https://x.com/muratdemirbas/status/2136126030066893052",
+          "note": "TLA+、システム、AI を扱った 2026 年の記事のまとめへのリンクです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "poteto",
+      "name": "poteto",
+      "about": "開発手法 pstack・poteto-mode の作者",
+      "posts": 2,
+      "summary": "「AI にコードを生成させるとコードを制御できなくなる」という投稿に反応しました。こうした意見はベテランのエンジニアに多く、職人としてのアイデンティティを失う感覚から来ていて、それは理解できると述べています。そのうえで、道具を使う大勢が一人の熟練者を上回るという例えで、AI を使う側を支持しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/poteto/status/2135926240011817284",
+          "note": "AI 生成コードへの懐疑論は、ベテランが感じるアイデンティティの喪失によるものだと見ています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "AxiomMathAI",
+      "name": "Axiom",
+      "about": "Lean で形式化した数学とコードの AI の会社",
+      "posts": 2,
+      "summary": "ある数学者の新しい論文の内容を AxiomProver で形式化したと伝えました。また、形式化がほとんど進んでいない分野を形式化し、オープンソースで還元する取り組みを続けると述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135971787217490396",
+          "note": "abc 予想を発展させた論文の内容を AxiomProver で形式化したと伝えています。"
+        },
+        {
+          "url": "https://x.com/AxiomMathAI/status/2135974945259970843",
+          "note": "形式化の最前線を開拓し続けるという方針を示しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "TaliaRinger",
+      "name": "Talia Ringer",
+      "about": "証明工学の研究者",
+      "posts": 5,
+      "summary": "AI 企業が、理解できない大量のエージェントを自律的に動かす動きを皮肉を込めて批判しました。それらのエージェントに生物学の実験を設計させる構想も対象です。LessWrong 的な危機意識が、かえって危険な状況を生んでいるという意見を述べています。社員がコードを読み書きせず、エージェントに任せる働き方についても、なぜそうしたいのか分からないと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/TaliaRinger/status/2135881091299098864",
+          "note": "数万のエージェントに生物学の実験を設計させる企業の姿勢を批判しています。"
+        },
+        {
+          "url": "https://x.com/TaliaRinger/status/2135883205744185774",
+          "note": "エージェントにコードを任せる働き方に疑問を示しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "hatsugai",
+      "name": "hatsugai",
+      "about": "形式手法のセミナーの主催者。NII トップエスイーの「モデル検査特論」講師。CSP・Isabelle・Alloy",
+      "posts": 4,
+      "summary": "形式検証のセミナー 2 件の参加受付を告知しました。1 つは Isabelle を使う 12 月 26 日の「形式検証への招待」で、受付は 25 日 20:00 までです。もう 1 つはプロセス代数 CSP 入門で、12 月 29・30 日に開かれます。受付は 25 日 18:00 までです。証明でより良い補題を見つけたとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hatsugai/status/2136158153184329801",
+          "note": "Isabelle を使う形式検証セミナーの受付が 25 日 20:00 までだと告知しています。"
+        },
+        {
+          "url": "https://x.com/hatsugai/status/2136158818170224655",
+          "note": "CSP による振る舞い仕様の検証セミナーの受付が 25 日 18:00 までだと告知しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "kentcdodds",
+      "name": "Kent C. Dodds",
+      "about": "React とテストの教育者",
+      "posts": 1,
+      "summary": "今年 Devin で 1,413 件の PR を作り、95% がマージされたと報告しました。利用者の上位 10% に入ったそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/kentcdodds/status/2136214056642252892",
+          "note": "Devin で作った PR の数とマージ率を報告しています（リンクは Devin のサイト）。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "AntithesisHQ",
+      "name": "Antithesis",
+      "about": "決定的シミュレーションでテストする会社",
+      "posts": 1,
+      "summary": "Feldera のチームによる記事「Software engineering in 2026」を紹介しました。ソフトウェア開発の現状や、依存ライブラリの書き直しについて考察した記事です。",
+      "highlights": [
+        {
+          "url": "https://x.com/AntithesisHQ/status/2135928761078136932",
+          "note": "Feldera による 2026 年のソフトウェア開発についての記事へのリンクです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "NyxFoundation",
+      "name": "Nyx Foundation",
+      "about": "イーサリアムに特化した研究機関。形式検証とホワイトハッキングを研究している",
+      "posts": 1,
+      "summary": "AI とセキュリティの分野で業務提携に向けた MOU を、ClearAI 社と結んだと発表しました。経営層・全社員・エンジニア向けの AI 研修を中心に、AI 時代のセキュリティ対策と耐量子暗号への移行を進めるとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/NyxFoundation/status/2136066782863806832",
+          "note": "AI 研修とセキュリティ診断での提携に向けて MOU を結んだと発表しています。"
+        }
+      ],
+      "group": "verification"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "Kimi_Moonshot",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "pidotdev",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "miike",
+    "leanprover",
+    "ilyasergey",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "y_taka_23",
+    "bendlang",
+    "karpathy",
+    "bcherny",
+    "addyosmani",
+    "thorstenball",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "simonw",
+    "swyx",
+    "mitchellh",
+    "antirez"
+  ]
+}

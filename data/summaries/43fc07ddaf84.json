@@ -1,0 +1,26 @@
+{
+ "id": "43fc07ddaf84",
+ "url": "https://github.com/openai/codex/issues/70477",
+ "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51042083",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:12:07Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "OpenAIのコーディングエージェント「Codex」（端末やデスクトップで動くAIの開発支援ツール）のGitHubに、ある不具合報告が立った。音声を生成する新機能「Sound」が組み込まれてから、GPT-6.3 Astraなどのモデルがオリジナル曲の作曲を断るようになったという内容だ。断られる作曲の形は、MIDI（音の高さ・長さ・強さなどを記録する演奏データの形式）、楽譜、プログラムの3つ。著作権のある曲を求めていなくても断られる。代わりにWAV（録音済みの音声ファイル）を作り、それを書き起こそうとすることもあるという。\n\nコメント欄には同じ症状の報告が多く集まった。挙がった用途は、DAW（音楽制作ソフト）で一音ずつ直しながら曲を作る作業、容量制限の厳しいゲームで使うトラッカー形式（音符を表のように並べて記録する形式）、聴く人の状況で変わる適応型の音楽、歌声合成ソフトのプロジェクト作りなどだ。どれも、完成した音声では代わりにならないと訴えている。設定ファイルでSoundを無効にしても拒否は続き、むしろSoundを入れ直すよう勧められたという報告が複数ある。一方、デスクトップ版でSoundを切ったら元に戻ったという声もあり、報告は食い違っている。APIのPlayground（開発者向けの試用画面）では作曲できたという人もいた。そのため、原因はモデルそのものより製品側の指示ではないかと推測されている。\n\n後半では、OpenAIの社員とされる人物がXで「意図した挙動だ」と答えた投稿が共有された。ただ、本文の範囲では公式な理由は示されていない。投稿者たちは、意図の説明と、出力形式を利用者が選べるようにすることを求めている。",
+ "points": [
+  "Sound連携が入ってから、CodexはオリジナルのMIDI・楽譜・コードでの作曲を断るようになった。",
+  "設定でSoundを無効にしても拒否が続くという報告が複数あり、戻ったという声と食い違っている。",
+  "DAWでの制作やゲーム音楽など、音符を編集できることが前提の用途は、生成した音声では代わりにならない。",
+  "API経由では作曲できたという報告があり、原因は製品側の指示ではないかと推測されている。",
+  "OpenAIの社員とされる人物が、Xで意図的な挙動だと答えたと共有された。"
+ ],
+ "why_you": "AIエージェントは、ツールの追加や利用者から見えない指示によって振る舞いが急に変わることがある。この記事は、その変化で、モデルに頼って組んだ開発の流れが一晩で使えなくなった具体例だ。",
+ "discussion": "初めは、Sound用の指示が強すぎて起きた意図しない退行（以前できたことができなくなる不具合）だという見方もあった。しかし社員の回答が共有されると、意図的な制限だとして批判が広がった。音楽は似た旋律でも著作権侵害を問われやすいので、身を守るための措置だと理解を示す意見もある。一方で、新しい音声モデルへ誘導したい、用途ごとに切り分けて売りたいという狙いを疑う声も多い。ほかに目立ったのは、クローズドなモデルに頼るのは危ういので、オープンウェイトのモデル（重みが公開され手元で動かせるモデル）に移るきっかけになる、という意見だ。他社のモデルではまだできるという報告や、スキル（エージェントに渡す手順書）を使えば回避できるという投稿もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='75' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>Sound導入前後の作曲依頼</text><text x='315' y='150' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12' text-anchor='middle'>導入前</text><rect x='90' y='180' width='450' height='80' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='315' y='231' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>MIDIで作曲して</text><line x1='315' y1='262' x2='315' y2='335' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='90' y='340' width='450' height='80' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='315' y='391' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>編集できるMIDI</text><text x='315' y='500' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>DAWで一音ずつ修正</text><line x1='600' y1='120' x2='600' y2='620' stroke='#e3eeda' stroke-width='3'/><text x='885' y='150' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a' text-anchor='middle'>Sound導入後</text><rect x='660' y='180' width='450' height='80' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='885' y='231' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>MIDIで作曲して</text><line x1='885' y1='262' x2='885' y2='335' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='660' y='340' width='450' height='80' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='885' y='391' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>作曲を拒否</text><rect x='660' y='450' width='450' height='80' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='885' y='501' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>WAV音声を提案</text><text x='885' y='600' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>Soundを無効化しても続く報告</text></svg>",
+ "diagram_caption": "Sound導入の前後で、作曲の依頼への応答が変わった",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

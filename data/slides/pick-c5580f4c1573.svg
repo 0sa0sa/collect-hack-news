@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">Radicle 1.11.0 はセキュリティ修正版</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">署名と身元の欠陥を直し、再生攻撃を追加署名で防ぐ</text>
+<text x="48" y="222" font-size="26" fill="#5d6962">再生攻撃：他人の署名済み変更を、別の時点で使い回す</text>
+<text x="48" y="304" font-size="28" font-weight="bold" fill="#c4501a">Before</text>
+<rect x="200" y="250" width="290" height="90" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="345" y="304" font-size="26" text-anchor="middle" fill="#17211b">他人の署名済み変更</text>
+<line x1="498" y1="295" x2="552" y2="295" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="560" y="250" width="300" height="90" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="710" y="304" font-size="26" text-anchor="middle" fill="#17211b">第三者が投稿し直す</text>
+<line x1="868" y1="295" x2="912" y2="295" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="920" y="250" width="312" height="90" rx="12" fill="#c4501a"/>
+<text x="1076" y="304" font-size="26" text-anchor="middle" fill="#ffffff">課題を勝手に閉じられる</text>
+<text x="48" y="414" font-size="28" font-weight="bold" fill="#2f6b12">After</text>
+<rect x="200" y="360" width="290" height="90" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="345" y="414" font-size="26" text-anchor="middle" fill="#17211b">変更への署名</text>
+<line x1="498" y1="405" x2="552" y2="405" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="560" y="360" width="300" height="90" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="710" y="414" font-size="26" text-anchor="middle" fill="#17211b">＋履歴上の位置に署名</text>
+<line x1="868" y1="405" x2="912" y2="405" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="920" y="360" width="312" height="90" rx="12" fill="#2f6b12"/>
+<text x="1076" y="414" font-size="26" text-anchor="middle" fill="#ffffff">投稿し直しは通らない</text>
+<line x1="48" y1="476" x2="1232" y2="476" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="526" r="8" fill="#2f6b12"/>
+<text x="84" y="536" font-size="28" fill="#17211b">再生攻撃を追加署名で防ぐ</text>
+<circle cx="62" cy="586" r="8" fill="#2f6b12"/>
+<text x="84" y="596" font-size="28" fill="#17211b">なりすましと権限復活も修正</text>
+<circle cx="62" cy="646" r="8" fill="#2f6b12"/>
+<text x="84" y="656" font-size="28" fill="#17211b">Git 2.47・OpenSSH 9.5 が必須</text>
+<rect x="820" y="496" width="412" height="176" rx="14" fill="#e3eeda"/>
+<text x="1026" y="598" font-size="88" font-weight="bold" text-anchor="middle" fill="#2f6b12">約3万</text>
+<text x="1026" y="648" font-size="26" text-anchor="middle" fill="#5d6962">アクティブノード（直近7日）</text>
+</g>
+</svg>

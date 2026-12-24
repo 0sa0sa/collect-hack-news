@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">実店舗でA/Bテストはできるか</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">単位を店舗に変えれば可能。ただし数が少なく小さな差は見えにくい</text>
+
+<rect x="48" y="200" width="552" height="245" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="324" y="246" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">Web</text>
+<text x="324" y="288" font-size="28" fill="#17211b" text-anchor="middle">実験の単位＝利用者</text>
+<g fill="#2f6b12">
+<circle cx="159" cy="315" r="9"/><circle cx="189" cy="315" r="9"/><circle cx="219" cy="315" r="9"/><circle cx="249" cy="315" r="9"/><circle cx="279" cy="315" r="9"/><circle cx="309" cy="315" r="9"/><circle cx="339" cy="315" r="9"/><circle cx="369" cy="315" r="9"/><circle cx="399" cy="315" r="9"/><circle cx="429" cy="315" r="9"/><circle cx="459" cy="315" r="9"/><circle cx="489" cy="315" r="9"/>
+<circle cx="159" cy="342" r="9"/><circle cx="189" cy="342" r="9"/><circle cx="219" cy="342" r="9"/><circle cx="249" cy="342" r="9"/><circle cx="279" cy="342" r="9"/><circle cx="309" cy="342" r="9"/><circle cx="339" cy="342" r="9"/><circle cx="369" cy="342" r="9"/><circle cx="399" cy="342" r="9"/><circle cx="429" cy="342" r="9"/><circle cx="459" cy="342" r="9"/><circle cx="489" cy="342" r="9"/>
+<circle cx="159" cy="369" r="9"/><circle cx="189" cy="369" r="9"/><circle cx="219" cy="369" r="9"/><circle cx="249" cy="369" r="9"/><circle cx="279" cy="369" r="9"/><circle cx="309" cy="369" r="9"/><circle cx="339" cy="369" r="9"/><circle cx="369" cy="369" r="9"/><circle cx="399" cy="369" r="9"/><circle cx="429" cy="369" r="9"/><circle cx="459" cy="369" r="9"/><circle cx="489" cy="369" r="9"/>
+</g>
+<text x="324" y="420" font-size="26" fill="#2f6b12" text-anchor="middle">数が多く小さな差も分かる</text>
+
+<line x1="608" y1="322" x2="668" y2="322" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+
+<rect x="680" y="200" width="552" height="245" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="956" y="246" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">実店舗</text>
+<text x="956" y="288" font-size="28" fill="#17211b" text-anchor="middle">実験の単位＝店舗</text>
+<g fill="#5d6962">
+<polygon points="776,335 806,308 836,335"/><rect x="782" y="335" width="48" height="40"/>
+<polygon points="876,335 906,308 936,335"/><rect x="882" y="335" width="48" height="40"/>
+<polygon points="976,335 1006,308 1036,335"/><rect x="982" y="335" width="48" height="40"/>
+<polygon points="1076,335 1106,308 1136,335"/><rect x="1082" y="335" width="48" height="40"/>
+</g>
+<text x="956" y="420" font-size="26" fill="#c4501a" text-anchor="middle">数が少なく小さな差は見えにくい</text>
+
+<g font-size="28" fill="#17211b">
+<circle cx="62" cy="494" r="8" fill="#2f6b12"/><text x="84" y="504">時期をずらす・店舗や地域で分けて試す</text>
+<circle cx="62" cy="546" r="8" fill="#2f6b12"/><text x="84" y="556">客層の似た店どうしを比べる</text>
+<circle cx="62" cy="598" r="8" fill="#c4501a"/><text x="84" y="608">客が他店へ流れる影響に注意</text>
+</g>
+<text x="48" y="664" font-size="26" fill="#5d6962">※質問の本文は取得できず、コメントから要約</text>
+</g>
+</svg>

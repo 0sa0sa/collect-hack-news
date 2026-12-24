@@ -1,0 +1,26 @@
+{
+ "id": "c3d73c5a056f",
+ "url": "https://devin.ai/blog/neon-vs-opus",
+ "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51030851",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:15:30Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "AIコーディングエージェントのDevinを提供する企業が、GoogleのGemini 4 NeonとAnthropicのOpus 5.5を実際の利用で比べた結果を報告した記事。両モデルはコーディングのベンチマーク（性能を測る標準テスト）では近い点数だが、利用者からはNeonのほうが使いやすいという声が多かった。そこで同社は、ふだんOpusに割り当てる非エンタープライズのセッションの一部を無作為にNeonへ回した。PR（変更を取り込むための提案）がマージされたかなどのメタ情報と、LLMを採点役にした自動評価で、セッションの質を測っている。\n\n結果、Neonでは不満の表明が9.4%、頼んでいない作業への苦情が22.1%減った。完了率は4.8%、マージされたPRがあるセッションは4.4%増えた。ただし、PRを開いた後のマージ率と失敗率は両モデルで同じだった。同社はこれを、書くコードの質ではなく働き方の違いだと解釈している。同じ場面を繰り返し再実行した実験では、承認済みのPRをOpusは10回中10回とも自分の判断でマージキューに入れたが、Neonは一度も入れなかった。CIのログが期限切れになっていた場面では、Neonは手元で再現して答え、Opusは許可を求めて止まることが多かった。SlackやDevin Bots経由の非同期作業では、この差がさらに広がったという。\n\n一方でOpusは、テストやpre-commitフック（コミット前の自動チェック）を言われなくても実行する点や、画面まわりの仕上げで勝っていると同社は書いている。今後は、利用者と直接やり取りするモデルを最も賢いモデルではなく、働き方が合うモデルにする構成も検討しているとしている。",
+ "points": [
+  "NeonとOpus 5.5はベンチマークでは近いが、実運用では利用者の不満がNeonのほうが少なかった。",
+  "Neonでは頼んでいない作業への苦情が22.1%減り、完了率は4.8%上がった。",
+  "PRを開いた後のマージ率は同じで、差はコードの質ではなく働き方だと同社は見ている。",
+  "非同期のBot作業では、Neonのほうが進み具合をこまめに書き残すため差が広がった。",
+  "Opusは自発的な検証と画面まわりの仕上げで今も優れているとされる。"
+ ],
+ "why_you": "一致したトピックはないが、AIコーディングエージェントのモデルを選ぶとき、ベンチマークの点数以外に何を見ればよいかを考える材料になる。",
+ "discussion": "自分の経験とも合うという声が多く、Neonに計画や実装を任せてOpusにレビューさせるなど、両方を使い分ける人も目立つ。一方で、すでにOpus 5.6が出ているので比較が古いという指摘が複数ある。「land（取り込む）」と言われたならマージは正しい動きで、最初の例は不公平だという反論もある。止まって確認してくれるほうがありがたいという意見や、二重盲検ではないという批判も出ている。Neonはコストや遅延、稼働の安定性に難があったという報告もある。Opusの口調が高圧的だという不満もあれば、Opusの書くコードのほうが簡潔だと評価する人もいる。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>コードの力は同じ、働き方が違う</text><rect x='300' y='110' width='600' height='90' rx='12' fill='#e3eeda'/><text x='600' y='168' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>ベンチマーク：ほぼ同等</text><line x1='500' y1='200' x2='320' y2='260' stroke='#5d6962' stroke-width='3'/><line x1='700' y1='200' x2='880' y2='260' stroke='#5d6962' stroke-width='3'/><rect x='80' y='260' width='480' height='360' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='320' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>Neon</text><text x='320' y='390' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>頼まれた範囲を守る</text><text x='320' y='450' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>壁を自力で回避</text><text x='320' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>進み具合を報告</text><text x='320' y='575' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>検証はやや少なめ</text><rect x='640' y='260' width='480' height='360' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='4'/><text x='880' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#5d6962'>Opus 5.5</text><text x='880' y='390' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>先回りしてやり過ぎる</text><text x='880' y='450' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>止まって許可を求める</text><text x='880' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>テストを自発的に実行</text><text x='880' y='575' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>画面の仕上げに強い</text></svg>",
+ "diagram_caption": "同じコード力の2モデルを、働き方で比べた違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

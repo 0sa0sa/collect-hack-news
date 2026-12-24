@@ -1,0 +1,26 @@
+{
+ "id": "c5580f4c1573",
+ "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+ "title": "Radicle 1.11.0",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/q0miir/radicle_1_11_0",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:16:11Z",
+ "status": "ok",
+ "reading_minutes": 15,
+ "summary": "Radicle（Git を土台にした、中央サーバーを持たない P2P 型のコード共同作業ツール）のバージョン 1.11.0「Holly」が公開されました。12 人の貢献者による 218 コミットを含み、中心はセキュリティ修正です。チームはネットワークプロトコルの脆弱性が見つかったことをきっかけに、基本部品の監査を行いました。その監査で、COB（Collaborative Objects。課題、パッチ、リポジトリの身元情報などを Git 上に保存する仕組み）に重大な欠陥が見つかったと説明しています。\n\n代表的なのは「再生攻撃」です。他人が署名した変更を第三者が別の時点で投稿し直すことで、たとえば再オープンされた課題をもう一度閉じられました。今回から、新しい操作には履歴上の位置も対象にした 2 つ目の署名が付きます。ほかにも、偽の身元文書を使って delegate（リポジトリの管理権限を持つ人）になりすます問題、古い身元情報に戻されて外されたはずの delegate の権限が復活する問題、大きすぎるメッセージなどでノードを落とせる問題が修正されました。チームによると、公開ネットワークで実際に悪用された形跡は見つかっていません。修正は後方互換のある形で出されています。\n\n今回から Git 2.47 以上と OpenSSH 9.5 以上が必要です。アップグレード時には、ルーティング表の上限設定を変えることと、`rad cob migrate` による COB キャッシュの移行が求められます。ネットワークは直近 7 日間で約 3 万のアクティブノードまで増えたとされています。チームは次に、iroh を使って家庭のネットワークからもつながりやすくする Radicle 2.0.0-alpha.1 を準備中です。",
+ "points": [
+  "P2P コード共同作業ツール Radicle 1.11.0 は、セキュリティ修正が中心のリリース。",
+  "他人の署名済み変更を投稿し直す再生攻撃を、履歴上の位置に対する追加署名で防ぐ。",
+  "偽の身元文書による権限の詐称や、身元情報の巻き戻しによる権限復活も修正された。",
+  "Git 2.47 と OpenSSH 9.5 が必須になり、更新時に COB キャッシュの移行が必要。",
+  "次は iroh を使ってつながりやすさを高める Radicle 2 のアルファ版を準備中。"
+ ],
+ "why_you": "この記事と一致した興味トピックはありません。分散型の開発基盤や署名の設計に関心がある人には参考になる事例です。",
+ "discussion": "コメントは 2 件だけですが、どちらも好意的です。1 件は、次は 2.0 が出ると期待していたので最初は少しがっかりしたと書いています。それでも、チームがセキュリティに真剣に取り組むようになった点を評価し、今後は外部による定期的なセキュリティ監査を望んでいます。もう 1 件は、アクティブノードが約 3 万に増えたことを喜んでいます。ただ、ざっと読んだかぎりでは、非公開リポジトリに関する問題が解決されたかどうかは分からなかったと指摘しています。全体として、今後への期待と、まだ答えの出ていない疑問が混ざった反応です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">COB 署名の再生攻撃と対策</text><rect x=\"60\" y=\"120\" width=\"510\" height=\"520\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><rect x=\"630\" y=\"120\" width=\"510\" height=\"520\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"315\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\">これまで</text><text x=\"885\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">1.11.0 から</text><rect x=\"100\" y=\"210\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"315\" y=\"252\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ある人が署名した変更</text><text x=\"315\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: 課題を閉じる</text><line x1=\"315\" y1=\"312\" x2=\"315\" y2=\"355\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"100\" y=\"360\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"315\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">第三者が後で再投稿</text><line x1=\"315\" y1=\"462\" x2=\"315\" y2=\"505\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"100\" y=\"510\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"315\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">再オープン後また閉じる</text><rect x=\"670\" y=\"210\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"885\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">変更の中身に署名</text><line x1=\"885\" y1=\"312\" x2=\"885\" y2=\"355\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"670\" y=\"360\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"885\" y=\"402\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">2 つ目の署名</text><text x=\"885\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">履歴上の位置も対象</text><line x1=\"885\" y1=\"462\" x2=\"885\" y2=\"505\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"670\" y=\"510\" width=\"430\" height=\"100\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"885\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">別の位置では無効</text></svg>",
+ "diagram_caption": "履歴上の位置にも署名して、変更の再投稿を防ぐ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

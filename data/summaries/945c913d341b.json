@@ -1,0 +1,26 @@
+{
+ "id": "945c913d341b",
+ "url": "https://news.ycombinator.com/item?id=51039205",
+ "title": "Tell HN: Merry Christmas",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51039205",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:14:33Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "この投稿はHacker Newsのクリスマスの挨拶スレッドです。本文には、1980年代の小さなメロディIC「UM66T」のメロディROM（読み出し専用メモリ。曲のデータが焼き込まれている部分）の中身を書き出したものが載っています。このチップを解析した記事を出典に挙げていますが、本文自身が「再構成」と書いており、実際のチップから読み出した値そのものかどうかは本文からは分かりません。\n\nデータは1語6ビットで、上位4ビットが音の高さ、下位2ビットが音の長さ（8分・4分・2分音符の3種類）を表します。先頭と末尾には開始とループ（先頭に戻る）の印になるコードがあり、その間に「Jingle Bells」「Santa Claus Is Coming to Town」「We Wish You a Merry Christmas」の3曲が順に並んでいます。\n\n後半の音階ROMの表では、音ごとにLFSR（線形帰還シフトレジスタ。ビットを順にずらして決まった並びの数を作る回路）を何回シフトさせるかを表す数Nが決まっています。32768をNで割った値が出力の周波数になる、という説明です。表には正しい音程から何セントずれるかも載っており、いちばん大きいのはC6の約17セントです。ただしコメントでは、2曲目と3曲目の旋律が実際の曲と合っていないという指摘が出ています。",
+ "points": [
+  "本文はメロディIC「UM66T」の曲データを6ビット単位で書き出した「再構成」である。",
+  "1語は音高4ビットと長さ2ビットでできていて、長さは8分・4分・2分音符の3種類。",
+  "定番のクリスマス曲が3曲並び、最後のループ用コードで先頭に戻る構成になっている。",
+  "表によると、周波数は32768をLFSRのシフト回数Nで割って作る。",
+  "2曲目と3曲目の旋律は実際の曲と合わない、とコメントで指摘された。"
+ ],
+ "why_you": "一致したトピックはありません。古いチップのリバースエンジニアリングや、ごく小さな回路で音楽を鳴らす仕組みに興味がある人には楽しめる小ネタです。",
+ "discussion": "大半はクリスマスの挨拶とアスキーアートで、宗教的なメッセージも多く見られます。技術的な反応としては、このデータを鳴らすWebプレイヤーを作った人や、音楽のライブコーディング環境Strudel向けに変換した人がいました。一方である人は、「Santa Claus〜」は跳躍の大きい上昇の音型を繰り返しているだけで本物の旋律ではなく、「We Wish You〜」も2音目の長さが違うと指摘しています。別の人は「チップの読み出しではない」と断ったうえで、音楽的に直した版を投稿しました。ほかには、クリスマス曲を鳴らすチップは著作権侵害何件分になるのかと皮肉る声や、HNのクリスマス用テーマが今年は有効になっていないという指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"90\" font-size=\"40\" text-anchor=\"middle\">メロディROMの1語の読み方</text><rect x=\"80\" y=\"170\" width=\"220\" height=\"110\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"240\" font-size=\"44\" text-anchor=\"middle\">0111</text><rect x=\"300\" y=\"170\" width=\"150\" height=\"110\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"375\" y=\"240\" font-size=\"44\" text-anchor=\"middle\">01</text><text x=\"190\" y=\"322\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">音高 4ビット</text><text x=\"375\" y=\"322\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">長さ 2ビット</text><line x1=\"455\" y1=\"225\" x2=\"550\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"560\" y=\"170\" width=\"580\" height=\"110\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"850\" y=\"236\" font-size=\"30\" text-anchor=\"middle\">8分・4分・2分音符</text><line x1=\"190\" y1=\"338\" x2=\"190\" y2=\"392\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"80\" y=\"400\" width=\"240\" height=\"100\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"200\" y=\"460\" font-size=\"30\" text-anchor=\"middle\">音階ROM</text><line x1=\"325\" y1=\"450\" x2=\"402\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"410\" y=\"400\" width=\"320\" height=\"100\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"570\" y=\"460\" font-size=\"28\" text-anchor=\"middle\">LFSRでN回シフト</text><line x1=\"735\" y1=\"450\" x2=\"792\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"800\" y=\"400\" width=\"340\" height=\"100\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"460\" font-size=\"28\" text-anchor=\"middle\">周波数 f=32768/N</text><text x=\"600\" y=\"600\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">例: 011101 → E5 の4分音符</text></g></svg>",
+ "diagram_caption": "6ビットの語は音高と長さに分かれ、音高は周波数に変換される",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

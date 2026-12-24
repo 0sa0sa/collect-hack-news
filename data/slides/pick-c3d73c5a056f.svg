@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">ベンチマークで見えない差</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">差はコードの質ではなく働き方。不満はNeonが少ない</text>
+<line x1="48" y1="198" x2="1232" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="280" width="240" height="200" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="168" y="345" font-size="26" fill="#5d6962" text-anchor="middle">ベンチマーク</text>
+<text x="168" y="390" font-size="26" fill="#5d6962" text-anchor="middle">（標準テスト）</text>
+<text x="168" y="445" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ほぼ同点</text>
+<line x1="300" y1="380" x2="344" y2="380" stroke="#5d6962" stroke-width="4"/>
+<polygon points="344,368 362,380 344,392" fill="#5d6962"/>
+<text x="374" y="258" font-size="26" fill="#5d6962">実運用：CIログが期限切れの場面</text>
+<rect x="374" y="280" width="486" height="90" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="398" y="337" font-size="28" font-weight="700" fill="#2f6b12">Neon：手元で再現して答える</text>
+<rect x="374" y="390" width="486" height="90" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="398" y="447" font-size="28" font-weight="700" fill="#c4501a">Opus：許可を求めて止まりがち</text>
+<rect x="890" y="240" width="342" height="240" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1061" y="288" font-size="26" fill="#17211b" text-anchor="middle">頼んでいない作業</text>
+<text x="1061" y="324" font-size="26" fill="#17211b" text-anchor="middle">への苦情（Neon）</text>
+<text x="1061" y="414" font-size="84" font-weight="700" fill="#2f6b12" text-anchor="middle">22.1%</text>
+<text x="1061" y="458" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">減った</text>
+<line x1="48" y1="508" x2="1232" y2="508" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="64" cy="543" r="9" fill="#2f6b12"/>
+<text x="88" y="553" font-size="28" fill="#17211b">完了率はNeonで4.8%上がった</text>
+<circle cx="64" cy="593" r="9" fill="#2f6b12"/>
+<text x="88" y="603" font-size="28" fill="#17211b">PRを開いた後のマージ率は両者同じ</text>
+<circle cx="64" cy="643" r="9" fill="#2f6b12"/>
+<text x="88" y="653" font-size="28" fill="#17211b">Opusは自発的なテスト実行で優位</text>
+</g>
+</svg>

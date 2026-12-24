@@ -1,0 +1,26 @@
+{
+ "id": "8ccf54dbfff1",
+ "url": "https://github.com/margelo/nitro-ui",
+ "title": "NitroUI builds native iOS and Android apps with React and TypeScript",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51041036",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:12:18Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "NitroUI は、React と TypeScript で書いたコードから iOS と Android のネイティブアプリを作るためのフレームワークです。開発元は Margelo で、MIT ライセンスで公開されています。描画されるのは本物の UIKit（iOS の標準 UI 部品）と Android のビューで、メインスレッド（画面の更新を受け持つ処理の流れ）の上で同期的に描画する、と説明されています。\n\nSwift や Kotlin で書いたネイティブのコードを呼ぶときは、開発者が書いた TypeScript の型定義（spec）から Nitro がバインディング（言語間の橋渡しをするコード）を自動生成し、型付きで呼び出せるようにします。画面のレイアウト計算には、標準では Lynx Starlight を使い、Yoga（Flexbox 風のレイアウトエンジン）も選べます。主要なパッケージは Static Hermes（JavaScript を事前にコンパイルする仕組み）向けに事前コンパイルされています。\n\n`create-nitro-ui` コマンドでプロジェクトを作り、起動後にキーを押すと iOS か Android で実行できます。iOS 向けには Apple Silicon の Mac と Xcode 27 が必要で、Android は Mac、x86-64 の Linux または Windows でビルドできます。React Native や Expo から移行する人向けに、コーディングエージェントに渡す移行用のスキルも用意されています。React Native との違いは、本文でははっきり説明されていません。",
+ "points": [
+  "React と TypeScript で iOS と Android のネイティブアプリを作るフレームワーク",
+  "UIKit と Android の本物のビューを、メインスレッドで同期的に描画する",
+  "TypeScript の型定義から Swift と Kotlin を呼ぶ型付きバインディングを自動生成する",
+  "レイアウトは標準で Lynx Starlight を使い、Yoga も選べる",
+  "React Native や Expo から移る人向けに、エージェント用の移行スキルがある"
+ ],
+ "why_you": "React の書き方のままネイティブの UI 部品を動かす新しい選択肢で、フロントエンド・UI の技術がモバイル開発にどう広がっているかを知る材料になります。",
+ "discussion": "コメントは懐疑的なものが中心です。多くの人がまず React Native と何が違うのかを尋ねていて、比較の説明が見当たらないという指摘があります。メインスレッドで描画することを長所として打ち出している点には、60Hz なら約 16.6 ms、120Hz なら約 8.3 ms に JS とネイティブの処理を毎フレーム収めるのは難しいはずだ、という反論が出ています。「遅いのは仕様」と皮肉るコメントや、「ネイティブ」という言い方に引っかかるコメントもあります。また、今は LLM でネイティブアプリを直接作れるのだから、こうした抽象化の層はもう要らないのでは、という問いかけもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">NitroUI の仕組み</text><rect x=\"60\" y=\"250\" width=\"300\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"210\" y=\"312\" font-size=\"30\">React と</text><text x=\"210\" y=\"352\" font-size=\"30\">TypeScript</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"240\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"290\" font-size=\"36\" font-weight=\"bold\" fill=\"#2f6b12\">NitroUI</text><text x=\"600\" y=\"345\" font-size=\"28\">（メインスレッドで</text><text x=\"600\" y=\"385\" font-size=\"28\">同期描画）</text><rect x=\"840\" y=\"140\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"205\" font-size=\"30\">UIKit ビュー</text><rect x=\"840\" y=\"290\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"355\" font-size=\"30\">Android ビュー</text><rect x=\"840\" y=\"440\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"487\" font-size=\"30\">Swift / Kotlin</text><text x=\"990\" y=\"527\" font-size=\"28\" fill=\"#5d6962\">（型付き呼び出し）</text><rect x=\"450\" y=\"500\" width=\"300\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"545\" font-size=\"28\">レイアウト</text><text x=\"600\" y=\"585\" font-size=\"28\">Starlight / Yoga</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#ah)\"><line x1=\"360\" y1=\"320\" x2=\"440\" y2=\"320\"/><line x1=\"750\" y1=\"260\" x2=\"830\" y2=\"200\"/><line x1=\"750\" y1=\"320\" x2=\"830\" y2=\"345\"/><line x1=\"750\" y1=\"390\" x2=\"830\" y2=\"490\"/><line x1=\"600\" y1=\"440\" x2=\"600\" y2=\"490\"/></g></svg>",
+ "diagram_caption": "React のコードからネイティブのビューと Swift/Kotlin を動かす",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

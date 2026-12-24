@@ -1,0 +1,26 @@
+{
+ "id": "3f756a89b428",
+ "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+ "title": "Backdoor in upstream anacron since Dec 2025",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51041924",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:11:52Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Google のセキュリティチームが oss-security メーリングリストで報告した。Debian パッケージを監査したところ、anacron の Debian 版 2.3-46〜2.3-53 にバックドア（攻撃者だけが使える隠れた入口）が仕込まれていたという。anacron は、電源が切れていて実行し損ねた定期ジョブを後から実行するツールである。問題のコードは、あるバグを直す変更に紛れ込んでいた。そのバグはコミットの作者自身が報告したもので、修正は設定ファイルのハッシュ（データの指紋のような値）を確かめる機能の追加という名目だった。\n\n仕掛けの中心は、エラーメッセージの文字列に、base64 で文字列にした SHA-256 ハッシュをこっそり埋め込んだことにある。anacron は /tmp/anacron- で始まる特定の名前のファイルを探す。それがちょうど 4KB なら、中身のハッシュを隠した値と比べる。一致すると、中身を「メール送信コマンド」として root（管理者）権限で実行する。この隠しジョブは、ログに表示される実行予定の一覧にも出ないよう細工されていた。実行できるのは、決まったハッシュに一致するただ 1 つのペイロード（攻撃用データ）だけである。報告者はその中身を不明としつつ、任意のコードを呼び込むための足がかりだろうと推測している。\n\n報告者は、埋め込まれたハッシュを自分の値に差し替えたバイナリで実験した。その結果、一般ユーザーが置いたファイルの命令が root として実行されることを確かめ、再現手順も公開した。Debian のセキュリティ窓口には 12 月 23 日に連絡したとしている。",
+ "points": [
+  "Debian 版 anacron 2.3-46〜2.3-53 に root で任意の命令を動かせるバックドアが見つかった。",
+  "ハッシュ検査を追加するバグ修正を装い、コミット作者が自分で報告したバグに便乗していた。",
+  "照合用のハッシュは base64 にしてエラーメッセージの文字列の中に隠されていた。",
+  "/tmp に置かれた 4KB のファイルがハッシュに一致すると、その中身が root で実行される。",
+  "本物のペイロードは不明で、報告者はさらにコードを呼び込む足がかりと推測している。"
+ ],
+ "why_you": "広く使われる Linux の基本ツールに、正当なバグ修正を装ったバックドアが入り込んだ事例です。ソフトウェアの供給経路（サプライチェーン）の安全を考えるうえで、具体的な手口が分かります。",
+ "discussion": "コメントではまず、影響の範囲が確かめられている。あるコメントによると、影響を受ける版はどの Debian 安定版よりも新しい（trixie は 2.3-43）。そのため、testing や sid を使っていなければ Debian では影響がない。一方で、Ubuntu 26.10 と Kali Linux は該当する版を配布していたと、パッケージ一覧を根拠に指摘している。Debian 系以外のディストリビューションにも広がったのかを問う声もある。ほかには、コミット作者のメールアドレスがこのパッチ以外ではネット上のどこにも見当たらないと、身元を怪しむ意見があった。本当の標的は Ubuntu だったのではないかという推測も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">anacron バックドアの流れ</text><rect x=\"60\" y=\"220\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">/tmp に置かれた</text><text x=\"210\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">4KB のファイル</text><rect x=\"450\" y=\"220\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">隠しハッシュと</text><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">照合</text><rect x=\"840\" y=\"220\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">一致したら中身を</text><text x=\"990\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">root で実行</text><line x1=\"365\" y1=\"295\" x2=\"440\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"295\" x2=\"830\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"420\" y=\"450\" width=\"360\" height=\"110\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"600\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">エラー文の中に</text><text x=\"600\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">base64 で埋め込み</text><line x1=\"600\" y1=\"445\" x2=\"600\" y2=\"378\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"990\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ログ表示からは隠す</text></svg>",
+ "diagram_caption": "4KBのファイルを隠しハッシュと照合し、一致すれば root で実行",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

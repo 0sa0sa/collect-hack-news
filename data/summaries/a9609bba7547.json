@@ -1,0 +1,26 @@
+{
+ "id": "a9609bba7547",
+ "url": "https://dthompson.dev/posts/rendering-html-with-sxml-and-gnu-guile.html",
+ "title": "Rendering HTML with SXML and GNU Guile (2015)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/re3mmm/rendering_html_with_sxml_gnu_guile_2015",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:12:31Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "GNU Guile（GNU の Scheme 処理系）には、XML を S 式（括弧で入れ子にしたリスト）として書ける SXML というモジュールがあります。この記事は、その SXML で HTML を書こうとすると起きる問題と、それを解決する自作の手続き sxml->html を紹介しています。2015 年の記事です。\n\n標準の sxml->xml で HTML を出力すると、二つの問題が起きます。一つ目は、中身のない script タグが `<script ... />` のように自己終了形で出てしまうことです。HTML では script を自己終了させないので、空文字列を入れてごまかす必要があります。二つ目は文字のエスケープ（特別な意味を持つ文字を別の表記に置き換えること）で、< や > は変換されるのに © のような文字は HTML の名前付き表記にならないことです。著者は、これはバグではなく、HTML と XML の文法の違いが原因だと説明しています。\n\nそこで著者は、HTML の規則に合わせた sxml->html を書きました。void 要素（br や img のように閉じタグを持たない要素）の一覧を持ち、それ以外の要素は必ず閉じタグを出します。約 250 行の対応表で記号やギリシャ文字などを名前付き表記に変換し、doctype の出力や、エスケープしない生の HTML の埋め込みにも対応します。パターンマッチで木構造をたどる短い実装で、モジュール全体が LGPL で公開されています。",
+ "points": [
+  "SXML を使うと、Guile で XML を S 式として書いたり操作したりできる",
+  "標準の sxml->xml を HTML に使うと、script タグが自己終了形になってしまう",
+  "© などの文字が HTML の名前付き表記にエスケープされない",
+  "原因はバグではなく、HTML と XML の文法の違いにある",
+  "著者は void 要素とエスケープ表に対応した sxml->html を自作し、公開した"
+ ],
+ "why_you": "HTML を生成する方法の一つとして、テンプレート言語を使わず、木構造を直接組み立てて出力する手法を扱っています。Web の表示側を作るときの基本的な技術とつながります。",
+ "discussion": "コメントは二つだけで、議論は大きく分かれていません。あるコメントは、この記事に影響を受けて自分のブログでも同じ方式を使っていると書いています。テンプレート言語は安全のために機能を削られていたり、文字列の埋め込みが中心で書きにくかったりします。それに比べて、準クォート（リストの一部だけを評価して埋め込む Scheme の書き方）で HTML を木として組み立てられ、言語の機能をすべて使える点を高く評価しています。もう一つは本題から外れた質問で、Guix に移る準備として Guile を学びたい中級エンジニアに向けて、段階的に練習できる教材がないかを尋ねています。SICP は難しすぎたという感想も添えられています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">同じ SXML から何が出力されるか</text><rect x=\"60\" y=\"270\" width=\"300\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">SXML の木</text><text x=\"210\" y=\"368\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">（S式で書いた文書）</text><line x1=\"360\" y1=\"310\" x2=\"470\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"360\" y1=\"360\" x2=\"470\" y2=\"470\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"480\" y=\"130\" width=\"660\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"510\" y=\"180\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">sxml-&gt;xml（XML の規則）</text><text x=\"510\" y=\"228\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・script が自己終了してしまう</text><text x=\"510\" y=\"272\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・© がエスケープされない</text><rect x=\"480\" y=\"390\" width=\"660\" height=\"210\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"510\" y=\"440\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">sxml-&gt;html（HTML の規則）</text><text x=\"510\" y=\"488\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・void 要素だけ閉じタグなし</text><text x=\"510\" y=\"532\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・© を &amp;copy; に変換</text><text x=\"510\" y=\"576\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・doctype と生の HTML に対応</text></svg>",
+ "diagram_caption": "XML 用と HTML 用の出力手続きの違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "991c06aa33cb",
+ "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+ "title": "Hundreds of papers include randomly generated data (follow-up)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/w6ry5b/hundreds_papers_include_randomly",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:17:00Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "コンピュータが作る乱数は「シード」（乱数列の出発点となる値）が同じなら毎回同じ列になる。この性質を逆手に取り、論文の公開データが「42」「0」「123」のような単純なシードから作った乱数列と一致しないかを調べた2人の調査者がいる。実験の実測値として示されたデータが、実は乱数で作られていたと疑われる論文が数百本見つかった。この記事は、その調査が話題になった後の経緯を追った続報である。\n\n2人の手法では、データ公開が義務づけられている雑誌ほど調べやすい。たとえば Nature Communications では、乱数を実データとして示した論文の割合を0.073%と見積もった人と、0.45%と見積もった人がいる。ただし乱数が見つかったケースの約3分の2は、論文中で説明されたシミュレーションや、グラフを見やすくするために点を少しずらす処理など、問題のない使い方だった。そこで一方の調査者は LLM（大規模言語モデル）で候補を絞り込み、その判定を人手で確かめていた。\n\nところが、著者に連絡して確認する前に、片方が営利スタートアップの発表として500本のリストを公開した。もう片方も人手で確認していない AI の判定結果まで出してしまう。SNS では「偽論文が数百本」と一気に広まり、ノーベル賞受賞者の研究室の論文が特に注目を集めた。一方で約20人の著者は単純なミスだったと答えている。2人とも、急ぎすぎたことを認め、今後は公表前に著者へ連絡するとしている。問題が実際にどれほど広がっているのかは、まだ分からない。",
+ "points": [
+  "論文の公開データを、単純なシードから作った乱数列と照合する手法で、数百本の疑わしい論文が見つかった",
+  "乱数が見つかった例の約3分の2は、シミュレーションやグラフの点ずらしなど問題のない使い方だった",
+  "候補は LLM で絞り込んだが、人手の確認や著者への連絡より先に公表してしまった",
+  "約20人の著者が単純なミスと回答し、急いで公表したことには研究者から批判も出た",
+  "2人とも今後は公表前に著者へ連絡するとしており、問題の本当の規模はまだ分からない"
+ ],
+ "why_you": "一致したトピックはないが、LLM を使った自動監査を人が確かめずに公表すると何が起きるかを示す事例として、AI ツールを使う人の参考になる。",
+ "discussion": "コメントは2件だけで、どちらも元の調査の確からしさを疑う方向だった。1件目は、研究者がなぜ乱数の正当な使い方を実データの捏造と取り違えたのかを問う。誤判定が実際に多かったのか、それとも今の手法では区別がつかないのかが記事からは分からず、確実に「実データと称して乱数を示した」と言える論文が何本あるのかを知りたかった、と物足りなさを述べている。2件目は、この記事を以前話題になったセンセーショナルな調査の続報と位置づけ、元の調査は言われたほど決定的ではなかったかもしれない、と読んでいる。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">乱数データ検出の流れ</text><rect x=\"40\" y=\"130\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"165\" y=\"182\" font-size=\"28\" text-anchor=\"middle\">論文の</text><text x=\"165\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">公開データ</text><rect x=\"335\" y=\"130\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"460\" y=\"182\" font-size=\"28\" text-anchor=\"middle\">単純なシードの</text><text x=\"460\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">乱数列と照合</text><rect x=\"630\" y=\"130\" width=\"250\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"755\" y=\"182\" font-size=\"28\" text-anchor=\"middle\">LLMで</text><text x=\"755\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">振り分け</text><rect x=\"925\" y=\"130\" width=\"235\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1042\" y=\"182\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">人手で確認</text><text x=\"1042\" y=\"220\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">著者に連絡</text><line x1=\"290\" y1=\"190\" x2=\"330\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"585\" y1=\"190\" x2=\"625\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"880\" y1=\"190\" x2=\"920\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"460\" y=\"300\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">約2/3は無害な使い方</text><path d=\"M755 250 L755 400\" stroke=\"#c4501a\" stroke-width=\"4\" stroke-dasharray=\"12 8\" marker-end=\"url(#a)\"/><rect x=\"530\" y=\"410\" width=\"450\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"755\" y=\"458\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">確認前に一斉公表</text><text x=\"755\" y=\"500\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">SNSで拡散・批判</text><text x=\"600\" y=\"600\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">今後は公表前に著者へ連絡する方針</text></g></svg>",
+ "diagram_caption": "照合→AIで振り分け→確認の途中で公表が先行した",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

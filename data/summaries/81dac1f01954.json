@@ -1,0 +1,26 @@
+{
+ "id": "81dac1f01954",
+ "url": "https://leahneukirchen.org/blog/archive/2026/12/migrating-off-gmail-in-14-easy-steps.html",
+ "title": "Migrating off Gmail in 14 easy steps",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/xmh070/migrating_off_gmail_14_easy_steps",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:16:08Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "筆者は2004年からGmailを使ってきました。独自ドメインのアドレスを差出人（From:）にして返信するため、Gmailの「外部のSMTPサーバー（メール送信用サーバー）経由で送る機能」に頼っていました。2026年11月、Googleがこの機能を2027年1月に廃止すると発表したため、筆者はmailbox.orgへ移ることにしました。選んだ条件は、IMAP（サーバー上のメールを複数の端末から読む仕組み）がしっかり使えることと、MX（そのドメイン宛てのメールを受けるサーバー）がIPv6に対応していることです。料金は年払いで月3ユーロ、容量は20GBです。なお、その後Gmailはこの廃止を取りやめましたが、筆者はすでに移行を済ませていたので、戻るつもりはないとしています。\n\n技術面でいちばん苦労したのは、手元のMaildir（メールを1通1ファイルで保存する形式）に付いているUID（IMAPでメールを見分ける番号）の扱いです。これまで同期にはofflineimapを使っていました。後継のmbsyncは、最初の同期でUIDを振り直すため、受信順と番号の順がずれてしまいます。そこで筆者はmbsyncに小さなパッチを当て、既存のUIDをそのまま引き継げるようにしました。移行はDNSのTTL（設定をキャッシュしておく時間）を短くするところから始め、フィルタのSieve形式（メール振り分けルールの書式）への変換、受信の一時停止、約43万通・約12GBの取り込み（2時間足らず）、DNSの切り替えまでの14の手順で進めました。\n\n移行後は同期にかかる時間が約40秒から約4秒に縮み、古い転送設定も片付けられました。一方で、Webメールの検索が遅く精度も低いこと、SMTPで送ったメールが送信済みフォルダに自動では保存されないことは、まだ課題として残っています。",
+ "points": [
+  "Gmailが外部SMTP経由の送信を廃止すると発表したのが移行のきっかけ（後に撤回）",
+  "IMAPの使いやすさとMXのIPv6対応を条件に、移行先をmailbox.orgに決めた",
+  "既存のUIDを引き継ぐため、mbsyncに小さなパッチを当てて取り込んだ",
+  "約43万通・約12GBを2時間足らずで移し、DNSの切り替えまで14手順で完了した",
+  "同期は約40秒から約4秒になったが、Web検索の遅さなどの課題は残る"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、独自ドメインのメール運用やIMAP同期ツールに関心がある人には、具体的な手順の記録として参考になる記事です。",
+ "discussion": "コメントは全体として好意的です。Gmailから離れたい人にとって具体的で役に立つ資料だという声がありました。ある人は、IPv6対応という条件ならMigaduも候補になると指摘しています。筆者が課題に挙げた検索については、Gnusと組み合わせてNotmuch（ローカルのメール検索エンジン）を使っており、十分に役立っているという報告がありました。別の人は、この記事をきっかけにFastmailへ移ったと書いています。Gmailからの移行機能が組み込まれていたため簡単だったものの、ラベルをIMAPフォルダとして見せる設定は事前に切っておけばよかったそうです。一方で、「最初の手順からして難しい」と、作業の敷居の高さを指摘する短い声もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>Gmailからmailbox.orgへの移行の流れ</text><rect x='60' y='220' width='300' height='140' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='210' y='300' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b' text-anchor='middle'>Gmail</text><rect x='450' y='220' width='300' height='140' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='600' y='285' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>手元のMaildir</text><text x='600' y='330' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>UIDを保持</text><rect x='840' y='220' width='300' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='990' y='300' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b' text-anchor='middle'>mailbox.org</text><line x1='360' y1='290' x2='440' y2='290' stroke='#5d6962' stroke-width='4'/><polygon points='440,278 450,290 440,302' fill='#5d6962'/><line x1='750' y1='290' x2='830' y2='290' stroke='#2f6b12' stroke-width='4'/><polygon points='830,278 840,290 830,302' fill='#2f6b12'/><text x='405' y='420' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>offlineimap</text><text x='795' y='420' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12' text-anchor='middle'>パッチ版mbsync</text><rect x='300' y='500' width='600' height='100' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='2'/><text x='600' y='562' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>最後にMXなどのDNSを切替</text></svg>",
+ "diagram_caption": "既存のUIDを保ったままメールを新しいサーバーへ移す流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

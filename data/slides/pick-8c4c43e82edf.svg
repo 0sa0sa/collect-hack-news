@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">Futhark が 1.0 に到達</text>
+<text x="48" y="166" font-size="30" font-weight="700" fill="#2f6b12">型検査を通る全プログラムを GPU 向けにコンパイル可能に</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="232" width="320" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="282" font-size="28" fill="#17211b" text-anchor="middle">型検査を通る</text>
+<text x="208" y="322" font-size="28" fill="#17211b" text-anchor="middle">全プログラム</text>
+<line x1="378" y1="292" x2="456" y2="292" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="468" y="232" width="320" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="628" y="282" font-size="28" fill="#17211b" text-anchor="middle">Futhark の</text>
+<text x="628" y="322" font-size="28" fill="#17211b" text-anchor="middle">コンパイラ</text>
+<line x1="798" y1="292" x2="876" y2="292" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="888" y="232" width="344" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1060" y="282" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">GPU 向けの</text>
+<text x="1060" y="322" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">高速なコード</text>
+<rect x="48" y="376" width="1184" height="84" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="76" y="428" font-size="26" fill="#17211b">最後の壁：<tspan font-weight="700" fill="#2f6b12">不均一な入れ子並列</tspan><tspan fill="#5d6962">（内側の配列の大きさが毎回変わる形）</tspan>も対応</text>
+<circle cx="62" cy="526" r="7" fill="#2f6b12"/>
+<text x="84" y="536" font-size="28" fill="#17211b">最後の課題を共同研究の成果で解決</text>
+<circle cx="62" cy="586" r="7" fill="#2f6b12"/>
+<text x="84" y="596" font-size="28" fill="#17211b">型検査器を書き直し、言語の穴を塞いだ</text>
+<circle cx="62" cy="646" r="7" fill="#c4501a"/>
+<text x="84" y="656" font-size="28" fill="#17211b">AI 時代のコンパイラ実装に作者は迷い</text>
+<rect x="860" y="490" width="372" height="182" rx="12" fill="#e3eeda"/>
+<text x="1046" y="598" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">約10年</text>
+<text x="1046" y="648" font-size="26" fill="#5d6962" text-anchor="middle">最初の公開から 1.0 まで</text>
+</g>
+</svg>

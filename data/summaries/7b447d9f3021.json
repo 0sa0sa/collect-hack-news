@@ -1,0 +1,26 @@
+{
+ "id": "7b447d9f3021",
+ "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+ "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51036098",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:14:31Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "Reuters の記事本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。コメントによると、アムステルダム地方裁判所が Meta に対し、オランダでのスマートグラス（カメラやマイクを内蔵した眼鏡型の端末）の販売停止を命じました。訴えたのはオランダの団体 Offlimits と The Firewall で、判断の根拠は EU のプライバシー法 GDPR（EU の個人データ保護規則。オランダでは AVG として実施）だとされています。あるコメントは、眼鏡ブランドを持つ Luxottica も訴えられていたと指摘しています。\n\nコメントで引用された判決文によると、販売停止は 1 月 18 日からですが、オランダ在住者をたどれる映像や音声を処理すること（AI モデルの学習に使うことを含む）は即時に禁じられ、GDPR 上の有効な法的根拠がない限り続きます。従わなければ 1 日 10 万ユーロ、上限 1,000 万ユーロの制裁金が科されるといいます。今回の命令は仮の救済措置で、Meta は控訴できるという説明もありました。\n\n裁判所は、普通の眼鏡と見分けにくいため、周りの人が「撮られているか」を自分で判断する負担を負わされ、公共の場で安心して過ごせなくなる点を重く見たとされています。",
+ "points": [
+  "本文は取得できず、以下はコメントから分かる内容に限る",
+  "オランダの裁判所が Meta にスマートグラスの販売停止を命じたとされる",
+  "根拠は EU の GDPR で、EU 全体に影響する可能性を指摘する声がある",
+  "撮影データの処理や AI 学習への利用は即時禁止、販売停止は 1 月 18 日から",
+  "違反時の制裁金は 1 日 10 万ユーロ、上限 1,000 万ユーロとされる"
+ ],
+ "why_you": "一致した興味トピックはありませんが、AI の学習データをどう集めるかと、プライバシー法がどこまで規制するかが交わる事例として参考になります。",
+ "discussion": "賛成する声が多く、「気味が悪い」「プライバシーにとって前進だ」という評価や、他国や EU 全体に広がると見る意見が目立ちます。判決が挙げた「普通の眼鏡と区別できない」という理由を支持するコメントもあります。一方で、スマホや防犯カメラ、ドライブレコーダー、ドアホンのカメラなど撮影機器はすでに至る所にあるのに、なぜ眼鏡だけを対象にするのかという疑問も多く出ています。ほかに「上限 1,000 万ユーロは Meta には安い」「販売を止めても輸入で手に入る」「Amazon では隠しカメラ眼鏡が売られている」と実効性を疑う声、録画中ランプの義務化で十分という案、欧州の過剰規制だという批判、障害のある人の支援に役立つ技術を潰すべきでないという意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">判決の 2 つの命令（コメントより）</text><rect x=\"420\" y=\"130\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">アムステルダム地裁</text><line x1=\"520\" y1=\"230\" x2=\"330\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"680\" y1=\"230\" x2=\"870\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs><rect x=\"110\" y=\"340\" width=\"440\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"405\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">販売停止</text><text x=\"330\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">1月18日から</text><rect x=\"650\" y=\"340\" width=\"440\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"870\" y=\"405\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">データ処理禁止</text><text x=\"870\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">AI学習も含め即時</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">根拠: EU の GDPR</text></svg>",
+ "diagram_caption": "コメントが伝える判決の 2 つの命令",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

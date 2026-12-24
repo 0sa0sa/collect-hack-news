@@ -1,0 +1,33 @@
+{
+ "id": "b6d25161d8d5",
+ "url": "https://www.youtube.com/watch?v=xZ8RDsTFksg",
+ "title": "Unlocking the power of SQLite with coffi (JDK 22 FFI)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/vhwecq/unlocking_power_sqlite_with_coffi_jdk_22",
+ "picked_on": "2026-12-24",
+ "fetched_at": "2026-12-24T22:11:09Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "この動画は、Clojure Days での講演を収めたものです。講演者は、ClojureからSQLiteのC言語のAPIを直接呼ぶ方法を紹介しています。使うのは coffi というライブラリで、JDK 22 の FFI（Javaから、ほかの言語で書かれたネイティブなコードを呼び出す仕組み）の上に作られています。JavaやCのコードを1行も書かずに、Clojureだけで呼び出しを書けるのが特徴です。記事の本文は取得できなかったため、この要約は動画の概要欄と自動生成字幕をもとにしています。\n\n講演者が自分でドライバを書いたきっかけは、職場で作っている巨大なスプレッドシート型のアプリです。このアプリは、画面が描き変わるたび、操作があるたびにデータベースへ問い合わせます。そのためデータベースには速さが求められました。もう一つの理由は、汎用の JDBC（Javaからデータベースにつなぐ標準の仕組み）が、主にネットワーク越しのデータベースを想定していることです。SQLiteにしかない機能の多くは、JDBCからは使えないか、使えても扱いにくいといいます。一方で、SQLiteのC APIはシンプルで、資料もよく整っています。\n\ncoffi では、マクロを使ってC関数の引数と戻り値の型を書けば、その関数を呼べるようになります。メモリを確保するときは「アリーナ」（範囲を区切ってまとめて管理するメモリ領域）を使います。講演者が作った「SQLite for CLJ」は、Clojureで約1,500行の小さなライブラリです。すでに本番環境で使われていますが、まだプレビュー版なので、APIは変わる可能性があるそうです。講演者が特に好きな機能として挙げたのは、Clojureで書いた関数をSQLの中から呼べるアプリケーション関数です。この関数は REPL（対話的にコードを実行する環境）でその場で定義し直せて、データベースを再起動しなくても結果が変わります。",
+ "points": [
+  "coffi は JDK 22 の FFI を使い、Clojure だけでCライブラリを呼べるようにする",
+  "JDBC は主にネットワーク型DB向けで、SQLite 固有の機能を使いにくい",
+  "SQLite のC APIはシンプルで資料が多く、直接つなぐ方が楽なことが多い",
+  "SQLite for CLJ は約1,500行で本番利用されているが、まだプレビュー版",
+  "Clojure で書いた関数をSQLから呼べ、REPLで再定義すればすぐ反映される"
+ ],
+ "why_you": "データベースのドライバ層の作りと、1台のマシンの性能を上げて速くする（垂直スケーリングの）考え方を扱っており、インフラやデータベースの選び方・使い方に関心がある人に関係します。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='70' font-size='40' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>ClojureからSQLiteへの2つの経路</text><rect x='60' y='280' width='260' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='190' y='345' font-size='32' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>Clojure</text><rect x='880' y='280' width='260' height='110' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1010' y='345' font-size='30' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>SQLite C API</text><rect x='420' y='140' width='360' height='100' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='190' font-size='30' text-anchor='middle' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>JDBC 経由</text><text x='600' y='226' font-size='28' text-anchor='middle' fill='#c4501a' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>層が多く機能が限られる</text><rect x='420' y='430' width='360' height='100' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='480' font-size='30' text-anchor='middle' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>coffi（JDK 22 FFI）</text><text x='600' y='516' font-size='28' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>C関数を直接呼ぶ</text><line x1='320' y1='310' x2='420' y2='200' stroke='#5d6962' stroke-width='4'/><line x1='780' y1='200' x2='880' y2='310' stroke='#5d6962' stroke-width='4'/><line x1='320' y1='360' x2='420' y2='470' stroke='#2f6b12' stroke-width='5'/><line x1='780' y1='470' x2='880' y2='360' stroke='#2f6b12' stroke-width='5'/><text x='600' y='610' font-size='28' text-anchor='middle' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>SQLから呼べるClojure関数も使える</text></svg>",
+ "diagram_caption": "JDBC経由とcoffiでC APIを直接呼ぶ経路の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=xZ8RDsTFksg",
+  "title": "Unlocking the power of SQLite with coffi (JDK 22 FFI)",
+  "publisher": "Clojure Days",
+  "minutes": 6,
+  "captions": "auto"
+ }
+}

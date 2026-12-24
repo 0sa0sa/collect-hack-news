@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">Opus 5.6が「見下し度」首位に</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">評価モデルの判定では5.5を抜いたが、差はまだ有意未満</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="232" width="150" height="76" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="123" y="280" font-size="28" fill="#17211b" text-anchor="middle">返答A</text>
+<rect x="48" y="330" width="150" height="76" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="123" y="378" font-size="28" fill="#17211b" text-anchor="middle">返答B</text>
+<line x1="202" y1="270" x2="244" y2="300" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="202" y1="368" x2="244" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="250" y="250" width="260" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="380" y="308" font-size="28" fill="#17211b" text-anchor="middle" font-weight="bold">評価モデル Jev</text>
+<text x="380" y="352" font-size="26" fill="#5d6962" text-anchor="middle">どちらが見下す？</text>
+<line x1="514" y1="320" x2="554" y2="320" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="560" y="250" width="260" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="690" y="308" font-size="28" fill="#17211b" text-anchor="middle" font-weight="bold">Eloで順位化</text>
+<text x="690" y="352" font-size="26" fill="#5d6962" text-anchor="middle">勝敗を点数に</text>
+<text x="48" y="444" font-size="26" fill="#5d6962">71対戦 → 5.6が5.5を抜いて首位</text>
+<rect x="860" y="232" width="372" height="212" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1046" y="280" font-size="26" fill="#5d6962" text-anchor="middle">5.6のリード（95%区間）</text>
+<text x="1046" y="352" font-size="46" fill="#c4501a" text-anchor="middle" font-weight="bold">−0.3〜+66.1</text>
+<text x="1046" y="412" font-size="26" fill="#17211b" text-anchor="middle">点。ゼロをまたぐ</text>
+<rect x="48" y="476" width="1184" height="196" rx="12" fill="#e3eeda"/>
+<circle cx="84" cy="516" r="8" fill="#2f6b12"/>
+<text x="108" y="526" font-size="28" fill="#17211b">判定は評価LLMが2つの返答を比較</text>
+<circle cx="84" cy="576" r="8" fill="#2f6b12"/>
+<text x="108" y="586" font-size="28" fill="#17211b">対戦は71回だけで差は有意に届かず</text>
+<circle cx="84" cy="636" r="8" fill="#2f6b12"/>
+<text x="108" y="646" font-size="28" fill="#17211b">単独採点で0.5超えは700件中0件</text>
+</g>
+</svg>

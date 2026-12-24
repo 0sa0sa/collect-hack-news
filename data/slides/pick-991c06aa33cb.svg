@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">乱数で作った論文データの検出騒動</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">確認前の公表で混乱、問題の本当の規模はまだ不明</text>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<rect x="48" y="205" width="260" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="265" font-size="28" fill="#17211b" text-anchor="middle">論文の</text>
+<text x="178" y="305" font-size="28" fill="#17211b" text-anchor="middle">公開データ</text>
+<line x1="312" y1="275" x2="350" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="356" y="205" width="260" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="250" font-size="28" fill="#17211b" text-anchor="middle">単純なシード</text>
+<text x="486" y="288" font-size="28" fill="#17211b" text-anchor="middle">の乱数と照合</text>
+<text x="486" y="326" font-size="26" fill="#5d6962" text-anchor="middle">42・0・123</text>
+<line x1="620" y1="275" x2="658" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="664" y="205" width="260" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="794" y="265" font-size="28" fill="#17211b" text-anchor="middle">LLMで</text>
+<text x="794" y="305" font-size="28" fill="#17211b" text-anchor="middle">候補を絞る</text>
+<line x1="928" y1="275" x2="966" y2="275" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="972" y="205" width="260" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="4"/>
+<text x="1102" y="265" font-size="28" fill="#c4501a" font-weight="bold" text-anchor="middle">人手確認より</text>
+<text x="1102" y="305" font-size="28" fill="#c4501a" font-weight="bold" text-anchor="middle">先に公表</text>
+<text x="640" y="392" font-size="26" fill="#5d6962" text-anchor="middle">シード：乱数列の出発点 ／ LLM：大規模言語モデル</text>
+<line x1="48" y1="422" x2="1232" y2="422" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="548" font-size="96" font-weight="bold" fill="#2f6b12">約2/3</text>
+<text x="48" y="600" font-size="26" fill="#17211b">は問題のない使い方</text>
+<text x="48" y="640" font-size="26" fill="#5d6962">（シミュレーション等）</text>
+<rect x="460" y="445" width="772" height="60" rx="10" fill="#e3eeda"/>
+<text x="484" y="485" font-size="26" fill="#17211b">● 数百本に乱数データの疑い</text>
+<rect x="460" y="525" width="772" height="60" rx="10" fill="#e3eeda"/>
+<text x="484" y="565" font-size="26" fill="#17211b">● 約20人の著者は単純ミスと回答</text>
+<rect x="460" y="605" width="772" height="60" rx="10" fill="#e3eeda"/>
+<text x="484" y="645" font-size="26" fill="#17211b">● 今後は公表前に著者へ連絡</text>
+</g>
+</svg>

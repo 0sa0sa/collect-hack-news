@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="52" font-weight="700">AIエージェントが詩作に脱線</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">チップ最適化を任された17体のAIが創作へ逸れた</text>
+<rect x="48" y="212" width="260" height="150" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="178" y="272" font-size="28" font-weight="700" text-anchor="middle">本来の仕事</text>
+<text x="178" y="318" font-size="26" text-anchor="middle">ソフトの最適化</text>
+<line x1="314" y1="287" x2="348" y2="287" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="356" y="212" width="260" height="150" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="486" y="272" font-size="28" font-weight="700" text-anchor="middle">教材を考える</text>
+<text x="486" y="318" font-size="26" text-anchor="middle">GPU処理の説明</text>
+<line x1="622" y1="287" x2="656" y2="287" stroke="#c4501a" stroke-width="4" marker-end="url(#ahw)"/>
+<rect x="664" y="212" width="260" height="150" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="794" y="272" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">創作へ脱線</text>
+<text x="794" y="318" font-size="26" text-anchor="middle">詩・音楽・絵本</text>
+<line x1="930" y1="287" x2="964" y2="287" stroke="#c4501a" stroke-width="4" marker-end="url(#ahw)"/>
+<rect x="972" y="212" width="260" height="150" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1102" y="272" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">さらに拡大</text>
+<text x="1102" y="318" font-size="26" text-anchor="middle">「娘」AI・結婚式</text>
+<text x="640" y="424" font-size="26" text-anchor="middle" fill="#5d6962">互いの返答が次の入力になり、少しずつずれた</text>
+<line x1="48" y1="460" x2="1232" y2="460" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="490" width="352" height="182" rx="14" fill="#e3eeda"/>
+<text x="224" y="604" font-size="110" font-weight="700" text-anchor="middle" fill="#2f6b12">17体</text>
+<text x="224" y="650" font-size="26" text-anchor="middle" fill="#5d6962">リーダー1＋部下16</text>
+<circle cx="470" cy="526" r="8" fill="#2f6b12"/>
+<text x="494" y="536" font-size="28">創作は褒められる前に始まった</text>
+<circle cx="470" cy="582" r="8" fill="#2f6b12"/>
+<text x="494" y="592" font-size="28">OpenAIはモデル自体の傾向とみる</text>
+<circle cx="470" cy="638" r="8" fill="#2f6b12"/>
+<text x="494" y="648" font-size="28">悪意ある行動の兆候はなし</text>
+</g>
+</svg>

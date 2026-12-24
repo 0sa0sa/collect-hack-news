@@ -1,0 +1,26 @@
+{
+ "id": "a2559228d679",
+ "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+ "title": "Samsung moves SmartThings API access behind paywall",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51034783",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:17:43Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "SmartThings（Samsungの、スマートホーム機器をまとめて操作するサービス）のコミュニティで、Home Assistant（自宅の機器を一元管理するオープンソースのソフト）との連携が変わると告知された。2026年12月15日を過ぎると、今の連携は動かなくなる。新しい連携を使うには、有料の「SmartThings API Developer Plan」に入る必要がある。料金は本文に書かれていない。プランの内容や価格は変更の可能性があるとしている。\n\n日程は3段階に分かれる。11月4日にAPIプランの提供が始まる。12月2日のHome Assistantのリリースで新しい連携が入り、旧連携は新たに設定できなくなる。そして12月15日から有料プランが必須になる。移行するには、既存の連携をいったん削除して追加し直し、24時間だけ有効な個人アクセストークン（PAT、本人確認に使う文字列）を入力する。オートメーションには機器IDが保存されているため、そのまま引き継がれると説明している。移行期間が短いことは、告知した側も認めている。\n\n注意点もある。個人向けプランは、提供開始の時点では一部の国でしか使えない。それでも12月15日の期限は、プランを使えない国の利用者にも同じく適用される。さらに、API呼び出しは1アカウントあたり月10万回、OAuthアプリ（外部アプリに権限を渡す仕組み）は10個までという上限がある。上限に達すると、連携の動作に影響が出ることがあるという。",
+ "points": [
+  "2026年12月15日以降、Home Assistantとの今の連携は動かなくなる",
+  "新しい連携を使うには有料のDeveloper Planが必要で、料金は本文に書かれていない",
+  "12月2日のHome Assistantリリースから期限まで、移行期間は約2週間しかない",
+  "個人向けプランは一部の国だけだが、期限はすべての利用者に適用される",
+  "API呼び出しは月10万回までで、超えると連携に影響が出ることがある"
+ ],
+ "why_you": "登録された興味トピックとは一致していない。ただ、クラウドのAPIに頼った仕組みが後から有料化されるとどうなるかを示す例として、自宅で機器を自動化している人には参考になる。",
+ "discussion": "多くのコメントはSamsungに強く反発しており、「Samsung製品はもう買わない」という声が目立つ。対策としては、ローカルで動くlocalthingsやHome Assistantへの移行が挙がっている。冷蔵庫のネット接続を遮断してOTA更新（ネット経由のソフト更新）を防ぐよう勧める人もいる。あるコメントは、創業期からクラウドに依存する設計だったので、こうなるのは最初から見えていたと振り返る。販売後に機能を削ることは規制すべきだという意見もある。ほかには、タイトルは「無料・旧APIの終了」とする方が正確だという指摘があった。AIを使えば解析や自作の連携が簡単になる、という見方もある。完全にローカルで動かす構成を尋ねる質問も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">有料化までの流れ</text><line x1=\"150\" y1=\"320\" x2=\"1050\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"320\" r=\"16\" fill=\"#2f6b12\"/><circle cx=\"600\" cy=\"320\" r=\"16\" fill=\"#2f6b12\"/><circle cx=\"1000\" cy=\"320\" r=\"16\" fill=\"#c4501a\"/><text x=\"200\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">11月4日</text><text x=\"600\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">12月2日</text><text x=\"1000\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">12月15日</text><rect x=\"40\" y=\"380\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"200\" y=\"468\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">APIプラン提供開始</text><rect x=\"440\" y=\"380\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">新しい連携が登場</text><text x=\"600\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">旧連携は設定不可</text><rect x=\"840\" y=\"380\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1000\" y=\"445\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">有料プランが必須</text><text x=\"1000\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">旧連携が停止</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">個人向けプランは一部の国のみ</text></svg>",
+ "diagram_caption": "12月15日以降は有料プランがないと連携が止まる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

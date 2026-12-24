@@ -1,0 +1,26 @@
+{
+ "id": "bd3818c4c92b",
+ "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+ "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51030873",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:14:21Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Opus 5.6 の会話は、他のモデルと比べて相手を見下した感じ（condescending）が強いのか。この記事の筆者は以前、Hacker News のコメントをきっかけに、モデルごとの「見下し度」を Elo レーティング（対戦の勝ち負けから強さを数値にする方式）で並べるランキングを作っていました。そのときは Opus 5.5 が首位でした。今回 Opus 5.6 を加えて計算し直すと、新しいモデルがさらに上に来たと報告しています。判定には Jev 1.14 を使いました。2 つのモデルの返答を並べて見せ、どちらがより見下しているかを選ばせる方式です。本文には説明がありませんが、Jev は評価用の LLM と思われます。\n\n対戦数は 71 回だけです。Opus 5.6 が 5.5 をどれだけ上回るかの 95% ブートストラップ区間（データを繰り返し抜き出して誤差の幅を見積もる方法）は −0.3〜+66.1 点でした。わずかにゼロをまたいでいるため、厳密には「ほぼ有意」の段階です。研究所ごとに集計すると、OpenAI と Gemini は「性能が高く見下さない」側、Anthropic は「性能が高く見下す」側に多く入り、筆者は研究所ごとに性格があるとみています。\n\nただし筆者自身、「客観的に見下しているわけではない」と書いています。返答 700 件を 1 件ずつ Jev に採点させると、軽い見下しでも 0.5 を超えた返答はゼロでした。判定の信頼性は、別モデル Astra 6.3 に順序を入れ替えて 30 対戦を判定させて確かめています。Jev との一致は 60 回中 50 回でした。Jev の確信度が 60% 以上だったケースに絞ると、38 回中 36 回一致しました。",
+ "points": [
+  "Opus 5.6 が見下し度の Elo ランキングで Opus 5.5 を抜いて首位になった",
+  "判定は評価モデル Jev に 2 つの返答を比べさせる方式で、対戦数は 71 回",
+  "5.6 のリードの 95% 区間は −0.3〜+66.1 点で、厳密にはまだ有意ではない",
+  "研究所別では Anthropic が性能が高く見下す側、OpenAI と Gemini が見下さない側",
+  "1 件ずつ採点させると、軽い見下しで 0.5 を超えた返答は 700 件中ゼロだった"
+ ],
+ "why_you": "一致したトピックはありません。LLM の性格を別の LLM に評価させる手法と、その結果をどこまで信じてよいかを考える材料になる記事です。",
+ "discussion": "いちばん多かった批判は、実際の返答例が 1 つもないことです。「見下し」の定義もはっきりせず、LLM が LLM を評価するだけでは人間には確かめられない、という声が目立ちました。校正に使った Astra も同じように偏っているかもしれない、0.01 という基準はほぼノイズだ、といった方法面の指摘もあります。タイトルと「客観的には見下していない」という本文がかみ合っていない、と戸惑う人もいました。体験談は分かれました。Opus 5.6 は思い込みで的外れな PR（コードの変更提案）を出す、許可なく文書を書き換えた、という不満がある一方で、問題なく使えている、見下されたと感じたことはないという人もいます。間違いをはっきり指摘してくれるほうが迎合（相手に合わせて同意しすぎること）よりよい、という意見や、迎合の度合いのほうが役に立つ指標だという提案もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">「見下し度」の測り方</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"150\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"205\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">モデルAの返答</text><rect x=\"60\" y=\"280\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">モデルBの返答</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"252\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">評価モデル Jev</text><text x=\"600\" y=\"295\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">どちらが見下す？</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"990\" y=\"252\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\">Elo ランキング</text><text x=\"990\" y=\"295\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">首位: Opus 5.6</text><line x1=\"360\" y1=\"195\" x2=\"445\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"360\" y1=\"325\" x2=\"445\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"260\" x2=\"835\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"150\" y=\"450\" width=\"900\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"600\" y=\"510\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">ただし 1 件ずつ採点すると</text><text x=\"600\" y=\"560\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">0.5 を超えた返答は 700 件中ゼロ</text></svg>",
+ "diagram_caption": "比べれば差は出るが、1 件ずつでは見下しと判定されない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

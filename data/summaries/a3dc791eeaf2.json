@@ -1,0 +1,26 @@
+{
+ "id": "a3dc791eeaf2",
+ "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+ "title": "Getting Started with Open Models",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=50991550",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-24T22:16:23Z",
+ "status": "ok",
+ "reading_minutes": 21,
+ "summary": "この記事は、オープンウェイトLLM（重みを誰でもダウンロードできる言語モデル）をすぐに試し始めたい人向けの入門ガイドです。筆者は自分の好みで書いた手引きだと断っています。まず道具の構成を整理しています。Claude Code のような道具は「ハーネス」（エージェントの反復処理、ツール呼び出し、文脈管理を担うプログラム）にすぎず、Opus などは「モデル」にすぎません。両者の間には推論API（モデルを呼び出すサーバー）があります。筆者は、これらはどれも差し替えられる部品だと説明しています。\n\n最先端級のオープンモデルを自前で動かすには、数十万ドルから数百万ドル規模の機材が要ります。そこで筆者は OpenRouter（多数のモデルを一つのAPIと前払い残高で使えるサービス）に10〜20ドルを入れ、OpenCode などのハーネスから使うことを勧めています。高性能が必要な場面には Kimi K3、日常の用途には安い Flash 系モデルを挙げています。また、従量課金のAPIを使うと、用途に合ったモデルを選ぶ力が身につくと主張しています。手元のPCで動かす場合は LM Studio（GUI付きのローカル推論ソフト）と Hugging Face（モデルの配布サイト）から始め、量子化版（精度を少し落として容量を減らしたもの）を選ぶよう助言しています。\n\n後半はプライバシーと安全の話です。監視、ガードレール（出力の制限）、ログ記録は主に推論API側で行われると筆者は指摘しています。本当に機密性の高いものは、他人のAPIに送るべきではないとしています。また、モデルの重み自体はコードを含まず、実際に危ないのはツールを実行できるハーネスの側なので、既定の権限設定を確認するよう注意を促しています。",
+ "points": [
+  "ハーネス・推論API・モデルは別々の部品で、それぞれ差し替えられる",
+  "大型モデルはOpenRouterに少額を入れ、手持ちのハーネスから試すのが近道",
+  "ローカルで動かすならLM Studioと量子化版モデルから始めるのがよい",
+  "小型のローカルモデルでも、SQL作成のような日常作業には十分だとしている",
+  "監視やログは推論API側で起きる。危険なのは重みではなくハーネスの権限"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AIエージェントの仕組みや、特定企業に縛られないAI利用の方法を一通り見渡せる入門記事です。",
+ "discussion": "多くのコメントは、記事に情報を補ったり別の道具を勧めたりしています。たとえば次のような指摘があります。llama.cpp には付属のサーバーがあり、Web画面とAPIを持つので、別のフロントエンドは要らない。LM Studio より Unsloth Desktop など別の推論ソフトがよい。27B の密なモデルはもう古く、MoE（一部の専門家だけを動かす構造）の新しいモデルの方が速い。記事に足してほしい内容として、サンドボックス（隔離実行）や、GGUF・量子化の解説を求める声もありました。費用については意見が分かれています。同じ20ドルなら大手の定額プランの方が多く使えるとして、APIの方が安いという主張を疑う声があります。一方で、少額で長く使えるという経験談もあります。そのほか、Wikipedia を使ったRAG（外部資料を検索して回答に使う手法）で精度が上がったという報告や、Claude の定額プランを他のハーネスで使えるかという質問がありました。冒頭の「主観的な手引き」という前置きで読むのをやめたという反応もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>AIエージェントは差し替えできる部品</text><rect x='80' y='120' width='560' height='130' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='360' y='175' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#2f6b12'>ハーネス</text><text x='360' y='220' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>OpenCode・Goose など</text><line x1='360' y1='252' x2='360' y2='298' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='80' y='300' width='560' height='130' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='360' y='355' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#c4501a'>推論API</text><text x='360' y='400' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ログ・制限はここで起きる</text><line x1='360' y1='432' x2='360' y2='478' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='80' y='480' width='560' height='130' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='360' y='535' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#2f6b12'>モデル</text><text x='360' y='580' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Kimi・Qwen など</text><text x='930' y='175' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>モデルを動かす場所</text><rect x='720' y='210' width='420' height='160' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='930' y='270' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>他人の機材</text><text x='930' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>OpenRouter 経由</text><rect x='720' y='420' width='420' height='160' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='930' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>自分の機材</text><text x='930' y='530' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>LM Studio で実行</text><line x1='642' y1='350' x2='716' y2='300' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='642' y1='390' x2='716' y2='490' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/></svg>",
+ "diagram_caption": "3つの層と、モデルを動かす2つの選択肢",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
