@@ -1,0 +1,236 @@
+{
+ "day": "2026-12-24",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v1",
+ "items": [
+  {
+   "id": "9864b7bb0c22",
+   "url": "https://github.com/erfanzar/inferrex",
+   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+   "verdict": "skip",
+   "reason": "Apple Silicon の Metal 専用エンジンで、測定対象も 46 GiB のモデルです。Linux の CPU だけの Docker では動きません。",
+   "safety": "作者のリポジトリにソースがあり、セキュリティ上の懸念は特にありません。動かせる環境がないため skip とします。"
+  },
+  {
+   "id": "adb590903310",
+   "url": "https://news.ycombinator.com/item?id=51027707",
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "verdict": "skip",
+   "reason": "有料 API のモデルの振る舞いについての体験談で、手元で動かすものがありません。",
+   "safety": "CTF の解析を有料モデルに頼む話で、再現には有料サービスとアカウントが要ります。"
+  },
+  {
+   "id": "9ac80bf31458",
+   "url": "https://news.ycombinator.com/item?id=51025030",
+   "title": "Tell HN: Anthropic doesn't need you forever",
+   "verdict": "skip",
+   "reason": "企業戦略についての投稿者の意見で、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "1ffeee18f820",
+   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+   "title": "Making sense of Anthropic's crypto dump",
+   "verdict": "skip",
+   "reason": "公開されたノートの証明が何を保証するかを論じた記事です。主張の中心は M2 や Zen 5 の実機での漏洩観測と理論の考察なので、CPU だけのコンテナでは Before/After を数字で比べられません。",
+   "safety": "サイドチャネルの観測には特定の実機が要ります。悪用手順を公開する性質の記事ではありませんが、どのみち再現できないため skip とします。"
+  },
+  {
+   "id": "617ee0370bec",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "verdict": "skip",
+   "reason": "Firecracker には KVM、gVisor には runsc のランタイム設定が要ります。Docker コンテナの中から比べることはできません。",
+   "safety": "どちらもホストの特権設定（/dev/kvm や runtime の登録）を要し、サンドボックスの隔離を弱めかねないため実施しません。"
+  },
+  {
+   "id": "1c3b0f047656",
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "verdict": "skip",
+   "reason": "企業内の働き方を紹介するニュースで、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "9ffd105195e7",
+   "url": "https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports",
+   "title": "Please just email me security reports",
+   "verdict": "skip",
+   "reason": "脆弱性の報告を巡る恐喝まがいのメールについての投稿で、動かすものがありません。",
+   "safety": "第三者のシステムの脆弱性に関わる話です。再現や検証は一切しません。"
+  },
+  {
+   "id": "1687bec8b935",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "verdict": "skip",
+   "reason": "HN の感情を集計した個人の可視化ページです。追試には HN API からの収集が要るため、実験のステップをネットワークなしでは組めません。",
+   "safety": "第三者サイトから大量に収集することになるので、スクレイピングとして避けます。"
+  },
+  {
+   "id": "6b2cc429e513",
+   "url": "https://github.com/manurueda/dardo",
+   "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
+   "verdict": "skip",
+   "reason": "macOS（Apple silicon）と Claude の有料プランが要る音声操作エージェントです。",
+   "safety": "画面を見て操作するエージェントで、実機と有料アカウントが要ります。動かせないため skip とします。"
+  },
+  {
+   "id": "5e65840bd2ea",
+   "url": "https://eieio.games/shellvetica/",
+   "title": "Shellvetica",
+   "verdict": "run",
+   "reason": "配布物はフォントファイルだけで、HarfBuzz のシェーピングにかければ CLI からコマンドを入力して出力を取り出せます。本物の Unix コマンドの結果と一致するか、セッションが長くなるとシェーピングのコストがどう増えるか（記事の「20 行を超えると苦しい」という主張）を数字で確かめられます。",
+   "safety": "静的なフォントファイルを HarfBuzz で読むだけで、外部への通信も任意コードの実行もありません。フォントは作者の公式ページから取得し、取得したファイルは他と分けた専用ディレクトリに置きます。",
+   "slug": "shellvetica-font-shell",
+   "kind": "spec",
+   "experiment": "Before は、コンテナ内の本物の bash と coreutils で echo・cut・grep などのコマンド列を実行します。After は、同じコマンド列を「$ cmd \\」の形のテキストにして、uharfbuzz で Shellvetica.ttf にかけてシェーピングし、出力されたグリフ名の列を文字列に戻します。どちらにも同じ 10 種類のコマンドを与え、セッションを 1・5・10・20・40 行と伸ばして比べます。",
+   "metrics": [
+    "コマンド出力の一致率（Before との完全一致の割合、10 コマンド × 各 3 回）",
+    "セッション行数ごとのシェーピング時間（ミリ秒、各行数で 20 回の中央値）",
+    "セッション行数ごとの最大常駐メモリ（MB、/usr/bin/time で測定、各 5 回）",
+    "シェーピングに失敗する、または出力が崩れる最初の行数（行）"
+   ],
+   "fetch": [
+    "https://eieio.games/shellvetica/ で配布されているフォントファイル",
+    "pip: uharfbuzz（最新版）",
+    "apt: coreutils, time"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "5e9fc312fda6",
+   "url": "https://news.ycombinator.com/item?id=51020354",
+   "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+   "verdict": "skip",
+   "reason": "AI の規制の行方についての意見を募る投稿で、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "dab1bb9ce3bb",
+   "url": "https://github.com/minimaxir/hacker-news-undocumented",
+   "title": "Undocumented Hacker News Features",
+   "verdict": "skip",
+   "reason": "HN というサイトの仕様をまとめた一覧で、確かめるには第三者のサイトを操作するしかありません。",
+   "safety": "他人のサービスに向けて操作することになるので実施しません。"
+  },
+  {
+   "id": "92673460c6fa",
+   "url": "https://spritely.institute/news/spritely-goblins-v0-19-0-end-to-end-encrypted-relays.html",
+   "title": "Spritely Goblins v0.19.0: End-to-end encrypted relays",
+   "verdict": "skip",
+   "reason": "Guile 版 Goblins と、Noise を使うリレーの依存関係（fibers、gnutls、暗号ライブラリなど）を 30 分以内に揃えられるか不確かです。旧 prelay と新リレーを同じ条件で比べる構成も確定できないため、迷った末に skip とします。",
+   "safety": "ローカルのループバックだけで完結させられるので、安全面の問題はありません。見送るのは実現性の理由だけです。"
+  },
+  {
+   "id": "09183d71c14f",
+   "url": "https://luminousmen.com/post/the-joy-of-missing-out/",
+   "title": "The Joy of Missing Out",
+   "verdict": "skip",
+   "reason": "情報との付き合い方についてのエッセイで、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "2782f41ae178",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+   "title": "Moonshot Kimi 3.2 Flash",
+   "verdict": "skip",
+   "reason": "営業経由でしか使えない有料 API のモデルです。",
+   "safety": "アカウントと API キーが要るので動かせません。"
+  },
+  {
+   "id": "0aa5aa471233",
+   "url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+   "title": "Investigating Pangram's false positives and building my own AI detector",
+   "verdict": "skip",
+   "reason": "Pangram は有料の外部サービスで、筆者が作った検出器も公開されていません。",
+   "safety": "外部サービスへの大量の問い合わせや、検出の回避手順の再現になるので実施しません。"
+  },
+  {
+   "id": "a260181e7335",
+   "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+   "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
+   "verdict": "skip",
+   "reason": "macOS・iOS 向けの仮想化アプリで、新機能も macOS 27 の Apple Virtualization に依存しています。",
+   "safety": "実機の Mac が要るため動かせません。"
+  },
+  {
+   "id": "5df5457a4b1b",
+   "url": "https://huggingface.co/zai-org/GLM-5.4",
+   "title": "GLM-5.4 Weights Released",
+   "verdict": "skip",
+   "reason": "兆パラメータ級に匹敵するとされる巨大なモデルの重みで、2 GB をはるかに超え、GPU も要ります。",
+   "safety": "重みは公式の Hugging Face にありますが、サイズの点で動かせません。"
+  },
+  {
+   "id": "6fae9dba8238",
+   "url": "https://www.filfre.net/2026/12/baldurs-gate-ii/",
+   "title": "Baldur's Gate II",
+   "verdict": "skip",
+   "reason": "ゲーム史の回顧記事で、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "217e58316a2b",
+   "url": "https://plicara.ai/essays/bitter-lesson-still-upon-us/",
+   "title": "The bitter lesson is still upon us",
+   "verdict": "skip",
+   "reason": "AI 開発についての論考で、紹介している実験も最先端の有料モデルが前提です。",
+   "safety": "有料 API が要り、手元では再現できません。"
+  },
+  {
+   "id": "94d40cfde3be",
+   "url": "https://yle.fi/a/74-20263893",
+   "title": "Air Force shoots down probable drone suspected of violating Finnish airspace",
+   "verdict": "skip",
+   "reason": "軍事に関するニュースで、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "d7b2a8416ffc",
+   "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+   "title": "Beating optimized CUDA with ordinary Rust",
+   "verdict": "skip",
+   "reason": "主張の中心は NVIDIA GPU での性能で、CPU だけでは確かめられません。書き換えた BLAKE3 が手に入るかどうかも記事からは分かりません。",
+   "safety": "安全面の懸念はありませんが、GPU が要るため skip とします。"
+  },
+  {
+   "id": "0865b1b6622e",
+   "url": "https://tech.marksblogg.com/ms-buildings-2026-11.html",
+   "title": "Microsoft's 1.4B Buildings",
+   "verdict": "run",
+   "reason": "記事の技法は、細かく分かれた圧縮 CSV を DuckDB で Parquet にまとめ直すことです。データは公開されていてアカウント不要なので、小さな国の数ファイルだけに絞れば、ファイルサイズと集計クエリの速さを Before/After で比べられます。",
+   "safety": "Microsoft が公開しているオープンデータで、取得するだけで認証も第三者への負荷もありません。データは他と分けた専用ディレクトリに置き、DuckDB 以外の実行には使いません。",
+   "slug": "duckdb-ms-buildings-parquet",
+   "kind": "cli",
+   "experiment": "一つの小さな国（例: ルクセンブルクやアイスランドに当たる区画）の圧縮 CSV を数十ファイル、合計 1 GB 未満で取得します。Before では、DuckDB の read_csv で圧縮 CSV を直接読み、件数・高さ付きの割合・信頼度の分布を集計します。After では、同じデータを COPY で ZSTD 圧縮の Parquet 1 ファイルにまとめてから、同じクエリを流します。",
+   "metrics": [
+    "ディスク上の合計サイズとファイル数（MB・個）",
+    "同じ 3 種類の集計クエリの実行時間（秒、各 5 回の中央値）",
+    "Parquet への変換にかかる時間と最大メモリ（秒・MB、3 回）",
+    "高さ付き・信頼度付きの件数が両方式で一致するか（件）"
+   ],
+   "fetch": [
+    "pip: duckdb（最新版）",
+    "GlobalMLBuildingFootprints の dataset-links.csv（GitHub の microsoft/GlobalMLBuildingFootprints）と、そこに載っている対象国の圧縮 CSV（数十ファイル、1 GB 未満）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "4ff2811427a8",
+   "url": "https://vimeo.com/127605643",
+   "title": "Farewell ETAOIN SHRDLU – The last day of hot metal typesetting at the NYT (1978)",
+   "verdict": "skip",
+   "reason": "1978 年の組版を記録したドキュメンタリー映像で、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "6a98f64c2a4c",
+   "url": "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
+   "title": "A woman who mapped the moon",
+   "verdict": "skip",
+   "reason": "科学史のエッセイで、動かすものがありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  }
+ ]
+}
