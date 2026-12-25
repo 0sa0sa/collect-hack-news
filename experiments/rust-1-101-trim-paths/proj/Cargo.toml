@@ -1,0 +1,12 @@
+[package]
+name = "pathdemo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# A path dependency outside this workspace (like a vendored or sibling crate):
+# without trim-paths its absolute path ends up in the binary.
+helper = { path = "../helper" }
+
+[workspace]

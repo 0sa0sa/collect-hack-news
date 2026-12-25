@@ -1,0 +1,74 @@
+# Rust 1.101.0 stabilized Cargo's trim-paths (and #[optimize(..)]).
+# before: Rust 1.100.1 (the sandbox image). after: official Rust 1.101.0 tarballs, SHA-256 pinned.
+# The same crate (proj + a path dependency "helper" outside its workspace) is built from three
+# directories that differ only in the "user name"; we count absolute paths left in the binary
+# and compare the binaries' sha256. [fetch] only downloads; every step runs with --network none.
+# `uv run digest term rust-1-101-trim-paths`
+title = "Rust 1.101 の trim-paths: バイナリに残る自分のパスは消えるか"
+
+[fetch]
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Rust 1.100.1: いつものリリースビルド（trim-paths はまだ使えない）"
+show = ["helper/src/lib.rs#L13-L22", "proj/Cargo.toml#L1-L12"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "道具を確かめる（Rust 1.100.1）"
+  cmd = "source env-1.100.sh && rustc --version && cargo --version && uname -m"
+  expect = "rustc 1.100.1"
+
+  [[side.step]]
+  title = "/tmp/u/alice でビルドし、パニック表示とバイナリの中のパスを見る"
+  cmd = "source env-1.100.sh && rm -rf /tmp/u && mkdir -p /tmp/u/alice && cp -r proj helper /tmp/u/alice/ && cd /tmp/u/alice/proj && cargo build --release --offline --locked -q && ./target/release/pathdemo; ./target/release/pathdemo panic; echo '--- strings | grep /tmp/u/'; strings -a target/release/pathdemo | grep /tmp/u/"
+  expect = "panicked at /tmp/u/alice/helper/src/lib.rs"
+
+  [[side.step]]
+  title = "trim-paths を指定してみる（1.100 では不安定機能）"
+  cmd = "source env-1.100.sh && cd /tmp/u/alice/proj && cargo build --release --offline --locked --config 'profile.release.trim-paths=\"object\"'"
+  expect = "feature `trim-paths` is required"
+  exit = 101
+
+  [[side.step]]
+  title = "#[optimize(..)] を使ってみる（1.100 では不安定機能）"
+  cmd = "source env-1.100.sh && cd opt && cargo build --release --offline --locked --color never 2>&1 | grep -E '^error' | sort | uniq -c; exit ${PIPESTATUS[0]}"
+  expect = "E0658"
+  exit = 101
+
+  [[side.step]]
+  title = "3 つのディレクトリでビルドして比べ、10 回ずつビルド時間を測る"
+  cmd = "source env-1.100.sh && python3 measure.py 1.100.1 before/results/trim.json --trim-unsupported"
+  expect = "wrote trim.json"
+
+[[side]]
+name = "after"
+title = "Rust 1.101.0: trim-paths = \"object\" を付けたリリースビルド"
+show = ["opt/src/main.rs#L20-L38"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "道具を確かめる（Rust 1.101.0、公式配布物）"
+  cmd = "source env-1.101.sh && rustc --version && cargo --version && uname -m"
+  expect = "rustc 1.101.0"
+
+  [[side.step]]
+  title = "trim-paths を付けて /tmp/u/alice でビルドし、同じものを見る"
+  cmd = "source env-1.101.sh && rm -rf /tmp/u && mkdir -p /tmp/u/alice && cp -r proj helper /tmp/u/alice/ && cd /tmp/u/alice/proj && cargo build --release --offline --locked -q --config 'profile.release.trim-paths=\"object\"' && ./target/release/pathdemo; ./target/release/pathdemo panic; ./target/release/pathdemo where; echo \"--- strings containing /tmp/u/: $(strings -a target/release/pathdemo | grep -c /tmp/u/)\""
+  expect = "strings containing /tmp/u/: 0"
+
+  [[side.step]]
+  title = "デバッグ情報付きのとき DWARF の comp_dir はどうなるか"
+  cmd = "source env-1.101.sh && cd /tmp/u/alice/proj && for t in '\"none\"' '\"object\"'; do echo \"--- trim-paths=$t\"; cargo build --release --offline --locked -q --config profile.release.debug=true --config \"profile.release.trim-paths=$t\" && readelf --debug-dump=info target/release/pathdemo | grep DW_AT_comp_dir | sed 's/.*: //' | sort -u; done"
+  expect = "/cargo/deps/helper-0.1.0"
+
+  [[side.step]]
+  title = "3 つのディレクトリでビルドして比べ、10 回ずつビルド時間を測る"
+  cmd = "source env-1.101.sh && python3 measure.py 1.101.0 after/results/trim.json"
+  expect = "wrote trim.json"
+
+  [[side.step]]
+  title = "#[optimize(speed / size / none)] の機械語の大きさと速さ"
+  cmd = "source env-1.101.sh && mkdir -p after/results && (cd opt && cargo build --release --offline --locked -q && ./target/release/optdemo /tmp/opt-timing.json) && python3 optsize.py opt/target/release/optdemo /tmp/opt-timing.json after/results/optimize.json"
+  expect = "all 4 copies agree"
