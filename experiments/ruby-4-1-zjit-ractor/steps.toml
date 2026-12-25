@@ -1,0 +1,62 @@
+# Ruby 4.0.10 (before) vs Ruby 4.1.0 (after), same container, same commands.
+# fetch.sh downloads the ruby-lang.org tarballs (sha256 checked), json 3.3.2 and
+# ruby-bench at a pinned commit, and builds everything into .cache/term/.
+# Every step below runs with --network none. `uv run digest term ruby-4-1-zjit-ractor`.
+title = "Ruby 4.0 と 4.1、同じ箱で起動・Ractor・ZJIT を測る"
+
+[fetch]  # the only phase with network
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Ruby 4.0.10"
+dir = "before"
+show = ["bench/ractor_json.rb#L32-L68"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "どの Ruby か、JIT と json を確かめる"
+  cmd = "./ruby ../bench/sanity.rb"
+  expect = "sanity ok"
+
+  [[side.step]]
+  title = "起動時間を測る（各 20 回）"
+  cmd = "python3 -I ../bench/drive.py boot /work/cache/ruby-4.0.10/bin/ruby results/boot.json"
+  expect = "NameError"
+
+  [[side.step]]
+  title = "Ractor と fork で JSON を並列に解析（各 10 回）"
+  cmd = "python3 -I ../bench/drive.py ractor ./ruby results/ractor.json"
+  expect = "pre    fork   N=4"
+
+  [[side.step]]
+  title = "ruby-bench: インタプリタ・YJIT・ZJIT"
+  cmd = "python3 -I ../bench/drive.py jit ./ruby results/jit.json"
+  expect = "ZJIT faster than YJIT on"
+
+[[side]]
+name = "after"
+title = "Ruby 4.1.0"
+dir = "after"
+show = ["bench/ractor_json.rb#L32-L68"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "どの Ruby か、JIT と json を確かめる"
+  cmd = "./ruby ../bench/sanity.rb"
+  expect = "sanity ok"
+
+  [[side.step]]
+  title = "起動時間を測る（各 20 回）"
+  cmd = "python3 -I ../bench/drive.py boot /work/cache/ruby-4.1.0/bin/ruby results/boot.json"
+  expect = "NameError"
+
+  [[side.step]]
+  title = "Ractor と fork で JSON を並列に解析（各 10 回）"
+  cmd = "python3 -I ../bench/drive.py ractor ./ruby results/ractor.json"
+  expect = "pre    fork   N=4"
+
+  [[side.step]]
+  title = "ruby-bench: インタプリタ・YJIT・ZJIT"
+  cmd = "python3 -I ../bench/drive.py jit ./ruby results/jit.json"
+  expect = "ZJIT faster than YJIT on"
