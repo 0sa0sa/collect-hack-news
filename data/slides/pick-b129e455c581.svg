@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">改造ARTEXでCyberGym 89.7%</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">仮説と検証をくり返し、軽量LLMでも高得点と筆者は報告</text>
+
+<rect x="60" y="225" width="220" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="170" y="270" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Planner</text>
+<text x="170" y="308" font-size="26" fill="#5d6962" text-anchor="middle">仕事を立てる</text>
+
+<rect x="600" y="225" width="220" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="710" y="270" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Worker</text>
+<text x="710" y="308" font-size="26" fill="#5d6962" text-anchor="middle">実行して確かめる</text>
+
+<line x1="290" y1="277" x2="588" y2="277" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="440" y="260" font-size="26" fill="#17211b" text-anchor="middle">Intent（依頼）</text>
+
+<rect x="320" y="385" width="220" height="92" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="430" y="425" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">探索グラフ</text>
+<text x="430" y="461" font-size="26" fill="#5d6962" text-anchor="middle">報告が溜まる</text>
+
+<line x1="700" y1="337" x2="552" y2="410" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="650" y="420" font-size="26" fill="#17211b">Fact（報告）</text>
+
+<line x1="318" y1="410" x2="190" y2="340" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="60" y="440" font-size="26" fill="#17211b">次の依頼へ</text>
+
+<rect x="900" y="225" width="332" height="252" rx="16" fill="#e3eeda"/>
+<text x="1066" y="272" font-size="26" fill="#5d6962" text-anchor="middle">CyberGym</text>
+<text x="1066" y="380" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">89.7%</text>
+<text x="1066" y="428" font-size="26" fill="#17211b" text-anchor="middle">実在バグの再現試験</text>
+<text x="1066" y="462" font-size="26" fill="#5d6962" text-anchor="middle">試行条件は不明</text>
+
+<line x1="48" y1="505" x2="1232" y2="505" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="72" cy="541" r="9" fill="#2f6b12"/>
+<text x="96" y="551" font-size="28" fill="#17211b">再現で確かめた指摘だけを脆弱性に登録</text>
+<circle cx="72" cy="596" r="9" fill="#c4501a"/>
+<text x="96" y="606" font-size="28" fill="#17211b">Ghostscriptの問題は解けなかった</text>
+<circle cx="72" cy="651" r="9" fill="#2f6b12"/>
+<text x="96" y="661" font-size="28" fill="#17211b">改造はコード解析や証明レビューなど5つ</text>
+</g>
+</svg>

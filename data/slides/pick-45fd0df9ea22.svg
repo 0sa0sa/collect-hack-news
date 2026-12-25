@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">全部Goで書いたブラウザ Ombrine</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">既存エンジンを使わず、全部をGoで一から実装した初版</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="240" width="200" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="148" y="300" font-size="28" text-anchor="middle" fill="#17211b">Webのデータ</text>
+<line x1="252" y1="290" x2="302" y2="290" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="308" y="240" width="220" height="100" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="418" y="282" font-size="30" font-weight="700" text-anchor="middle" fill="#2f6b12">Goで解析</text>
+<text x="418" y="322" font-size="26" text-anchor="middle" fill="#5d6962">メモリ安全</text>
+<line x1="532" y1="290" x2="582" y2="290" stroke="#2f6b12" stroke-width="4" marker-end="url(#ar)"/>
+<rect x="588" y="240" width="200" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="688" y="300" font-size="28" text-anchor="middle" fill="#17211b">画面に表示</text>
+<rect x="238" y="380" width="360" height="72" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="418" y="426" font-size="26" text-anchor="middle" fill="#c4501a">C言語ライブラリは使わない</text>
+<rect x="840" y="230" width="392" height="230" rx="16" fill="#e3eeda"/>
+<text x="1036" y="284" font-size="26" text-anchor="middle" fill="#5d6962">初の公開版</text>
+<text x="1036" y="384" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">0.1.0</text>
+<text x="1036" y="436" font-size="26" text-anchor="middle" fill="#c4501a">JITなし・プロセス分離なし</text>
+<rect x="48" y="500" width="376" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="48" y="500" width="10" height="160" fill="#2f6b12"/>
+<text x="246" y="566" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">広告遮断・暗号化DNS</text>
+<text x="246" y="614" font-size="26" text-anchor="middle" fill="#5d6962">が最初から有効</text>
+<rect x="452" y="500" width="376" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="452" y="500" width="10" height="160" fill="#2f6b12"/>
+<text x="650" y="566" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">テキストモード、PDF</text>
+<text x="650" y="614" font-size="26" text-anchor="middle" fill="#5d6962">AI操作用MCPも搭載</text>
+<rect x="856" y="500" width="376" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="856" y="500" width="10" height="160" fill="#c4501a"/>
+<text x="1054" y="566" font-size="28" font-weight="700" text-anchor="middle" fill="#c4501a">拡張機能・DRM・</text>
+<text x="1054" y="614" font-size="26" text-anchor="middle" fill="#5d6962">自動更新は非対応</text>
+</g>
+</svg>

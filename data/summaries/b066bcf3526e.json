@@ -1,0 +1,26 @@
+{
+ "id": "b066bcf3526e",
+ "url": "https://zenn.dev/knowledgework/articles/e2e-coverage",
+ "title": "E2E テストのカバレッジ指標に「ページ網羅率」と「RPC(API) 網羅率」を導入する",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/knowledgework/articles/e2e-coverage",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T00:32:09Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "ナレッジワークは、Playwright（ブラウザを自動で操作するテストツール）で動かしている E2E テスト（利用者の操作を最初から最後まで再現するテスト）に、「ページ網羅率」と「RPC 網羅率」という2つの指標を加えた。これまでは「書いたテストケース数÷書くべきテストケース数」でカバレッジを測っていた。しかし分母のリストは人が更新する必要があり、更新漏れやケースの粒度のばらつきで数字が信用しにくくなっていた。複数のチームが同じ基盤を共有し、運用はチームごとに任されていることも背景にある。\n\n新しい指標は、全ページのうちテストで訪れたページの割合と、全 RPC（サーバーの機能を呼び出す API）のうち実際に呼び出したものの割合を見る。分母は Next.js の pages/ ディレクトリと .proto ファイル（API の定義ファイル）から自動で取る。分子はテスト実行時の trace（通信などの記録）から集める。ページは Google Analytics の page_view イベント、RPC は特定のプレフィックスを持つリクエストで判別する。パスに含まれる変数は、全ページの一覧と照らし合わせて正しく置き換える。生データは GCS 経由で BigQuery に保存し、集計はクエリ側で行って、結果を毎日 Slack に通知している。trace を常に取るとログが GB 単位にふくらむので、計測後に削るよう勧めている。\n\n著者が強調するのは、これは実装をどれだけ通ったかの指標であり、テストが十分にあることの保証にはならない点だ。示せるのは「明らかな不足がない」という必要条件だけだという。記事末尾の質問への回答でも、品質を判定する関門の基本は重要な業務の流れを定義することで、この指標はその定義の漏れを見つける補助的なものだとしている。",
+ "points": [
+  "従来のカバレッジは「書くべきケース」の一覧を人が管理するため、更新が漏れると数字が信用できなくなった",
+  "テストで訪れたページの割合と、呼び出した RPC の割合を自動で測る指標を導入した",
+  "分母はソースコードから、分子は Playwright の trace から機械的に集める",
+  "生データを BigQuery に保存してクエリで集計し、毎日 Slack に通知している",
+  "実装を通ったかの指標は十分性を保証せず、明らかな不足がないことを示すだけだと強調している"
+ ],
+ "why_you": "人が管理するテストケース一覧に頼らず、テストの網羅を客観的に測る方法の実例で、テストの品質や仕様の網羅をどう確かめるかに関心がある人に直接役立つ。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>E2E テストの実装網羅率を自動で測る</text><rect x='60' y='150' width='400' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='260' y='208' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>ソースコード</text><text x='260' y='255' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>分母: 全ページ・全RPC</text><rect x='60' y='340' width='400' height='140' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='260' y='398' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>Playwright trace</text><text x='260' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>分子: 訪問・呼び出し</text><rect x='540' y='250' width='290' height='130' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='2'/><text x='685' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>BigQuery で</text><text x='685' y='348' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>網羅率を集計</text><rect x='910' y='250' width='240' height='130' rx='12' fill='#ffffff' stroke='#17211b' stroke-width='2'/><text x='1030' y='305' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>毎日 Slack</text><text x='1030' y='348' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>に通知</text><line x1='460' y1='220' x2='535' y2='290' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='460' y1='410' x2='535' y2='340' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='830' y1='315' x2='905' y2='315' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='200' y='550' width='800' height='80' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='2'/><text x='600' y='602' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>網羅は必要条件で、十分性は示さない</text></svg>",
+ "diagram_caption": "分母はコード、分子は trace から取り、集計して通知する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

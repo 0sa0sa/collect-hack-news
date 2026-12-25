@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="106" font-size="52" font-weight="700" fill="#17211b">地図の E2E テスト整備とハーネス</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">3つの土台を整え、置き換え後もテストが期待値どおり通った</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="236" font-size="26" fill="#5d6962">テストコードを4層の関数に分ける</text>
+<rect x="48" y="256" width="180" height="110" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="138" y="302" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">spec</text>
+<text x="138" y="344" font-size="26" fill="#5d6962" text-anchor="middle">テスト本文</text>
+<rect x="264" y="256" width="180" height="110" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="354" y="302" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">screens</text>
+<text x="354" y="344" font-size="26" fill="#5d6962" text-anchor="middle">画面</text>
+<rect x="480" y="256" width="180" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="4"/>
+<text x="570" y="302" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">widgets</text>
+<text x="570" y="344" font-size="26" fill="#17211b" text-anchor="middle">地図・待ち</text>
+<rect x="696" y="256" width="180" height="110" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="786" y="302" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">selectors</text>
+<text x="786" y="344" font-size="26" fill="#5d6962" text-anchor="middle">要素の指定</text>
+<g stroke="#5d6962" stroke-width="3" fill="none">
+<path d="M232 311 H258 M250 303 L258 311 L250 319"/>
+<path d="M448 311 H474 M466 303 L474 311 L466 319"/>
+<path d="M664 311 H690 M682 303 L690 311 L682 319"/>
+</g>
+<text x="48" y="414" font-size="26" fill="#17211b">各層は page を受け取る関数。<tspan fill="#2f6b12" font-weight="700">待ちは widgets の1か所だけ</tspan></text>
+<text x="48" y="456" font-size="26" fill="#5d6962">E2E＝利用者の操作を最初から最後まで自動で再現</text>
+<rect x="920" y="226" width="312" height="240" rx="12" fill="#e3eeda"/>
+<text x="1076" y="344" text-anchor="middle" fill="#2f6b12" font-weight="700"><tspan font-size="120">18</tspan><tspan font-size="44">画面</tspan></text>
+<text x="1076" y="396" font-size="26" fill="#17211b" text-anchor="middle">作図機能を置き換え</text>
+<text x="1076" y="436" font-size="26" fill="#5d6962" text-anchor="middle">見た目・操作は同じ</text>
+<rect x="48" y="506" width="373" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="76" y="566" font-size="28" fill="#17211b">描き終わりは</text>
+<text x="76" y="614" font-size="28" font-weight="700" fill="#2f6b12">地図の状態で判定</text>
+<rect x="453" y="506" width="373" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="481" y="566" font-size="28" fill="#c4501a">悪い待ち方は</text>
+<text x="481" y="614" font-size="28" font-weight="700" fill="#2f6b12">ESLint で止める</text>
+<rect x="859" y="506" width="373" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="887" y="566" font-size="28" fill="#17211b">置き換え後も</text>
+<text x="887" y="614" font-size="28" font-weight="700" fill="#2f6b12">期待値を変えず合格</text>
+</g>
+</svg>

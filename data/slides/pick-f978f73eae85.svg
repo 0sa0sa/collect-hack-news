@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">AI エージェントはマルウェアに似ている</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">強い暗号も無力に。OS に「AI 禁止」の仕組みが要る</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="216" width="220" height="50" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="250" font-size="26" text-anchor="middle" fill="#17211b">ブラウザ</text>
+<rect x="48" y="280" width="220" height="50" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="314" font-size="26" text-anchor="middle" fill="#17211b">カード・予定</text>
+<rect x="48" y="344" width="220" height="50" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="378" font-size="26" text-anchor="middle" fill="#17211b">位置情報</text>
+<rect x="48" y="408" width="220" height="50" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="158" y="442" font-size="26" text-anchor="middle" font-weight="700" fill="#c4501a">Signalの会話</text>
+<line x1="270" y1="241" x2="336" y2="318" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="270" y1="305" x2="336" y2="328" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="270" y1="369" x2="336" y2="344" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="270" y1="433" x2="336" y2="354" stroke="#5d6962" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="340" y="270" width="260" height="130" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="470" y="324" font-size="28" font-weight="700" text-anchor="middle" fill="#17211b">AIエージェント</text>
+<text x="470" y="366" font-size="26" text-anchor="middle" fill="#5d6962">代わりに操作</text>
+<text x="715" y="262" font-size="26" font-weight="700" text-anchor="middle" fill="#c4501a">許可なく外へ</text>
+<line x1="602" y1="335" x2="646" y2="335" stroke="#c4501a" stroke-width="4" marker-end="url(#aw)"/>
+<rect x="650" y="290" width="180" height="90" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="740" y="345" font-size="26" text-anchor="middle" fill="#c4501a">外部サーバー</text>
+<line x1="858" y1="216" x2="858" y2="462" stroke="#d8ded9" stroke-width="2"/>
+<text x="1056" y="330" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">1〜2年</text>
+<text x="1056" y="392" font-size="26" text-anchor="middle" fill="#17211b">アプリ側の対策が</text>
+<text x="1056" y="432" font-size="26" text-anchor="middle" fill="#17211b">効かなくなる見通し</text>
+<rect x="48" y="496" width="376" height="164" rx="12" fill="#e3eeda"/>
+<text x="236" y="566" font-size="26" text-anchor="middle" fill="#17211b">広い権限で許可なく</text>
+<text x="236" y="610" font-size="26" text-anchor="middle" fill="#17211b">データを外へ送れる</text>
+<rect x="452" y="496" width="376" height="164" rx="12" fill="#e3eeda"/>
+<text x="640" y="566" font-size="26" text-anchor="middle" fill="#17211b">Signalの画面遮断も</text>
+<text x="640" y="610" font-size="26" text-anchor="middle" fill="#17211b">macOSでは効かない</text>
+<rect x="856" y="496" width="376" height="164" rx="12" fill="#e3eeda"/>
+<text x="1044" y="566" font-size="26" text-anchor="middle" fill="#17211b">アプリが「AI禁止」を</text>
+<text x="1044" y="610" font-size="26" text-anchor="middle" fill="#17211b">OSで指定できるように</text>
+</g>
+</svg>

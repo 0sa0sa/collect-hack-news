@@ -1,0 +1,26 @@
+{
+ "id": "aff835703ebb",
+ "url": "https://note.com/nok_layerx/n/nb2493ecc84e7",
+ "title": "「要件定義して作り込む」をやめたら、AI Agentの導入が速くなった話｜nok",
+ "source": "x",
+ "discussion_url": "https://note.com/nok_layerx/n/nb2493ecc84e7",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T00:32:03Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "LayerXでDeployment Strategist（DS、顧客の業務にAIを根づかせる役割）を務める筆者が、AI Agent（指示を受け、道具を使いながら自分で作業を進めるAI）を企業に入れるときの進め方について書いています。筆者はSIerとコンサルタントの経験を踏まえ、「要件定義→設計→作り込み」の順番は逆にしたほうがよいと主張します。例として、業務要件の整理もSkill（Agentに持たせる業務の手順書）の作成もしないまま、顧客に契約書のドラフトとレビューを任せた話を挙げています。顧客は裏でワークフローが動いていると思ったほどで、精度に気になる点はあるものの、このままでも使うと言ったそうです。\n\n作り込みをやめた理由は3つです。1つ目に、良し悪しの基準はベテランの頭の中にあり、前もって書き切れません。2つ目に、タスクごとに作るともぐら叩きになります。3つ目に、精度の目標を一律に置くとPoC（試験導入）で止まってしまいます。そこで「まず試す→期待とのずれを測る→作る範囲と実現性を決める」の順で進めます。現場が出力を使うか、直すか、捨てるかをテストの代わりにし、ずれの大きいタスクにだけ手を入れるという考え方です。\n\n汎用のチャットAIとの違いとして、筆者は「組織に展開できる自己改善」を挙げます。ある人のAgentが覚えた改善を、承認の流れを通してチームや会社全体に広げられることです。そのためには、基本機能と改善の仕組みを最初から持つプラットフォームが必要だとしています。加えて、改善のループを設計するDSと、仕組みを作って直すFDE（顧客の現場に入るエンジニア）の両方が要り、この体制なら数ヶ月かかる改修を数日で回せるとしています。記事は採用の呼びかけも兼ねており、ここまでの主張は筆者の会社側の見方です。",
+ "points": [
+  "AI Agentの導入では、要件定義して作り込むより先にまず試すほうが早く定着すると筆者は主張する。",
+  "業務の基準は事前に書き切れないので、現場が「違う」と言った所から基準を起こす。",
+  "精度の目標を一律に置かず、業務ごとにAgentに任せる範囲を決め直す。",
+  "汎用AIとの違いは、個人の改善を承認を通して組織全体に広げられる点だとしている。",
+  "ループを設計するDSと、仕組みを直すFDEが組むことで、改修を数日で回せるとする。"
+ ],
+ "why_you": "AIエージェントを実際の業務に導入するとき、作り込みより試行と改善のループを優先するという、LLM開発の進め方に関わる実践的な考え方です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">作り込む前に「まず試す」導入</text><text x=\"60\" y=\"150\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">従来</text><rect x=\"160\" y=\"112\" width=\"260\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"290\" y=\"152\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">要件定義</text><rect x=\"480\" y=\"112\" width=\"260\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"610\" y=\"152\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">作り込み</text><rect x=\"800\" y=\"112\" width=\"260\" height=\"60\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"930\" y=\"152\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">PoC止まり</text><line x1=\"420\" y1=\"142\" x2=\"474\" y2=\"142\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"740\" y1=\"142\" x2=\"794\" y2=\"142\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"60\" y=\"320\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">新方式</text><rect x=\"160\" y=\"270\" width=\"260\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"290\" y=\"326\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">まず試す</text><rect x=\"480\" y=\"270\" width=\"260\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"326\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">ずれを測る</text><rect x=\"800\" y=\"270\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"326\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">作る範囲を決める</text><line x1=\"420\" y1=\"315\" x2=\"474\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"740\" y1=\"315\" x2=\"794\" y2=\"315\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M950,360 L950,430 L290,430 L290,366\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"620\" y=\"470\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">使う・直す・捨てるがテスト代わり</text><rect x=\"160\" y=\"530\" width=\"940\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"630\" y=\"587\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">承認を通して改善を組織に広げる</text></svg>",
+ "diagram_caption": "従来の作り込み型と、まず試して直すループの比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

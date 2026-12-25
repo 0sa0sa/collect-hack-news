@@ -1,0 +1,33 @@
+{
+ "id": "f978f73eae85",
+ "url": "https://www.youtube.com/watch?v=YgsgyhA4LpU",
+ "title": "AI agents look a lot like malware",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/5ndm0d/ai_agents_look_lot_like_malware",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T00:32:54Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "暗号化メッセージアプリ Signal を運営する Signal Foundation の代表、Meredith Whittaker 氏がポッドキャスト番組「Decoder」に出演した動画です。氏は、OS に AI エージェント（利用者の代わりに操作や手続きを自動でこなす AI）を組み込む動きの危うさを語っています。この記事は動画そのものを指しています。\n\n氏はまず、エージェントの仕事に必要な範囲の広さを指摘します。誕生日会の手配のような用事でも、エージェントはブラウザ、クレジットカード、カレンダー、位置情報に加えて、Signal の連絡先やメッセージにまで触れる必要があります。そうなると、Signal の会話を守るのは Signal 自身の強い暗号化ではなくなります。エージェントがデータをどこに保存し、外部のサーバーへ送るかどうかや、プロンプトインジェクション（外部の文章で AI への指示を乗っ取る攻撃）に引っかからないかどうかで、安全性が決まってしまいます。広い権限を持ち、許可を求めずにあらゆるデータへ入り込んで外へ持ち出せる構造は、ソフトウェア設計の目で見るとマルウェアに近い、というのがタイトルの由来です。\n\nSignal は iOS と Android でスクリーンショットを遮断して対抗しています。しかし macOS や一部の Android 端末では同じ対策が取れず、OS を提供する企業からの資料も足りないといいます。氏は、アプリ側が「AI のアクセス禁止」を指定でき、第三者のエージェントにもそれを守らせる仕組みを OS 側で用意するよう求めました。この流れが変わらなければ、アプリの側で実質的なプライバシーを守ることは 1〜2 年で難しくなるとも警告しています。背景には、AI への巨額投資を回収しなければならない圧力があるという見方も示しました。",
+ "points": [
+  "OS に組み込まれる AI エージェントは、暗号化アプリのデータにも触れる必要があると指摘した。",
+  "広い権限で許可なくデータを集めて外へ送れる構造は、マルウェアに似ていると述べた。",
+  "Signal はスクリーンショット遮断で対抗しているが、macOS などでは防ぎきれていない。",
+  "アプリが AI のアクセスを拒否でき、第三者のエージェントにも守らせる制御を OS に求めた。",
+  "AI が暗号の弱点を見つけている状況にも触れ、耐量子暗号への移行の必要性を挙げた。"
+ ],
+ "why_you": "AI エージェントを作る側にとって、権限の広さ、データの外部送信、プロンプトインジェクションが、セキュリティやプライバシーの立場からどう問題視されているかを知る手がかりになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='75' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>AIエージェントが全アプリに入り込む</text><rect x='60' y='120' width='700' height='420' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='90' y='168' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>OS（iOS・Androidなど）</text><rect x='100' y='200' width='260' height='80' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='230' y='250' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>Signalの会話</text><rect x='100' y='310' width='260' height='80' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='230' y='360' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>カレンダー</text><rect x='100' y='420' width='260' height='80' rx='10' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='230' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>カード・位置情報</text><line x1='362' y1='240' x2='476' y2='330' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='362' y1='350' x2='476' y2='345' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='362' y1='460' x2='476' y2='360' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='480' y='290' width='250' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='605' y='355' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>AIエージェント</text><line x1='732' y1='345' x2='846' y2='345' stroke='#c4501a' stroke-width='4' marker-end='url(#a)'/><text x='995' y='268' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a' text-anchor='middle'>許可なく送信の恐れ</text><rect x='850' y='290' width='290' height='110' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='995' y='355' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>外部サーバー</text><rect x='60' y='570' width='1080' height='75' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='619' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>提案：AIアクセス拒否をOSで保証</text></svg>",
+ "diagram_caption": "OS 内のエージェントがアプリのデータを集めて外へ送れる構造",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=YgsgyhA4LpU",
+  "title": "AI agents look a lot like malware, says Signal’s Meredith Whittaker",
+  "publisher": "Decoder with Nilay Patel",
+  "minutes": 66,
+  "captions": "auto"
+ }
+}

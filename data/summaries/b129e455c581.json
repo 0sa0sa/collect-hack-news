@@ -1,0 +1,26 @@
+{
+ "id": "b129e455c581",
+ "url": "https://qiita.com/grandchildrice/items/a739d1023d442a01e18f",
+ "title": "自律型ペンテストツール「ARTEX」を魔改造してCyberGymベンチ89%を出してみた - Qiita",
+ "source": "x",
+ "discussion_url": "https://qiita.com/grandchildrice/items/a739d1023d442a01e18f",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T00:32:14Z",
+ "status": "ok",
+ "reading_minutes": 22,
+ "summary": "筆者は、自律型ペンテスト（攻撃者の立場でシステムの弱点を外から調べる診断）ツールARTEXのフォークや関連ツールを1万件以上集めて比べた。そのうえで英語版をベースに、他のフォークの仕組みや自作のツールを足した改造版を作った。軽量モデルのGLM-5.3 Flashで、OSSに実在した不具合を再現させるベンチマークCyberGymを回したところ89.7%が出たと報告している。ただし、試行回数などの条件は本文からは分からない。\n\nARTEXでは、Goのサーバーがタスクを管理し、Planner（仕事を立てる役）とWorker（実行する役）のLLMエージェントが仕事を分け合う。Plannerの依頼をIntent、Workerの報告をFactと呼ぶ。FactはPostgreSQLの探索グラフに溜まり、それをもとに次のIntentが作られる。Wiresharkの例では、最初の「範囲外アクセス」という見立てが別のWorkerの確認で否定され、「ヌルポインタ参照」に修正された。実際に動かして異常終了を確かめたことで、脆弱性として登録された。一方、Ghostscriptの問題では5,000個近いPDFを試し、ファジング（大量の入力を自動で与える試験）もかけたが、何も見つからなかった。\n\n改造は5つある。OSINT（公開情報の調査）ツールの追加、仮説同士が競い合うのか独立しているのかで深掘りと網羅を使い分けるPlannerへの指示、約22万件の修正コミットとの照合と多言語のコード解析Joern+、暗号の利用箇所の棚卸し（CBOM）、形式検証と既存の証明を見直すproof-reviewである。",
+ "points": [
+  "ARTEX改造版がGLM-5.3 FlashでCyberGym 89.7%を出したと筆者は報告している",
+  "PlannerがIntent、WorkerがFactを書き、探索グラフを通じて仮説を磨いていく",
+  "再現して確かめられた指摘だけが脆弱性に格上げされる。Ghostscriptの問題は解けなかった",
+  "改造はOSINT、Plannerの指示、コード解析、暗号の棚卸し、証明レビューの5つ",
+  "既存の証明は、仕様と食い違っていないかを確かめ直す対象として扱う"
+ ],
+ "why_you": "仮説を立てて検証する流れの自動化、仕様と実装のずれの検出、形式検証の結果をレビューする方法など、テストや品質保証、仕様の扱いに直結する工夫が具体的に書かれている。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ARTEXのIntent-Factループ</text><rect x=\"80\" y=\"150\" width=\"320\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"240\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">Planner</text><text x=\"240\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">仕事を立てる</text><rect x=\"800\" y=\"150\" width=\"320\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"960\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">Worker</text><text x=\"960\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">調べて報告する</text><line x1=\"400\" y1=\"220\" x2=\"795\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Intent（依頼）</text><rect x=\"420\" y=\"400\" width=\"360\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"600\" y=\"460\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">探索グラフ</text><text x=\"600\" y=\"505\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">PostgreSQL</text><line x1=\"900\" y1=\"290\" x2=\"725\" y2=\"396\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"880\" y=\"365\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Fact（報告）</text><line x1=\"480\" y1=\"400\" x2=\"305\" y2=\"294\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"80\" y=\"380\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">次の仕事を計画</text><rect x=\"830\" y=\"430\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"475\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">再現できたら</text><text x=\"980\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">脆弱性に格上げ</text><line x1=\"780\" y1=\"470\" x2=\"825\" y2=\"470\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">例: 見立てを直し、実行して再現</text></svg>",
+ "diagram_caption": "PlannerとWorkerがIntentとFactで仮説を磨く流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

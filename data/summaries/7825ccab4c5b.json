@@ -1,0 +1,26 @@
+{
+ "id": "7825ccab4c5b",
+ "url": "https://github.com/react/compiler",
+ "title": "GitHub - react/compiler: Rust port of the React Compiler on top of Oxc",
+ "source": "x",
+ "discussion_url": "https://github.com/react/compiler",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T00:32:41Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "このリポジトリは、React Compiler（React で書いたコードを変換するコンパイラ）を Rust（高速さで知られるプログラミング言語）に移植したものです。土台には Oxc の AST（ソースコードを木構造で表したデータ）を使っています。中身は 3 つに分かれています。コンパイル機能とリント機能（コードの問題を指摘する機能）を持つ本体のクレート（Rust のパッケージ単位）とテスト用の大量のサンプル、コンパイル前後で実行結果が変わらないかを確かめる仕組み、そして npm パッケージ oxc-transform-react です。\n\n説明の大部分は、Oxc との二重管理の運用に充てられています。Oxlint の React 向けルールはこのコンパイラを使い、コンパイラのほうは Oxc の AST を使うため、Oxc 側にも同じコードの写しを同じパスに置いています。本文はこれを、Rust 本体のリポジトリが Clippy の写しを持つやり方と同じだと説明しています。正本はこのリポジトリで、コンパイラの変更はここで行います。Oxc は固定したコミットを参照する git 依存として使います。\n\nOxc 側で AST や API を変えてコンパイラが壊れたときは、Oxc がその PR の中で自分の写しを直します。その修正は just sync-from-oxc でこちらに取り込みます。逆向きは just sync-to-oxc で、こちらのコミットを Oxc 用のブランチに再適用します。どちらも、相手側から来たコミットは飛ばして二重に適用されないようにし、元の作者とメッセージを残します。作業には専用の git worktree（同じリポジトリを別フォルダに展開する機能）を使うので、普段使っている Oxc の作業フォルダには手を触れません。",
+ "points": [
+  "React Compiler を Rust に移植したもので、Oxc の AST の上に作られている",
+  "コンパイル機能・リント機能に加え、npm パッケージ oxc-transform-react を提供する",
+  "コンパイル前後で実行結果が同じになるかを確かめる仕組みを持つ",
+  "Oxlint が使うため、Oxc 側にも同じコードの写しがあり、正本はこのリポジトリ",
+  "just のコマンドで両方向に同期し、相手側から来たコミットは自動で飛ばす"
+ ],
+ "why_you": "React を使うフロントエンド開発では、コンパイラやリンターが Rust で書かれた Oxc の道具に移ると、ビルドやリントの土台が変わります。その動きを具体的に示すリポジトリです。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">2つのリポジトリで同じコードを保つ</text><rect x=\"80\" y=\"170\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"280\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">react/compiler</text><text x=\"280\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">正本</text><text x=\"280\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">変更はここで行う</text><rect x=\"720\" y=\"170\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"4\"/><text x=\"920\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">oxc</text><text x=\"920\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">同じパスの写し</text><text x=\"920\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Oxlint が利用</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><line x1=\"490\" y1=\"260\" x2=\"705\" y2=\"260\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">sync-to-oxc</text><line x1=\"710\" y1=\"390\" x2=\"495\" y2=\"390\" stroke=\"#c4501a\" stroke-width=\"5\" marker-end=\"url(#b)\"/><text x=\"600\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">sync-from-oxc</text><text x=\"600\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AST の変更で壊れたら oxc 側で修正</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">相手側から来たコミットは飛ばす</text></svg>",
+ "diagram_caption": "正本と Oxc 側の写しを just で両方向に同期",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
