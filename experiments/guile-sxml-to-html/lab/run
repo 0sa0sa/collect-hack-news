@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# ./run <sanity|render|bench> <variant> [path] -- see main.scm
+set -euo pipefail
+cd "$(dirname "$0")"
+. ./env.sh
+exec guile-3.0 -L . -L /work/cache/haunt-v0.4.0 -L /work/cache/haunt-2015 -C build/go \
+  -c '((@ (main) main))' "$@"

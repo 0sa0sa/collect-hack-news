@@ -1,0 +1,87 @@
+# Same 50 SXML documents, same Guile (Debian's guile-3.0 3.0.10 package), same container
+# (2 CPUs, 2 GB, --network none). Every output is read back with html5lib 1.1.
+# before: Guile's own (sxml simple) sxml->xml, plain and with the article's "" workaround
+# after:  Haunt's sxml->html, at the 2015 commit the article shows and at the v0.4.0 release
+# `uv run digest term guile-sxml-to-html`.
+title = "Guile の SXML を HTML にする: 標準の sxml->xml と Haunt の sxml->html"
+
+[fetch]  # the only phase with network: Debian .debs and wheels by sha256, Haunt by commit id
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Before: Guile 標準の sxml->xml で HTML を書く"
+dir = "lab"
+show = ["lab/corpus.scm#L16-L20", "lab/main.scm#L38-L50"]
+artifacts = ["lab/results/before/*.json", "lab/results/before/*/*"]
+
+  [[side.step]]
+  title = "Debian の guile-3.0 パッケージ（ネットワークなし）の版を確かめる"
+  cmd = ". ./env.sh && guile-3.0 --version | head -1 && ls /work/cache/guile/usr/lib/*/libguile-3.0.so.1"
+  expect = "guile (GNU Guile) 3.0.10"
+
+  [[side.step]]
+  title = "ドライバと文書 50 本を前もってコンパイルする"
+  cmd = "./build.sh"
+  expect = "compiled main.scm"
+
+  [[side.step]]
+  title = "確認: 記事の例を sxml->xml に通すと、ソースどおり <script /> になるか"
+  cmd = "./run sanity xml && ./run sanity xml-hack"
+  expect = "sanity ok: xml-hack"
+
+  [[side.step]]
+  title = "50 本を HTML 文字列にする（そのまま／空文字列の回避策つき）"
+  cmd = "mkdir -p results/before/xml results/before/xml-hack && ./run render xml results/before/xml && ./run render xml-hack results/before/xml-hack"
+  expect = "wrote 50 documents to results/before/xml-hack"
+
+  [[side.step]]
+  title = "html5lib で HTML5 として読み直し、エラーと DOM の崩れを数える"
+  cmd = "python3 -I check.py results/before/xml results/before/check-xml.json && python3 -I check.py results/before/xml-hack results/before/check-xml-hack.json"
+  expect = "wrote results/before/check-xml-hack.json"
+
+  [[side.step]]
+  title = "1 万文書の変換を 1+11 回計る"
+  cmd = "./run bench xml results/before/bench-xml.json && ./run bench xml-hack results/before/bench-xml-hack.json"
+  expect = "wrote results/before/bench-xml-hack.json"
+
+[[side]]
+name = "after"
+title = "After: Haunt の sxml->html（2015 年版と v0.4.0）で書く"
+dir = "lab"
+artifacts = ["lab/results/after/*.json", "lab/results/after/*/*"]
+
+  [[side.step]]
+  title = "Guile と、取ってきた Haunt の 2 つのコミットを確かめる"
+  cmd = ". ./env.sh && guile-3.0 --version | head -1 && for c in 100da093a804f04d3b10c9db49da663f2246c446 e3a548b777085a31b043de27ff7c494516d186c8; do git -C /work/cache/haunt-git log -1 --format='%h %ad %s' --date=short $c; done"
+  expect = "e3a548b 2015-04-10 Add SXML to HTML conversion module."
+
+  [[side.step]]
+  title = "ドライバ・文書・Haunt の html.scm 2 版をコンパイルする"
+  cmd = "./build.sh"
+  expect = "compiled /work/cache/haunt-2015/haunt/build/html.scm"
+
+  [[side.step]]
+  title = "確認: 記事の例が、2015 年版は &copy; に、v0.4.0 は © のままになるか"
+  cmd = "./run sanity haunt-2015 && ./run sanity haunt-0.4.0"
+  expect = "sanity ok: haunt-0.4.0"
+
+  [[side.step]]
+  title = "同じ 50 本を HTML 文字列にする"
+  cmd = "mkdir -p results/after/haunt-2015 results/after/haunt-0.4.0 && ./run render haunt-2015 results/after/haunt-2015 && ./run render haunt-0.4.0 results/after/haunt-0.4.0"
+  expect = "wrote 50 documents to results/after/haunt-0.4.0"
+
+  [[side.step]]
+  title = "html5lib で読み直し、エラーと DOM の崩れを数える"
+  cmd = "python3 -I check.py results/after/haunt-2015 results/after/check-haunt-2015.json && python3 -I check.py results/after/haunt-0.4.0 results/after/check-haunt-0.4.0.json"
+  expect = "wrote results/after/check-haunt-0.4.0.json"
+
+  [[side.step]]
+  title = "1 万文書の変換を 1+11 回計る"
+  cmd = "./run bench haunt-2015 results/after/bench-haunt-2015.json && ./run bench haunt-0.4.0 results/after/bench-haunt-0.4.0.json"
+  expect = "wrote results/after/bench-haunt-0.4.0.json"
+
+  [[side.step]]
+  title = "Before と並べて表にする"
+  cmd = "python3 -I ../compare.py /work/out/lab/results/before results/after"
+  expect = "wrote results/after/compare.json"
