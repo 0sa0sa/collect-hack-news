@@ -1,0 +1,279 @@
+{
+ "day": "2026-12-26",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v2",
+ "items": [
+  {
+   "id": "52b1599216e8",
+   "url": "https://microsprite.com/",
+   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+   "verdict": "skip",
+   "reason": "Microsprite はホスト型の Web サービスです。ソースや手元で動かせる配布物が示されておらず、`--network none` では動かせません。MCP 連携にはアカウントとサインインも要ります。",
+   "safety": "計測中も第三者のサイトに通信し続けることになり、サンドボックスの条件に反します。MCP は外部サービスのアカウントに書き込むため、この点でも見送りです。"
+  },
+  {
+   "id": "7e1d8895ba0d",
+   "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+   "title": "The Grug Brained AI-Developer: An LLM appendix",
+   "verdict": "skip",
+   "reason": "LLM を使った開発についての意見記事で、動かして計測する対象がありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "19c10bcb0369",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+   "verdict": "skip",
+   "reason": "Google 社内の基盤の紹介で、公開された実装がありません。Gemini、BigQuery、Spanner といった有料のクラウドサービスとアカウントが前提です。",
+   "safety": "外部 API とクラウドのアカウントが必要なため、条件を満たしません。"
+  },
+  {
+   "id": "52f2b5658e11",
+   "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+   "title": "Found a backdoor on my NixOS laptop",
+   "verdict": "skip",
+   "reason": "実機で見つかったバックドアの調査相談で、動かす道具も再現手順もありません。",
+   "safety": "マルウェアそのものの話で、検体の入手元も分からず、実行は論外です。検出ツールのような公開された成果物もないため見送ります。"
+  },
+  {
+   "id": "fb046bf94fda",
+   "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+   "title": "A proposal for a new KDE design system",
+   "verdict": "skip",
+   "reason": "試すには、個人のブランチで改造した KWin・Qt・Union のビルドか、配布されている ISO が必要です。CPU だけ・60 分以内でビルドして動かすのは現実的ではありません。",
+   "safety": "ISO は個人が配る出所未確認のイメージで、チェックサムも固定できません。ソースからのビルドも規模が大きすぎるため、安全面からも見送ります。"
+  },
+  {
+   "id": "ac74536e0dee",
+   "url": "https://progklub.si/news/programmable-christmas-tree/",
+   "title": "A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker",
+   "verdict": "run",
+   "reason": "LED の座標 CSV を読んで色を標準出力に書くというパターンの仕組みと、2 進数の点滅で 3 次元の位置を割り出す方法は、合成データで再現して計測できます。",
+   "safety": "外部への通信も第三者のシステムも使わず、ローカルの合成データだけで完結します。取得はクラブの公式リポジトリに限り、コミットを固定します。パターン用の Docker イメージは使わず、ソースから直接実行します。",
+   "slug": "xmas-tree-led-localization",
+   "kind": "algorithm",
+   "experiment": "円錐上に置いた 1000 個の LED の真の座標を合成し、8 方向のカメラ投影と各 LED の ID の 2 進数点滅をシミュレートします。そこから三角測量で座標を復元します。視点数（2・4・8）と画素ノイズを変えて復元の誤差を比べます。あわせて公式リポジトリのサンプルパターンを座標 CSV で動かし、出力形式の妥当性とフレーム生成の速度を測ります。",
+   "metrics": [
+    "視点数ごとの座標復元誤差の中央値と 95 パーセンタイル（ツリー高さに対する %、乱数シード 5 通り）",
+    "ID の復号に失敗した LED の割合（%、ノイズ 3 段階 × 5 回）",
+    "サンプルパターンの 1 秒あたりのフレーム生成数（fps、3 回の中央値）"
+   ],
+   "fetch": [
+    "記事にリンクされた progklub の公式リポジトリ（git clone、コミット固定）",
+    "Python 3.12 の numpy・opencv-python-headless（pip、バージョン固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "89fabf1d90ab",
+   "url": "https://rejigged.app/",
+   "title": "Show HN: Rejigged - New Designs from Technic sets you already own",
+   "verdict": "skip",
+   "reason": "有料の外部サービスで、手元で動かせる実装が公開されていません。",
+   "safety": "支払いとアカウントが要る外部サービスのため、条件を満たしません。"
+  },
+  {
+   "id": "d4be1f645f7d",
+   "url": "https://github.com/italianconcerto/roguelm",
+   "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+   "verdict": "skip",
+   "reason": "モデルの拒否応答を取り除く道具です。評価対象が 26〜35B のモデルで、GPU と vLLM、LLM の審査役も必要なため、サンドボックスの条件にも収まりません。",
+   "safety": "モデルの安全装置を外すための道具で、悪用につながる出力を生み出すことが目的です。安全の軸で見送ります。"
+  },
+  {
+   "id": "ff7f574f1349",
+   "url": "https://grugbrain.dev/",
+   "title": "The Grug Brained Developer (2022)",
+   "verdict": "skip",
+   "reason": "ソフトウェア開発についてのエッセイで、動かして計測する対象がありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "d53769808f9a",
+   "url": "https://freenet.org/about/news/freenet-1-0/",
+   "title": "Freenet 1.0",
+   "verdict": "run",
+   "reason": "freenet-core は Rust のオープンソースです。1 つのコンテナの中で 2〜3 台のノードを local モードで立て、コントラクトの伝播や需要に応じた複製の挙動を計測できる見込みがあります。公開ネットワークに入らずに動かせるかは、記事を書く担当が確かめてください。",
+   "safety": "公式リポジトリのタグを固定してソースからビルドします。計測はすべて `--network none` のコンテナ内の localhost で行い、公開ネットワークのゲートウェイにはつなぎません。外部への接続が必須だと分かった場合は見送ります。",
+   "slug": "freenet-1-0-local-cluster",
+   "kind": "cli",
+   "experiment": "1 台のゲートウェイと 2 台のピアからなるローカルネットワークを作ります。1 台でコントラクトの状態を PUT・更新し、ほかのノードの GET や購読に反映されるまでの時間を測ります。購読するノードを 1 台から 2 台に増やしたとき、状態を持つノードの数と応答時間がどう変わるかを、記事の「需要に合わせて処理能力が伸びる」という主張と比べます。",
+   "metrics": [
+    "PUT から別ノードで GET できるまでの遅延（ミリ秒、20 回の中央値と p95）",
+    "更新が購読者に届くまでの遅延（ミリ秒、20 回）",
+    "ノード 1 台あたりの常駐メモリ（MB、3 回）",
+    "購読者を増やす前後の GET 応答時間の差（ミリ秒、20 回）"
+   ],
+   "fetch": [
+    "https://github.com/freenet/freenet-core（v1.0 系のタグ固定、cargo fetch で依存を取得）",
+    "Rust の公式 Docker イメージ（ダイジェスト固定）"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "8c4c43e82edf",
+   "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
+   "title": "Futhark 1.0 released",
+   "verdict": "run",
+   "reason": "Futhark は CPU 向けのバックエンド（c・multicore）を持っています。1.0 の目玉である不均一な入れ子並列を、旧版と新版で同じプログラムに通して比べられます。",
+   "safety": "公式の GitHub リリースのバイナリをチェックサムで確かめて使い、手元のプログラムをコンパイルするだけです。計測中に外部への通信はありません。",
+   "slug": "futhark-1-0-irregular-nested",
+   "kind": "cli",
+   "experiment": "内側で作る配列の大きさが外側の要素ごとに変わるプログラムを、いくつか用意します（行ごとに長さの違う区間の和や素数のふるいなど）。0.25 系と 1.0.1 でコンパイルが通るか、エラーの内容、実行結果を比べます。1.0.1 では c と multicore のバックエンドで実行時間も比べます。",
+   "metrics": [
+    "用意したプログラムのうちコンパイルに成功した本数（旧版と新版）",
+    "c と multicore の実行時間（ミリ秒、futhark bench で 10 回の平均）",
+    "multicore の速度向上率（c に対する倍率、入力サイズ 3 段階）"
+   ],
+   "fetch": [
+    "https://github.com/diku-dk/futhark/releases の 1.0.1 と 0.25.x の Linux 向け tarball（sha256 を確認）",
+    "gcc（ディストリビューションのパッケージ）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "85b6c010a378",
+   "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+   "title": "Announcing Rust 1.101.0",
+   "verdict": "run",
+   "reason": "trim-paths、build.profile、#[optimize] は、1.100 と 1.101 で同じクレートをビルドすれば数字で比べられます。",
+   "safety": "rustup の公式ツールチェーンだけを使い、バージョンを固定します。依存は事前に vendor し、ビルドは `--network none` で行います。",
+   "slug": "rust-1-101-trim-paths",
+   "kind": "cli",
+   "experiment": "小さなクレートを、ユーザー名の違う 2 つの絶対パスでビルドします。1.100（trim-paths なし）と 1.101（trim-paths あり）で、成果物に埋め込まれた絶対パスの数と、2 つのビルドのハッシュが一致するかを比べます。あわせて、同じ関数に #[optimize(size)]・speed・none を付けたときの機械語のサイズと速さ、build.profile を変えたときのビルド時間も測ります。",
+   "metrics": [
+    "成果物に含まれる絶対パス文字列の数（strings と grep で数える。版と設定ごとに 1 回）",
+    "別パスで 2 回ビルドした成果物の sha256 が一致するか（3 組）",
+    "#[optimize] の指定ごとの関数のバイト数と実行時間（ナノ秒、criterion で 30 回）",
+    "build.profile の dev と debug のクリーンビルド時間（秒、3 回の中央値）"
+   ],
+   "fetch": [
+    "rustup で 1.100.0 と 1.101.0（または rust:1.100 と rust:1.101 の公式イメージをダイジェスト固定）",
+    "検証用クレートの依存（cargo vendor）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "511bd40e5f84",
+   "url": "https://abhi.now/blog/an-eink-keychain-thing/",
+   "title": "I Got an E-Ink Keychain Thing",
+   "verdict": "skip",
+   "reason": "NFC で書き込む電子ペーパーの実機が必要です。自作アプリのコードや通信手順も公開されていません。",
+   "safety": "実機と非公開の手順が前提で、手元のサンドボックスでは再現できないため見送ります。"
+  },
+  {
+   "id": "757676e5c844",
+   "url": "https://mgba.io/2026/12/23/mgba-0.11.0/",
+   "title": "mGBA 0.11.0",
+   "verdict": "run",
+   "reason": "mgba-headless や Lua スクリプトは、オープンソースのテスト ROM を使えばコンテナ内で旧版と新版を比べられます。",
+   "safety": "公式リポジトリのタグからソースでビルドします。ROM は市販ゲームを使わず、作者が公開しているテストスイートなど、出所が明確でライセンス上問題のないものに限ります。外部への通信はありません。",
+   "slug": "mgba-0-11-headless",
+   "kind": "cli",
+   "experiment": "mGBA のテストスイート ROM を 0.10 系と 0.11.0 で同じフレーム数だけ動かします。0.11.0 では mgba-headless を使います。テストの合格数と実行速度を比べます。0.11.0 では Lua スクリプトでメモリの読み書きを記録し、メモリアクセスロガーの出力件数と、記録したときの速度低下も測ります。",
+   "metrics": [
+    "テストスイートの合格数（項目別、旧版と新版）",
+    "ヘッドレス実行の速度（1 秒あたりのフレーム数、10,000 フレーム × 3 回）",
+    "メモリアクセスロガーを有効にしたときの速度低下率（%、3 回）"
+   ],
+   "fetch": [
+    "https://github.com/mgba-emu/mgba（タグ 0.10.x と 0.11.0、ソースからビルド）",
+    "https://github.com/mgba-emu/suite（コミット固定、ソースからビルドするかリリースの ROM を sha256 で確認）",
+    "cmake・liblua5.4-dev などのビルド依存（apt）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "bf7cc670a9f1",
+   "url": "https://arjunbajaj.com/roc-is-sans-io/",
+   "title": "Roc is sans-io",
+   "verdict": "run",
+   "reason": "Roc v0.1 で記事の信号機の状態機械を書き、本物のホストと模擬ホストで同じロジックを動かせます。決定的なテストのしやすさを数字で比べられます。",
+   "safety": "公式リリースのコンパイラとプラットフォームを事前に取得し、ハッシュを確かめます。プラットフォームはビルド時に URL から取りに行く仕組みなので、事前にキャッシュし、計測は `--network none` で行います。RP2040 の部分は対象外です。",
+   "slug": "roc-sans-io-traffic-light",
+   "kind": "library",
+   "experiment": "信号機と横断歩道の状態機械を、待ち時間を値として返す純粋なモジュールとして書きます。実際に sleep する main と、時間を進めるだけの模擬ドライバの 2 通りで動かします。同じ 1,000 サイクル分のシナリオを流し、実行時間と状態遷移の列が一致するか、実行のたびに同じ結果になるかを比べます。純粋な関数から `!` 付きの関数を呼ぶとコンパイルエラーになることも確かめます。",
+   "metrics": [
+    "1,000 サイクルのシナリオの実行時間（実ホストと模擬ホスト、秒、3 回）",
+    "同じシード・異なるシードで 10 回実行したときの遷移ログのハッシュの一致数",
+    "純粋な関数から副作用のある関数を呼んだときにコンパイルで弾かれた件数（意図的に用意した違反 5 件中）"
+   ],
+   "fetch": [
+    "https://github.com/roc-lang/roc の v0.1 公式リリース（sha256 を確認）",
+    "basic-cli プラットフォームの公式リリース tarball（URL 内のハッシュで確認して事前キャッシュ）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "b6d432f25d47",
+   "url": "https://yle.fi/a/74-20264001",
+   "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile",
+   "verdict": "skip",
+   "reason": "安全保障のニュースで、動かして計測する対象がありません。",
+   "safety": "実行するものがないため、セキュリティ上の論点はありません。"
+  },
+  {
+   "id": "0f1a6cbccbed",
+   "url": "https://nithinbekal.com/posts/ruby-4-1/",
+   "title": "What's New in Ruby 4.1",
+   "verdict": "run",
+   "reason": "ZJIT と YJIT の比較、Ractor の並列処理、起動時間、Symbol#to_s の凍結は、Ruby 4.0 と 4.1 をソースからビルドすれば手元で実測でき、公式発表の数字と照らし合わせられます。",
+   "safety": "ruby-lang.org の公式ソース tarball を sha256 で確かめてビルドします。ベンチマークは公式リポジトリのコミットを固定し、gem は事前に取得します。計測は `--network none` で行います。",
+   "slug": "ruby-4-1-zjit-ractor",
+   "kind": "cli",
+   "experiment": "Ruby 4.0 系と 4.1.0 を同じコンテナでビルドします。ruby-bench の一部を 4.1 の YJIT と ZJIT で走らせ、公式の「49 個中 30 個で ZJIT が速い」「実アプリ寄りでは約 3% 遅い」と比べます。Ractor で JSON を並列解析する処理を 4.0 と 4.1 で並列数を変えて比べ（CPU 数の範囲で）、`ruby -e 0` やエラー表示の起動時間も測ります。",
+   "metrics": [
+    "ベンチマークごとの ZJIT と YJIT の実行時間の比（倍率、各 5 回の中央値）",
+    "Ractor による並列 JSON 解析のスループット（4.0 と 4.1、並列数 1・2・4、件数/秒、3 回）",
+    "起動時間（ミリ秒、hyperfine で 20 回）",
+    "Rails 相当のベンチマークの最大常駐メモリ（MB、3 回）"
+   ],
+   "fetch": [
+    "https://cache.ruby-lang.org/pub/ruby/ の ruby-4.0.x と ruby-4.1.0 のソース tarball（sha256 を確認）",
+    "https://github.com/ruby/ruby-bench（コミット固定、依存 gem は bundle install で事前取得）",
+    "ZJIT のビルドに使う rustc（rustup、バージョン固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "eb419aa4e699",
+   "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
+   "title": "Coinbase Hack – $80M+ Stolen",
+   "verdict": "skip",
+   "reason": "暗号資産取引所の被害のニュースで、詳細も公開されておらず、動かす対象がありません。",
+   "safety": "第三者のサービスの欠陥についての話で、再現しようとすること自体が不適切です。"
+  },
+  {
+   "id": "e3529078d4cc",
+   "url": "https://docs.inference.coop/",
+   "title": "Inference Cooperative",
+   "verdict": "skip",
+   "reason": "会費制の推論サービスの紹介で、使うには会員登録と API キーが要ります。",
+   "safety": "外部の有料サービスと API を使うため、条件を満たしません。"
+  },
+  {
+   "id": "fb0020e8228f",
+   "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+   "title": "Anacron was backdoored, what now",
+   "verdict": "skip",
+   "reason": "記事の中心は LLM でバックドアを検出できたという主張です。確かめるにはプロプライエタリな LLM の API か、大きなモデルが必要です。バックドア入りの版を扱わずに主張の中心を確かめる手段もありません。",
+   "safety": "バックドア入りのコードを扱う実験になり、公開済みの advisory を超える内容に触れるおそれがあります。安全の軸で見送ります。"
+  },
+  {
+   "id": "c4c044120c3f",
+   "url": "https://japan.kfc.co.jp/news_release/8208",
+   "title": "KFC Japan breach exposes up to 17.45M app accounts",
+   "verdict": "skip",
+   "reason": "個人情報流出の発表で、動かして計測する対象がありません。",
+   "safety": "実行するものはありません。流出データにも触れるべきではありません。"
+  },
+  {
+   "id": "99352c2936bc",
+   "url": "https://hol.org/blog/france-antai-amendes-fine-payment-suspended",
+   "title": "France suspends online fine payments after ANSSI confirms compromise",
+   "verdict": "skip",
+   "reason": "行政システムへの侵入と流出のニュースで、動かして計測する対象がありません。",
+   "safety": "流出データは個人情報を含むため、扱ってはいけません。"
+  }
+ ]
+}
