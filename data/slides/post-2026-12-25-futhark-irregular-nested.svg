@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">Futhark 1.0、ばらばらな並列もGPUへ</text>
+<text x="64" y="156" font-size="30" font-weight="700" fill="#2f6b12">GPU向けにコンパイルできた数が3/5本から5/5本に</text>
+<line x1="64" y1="186" x2="1216" y2="186" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="232" font-size="26" font-weight="700" fill="#5d6962">旧版 0.25.37</text>
+<rect x="64" y="248" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="139" y="284" font-size="26" text-anchor="middle" fill="#17211b">tri ✓</text>
+<rect x="224" y="248" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="299" y="284" font-size="26" text-anchor="middle" fill="#17211b">spmv ✓</text>
+<rect x="384" y="248" width="150" height="54" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="459" y="284" font-size="26" text-anchor="middle" fill="#c4501a">shrink ✗</text>
+<rect x="544" y="248" width="150" height="54" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="619" y="284" font-size="26" text-anchor="middle" fill="#c4501a">grow ✗</text>
+<rect x="704" y="248" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="779" y="284" font-size="26" text-anchor="middle" fill="#17211b">regular ✓</text>
+<text x="539" y="340" font-size="26" text-anchor="middle" fill="#c4501a">ループで大きさが変わる</text>
+<text x="64" y="386" font-size="26" font-weight="700" fill="#2f6b12">新版 1.0.1</text>
+<rect x="64" y="402" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="139" y="438" font-size="26" text-anchor="middle" fill="#17211b">tri ✓</text>
+<rect x="224" y="402" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="299" y="438" font-size="26" text-anchor="middle" fill="#17211b">spmv ✓</text>
+<rect x="384" y="402" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="459" y="438" font-size="26" text-anchor="middle" fill="#17211b">shrink ✓</text>
+<rect x="544" y="402" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="619" y="438" font-size="26" text-anchor="middle" fill="#17211b">grow ✓</text>
+<rect x="704" y="402" width="150" height="54" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="779" y="438" font-size="26" text-anchor="middle" fill="#17211b">regular ✓</text>
+<text x="64" y="500" font-size="26" fill="#5d6962">不均一 = 内側の配列の長さが要素ごとに違う</text>
+<rect x="880" y="222" width="336" height="240" rx="12" fill="#e3eeda"/>
+<text x="1048" y="270" font-size="26" text-anchor="middle" fill="#5d6962">GPU向けに通った数</text>
+<text x="950" y="400" font-size="56" font-weight="700" text-anchor="middle" fill="#c4501a">3/5</text>
+<text x="1030" y="396" font-size="40" text-anchor="middle" fill="#5d6962">→</text>
+<text x="1130" y="404" font-size="88" font-weight="700" text-anchor="middle" fill="#2f6b12">5/5</text>
+<text x="1048" y="446" font-size="26" text-anchor="middle" fill="#5d6962">旧版 → 新版</text>
+<line x1="64" y1="528" x2="1216" y2="528" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="556" width="14" height="14" fill="#2f6b12"/>
+<text x="96" y="576" font-size="26" fill="#17211b">大きさがループ中で変わる2本を旧版は拒否</text>
+<rect x="64" y="598" width="14" height="14" fill="#2f6b12"/>
+<text x="96" y="618" font-size="26" fill="#17211b">新版は内側の計算もGPUで並列にできる</text>
+<rect x="64" y="640" width="14" height="14" fill="#c4501a"/>
+<text x="96" y="660" font-size="26" fill="#17211b">GPUがなく実行と速さは未検証</text>
+</g>
+</svg>

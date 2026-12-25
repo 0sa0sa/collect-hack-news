@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">SXML→HTML 変換を 50 文書で比較</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">標準の変換は 18/50 本で崩れ、最新 Haunt は 0 本</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="234" font-size="26" font-weight="700" fill="#17211b">DOM が崩れた文書の数（50 本中）</text>
+<text x="48" y="281" font-size="26" fill="#17211b">標準 sxml-&gt;xml</text>
+<rect x="372" y="252" width="360" height="40" fill="#c4501a"/>
+<text x="744" y="281" font-size="26" font-weight="700" fill="#c4501a">18 本</text>
+<text x="48" y="339" font-size="26" fill="#17211b">＋空文字の回避策</text>
+<rect x="372" y="310" width="140" height="40" fill="#c4501a"/>
+<text x="524" y="339" font-size="26" font-weight="700" fill="#c4501a">7 本</text>
+<text x="48" y="397" font-size="26" fill="#17211b">Haunt 2015 年版</text>
+<rect x="372" y="368" width="140" height="40" fill="#c4501a"/>
+<text x="524" y="397" font-size="26" font-weight="700" fill="#c4501a">7 本</text>
+<text x="48" y="455" font-size="26" fill="#17211b">Haunt v0.4.0</text>
+<rect x="372" y="426" width="4" height="40" fill="#2f6b12"/>
+<text x="388" y="455" font-size="26" font-weight="700" fill="#2f6b12">0 本</text>
+<text x="48" y="512" font-size="26" fill="#5d6962">DOM＝ブラウザが HTML から作る要素の木</text>
+<rect x="840" y="210" width="392" height="312" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1036" y="256" font-size="26" fill="#5d6962" text-anchor="middle">DOM が崩れた文書</text>
+<text x="1036" y="352" font-size="88" font-weight="700" text-anchor="middle"><tspan fill="#c4501a">18</tspan><tspan fill="#17211b"> → </tspan><tspan fill="#2f6b12">0</tspan></text>
+<text x="1036" y="398" font-size="26" fill="#5d6962" text-anchor="middle">標準 → 最新 Haunt</text>
+<line x1="872" y1="422" x2="1200" y2="422" stroke="#d8ded9" stroke-width="2"/>
+<text x="1036" y="462" font-size="26" fill="#17211b" text-anchor="middle">時間は標準の</text>
+<text x="1036" y="500" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">1.33〜1.43 倍</text>
+<rect x="48" y="552" width="376" height="120" fill="#e3eeda"/>
+<rect x="48" y="552" width="8" height="120" fill="#2f6b12"/>
+<text x="80" y="602" font-size="26" fill="#17211b">空の script が</text>
+<text x="80" y="644" font-size="26" fill="#17211b">後ろを全部飲み込む</text>
+<rect x="452" y="552" width="376" height="120" fill="#e3eeda"/>
+<rect x="452" y="552" width="8" height="120" fill="#2f6b12"/>
+<text x="484" y="602" font-size="26" fill="#17211b">回避策と 2015 年版も</text>
+<text x="484" y="644" font-size="26" fill="#17211b">script の中身を壊す</text>
+<rect x="856" y="552" width="376" height="120" fill="#e3eeda"/>
+<rect x="856" y="552" width="8" height="120" fill="#2f6b12"/>
+<text x="888" y="602" font-size="26" fill="#17211b">「© → &amp;copy;」は</text>
+<text x="888" y="644" font-size="26" fill="#17211b">今の Haunt では消えた</text>
+</g>
+</svg>
