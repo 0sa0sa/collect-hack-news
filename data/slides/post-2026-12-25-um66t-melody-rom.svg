@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="110" font-size="52" font-weight="700" fill="#17211b">UM66T のメロディ ROM を検算した</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">音の高さの表は正確、旋律は曲によってずれていた</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="230" width="230" height="240" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="163" y="310" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">投稿の</text>
+<text x="163" y="358" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ROM 表</text>
+<text x="163" y="406" font-size="26" fill="#5d6962" text-anchor="middle">（再構成）</text>
+
+<line x1="282" y1="320" x2="354" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="282" y1="380" x2="354" y2="415" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+
+<rect x="360" y="230" width="470" height="110" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="384" y="274" font-size="26" fill="#17211b">音の高さ・回路の初期値</text>
+<text x="384" y="318" font-size="30" font-weight="700" fill="#2f6b12">計算し直すと一致</text>
+
+<rect x="360" y="360" width="470" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="384" y="404" font-size="26" fill="#17211b">旋律（楽譜と比較）</text>
+<text x="384" y="448" font-size="30" font-weight="700" fill="#c4501a">We Wish は 41.7% 違う</text>
+
+<rect x="870" y="230" width="362" height="240" rx="12" fill="#e3eeda"/>
+<text x="1051" y="276" font-size="26" fill="#5d6962" text-anchor="middle">表との差（最大）</text>
+<text x="1051" y="370" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">0.042</text>
+<text x="1051" y="412" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">セント</text>
+<text x="1051" y="452" font-size="26" fill="#5d6962" text-anchor="middle">半音 = 100 セント</text>
+
+<rect x="48" y="510" width="360" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="578" font-size="26" fill="#17211b">C6 の +17.3 セントは</text>
+<text x="72" y="622" font-size="26" fill="#17211b">整数で割る方式の限界</text>
+
+<rect x="460" y="510" width="360" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="484" y="578" font-size="26" fill="#17211b">初期値は 2032 通り中</text>
+<text x="484" y="622" font-size="26" fill="#17211b">1 つの回路だけが合う</text>
+
+<rect x="872" y="510" width="360" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="896" y="578" font-size="26" fill="#17211b">旋律は曲ごとに</text>
+<text x="896" y="622" font-size="26" fill="#17211b">確からしさが違う</text>
+</g>
+</svg>
