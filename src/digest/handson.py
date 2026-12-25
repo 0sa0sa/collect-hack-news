@@ -25,7 +25,7 @@ from digest.store import day_path, list_days, published, url_key
 from digest.summaries import load_summaries
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "handson-triage.v1"
+PROMPT_VERSION = "handson-triage.v2"
 PROMPT = Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md"
 KINDS = ("cli", "library", "web-ui", "spec", "algorithm")
 EFFORTS = ("small", "medium", "large")

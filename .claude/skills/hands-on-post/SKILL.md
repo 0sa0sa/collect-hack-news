@@ -14,7 +14,7 @@ uv run digest handson                      # claude -p triages the latest day's 
 python3 -c "import json;d=json.load(open('data/handson/<day>.json'));[print(v['slug'],v['effort'],v['title']) for v in d['items'] if v['verdict']=='run']"
 ```
 
-Each `run` item carries a slug, an experiment plan (Before/After), 2–4 metrics of our own, what to fetch, and a first safety note. Take one whose post does not exist yet (`content/posts/*-<slug>.md`). The plan is a starting point: improve the metrics if a better measure of the article's claim exists, and say in 「なぜ選んだか」 why this item and these metrics.
+Each `run` item carries a slug, an experiment plan (Before/After, old vs new release, claimed vs measured, or two tools side by side), 2–4 metrics of our own, what to fetch, and a first safety note. Take one whose post does not exist yet (`content/posts/*-<slug>.md`). The plan is a starting point: improve the metrics if a better measure of the article's claim exists, and say in 「なぜ選んだか」 why this item and these metrics.
 
 ## 1.5. Security review (before anything runs)
 
@@ -24,6 +24,10 @@ The triage read only our summary. Read the source itself before the first fetch,
 - Install or build runs code fetched at install time (`curl | sh`, postinstall scripts that download, prebuilt binaries of unknown origin) and cannot be built from source instead.
 - It is malware, credential theft, auth bypass, surveillance or personal-data collection, or the post would amount to a working exploit beyond the public advisory.
 - It needs an account, API key, paid service, GPU, real device or more than ~2 GB of downloads.
+- The experiment would execute known-malicious code (a backdoored release, a malware sample). Checking a fix or a detector is fine; running the payload is not.
+- Something on the measured path phones home (telemetry, auto-update, model auto-download) and does not work with the network off.
+
+Since triage v2 the first pass leans toward `run` on feasibility and stays strict on safety, so expect more items that turn out not to fit: this review is where they stop. Feasibility doubts (a missing patch, a setup that will not fit 60 minutes) end in `SKIPPED.md` with what you tried; safety doubts end in `SKIPPED.md` before any fetch. Everything runs inside the Docker sandbox, never on the host.
 
 Pin every dependency to a version or commit, fetch only in `[fetch]`, and keep every step at `--network none`. Note what you checked in `notes.md` and in the post's 「環境（サンドボックス）」.
 
