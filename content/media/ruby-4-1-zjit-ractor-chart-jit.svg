@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="66" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ZJIT の時間 ÷ YJIT の時間（1.0 より左なら ZJIT が速い）</text>
+<text x="60" y="104" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#666666" text-anchor="start" font-weight="400">ruby-bench の 6 本、ウォームアップ 5 回の後の 10 回の中央値どうしの比</text>
+<rect x="60" y="134" width="20" height="20" rx="4" fill="#94a3b8"/>
+<text x="90" y="151" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="400">Ruby 4.0.10</text>
+<rect x="290" y="134" width="20" height="20" rx="4" fill="#2563eb"/>
+<text x="320" y="151" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="400">Ruby 4.1.0</text>
+<line x1="300.0" y1="190" x2="300.0" y2="668" stroke="#e5e5e5" stroke-width="1"/>
+<text x="300.0" y="698" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0.50</text>
+<line x1="500.0" y1="190" x2="500.0" y2="668" stroke="#e5e5e5" stroke-width="1"/>
+<text x="500.0" y="698" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0.75</text>
+<line x1="700.0" y1="190" x2="700.0" y2="668" stroke="#666666" stroke-width="2"/>
+<text x="700.0" y="698" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">1.00</text>
+<line x1="900.0" y1="190" x2="900.0" y2="668" stroke="#e5e5e5" stroke-width="1"/>
+<text x="900.0" y="698" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">1.25</text>
+<line x1="1100.0" y1="190" x2="1100.0" y2="668" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1100.0" y="698" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">1.50</text>
+<text x="280" y="238" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">optcarrot</text>
+<rect x="700.0" y="215.0" width="480.0" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 optcarrot: ZJIT 2797.0587 ms / YJIT 662.1495 ms = 4.224</title></rect>
+<text x="1190.0" y="231" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">4.22 →</text>
+<rect x="619.2" y="241.0" width="80.8" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 optcarrot: ZJIT 524.0062 ms / YJIT 582.8573 ms = 0.899</title></rect>
+<text x="609.2" y="257" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">0.90</text>
+<text x="280" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">rubykon</text>
+<rect x="700.0" y="293.0" width="480.0" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 rubykon: ZJIT 405.3065 ms / YJIT 244.3547 ms = 1.659</title></rect>
+<text x="1190.0" y="309" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.66 →</text>
+<rect x="570.4" y="319.0" width="129.6" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 rubykon: ZJIT 165.0011 ms / YJIT 196.8405 ms = 0.838</title></rect>
+<text x="560.3999999999999" y="335" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">0.84</text>
+<text x="280" y="394" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">ruby-json</text>
+<rect x="700.0" y="371.0" width="108.0" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 ruby-json: ZJIT 161.0694 ms / YJIT 141.8744 ms = 1.135</title></rect>
+<text x="818.0" y="387" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.14</text>
+<rect x="700.0" y="397.0" width="76.0" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 ruby-json: ZJIT 117.8169 ms / YJIT 107.5922 ms = 1.095</title></rect>
+<text x="786.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.09</text>
+<text x="280" y="472" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">binarytrees</text>
+<rect x="700.0" y="449.0" width="480.0" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 binarytrees: ZJIT 243.767 ms / YJIT 120.9331 ms = 2.016</title></rect>
+<text x="1190.0" y="465" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.02 →</text>
+<rect x="392.8" y="475.0" width="307.2" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 binarytrees: ZJIT 42.1662 ms / YJIT 68.4164 ms = 0.616</title></rect>
+<text x="382.79999999999995" y="491" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">0.62</text>
+<text x="280" y="550" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">nbody</text>
+<rect x="700.0" y="527.0" width="480.0" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 nbody: ZJIT 59.6372 ms / YJIT 25.7091 ms = 2.32</title></rect>
+<text x="1190.0" y="543" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">2.32 →</text>
+<rect x="700.0" y="553.0" width="32.0" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 nbody: ZJIT 22.1391 ms / YJIT 21.2804 ms = 1.04</title></rect>
+<text x="742.0" y="569" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.04</text>
+<text x="280" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="400">fannkuchredux</text>
+<rect x="700.0" y="605.0" width="3.2" height="18" rx="4" fill="#94a3b8"><title>Ruby 4.0.10 fannkuchredux: ZJIT 313.9907 ms / YJIT 312.6273 ms = 1.004</title></rect>
+<text x="713.1999999999999" y="621" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.00</text>
+<rect x="700.0" y="631.0" width="11.2" height="18" rx="4" fill="#2563eb"><title>Ruby 4.1.0 fannkuchredux: ZJIT 286.1238 ms / YJIT 282.0458 ms = 1.014</title></rect>
+<text x="721.2" y="647" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">1.01</text>
+</svg>

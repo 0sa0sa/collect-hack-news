@@ -1,0 +1,140 @@
+{
+  "title": "Ruby 4.0.10 と 4.1.0 をターミナルで比べる: Ractor・起動時間・ZJIT",
+  "scenes": [
+    {
+      "id": "before-check-boot",
+      "kind": "demo",
+      "heading": "4.0.10の確認と起動",
+      "lines": [
+        "前半はRuby 4.0.10。まずYJITとZJITが入っているか確かめるのだ",
+        "Ractorを使うと、実験的だという警告が出ているのだ",
+        "次は起動時間。ruby -e 0 の中央値は26.6ミリ秒",
+        "打ち間違いのエラーを出す行は44.5ミリ秒なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-ractor",
+      "kind": "demo",
+      "heading": "4.0.10のRactorとfork",
+      "lines": [
+        "Ractorとforkで、JSONを並列に解析する時間を測るのだ",
+        "各条件10回ずつ測るので、行がひとつずつ増えていくのだ",
+        "注目は、inline ractor N=4 の行なのだ",
+        "4並列のRactorは0.802秒かかっているのだ",
+        "同じ4並列のforkは0.494秒。Ractorのほうが遅いのだ",
+        "GCが全部のRactorを止めて待つのが原因とみられるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-jit",
+      "kind": "demo",
+      "heading": "4.0.10のJIT比較",
+      "lines": [
+        "最後はruby-bench6本を、インタプリタ・YJIT・ZJITで動かすのだ",
+        "右端のzjit/yjitが1より大きいと、ZJITが遅いという意味",
+        "optcarrotは4.22。ZJITはYJITの4倍以上かかっているのだ",
+        "最終行のとおり、5本でZJITが5%以上遅いのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-after",
+      "kind": "demo",
+      "heading": "4.1.0へ切り替え",
+      "lines": [
+        "ここまでが4.0.10の結果のまとめなのだ",
+        "次はまったく同じ4つのコマンドを、Ruby 4.1.0で打つのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-check-boot",
+      "kind": "demo",
+      "heading": "4.1.0の確認と起動",
+      "lines": [
+        "確認の出力から、Ractorの実験的という警告が消えたのだ",
+        "起動時間は、ruby -e 0 が19.4ミリ秒に縮んだのだ",
+        "エラーを出す行も、44.5から24.9ミリ秒になったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-ractor",
+      "kind": "demo",
+      "heading": "4.1.0のRactorとfork",
+      "lines": [
+        "もう一度、Ractorとforkの並列解析を測るのだ",
+        "inline ractor N=4 の行を見ると、0.390秒なのだ",
+        "4.0.10の0.802秒から、約2倍速くなったのだ",
+        "対照のforkの4並列は0.487秒で、ほぼ変わらないのだ",
+        "4.1では、Ractorがforkより速くなったのだ",
+        "ただしCPUは2個なので、16並列の伸びは確かめていないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-jit",
+      "kind": "demo",
+      "heading": "4.1.0のJIT比較",
+      "lines": [
+        "ruby-benchの3通りを、4.1.0でも動かすのだ",
+        "binarytreesは0.62。ZJITがYJITよりかなり速いのだ",
+        "optcarrotも0.90になった。ruby-jsonは1.09で遅いのだ",
+        "6本中3本でZJITが5%以上速い、と最終行に出ているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "4.1.0のまとめ",
+      "lines": [
+        "これが4.1.0のまとめ。どちらが速いかは処理次第なのだ",
+        "自分の処理で、YJITとZJITの両方を測るのが確かなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

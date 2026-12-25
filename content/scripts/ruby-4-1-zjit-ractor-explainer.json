@@ -1,0 +1,282 @@
+{
+ "title": "Ruby 4.1 を 4.0 と比べて測った：Ractor・起動・ZJIT",
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "heading": "Ruby 4.1 と 4.0 を比較",
+   "lines": [
+    "ルビー4.1を、ひとつ前の4.0と同じ箱でビルドして比べたのだ。",
+    "ラクターの並列処理、起動時間、二つのジットを測ったのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "premise-interp",
+   "kind": "diagram",
+   "heading": "インタプリタと JIT",
+   "lines": [
+    "ルビーは、実行のたびにソースを読んで、1命令ずつ解釈して動くのだ。",
+    "よく使う部分だけ、その場で機械語に変えて速くするのがジットなのだ。",
+    "ワイジットは小さな単位で、ゼットジットはメソッド単位で変換するのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>インタプリタと JIT</text><text x='60' y='160' font-size='26' fill='#64748b'>ふだんの動き（インタプリタ）</text><rect x='60' y='190' width='240' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='180' y='250' font-size='28' text-anchor='middle' fill='#0f172a'>ソース</text><line x1='300' y1='240' x2='412' y2='240' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><rect x='420' y='190' width='280' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='560' y='250' font-size='28' text-anchor='middle' fill='#0f172a'>バイトコード</text><line x1='700' y1='240' x2='812' y2='240' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><rect x='820' y='190' width='380' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='1010' y='250' font-size='28' text-anchor='middle' fill='#0f172a'>1 命令ずつ解釈</text><text x='60' y='380' font-size='26' fill='#64748b'>JIT：よく使う所だけ実行中に機械語へ</text><rect x='60' y='410' width='540' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='330' y='465' font-size='28' text-anchor='middle' fill='#0f172a'>YJIT：小さな単位で変換</text><text x='330' y='510' font-size='26' text-anchor='middle' fill='#64748b'>Ruby 3.1 から</text><rect x='660' y='410' width='540' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='930' y='465' font-size='28' text-anchor='middle' fill='#0f172a'>ZJIT：メソッドごとに最適化</text><text x='930' y='510' font-size='26' text-anchor='middle' fill='#64748b'>Ruby 4.0 から</text><text x='60' y='630' font-size='28' fill='#2563eb'>JIT は空回しで温めてから測る</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Ruby はバイトコードを解釈して動き、JIT がよく使う所を機械語にする",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "premise-ractor",
+   "kind": "diagram",
+   "heading": "スレッド・Ractor・fork",
+   "lines": [
+    "ふつうのスレッドは、ロックのせいで同時に1本しか動かないのだ。",
+    "ラクターは、物を共有しない小部屋ごとに本当に並列で動くのだ。",
+    "フォークはプロセスを丸ごと複製して、データはパイプで送るのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>並列に動かす 3 つの方法</text><rect x='60' y='130' width='360' height='440' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='240' y='190' font-size='32' font-weight='bold' text-anchor='middle' fill='#0f172a'>スレッド</text><text x='240' y='260' font-size='26' text-anchor='middle' fill='#0f172a'>GVL があるので</text><text x='240' y='305' font-size='26' text-anchor='middle' fill='#dc2626'>同時に動くのは 1 本</text><rect x='110' y='400' width='70' height='110' rx='8' fill='#2563eb'/><rect x='205' y='400' width='70' height='110' rx='8' fill='#cbd5e1'/><rect x='300' y='400' width='70' height='110' rx='8' fill='#cbd5e1'/><rect x='460' y='130' width='360' height='440' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='190' font-size='32' font-weight='bold' text-anchor='middle' fill='#0f172a'>Ractor</text><text x='640' y='260' font-size='26' text-anchor='middle' fill='#0f172a'>共有しない小部屋</text><text x='640' y='305' font-size='26' text-anchor='middle' fill='#2563eb'>部屋ごとに並列</text><text x='640' y='350' font-size='26' text-anchor='middle' fill='#64748b'>send(move: true)</text><rect x='510' y='400' width='70' height='110' rx='8' fill='#2563eb'/><rect x='605' y='400' width='70' height='110' rx='8' fill='#2563eb'/><rect x='700' y='400' width='70' height='110' rx='8' fill='#2563eb'/><rect x='860' y='130' width='360' height='440' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1040' y='190' font-size='32' font-weight='bold' text-anchor='middle' fill='#0f172a'>fork</text><text x='1040' y='260' font-size='26' text-anchor='middle' fill='#0f172a'>プロセスを丸ごと複製</text><text x='1040' y='305' font-size='26' text-anchor='middle' fill='#0f172a'>メモリは別々</text><text x='1040' y='350' font-size='26' text-anchor='middle' fill='#64748b'>データはパイプで送る</text><rect x='910' y='400' width='70' height='110' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='1005' y='400' width='70' height='110' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='1100' y='400' width='70' height='110' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='60' y='640' font-size='28' fill='#2563eb'>今回は Ractor と fork を同じ仕事で比べる</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "スレッドは同時に 1 本、Ractor と fork は本当に並列で動く",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "premise-gc",
+   "kind": "diagram",
+   "heading": "GC が全員を止める",
+   "lines": [
+    "ジーシーは、使い終わったメモリを自動で回収する仕組みなのだ。",
+    "4.0では、誰かのジーシーが始まると、全部のラクターが止まって待ったのだ。",
+    "4.1では、ラクターごとに自分の分だけ回収できるようになったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>GC：メモリの自動回収</text><text x='330' y='170' font-size='32' font-weight='bold' text-anchor='middle' fill='#0f172a'>Ruby 4.0</text><text x='70' y='258' font-size='26' fill='#64748b'>R1</text><rect x='120' y='230' width='460' height='40' rx='6' fill='#bfdbfe'/><text x='70' y='338' font-size='26' fill='#64748b'>R2</text><rect x='120' y='310' width='460' height='40' rx='6' fill='#bfdbfe'/><text x='70' y='418' font-size='26' fill='#64748b'>R3</text><rect x='120' y='390' width='460' height='40' rx='6' fill='#bfdbfe'/><rect x='300' y='210' width='90' height='240' fill='#fecaca' stroke='#dc2626' stroke-width='3'/><text x='345' y='500' font-size='28' text-anchor='middle' fill='#dc2626'>全員停止</text><text x='950' y='170' font-size='32' font-weight='bold' text-anchor='middle' fill='#0f172a'>Ruby 4.1</text><text x='690' y='258' font-size='26' fill='#64748b'>R1</text><rect x='740' y='230' width='460' height='40' rx='6' fill='#bfdbfe'/><text x='690' y='338' font-size='26' fill='#64748b'>R2</text><rect x='740' y='310' width='460' height='40' rx='6' fill='#bfdbfe'/><text x='690' y='418' font-size='26' fill='#64748b'>R3</text><rect x='740' y='390' width='460' height='40' rx='6' fill='#bfdbfe'/><rect x='780' y='230' width='50' height='40' fill='#dc2626'/><rect x='930' y='310' width='50' height='40' fill='#dc2626'/><rect x='1080' y='390' width='50' height='40' fill='#dc2626'/><text x='970' y='500' font-size='28' text-anchor='middle' fill='#2563eb'>自分の分だけ回収</text><text x='60' y='630' font-size='26' fill='#64748b'>横は時間、赤は GC で止まっている所</text></svg>",
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "claims",
+   "kind": "diagram",
+   "heading": "確かめた 3 つの主張",
+   "lines": [
+    "リリースノートと解説記事から、手元で測れる主張を3つ選んだのだ。",
+    "ラクターの並列、起動の遅延読み込み、ゼットジットの速さなのだ。",
+    "公式の数字は16コアなどの環境なので、CPUが2個でも差が出るか見るのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>確かめた 3 つの主張</text><rect x='60' y='130' width='1160' height='70' fill='#f1f5f9'/><text x='80' y='175' font-size='26' font-weight='bold' fill='#0f172a'>主張</text><text x='440' y='175' font-size='26' font-weight='bold' fill='#0f172a'>公式・記事の数字</text><text x='840' y='175' font-size='26' font-weight='bold' fill='#0f172a'>今回の条件</text><line x1='60' y1='310' x2='1220' y2='310' stroke='#cbd5e1' stroke-width='2'/><line x1='60' y1='420' x2='1220' y2='420' stroke='#cbd5e1' stroke-width='2'/><line x1='60' y1='530' x2='1220' y2='530' stroke='#cbd5e1' stroke-width='2'/><text x='80' y='265' font-size='28' fill='#0f172a'>Ractor の並列</text><text x='440' y='265' font-size='28' fill='#2563eb'>16 並列で約 8.6 倍</text><text x='840' y='265' font-size='28' fill='#0f172a'>CPU 2 個で 1〜4 並列</text><text x='80' y='375' font-size='28' fill='#0f172a'>起動の遅延読み込み</text><text x='440' y='375' font-size='28' fill='#2563eb'>114 → 30 ms</text><text x='840' y='375' font-size='28' fill='#0f172a'>ruby -e 0 と打ち間違い</text><text x='80' y='485' font-size='28' fill='#0f172a'>ZJIT が YJIT より速い</text><text x='440' y='485' font-size='28' fill='#2563eb'>49 本中 30 本</text><text x='840' y='485' font-size='28' fill='#0f172a'>gem 不要の 6 本</text><text x='60' y='620' font-size='26' fill='#64748b'>公式の数字は 16 コアなど、手元と違う環境のもの</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "リリースノートと記事の主張のうち、手元で測れる 3 つを選んだ",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "controls",
+   "kind": "diagram",
+   "heading": "動かないはずの対照",
+   "lines": [
+    "比べるだけでなく、変わらないはずの対照も一緒に測ったのだ。",
+    "ラクターにはフォーク、起動にはジェムを読まない起動を並べたのだ。",
+    "対照が動かなければ、変わったのはその部分だと切り分けられるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>動かないはずの対照を並べる</text><text x='340' y='160' font-size='28' font-weight='bold' text-anchor='middle' fill='#2563eb'>変わるはず</text><text x='940' y='160' font-size='28' font-weight='bold' text-anchor='middle' fill='#64748b'>変わらないはず（対照）</text><rect x='80' y='190' width='520' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='245' font-size='30' text-anchor='middle' fill='#0f172a'>Ractor で並列解析</text><text x='340' y='290' font-size='26' text-anchor='middle' fill='#64748b'>GC が Ractor ごとに</text><rect x='680' y='190' width='520' height='130' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='940' y='245' font-size='30' text-anchor='middle' fill='#0f172a'>fork で並列解析</text><text x='940' y='290' font-size='26' text-anchor='middle' fill='#64748b'>もともと GC は別々</text><rect x='80' y='350' width='520' height='130' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='405' font-size='30' text-anchor='middle' fill='#0f172a'>ruby -e 0 の起動</text><text x='340' y='450' font-size='26' text-anchor='middle' fill='#64748b'>エラー用 gem を遅延</text><rect x='680' y='350' width='520' height='130' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='940' y='405' font-size='30' text-anchor='middle' fill='#0f172a'>--disable-gems の起動</text><text x='940' y='450' font-size='26' text-anchor='middle' fill='#64748b'>gem を最初から読まない</text><rect x='80' y='540' width='1120' height='90' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='640' y='597' font-size='30' text-anchor='middle' fill='#2563eb'>対照が動かない → 変わったのはその部分</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Ractor には fork、起動には gem を読まない起動を対照に置いた",
+    "after_heading": "なぜ選んだか"
+   }
+  },
+  {
+   "id": "setup",
+   "kind": "diagram",
+   "heading": "サンドボックスと測り方",
+   "lines": [
+    "CPU2個、メモリ2ギガ、ネットワークなしの箱で測ったのだ。",
+    "ネットを使うのは、公式の配布物を取ってきてハッシュを照合する時だけなのだ。",
+    "並列は10回、起動は20回、ジットは空回し5回の後に10回測ったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>サンドボックスと測り方</text><rect x='60' y='130' width='340' height='150' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='230' y='195' font-size='30' text-anchor='middle' fill='#0f172a'>取得とビルド</text><text x='230' y='245' font-size='26' text-anchor='middle' fill='#64748b'>ネットあり・ハッシュ照合</text><line x1='400' y1='205' x2='462' y2='205' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><rect x='470' y='130' width='340' height='150' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='640' y='195' font-size='30' text-anchor='middle' fill='#0f172a'>計測</text><text x='640' y='245' font-size='26' text-anchor='middle' fill='#2563eb'>ネットワークなし</text><line x1='810' y1='205' x2='872' y2='205' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><rect x='880' y='130' width='340' height='150' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='1050' y='195' font-size='30' text-anchor='middle' fill='#0f172a'>録画とグラフ</text><text x='1050' y='245' font-size='26' text-anchor='middle' fill='#64748b'>同じ 4 コマンド</text><rect x='60' y='330' width='340' height='80' rx='40' fill='#e2e8f0'/><text x='230' y='381' font-size='28' text-anchor='middle' fill='#0f172a'>CPU 2 個</text><rect x='470' y='330' width='340' height='80' rx='40' fill='#e2e8f0'/><text x='640' y='381' font-size='28' text-anchor='middle' fill='#0f172a'>メモリ 2 GB</text><rect x='880' y='330' width='340' height='80' rx='40' fill='#e2e8f0'/><text x='1050' y='381' font-size='28' text-anchor='middle' fill='#0f172a'>aarch64 の Docker</text><text x='60' y='500' font-size='26' fill='#64748b'>回数（中央値を使う）</text><text x='60' y='570' font-size='28' fill='#0f172a'>Ractor・fork：10 回</text><text x='470' y='570' font-size='28' fill='#0f172a'>起動：20 回</text><text x='880' y='570' font-size='28' fill='#0f172a'>JIT：空回し 5 + 10 回</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "取得とビルドだけネットあり、計測は CPU 2 個・ネットなしで行った",
+    "after_heading": "環境（サンドボックス）"
+   }
+  },
+  {
+   "id": "demo-before-quick",
+   "kind": "demo",
+   "heading": "4.0 の確認と起動",
+   "lines": [
+    "まず4.0.10で、二つのジットとジェイソンの版を確かめているのだ。",
+    "ラクターを作ると、実験的だという警告が出ているのだ。",
+    "起動時間は、何もしない起動の中央値が26.6ミリ秒なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-1",
+    "to": "before-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-before-ractor",
+   "kind": "demo",
+   "heading": "4.0 の並列",
+   "lines": [
+    "次は、ジェイソン文書を1、2、4並列で解析する計測なのだ。",
+    "作りながら渡すラクター4並列は0.802秒で、フォークの0.494秒より遅いのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-before-jit",
+   "kind": "demo",
+   "heading": "4.0 のJIT",
+   "lines": [
+    "ルビーベンチでは、ゼットジットが6本中5本でワイジットより遅いのだ。",
+    "オプトキャロットでは、ワイジットの4.22倍も時間がかかっているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-after-quick",
+   "kind": "demo",
+   "heading": "4.1 の確認と起動",
+   "lines": [
+    "同じコマンドを4.1.0で打つのだ。ラクターの警告は消えているのだ。",
+    "シンボルを文字列にした結果も、変更できない凍結に変わったのだ。",
+    "何もしない起動は19.4ミリ秒まで縮んだのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-1",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-after-ractor",
+   "kind": "demo",
+   "heading": "4.1 の並列",
+   "lines": [
+    "ラクター4並列の行を見ると、0.390秒まで縮んでいるのだ。",
+    "対照のフォークは0.487秒で、4.0とほとんど同じなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-after-jit",
+   "kind": "demo",
+   "heading": "4.1 のJIT",
+   "lines": [
+    "ルビーベンチの最後の行は、6本中3本でゼットジットが速いと出ているのだ。",
+    "5%以上遅かったのは、ルビージェイソンの1本だけなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "ractor-result",
+   "kind": "diagram",
+   "heading": "Ractor 4 並列の時間",
+   "lines": [
+    "作りながら渡す4並列で、ラクターは0.802秒から0.390秒、約2倍なのだ。",
+    "フォークは0.494秒と0.487秒で、ほぼ動かなかったのだ。",
+    "4.0ではフォークに負けていたラクターが、4.1では逆転したのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>作りながら渡す・4 並列の時間（秒）</text><text x='60' y='195' font-size='28' fill='#0f172a'>Ractor 4.0</text><rect x='320' y='160' width='677' height='50' fill='#94a3b8'/><text x='1012' y='195' font-size='28' fill='#0f172a'>0.802 秒</text><text x='60' y='265' font-size='28' fill='#0f172a'>Ractor 4.1</text><rect x='320' y='230' width='329' height='50' fill='#2563eb'/><text x='664' y='265' font-size='28' fill='#2563eb'>0.390 秒</text><text x='320' y='330' font-size='28' font-weight='bold' fill='#2563eb'>Ractor：約 2 倍速く</text><text x='60' y='415' font-size='28' fill='#0f172a'>fork 4.0</text><rect x='320' y='380' width='417' height='50' fill='#94a3b8'/><text x='752' y='415' font-size='28' fill='#0f172a'>0.494 秒</text><text x='60' y='485' font-size='28' fill='#0f172a'>fork 4.1</text><rect x='320' y='450' width='411' height='50' fill='#2563eb'/><text x='746' y='485' font-size='28' fill='#2563eb'>0.487 秒</text><text x='320' y='550' font-size='28' font-weight='bold' fill='#64748b'>fork（対照）：ほぼ同じ</text><line x1='320' y1='140' x2='320' y2='510' stroke='#0f172a' stroke-width='2'/><text x='60' y='640' font-size='26' fill='#64748b'>灰が 4.0.10、青が 4.1.0。各 10 回の中央値</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "4 並列で Ractor は 0.802 秒から 0.390 秒、fork はほぼ同じ",
+    "after_heading": "Ractor: 4 並列で約 2 倍。fork は変わらない"
+   }
+  },
+  {
+   "id": "boot-result",
+   "kind": "diagram",
+   "heading": "起動時間の比較",
+   "lines": [
+    "何もしない起動は、26.6ミリ秒から19.4ミリ秒になったのだ。",
+    "ジェムを読まない対照は、どちらも数ミリ秒で差はほぼないのだ。",
+    "打ち間違いのエラーまでも、44.5から24.9ミリ秒に縮んだのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>起動にかかった時間（ミリ秒）</text><rect x='880' y='110' width='30' height='30' fill='#94a3b8'/><text x='920' y='135' font-size='26' fill='#0f172a'>4.0.10</text><rect x='1050' y='110' width='30' height='30' fill='#2563eb'/><text x='1090' y='135' font-size='26' fill='#0f172a'>4.1.0</text><line x1='160' y1='580' x2='1120' y2='580' stroke='#0f172a' stroke-width='2'/><rect x='200' y='367' width='90' height='213' fill='#94a3b8'/><text x='245' y='355' font-size='28' text-anchor='middle' fill='#0f172a'>26.6</text><rect x='310' y='425' width='90' height='155' fill='#2563eb'/><text x='355' y='413' font-size='28' text-anchor='middle' fill='#2563eb'>19.4</text><rect x='540' y='552' width='90' height='28' fill='#94a3b8'/><text x='585' y='540' font-size='28' text-anchor='middle' fill='#0f172a'>3.5</text><rect x='650' y='542' width='90' height='38' fill='#2563eb'/><text x='695' y='530' font-size='28' text-anchor='middle' fill='#2563eb'>4.8</text><rect x='880' y='224' width='90' height='356' fill='#94a3b8'/><text x='925' y='212' font-size='28' text-anchor='middle' fill='#0f172a'>44.5</text><rect x='990' y='381' width='90' height='199' fill='#2563eb'/><text x='1035' y='369' font-size='28' text-anchor='middle' fill='#2563eb'>24.9</text><text x='300' y='625' font-size='26' text-anchor='middle' fill='#0f172a'>ruby -e 0</text><text x='640' y='625' font-size='26' text-anchor='middle' fill='#64748b'>gem なし（対照）</text><text x='980' y='625' font-size='26' text-anchor='middle' fill='#0f172a'>打ち間違いエラー</text><text x='60' y='690' font-size='26' fill='#64748b'>各 20 回の中央値</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "起動は 26.6 ms から 19.4 ms。gem を読まない対照はどちらも数 ms",
+    "after_heading": "起動時間: ruby -e 0 は 26.6 ms → 19.4 ms"
+   }
+  },
+  {
+   "id": "jit-result",
+   "kind": "diagram",
+   "heading": "ZJIT ÷ YJIT の比",
+   "lines": [
+    "この図は、ゼットジットの時間をワイジットの時間で割った比なのだ。",
+    "4.1では、バイナリーツリーズが0.62など、3本で5%以上速いのだ。",
+    "4.0では、ほぼ全部が1より大きく、ゼットジットが遅かったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='36' font-weight='bold' fill='#0f172a'>ZJIT ÷ YJIT（1 より小さいと ZJIT が速い）</text><text x='60' y='150' font-size='26' font-weight='bold' fill='#0f172a'>ベンチ</text><text x='480' y='150' font-size='26' font-weight='bold' text-anchor='middle' fill='#64748b'>4.0</text><text x='920' y='150' font-size='26' font-weight='bold' text-anchor='middle' fill='#2563eb'>4.1</text><text x='640' y='190' font-size='26' text-anchor='middle' fill='#64748b'>0.5</text><text x='920' y='190' font-size='26' text-anchor='middle' fill='#64748b'>1.0</text><text x='1200' y='190' font-size='26' text-anchor='middle' fill='#64748b'>1.5</text><rect x='892' y='200' width='56' height='440' fill='#f1f5f9'/><line x1='920' y1='200' x2='920' y2='640' stroke='#64748b' stroke-width='2' stroke-dasharray='8 6'/><text x='60' y='239' font-size='26' fill='#0f172a'>binarytrees</text><text x='480' y='239' font-size='26' text-anchor='middle' fill='#dc2626'>2.02</text><circle cx='707' cy='230' r='14' fill='#2563eb'/><text x='730' y='239' font-size='26' fill='#2563eb'>0.62</text><text x='60' y='314' font-size='26' fill='#0f172a'>rubykon</text><text x='480' y='314' font-size='26' text-anchor='middle' fill='#dc2626'>1.66</text><circle cx='830' cy='305' r='14' fill='#2563eb'/><text x='740' y='314' font-size='26' fill='#2563eb'>0.84</text><text x='60' y='389' font-size='26' fill='#0f172a'>optcarrot</text><text x='480' y='389' font-size='26' text-anchor='middle' fill='#dc2626'>4.22</text><circle cx='864' cy='380' r='14' fill='#2563eb'/><text x='774' y='389' font-size='26' fill='#2563eb'>0.90</text><text x='60' y='464' font-size='26' fill='#0f172a'>fannkuchredux</text><text x='480' y='464' font-size='26' text-anchor='middle' fill='#64748b'>1.00</text><circle cx='926' cy='455' r='14' fill='#64748b'/><text x='960' y='464' font-size='26' fill='#64748b'>1.01</text><text x='60' y='539' font-size='26' fill='#0f172a'>nbody</text><text x='480' y='539' font-size='26' text-anchor='middle' fill='#dc2626'>2.32</text><circle cx='942' cy='530' r='14' fill='#64748b'/><text x='966' y='539' font-size='26' fill='#64748b'>1.04</text><text x='60' y='614' font-size='26' fill='#0f172a'>ruby-json</text><text x='480' y='614' font-size='26' text-anchor='middle' fill='#dc2626'>1.14</text><circle cx='970' cy='605' r='14' fill='#dc2626'/><text x='994' y='614' font-size='26' fill='#dc2626'>1.09</text><text x='650' y='690' font-size='26' fill='#2563eb'>← ZJIT が速い</text><text x='1200' y='690' font-size='26' text-anchor='end' fill='#dc2626'>ZJIT が遅い →</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "4.1 の ZJIT は 3 本で 5% 以上速く、4.0 ではほぼ全部で遅かった",
+    "after_heading": "ZJIT と YJIT: 4.1 で 6 本中 3 本は ZJIT が 5% 以上速い"
+   }
+  },
+  {
+   "id": "limits",
+   "kind": "diagram",
+   "heading": "示すこと・示さないこと",
+   "lines": [
+    "CPUが2個なので、16並列で8.6倍という数字は確かめていないのだ。",
+    "レイルズのような実アプリでの比較も、今回はしていないのだ。",
+    "通しで2回測ると、倍率は2.05倍と2.96倍のように揺れたのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='130' width='560' height='440' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='90' y='190' font-size='32' font-weight='bold' fill='#2563eb'>示すこと</text><text x='90' y='260' font-size='26' fill='#0f172a'>2 CPU でも Ractor が伸びる</text><text x='90' y='330' font-size='26' fill='#0f172a'>fork（対照）は動かない</text><text x='90' y='400' font-size='26' fill='#0f172a'>起動の差は gem 読み込み</text><text x='90' y='470' font-size='26' fill='#0f172a'>4.1 ZJIT は 3 本で速い</text><rect x='660' y='130' width='560' height='440' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='690' y='190' font-size='32' font-weight='bold' fill='#dc2626'>示さないこと</text><text x='690' y='260' font-size='26' fill='#0f172a'>8・16 並列での伸び</text><text x='690' y='330' font-size='26' fill='#0f172a'>Rails など実アプリ</text><text x='690' y='400' font-size='26' fill='#0f172a'>記事と同じ起動条件</text><text x='690' y='470' font-size='26' fill='#0f172a'>x86_64 での結果</text><text x='60' y='640' font-size='26' fill='#64748b'>通しの 2 回で倍率は 2.05 倍と 2.96 倍に揺れた</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "方向は 2 回とも同じ。16 並列や実アプリについては何も言えない",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "ラクターは4並列で約2倍、起動も4.1で速くなったのだ。",
+    "ゼットジットは大きく前進したけど、勝ち負けはベンチ次第なのだ。",
+    "自分の処理で、ワイジットとゼットジットを両方測るのがいいのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#f8fafc'/><text x='60' y='80' font-size='40' font-weight='bold' fill='#0f172a'>まとめ</text><rect x='60' y='150' width='360' height='300' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='240' y='215' font-size='30' font-weight='bold' text-anchor='middle' fill='#0f172a'>Ractor 4 並列</text><text x='240' y='305' font-size='34' text-anchor='middle' fill='#2563eb'>0.802→0.390 秒</text><text x='240' y='385' font-size='26' text-anchor='middle' fill='#64748b'>fork は変わらず</text><rect x='460' y='150' width='360' height='300' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='640' y='215' font-size='30' font-weight='bold' text-anchor='middle' fill='#0f172a'>起動 ruby -e 0</text><text x='640' y='305' font-size='34' text-anchor='middle' fill='#2563eb'>26.6→19.4 ms</text><text x='640' y='385' font-size='26' text-anchor='middle' fill='#64748b'>差は gem 読み込み</text><rect x='860' y='150' width='360' height='300' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='1040' y='215' font-size='30' font-weight='bold' text-anchor='middle' fill='#0f172a'>ZJIT（4.1）</text><text x='1040' y='305' font-size='34' text-anchor='middle' fill='#2563eb'>6 本中 3 本で速い</text><text x='1040' y='385' font-size='26' text-anchor='middle' fill='#64748b'>1 本は遅い</text><rect x='60' y='500' width='1160' height='130' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='640' y='553' font-size='28' text-anchor='middle' fill='#dc2626'>限界：CPU 2 個・gem 不要のベンチだけ</text><text x='640' y='600' font-size='28' text-anchor='middle' fill='#0f172a'>自分の処理で両方の JIT を測ろう</text></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Ractor・起動・ZJIT の結果と、この計測の限界",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}
