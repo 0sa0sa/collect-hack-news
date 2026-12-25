@@ -1,0 +1,269 @@
+{
+ "title": "Guile の SXML を HTML に：標準の変換器と Haunt をターミナルで比べる",
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "demo",
+   "heading": "録画のはじまり",
+   "lines": [
+    "ここからはコンテナで動かした手順の録画なのだ。",
+    "前半は Guile 標準の変換器、後半は Haunt で同じ文書を書くのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "start",
+    "to": "before-1"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-guile",
+   "kind": "demo",
+   "heading": "Guile の版を確認",
+   "lines": [
+    "最初のコマンドで Guile の版を表示しているのだ。",
+    "出力の一行目、3.0.10 と出ていれば Debian の版で動いているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-1",
+    "to": "before-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "build-before",
+   "kind": "demo",
+   "heading": "前もってコンパイル",
+   "lines": [
+    "ビルド用のスクリプトで、全部をバイトコードにしているのだ。",
+    "compiled の行が 4 つ並べば、変換器の準備はできたのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "sanity-xml",
+   "kind": "demo",
+   "heading": "記事の例を通す",
+   "lines": [
+    "記事の例を通して、出力が予想どおりかを確かめるのだ。",
+    "そのままだと、空のスクリプトが自己終了の形で出ているのだ。",
+    "doctype も、ただの要素として書かれてしまうのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "render-before",
+   "kind": "demo",
+   "heading": "50 本を書き出す",
+   "lines": [
+    "50 本の文書を、そのままと回避策つきで HTML にするのだ。",
+    "wrote 50 documents の行が 2 回出れば成功なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-before",
+   "kind": "demo",
+   "heading": "読み直して数える",
+   "lines": [
+    "HTML5 のパーサーで読み直して、木が崩れていないか数えるのだ。",
+    "total の行を見ると、エラー 29 件、崩れた文書が 18 本なのだ。",
+    "例の行では、スクリプトが後ろの文書を中身にしているのだ。",
+    "回避策つきはエラー 0 件でも、7 本が崩れたままなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-5",
+    "to": "before-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "bench-before",
+   "kind": "demo",
+   "heading": "1 万文書の時間",
+   "lines": [
+    "1 万文書を文字列にする時間を、11 回計っているのだ。",
+    "中央値はそのままで 40.1 ミリ秒、回避策つきで 41.0 ミリ秒なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-6",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-summary",
+   "kind": "demo",
+   "heading": "前半のまとめ",
+   "lines": [
+    "標準の変換器は、空の要素とスクリプトの中身で崩れたのだ。",
+    "速さは十分なので、後半の基準になるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-sum",
+    "to": "after"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-start",
+   "kind": "demo",
+   "heading": "後半は Haunt",
+   "lines": [
+    "後半は Haunt の変換器を、2 つの版で試すのだ。",
+    "記事と同じ 2015 年版と、最新の v0.4.0 なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after",
+    "to": "after-1"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-haunt",
+   "kind": "demo",
+   "heading": "コミットを確認",
+   "lines": [
+    "Guile の版に続けて、取ってきた Haunt のコミットを表示しているのだ。",
+    "100da09 は 2026 年 7 月の v0.4.0 なのだ。",
+    "e3a548b は 2015 年 4 月、記事のモジュールと同じ版なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-1",
+    "to": "after-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "build-after",
+   "kind": "demo",
+   "heading": "2 版をコンパイル",
+   "lines": [
+    "Haunt の html.scm を、2 版ともコンパイルしているのだ。",
+    "使うのはこのファイル 1 つずつで、Haunt 全体はビルドしないのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "sanity-haunt",
+   "kind": "demo",
+   "heading": "記号の書き方の差",
+   "lines": [
+    "同じ記事の例を、Haunt の 2 版に通しているのだ。",
+    "2015 年版はコピーライト記号を名前付きの文字参照で書くのだ。",
+    "v0.4.0 は記号をそのまま書き、doctype はどちらも正しいのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "render-after",
+   "kind": "demo",
+   "heading": "同じ 50 本を書く",
+   "lines": [
+    "前半と同じ 50 本を、Haunt の 2 版で HTML にするのだ。",
+    "ここも wrote 50 documents が 2 回出れば成功なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-after",
+   "kind": "demo",
+   "heading": "崩れを数え直す",
+   "lines": [
+    "また HTML5 のパーサーで読み直して数えるのだ。",
+    "2015 年版はエラー 0 件でも、7 本が崩れているのだ。",
+    "例の行を見ると、スクリプトの中の記号までエスケープしているのだ。",
+    "名前付き参照は 67 文字中 67 文字、100% なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "after-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "bench-after",
+   "kind": "demo",
+   "heading": "Haunt の時間",
+   "lines": [
+    "同じように 1 万文書の時間を計っているのだ。",
+    "2015 年版の中央値は 495.0 ミリ秒で、かなり遅いのだ。",
+    "v0.4.0 は 57.4 ミリ秒なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-6",
+    "to": "after-7"
+   },
+   "figure": null
+  },
+  {
+   "id": "compare",
+   "kind": "demo",
+   "heading": "4 通りを並べる",
+   "lines": [
+    "最後に前半と後半を一つの表に並べているのだ。",
+    "崩れた文書が 0 本なのは、v0.4.0 の行だけなのだ。",
+    "v0.4.0 の時間は標準の 1.43 倍、2015 年版は 12.34 倍なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-7",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-summary",
+   "kind": "demo",
+   "heading": "全体のまとめ",
+   "lines": [
+    "最新の Haunt は崩れがなく、遅れも 4 割ほどで済んだのだ。",
+    "記号を名前付き参照にする機能は、今の Haunt にはないのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-sum",
+    "to": "end"
+   },
+   "figure": null
+  }
+ ]
+}

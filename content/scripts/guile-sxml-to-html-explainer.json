@@ -1,0 +1,232 @@
+{
+ "title": "Guile の SXML を HTML に: 標準の変換と Haunt を 50 文書で比べる",
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "title",
+   "heading": "SXML を HTML にする",
+   "lines": [
+    "ガイルの SXML を、HTML の文字列にする方法を比べたのだ。",
+    "ガイル標準の変換と、ホーントの変換を、同じ 50 文書で試したのだ。",
+    "2015 年の記事の主張が、いまも通じるかを確かめたのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "prereq-sxml",
+   "kind": "diagram",
+   "heading": "SXML とは",
+   "lines": [
+    "スキームは、括弧の入れ子でプログラムもデータも書く言語なのだ。",
+    "SXML は、HTML の文書をその括弧の木で書く方法なのだ。",
+    "アットマークで始まるリストが属性、残りが中身になるのだ。",
+    "ガイル標準の変換関数が、この木を XML の文字列にするのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">SXML: 括弧の木を文字列に</text><rect x=\"64\" y=\"190\" width=\"500\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"314\" y=\"270\" font-size=\"26\" text-anchor=\"middle\">(p (@ (class \"note\")) \"Hello\")</text><line x1=\"580\" y1=\"260\" x2=\"690\" y2=\"260\" stroke=\"#2563eb\" stroke-width=\"5\"/><polygon points=\"690,246 712,260 690,274\" fill=\"#2563eb\"/><text x=\"640\" y=\"226\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">変換</text><rect x=\"716\" y=\"190\" width=\"500\" height=\"140\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"966\" y=\"270\" font-size=\"26\" text-anchor=\"middle\">&lt;p class=\"note\"&gt;Hello&lt;/p&gt;</text><text x=\"64\" y=\"430\" font-size=\"30\">@ で始まるリスト → 属性</text><text x=\"64\" y=\"490\" font-size=\"30\">残り → 子要素や文字</text><text x=\"64\" y=\"580\" font-size=\"30\" fill=\"#2563eb\">Guile 標準: sxml-&gt;xml</text><text x=\"64\" y=\"640\" font-size=\"26\" fill=\"#64748b\">Scheme は Lisp の仲間の言語</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "SXML は HTML を括弧の木で書き、変換関数が文字列にする",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "prereq-html-xml",
+   "kind": "diagram",
+   "heading": "HTML と XML の違い",
+   "lines": [
+    "HTML と XML は似ているけど、文法の規則が違うのだ。",
+    "改行タグのような、中身を持たない要素は、斜線付きでも正しいのだ。",
+    "でもスクリプトを斜線で閉じると、HTML ではただの開始タグになるのだ。",
+    "スクリプトの中身では、文字参照が解釈されず、そのまま残るのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">同じ書き方でも意味が違う</text><rect x=\"64\" y=\"150\" width=\"1152\" height=\"80\" fill=\"#f1f5f9\"/><rect x=\"64\" y=\"150\" width=\"1152\" height=\"410\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"64\" y1=\"230\" x2=\"1216\" y2=\"230\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"64\" y1=\"340\" x2=\"1216\" y2=\"340\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"64\" y1=\"450\" x2=\"1216\" y2=\"450\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"424\" y1=\"150\" x2=\"424\" y2=\"560\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"800\" y1=\"150\" x2=\"800\" y2=\"560\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"244\" y=\"200\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">書き方</text><text x=\"612\" y=\"200\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">XML では</text><text x=\"1008\" y=\"200\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">HTML では</text><text x=\"244\" y=\"296\" font-size=\"28\" text-anchor=\"middle\">&lt;br /&gt;</text><text x=\"612\" y=\"296\" font-size=\"28\" text-anchor=\"middle\">空の br</text><text x=\"1008\" y=\"296\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2563eb\">空の br（正しい）</text><text x=\"244\" y=\"406\" font-size=\"28\" text-anchor=\"middle\">&lt;script /&gt;</text><text x=\"612\" y=\"406\" font-size=\"28\" text-anchor=\"middle\">空の script</text><text x=\"1008\" y=\"406\" font-size=\"28\" text-anchor=\"middle\" fill=\"#dc2626\">開始タグだけ</text><text x=\"244\" y=\"516\" font-size=\"28\" text-anchor=\"middle\">script 内の &amp;lt;</text><text x=\"612\" y=\"516\" font-size=\"28\" text-anchor=\"middle\">文字 &lt;</text><text x=\"1008\" y=\"516\" font-size=\"28\" text-anchor=\"middle\" fill=\"#dc2626\">&amp;lt; のまま</text><text x=\"64\" y=\"640\" font-size=\"28\" fill=\"#64748b\">void 要素以外の /&gt; は HTML では無視</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "自己終了形と script の中身は HTML と XML で扱いが違う",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "prereq-dom",
+   "kind": "diagram",
+   "heading": "DOM と読み直し",
+   "lines": [
+    "ブラウザは HTML の文字列を読んで、要素の木を作るのだ。これがドムなのだ。",
+    "仕様どおりに読むパイソンのパーサーで、出力を読み直したのだ。",
+    "できた木が意図した木と 1 か所でも違えば、崩れたと数えるのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">文字列から木（DOM）を作って比べる</text><rect x=\"64\" y=\"190\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"214\" y=\"256\" font-size=\"28\" text-anchor=\"middle\">出力の文字列</text><line x1=\"370\" y1=\"245\" x2=\"466\" y2=\"245\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"466,233 486,245 466,257\" fill=\"#64748b\"/><rect x=\"490\" y=\"190\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"640\" y=\"256\" font-size=\"28\" text-anchor=\"middle\">html5lib で読む</text><line x1=\"796\" y1=\"245\" x2=\"892\" y2=\"245\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"892,233 912,245 892,257\" fill=\"#64748b\"/><rect x=\"916\" y=\"190\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"1066\" y=\"256\" font-size=\"28\" text-anchor=\"middle\">できた木</text><text x=\"1066\" y=\"378\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2563eb\">比べる ↕</text><rect x=\"490\" y=\"430\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"640\" y=\"496\" font-size=\"28\" text-anchor=\"middle\">元の SXML</text><line x1=\"796\" y1=\"485\" x2=\"892\" y2=\"485\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"892,473 912,485 892,497\" fill=\"#64748b\"/><rect x=\"916\" y=\"430\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"1066\" y=\"496\" font-size=\"28\" text-anchor=\"middle\">意図した木</text><text x=\"64\" y=\"630\" font-size=\"32\" fill=\"#dc2626\">1 か所でも違えば「崩れた」</text><text x=\"64\" y=\"680\" font-size=\"26\" fill=\"#64748b\">パースエラーの数も数える</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "html5lib で読んだ木と、SXML で意図した木を比べる",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "what-we-tried",
+   "kind": "diagram",
+   "heading": "4 通り × 50 文書",
+   "lines": [
+    "手で書いた 50 文書を、4 通りの方法で HTML にしたのだ。",
+    "標準の変換そのままと、記事の空文字列の回避策つきが比較前なのだ。",
+    "ホーントの 2015 年版と、最新の 0.4.0 が比較後なのだ。",
+    "エラー数、木の崩れ、名前付き参照の割合、変換の時間を測ったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">4 通りの変換 × 同じ 50 文書</text><rect x=\"64\" y=\"170\" width=\"260\" height=\"380\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"194\" y=\"340\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">文書 50 本</text><text x=\"194\" y=\"390\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">6 種類</text><line x1=\"330\" y1=\"360\" x2=\"356\" y2=\"360\" stroke=\"#64748b\" stroke-width=\"4\"/><polygon points=\"356,350 374,360 356,370\" fill=\"#64748b\"/><rect x=\"380\" y=\"170\" width=\"440\" height=\"80\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"404\" y=\"222\" font-size=\"28\">Before: sxml-&gt;xml</text><rect x=\"380\" y=\"270\" width=\"440\" height=\"80\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"404\" y=\"322\" font-size=\"28\">Before: ＋空文字列</text><rect x=\"380\" y=\"370\" width=\"440\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"404\" y=\"422\" font-size=\"28\">After: Haunt 2015 年版</text><rect x=\"380\" y=\"470\" width=\"440\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"404\" y=\"522\" font-size=\"28\">After: Haunt v0.4.0</text><rect x=\"880\" y=\"170\" width=\"336\" height=\"380\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"908\" y=\"222\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">指標</text><text x=\"908\" y=\"290\" font-size=\"26\">パースエラー数</text><text x=\"908\" y=\"350\" font-size=\"26\">DOM の崩れ</text><text x=\"908\" y=\"410\" font-size=\"26\">名前付き参照の割合</text><text x=\"908\" y=\"470\" font-size=\"26\">1 万文書の時間</text><text x=\"64\" y=\"640\" font-size=\"26\" fill=\"#64748b\">doctype は 4 通りとも同じ文字列を付けた</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "同じ 50 文書を 4 通りで HTML にし、4 つの指標で比べた",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "demo-sanity",
+   "kind": "demo",
+   "heading": "確認の手順",
+   "lines": [
+    "まず記事の例を通して、読み込んだモジュールが正しいかを確かめるのだ。",
+    "標準の変換では、空のスクリプトが斜線付きの自己終了形で出ているのだ。",
+    "ドクタイプも、ただの要素として書かれてしまうのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-before-check",
+   "kind": "demo",
+   "heading": "比較前を読み直す",
+   "lines": [
+    "表の合計の行を見るのだ。そのままだと 50 本中 18 本が崩れたのだ。",
+    "パースエラーは 29 件で、斜線で閉じたせいのエラーが 17 件なのだ。",
+    "回避策を入れると、エラーは 0 件、崩れは 7 本に減ったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-5",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "empty-script-swallows",
+   "kind": "diagram",
+   "heading": "後ろを全部飲み込む",
+   "lines": [
+    "空のスクリプトが斜線で閉じられると、HTML ではタグが閉じないのだ。",
+    "後ろの段落も終了タグも、全部スクリプトの中身の文字になるのだ。",
+    "テキストエリアやアイフレームも同じで、空の要素 12 本中 9 本が崩れたのだ。",
+    "段落や表のセルは、パーサーが自動で閉じるので木は無事だったのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">空の script が後ろを飲み込む</text><rect x=\"64\" y=\"180\" width=\"300\" height=\"100\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"214\" y=\"242\" font-size=\"30\" text-anchor=\"middle\" fill=\"#dc2626\">&lt;script /&gt;</text><rect x=\"364\" y=\"180\" width=\"852\" height=\"100\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"790\" y=\"242\" font-size=\"28\" text-anchor=\"middle\">&lt;p&gt;after the script&lt;/p&gt;&lt;/body&gt;…</text><path d=\"M364 300 L364 320 L1216 320 L1216 300\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"790\" y=\"370\" font-size=\"30\" text-anchor=\"middle\" fill=\"#dc2626\">全部 script の中身の文字になる</text><rect x=\"64\" y=\"430\" width=\"352\" height=\"180\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"240\" y=\"490\" font-size=\"28\" text-anchor=\"middle\">DOM が崩れた</text><text x=\"240\" y=\"570\" font-size=\"44\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#dc2626\">18/50</text><rect x=\"464\" y=\"430\" width=\"352\" height=\"180\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"640\" y=\"490\" font-size=\"28\" text-anchor=\"middle\">パースエラー</text><text x=\"640\" y=\"570\" font-size=\"44\" font-weight=\"bold\" text-anchor=\"middle\">29 件</text><rect x=\"864\" y=\"430\" width=\"352\" height=\"180\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"1040\" y=\"490\" font-size=\"28\" text-anchor=\"middle\">p・td・li</text><text x=\"1040\" y=\"565\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2563eb\">自動で閉じて無事</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "閉じない script が、後ろの文書を中身の文字にしてしまう",
+    "after_heading": "空の script が、後ろの文書を全部飲み込む"
+   }
+  },
+  {
+   "id": "workaround-escapes-script",
+   "kind": "diagram",
+   "heading": "回避策の落とし穴",
+   "lines": [
+    "空文字列を入れる回避策で、空の要素の崩れは 0 本になったのだ。",
+    "でもスクリプトの中の小なりやアンドまで、文字参照にしてしまうのだ。",
+    "記事の 2015 年版も同じで、どちらも 7 本は崩れたままなのだ。",
+    "ホーントは 2024 年 2 月にこれを直して、0.4.0 では 0 本なのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">回避策も script の中身を壊す</text><rect x=\"64\" y=\"160\" width=\"340\" height=\"110\" rx=\"10\" fill=\"#f8fafc\"/><text x=\"234\" y=\"226\" font-size=\"28\" text-anchor=\"middle\">SXML の中身</text><rect x=\"420\" y=\"160\" width=\"796\" height=\"110\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\"/><text x=\"444\" y=\"226\" font-size=\"28\">if (a &lt; b &amp;&amp; c &gt; 0)</text><rect x=\"64\" y=\"310\" width=\"340\" height=\"110\" rx=\"10\" fill=\"#f8fafc\"/><text x=\"234\" y=\"376\" font-size=\"28\" text-anchor=\"middle\">回避策・2015 年版</text><rect x=\"420\" y=\"310\" width=\"796\" height=\"110\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"3\"/><text x=\"444\" y=\"376\" font-size=\"28\" fill=\"#dc2626\">if (a &amp;lt; b &amp;amp;&amp;amp; …)</text><rect x=\"64\" y=\"460\" width=\"340\" height=\"110\" rx=\"10\" fill=\"#f8fafc\"/><text x=\"234\" y=\"526\" font-size=\"28\" text-anchor=\"middle\">Haunt v0.4.0</text><rect x=\"420\" y=\"460\" width=\"796\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"444\" y=\"526\" font-size=\"28\" fill=\"#2563eb\">if (a &lt; b &amp;&amp; c &gt; 0)</text><text x=\"64\" y=\"650\" font-size=\"28\">崩れ: 回避策と 2015 年版 7/50 → v0.4.0 0/50</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "回避策と 2015 年版は script の中身までエスケープする",
+    "after_heading": "空文字列の回避策は効く。ただし script の中身が壊れる"
+   }
+  },
+  {
+   "id": "demo-after-check",
+   "kind": "demo",
+   "heading": "比較後を読み直す",
+   "lines": [
+    "2015 年版は著作権記号を名前付き参照で書き、0.4.0 はそのまま書くのだ。",
+    "読み直すと、2015 年版は 7 本崩れ、0.4.0 は崩れが 0 本だったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "haunt-history",
+   "kind": "diagram",
+   "heading": "Haunt のその後",
+   "lines": [
+    "記事の名前付き参照は、2015 年版では 67 文字すべてに効いたのだ。",
+    "でも記事の 3 か月半後に、その表はホーントから外されたのだ。",
+    "文字列として読めば、木はどちらでも同じなのだ。",
+    "差が出るのは、文字コードの宣言なしにバイト列を読んだときだけなのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">Haunt の sxml-&gt;html のその後</text><line x1=\"100\" y1=\"380\" x2=\"1180\" y2=\"380\" stroke=\"#64748b\" stroke-width=\"4\"/><circle cx=\"140\" cy=\"380\" r=\"14\" fill=\"#64748b\"/><circle cx=\"380\" cy=\"380\" r=\"14\" fill=\"#dc2626\"/><circle cx=\"620\" cy=\"380\" r=\"14\" fill=\"#64748b\"/><circle cx=\"860\" cy=\"380\" r=\"14\" fill=\"#2563eb\"/><circle cx=\"1100\" cy=\"380\" r=\"14\" fill=\"#2563eb\"/><text x=\"140\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">2015-04</text><text x=\"380\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">2015-07</text><text x=\"620\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">2015-10</text><text x=\"860\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">2024-02</text><text x=\"1100\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">2026-07</text><text x=\"140\" y=\"440\" font-size=\"26\" text-anchor=\"middle\">記事の版</text><text x=\"140\" y=\"480\" font-size=\"26\" text-anchor=\"middle\">&amp;copy; を出す</text><text x=\"380\" y=\"440\" font-size=\"26\" text-anchor=\"middle\" fill=\"#dc2626\">© の表を外す</text><text x=\"620\" y=\"440\" font-size=\"26\" text-anchor=\"middle\">raw を外す</text><text x=\"860\" y=\"440\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">script と style</text><text x=\"860\" y=\"480\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">を直す</text><text x=\"1100\" y=\"440\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">v0.4.0</text><text x=\"1100\" y=\"480\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">崩れ 0/50</text><text x=\"64\" y=\"620\" font-size=\"28\" fill=\"#64748b\">残ったのは void 要素と doctype の扱い</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "記事の後、名前付き参照の表は外され、script は 2024 年に直った",
+    "after_heading": "結果の Before / After"
+   }
+  },
+  {
+   "id": "demo-compare",
+   "kind": "demo",
+   "heading": "4 通りを並べる",
+   "lines": [
+    "最後に時間を計って、4 通りを 1 つの表に並べたのだ。",
+    "一番右の列が、標準の変換に対する時間の比なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-6",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "speed",
+   "kind": "diagram",
+   "heading": "変換の速さ",
+   "lines": [
+    "1 万文書の変換は、標準が 40.1 ミリ秒、0.4.0 が 57.4 ミリ秒だったのだ。",
+    "2015 年版は 495.0 ミリ秒で、ずっと遅いのだ。",
+    "3 回通した比は、0.4.0 が 1.33〜1.43 倍、2015 年版が 12〜15 倍なのだ。",
+    "遅さの原因は、プロファイラーでは確かめていないのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">1 万文書を変換する時間（中央値）</text><text x=\"64\" y=\"210\" font-size=\"28\">sxml-&gt;xml</text><rect x=\"420\" y=\"172\" width=\"52\" height=\"56\" fill=\"#64748b\"/><text x=\"488\" y=\"210\" font-size=\"28\">40.1 ms</text><text x=\"64\" y=\"310\" font-size=\"28\">＋空文字列</text><rect x=\"420\" y=\"272\" width=\"53\" height=\"56\" fill=\"#64748b\"/><text x=\"489\" y=\"310\" font-size=\"28\">41.0 ms</text><text x=\"64\" y=\"410\" font-size=\"28\">Haunt 2015 年版</text><rect x=\"420\" y=\"372\" width=\"640\" height=\"56\" fill=\"#dc2626\"/><text x=\"1076\" y=\"410\" font-size=\"28\">495.0 ms</text><text x=\"64\" y=\"510\" font-size=\"28\">Haunt v0.4.0</text><rect x=\"420\" y=\"472\" width=\"74\" height=\"56\" fill=\"#2563eb\"/><text x=\"510\" y=\"510\" font-size=\"28\">57.4 ms</text><text x=\"64\" y=\"610\" font-size=\"28\" fill=\"#64748b\">比（3 回）: v0.4.0 は 1.33〜1.43 倍</text><text x=\"64\" y=\"660\" font-size=\"28\" fill=\"#64748b\">2015 年版は 12〜15 倍</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "1 万文書の変換時間。2015 年版だけが桁違いに遅い",
+    "after_heading": "速さ: v0.4.0 は sxml->xml の 1.4 倍前後、2015 年版は 12〜15 倍"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "標準の変換は、11 年後のいまも空の要素で HTML を壊すのだ。",
+    "最新のホーントは崩れ 0 本で、時間の代償は 3〜4 割なのだ。",
+    "記事の名前付き参照は、いまのホーントにはもう無いのだ。",
+    "文書は手書きの 50 本で、ブラウザでは試していないのだ。"
+   ],
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"64\" y=\"96\" font-size=\"40\" font-weight=\"bold\">まとめ</text><rect x=\"64\" y=\"150\" width=\"352\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"240\" y=\"205\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">学び 1</text><text x=\"240\" y=\"280\" font-size=\"28\" text-anchor=\"middle\">sxml-&gt;xml は</text><text x=\"240\" y=\"330\" font-size=\"28\" text-anchor=\"middle\" fill=\"#dc2626\">今も 18/50 崩れる</text><rect x=\"464\" y=\"150\" width=\"352\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"640\" y=\"205\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">学び 2</text><text x=\"640\" y=\"280\" font-size=\"28\" text-anchor=\"middle\">Haunt v0.4.0 は</text><text x=\"640\" y=\"330\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2563eb\">0/50、約 1.4 倍</text><rect x=\"864\" y=\"150\" width=\"352\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"1040\" y=\"205\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">学び 3</text><text x=\"1040\" y=\"280\" font-size=\"28\" text-anchor=\"middle\">© の名前付き参照は</text><text x=\"1040\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">今の Haunt に無い</text><rect x=\"64\" y=\"450\" width=\"1152\" height=\"200\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"96\" y=\"505\" font-size=\"30\" font-weight=\"bold\" fill=\"#64748b\">限界</text><text x=\"96\" y=\"560\" font-size=\"28\">手書き 50 文書・ブラウザでは未確認</text><text x=\"96\" y=\"610\" font-size=\"28\">charset 宣言ありは未測定</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "学び 3 つと、この実験で確かめていないこと",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}
