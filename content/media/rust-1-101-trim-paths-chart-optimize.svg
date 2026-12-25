@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">#[optimize] の指定ごとの機械語の大きさと速さ</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">Rust 1.101.0、--release（opt-level 3）。右は 1 Mi 要素を 1 回処理する時間、15 回の中央値（線は最小〜最大）</text>
+<text x="60" y="146" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="700">関数本体のバイト数</text>
+<text x="276" y="221.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">指定なし</text>
+<path d="M290,190 H506.0 Q510.0,190 510.0,194 V234 Q510.0,238 506.0,238 H290 Z" fill="#257de0"/>
+<text x="520.0" y="221.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">580</text>
+<text x="290" y="260" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">同じ機械語を共有</text>
+<text x="276" y="331.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(speed)]</text>
+<path d="M290,300 H506.0 Q510.0,300 510.0,304 V344 Q510.0,348 506.0,348 H290 Z" fill="#257de0"/>
+<text x="520.0" y="331.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">580</text>
+<text x="290" y="370" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">同じ機械語を共有</text>
+<text x="276" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(size)]</text>
+<path d="M290,410 H304.2068965517241 Q308.2068965517241,410 308.2068965517241,414 V454 Q308.2068965517241,458 304.2068965517241,458 H290 Z" fill="#257de0"/>
+<text x="318.2068965517241" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">48</text>
+<text x="276" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(none)]</text>
+<path d="M290,520 H337.58620689655174 Q341.58620689655174,520 341.58620689655174,524 V564 Q341.58620689655174,568 337.58620689655174,568 H290 Z" fill="#257de0"/>
+<text x="351.58620689655174" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">136</text>
+<text x="290" y="590" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">関数呼び出し 2 回</text>
+<text x="680" y="146" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="700">µs / 回（小さいほど速い）</text>
+<text x="896" y="221.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">指定なし</text>
+<path d="M910,190 H916.0736666284943 Q920.0736666284943,190 920.0736666284943,194 V234 Q920.0736666284943,238 916.0736666284943,238 H910 Z" fill="#257de0"/>
+<line x1="919.6538882758516" x2="921.9735425950073" y1="214.0" y2="214.0" stroke="#191919" stroke-width="2"/>
+<text x="931.9735425950073" y="221.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">198.7</text>
+<text x="910" y="260" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">同じ機械語を共有</text>
+<text x="896" y="331.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(speed)]</text>
+<path d="M910,300 H916.3176460043268 Q920.3176460043268,300 920.3176460043268,304 V344 Q920.3176460043268,348 916.3176460043268,348 H910 Z" fill="#257de0"/>
+<line x1="919.7850785157549" x2="927.4263523809107" y1="324.0" y2="324.0" stroke="#191919" stroke-width="2"/>
+<text x="937.4263523809107" y="331.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">203.5</text>
+<text x="910" y="370" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">同じ機械語を共有</text>
+<text x="896" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(size)]</text>
+<path d="M910,410 H925.2636747322612 Q929.2636747322612,410 929.2636747322612,414 V454 Q929.2636747322612,458 925.2636747322612,458 H910 Z" fill="#257de0"/>
+<line x1="927.7534662209787" x2="932.9866286693624" y1="434.0" y2="434.0" stroke="#191919" stroke-width="2"/>
+<text x="942.9866286693624" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">380.0</text>
+<text x="896" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">#[optimize(none)]</text>
+<path d="M910,520 H1111.758762125984 Q1115.758762125984,520 1115.758762125984,524 V564 Q1115.758762125984,568 1111.758762125984,568 H910 Z" fill="#257de0"/>
+<line x1="1110.1876884955311" x2="1130.0" y1="544.0" y2="544.0" stroke="#191919" stroke-width="2"/>
+<text x="1140.0" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">4,059.0</text>
+<text x="60" y="680" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">none の本体が小さいのは、ループの中身を別の関数（イテレータの next など）として呼び出しているため。呼び出し先のバイト数は含まない</text>
+</svg>

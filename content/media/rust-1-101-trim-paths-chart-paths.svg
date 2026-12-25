@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">バイナリに残った「/tmp/u/…」を含む文字列の数</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">同じソースを /tmp/u/alice・/tmp/u/bob・/tmp/u/carol/src/work でビルド。右の列は 3 つのバイナリの sha256 が一致したか</text>
+<text x="1040" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">3 か所で同じ sha256?</text>
+<line x1="470.0" x2="470.0" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="470.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="558.3333333333334" x2="558.3333333333334" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="558.3333333333334" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<line x1="646.6666666666666" x2="646.6666666666666" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="646.6666666666666" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<line x1="735.0" x2="735.0" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="735.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<line x1="823.3333333333333" x2="823.3333333333333" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="823.3333333333333" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="911.6666666666667" x2="911.6666666666667" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="911.6666666666667" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="1000.0" x2="1000.0" y1="170" y2="630" stroke="#e5e5e5"/>
+<text x="1000.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<text x="735.0" y="690" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">個数（alice でのビルド。bob・carol でも同じ数）</text>
+<text x="454" y="205.75" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.100.1  リリース既定</text>
+<path d="M470,181.5 H642.6666666666666 Q646.6666666666666,181.5 646.6666666666666,185.5 V212.0 Q646.6666666666666,216.0 642.6666666666666,216.0 H470 Z" fill="#257de0"/>
+<text x="656.6666666666666" y="205.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">2</text>
+<text x="1040" y="205.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">不一致</text>
+<text x="454" y="263.25" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.100.1  リリース既定  + trim-paths</text>
+<text x="478" y="263.25" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">ビルドできない（feature `trim-paths` is required）</text>
+<text x="1040" y="263.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">—</text>
+<text x="454" y="320.75" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.100.1  デバッグ情報あり</text>
+<path d="M470,296.5 H996.0 Q1000.0,296.5 1000.0,300.5 V327.0 Q1000.0,331.0 996.0,331.0 H470 Z" fill="#257de0"/>
+<text x="1010.0" y="320.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">6</text>
+<text x="1040" y="320.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">不一致</text>
+<text x="454" y="378.25" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.100.1  デバッグ情報あり  + trim-paths</text>
+<text x="478" y="378.25" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">ビルドできない（feature `trim-paths` is required）</text>
+<text x="1040" y="378.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">—</text>
+<text x="454" y="435.75" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.101.0  リリース既定</text>
+<path d="M470,411.5 H642.6666666666666 Q646.6666666666666,411.5 646.6666666666666,415.5 V442.0 Q646.6666666666666,446.0 642.6666666666666,446.0 H470 Z" fill="#257de0"/>
+<text x="656.6666666666666" y="435.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">2</text>
+<text x="1040" y="435.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">不一致</text>
+<text x="454" y="493.25" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.101.0  リリース既定  + trim-paths</text>
+
+<text x="480.0" y="493.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">0</text>
+<text x="1040" y="493.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">一致</text>
+<text x="454" y="550.75" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.101.0  デバッグ情報あり</text>
+<path d="M470,526.5 H996.0 Q1000.0,526.5 1000.0,530.5 V557.0 Q1000.0,561.0 996.0,561.0 H470 Z" fill="#257de0"/>
+<text x="1010.0" y="550.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">6</text>
+<text x="1040" y="550.75" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">不一致</text>
+<text x="454" y="608.25" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Rust 1.101.0  デバッグ情報あり  + trim-paths</text>
+
+<text x="480.0" y="608.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">0</text>
+<text x="1040" y="608.25" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">一致</text>
+<rect x="60" y="144" width="16" height="16" rx="3" fill="#257de0"/><text x="84" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">trim-paths なし</text>
+<rect x="240" y="144" width="16" height="16" rx="3" fill="#00b894"/><text x="264" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">trim-paths = &quot;object&quot;（0 本なので棒は見えない）</text>
+</svg>

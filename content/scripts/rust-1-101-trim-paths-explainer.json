@@ -1,0 +1,246 @@
+{
+ "title": "Rust 1.101 の trim-paths を試す: バイナリから自分のディレクトリ名は消えるか",
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "heading": "trim-paths を試す",
+   "lines": [
+    "今日は Rust 1.101 の新機能、トリム・パスを試すのだ。",
+    "バイナリから自分のディレクトリ名が消えるか確かめるのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "premise-build",
+   "kind": "diagram",
+   "heading": "ビルドとパス",
+   "lines": [
+    "ラストはコンパイルする言語で、先に機械語のバイナリを作るのだ。",
+    "そのビルドを担うのが、カーゴというツールなのだ。",
+    "バイナリには、パニック表示やデバッグ情報用にソースの場所が入るのだ。",
+    "それが絶対パスだと、配ったバイナリからユーザー名が読めてしまうのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>ビルドでパスが入る場所</text><rect x='80' y='160' width='320' height='120' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='240' y='232' font-size='30' text-anchor='middle'>ソースコード</text><line x1='400' y1='220' x2='870' y2='220' stroke='#2563eb' stroke-width='4'/><polygon points='890,220 866,206 866,234' fill='#2563eb'/><text x='645' y='200' font-size='28' text-anchor='middle' fill='#2563eb'>cargo build（rustc）</text><rect x='890' y='160' width='320' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1050' y='232' font-size='30' text-anchor='middle'>バイナリ（機械語）</text><text x='80' y='370' font-size='30' fill='#64748b'>バイナリに書き込まれるソースの場所</text><rect x='80' y='400' width='340' height='110' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='250' y='465' font-size='28' text-anchor='middle'>パニック時の表示</text><rect x='470' y='400' width='340' height='110' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='640' y='465' font-size='28' text-anchor='middle'>file!() マクロ</text><rect x='860' y='400' width='340' height='110' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='1030' y='465' font-size='28' text-anchor='middle'>デバッグ情報 DWARF</text><text x='640' y='620' font-size='32' text-anchor='middle' fill='#dc2626'>絶対パスだとユーザー名が読める</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "ビルドの流れと、バイナリにソースの場所が入る 3 つの入り口",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "premise-repro",
+   "kind": "diagram",
+   "heading": "再現可能ビルド",
+   "lines": [
+    "誰がどこでビルドしても同じバイナリになる性質を、再現可能ビルドと呼ぶのだ。",
+    "同じかどうかは、ハッシュ値という指紋で確かめるのだ。",
+    "でも場所の名前が入ると、置き場所だけでハッシュが変わってしまうのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>再現可能ビルドとハッシュ</text><rect x='80' y='290' width='280' height='140' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='220' y='350' font-size='30' text-anchor='middle'>同じソース</text><text x='220' y='398' font-size='30' text-anchor='middle'>同じ道具</text><line x1='360' y1='330' x2='460' y2='220' stroke='#64748b' stroke-width='4'/><line x1='360' y1='390' x2='460' y2='500' stroke='#64748b' stroke-width='4'/><rect x='460' y='160' width='320' height='120' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='620' y='232' font-size='30' text-anchor='middle'>場所 A でビルド</text><rect x='460' y='440' width='320' height='120' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='620' y='512' font-size='30' text-anchor='middle'>場所 B でビルド</text><line x1='780' y1='220' x2='862' y2='220' stroke='#64748b' stroke-width='4'/><polygon points='880,220 860,208 860,232' fill='#64748b'/><line x1='780' y1='500' x2='862' y2='500' stroke='#64748b' stroke-width='4'/><polygon points='880,500 860,488 860,512' fill='#64748b'/><rect x='880' y='160' width='300' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1030' y='232' font-size='30' text-anchor='middle'>ハッシュ A</text><rect x='880' y='440' width='300' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1030' y='512' font-size='30' text-anchor='middle'>ハッシュ B</text><text x='1030' y='375' font-size='34' text-anchor='middle' fill='#dc2626'>≠ 一致しない</text><text x='640' y='650' font-size='30' text-anchor='middle' fill='#dc2626'>場所の名前が入るだけで、第三者が検証できない</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "置き場所の名前が入ると、同じソースでもハッシュが変わる",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "what-tried",
+   "kind": "diagram",
+   "heading": "実験の組み立て",
+   "lines": [
+    "小さなクレートを、ユーザー名だけ違う3つの場所でビルドしたのだ。",
+    "ビフォーは1.100.1、アフターは1.101.0でトリム・パスを付けたのだ。",
+    "パスの本数、ハッシュの一致、10回の再ビルドを数えたのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>実験: 3 か所 × 2 つの版</text><text x='60' y='150' font-size='28' fill='#64748b'>置き場所（違うのはユーザー名だけ）</text><rect x='60' y='175' width='370' height='90' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='245' y='230' font-size='26' text-anchor='middle'>/tmp/u/alice/</text><rect x='455' y='175' width='370' height='90' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='640' y='230' font-size='26' text-anchor='middle'>/tmp/u/bob/</text><rect x='850' y='175' width='370' height='90' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1035' y='230' font-size='26' text-anchor='middle'>/tmp/u/carol/src/work/</text><rect x='80' y='320' width='540' height='170' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='350' y='370' font-size='30' text-anchor='middle' fill='#64748b' font-weight='bold'>Before</text><text x='350' y='420' font-size='30' text-anchor='middle'>Rust 1.100.1</text><text x='350' y='465' font-size='28' text-anchor='middle'>trim-paths なし</text><rect x='660' y='320' width='540' height='170' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='930' y='370' font-size='30' text-anchor='middle' fill='#2563eb' font-weight='bold'>After</text><text x='930' y='420' font-size='30' text-anchor='middle'>Rust 1.101.0</text><text x='930' y='465' font-size='28' text-anchor='middle'>trim-paths = &quot;object&quot;</text><rect x='80' y='560' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='640' y='620' font-size='28' text-anchor='middle'>数える: パスの本数 / sha256 一致 / 10 回の再ビルド</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "ユーザー名だけ違う 3 か所で、2 つの版を比べる",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "panic-path",
+   "kind": "diagram",
+   "heading": "パニック表示の変化",
+   "lines": [
+    "1.100.1では、パニック表示にユーザー名入りのパスがそのまま出るのだ。",
+    "トリム・パスを付けると、クレート名と版の決まった形に置き換わるのだ。",
+    "自分のプロジェクトは元から相対パスで、漏れていたのは外の依存だったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>パニック表示の場所が変わる</text><text x='80' y='170' font-size='28' fill='#dc2626'>1.100.1</text><rect x='80' y='190' width='1120' height='90' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='110' y='248' font-size='30'>panicked at /tmp/u/alice/helper/src/lib.rs:15:9</text><line x1='640' y1='295' x2='640' y2='345' stroke='#64748b' stroke-width='4'/><polygon points='640,365 626,341 654,341' fill='#64748b'/><text x='80' y='400' font-size='28' fill='#2563eb'>1.101.0 + trim-paths</text><rect x='80' y='420' width='1120' height='90' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='110' y='478' font-size='30'>panicked at /cargo/deps/helper-0.1.0/src/lib.rs:15:9</text><text x='80' y='600' font-size='28'>誰のどこにあったかが消え、クレート名と版が残る</text><text x='80' y='655' font-size='26' fill='#64748b'>ワークスペース内は元から相対パス（src/main.rs）</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "パニック表示のパスが /cargo/deps/helper-0.1.0 に置き換わる",
+    "after_heading": "パニック表示と、バイナリの中のパス"
+   }
+  },
+  {
+   "id": "demo-before",
+   "kind": "demo",
+   "heading": "1.100.1 の録画",
+   "lines": [
+    "まず1.100.1でビルドして、わざとパニックさせているのだ。",
+    "パニックの行に、ユーザー名入りのパスが見えるのだ。",
+    "ストリングスで探すと、バイナリにも2本残っているのだ。",
+    "トリム・パスを指定すると、まだ不安定機能だと断られて止まるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "demo-after-panic",
+   "kind": "demo",
+   "heading": "1.101.0 で同じ確認",
+   "lines": [
+    "次は1.101.0で、トリム・パスを付けて同じことをするのだ。",
+    "チェックサムは同じで、プログラムの動きは変わらないのだ。",
+    "パニックの行は置き換わり、最後の行の本数がゼロになったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "dwarf",
+   "kind": "diagram",
+   "heading": "デバッグ情報も",
+   "lines": [
+    "デバッグ情報には、コンパイルしたディレクトリが記録されるのだ。",
+    "トリム・パスなしだと、プロジェクトのディレクトリまで入っていたのだ。",
+    "付けると「ドット」と、クレート名と版の形に書き換わったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>デバッグ情報の comp_dir</text><rect x='80' y='150' width='1120' height='70' fill='#f1f5f9'/><text x='210' y='197' font-size='28' text-anchor='middle' font-weight='bold'>クレート</text><text x='555' y='197' font-size='28' text-anchor='middle' font-weight='bold'>trim-paths なし</text><text x='985' y='197' font-size='28' text-anchor='middle' font-weight='bold'>trim-paths = &quot;object&quot;</text><line x1='80' y1='320' x2='1200' y2='320' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='420' x2='1200' y2='420' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='520' x2='1200' y2='520' stroke='#cbd5e1' stroke-width='2'/><line x1='340' y1='150' x2='340' y2='520' stroke='#cbd5e1' stroke-width='2'/><line x1='770' y1='150' x2='770' y2='520' stroke='#cbd5e1' stroke-width='2'/><text x='210' y='280' font-size='28' text-anchor='middle'>proj</text><text x='555' y='280' font-size='28' text-anchor='middle' fill='#dc2626'>/tmp/u/alice/proj</text><text x='985' y='280' font-size='28' text-anchor='middle' fill='#2563eb'>.</text><text x='210' y='380' font-size='28' text-anchor='middle'>helper</text><text x='555' y='380' font-size='28' text-anchor='middle' fill='#dc2626'>/tmp/u/alice/helper</text><text x='985' y='380' font-size='28' text-anchor='middle' fill='#2563eb'>/cargo/deps/helper-0.1.0</text><text x='210' y='480' font-size='28' text-anchor='middle'>標準ライブラリ</text><text x='555' y='480' font-size='28' text-anchor='middle' fill='#64748b'>/rustc/…（同じ）</text><text x='985' y='480' font-size='28' text-anchor='middle' fill='#64748b'>/rustc/…（同じ）</text><text x='80' y='610' font-size='26' fill='#64748b'>1.101.0 でデバッグ情報付きにビルドし、readelf で確認</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "DWARF の comp_dir は「.」とクレート名-版の形になる",
+    "after_heading": "trim-paths は 1.100.1 では使えない / デバッグ情報はどうなるか"
+   }
+  },
+  {
+   "id": "results",
+   "kind": "diagram",
+   "heading": "3 か所の比較",
+   "lines": [
+    "付けないと、リリースで2本、デバッグ情報ありで6本残ったのだ。",
+    "これは1.101.0でも同じで、自分で付けないと効かないのだ。",
+    "付けると0本になり、3か所のハッシュがぴったり一致したのだ。",
+    "3か所でビルドしたバイナリが、1バイトも違わなかったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='38' font-weight='bold'>バイナリに残った /tmp/u/ の数（1.101.0）</text><text x='1130' y='150' font-size='26' text-anchor='middle' fill='#64748b'>3 か所 sha256</text><text x='80' y='210' font-size='28'>リリース・なし</text><rect x='400' y='170' width='200' height='60' fill='#dc2626'/><text x='615' y='212' font-size='30'>2</text><text x='1130' y='210' font-size='28' text-anchor='middle' fill='#dc2626'>不一致</text><text x='80' y='310' font-size='28'>リリース・trim</text><line x1='400' y1='270' x2='400' y2='330' stroke='#2563eb' stroke-width='4'/><text x='415' y='312' font-size='30' fill='#2563eb'>0</text><text x='1130' y='310' font-size='28' text-anchor='middle' fill='#2563eb'>一致</text><text x='80' y='410' font-size='28'>デバッグ・なし</text><rect x='400' y='370' width='600' height='60' fill='#dc2626'/><text x='1015' y='412' font-size='30'>6</text><text x='1130' y='410' font-size='28' text-anchor='middle' fill='#dc2626'>不一致</text><text x='80' y='510' font-size='28'>デバッグ・trim</text><line x1='400' y1='470' x2='400' y2='530' stroke='#2563eb' stroke-width='4'/><text x='415' y='512' font-size='30' fill='#2563eb'>0</text><text x='1130' y='510' font-size='28' text-anchor='middle' fill='#2563eb'>一致</text><text x='80' y='620' font-size='26' fill='#64748b'>1.100.1 の「なし」も同じ 2 本・6 本、「trim」はビルド不可</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "trim-paths ありだけ 0 本になり、3 か所の sha256 が一致",
+    "after_heading": "3 か所でビルドして比べる"
+   }
+  },
+  {
+   "id": "demo-measure",
+   "kind": "demo",
+   "heading": "計測スクリプトの出力",
+   "lines": [
+    "計測スクリプトが、4通りの組み合わせを順に試しているのだ。",
+    "トリム付きの2行だけ、本数が0で、一致が「イエス」なのだ。",
+    "再ビルドが同じかの列は、どの行もイエスになっているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "control-time",
+   "kind": "diagram",
+   "heading": "対照とビルド時間",
+   "lines": [
+    "同じ場所で10回ビルドし直すと、ハッシュは毎回同じだったのだ。",
+    "だから3か所の違いは、場所だけが原因と言えるのだ。",
+    "中央値の差は0.002秒と0.001秒で、揺れの範囲内なのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>対照とビルド時間</text><rect x='80' y='150' width='520' height='420' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='340' y='210' font-size='30' text-anchor='middle'>同じ場所で 10 回</text><rect x='110' y='250' width='36' height='36' fill='#2563eb'/><rect x='158' y='250' width='36' height='36' fill='#2563eb'/><rect x='206' y='250' width='36' height='36' fill='#2563eb'/><rect x='254' y='250' width='36' height='36' fill='#2563eb'/><rect x='302' y='250' width='36' height='36' fill='#2563eb'/><rect x='350' y='250' width='36' height='36' fill='#2563eb'/><rect x='398' y='250' width='36' height='36' fill='#2563eb'/><rect x='446' y='250' width='36' height='36' fill='#2563eb'/><rect x='494' y='250' width='36' height='36' fill='#2563eb'/><rect x='542' y='250' width='36' height='36' fill='#2563eb'/><text x='340' y='360' font-size='30' text-anchor='middle'>ハッシュは毎回同じ</text><text x='340' y='430' font-size='28' text-anchor='middle' fill='#64748b'>→ 違いの原因は</text><text x='340' y='480' font-size='30' text-anchor='middle' fill='#2563eb' font-weight='bold'>置き場所だけ</text><rect x='680' y='150' width='520' height='420' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='940' y='210' font-size='28' text-anchor='middle'>ビルド時間 中央値（秒）</text><text x='960' y='270' font-size='26' text-anchor='middle' fill='#64748b'>なし</text><text x='1110' y='270' font-size='26' text-anchor='middle' fill='#64748b'>あり</text><text x='710' y='340' font-size='28'>リリース</text><text x='960' y='340' font-size='28' text-anchor='middle'>0.091</text><text x='1110' y='340' font-size='28' text-anchor='middle'>0.089</text><text x='710' y='410' font-size='28'>デバッグ</text><text x='960' y='410' font-size='28' text-anchor='middle'>0.114</text><text x='1110' y='410' font-size='28' text-anchor='middle'>0.115</text><text x='940' y='490' font-size='28' text-anchor='middle' fill='#64748b'>差は揺れの範囲内</text><text x='940' y='535' font-size='26' text-anchor='middle' fill='#64748b'>1 回 0.1 秒の小さなクレート</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "同じ場所の再ビルドはハッシュ不変、時間差は揺れの範囲内",
+    "after_heading": "3 か所でビルドして比べる"
+   }
+  },
+  {
+   "id": "optimize",
+   "kind": "diagram",
+   "heading": "おまけ: optimize",
+   "lines": [
+    "おまけで、関数ごとの最適化指定、オプティマイズも試したのだ。",
+    "スピードは既定と同じ機械語で、どちらも580バイトだったのだ。",
+    "サイズは48バイトまで縮み、時間は約1.9倍になったのだ。",
+    "ノンは136バイトで、時間は約20倍かかったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>#[optimize] の指定ごとの結果</text><text x='240' y='175' font-size='28' text-anchor='middle' fill='#64748b'>指定</text><text x='620' y='175' font-size='28' text-anchor='middle' fill='#64748b'>機械語の大きさ</text><text x='1000' y='175' font-size='28' text-anchor='middle' fill='#64748b'>1 回の時間</text><rect x='80' y='205' width='1120' height='70' fill='#f8fafc'/><text x='240' y='252' font-size='30' text-anchor='middle'>指定なし</text><text x='620' y='252' font-size='30' text-anchor='middle'>580 B</text><text x='1000' y='252' font-size='30' text-anchor='middle'>198.7 µs</text><text x='240' y='332' font-size='30' text-anchor='middle'>speed</text><text x='620' y='332' font-size='30' text-anchor='middle'>580 B</text><text x='1000' y='332' font-size='30' text-anchor='middle'>203.5 µs</text><rect x='80' y='365' width='1120' height='70' fill='#f8fafc'/><text x='240' y='412' font-size='30' text-anchor='middle'>size</text><text x='620' y='412' font-size='30' text-anchor='middle' fill='#2563eb' font-weight='bold'>48 B</text><text x='1000' y='412' font-size='30' text-anchor='middle'>380.0 µs</text><text x='240' y='492' font-size='30' text-anchor='middle'>none</text><text x='620' y='492' font-size='30' text-anchor='middle'>136 B</text><text x='1000' y='492' font-size='30' text-anchor='middle' fill='#dc2626' font-weight='bold'>4059.0 µs</text><text x='80' y='600' font-size='26' fill='#64748b'>speed は既定と同じ機械語（1.101.0、最適化レベル 3）</text><text x='80' y='650' font-size='26' fill='#64748b'>時間は 15 周の中央値</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "#[optimize] の指定ごとの機械語の大きさと 1 回あたりの時間",
+    "after_heading": "おまけ: #[optimize(..)] を 1 つの関数で試す"
+   }
+  },
+  {
+   "id": "demo-optimize",
+   "kind": "demo",
+   "heading": "optimize の計測",
+   "lines": [
+    "4つの関数が同じ答えを返すことを、最初の行で確かめているのだ。",
+    "続く4行が、1回あたりの時間の中央値なのだ。",
+    "後半の4行で、バイト数と命令数の違いが見えるのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "limits",
+   "kind": "diagram",
+   "heading": "示さないこと",
+   "lines": [
+    "試したのは、リナックスと自作の小さなクレートだけなのだ。",
+    "クレーツ・アイオーの依存や、デバッガでの動作は見ていないのだ。",
+    "大きなプロジェクトのビルド時間も、これだけでは言えないのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='80' y='150' width='540' height='460' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='120' y='210' font-size='32' fill='#2563eb' font-weight='bold'>示すこと</text><text x='120' y='290' font-size='28'>パス 2→0 本、6→0 本</text><text x='120' y='360' font-size='28'>3 か所で sha256 一致</text><text x='120' y='430' font-size='28'>時間差は揺れより小さい</text><rect x='660' y='150' width='540' height='460' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='700' y='210' font-size='32' fill='#64748b' font-weight='bold'>示さないこと</text><text x='700' y='290' font-size='28'>crates.io の依存</text><text x='700' y='360' font-size='28'>デバッガなどの動作</text><text x='700' y='430' font-size='28'>macOS・Windows</text><text x='700' y='500' font-size='28'>大きなプロジェクト</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "この実験で言えることと、試していないこと",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "1.101.0でも、何もしなければパスは残ったままなのだ。",
+    "トリム・パスをオブジェクトにすると、パスが消えハッシュが揃ったのだ。",
+    "配るバイナリなら、リリース設定に1行足すのが今の手順なのだ。",
+    "オプティマイズ属性も、安定版で使えるようになったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>まとめ</text><rect x='80' y='140' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='140' cy='190' r='28' fill='#2563eb'/><text x='140' y='200' font-size='28' text-anchor='middle' fill='#ffffff'>1</text><text x='200' y='200' font-size='30'>何もしなければ 1.101.0 でもパスは残る</text><rect x='80' y='270' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='140' cy='320' r='28' fill='#2563eb'/><text x='140' y='330' font-size='28' text-anchor='middle' fill='#ffffff'>2</text><text x='200' y='330' font-size='30'>trim-paths = &quot;object&quot; で 0 本・sha256 一致</text><rect x='80' y='400' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='140' cy='450' r='28' fill='#2563eb'/><text x='140' y='460' font-size='28' text-anchor='middle' fill='#ffffff'>3</text><text x='200' y='460' font-size='30'>[profile.release] に 1 行足す</text><rect x='80' y='530' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='140' cy='580' r='28' fill='#64748b'/><text x='140' y='590' font-size='28' text-anchor='middle' fill='#ffffff'>4</text><text x='200' y='590' font-size='30'>#[optimize] も安定版に（ヒントで保証ではない）</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "trim-paths は自分で付ければ効く。optimize も安定版に",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+  "title": "Rust 1.101 の trim-paths を試す: バイナリに残るディレクトリ名は消えるか",
+  "scenes": [
+    {
+      "id": "before-tools",
+      "kind": "demo",
+      "heading": "1.100.1 の道具を確認",
+      "lines": [
+        "まずは前の版、ラスト 1.100.1 で試すのだ。",
+        "最初の行で、ラストシーとカーゴの版が 1.100.1 なのを確かめているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-panic-strings",
+      "kind": "demo",
+      "heading": "パニック表示とパス",
+      "lines": [
+        "架空のユーザー名のフォルダにコピーして、リリースビルドするのだ。",
+        "checksum の行は、プログラムが正しく動いた印なのだ。",
+        "パニックの行に、/tmp/u/ から始まる絶対パスがそのまま出ているのだ。",
+        "strings の結果にも、同じパスが 2 本残っているのが見えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-trim-error",
+      "kind": "demo",
+      "heading": "trim-paths は拒否",
+      "lines": [
+        "次に trim-paths を指定してみるのだ。",
+        "「feature trim-paths is required」と出て、終了コード 101 で止まるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-optimize-error",
+      "kind": "demo",
+      "heading": "optimize もエラー",
+      "lines": [
+        "関数ごとの optimize 属性も試すのだ。",
+        "エラー E0658 が 3 つ、実験的な機能だと言われてビルドできないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-measure",
+      "kind": "demo",
+      "heading": "3 か所で比べる",
+      "lines": [
+        "3 か所でビルドして、残ったパスとハッシュを比べる計測なのだ。",
+        "release は 2 本、debug は 6 本残り、3 か所の sha256 は NO なのだ。",
+        "同じ場所でのビルドし直しは yes。違いは置き場所のせいなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-tools",
+      "kind": "demo",
+      "heading": "1.101.0 に切り替え",
+      "lines": [
+        "ここまでが Before のまとめなのだ。",
+        "ここから After、公式配布物の 1.101.0 に切り替えるのだ。",
+        "版の行が 1.101.0 になっているのを確認するのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-panic-strings",
+      "kind": "demo",
+      "heading": "パスが書き換わる",
+      "lines": [
+        "今度は trim-paths を付けて、同じ場所でビルドするのだ。",
+        "checksum は Before と同じ。動きは変わっていないのだ。",
+        "パニックの行は /cargo/deps/helper-0.1.0 に置き換わったのだ。",
+        "main は最初から相対パス。最後の行で /tmp/u/ は 0 本なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-dwarf",
+      "kind": "demo",
+      "heading": "デバッグ情報の中身",
+      "lines": [
+        "デバッグ情報付きで、コンパイルした場所の記録を読むのだ。",
+        "none のときは /tmp/u/ のフォルダが 2 つ入っているのだ。",
+        "object にすると「.」と /cargo/deps/helper-0.1.0 に変わるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-measure",
+      "kind": "demo",
+      "heading": "3 か所で一致",
+      "lines": [
+        "同じ 3 か所の計測を 1.101.0 で流すのだ。",
+        "trim なしは 1.100.1 と同じく 2 本と 6 本、ハッシュも不一致なのだ。",
+        "release+trim と debug+trim は 0 本で、sha256 が yes になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-optimize",
+      "kind": "demo",
+      "heading": "optimize の計測",
+      "lines": [
+        "おまけで optimize 属性の大きさと速さを測るのだ。",
+        "指定なしと speed は同じ 580 バイト、約 200 マイクロ秒なのだ。",
+        "size は 48 バイトで約 1.9 倍遅く、none は約 20 倍遅いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "設定 1 行で、置き場所の違うビルドが同じバイナリになったのだ。",
+        "ただし付けなければ、1.101.0 でも何も変わらないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
