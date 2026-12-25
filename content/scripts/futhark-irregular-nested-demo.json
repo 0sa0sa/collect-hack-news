@@ -1,0 +1,198 @@
+{
+  "title": "Futhark 0.25.37 と 1.0.1 で、ばらばらな入れ子の並列を GPU 向けにコンパイル",
+  "scenes": [
+    {
+      "id": "before-env",
+      "kind": "demo",
+      "heading": "Before: 環境を確かめる",
+      "lines": [
+        "まずは古いほう、0.25系の最終版 0.25.37 から試すのだ。",
+        "最初の行で、版が 0.25.37 と出ているのを見てほしいのだ。",
+        "CPU の数は15と出るけど、枠は2個分しかないのだ。後で効いてくるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-gpu",
+      "kind": "demo",
+      "heading": "Before: 5本をGPU向けに",
+      "lines": [
+        "5本のプログラムを、GPU向けのOpenCLにコンパイルするのだ。",
+        "GPUがなくても、GPU向けのコードを書き出せるかは試せるのだ。",
+        "グロウとシュリンクの行が、リフューズド、つまり断られているのだ。",
+        "最後の行は、5本中3本だけ通ったという結果なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-error",
+      "kind": "demo",
+      "heading": "Before: 断られた理由",
+      "lines": [
+        "断られたシュリンクを、もう一度通してエラーを全部見るのだ。",
+        "「既知のコンパイラの制限。すみません」と謝られているのだ。",
+        "原因は、並列の中の不均一な入れ子の演算だと書いてあるのだ。",
+        "終了コードは1。コンパイルは失敗なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "Before のまとめ",
+      "lines": [
+        "内側の配列の大きさが、ループの中で変わる2本が断られたのだ。",
+        "記事の例そのもののトライは、古い版でも通っていたのだ。",
+        "では、新しい 1.0.1 に切り替えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-env",
+      "kind": "demo",
+      "heading": "After: 版を確かめる",
+      "lines": [
+        "今度は版が 1.0.1 と出ているのだ。",
+        "機械と CPU の枠は、さっきと同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-gpu",
+      "kind": "demo",
+      "heading": "After: 同じ5本をGPU向けに",
+      "lines": [
+        "同じ5本を、同じ方法でGPU向けにコンパイルするのだ。",
+        "今度は5本ともオーケー。5本中5本が通ったのだ。",
+        "右端の数は、区切り付きの並列演算の数なのだ。",
+        "トライは0から3に増えて、内側も並列にした版ができているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-shrink",
+      "kind": "demo",
+      "heading": "After: シュリンクが通る",
+      "lines": [
+        "さっき断られたシュリンクを、もう一度通すのだ。",
+        "約1.26メガバイトの C のソースとヘッダが書き出されたのだ。",
+        "終了コードは0。今度は成功なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-gen",
+      "kind": "demo",
+      "heading": "入力と正解を作る",
+      "lines": [
+        "ここからは CPU での速さを測る準備なのだ。",
+        "固定の乱数の種で、入力と正解を Python だけで作るのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sanity-c",
+      "kind": "demo",
+      "heading": "検算: 逐次 C",
+      "lines": [
+        "1本のスレッドで計算する逐次 C の答えを、正解と照らすのだ。",
+        "5本かける2入力、10個の出力がすべて一致したのだ。",
+        "わざと1ずらした正解では、ちゃんと失敗することも確かめたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sanity-mc",
+      "kind": "demo",
+      "heading": "検算: マルチコア",
+      "lines": [
+        "次は、複数のコアで分けて計算するマルチコア版なのだ。",
+        "こちらも10個すべて一致して、ずらした正解では失敗したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "速さを10回ずつ測る",
+      "lines": [
+        "逐次 C と、2スレッドと、既定のスレッド数で測るのだ。",
+        "真ん中のスピードアップ列は、2スレッドで1.45から1.95倍なのだ。",
+        "枠が2個なので、2倍を超えないのは筋が通っているのだ。",
+        "右端の既定の15スレッドは、ばらつきが大きくて当てにならないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "After のまとめ",
+      "lines": [
+        "GPU向けのコンパイルは、3本から5本に増えたのだ。",
+        "ただしGPUがないので、GPUのコードは動かしていないのだ。",
+        "スレッド数は、CPUの枠に合わせて指定するのが安全なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
