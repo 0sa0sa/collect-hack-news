@@ -1,0 +1,221 @@
+{
+ "day": "2026-12-25",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v1",
+ "items": [
+  {
+   "id": "43fc07ddaf84",
+   "url": "https://github.com/openai/codex/issues/70477",
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "verdict": "skip",
+   "reason": "OpenAI Codex の挙動についての不具合報告と議論です。試すには OpenAI のアカウントと API キーが要り、サンドボックスでは再現できません。",
+   "safety": "セキュリティ上の懸念はありません。ただし有料のクラウドサービスに頼る内容なので skip です。"
+  },
+  {
+   "id": "3f756a89b428",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+   "title": "Backdoor in upstream anacron since Dec 2025",
+   "verdict": "skip",
+   "reason": "バックドアの発見を伝える報告です。再現しても「仕込まれた root 実行が動いた」ことを示すだけで、従来のやり方と比べる Before/After の指標を立てられません。",
+   "safety": "バックドアの発動手順をなぞって録画すると、悪用手順の公開に近くなります。再現の価値より危険のほうが大きいため skip です。"
+  },
+  {
+   "id": "8ccf54dbfff1",
+   "url": "https://github.com/margelo/nitro-ui",
+   "title": "NitroUI builds native iOS and Android apps with React and TypeScript",
+   "verdict": "skip",
+   "reason": "iOS は Apple Silicon の Mac と Xcode が必須です。Android も SDK とエミュレータか実機が要り、CPU のみ・4 GB・30 分の条件では動かせません。",
+   "safety": "MIT ライセンスで、出所もはっきりした OSS です。安全面の問題はありませんが、環境の条件で skip です。"
+  },
+  {
+   "id": "31bff99646bc",
+   "url": "https://gram-editor.com/posts/release-3.8.0/",
+   "title": "Gram 3.8.0 released",
+   "verdict": "skip",
+   "reason": "GUI エディタのリリースノートです。描画性能の改善などは GPU や画面のある環境が前提で、ヘッドレスのコンテナでは公平に測れません。",
+   "safety": "安全面の問題はありません。リリース告知のため skip です。"
+  },
+  {
+   "id": "a9609bba7547",
+   "url": "https://dthompson.dev/posts/rendering-html-with-sxml-and-gnu-guile.html",
+   "title": "Rendering HTML with SXML and GNU Guile (2015)",
+   "verdict": "run",
+   "reason": "標準の sxml->xml で HTML を出すと script タグが自己終了形になり、名前付き文字参照も出ない、という具体的で確かめやすい主張です。作者の sxml->html は Haunt の (haunt html) として公開されており、Guile だけで動きます。",
+   "safety": "Debian の公式パッケージの Guile と、LGPL のソースを読み込むだけです。外部に向けて動かすものはなく、問題ありません。",
+   "slug": "guile-sxml-to-html",
+   "kind": "library",
+   "experiment": "空の script、br・img などの void 要素、© や α などの記号、doctype を含む SXML の文書を 50 種類ほど用意します。Before は標準の (sxml simple) の sxml->xml で、After は Haunt の sxml->html で HTML 文字列にします。どちらの出力も Python の html5lib で HTML5 として読み直し、パースエラーと DOM の崩れを比べます。最後に同じ文書を 1 万回変換して速度も測ります。",
+   "metrics": [
+    "html5lib の strict パースで出たエラーの数（件、全 50 文書の合計）",
+    "空の script や div が自己終了形になり、DOM の入れ子が崩れた文書の数（件）",
+    "名前付き文字参照（&copy; など）に変換された記号の割合（%）",
+    "1 万文書を変換する時間（ms、5 回の中央値）"
+   ],
+   "fetch": [
+    "apt: guile-3.0",
+    "https://git.dthompson.dev/haunt.git（(haunt html) モジュールだけを使う）",
+    "pip: html5lib==1.1"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "147ded1e3e6f",
+   "url": "https://adam.am/saysans/",
+   "title": "Show HN: Say Sans – see how English sounds",
+   "verdict": "skip",
+   "reason": "フォントの配布です。HarfBuzz で形を当てること自体はできますが、比べるべき「従来のやり方」がはっきりせず、記事の主張を数字で確かめる軸を立てにくいです。",
+   "safety": "OFL のフォントファイルなので、実行されるコードは含まれません。安全面の問題はありませんが、指標を立てにくいため skip です。"
+  },
+  {
+   "id": "9a935d1b4130",
+   "url": "https://wikimile.com/",
+   "title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
+   "verdict": "skip",
+   "reason": "スマホ向けの歩行ゲームです。実機と位置情報、アカウントが要り、サンドボックスでは動かせません。",
+   "safety": "Android 版は Play 審査を通っていない APK での配布です。位置情報を扱うアプリでもあるため、動かす対象としては不適切です。"
+  },
+  {
+   "id": "5e65840bd2ea",
+   "url": "https://eieio.games/shellvetica/",
+   "title": "Shellvetica",
+   "verdict": "skip",
+   "reason": "面白い作品ですが、エディタ上でフォントのシェーピングを見せる展示に近いものです。従来の方法と比べる Before/After の指標を立てられません。",
+   "safety": "配布物はフォントファイルだけで、JavaScript も使っていないとされています。安全面の問題はありません。"
+  },
+  {
+   "id": "d36f70cbdf37",
+   "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+   "title": "Judge bans Meta glasses in the Netherlands",
+   "verdict": "skip",
+   "reason": "裁判所の判断を伝えるニュースで、動かすものがありません。",
+   "safety": "実行するものがないため、確認点はありません。"
+  },
+  {
+   "id": "970477074c57",
+   "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+   "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+   "verdict": "skip",
+   "reason": "CEO の発言を伝えるニュースで、動かすものがありません。",
+   "safety": "実行するものがないため、確認点はありません。"
+  },
+  {
+   "id": "4d1113ab7d8e",
+   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+   "title": "Open-source AI backers are organizing for a Washington fight",
+   "verdict": "skip",
+   "reason": "政策と業界団体の動きを伝えるニュースで、動かすものがありません。",
+   "safety": "実行するものがないため、確認点はありません。"
+  },
+  {
+   "id": "945c913d341b",
+   "url": "https://news.ycombinator.com/item?id=51039205",
+   "title": "Tell HN: Merry Christmas",
+   "verdict": "skip",
+   "reason": "クリスマスの挨拶スレッドです。載っているメロディ ROM は本文自身が「再構成」としており、確かめるべき技法も Before/After の比較もありません。",
+   "safety": "実行するものはなく、安全面の問題はありません。"
+  },
+  {
+   "id": "8594ce715360",
+   "url": "https://www.fermionresearch.com/research/neutrino-2/",
+   "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+   "verdict": "skip",
+   "reason": "重みは 4.8 GB で、目安の 2 GB を超えます。メモリ 4 GB の CPU 環境では読み込みも推論もできません。",
+   "safety": "独自ライセンスで、圧縮手法もほぼ非公開です。動かせない以上、検証もできません。"
+  },
+  {
+   "id": "bd3818c4c92b",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "verdict": "skip",
+   "reason": "LLM の評価についての意見記事です。追試には複数の商用モデルの API が要ります。",
+   "safety": "有料 API とアカウントが前提のため、サンドボックスの条件の外です。"
+  },
+  {
+   "id": "c3d73c5a056f",
+   "url": "https://devin.ai/blog/neon-vs-opus",
+   "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+   "verdict": "skip",
+   "reason": "商用サービスの運用データにもとづく比較報告です。手元で同じ測定はできません。",
+   "safety": "有料のモデル API と非公開のデータが前提で、動かせません。"
+  },
+  {
+   "id": "1e4b6e579f8c",
+   "url": "https://quin.fyi/posts/skymall.html",
+   "title": "What the hell happened to SkyMall's IP addresses?",
+   "verdict": "skip",
+   "reason": "IP アドレス移転記録の調査記事です。ipstory が入手できる形で公開されているかが本文から分からず、主張も性能ではなく調べて分かった事実です。",
+   "safety": "公開されたレジストリのデータを読むだけで危険はありません。ただしツールの入手先がはっきりしないため skip です。"
+  },
+  {
+   "id": "8c4c43e82edf",
+   "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
+   "title": "Futhark 1.0 released",
+   "verdict": "run",
+   "reason": "Futhark には C とマルチコア CPU のバックエンドがあるので、GPU なしでも動かせます。1.0 の目玉である「不均一な入れ子並列」を含むプログラムについて、旧版と 1.0 でコンパイルできるかを比べられます。あわせて、逐次 C とマルチコアの速度差を数字で確かめられます。",
+   "safety": "diku-dk/futhark の GitHub Releases にある公式のビルド済みバイナリを使い、出所ははっきりしています。外部への通信も、第三者のシステムに向けた動作もありません。",
+   "slug": "futhark-irregular-nested",
+   "kind": "cli",
+   "experiment": "内側で作る配列の大きさが要素ごとに変わる入れ子の map を含むプログラムを、2〜3 本用意します（例: 各行の長さが違う疎行列の処理、可変長のセグメントをまとめて削る処理）。Before として futhark 0.25 系で `futhark dev --gpu` に通し、GPU 向けの中間表現まで変換できるかを記録します。After では 1.0.1 で同じことをします。さらに 1.0.1 で同じ入力を `futhark c`（逐次）と `futhark multicore` でビルドし、`futhark bench` で実行時間を比べます。",
+   "metrics": [
+    "GPU 向けパイプライン（--gpu）を通ったプログラムの数（本、0.25 系と 1.0.1 で比べる）",
+    "逐次 C とマルチコアそれぞれの実行時間（ms、futhark bench を 10 回実行した平均と標準偏差）",
+    "マルチコアの逐次 C に対する速度向上率（倍、コンテナに割り当てたコア数も記録する）",
+    "コンパイルにかかる時間（秒、3 回の中央値）"
+   ],
+   "fetch": [
+    "https://github.com/diku-dk/futhark/releases/download/v1.0.1/futhark-1.0.1-linux-x86_64.tar.xz",
+    "https://github.com/diku-dk/futhark/releases（0.25 系の最終版の linux-x86_64 の tarball）",
+    "apt: gcc, make, xz-utils"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "81dac1f01954",
+   "url": "https://leahneukirchen.org/blog/archive/2026/12/migrating-off-gmail-in-14-easy-steps.html",
+   "title": "Migrating off Gmail in 14 easy steps",
+   "verdict": "skip",
+   "reason": "手元の IMAP サーバーで、mbsync が UID を引き継ぐかを比べる実験は組めそうです。ただし筆者のパッチが入手できる形で公開されているかが本文からは確かめられません。記事の中心も個人の移行手順です。",
+   "safety": "手元に閉じた IMAP の再現環境なら安全です。ただしパッチの入手先がはっきりしないため、迷った末に skip にしました。"
+  },
+  {
+   "id": "a3dc791eeaf2",
+   "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+   "title": "Getting Started with Open Models",
+   "verdict": "skip",
+   "reason": "入門ガイドです。勧めている構成は OpenRouter（有料 API）か、大きなローカルモデルが前提です。",
+   "safety": "前払いの有料 API とアカウントが要り、サンドボックスの条件の外です。"
+  },
+  {
+   "id": "c5580f4c1573",
+   "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+   "title": "Radicle 1.11.0",
+   "verdict": "skip",
+   "reason": "再生攻撃の修正を確かめるには、手元に複数のノードを立てて、署名済みの操作を細工して投稿し直す必要があります。30 分の枠では大きすぎます。",
+   "safety": "手元に閉じた環境で再現できたとしても、攻撃の手順を細かく示すことになりかねません。手間と得られるものが釣り合わないため skip です。"
+  },
+  {
+   "id": "ab5b0007e29b",
+   "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+   "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+   "verdict": "skip",
+   "reason": "Ampere Altra のワークステーションや Raspberry Pi 5 と、AMD 製 GPU の実機が要ります。",
+   "safety": "SIP を切った非公式の macOS が前提で、Apple の利用規約の問題もあります。サンドボックスの条件の外です。"
+  },
+  {
+   "id": "64abc8ab808c",
+   "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+   "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+   "verdict": "skip",
+   "reason": "研究の成果を伝えるニュースです。アルゴリズムの実装が公開されておらず、動かすものがありません。",
+   "safety": "実行するものがないため、確認点はありません。"
+  },
+  {
+   "id": "991c06aa33cb",
+   "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+   "title": "Hundreds of papers include randomly generated data (follow-up)",
+   "verdict": "skip",
+   "reason": "調査の続報で、中心は公表の仕方をめぐる問題です。検出ツールは公開されておらず、手元で作った合成データでは記事の主張を確かめられません。",
+   "safety": "実在の論文や著者を名指しして判定することになり、評判を傷つけるおそれがあります。その点からも動かす対象には向きません。"
+  }
+ ]
+}
