@@ -1,60 +1,186 @@
 {
  "day": "2026-12-25",
  "model": "claude-opus-5-5",
- "prompt_version": "handson-triage.v1",
+ "prompt_version": "handson-triage.v2",
  "items": [
   {
    "id": "43fc07ddaf84",
    "url": "https://github.com/openai/codex/issues/70477",
    "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
    "verdict": "skip",
-   "reason": "OpenAI Codex の挙動についての不具合報告と議論です。試すには OpenAI のアカウントと API キーが要り、サンドボックスでは再現できません。",
-   "safety": "セキュリティ上の懸念はありません。ただし有料のクラウドサービスに頼る内容なので skip です。"
+   "reason": "Codex のモデルが作曲を断るかどうかを確かめるには、OpenAI のアカウントと有料のモデル呼び出しが要ります。手元で動かせる対象もありません。",
+   "safety": "外部の API を叩く必要があり、サンドボックスの条件に合いません。安全面の懸念はありませんが、動かせないので見送ります。"
+  },
+  {
+   "id": "aff835703ebb",
+   "url": "https://note.com/nok_layerx/n/nb2493ecc84e7",
+   "title": "「要件定義して作り込む」をやめたら、AI Agentの導入が速くなった話｜nok",
+   "verdict": "skip",
+   "reason": "AI Agent の導入の進め方についての意見記事です。採用の呼びかけも兼ねていて、動かすツールやコードがありません。",
+   "safety": "動かす対象がないため、安全面の論点はありません。"
+  },
+  {
+   "id": "b066bcf3526e",
+   "url": "https://zenn.dev/knowledgework/articles/e2e-coverage",
+   "title": "E2E テストのカバレッジ指標に「ページ網羅率」と「RPC(API) 網羅率」を導入する",
+   "verdict": "run",
+   "reason": "Next.js の pages/ と .proto から分母を、Playwright の trace から分子を集める手法は、合成したアプリで再現できます。手作業の一覧によるカバレッジとの比較や、trace を削る効果も数字で示せます。",
+   "safety": "手元のコンテナで立てた合成アプリだけを相手にするので、第三者のシステムには触れません。Google Analytics と BigQuery は使わず、page_view の代わりにルーターのイベントを、集計には DuckDB か SQLite を使います。",
+   "slug": "e2e-page-rpc-coverage",
+   "kind": "web-ui",
+   "experiment": "約 30 ページと約 40 個の RPC（connect-web と .proto）を持つ合成の Next.js アプリを作り、カバー範囲が異なる 3 通りのテスト群を Playwright で trace 付きで流します。pages/ と .proto から分母を、trace から分子を自動で集め、パス変数の置き換えあり・なしで網羅率がどう変わるかを比べます。人が管理する「書くべきケース一覧」の比率とも並べ、一覧の更新が漏れたときに数字がどれだけずれるかを示します。trace をそのまま保存した場合と、必要な情報だけに削った場合のサイズも比べます。",
+   "metrics": [
+    "テスト群ごとのページ網羅率と RPC 網羅率（%）。正解は手で数えた値として、誤差をポイントで示す",
+    "パス変数の置き換えあり・なしでの、ページの誤判定件数",
+    "trace の保存サイズ（MB）。削る前と後を 3 回ずつ測った平均",
+    "trace から集計するまでの処理時間（秒）。5 回繰り返した中央値"
+   ],
+   "fetch": [
+    "npm: next@15（バージョンを固定し、package-lock で管理）",
+    "npm: @playwright/test（固定）と、Playwright のコンテナイメージにあるブラウザ",
+    "npm: @connectrpc/connect、@bufbuild/protobuf（固定）",
+    "pip: duckdb（固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "b129e455c581",
+   "url": "https://qiita.com/grandchildrice/items/a739d1023d442a01e18f",
+   "title": "自律型ペンテストツール「ARTEX」を魔改造してCyberGymベンチ89%を出してみた - Qiita",
+   "verdict": "skip",
+   "reason": "自律型ペンテストの LLM エージェントを動かすには LLM の API が要り、改造版も全体は公開されていません。",
+   "safety": "攻撃ツールの能力を高めて回すこと自体が攻撃手順の検証になり、外部の情報を集める OSINT 機能も含まれます。安全に迷いがあるので見送ります。"
+  },
+  {
+   "id": "f978f73eae85",
+   "url": "https://www.youtube.com/watch?v=YgsgyhA4LpU",
+   "title": "AI agents look a lot like malware",
+   "verdict": "skip",
+   "reason": "ポッドキャストの動画で語られた意見で、動かす対象がありません。",
+   "safety": "動かす対象がないため、安全面の論点はありません。"
+  },
+  {
+   "id": "8f6976261628",
+   "url": "https://tech-blog.optim.co.jp/entry/2026/12/23/100000",
+   "title": "Playwright の E2E テストの整備を通して気づいた、ハーネスエンジニアリングの大切さ - OPTiM TECH BLOG",
+   "verdict": "run",
+   "reason": "キャンバスに描く地図では DOM が変わらず描き終わりを待てない、という問題は、オフラインで動く地図ライブラリで再現できます。固定秒数で待つ書き方と、状態が落ち着くまで待つ書き方の不安定さを数字で比べられます。",
+   "safety": "Google Maps は API キーが要るので使いません。OpenLayers か Leaflet の canvas 描画とローカルのタイル（または単色の背景）を使い、`--network none` で完結させます。",
+   "slug": "playwright-canvas-map-wait",
+   "kind": "web-ui",
+   "experiment": "OpenLayers の canvas 描画と Draw インタラクションで多角形を描く小さなページを作り、描画やアニメーションの遅れには乱数のばらつきを入れます。同じ作図テストを、(A) 固定秒数で待つ、(B) networkidle で待つ、(C) 地図の中心座標が 3 回続けて一致するまで待つ、の 3 通りで書いて繰り返し流します。CPU に負荷をかけた条件でも流します。記事にある ESLint のローカルルールを再現し、悪い書き方を検出できるかも確かめます。",
+   "metrics": [
+    "待ち方ごとの失敗率（%）。通常時と CPU に負荷をかけた時に、それぞれ 100 回ずつ流す",
+    "1 テストの所要時間の中央値と p95（秒）",
+    "ESLint のローカルルールの検出数。わざと悪い書き方を混ぜた 10 か所のうち何か所を見つけるか"
+   ],
+   "fetch": [
+    "npm: ol（OpenLayers、バージョンを固定）",
+    "npm: @playwright/test（固定）",
+    "npm: eslint（固定）",
+    "OS: stress-ng（ディストリビューションのパッケージ）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "7825ccab4c5b",
+   "url": "https://github.com/react/compiler",
+   "title": "GitHub - react/compiler: Rust port of the React Compiler on top of Oxc",
+   "verdict": "run",
+   "reason": "Rust に移植した React Compiler（oxc-transform-react）と、元の Babel 版 babel-plugin-react-compiler を、同じ入力で比べられます。比べるのは変換の速さと出力の一致です。",
+   "safety": "公式の GitHub リポジトリをコミットを固定してソースからビルドし、npm パッケージはロックファイルで固定します。実行中に外部へ通信するものはありません。",
+   "slug": "react-compiler-rust-vs-babel",
+   "kind": "cli",
+   "experiment": "リポジトリにあるテスト用のサンプル一式を入力に、Rust 版（npm の oxc-transform-react と、ソースからビルドしたクレート）と Babel 版 babel-plugin-react-compiler で変換します。かかった時間とメモリを測り、出力が同じ意味になる割合を、サンプルを実行して結果を比べる仕組みで確かめます。",
+   "metrics": [
+    "サンプル全体を変換するのにかかった時間（秒）。それぞれ 5 回繰り返した中央値",
+    "変換中の最大メモリ（MB）",
+    "Babel 版と出力が同じ意味になったサンプルの割合（%）",
+    "どちらか一方だけが変換を見送ったり、エラーになったりしたサンプルの件数"
+   ],
+   "fetch": [
+    "git: https://github.com/react/compiler（コミットを固定）と、その Cargo の依存（Oxc の git 依存は固定されたコミット）",
+    "npm: oxc-transform-react（固定）",
+    "npm: babel-plugin-react-compiler と @babel/core（固定）",
+    "Rust の公式ツールチェーン（rust-toolchain で固定）"
+   ],
+   "effort": "medium"
   },
   {
    "id": "3f756a89b428",
    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
    "title": "Backdoor in upstream anacron since Dec 2025",
    "verdict": "skip",
-   "reason": "バックドアの発見を伝える報告です。再現しても「仕込まれた root 実行が動いた」ことを示すだけで、従来のやり方と比べる Before/After の指標を立てられません。",
-   "safety": "バックドアの発動手順をなぞって録画すると、悪用手順の公開に近くなります。再現の価値より危険のほうが大きいため skip です。"
+   "reason": "再現するにはバックドア入りの anacron をビルドして動かす必要があります。修正版はまだ出ておらず、修正の確認もできません。",
+   "safety": "バックドア入りのコードを実行する実験は禁止の範囲です。検出だけでもバックドア入りのソースを取得して扱うことになり、迷いがあるので見送ります。"
+  },
+  {
+   "id": "c21b5848a1fa",
+   "url": "https://calif.io/research/airdrop",
+   "title": "A full 0-click AirDrop chain from a TLS bug",
+   "verdict": "skip",
+   "reason": "iOS 端末と AirDrop を使う攻撃で、実機がなければ動かせません。",
+   "safety": "0 クリックで端末を乗っ取る攻撃の連鎖です。再現しようとすると、公開済みの範囲を超えて悪用の手順に踏み込むおそれがあります。"
   },
   {
    "id": "8ccf54dbfff1",
    "url": "https://github.com/margelo/nitro-ui",
    "title": "NitroUI builds native iOS and Android apps with React and TypeScript",
    "verdict": "skip",
-   "reason": "iOS は Apple Silicon の Mac と Xcode が必須です。Android も SDK とエミュレータか実機が要り、CPU のみ・4 GB・30 分の条件では動かせません。",
-   "safety": "MIT ライセンスで、出所もはっきりした OSS です。安全面の問題はありませんが、環境の条件で skip です。"
+   "reason": "iOS は Mac と Xcode がないとビルドできません。Android も SDK とエミュレータが要り、容量が 2 GB を超えます。KVM のない CPU だけのコンテナで描画を計測するのは現実的ではありません。",
+   "safety": "公式の MIT リポジトリで、安全面の問題はありません。動かせないので見送ります。"
+  },
+  {
+   "id": "45fd0df9ea22",
+   "url": "https://github.com/ombrine/ombrine",
+   "title": "Ombrine – a web browser written from scratch in Go",
+   "verdict": "run",
+   "reason": "Go だけでビルドでき、端末で動くテキストモードもあるので、ローカルの HTML でパースと描画の速さを測れます。「テレメトリなし」という主張も、通信を試みるかどうかで確かめられます。",
+   "safety": "公式リポジトリを v0.1.0 のタグに固定し、ソースからビルドします。開くのは手元で作った HTML だけで、外部のサイトには接続しません。`--network none` のもとで strace を使い、外へ通信しようとするかを記録します。",
+   "slug": "ombrine-go-browser-textmode",
+   "kind": "cli",
+   "experiment": "合成した HTML（大きな表、深い入れ子、JavaScript の重い計算）を、Ombrine のテキストモードと w3m・lynx で表示し、かかった時間とメモリを比べます。JavaScript を動かせるものどうしとして、Ombrine のインタプリタと goja で同じベンチマークを走らせます。起動からページを表示するまでの間に connect() を呼ぶかを strace で数えます。",
+   "metrics": [
+    "合成した HTML 3 種の表示にかかった時間（ms）。各 10 回の中央値を w3m・lynx と比べる",
+    "最大メモリ（MB）",
+    "JavaScript のベンチマークの実行時間（秒）。goja と比べ、5 回の中央値",
+    "起動から表示までに外へ通信しようとした回数（connect のシステムコール数）"
+   ],
+   "fetch": [
+    "git: https://github.com/ombrine/ombrine（v0.1.0 のタグに固定）と go mod download",
+    "Go の公式ツールチェーン（go.mod に書かれたバージョン）",
+    "OS: w3m、lynx、strace（ディストリビューションのパッケージ）",
+    "Go: github.com/dop251/goja（固定）"
+   ],
+   "effort": "medium"
   },
   {
    "id": "31bff99646bc",
    "url": "https://gram-editor.com/posts/release-3.8.0/",
    "title": "Gram 3.8.0 released",
    "verdict": "skip",
-   "reason": "GUI エディタのリリースノートです。描画性能の改善などは GPU や画面のある環境が前提で、ヘッドレスのコンテナでは公平に測れません。",
-   "safety": "安全面の問題はありません。リリース告知のため skip です。"
+   "reason": "GPU で描画するデスクトップエディタで、描画性能の改善は CPU だけのコンテナでは測れません。Zed 系の Rust コードベースは、メモリ 4 GB でソースからビルドするのも難しいです。",
+   "safety": "公式リリースなので安全面の問題はありません。動かせないので見送ります。"
   },
   {
    "id": "a9609bba7547",
    "url": "https://dthompson.dev/posts/rendering-html-with-sxml-and-gnu-guile.html",
    "title": "Rendering HTML with SXML and GNU Guile (2015)",
    "verdict": "run",
-   "reason": "標準の sxml->xml で HTML を出すと script タグが自己終了形になり、名前付き文字参照も出ない、という具体的で確かめやすい主張です。作者の sxml->html は Haunt の (haunt html) として公開されており、Guile だけで動きます。",
-   "safety": "Debian の公式パッケージの Guile と、LGPL のソースを読み込むだけです。外部に向けて動かすものはなく、問題ありません。",
+   "reason": "Guile の標準の sxml->xml と記事の sxml->html を同じ SXML の文書で比べれば、script タグの自己終了とエスケープの違いを数字で示せます。",
+   "safety": "Guile はディストリビューションのパッケージを使い、sxml->html は公開されているソース（LGPL）をコミットを固定して使います。外部への通信はありません。",
    "slug": "guile-sxml-to-html",
    "kind": "library",
-   "experiment": "空の script、br・img などの void 要素、© や α などの記号、doctype を含む SXML の文書を 50 種類ほど用意します。Before は標準の (sxml simple) の sxml->xml で、After は Haunt の sxml->html で HTML 文字列にします。どちらの出力も Python の html5lib で HTML5 として読み直し、パースエラーと DOM の崩れを比べます。最後に同じ文書を 1 万回変換して速度も測ります。",
+   "experiment": "空の script や void 要素、記号やギリシャ文字、生の HTML の埋め込みを含む SXML の文書を数十件作り、sxml->xml と sxml->html でそれぞれ HTML に書き出します。出力を html5lib で読み込んで DOM を復元し、期待した木構造と一致するかを比べます。大きな文書で出力の速さも測ります。",
    "metrics": [
-    "html5lib の strict パースで出たエラーの数（件、全 50 文書の合計）",
-    "空の script や div が自己終了形になり、DOM の入れ子が崩れた文書の数（件）",
-    "名前付き文字参照（&copy; など）に変換された記号の割合（%）",
-    "1 万文書を変換する時間（ms、5 回の中央値）"
+    "書き出した結果を HTML として読み直し、期待した DOM と一致した文書の割合（%）",
+    "名前付き表記にエスケープされた文字の数と、エスケープ漏れの数",
+    "約 10 MB の文書を書き出すのにかかった時間（秒）。5 回の中央値"
    ],
    "fetch": [
-    "apt: guile-3.0",
-    "https://git.dthompson.dev/haunt.git（(haunt html) モジュールだけを使う）",
-    "pip: html5lib==1.1"
+    "OS: guile-3.0（ディストリビューションのパッケージ）",
+    "git: Haunt のリポジトリ（haunt/html.scm に sxml->html がある。コミットを固定）",
+    "pip: html5lib（固定）"
    ],
    "effort": "small"
   },
@@ -62,160 +188,174 @@
    "id": "147ded1e3e6f",
    "url": "https://adam.am/saysans/",
    "title": "Show HN: Say Sans – see how English sounds",
-   "verdict": "skip",
-   "reason": "フォントの配布です。HarfBuzz で形を当てること自体はできますが、比べるべき「従来のやり方」がはっきりせず、記事の主張を数字で確かめる軸を立てにくいです。",
-   "safety": "OFL のフォントファイルなので、実行されるコードは含まれません。安全面の問題はありませんが、指標を立てにくいため skip です。"
+   "verdict": "run",
+   "reason": "フォントだけで発音のヒントを出す仕組みは、HarfBuzz の hb-shape で文字の並べ替えを再現すれば調べられます。ヒントの正しさは発音辞書と照らして数字にできます。",
+   "safety": "作者のサイトから OFL のフォントの zip を取得し、SHA-256 を記録します。フォントは実行されるファイルではなく、HarfBuzz で読むだけで、外部への通信もありません。",
+   "slug": "say-sans-pronunciation-font",
+   "kind": "cli",
+   "experiment": "よく使われる英単語 1000 語を hb-shape で並べ、出てきたヒントの字形名から発音の表記を復元します。それを CMU 発音辞書を記事の母音 15 種類の表記に変換したものと比べ、一致率を出します。ヒントの量を減らしたとき（フォントの軸か機能を切り替えたとき）に、本文の文字の位置が変わらないという主張も、字送りの幅の差で確かめます。",
+   "metrics": [
+    "発音辞書と一致した単語の割合（%）。母音だけの一致率も分けて出す",
+    "ヒントが出なかった単語の割合（%）",
+    "ヒントの量を変えたときの、本文の文字の位置のずれ（font units）",
+    "1000 語の並べ替えにかかった時間（ms）。普通の等幅フォントと比べ、5 回の中央値"
+   ],
+   "fetch": [
+    "https://adam.am/saysans/ で配布されているフォントの zip（SHA-256 を記録）",
+    "OS: libharfbuzz-bin（hb-shape）、fonttools（ディストリビューションのパッケージか pip で固定）",
+    "CMU 発音辞書（GitHub の cmusphinx/cmudict、コミットを固定）"
+   ],
+   "effort": "medium"
   },
   {
    "id": "9a935d1b4130",
    "url": "https://wikimile.com/",
    "title": "Show HN: Wikimile: Pokémon Go for Wikipedia",
    "verdict": "skip",
-   "reason": "スマホ向けの歩行ゲームです。実機と位置情報、アカウントが要り、サンドボックスでは動かせません。",
-   "safety": "Android 版は Play 審査を通っていない APK での配布です。位置情報を扱うアプリでもあるため、動かす対象としては不適切です。"
+   "reason": "スマホの位置情報と歩数を使うモバイルアプリで、実機が要ります。",
+   "safety": "Android 版は Play ストアの審査を通っていない APK で配られており、出所を確かめられません。位置情報を扱うアプリでもあるので見送ります。"
   },
   {
    "id": "5e65840bd2ea",
    "url": "https://eieio.games/shellvetica/",
    "title": "Shellvetica",
-   "verdict": "skip",
-   "reason": "面白い作品ですが、エディタ上でフォントのシェーピングを見せる展示に近いものです。従来の方法と比べる Before/After の指標を立てられません。",
-   "safety": "配布物はフォントファイルだけで、JavaScript も使っていないとされています。安全面の問題はありません。"
+   "verdict": "run",
+   "reason": "フォントの中で動く Unix 風の環境は、HarfBuzz の hb-shape にコマンドの文字列を渡せば端末の中で再現できます。セッションが長くなるほど処理が重くなるという主張も測れます。",
+   "safety": "作者のサイトからフォントファイルを取得し、SHA-256 を記録します。フォントは HarfBuzz で読むだけで、実際のファイルには触れず、外部への通信もありません。",
+   "slug": "shellvetica-font-shell",
+   "kind": "cli",
+   "experiment": "help、cut・grep を使ったデータ処理、ed での編集といったコマンドの列を、プロンプト「$ 」と空白とバックスラッシュの区切りで文字列にし、hb-shape で並べ替えます。出てきた字形名から画面の文字を復元し、本物の coreutils と ed の結果と比べます。セッションを 1〜40 行に増やしながら、並べ替えの時間とメモリの増え方を測り、20 行を超えると苦しくなるという主張を確かめます。",
+   "metrics": [
+    "各コマンドの出力が本物の coreutils と ed の結果と一致した割合（%）",
+    "セッションの行数（1〜40 行）ごとの並べ替えの時間（ms）。各 5 回の中央値",
+    "セッションの行数ごとの最大メモリ（MB）",
+    "出力された字形の数"
+   ],
+   "fetch": [
+    "https://eieio.games/shellvetica/ で配布されているフォントファイル（SHA-256 を記録）",
+    "OS: libharfbuzz-bin、fonttools、coreutils、ed（ディストリビューションのパッケージ）"
+   ],
+   "effort": "medium"
   },
   {
    "id": "d36f70cbdf37",
    "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
    "title": "Judge bans Meta glasses in the Netherlands",
    "verdict": "skip",
-   "reason": "裁判所の判断を伝えるニュースで、動かすものがありません。",
-   "safety": "実行するものがないため、確認点はありません。"
+   "reason": "裁判所の判断を伝えるニュースで、動かす対象がありません。",
+   "safety": "動かす対象がないため、安全面の論点はありません。"
   },
   {
    "id": "970477074c57",
    "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
    "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
    "verdict": "skip",
-   "reason": "CEO の発言を伝えるニュースで、動かすものがありません。",
-   "safety": "実行するものがないため、確認点はありません。"
+   "reason": "企業の方針を伝えるニュースで、動かす対象がありません。",
+   "safety": "動かす対象がないため、安全面の論点はありません。"
   },
   {
    "id": "4d1113ab7d8e",
    "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
    "title": "Open-source AI backers are organizing for a Washington fight",
    "verdict": "skip",
-   "reason": "政策と業界団体の動きを伝えるニュースで、動かすものがありません。",
-   "safety": "実行するものがないため、確認点はありません。"
+   "reason": "政策と働きかけについてのニュースで、動かす対象がありません。",
+   "safety": "動かす対象がないため、安全面の論点はありません。"
   },
   {
    "id": "945c913d341b",
    "url": "https://news.ycombinator.com/item?id=51039205",
    "title": "Tell HN: Merry Christmas",
-   "verdict": "skip",
-   "reason": "クリスマスの挨拶スレッドです。載っているメロディ ROM は本文自身が「再構成」としており、確かめるべき技法も Before/After の比較もありません。",
-   "safety": "実行するものはなく、安全面の問題はありません。"
+   "verdict": "run",
+   "reason": "本文の ROM の表から、6 ビットの語の読み方と 32768/N の周波数の式を実装すれば、セントのずれの表（最大は C6 の約 17 セント）を検算できます。2 曲目と 3 曲目の旋律が合わないというコメントの指摘も確かめられます。",
+   "safety": "取得するのは Hacker News の投稿 1 件の本文だけで、あとは手元の計算で完結します。",
+   "slug": "um66t-melody-rom",
+   "kind": "algorithm",
+   "experiment": "本文の ROM の表から語を読み出し、音の高さと長さを復元して、LFSR で音を作る処理を実装し WAV に書き出します。各音の周波数を 32768/N で計算し、平均律とのずれ（セント）を本文の表と比べます。復元した 3 曲の音の並びを、パブリックドメインの楽譜の音の並びと編集距離で比べます。",
+   "metrics": [
+    "計算したセントのずれと本文の表との差（セント）の最大値。C6 の約 17 セントを再現できるか",
+    "LFSR を模擬して作った波形の周波数と 32768/N の差（Hz）。FFT で測る",
+    "曲ごとの音の並びの、楽譜との編集距離（音の数で割った割合）"
+   ],
+   "fetch": [
+    "Hacker News の投稿 51039205 の本文（ネットワークありの段階で 1 回だけ保存）",
+    "pip: numpy、scipy（固定）"
+   ],
+   "effort": "small"
   },
   {
    "id": "8594ce715360",
    "url": "https://www.fermionresearch.com/research/neutrino-2/",
    "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
    "verdict": "skip",
-   "reason": "重みは 4.8 GB で、目安の 2 GB を超えます。メモリ 4 GB の CPU 環境では読み込みも推論もできません。",
-   "safety": "独自ライセンスで、圧縮手法もほぼ非公開です。動かせない以上、検証もできません。"
+   "reason": "重みが 4.8 GB あり、目安の 2 GB を超えます。速さの数字も Mac の Metal カーネルを前提にしています。",
+   "safety": "独自ライセンスの重みと独自のカーネルを使うものです。動かせないので見送ります。"
   },
   {
    "id": "bd3818c4c92b",
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
    "verdict": "skip",
-   "reason": "LLM の評価についての意見記事です。追試には複数の商用モデルの API が要ります。",
-   "safety": "有料 API とアカウントが前提のため、サンドボックスの条件の外です。"
-  },
-  {
-   "id": "c3d73c5a056f",
-   "url": "https://devin.ai/blog/neon-vs-opus",
-   "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
-   "verdict": "skip",
-   "reason": "商用サービスの運用データにもとづく比較報告です。手元で同じ測定はできません。",
-   "safety": "有料のモデル API と非公開のデータが前提で、動かせません。"
-  },
-  {
-   "id": "1e4b6e579f8c",
-   "url": "https://quin.fyi/posts/skymall.html",
-   "title": "What the hell happened to SkyMall's IP addresses?",
-   "verdict": "skip",
-   "reason": "IP アドレス移転記録の調査記事です。ipstory が入手できる形で公開されているかが本文から分からず、主張も性能ではなく調べて分かった事実です。",
-   "safety": "公開されたレジストリのデータを読むだけで危険はありません。ただしツールの入手先がはっきりしないため skip です。"
-  },
-  {
-   "id": "8c4c43e82edf",
-   "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
-   "title": "Futhark 1.0 released",
-   "verdict": "run",
-   "reason": "Futhark には C とマルチコア CPU のバックエンドがあるので、GPU なしでも動かせます。1.0 の目玉である「不均一な入れ子並列」を含むプログラムについて、旧版と 1.0 でコンパイルできるかを比べられます。あわせて、逐次 C とマルチコアの速度差を数字で確かめられます。",
-   "safety": "diku-dk/futhark の GitHub Releases にある公式のビルド済みバイナリを使い、出所ははっきりしています。外部への通信も、第三者のシステムに向けた動作もありません。",
-   "slug": "futhark-irregular-nested",
-   "kind": "cli",
-   "experiment": "内側で作る配列の大きさが要素ごとに変わる入れ子の map を含むプログラムを、2〜3 本用意します（例: 各行の長さが違う疎行列の処理、可変長のセグメントをまとめて削る処理）。Before として futhark 0.25 系で `futhark dev --gpu` に通し、GPU 向けの中間表現まで変換できるかを記録します。After では 1.0.1 で同じことをします。さらに 1.0.1 で同じ入力を `futhark c`（逐次）と `futhark multicore` でビルドし、`futhark bench` で実行時間を比べます。",
-   "metrics": [
-    "GPU 向けパイプライン（--gpu）を通ったプログラムの数（本、0.25 系と 1.0.1 で比べる）",
-    "逐次 C とマルチコアそれぞれの実行時間（ms、futhark bench を 10 回実行した平均と標準偏差）",
-    "マルチコアの逐次 C に対する速度向上率（倍、コンテナに割り当てたコア数も記録する）",
-    "コンパイルにかかる時間（秒、3 回の中央値）"
-   ],
-   "fetch": [
-    "https://github.com/diku-dk/futhark/releases/download/v1.0.1/futhark-1.0.1-linux-x86_64.tar.xz",
-    "https://github.com/diku-dk/futhark/releases（0.25 系の最終版の linux-x86_64 の tarball）",
-    "apt: gcc, make, xz-utils"
-   ],
-   "effort": "medium"
-  },
-  {
-   "id": "81dac1f01954",
-   "url": "https://leahneukirchen.org/blog/archive/2026/12/migrating-off-gmail-in-14-easy-steps.html",
-   "title": "Migrating off Gmail in 14 easy steps",
-   "verdict": "skip",
-   "reason": "手元の IMAP サーバーで、mbsync が UID を引き継ぐかを比べる実験は組めそうです。ただし筆者のパッチが入手できる形で公開されているかが本文からは確かめられません。記事の中心も個人の移行手順です。",
-   "safety": "手元に閉じた IMAP の再現環境なら安全です。ただしパッチの入手先がはっきりしないため、迷った末に skip にしました。"
+   "reason": "複数の商用モデルの API と評価用の LLM が必要です。",
+   "safety": "外部の API を叩く必要があり、サンドボックスの条件に合いません。"
   },
   {
    "id": "a3dc791eeaf2",
    "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
    "title": "Getting Started with Open Models",
    "verdict": "skip",
-   "reason": "入門ガイドです。勧めている構成は OpenRouter（有料 API）か、大きなローカルモデルが前提です。",
-   "safety": "前払いの有料 API とアカウントが要り、サンドボックスの条件の外です。"
+   "reason": "入門ガイドで、勧めている手順は OpenRouter への入金（有料のアカウント）と GUI の LM Studio が中心です。記事の主張の中心を、サンドボックスで数字にして確かめにくいです。",
+   "safety": "有料の外部サービスを使う必要があり、条件に合いません。"
   },
   {
-   "id": "c5580f4c1573",
-   "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
-   "title": "Radicle 1.11.0",
+   "id": "c3d73c5a056f",
+   "url": "https://devin.ai/blog/neon-vs-opus",
+   "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
    "verdict": "skip",
-   "reason": "再生攻撃の修正を確かめるには、手元に複数のノードを立てて、署名済みの操作を細工して投稿し直す必要があります。30 分の枠では大きすぎます。",
-   "safety": "手元に閉じた環境で再現できたとしても、攻撃の手順を細かく示すことになりかねません。手間と得られるものが釣り合わないため skip です。"
+   "reason": "Devin の本番の利用データと商用モデルの API を使った比較で、手元では再現できません。",
+   "safety": "外部の有料サービスが必要で、条件に合いません。"
   },
   {
-   "id": "ab5b0007e29b",
-   "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
-   "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
-   "verdict": "skip",
-   "reason": "Ampere Altra のワークステーションや Raspberry Pi 5 と、AMD 製 GPU の実機が要ります。",
-   "safety": "SIP を切った非公式の macOS が前提で、Apple の利用規約の問題もあります。サンドボックスの条件の外です。"
+   "id": "1e4b6e579f8c",
+   "url": "https://quin.fyi/posts/skymall.html",
+   "title": "What the hell happened to SkyMall's IP addresses?",
+   "verdict": "run",
+   "reason": "5 つの地域インターネットレジストリが公開している移転記録を SQLite に入れれば、記事の数字（SkyMall の /21 が 48 日で SpaceX へ、Enron が 51 日、Amazon への計 393,216 個）を手元で検算できます。ipstory そのものが手に入らなくても、同じ集計を作れば主張の中心を確かめられます。",
+   "safety": "取得するのは各レジストリが公式に配布している移転記録のファイル数件だけで、スキャンや大量の問い合わせはしません。計測は `--network none` で、保存したファイルだけを使います。",
+   "slug": "rir-ip-transfer-history",
+   "kind": "cli",
+   "experiment": "ARIN・RIPE・APNIC・LACNIC・AFRINIC の移転記録を取得して SQLite に入れ、Oak Point Partners が関わった移転を一覧にします。SkyMall・Enron・Sears などについて、受け取った日から転売した日までの日数とアドレスの数を出し、記事の数字と比べます。ipstory が公開されていればそれでも同じ問い合わせをし、結果と処理時間を自作の集計と比べます。",
+   "metrics": [
+    "記事が挙げた移転（SkyMall、Enron、Amazon への合計など）のうち、数字が一致した件数",
+    "Oak Point が受け取ってから転売するまでの日数の分布（中央値、日）",
+    "全レジストリの記録を読み込む時間（秒）と、問い合わせ 1 件の時間（ms）。各 5 回の中央値"
+   ],
+   "fetch": [
+    "ARIN、RIPE NCC、APNIC、LACNIC、AFRINIC が公式に配布している移転記録のファイル（取得日と SHA-256 を記録）",
+    "ipstory が公開されていれば、そのリポジトリ（コミットを固定し、ソースからビルド）",
+    "OS: sqlite3（ディストリビューションのパッケージ）"
+   ],
+   "effort": "small"
   },
   {
-   "id": "64abc8ab808c",
-   "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
-   "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
-   "verdict": "skip",
-   "reason": "研究の成果を伝えるニュースです。アルゴリズムの実装が公開されておらず、動かすものがありません。",
-   "safety": "実行するものがないため、確認点はありません。"
-  },
-  {
-   "id": "991c06aa33cb",
-   "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
-   "title": "Hundreds of papers include randomly generated data (follow-up)",
-   "verdict": "skip",
-   "reason": "調査の続報で、中心は公表の仕方をめぐる問題です。検出ツールは公開されておらず、手元で作った合成データでは記事の主張を確かめられません。",
-   "safety": "実在の論文や著者を名指しして判定することになり、評判を傷つけるおそれがあります。その点からも動かす対象には向きません。"
+   "id": "8c4c43e82edf",
+   "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
+   "title": "Futhark 1.0 released",
+   "verdict": "run",
+   "reason": "Futhark 1.0 で、不均一な入れ子並列のプログラムがコンパイルできるようになったかを確かめられます。旧版と比べ、CPU 向けのバックエンド（multicore と c）で正しさと速さを測れます。",
+   "safety": "公式のリリースのバイナリ（チェックサムあり）か、ソースからビルドしたものを使います。GPU のバックエンドは使わず、外部への通信もありません。",
+   "slug": "futhark-irregular-nested",
+   "kind": "cli",
+   "experiment": "内側で作る配列の大きさが回ごとに変わる入れ子並列のプログラムを数本用意し、1.0.1 と旧版（例: 0.25 系）で futhark check と、multicore・c バックエンドでのコンパイルを試します。コンパイルできたものは、同じ入力で逐次版の結果と一致するかを確かめ、実行時間を比べます。",
+   "metrics": [
+    "版ごとの、コンパイルできたプログラムの数と全体に占める割合",
+    "逐次版と結果が一致したプログラムの割合（%）",
+    "multicore バックエンドの実行時間（ms）。c バックエンドとの速度比で示し、各 10 回の中央値"
+   ],
+   "fetch": [
+    "https://futhark-lang.org の公式リリース 1.0.1 と旧版（チェックサムを確かめる）",
+    "OS: gcc（ディストリビューションのパッケージ）"
+   ],
+   "effort": "medium"
   }
  ]
 }
