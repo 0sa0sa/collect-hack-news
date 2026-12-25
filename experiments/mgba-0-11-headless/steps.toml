@@ -1,0 +1,81 @@
+# mGBA 0.10.5 vs 0.11.0 on the mGBA author's GBA test suite (github.com/mgba-emu/suite, MIT).
+# Both versions and the suite ROM are built from source inside the sandbox with --network none.
+# before: 0.10.5 has no scriptable headless tool, so the suite is driven by a C program against libmgba.
+# after:  0.11.0's mgba-headless runs the same button sequence from a Lua script; the C driver is the control.
+# `uv run digest term mgba-0-11-headless`.
+title = "mGBA 0.11.0: mgba-headless と Lua でテストスイートを回す"
+
+[fetch]  # the only phase with network: pinned sources, Lua, CMake wheel, devkitARM (see fetch.sh)
+cmd = ["bash fetch.sh /work/cache/m"]
+
+[[side]]
+name = "before"
+title = "mGBA 0.10.5（C で駆動プログラムを書く）"
+show = ["harness/suite-run.c#L53-L64", "harness/suite-run.c#L101-L121"]
+artifacts = ["results/*-0.10.5*"]
+
+  [[side.step]]
+  title = "テスト ROM をソースからビルドする（devkitARM、ネットワークなし）"
+  cmd = "bash build-suite.sh /work/cache/m /work/cache/rom"
+  expect = "sha256 1f17966c2d35538a5b813bdd050bf7ccdb713c8fbfc542c56135cd1c517f4bf8"
+
+  [[side.step]]
+  title = "mGBA 0.10.5 をソースからビルドする"
+  cmd = "bash build-mgba.sh /work/cache/m 0.10.5 2>&1 | grep -v '^ar:'"
+  expect = "built: suite-run"
+
+  [[side.step]]
+  title = "0.10.5 付属の mgba-rom-test で ROM を動かしてみる"
+  cmd = "bash rom-test-try.sh"
+  expect = "=> no button input"
+
+  [[side.step]]
+  title = "C の駆動プログラムでテストスイートを最後まで回す"
+  cmd = "source env.sh && $C/build/0.10.5/suite-run $ROM results/run-0.10.5.json results/log-0.10.5.txt"
+  expect = "13 suites"
+
+  [[side.step]]
+  title = "検算: ROM の sha256、13 個のスイートが順に回ったか"
+  cmd = "source env.sh && python3 sanity.py $ROM results/run-0.10.5.json"
+  expect = "SANITY-OK"
+
+  [[side.step]]
+  title = "通しの所要時間を 15 回測る"
+  cmd = "source env.sh && python3 bench.py c-0.10.5 results/bench-c-0.10.5.json 15 -- sh -c \"$C/build/0.10.5/suite-run $ROM \\$SUITE_OUT /dev/null\""
+  expect = "fps"
+
+[[side]]
+name = "after"
+title = "mGBA 0.11.0（mgba-headless + Lua スクリプト）"
+show = ["driver.lua#L10-L36"]
+artifacts = ["results/*-0.11.0*", "results/changed-tests.json"]
+
+  [[side.step]]
+  title = "mGBA 0.11.0 をソースからビルドする（同じ設定）"
+  cmd = "bash build-mgba.sh /work/cache/m 0.11.0 2>&1 | grep -v '^ar:'"
+  expect = "built: obj/mgba-headless"
+
+  [[side.step]]
+  title = "mgba-headless に Lua スクリプトを渡してスイートを回す"
+  cmd = "source env.sh && SUITE_OUT=results/run-lua-0.11.0.json $C/build/0.11.0/obj/mgba-headless --script driver.lua $ROM > /tmp/headless.log 2>&1; echo \"exit $?, $(wc -l < /tmp/headless.log) log lines\"; tail -n 1 /tmp/headless.log"
+  expect = "13 suites"
+
+  [[side.step]]
+  title = "対照: 同じ C の駆動プログラムを 0.11.0 でも回す"
+  cmd = "source env.sh && $C/build/0.11.0/suite-run $ROM results/run-c-0.11.0.json results/log-0.11.0.txt"
+  expect = "13 suites"
+
+  [[side.step]]
+  title = "検算: Lua と C の結果がスイートごとに一致するか"
+  cmd = "source env.sh && python3 sanity.py $ROM results/run-lua-0.11.0.json results/run-c-0.11.0.json"
+  expect = "SANITY-OK"
+
+  [[side.step]]
+  title = "0.10.5 から結果が変わったテストを数える"
+  cmd = "python3 difftests.py /tmp/ws-before/results/log-0.10.5.txt results/log-0.11.0.txt results/changed-tests.json"
+  expect = "FAIL->PASS"
+
+  [[side.step]]
+  title = "通しの所要時間を 15 回ずつ測る（C と Lua）"
+  cmd = "source env.sh && python3 bench.py c-0.11.0 results/bench-c-0.11.0.json 15 -- sh -c \"$C/build/0.11.0/suite-run $ROM \\$SUITE_OUT /dev/null\" && python3 bench.py lua-0.11.0 results/bench-lua-0.11.0.json 15 -- sh -c \"$C/build/0.11.0/obj/mgba-headless --script driver.lua $ROM > /dev/null 2>&1\""
+  expect = "lua-0.11.0"
