@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">記号を &amp;名前; で書くか、そのまま UTF-8 で書くか</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">左: 名前付き文字参照になった記号の割合（67 文字中）。右: 文字コード宣言なしのバイト列から読んで崩れた文書（50 本中）</text>
+<text x="400.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">名前付き文字参照の割合（%）</text>
+<text x="830.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">宣言なしで崩れた文書（本）</text>
+<rect x="100" y="188" width="10" height="44" fill="#257de0"/>
+<text x="120.0" y="208.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml</text>
+<text x="120.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: Guile 標準</text>
+<rect x="400" y="194" width="340" height="32" fill="#f4f4f4"/>
+<rect x="400" y="194" width="1.0" height="32" fill="#257de0"/>
+<text x="410.0" y="217.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">0 %（0/67）</text>
+<rect x="830" y="194" width="340" height="32" fill="#f4f4f4"/>
+<rect x="830" y="194" width="210.8" height="32" fill="#257de0"/>
+<text x="1050.8" y="217.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">31/50</text>
+<text x="830.0" y="250.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">うち DOM 自体は正しかった 13 本は文字化けだけ</text>
+<rect x="100" y="308" width="10" height="44" fill="#8dbbee"/>
+<text x="120.0" y="328.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml + 空文字列</text>
+<text x="120.0" y="352.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: 記事の回避策を手で</text>
+<rect x="400" y="314" width="340" height="32" fill="#f4f4f4"/>
+<rect x="400" y="314" width="1.0" height="32" fill="#8dbbee"/>
+<text x="410.0" y="337.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">0 %（0/67）</text>
+<rect x="830" y="314" width="340" height="32" fill="#f4f4f4"/>
+<rect x="830" y="314" width="149.6" height="32" fill="#8dbbee"/>
+<text x="989.6" y="337.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">22/50</text>
+<text x="830.0" y="370.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">うち DOM 自体は正しかった 15 本は文字化けだけ</text>
+<rect x="100" y="428" width="10" height="44" fill="#f7a56f"/>
+<text x="120.0" y="448.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt 2015 年版</text>
+<text x="120.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">記事のモジュール（e3a548b）</text>
+<rect x="400" y="434" width="340" height="32" fill="#f4f4f4"/>
+<rect x="400" y="434" width="340.0" height="32" fill="#f7a56f"/>
+<text x="730.0" y="457.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#ffffff" text-anchor="end" font-weight="700">100 %（67/67）</text>
+<rect x="830" y="434" width="340" height="32" fill="#f4f4f4"/>
+<rect x="830" y="434" width="54.4" height="32" fill="#f7a56f"/>
+<text x="894.4" y="457.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">8/50</text>
+<text x="830.0" y="490.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">うち DOM 自体は正しかった 1 本は文字化けだけ</text>
+<rect x="100" y="548" width="10" height="44" fill="#f47230"/>
+<text x="120.0" y="568.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt v0.4.0</text>
+<text x="120.0" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">After: 最新リリース</text>
+<rect x="400" y="554" width="340" height="32" fill="#f4f4f4"/>
+<rect x="400" y="554" width="1.0" height="32" fill="#f47230"/>
+<text x="410.0" y="577.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">0 %（0/67）</text>
+<rect x="830" y="554" width="340" height="32" fill="#f4f4f4"/>
+<rect x="830" y="554" width="108.8" height="32" fill="#f47230"/>
+<text x="948.8" y="577.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">16/50</text>
+<text x="830.0" y="610.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">うち DOM 自体は正しかった 16 本は文字化けだけ</text>
+</svg>

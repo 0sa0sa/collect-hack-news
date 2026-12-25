@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 万文書を HTML 文字列にする時間（ms、対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ 50 本 × 200 回。空打ち 1 回のあと 11 回。印は中央値、線は最小〜最大。右は sxml-&gt;xml の中央値との比</text>
+<line x1="400.0" y1="150" x2="400.0" y2="610" stroke="#e5e5e5"/>
+<text x="400.0" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="505.4" y1="150" x2="505.4" y2="610" stroke="#e5e5e5"/>
+<text x="505.4" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="644.6" y1="150" x2="644.6" y2="610" stroke="#e5e5e5"/>
+<text x="644.6" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="750.0" y1="150" x2="750.0" y2="610" stroke="#e5e5e5"/>
+<text x="750.0" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="855.4" y1="150" x2="855.4" y2="610" stroke="#e5e5e5"/>
+<text x="855.4" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="994.6" y1="150" x2="994.6" y2="610" stroke="#e5e5e5"/>
+<text x="994.6" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<line x1="1100.0" y1="150" x2="1100.0" y2="610" stroke="#e5e5e5"/>
+<text x="1100.0" y="636.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1000</text>
+<text x="1100.0" y="662.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">ms（小さいほど速い）</text>
+<rect x="100" y="178" width="10" height="44" fill="#257de0"/>
+<text x="120.0" y="198.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml</text>
+<text x="120.0" y="222.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: Guile 標準</text>
+<line x1="602.9" y1="200" x2="616.8" y2="200" stroke="#257de0" stroke-width="4" opacity="0.55"/>
+<circle cx="611.2" cy="200" r="9" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>sxml-&gt;xml: median 40.1 ms</title></circle>
+<text x="611.2" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">40.1</text>
+<text x="1180.0" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">×1.00</text>
+<rect x="100" y="298" width="10" height="44" fill="#8dbbee"/>
+<text x="120.0" y="318.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml + 空文字列</text>
+<text x="120.0" y="342.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: 記事の回避策を手で</text>
+<line x1="608.1" y1="320" x2="618.5" y2="320" stroke="#8dbbee" stroke-width="4" opacity="0.55"/>
+<circle cx="614.4" cy="320" r="9" fill="#8dbbee" stroke="#ffffff" stroke-width="2"><title>sxml-&gt;xml + 空文字列: median 41.0 ms</title></circle>
+<text x="614.4" y="302.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">41.0</text>
+<text x="1180.0" y="327.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">×1.02</text>
+<rect x="100" y="418" width="10" height="44" fill="#f7a56f"/>
+<text x="120.0" y="438.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt 2015 年版</text>
+<text x="120.0" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">記事のモジュール（e3a548b）</text>
+<line x1="991.1" y1="440" x2="1022.2" y2="440" stroke="#f7a56f" stroke-width="4" opacity="0.55"/>
+<circle cx="993.1" cy="440" r="9" fill="#f7a56f" stroke="#ffffff" stroke-width="2"><title>Haunt 2015 年版: median 495.0 ms</title></circle>
+<text x="993.1" y="422.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">495.0</text>
+<text x="1180.0" y="447.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">×12.34</text>
+<rect x="100" y="538" width="10" height="44" fill="#f47230"/>
+<text x="120.0" y="558.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt v0.4.0</text>
+<text x="120.0" y="582.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">After: 最新リリース</text>
+<line x1="656.1" y1="560" x2="671.3" y2="560" stroke="#f47230" stroke-width="4" opacity="0.55"/>
+<circle cx="665.5" cy="560" r="9" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Haunt v0.4.0: median 57.4 ms</title></circle>
+<text x="665.5" y="542.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">57.4</text>
+<text x="1180.0" y="567.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">×1.43</text>
+</svg>

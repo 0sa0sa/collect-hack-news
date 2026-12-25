@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">DOM が崩れた文書の数（カテゴリ別）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">html5lib で読み直した木が、SXML の意図した木と違った文書。右端は全 50 本の合計と、パースエラーの件数</text>
+<text x="429.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">空の要素</text>
+<text x="429.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">12 本</text>
+<text x="547.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">void 要素</text>
+<text x="547.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 本</text>
+<text x="665.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">記号の文字</text>
+<text x="665.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 本</text>
+<text x="783.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">属性値</text>
+<text x="783.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">6 本</text>
+<text x="901.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">script/style</text>
+<text x="901.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">6 本</text>
+<text x="1019.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">混在ページ</text>
+<text x="1019.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">6 本</text>
+<text x="1168.0" y="160.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">合計</text>
+<text x="1168.0" y="182.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">エラー</text>
+<rect x="70" y="225.5" width="10" height="44" fill="#257de0"/>
+<text x="90.0" y="245.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml</text>
+<text x="90.0" y="269.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: Guile 標準</text>
+<rect x="374" y="203.5" width="110" height="88" rx="6" fill="rgba(196,48,43,0.81)"><title>sxml-&gt;xml / 空の要素: 9/12</title></rect>
+<text x="429.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">9</text>
+<rect x="492" y="203.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml / void 要素: 0/10</title></rect>
+<text x="547.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="610" y="203.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml / 記号の文字: 0/10</title></rect>
+<text x="665.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="728" y="203.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml / 属性値: 0/6</title></rect>
+<text x="783.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="846" y="203.5" width="110" height="88" rx="6" fill="rgba(196,48,43,1.00)"><title>sxml-&gt;xml / script/style: 6/6</title></rect>
+<text x="901.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<rect x="964" y="203.5" width="110" height="88" rx="6" fill="rgba(196,48,43,0.62)"><title>sxml-&gt;xml / 混在ページ: 3/6</title></rect>
+<text x="1019.0" y="256.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">3</text>
+<text x="1168.0" y="245.5" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">18/50</text>
+<text x="1168.0" y="273.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">エラー 29 件</text>
+<rect x="70" y="340.5" width="10" height="44" fill="#8dbbee"/>
+<text x="90.0" y="360.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">sxml-&gt;xml + 空文字列</text>
+<text x="90.0" y="384.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">Before: 記事の回避策を手で</text>
+<rect x="374" y="318.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml + 空文字列 / 空の要素: 0/12</title></rect>
+<text x="429.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="492" y="318.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml + 空文字列 / void 要素: 0/10</title></rect>
+<text x="547.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="610" y="318.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml + 空文字列 / 記号の文字: 0/10</title></rect>
+<text x="665.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="728" y="318.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>sxml-&gt;xml + 空文字列 / 属性値: 0/6</title></rect>
+<text x="783.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="846" y="318.5" width="110" height="88" rx="6" fill="rgba(196,48,43,1.00)"><title>sxml-&gt;xml + 空文字列 / script/style: 6/6</title></rect>
+<text x="901.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<rect x="964" y="318.5" width="110" height="88" rx="6" fill="rgba(196,48,43,0.38)"><title>sxml-&gt;xml + 空文字列 / 混在ページ: 1/6</title></rect>
+<text x="1019.0" y="371.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">1</text>
+<text x="1168.0" y="360.5" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">7/50</text>
+<text x="1168.0" y="388.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">エラー 0 件</text>
+<rect x="70" y="455.5" width="10" height="44" fill="#f7a56f"/>
+<text x="90.0" y="475.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt 2015 年版</text>
+<text x="90.0" y="499.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">記事のモジュール（e3a548b）</text>
+<rect x="374" y="433.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt 2015 年版 / 空の要素: 0/12</title></rect>
+<text x="429.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="492" y="433.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt 2015 年版 / void 要素: 0/10</title></rect>
+<text x="547.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="610" y="433.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt 2015 年版 / 記号の文字: 0/10</title></rect>
+<text x="665.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="728" y="433.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt 2015 年版 / 属性値: 0/6</title></rect>
+<text x="783.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="846" y="433.5" width="110" height="88" rx="6" fill="rgba(196,48,43,1.00)"><title>Haunt 2015 年版 / script/style: 6/6</title></rect>
+<text x="901.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<rect x="964" y="433.5" width="110" height="88" rx="6" fill="rgba(196,48,43,0.38)"><title>Haunt 2015 年版 / 混在ページ: 1/6</title></rect>
+<text x="1019.0" y="486.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">1</text>
+<text x="1168.0" y="475.5" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">7/50</text>
+<text x="1168.0" y="503.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">エラー 0 件</text>
+<rect x="70" y="570.5" width="10" height="44" fill="#f47230"/>
+<text x="90.0" y="590.5" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">Haunt v0.4.0</text>
+<text x="90.0" y="614.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">After: 最新リリース</text>
+<rect x="374" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / 空の要素: 0/12</title></rect>
+<text x="429.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="492" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / void 要素: 0/10</title></rect>
+<text x="547.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="610" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / 記号の文字: 0/10</title></rect>
+<text x="665.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="728" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / 属性値: 0/6</title></rect>
+<text x="783.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="846" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / script/style: 0/6</title></rect>
+<text x="901.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="964" y="548.5" width="110" height="88" rx="6" fill="#f4f4f4"><title>Haunt v0.4.0 / 混在ページ: 0/6</title></rect>
+<text x="1019.0" y="601.5" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<text x="1168.0" y="590.5" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">0/50</text>
+<text x="1168.0" y="618.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">エラー 0 件</text>
+</svg>
