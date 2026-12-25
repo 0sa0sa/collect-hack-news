@@ -1,0 +1,238 @@
+{
+  "title": "スカイモールのIPアドレスを公開記録で検算する: 実行の解説",
+  "scenes": [
+    {
+      "id": "before-sanity",
+      "kind": "demo",
+      "heading": "Before: 入力の確認",
+      "lines": [
+        "まずは素朴な方法、ビフォーから始めるのだ。",
+        "5つのファイルのハッシュ値と件数が、5行とも OK なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-load",
+      "kind": "demo",
+      "heading": "Before: 1枚の表に読み込む",
+      "lines": [
+        "次は5つのファイルを、SQLite の1枚の表に読み込むのだ。",
+        "空打ち1回のあと、毎回新しいプロセスで10回計っているのだ。",
+        "各行の右端は、毎回14万5085行で同じなのだ。",
+        "最後の行を見ると、中央値は1.23秒なのだ。",
+        "データベースの大きさは22メガバイトだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-claims",
+      "kind": "demo",
+      "heading": "Before: 15項目の検算",
+      "lines": [
+        "先頭の行は対照で、テストネットへの移転は0件なのだ。",
+        "C01からC15まで全部OK、15項目すべて一致したのだ。",
+        "スカイモールの48日も、エンロンの51日も再現できたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-holds",
+      "kind": "demo",
+      "heading": "Before: 手放すまでの日数",
+      "lines": [
+        "オークポイントが受け取った117ブロックは、全部その後に移っていたのだ。",
+        "手放すまでは中央値84日、60日以内は45件なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-queries",
+      "kind": "demo",
+      "heading": "Before: 問い合わせの時間",
+      "lines": [
+        "問い合わせ4種を、それぞれ10回ずつ計るのだ。",
+        "一番上のスカイモールの履歴だけ、41ミリ秒と遅めなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-totals",
+      "kind": "demo",
+      "heading": "Before: 全体の合計",
+      "lines": [
+        "最後に表全体を足し上げるのだ。",
+        "IPv4アドレスの合計は16億5953万2640個と出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "Before のまとめ",
+      "lines": [
+        "ここまでがビフォーのまとめなのだ。",
+        "次はアフター、記事の筆者の道具アイピーストーリーで同じことをするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sanity",
+      "kind": "demo",
+      "heading": "After: 入力とコミット",
+      "lines": [
+        "入力に加えて、アイピーストーリーのコミットも確かめるのだ。",
+        "コミットの行もOKで、固定した版を使えているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-load",
+      "kind": "demo",
+      "heading": "After: 取り込みと突き合わせ",
+      "lines": [
+        "同じ5ファイルを取り込み、リビルドで二重報告を突き合わせるのだ。",
+        "こちらも空打ちのあと10回、毎回新しいデータベースを作るのだ。",
+        "1回あたり9秒前後で、ビフォーよりかなり時間がかかるのだ。",
+        "件数は13万8439件で、ビフォーより少ないのだ。",
+        "中央値は9.12秒、データベースは191メガバイトなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-claims",
+      "kind": "demo",
+      "heading": "After: 15項目の検算",
+      "lines": [
+        "対照は0件、15項目もすべてOKなのだ。",
+        "答えはビフォーと1つずつ同じだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-holds",
+      "kind": "demo",
+      "heading": "After: 日数も同じ",
+      "lines": [
+        "オークポイントの日数も、中央値84日で同じなのだ。",
+        "記事の数字は北米の台帳の中で完結しているからなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-queries",
+      "kind": "demo",
+      "heading": "After: 問い合わせの時間",
+      "lines": [
+        "スカイモールの履歴は2.31ミリ秒に縮んだのだ。",
+        "ほかの3つは11から14ミリ秒で、ビフォーと近いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-totals",
+      "kind": "demo",
+      "heading": "After: 突き合わせ後の合計",
+      "lines": [
+        "突き合わせたあとの合計を出すのだ。",
+        "両方のレジストリが載せていた6645件を、1件にまとめているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "Before と After を比較",
+      "lines": [
+        "最後のコマンドで、ビフォーとアフターを並べるのだ。",
+        "読み込みはアイピーストーリーが7.4倍遅いのだ。",
+        "でも素朴に足すと、IPv4アドレスを6.8%多く数えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "わかったこと",
+      "lines": [
+        "記事の検算だけなら、素朴な方法で十分なのだ。",
+        "全体を集計するなら、二重報告の突き合わせが必要なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
