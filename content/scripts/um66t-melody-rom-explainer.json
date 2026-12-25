@@ -1,0 +1,220 @@
+{
+ "title": "UM66T のメロディ ROM を計算し直して鳴らした",
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "heading": "メロディICの中身を検算",
+   "lines": [
+    "ユーエム66ティーというメロディICのロムを、計算し直して鳴らしたのだ。",
+    "ネットに出た「中身」がどこまで信じられるか、確かめるのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "chip-and-rom",
+   "kind": "diagram",
+   "heading": "メロディICとロム",
+   "lines": [
+    "電池をつなぐだけで曲が鳴る、小さなメロディICがあるのだ。",
+    "中には、曲のデータを焼き込んだロムが入っているのだ。",
+    "1語は6ビットで、上の4ビットが音の高さ、下の2ビットが長さなのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>メロディ IC の中身</text><rect x='80' y='170' width='420' height='420' rx='16' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='290' y='232' font-size='30' text-anchor='middle'>UM66T（足 3 本）</text><rect x='120' y='280' width='340' height='120' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='290' y='350' font-size='30' text-anchor='middle'>曲のロム</text><rect x='120' y='430' width='340' height='120' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='290' y='500' font-size='30' text-anchor='middle'>音を作る回路</text><line x1='200' y1='590' x2='200' y2='650' stroke='#64748b' stroke-width='6'/><line x1='290' y1='590' x2='290' y2='650' stroke='#64748b' stroke-width='6'/><line x1='380' y1='590' x2='380' y2='650' stroke='#64748b' stroke-width='6'/><line x1='460' y1='340' x2='600' y2='340' stroke='#2563eb' stroke-width='4'/><polygon points='600,328 624,340 600,352' fill='#2563eb'/><text x='640' y='232' font-size='30'>1 語 = 6 ビット</text><rect x='640' y='280' width='90' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='730' y='280' width='90' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='820' y='280' width='90' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='910' y='280' width='90' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='1010' y='280' width='90' height='110' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><rect x='1100' y='280' width='90' height='110' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='685' y='350' font-size='40' text-anchor='middle'>1</text><text x='775' y='350' font-size='40' text-anchor='middle'>0</text><text x='865' y='350' font-size='40' text-anchor='middle'>0</text><text x='955' y='350' font-size='40' text-anchor='middle'>1</text><text x='1055' y='350' font-size='40' text-anchor='middle'>0</text><text x='1145' y='350' font-size='40' text-anchor='middle'>1</text><line x1='640' y1='408' x2='1000' y2='408' stroke='#2563eb' stroke-width='3'/><line x1='1010' y1='408' x2='1190' y2='408' stroke='#64748b' stroke-width='3'/><text x='820' y='448' font-size='26' text-anchor='middle' fill='#2563eb'>音の高さ（4 ビット）</text><text x='1100' y='448' font-size='26' text-anchor='middle' fill='#64748b'>長さ（2 ビット）</text><text x='660' y='530' font-size='28' fill='#64748b'>00 = 8 分音符</text><text x='660' y='580' font-size='28' fill='#64748b'>01 = 4 分音符</text><text x='660' y='630' font-size='28' fill='#64748b'>10 = 2 分音符</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "UM66T の中のロムと、6 ビットの語の読み方",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "freq-and-cents",
+   "kind": "diagram",
+   "heading": "周波数とセント",
+   "lines": [
+    "音の高さは、1秒間の振動の回数、周波数で決まるのだ。",
+    "投稿によると、チップは32768ヘルツの時計をN回数えるごとに音を1往復させるのだ。",
+    "Nは整数なので、出せる高さはとびとびなのだ。",
+    "正しい高さとのずれはセントで表し、半音1つが100セントなのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>音の高さは「数えて割る」</text><rect x='80' y='170' width='320' height='110' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='240' y='238' font-size='30' text-anchor='middle'>時計 32768 Hz</text><line x1='400' y1='225' x2='455' y2='225' stroke='#64748b' stroke-width='4'/><polygon points='455,213 478,225 455,237' fill='#64748b'/><rect x='480' y='170' width='280' height='110' rx='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='620' y='238' font-size='30' text-anchor='middle'>N 回数える</text><line x1='760' y1='225' x2='815' y2='225' stroke='#64748b' stroke-width='4'/><polygon points='815,213 838,225 815,237' fill='#64748b'/><rect x='840' y='170' width='360' height='110' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='1020' y='238' font-size='32' text-anchor='middle' fill='#2563eb'>32768 ÷ N Hz</text><text x='640' y='340' font-size='26' text-anchor='middle' fill='#64748b'>N は整数なので、出せる高さはとびとび</text><text x='80' y='450' font-size='30'>ずれの単位：セント</text><line x1='160' y1='530' x2='1120' y2='530' stroke='#0f172a' stroke-width='4'/><line x1='160' y1='505' x2='160' y2='555' stroke='#0f172a' stroke-width='4'/><line x1='1120' y1='505' x2='1120' y2='555' stroke='#0f172a' stroke-width='4'/><text x='160' y='590' font-size='26' text-anchor='middle'>0</text><text x='1120' y='590' font-size='26' text-anchor='middle'>100</text><text x='640' y='510' font-size='26' text-anchor='middle'>半音 1 つ = 100 セント</text><line x1='323' y1='515' x2='323' y2='545' stroke='#2563eb' stroke-width='6'/><text x='323' y='640' font-size='26' text-anchor='middle' fill='#2563eb'>+17 ≒ 半音の 6 分の 1</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "32768 Hz を N で割って音を作り、ずれをセントで測る",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "what-is-lfsr",
+   "kind": "diagram",
+   "heading": "LFSRというカウンタ",
+   "lines": [
+    "エルエフエスアールは、ビットを1つずつずらす回路なのだ。",
+    "空いた端には、決まった位置のビットの排他的論理和を入れるのだ。",
+    "巡る順が決まっているので、回数を数えるカウンタになるのだ。",
+    "表のスタート列は、各音でここに最初に入れる7ビットの値なのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>LFSR：ずらして、端に戻す</text><text x='605' y='195' font-size='28' text-anchor='middle'>1 刻みで右へ 1 つずらす</text><line x1='400' y1='228' x2='790' y2='228' stroke='#64748b' stroke-width='4'/><polygon points='790,216 814,228 790,240' fill='#64748b'/><rect x='220' y='260' width='110' height='110' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><rect x='330' y='260' width='110' height='110' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><rect x='440' y='260' width='110' height='110' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><rect x='550' y='260' width='110' height='110' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><rect x='660' y='260' width='110' height='110' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><rect x='770' y='260' width='110' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><rect x='880' y='260' width='110' height='110' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='275' y='335' font-size='40' text-anchor='middle'>1</text><text x='385' y='335' font-size='40' text-anchor='middle'>0</text><text x='495' y='335' font-size='40' text-anchor='middle'>0</text><text x='605' y='335' font-size='40' text-anchor='middle'>1</text><text x='715' y='335' font-size='40' text-anchor='middle'>0</text><text x='825' y='335' font-size='40' text-anchor='middle'>1</text><text x='935' y='335' font-size='40' text-anchor='middle'>0</text><line x1='825' y1='370' x2='868' y2='466' stroke='#2563eb' stroke-width='3'/><line x1='935' y1='370' x2='892' y2='466' stroke='#2563eb' stroke-width='3'/><circle cx='880' cy='500' r='40' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='880' y='510' font-size='26' text-anchor='middle' fill='#2563eb'>XOR</text><text x='940' y='560' font-size='26' fill='#2563eb'>下の 2 ビットから</text><polyline points='840,500 140,500 140,315 196,315' fill='none' stroke='#2563eb' stroke-width='3'/><polygon points='196,303 220,315 196,327' fill='#2563eb'/><text x='640' y='640' font-size='30' text-anchor='middle'>start 値 → N 回で終点 → 入れ直す</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "7 ビットを右へずらし、下 2 ビットの XOR を左端へ戻す",
+    "after_heading": "仕組みの Before / After"
+   }
+  },
+  {
+   "id": "how-checked",
+   "kind": "diagram",
+   "heading": "投稿をどう確かめたか",
+   "lines": [
+    "ハッカーニュースのクリスマスの投稿に、このロムの再構成が載ったのだ。",
+    "本当に中身なのか、手元の計算だけで確かめてみたのだ。",
+    "ビフォーは、投稿の表をそのまま読み、ラベルとビットを照らすのだ。",
+    "アフターは、計算し直し、鳴らして、楽譜と比べるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>投稿の確かめ方</text><rect x='80' y='150' width='460' height='480' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='120' y='215' font-size='34' font-weight='bold' fill='#64748b'>Before</text><text x='120' y='295' font-size='28'>書かれたとおり読む</text><text x='120' y='355' font-size='28'>ラベルとビットを照合</text><text x='120' y='415' font-size='28'>主張を並べる</text><text x='120' y='590' font-size='26' fill='#64748b'>入力：投稿 1 件だけ</text><line x1='550' y1='390' x2='590' y2='390' stroke='#2563eb' stroke-width='4'/><polygon points='590,378 612,390 590,402' fill='#2563eb'/><rect x='620' y='150' width='580' height='480' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='660' y='215' font-size='34' font-weight='bold' fill='#2563eb'>After</text><text x='660' y='295' font-size='28'>① セントを計算し直す</text><text x='660' y='355' font-size='28'>② LFSR を総当たり</text><text x='660' y='415' font-size='28'>③ FFT で高さを測る</text><text x='660' y='475' font-size='28'>④ 楽譜と編集距離で比べる</text><text x='660' y='590' font-size='26' fill='#64748b'>計測はネットワークなし</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "表を読むだけの Before と、計算し直す After の 4 手順",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "demo-before",
+   "kind": "demo",
+   "heading": "Before を実行",
+   "lines": [
+    "まず保存した投稿のハッシュを確かめ、写しが同じことを見るのだ。",
+    "次に、わざと1語のビットを書き換えた写しを読ませるのだ。",
+    "「サニティ・フェイル」と出て、終了コード1で止まったのだ。",
+    "本物の写しでは、62語すべてでラベルとビットが一致したのだ。",
+    "いちばん大きいずれは、C6のプラス17.3セントと書かれているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before",
+    "to": "after"
+   },
+   "figure": null
+  },
+  {
+   "id": "cents-result",
+   "kind": "diagram",
+   "heading": "C6のずれは整数の限界",
+   "lines": [
+    "32768割るNを計算し直すと、11音すべて投稿の表と合ったのだ。",
+    "差は最大0.042セントで、小数1桁に丸めた分だけなのだ。",
+    "C6はNが31で、プラス17.33セントなのだ。",
+    "Nを32にするとマイナス37.63セント、これ以上は合わないのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>C6：N を 1 つ変えると</text><line x1='160' y1='380' x2='1120' y2='380' stroke='#64748b' stroke-width='4'/><line x1='800' y1='345' x2='800' y2='415' stroke='#0f172a' stroke-width='4'/><text x='800' y='320' font-size='28' text-anchor='middle'>平均律の C6（0）</text><circle cx='1077' cy='380' r='14' fill='#2563eb'/><text x='1077' y='450' font-size='28' text-anchor='middle' fill='#2563eb'>N = 31</text><text x='1077' y='490' font-size='28' text-anchor='middle' fill='#2563eb'>+17.33 セント</text><circle cx='198' cy='380' r='14' fill='#dc2626'/><text x='198' y='450' font-size='28' text-anchor='middle' fill='#dc2626'>N = 32</text><text x='198' y='490' font-size='28' text-anchor='middle' fill='#dc2626'>−37.63 セント</text><text x='640' y='600' font-size='30' text-anchor='middle'>整数の N では、これ以上近づけない</text><text x='640' y='655' font-size='26' text-anchor='middle' fill='#64748b'>11 音とも、投稿との差は最大 0.042 セント</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "C6 は N=31 で +17.33、N=32 では −37.63 セント",
+    "after_heading": "セントの表は 0.042 セント以内で再現。C6 の +17.3 は整数で割る方式の限界"
+   }
+  },
+  {
+   "id": "lfsr-result",
+   "kind": "diagram",
+   "heading": "スタート列は1つの回路",
+   "lines": [
+    "セントの表は誰でも計算できるので、本物の証拠にはならないのだ。",
+    "そこでスタート列が1つの回路で説明できるか、総当たりしたのだ。",
+    "2032通りのうち合ったのは2通り、左右反転を除けば1つだけなのだ。",
+    "値を入れ替えた表は、10000通り中1つも合わなかったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>スタート列に合う回路の数</text><text x='80' y='226' font-size='30'>試した回路</text><rect x='360' y='180' width='760' height='70' fill='#cbd5e1'/><text x='740' y='226' font-size='30' text-anchor='middle'>2032 通り</text><text x='80' y='346' font-size='30'>合った回路</text><rect x='360' y='300' width='10' height='70' fill='#2563eb'/><text x='390' y='346' font-size='30' fill='#2563eb'>2 通り（左右反転で 1 つ）</text><rect x='80' y='440' width='1120' height='180' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='120' y='510' font-size='28'>対照：スタート値を別の音に入れ替えた表</text><text x='120' y='588' font-size='44' font-weight='bold'>0 / 10000 通り</text><text x='1160' y='588' font-size='26' text-anchor='end' fill='#64748b'>適当な数字ではまず合わない</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "2032 通り中、合う回路は 1 つ。入れ替えた表は 0 通り",
+    "after_heading": "start 列は、1 つの 7 ビット LFSR で説明できた"
+   }
+  },
+  {
+   "id": "demo-after-calc",
+   "kind": "demo",
+   "heading": "セントと総当たり",
+   "lines": [
+    "アフターの最初は、セントの再計算なのだ。",
+    "右端のベストNの列が、11行すべて「オーケー」なのだ。",
+    "次の総当たりで、「フィット」の行が2つだけ出たのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "fft-result",
+   "kind": "diagram",
+   "heading": "鳴らして測る",
+   "lines": [
+    "見つけた回路を動かして音を作り、エフエフティーで高さを測ったのだ。",
+    "32768割るNとの差は、最大0.0001ヘルツだったのだ。",
+    "ただ、自分で作った波を自分で測っただけなのだ。",
+    "実物が1オクターブ下で鳴る可能性は、投稿からは分からないのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>鳴らして測る、その限界</text><rect x='80' y='160' width='250' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='205' y='220' font-size='26' text-anchor='middle'>LFSR を動かす</text><line x1='330' y1='210' x2='375' y2='210' stroke='#64748b' stroke-width='4'/><polygon points='375,198 398,210 375,222' fill='#64748b'/><rect x='400' y='160' width='200' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='500' y='220' font-size='26' text-anchor='middle'>方形波</text><line x1='600' y1='210' x2='645' y2='210' stroke='#64748b' stroke-width='4'/><polygon points='645,198 668,210 645,222' fill='#64748b'/><rect x='670' y='160' width='180' height='100' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='760' y='220' font-size='26' text-anchor='middle'>FFT</text><line x1='850' y1='210' x2='895' y2='210' stroke='#64748b' stroke-width='4'/><polygon points='895,198 918,210 895,222' fill='#64748b'/><rect x='920' y='160' width='280' height='100' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='1060' y='220' font-size='26' text-anchor='middle' fill='#2563eb'>差 0.0001 Hz 以内</text><text x='80' y='410' font-size='28'>1 周期で 1 往復なら</text><line x1='450' y1='400' x2='580' y2='400' stroke='#2563eb' stroke-width='4'/><polygon points='580,388 602,400 580,412' fill='#2563eb'/><text x='620' y='410' font-size='28' fill='#2563eb'>32768 ÷ N Hz（投稿どおり）</text><text x='80' y='520' font-size='28'>入れ直しごとに反転なら</text><line x1='450' y1='510' x2='580' y2='510' stroke='#dc2626' stroke-width='4'/><polygon points='580,498 602,510 580,522' fill='#dc2626'/><text x='620' y='520' font-size='28' fill='#dc2626'>16384 ÷ N Hz（1 オクターブ下）</text><text x='640' y='640' font-size='26' text-anchor='middle' fill='#64748b'>投稿だけでは、どちらか確かめられない</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "自作の波形は 32768/N で鳴るが、実物の出力の形は未確認",
+    "after_heading": "32768/N の音を作り、FFT で測る"
+   }
+  },
+  {
+   "id": "melody-result",
+   "kind": "diagram",
+   "heading": "旋律は曲で差がある",
+   "lines": [
+    "復元した旋律を、パブリックドメインの楽譜と編集距離で比べたのだ。",
+    "ジングルベルは、音名の違いが2手、7.7パーセントだったのだ。",
+    "ウィー・ウィッシュ・ユーは10手、41.7パーセントも違ったのだ。",
+    "2つ目のフレーズで、1つ目の型をほぼ繰り返していたのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>楽譜との違い（編集距離の割合）</text><text x='80' y='225' font-size='28'>ジングルベル</text><rect x='420' y='170' width='92' height='40' fill='#2563eb'/><text x='530' y='200' font-size='26'>7.7%（2 手）</text><rect x='420' y='220' width='277' height='40' fill='#94a3b8'/><text x='715' y='250' font-size='26'>23.1%</text><text x='80' y='395' font-size='28'>ウィー・ウィッシュ</text><rect x='420' y='340' width='500' height='40' fill='#2563eb'/><text x='938' y='370' font-size='26'>41.7%（10 手）</text><rect x='420' y='390' width='650' height='40' fill='#94a3b8'/><text x='1088' y='420' font-size='26'>54.2%</text><rect x='80' y='495' width='30' height='30' fill='#2563eb'/><text x='125' y='520' font-size='26'>音名だけ</text><rect x='330' y='495' width='30' height='30' fill='#94a3b8'/><text x='375' y='520' font-size='26'>長さも含む</text><text x='80' y='620' font-size='26' fill='#64748b'>2 曲目は著作権のため比べていない</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "Jingle Bells は 7.7%、We Wish は 41.7% 楽譜と違う",
+    "after_heading": "旋律: Jingle Bells は近い。We Wish は 2 つ目のフレーズから崩れる"
+   }
+  },
+  {
+   "id": "demo-after-sound",
+   "kind": "demo",
+   "heading": "音と旋律を比べる",
+   "lines": [
+    "ここでは各音の波を作り、エフエフティーで測っているのだ。",
+    "3つの列の数字が、11行とも32768割るNとそろっているのだ。",
+    "2音目は、ロムが8分音符、楽譜は4分音符と表示されているのだ。",
+    "最後に、すべての結果が1つの表にまとまったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "end"
+   },
+   "figure": null
+  },
+  {
+   "id": "wrap-up",
+   "kind": "diagram",
+   "heading": "分かったことと限界",
+   "lines": [
+    "音の高さの表は、計算でも回路でも矛盾がなかったのだ。",
+    "一方で旋律は、曲によって確からしさがまったく違ったのだ。",
+    "実物のチップと同じかどうかは、この方法では分からないのだ。",
+    "手元で確かめられる所を確かめると、信じる目安になるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>分かったこと／示さないこと</text><text x='80' y='190' font-size='32' fill='#2563eb'>分かったこと</text><text x='80' y='270' font-size='26'>・セントの表は 0.042 以内で再現</text><text x='80' y='340' font-size='26'>・スタート列は 1 つの回路で説明</text><text x='80' y='410' font-size='26'>・旋律は曲で確からしさが違う</text><line x1='640' y1='160' x2='640' y2='440' stroke='#cbd5e1' stroke-width='3'/><text x='680' y='190' font-size='32' fill='#dc2626'>示さないこと</text><text x='680' y='270' font-size='26'>・実物のロムと同じか</text><text x='680' y='340' font-size='26'>・1 オクターブ下で鳴るか</text><text x='680' y='410' font-size='26'>・2 曲目の本物との差</text><rect x='80' y='530' width='1120' height='110' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='597' font-size='30' text-anchor='middle'>計算で確かめた所が、信じる目安になる</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "検算で分かったことと、投稿 1 件からは言えないこと",
+    "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+   }
+  }
+ ]
+}
