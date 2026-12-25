@@ -1,0 +1,73 @@
+# LED 3D localisation of a programmable Christmas tree, on synthetic data (no hardware).
+# 1000 lights on a 200 cm cone, filmed from 8 angles blinking their ID in binary (10 bits
+# + complement, 20 frames), rendered as 540x960 gray frames with noise and foliage.
+# Both sides get the same detections (decoded with the club's blob rule).
+# before: the club's published solver (Jelkulator @ JELKULATOR_COMMIT, position_calculator.Smreka,
+#         unchanged): each pixel becomes a line parallel to the view direction (orthographic).
+# after:  rays from the camera centre through each pixel (pinhole model), closed-form
+#         least squares, >= 2 views or interpolation, worst-ray rejection over 3 cm.
+# Controls: telephoto capture (10x farther, nearly orthographic: Before should catch up);
+#           After with the camera distance off by 10 % and height by 10 cm; re-rendered
+#           detections must hash the same on both sides.
+# `uv run digest term xmas-tree-led-localization`
+title = "クリスマスツリーの LED 1000 個の 3D 位置を、8 方向の写真から復元する"
+
+[fetch]  # the only phase with network: numpy/scipy wheels by sha256, the club's repo at one commit
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Before: クラブの計算（各画素を視線方向の平行線とみなす・正射影）"
+show = ["club_position_calculator.py#L66-L87", "lab/solve.py#L22-L52"]
+artifacts = ["before/results/*.json", "before/results/*.png"]
+
+  [[side.step]]
+  title = "版の確認: Python・numpy・scipy とクラブのリポジトリのコミット（ネットワークなし）"
+  cmd = "python3 lab/run.py versions && cp /work/cache/jelkulator/position_calculator.py club_position_calculator.py"
+  expect = "Jelkulator 06752d281cac0eda8fc442da7c858d4e3fd764bf"
+
+  [[side.step]]
+  title = "健全性チェック: 投影の往復・クラブの solver の座標系・デコーダー（違えば止まる）"
+  cmd = "python3 lab/run.py sanity"
+  expect = "sanity: OK"
+
+  [[side.step]]
+  title = "撮影をシミュレート: 10 本の木 × ノイズ 3 段階 ＋ 望遠の対照、各 8 方向 × 20 フレーム"
+  cmd = "python3 lab/run.py capture before/results/detections.json"
+  expect = "wrote before/results/detections.json: 40 captures"
+
+  [[side.step]]
+  title = "クラブの solver で 3D 位置を計算（視点 2・4・8、ノイズ 3 段階、各 10 本）"
+  cmd = "python3 lab/run.py club before/results/detections.json before/results/club.json"
+  expect = "wrote before/results/club.json"
+
+  [[side.step]]
+  title = "記事用の画像: 点滅フレーム 4 枚と、デコードできた LED"
+  cmd = "python3 lab/run.py pictures before/results"
+  expect = "decoded.png"
+
+[[side]]
+name = "after"
+title = "After: カメラ中心から画素を通る光線で交点を求める（ピンホール）"
+show = ["lab/scene.py#L64-L70", "lab/solve.py#L85-L94"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "版の確認（ネットワークなし）"
+  cmd = "python3 lab/run.py versions"
+  expect = "numpy 2.2.6  scipy 1.15.3"
+
+  [[side.step]]
+  title = "対照: 3 つの撮影をこちらでも描き直し、検出結果が Before と同じか確かめる"
+  cmd = "python3 lab/run.py recheck /work/out/before/results/detections.json"
+  expect = "same detections on both sides"
+
+  [[side.step]]
+  title = "ピンホールの光線で 3D 位置を計算（改良を 1 つずつ足した 4 段階＋測り違いの対照）"
+  cmd = "python3 lab/run.py pinhole /work/out/before/results/detections.json after/results/pinhole.json"
+  expect = "wrote after/results/pinhole.json"
+
+  [[side.step]]
+  title = "Before と After を並べる（同じ検出結果か確かめてから）"
+  cmd = "python3 lab/run.py compare /work/out/before/results/club.json after/results/pinhole.json after/results/compare.json"
+  expect = "same detections for all"
