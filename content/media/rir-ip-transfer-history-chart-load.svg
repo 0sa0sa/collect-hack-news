@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">5 つのファイルを読み込んで問い合わせ可能にするまで（秒）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">毎回新しいプロセスで 1 回の空打ち + 10 回。印は中央値、線は最小〜最大。同じ 2 CPU・2 GB のコンテナ</text>
+<line x1="420.0" y1="190" x2="420.0" y2="520" stroke="#e5e5e5"/>
+<text x="420.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="552.0" y1="190" x2="552.0" y2="520" stroke="#e5e5e5"/>
+<text x="552.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<line x1="684.0" y1="190" x2="684.0" y2="520" stroke="#e5e5e5"/>
+<text x="684.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="816.0" y1="190" x2="816.0" y2="520" stroke="#e5e5e5"/>
+<text x="816.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<line x1="948.0" y1="190" x2="948.0" y2="520" stroke="#e5e5e5"/>
+<text x="948.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="1080.0" y1="190" x2="1080.0" y2="520" stroke="#e5e5e5"/>
+<text x="1080.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="1080.0" y="576.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">秒</text>
+<text x="400.0" y="257.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Before: 1 枚の表に平らに入れる</text>
+<text x="400.0" y="286.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">行 145,085、DB 22 MB</text>
+<line x1="499.5" y1="250" x2="507.7" y2="250" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="501.4" cy="250.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>before: 中央値 1.23 秒</title></circle>
+<text x="523.7" y="257.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">1.23 秒（1.21〜1.33）</text>
+<text x="400.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">After: ipstory（取り込み + rebuild）</text>
+<text x="400.0" y="436.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">行 138,439、DB 191 MB</text>
+<line x1="1005.0" y1="400" x2="1068.6" y2="400" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<rect x="1013.8" y="392.0" width="16" height="16" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>after: 中央値 9.12 秒</title></rect>
+<text x="1084.6" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">9.12 秒（8.86〜9.83）</text>
+<text x="50.0" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">After は Before の 7.4 倍かかる。ipstory は元の記録をそのまま保存し、rebuild で両側の報告を突き合わせた表を作る</text>
+</svg>
