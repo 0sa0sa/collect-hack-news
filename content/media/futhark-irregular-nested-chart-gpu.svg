@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="34" fill="#191919" text-anchor="start" font-weight="700">GPU 向け（OpenCL）コード生成: 0.25.37 と 1.0.1</text>
+<text x="60" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">同じ 5 本を futhark opencl --library に通した結果。数字は GPU 中間表現の segred/segscan/seghist の数</text>
+<text x="620" y="175" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">0.25.37（Before）</text>
+<text x="960" y="175" font-family="Noto Sans CJK JP, sans-serif" font-size="26" fill="#191919" text-anchor="middle" font-weight="700">1.0.1（After）</text>
+<text x="60" y="248" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">tri（記事の例）</text>
+<rect x="470" y="214" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="620" y="248" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 0</text>
+<rect x="810" y="214" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="960" y="248" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 3</text>
+<text x="60" y="328" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">spmv（疎行列）</text>
+<rect x="470" y="294" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="620" y="328" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 0</text>
+<rect x="810" y="294" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="960" y="328" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 5</text>
+<text x="60" y="408" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">shrink（縮む配列）</text>
+<rect x="470" y="374" width="300" height="48" rx="4" fill="#ffffff" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="620" y="408" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">✗ コンパイラが断った</text>
+<rect x="810" y="374" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="960" y="408" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 13</text>
+<text x="60" y="488" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="700">grow（伸びる配列）</text>
+<rect x="470" y="454" width="300" height="48" rx="4" fill="#ffffff" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="620" y="488" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="700">✗ コンパイラが断った</text>
+<rect x="810" y="454" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="960" y="488" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 5</text>
+<text x="60" y="568" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="start" font-weight="400">regular（対照: 均一）</text>
+<rect x="470" y="534" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="620" y="568" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 1</text>
+<rect x="810" y="534" width="300" height="48" rx="4" fill="#257de0" fill-opacity=".14" stroke="#257de0" stroke-width="2"/>
+<text x="960" y="568" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="middle" font-weight="400">✓ 生成できた　seg 演算 1</text>
+<text x="620" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="middle" font-weight="700">3/5 本</text>
+<text x="960" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="middle" font-weight="700">5/5 本</text>
+<text x="60" y="650" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#666666" text-anchor="start" font-weight="400">GPU コードを作れた数</text>
+<text x="60" y="690" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">seg 演算 0 = 内側の並列を各スレッドの逐次ループに落とした（並列は外側の map だけ）</text>
+</svg>
