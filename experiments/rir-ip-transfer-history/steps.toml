@@ -1,0 +1,91 @@
+# Same five transfer logs (the regional internet registries' official files, fetched once,
+# SHA-256 in data-manifest.json), same claims from the article, same container
+# (2 CPUs, 2 GB, --network none). `uv run digest term rir-ip-transfer-history`.
+# before: flatten every published record into one SQLite table and ask with SQL (bench/naive.py)
+# after:  ipstory at a pinned commit, fed the same files from disk, which reconciles the two
+#         reports of a transfer between registries into one (bench/ipst.py)
+title = "IPv4 アドレスの転売記録を 5 つのレジストリの公開ファイルで検算する"
+
+[fetch]  # the only phase with network: five JSON files and ipstory's source at one commit
+cmd = ["python3 -I fetch.py",
+       "test -d /work/cache/ipstory/.git || { git init -q /work/cache/ipstory && git -C /work/cache/ipstory fetch -q --depth 1 https://github.com/trypsynth/ipstory $(cat IPSTORY_COMMIT) && git -C /work/cache/ipstory -c advice.detachedHead=false checkout -q FETCH_HEAD; }",
+       "git -C /work/cache/ipstory rev-parse HEAD"]
+
+[[side]]
+name = "before"
+title = "Before: 公開ファイルを 1 枚の表に平らに入れて SQL で聞く"
+dir = "bench"
+show = ["bench/naive.py#L24-L51"]
+artifacts = ["bench/results/before/*"]
+
+  [[side.step]]
+  title = "入力の確認: 5 ファイルの SHA-256 と件数が記録どおりか（違えば止まる）"
+  cmd = "python3 run.py naive sanity results/before/sanity.json"
+  expect = "sides read the same 5 files"
+
+  [[side.step]]
+  title = "5 ファイルを SQLite の 1 表に読み込む（1+10 回、毎回新しいプロセス）"
+  cmd = "python3 run.py naive load results/before/load.json"
+  expect = "wrote results/before/load.json"
+
+  [[side.step]]
+  title = "対照（TEST-NET は 0 件のはず）と、記事の 15 の主張を検算"
+  cmd = "python3 run.py naive claims results/before/claims.json"
+  expect = "claims match"
+
+  [[side.step]]
+  title = "Oak Point が受け取ってから手放すまでの日数"
+  cmd = "python3 run.py naive holds results/before/holds.json"
+  expect = "wrote results/before/holds.json"
+
+  [[side.step]]
+  title = "問い合わせ 4 種を 1+10 回ずつ計る"
+  cmd = "python3 run.py naive queries results/before/queries.json"
+  expect = "wrote results/before/queries.json"
+
+  [[side.step]]
+  title = "表全体を足し上げる（行数・IPv4 アドレス数）"
+  cmd = "python3 run.py naive totals results/before/totals.json"
+  expect = "wrote results/before/totals.json"
+
+[[side]]
+name = "after"
+title = "After: ipstory に同じファイルを渡し、二重報告を突き合わせる"
+dir = "bench"
+show = ["bench/ipst.py#L22-L38"]
+artifacts = ["bench/results/after/*"]
+
+  [[side.step]]
+  title = "入力と ipstory のコミットを確認（違えば止まる）"
+  cmd = "python3 run.py ipstory sanity results/after/sanity.json"
+  expect = "ipstory commit 430ac0d0319e OK"
+
+  [[side.step]]
+  title = "同じ 5 ファイルを ipstory に取り込み rebuild（1+10 回、毎回新しいプロセス）"
+  cmd = "python3 run.py ipstory load results/after/load.json"
+  expect = "wrote results/after/load.json"
+
+  [[side.step]]
+  title = "対照と、記事の 15 の主張を ipstory の CLI で検算"
+  cmd = "python3 run.py ipstory claims results/after/claims.json"
+  expect = "claims match"
+
+  [[side.step]]
+  title = "Oak Point が受け取ってから手放すまでの日数"
+  cmd = "python3 run.py ipstory holds results/after/holds.json"
+  expect = "wrote results/after/holds.json"
+
+  [[side.step]]
+  title = "問い合わせ 4 種を 1+10 回ずつ計る"
+  cmd = "python3 run.py ipstory queries results/after/queries.json"
+  expect = "wrote results/after/queries.json"
+
+  [[side.step]]
+  title = "表全体を足し上げる（突き合わせ後）"
+  cmd = "python3 run.py ipstory totals results/after/totals.json"
+  expect = "wrote results/after/totals.json"
+
+  [[side.step]]
+  title = "Before と並べる: 主張の一致・読み込み時間・二重計上の大きさ"
+  cmd = "python3 ../compare.py /work/out/bench/results/before results/after"
+  expect = "wrote results/after/compare.json"

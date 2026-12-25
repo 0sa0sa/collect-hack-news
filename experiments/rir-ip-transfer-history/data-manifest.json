@@ -1,0 +1,42 @@
+{
+ "arin": {
+  "url": "https://ftp.arin.net/pub/stats/arin/transfers/transfers_latest.json",
+  "fetched_utc": "2026-12-25T02:18:58+00:00",
+  "bytes": 31785563,
+  "sha256": "1990cf899d1da9c8bd85ba94a0496eb8f968a1450e312ff353ba1a89ab546415",
+  "production_date": "2026-12-24T04:59:12Z",
+  "records": 47205
+ },
+ "ripencc": {
+  "url": "https://ftp.ripe.net/pub/stats/ripencc/transfers/transfers_latest.json",
+  "fetched_utc": "2026-12-25T02:19:03+00:00",
+  "bytes": 34910036,
+  "sha256": "51db5f9a7cdaec4cf6fd486c6e27bef8fbda9f0de2ef24d394095acb20ac56b2",
+  "production_date": "2026-12-25T00:00:27.091481192Z",
+  "records": 79623
+ },
+ "apnic": {
+  "url": "https://ftp.apnic.net/stats/apnic/transfers/transfers_latest.json",
+  "fetched_utc": "2026-12-25T02:19:06+00:00",
+  "bytes": 3345629,
+  "sha256": "b0d1383bb43a44125db075b70a2cb057eb2a334adaa6d3a894273d51735db491",
+  "production_date": "2026-12-24T18:00:03Z",
+  "records": 8291
+ },
+ "lacnic": {
+  "url": "https://ftp.lacnic.net/pub/stats/lacnic/transfers/transfers_latest.json",
+  "fetched_utc": "2026-12-25T02:19:09+00:00",
+  "bytes": 1760184,
+  "sha256": "506d463f3fc69e048f126e600b1b99dc17893c45ea5864e778852f54ac9199a3",
+  "production_date": "2026-12-24 05:00:00.000-0800",
+  "records": 2000
+ },
+ "afrinic": {
+  "url": "https://ftp.afrinic.net/stats/afrinic/transfers/transfers_latest.json",
+  "fetched_utc": "2026-12-25T02:19:13+00:00",
+  "bytes": 69144,
+  "sha256": "7e2b02856bbfcf0d738f1a0cb24ac33ded288dac7b1a9df96c1a56f147dfb520",
+  "production_date": "2026-12-25T02:00:01Z",
+  "records": 130
+ }
+}
