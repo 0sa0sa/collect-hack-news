@@ -1,0 +1,219 @@
+{
+  "title": "mGBA 0.11.0 の mgba-headless で作者のテストスイートを Lua だけで回す",
+  "scenes": [
+    {
+      "id": "intro-rom-build",
+      "kind": "demo",
+      "heading": "テストROMをビルド",
+      "lines": [
+        "前半は0.10.5で、作者のテストスイートを回すのだ。",
+        "まずテストROMをネットワークなしでビルドして、sha256の行で同じROMか確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-0-10-5",
+      "kind": "demo",
+      "heading": "0.10.5をビルド",
+      "lines": [
+        "次はエミュレーター本体、0.10.5をソースからビルドするのだ。",
+        "最後のビルト行に、付属のロムテストと自作のCの駆動プログラムが並ぶのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "rom-test-stuck",
+      "kind": "demo",
+      "heading": "一覧で止まる",
+      "lines": [
+        "付属のロムテストには、スクリプトを渡すオプションがないのだ。",
+        "ボタンを押せないので、5秒で打ち切られ、始まったスイートは0個なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "c-driver-run",
+      "kind": "demo",
+      "heading": "Cで最後まで回す",
+      "lines": [
+        "そこで140行のCで、A、B、下のボタン操作を書いて回すのだ。",
+        "13個のスイートで、合格は6283個、総数6998個と出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sanity",
+      "kind": "demo",
+      "heading": "検算",
+      "lines": [
+        "検算のスクリプトで、ROMと順番を確かめるのだ。",
+        "最後の行がサニティ・オーケーなら合格なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bench",
+      "kind": "demo",
+      "heading": "15回計測",
+      "lines": [
+        "今度は通しの時間を、15回測るのだ。",
+        "1回あたりの中央値は0.194秒なのだ。",
+        "速さの中央値は、毎秒5690フレームなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "前半のまとめ",
+      "lines": [
+        "0.10.5では、ボタン操作のためにCを書いてビルドする必要があったのだ。",
+        "ここから後半、0.11.0に切り替えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-0-11-0",
+      "kind": "demo",
+      "heading": "0.11.0をビルド",
+      "lines": [
+        "0.11.0を、前半と同じ設定でビルドするのだ。",
+        "今度はビルト行に、mgba-headless が出てくるのが分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "headless-lua",
+      "kind": "demo",
+      "heading": "Luaだけで回す",
+      "lines": [
+        "mgba-headless に、54行のLuaスクリプトを渡して起動するのだ。",
+        "終了コードは0で、ログは39010行出ているのだ。",
+        "最後の行に、13スイート、6368個合格、総数7002個と出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "c-control",
+      "kind": "demo",
+      "heading": "Cで対照",
+      "lines": [
+        "比べるために、同じCの駆動プログラムも0.11.0で回すのだ。",
+        "こちらも6368個合格、総数7002個なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sanity",
+      "kind": "demo",
+      "heading": "LuaとCの一致",
+      "lines": [
+        "検算で、LuaとCの結果をスイートごとに突き合わせるのだ。",
+        "一致したという行とサニティ・オーケーが出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "changed-tests",
+      "kind": "demo",
+      "heading": "変わったテスト",
+      "lines": [
+        "0.10.5から変わった個別のテストを数えるのだ。",
+        "不合格から合格が86件、逆が1件で、シリアル通信レジスタが36件と一番多いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "速さを比べる",
+      "lines": [
+        "最後に、CとLuaを15回ずつ測るのだ。",
+        "Cの中央値は毎秒5580フレームなのだ。",
+        "Luaは毎秒5339フレームで、少し遅いのだ。",
+        "ただ範囲は重なっていて、0.10.5との差もばらつきの範囲なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "後半のまとめ",
+      "lines": [
+        "0.11.0では、Luaだけで最後まで回せたのだ。",
+        "合格数も、6283個から6368個に増えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

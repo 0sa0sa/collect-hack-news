@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560">
+<rect width="1280" height="560" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">テストスイート 1 回通しの速さ（点 = 1 回、縦線 = 中央値、各 15 回）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">プロセスの起動から終了まで外から測った時間で、エミュレートしたフレーム数（約 1,100）を割った値</text>
+<line x1="380.0" y1="140" x2="380.0" y2="470" stroke="#e5e5e5"/>
+<text x="380.0" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">4,500</text>
+<line x1="580.0" y1="140" x2="580.0" y2="470" stroke="#e5e5e5"/>
+<text x="580.0" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">5,000</text>
+<line x1="780.0" y1="140" x2="780.0" y2="470" stroke="#e5e5e5"/>
+<text x="780.0" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">5,500</text>
+<line x1="980.0" y1="140" x2="980.0" y2="470" stroke="#e5e5e5"/>
+<text x="980.0" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">6,000</text>
+<line x1="1180.0" y1="140" x2="1180.0" y2="470" stroke="#e5e5e5"/>
+<text x="1180.0" y="500" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">6,500</text>
+<text x="780.0" y="530" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">フレーム/秒（右ほど速い。横軸は 4,500 から）</text>
+<text x="366" y="197" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">0.10.5 + C の駆動</text>
+<circle cx="789.5" cy="182" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="830.1" cy="190" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="841.7" cy="198" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="847.5" cy="186" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="891.5" cy="194" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="868.7" cy="182" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="900.0" cy="190" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="867.5" cy="198" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="789.5" cy="186" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="821.0" cy="194" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="855.7" cy="182" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="856.9" cy="190" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="827.8" cy="198" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="884.2" cy="186" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="878.2" cy="194" r="7" fill="#257de0" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<line x1="855.7" y1="166" x2="855.7" y2="214" stroke="#191919" stroke-width="3"/>
+<text x="855.6840474961278" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="400">中央値 5,690</text>
+<text x="366" y="297" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">0.11.0 + C の駆動</text>
+<circle cx="908.2" cy="282" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="920.6" cy="290" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="863.6" cy="298" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="794.9" cy="286" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="811.7" cy="294" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="790.4" cy="282" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="806.0" cy="290" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="915.6" cy="298" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="765.2" cy="286" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="752.3" cy="294" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="873.1" cy="282" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="827.6" cy="290" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="792.6" cy="298" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="868.4" cy="286" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="808.3" cy="294" r="7" fill="#f47230" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<line x1="811.7" y1="266" x2="811.7" y2="314" stroke="#191919" stroke-width="3"/>
+<text x="811.6641375821953" y="258" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="400">中央値 5,580</text>
+<text x="366" y="397" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">0.11.0 mgba-headless + Lua</text>
+<circle cx="777.0" cy="382" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="715.4" cy="390" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="684.9" cy="398" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="715.4" cy="386" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="701.0" cy="394" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="702.1" cy="382" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="778.1" cy="390" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="751.1" cy="398" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="772.7" cy="386" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="764.0" cy="394" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="764.0" cy="382" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="722.6" cy="390" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="558.5" cy="398" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="677.9" cy="386" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<circle cx="685.9" cy="394" r="7" fill="#00b894" fill-opacity=".8" stroke="#ffffff" stroke-width="2"/>
+<line x1="715.4" y1="366" x2="715.4" y2="414" stroke="#191919" stroke-width="3"/>
+<text x="715.3965183752418" y="358" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="middle" font-weight="400">中央値 5,339</text>
+</svg>

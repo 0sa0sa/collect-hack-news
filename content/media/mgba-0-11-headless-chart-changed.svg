@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+<rect width="1280" height="640" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">0.10.5 から結果が変わった個別テスト: FAIL→PASS 86 件、PASS→FAIL 1 件</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">両方の版で同じ名前のテストを突き合わせた。0.11.0 で新しく現れたテスト 4 件（どれも FAIL）は別に数えた</text>
+<line x1="380.0" y1="140" x2="380.0" y2="530" stroke="#e5e5e5"/>
+<text x="380.0" y="560" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="510.0" y1="140" x2="510.0" y2="530" stroke="#e5e5e5"/>
+<text x="510.0" y="560" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="640.0" y1="140" x2="640.0" y2="530" stroke="#e5e5e5"/>
+<text x="640.0" y="560" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="770.0" y1="140" x2="770.0" y2="530" stroke="#e5e5e5"/>
+<text x="770.0" y="560" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="900.0" y1="140" x2="900.0" y2="530" stroke="#e5e5e5"/>
+<text x="900.0" y="560" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<text x="640.0" y="588" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">テストの件数</text>
+<text x="366" y="178" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">シリアル通信レジスタ</text>
+<rect x="380.0" y="160" width="466.0" height="24" rx="4" fill="#257de0"/>
+<rect x="848.0" y="160" width="11.0" height="24" rx="4" fill="#f47230"/>
+<text x="871.0" y="179" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 36、PASS→FAIL 1</text>
+<text x="366" y="230" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">BIOS の算術関数</text>
+<rect x="380.0" y="212" width="310.0" height="24" rx="4" fill="#257de0"/>
+<text x="702.0" y="231" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 24</text>
+<text x="366" y="282" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">DMA</text>
+<rect x="380.0" y="264" width="206.0" height="24" rx="4" fill="#257de0"/>
+<text x="598.0" y="283" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 16</text>
+<text x="366" y="334" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">メモリ</text>
+<rect x="380.0" y="316" width="76.0" height="24" rx="4" fill="#257de0"/>
+<text x="468.0" y="335" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 6</text>
+<text x="366" y="386" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">シリアル通信タイミング</text>
+<rect x="380.0" y="368" width="50.0" height="24" rx="4" fill="#00b894"/>
+<text x="442.0" y="387" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">新しいテスト 4（FAIL）</text>
+<text x="366" y="438" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">I/O レジスタ読み出し</text>
+<rect x="380.0" y="420" width="24.0" height="24" rx="4" fill="#257de0"/>
+<text x="416.0" y="439" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 2</text>
+<text x="366" y="490" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">その他の境界ケース</text>
+<rect x="380.0" y="472" width="24.0" height="24" rx="4" fill="#257de0"/>
+<text x="416.0" y="491" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS 2</text>
+<rect x="60" y="606" width="18" height="18" rx="4" fill="#257de0"/>
+<text x="86" y="622" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">FAIL→PASS</text>
+<rect x="320" y="606" width="18" height="18" rx="4" fill="#f47230"/>
+<text x="346" y="622" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">PASS→FAIL</text>
+<rect x="580" y="606" width="18" height="18" rx="4" fill="#00b894"/>
+<text x="606" y="622" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0.11.0 で増えたテスト</text>
+</svg>

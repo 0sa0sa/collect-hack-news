@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900">
+<rect width="1280" height="900" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">テストスイートの合格数: 0.10.5 は 6283/6998、0.11.0 は 6368/7002</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">スイートごとの合格率（棒）と合格数/総数（右の数字）。同じ ROM、同じボタン操作、同じ C の駆動プログラム</text>
+<line x1="330.0" y1="136" x2="330.0" y2="810" stroke="#e5e5e5"/>
+<text x="330.0" y="838" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="492.5" y1="136" x2="492.5" y2="810" stroke="#e5e5e5"/>
+<text x="492.5" y="838" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<line x1="655.0" y1="136" x2="655.0" y2="810" stroke="#e5e5e5"/>
+<text x="655.0" y="838" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="817.5" y1="136" x2="817.5" y2="810" stroke="#e5e5e5"/>
+<text x="817.5" y="838" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<line x1="980.0" y1="136" x2="980.0" y2="810" stroke="#e5e5e5"/>
+<text x="980.0" y="838" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="1010" y="128" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">0.10.5 → 0.11.0</text>
+<text x="316" y="176" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">メモリ</text>
+<rect x="330" y="150" width="647.5" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="170" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="176" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">1546/1552 → 1552/1552</text>
+<text x="316" y="228" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">I/O レジスタ読み出し</text>
+<rect x="330" y="202" width="640.0" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="222" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="228" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">128/130 → 130/130</text>
+<text x="316" y="280" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">命令タイミング</text>
+<rect x="330" y="254" width="568.9" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="274" width="568.9" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="280" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">1768/2020 → 1768/2020</text>
+<text x="316" y="332" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">タイマーのカウント</text>
+<rect x="330" y="306" width="443.8" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="326" width="443.8" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="332" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">639/936 → 639/936</text>
+<text x="316" y="384" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">タイマー割り込み</text>
+<rect x="330" y="358" width="505.6" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="378" width="505.6" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="384" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">70/90 → 70/90</text>
+<text x="316" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">シフタ</text>
+<rect x="330" y="410" width="650.0" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="430" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">140/140 → 140/140</text>
+<text x="316" y="488" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">キャリーフラグ</text>
+<rect x="330" y="462" width="650.0" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="482" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="488" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">93/93 → 93/93</text>
+<text x="316" y="540" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="400">64 ビット乗算</text>
+<rect x="330" y="514" width="469.4" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="534" width="469.4" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="540" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">52/72 → 52/72</text>
+<text x="316" y="592" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">BIOS の算術関数</text>
+<rect x="330" y="566" width="624.6" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="586" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="592" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">591/615 → 615/615</text>
+<text x="316" y="644" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">DMA</text>
+<rect x="330" y="618" width="641.6" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="638" width="650.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="644" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">1228/1244 → 1244/1244</text>
+<text x="316" y="696" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">シリアル通信レジスタ</text>
+<rect x="330" y="670" width="187.8" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="690" width="440.6" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="696" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">26/90 → 61/90</text>
+<text x="316" y="748" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">シリアル通信タイミング</text>
+<rect x="330" y="722" width="2.0" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="742" width="2.0" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="748" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">0/4 → 0/8</text>
+<text x="316" y="800" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="end" font-weight="700">その他の境界ケース</text>
+<rect x="330" y="774" width="108.3" height="18" rx="4" fill="#257de0"/>
+<rect x="330" y="794" width="216.7" height="18" rx="4" fill="#f47230"/>
+<text x="1010" y="800" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">2/12 → 4/12</text>
+<rect x="60" y="866" width="18" height="18" rx="4" fill="#257de0"/>
+<text x="86" y="882" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0.10.5</text>
+<rect x="220" y="866" width="18" height="18" rx="4" fill="#f47230"/>
+<text x="246" y="882" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0.11.0</text>
+<text x="400" y="882" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">太字 = 結果が変わったスイート</text>
+</svg>

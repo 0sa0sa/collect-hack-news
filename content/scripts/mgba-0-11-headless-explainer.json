@@ -1,0 +1,220 @@
+{
+  "title": "mGBA 0.11.0 のヘッドレス版で、作者のテストを Lua だけで回す",
+  "scenes": [
+    {
+      "id": "intro",
+      "kind": "title",
+      "heading": "mGBA 0.11.0 のヘッドレス",
+      "lines": [
+        "ゲームボーイアドバンスのエミュレーター、エムジービーエーの新版を試したのだ。",
+        "画面なしでテストを最後まで自動で回せるか、確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-emulator",
+      "kind": "diagram",
+      "heading": "エミュレーターとは",
+      "lines": [
+        "エミュレーターは、別の機械の動きをソフトで再現するものなのだ。",
+        "エムジービーエーは、ゲームボーイアドバンスを再現するのだ。",
+        "テストロムは、実機と同じ結果になるかを確かめるプログラムなのだ。",
+        "作者が公開している約7000個のテストを使ったのだ。市販ゲームは使っていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>エミュレーターとテスト ROM</text><rect x='60' y='200' width='340' height='220' rx='16' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='230' y='295' font-size='34' text-anchor='middle' font-weight='bold'>GBA の実機</text><text x='230' y='355' font-size='26' text-anchor='middle' fill='#64748b'>2001 年の携帯ゲーム機</text><line x1='400' y1='310' x2='462' y2='310' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='470' y='200' width='340' height='220' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='295' font-size='34' text-anchor='middle' font-weight='bold' fill='#2563eb'>mGBA</text><text x='640' y='355' font-size='26' text-anchor='middle'>動きをソフトで再現</text><line x1='810' y1='310' x2='872' y2='310' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='880' y='200' width='340' height='220' rx='16' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1050' y='295' font-size='34' text-anchor='middle' font-weight='bold'>テスト ROM</text><text x='1050' y='355' font-size='26' text-anchor='middle'>実機と同じか確かめる</text><rect x='140' y='490' width='460' height='80' rx='40' fill='#eff6ff'/><text x='370' y='541' font-size='28' text-anchor='middle'>作者公開の Test Suite</text><rect x='680' y='490' width='460' height='80' rx='40' fill='#eff6ff'/><text x='910' y='541' font-size='28' text-anchor='middle'>14 スイート・約 7,000 個</text><text x='640' y='650' font-size='26' text-anchor='middle' fill='#64748b'>市販ゲームは使わない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "エミュレーターは実機の動きをソフトで再現し、テスト ROM で正確さを測る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "interactive-suite",
+      "kind": "diagram",
+      "heading": "ボタンで進むテスト",
+      "lines": [
+        "このテストロムは、人がボタンを押して進める作りなのだ。",
+        "Aボタンで実行、Bで戻って、下で次へ。これを13回くり返すのだ。",
+        "でも自動テストの仕組みやサーバーには、画面も人もいないのだ。",
+        "だから、窓を開かずに動かすヘッドレスの道具が要るのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker><marker id='b' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2563eb'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>ボタンで進む対話式のテスト</text><rect x='60' y='200' width='240' height='120' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='180' y='272' font-size='30' text-anchor='middle'>A：実行</text><line x1='300' y1='260' x2='352' y2='260' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='360' y='200' width='240' height='120' rx='14' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='480' y='272' font-size='30' text-anchor='middle'>結果を表示</text><line x1='600' y1='260' x2='652' y2='260' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='660' y='200' width='240' height='120' rx='14' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='780' y='272' font-size='30' text-anchor='middle'>B：戻る</text><line x1='900' y1='260' x2='952' y2='260' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='960' y='200' width='240' height='120' rx='14' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1080' y='272' font-size='30' text-anchor='middle'>下：次へ</text><path d='M1080,320 L1080,400 L180,400 L180,330' fill='none' stroke='#2563eb' stroke-width='4' marker-end='url(#b)'/><text x='640' y='455' font-size='30' text-anchor='middle' fill='#2563eb' font-weight='bold'>13 回くり返す</text><rect x='160' y='510' width='960' height='150' rx='16' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='572' font-size='30' text-anchor='middle' fill='#dc2626'>CI やサーバーには画面も人もいない</text><text x='640' y='626' font-size='28' text-anchor='middle'>→ 窓なしで動く「ヘッドレス」が要る</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "テスト ROM は A・B・下のボタン操作を 13 回くり返して進める",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "build-and-script",
+      "kind": "diagram",
+      "heading": "ビルドとスクリプト",
+      "lines": [
+        "エムジービーエーはシー言語製で、実行前にビルドが要るのだ。",
+        "ルアは小さなスクリプト言語で、ビルドせずにそのまま読ませられるのだ。",
+        "新しい版の、エムジービーエー・ヘッドレスは、ルアを渡して動かせるのだ。",
+        "ルアからボタンを押したり、メモリを読んだりできるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>ビルドが要る C と、要らない Lua</text><text x='340' y='170' font-size='32' text-anchor='middle' font-weight='bold'>C（mGBA 本体）</text><rect x='140' y='200' width='400' height='90' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='340' y='256' font-size='28' text-anchor='middle'>ソースコード</text><line x1='340' y1='290' x2='340' y2='332' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='140' y='340' width='400' height='90' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='340' y='396' font-size='28' text-anchor='middle'>gcc でビルド</text><line x1='340' y1='430' x2='340' y2='472' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='140' y='480' width='400' height='90' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='340' y='536' font-size='28' text-anchor='middle'>機械語の実行ファイル</text><text x='940' y='170' font-size='32' text-anchor='middle' font-weight='bold' fill='#2563eb'>Lua（スクリプト）</text><rect x='740' y='200' width='400' height='90' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='940' y='256' font-size='28' text-anchor='middle'>driver.lua（54 行）</text><line x1='940' y1='290' x2='940' y2='332' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='740' y='340' width='400' height='90' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='940' y='396' font-size='28' text-anchor='middle'>ビルドなしで渡す</text><line x1='940' y1='430' x2='940' y2='472' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='740' y='480' width='400' height='90' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='940' y='536' font-size='28' text-anchor='middle'>ボタン・メモリを操作</text><text x='640' y='655' font-size='28' text-anchor='middle' fill='#2563eb'>mgba-headless --script driver.lua suite.gba</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "mGBA はビルドして作り、Lua スクリプトはそのまま mgba-headless に渡す",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "before-stuck",
+      "kind": "diagram",
+      "heading": "前の版では押せない",
+      "lines": [
+        "まず前の版、0.10.5に付いている道具で動かしてみたのだ。",
+        "その道具にはボタンを押す手段も、スクリプトを読む手段もないのだ。",
+        "テストは一覧で止まったまま。5秒で打ち切り、始まったのは0個なのだ。",
+        "そこで、ライブラリを呼ぶシー言語のプログラムを140行書いたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>0.10.5 の mgba-rom-test では進めない</text><rect x='60' y='150' width='540' height='360' rx='12' fill='#0f172a'/><text x='90' y='210' font-size='28' fill='#e2e8f0'>オプションは 2 つだけ</text><text x='90' y='275' font-size='28' fill='#e2e8f0'>-S　SWI で終了</text><text x='90' y='325' font-size='28' fill='#e2e8f0'>-R　レジスタを終了コードに</text><text x='90' y='405' font-size='28' fill='#f87171'>--script：なし</text><text x='90' y='460' font-size='28' fill='#f87171'>ボタン入力：なし</text><line x1='600' y1='330' x2='672' y2='330' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='680' y='150' width='540' height='360' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='950' y='230' font-size='34' text-anchor='middle' font-weight='bold' fill='#dc2626'>一覧で止まったまま</text><text x='950' y='300' font-size='28' text-anchor='middle'>5 秒で打ち切り</text><text x='950' y='350' font-size='28' text-anchor='middle'>終了コード 124</text><text x='950' y='430' font-size='30' text-anchor='middle' font-weight='bold'>始まったスイート 0 個</text><rect x='60' y='560' width='1160' height='100' rx='12' fill='#f1f5f9'/><text x='640' y='622' font-size='30' text-anchor='middle'>回避策：libmgba を呼ぶ C を 140 行書く</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "0.10.5 の道具はボタンを押せず、テストは一覧で止まった",
+        "after_heading": "ソースの Before / After: ボタンを押すプログラム"
+      }
+    },
+    {
+      "id": "after-lua",
+      "kind": "diagram",
+      "heading": "新しい版はルア54行",
+      "lines": [
+        "0.11.0では、同じ手順をルアで54行書いて渡すだけなのだ。",
+        "ルア版は、画面に出す前の文字の表から合格数を直接読むのだ。",
+        "同じシー言語のプログラムも0.11.0で動かして、対照にしたのだ。",
+        "両方の結果がスイートごとに一致するか、検算もしているのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>同じ操作を Lua 54 行で</text><text x='60' y='200' font-size='28'>C の駆動プログラム（ビルドが要る）</text><rect x='60' y='220' width='980' height='70' rx='8' fill='#94a3b8'/><text x='1060' y='268' font-size='30' font-weight='bold'>140 行</text><text x='60' y='350' font-size='28'>mgba-headless + Lua（ビルド不要）</text><rect x='60' y='370' width='378' height='70' rx='8' fill='#2563eb'/><text x='460' y='418' font-size='30' font-weight='bold' fill='#2563eb'>54 行</text><rect x='60' y='500' width='560' height='150' rx='16' fill='#eff6ff'/><text x='340' y='562' font-size='28' text-anchor='middle'>Lua は文字の表から</text><text x='340' y='610' font-size='28' text-anchor='middle'>合格数を直接読む</text><rect x='660' y='500' width='560' height='150' rx='16' fill='#f1f5f9'/><text x='940' y='562' font-size='28' text-anchor='middle'>C の対照と比べる検算</text><text x='940' y='610' font-size='28' text-anchor='middle'>スイートごとに一致</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じボタン操作が C 140 行から Lua 54 行に。結果は C の対照と一致",
+        "after_heading": "ソースの Before / After: ボタンを押すプログラム"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "録画：0.10.5 の場合",
+      "lines": [
+        "前の版の道具はオプションが2つだけ。終了コード124で止められたのだ。",
+        "シー言語版なら、13スイートを0.19秒で回して6283個合格なのだ。",
+        "検算でロムの指紋と、13スイートが順に回ったことを確かめているのだ。",
+        "最後に通しの時間を15回測るのだ。中央値は毎秒5690フレームなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "録画：ルアで回す",
+      "lines": [
+        "ヘッドレス版にルアを渡すと、0.2秒ほどで終わって自分で終了したのだ。",
+        "最後の行に、13スイート、7002個中6368個合格と出ているのだ。",
+        "シー言語の対照も同じ数で、検算はサニティ・オーケーなのだ。",
+        "変わったテストは、不合格から合格が86件、逆が1件なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "results",
+      "kind": "diagram",
+      "heading": "合格数の変化",
+      "lines": [
+        "合格数は6283から6368に増えたのだ。総数は6998から7002なのだ。",
+        "一番多いのはシリアル通信のレジスタで、36件が直ったのだ。",
+        "逆正接を計算するバイオスの関数で24件、ディーエムエーで16件なのだ。",
+        "どの修正が効いたのかは、ひとつずつ試していないので分からないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>合格数の変化</text><rect x='60' y='140' width='560' height='180' rx='16' fill='#f1f5f9'/><text x='100' y='200' font-size='30' fill='#64748b'>0.10.5</text><text x='100' y='285' font-size='56' font-weight='bold'>6283 / 6998</text><rect x='60' y='360' width='560' height='180' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='100' y='420' font-size='30' fill='#64748b'>0.11.0</text><text x='100' y='505' font-size='56' font-weight='bold' fill='#2563eb'>6368 / 7002</text><text x='60' y='600' font-size='28' fill='#dc2626'>PASS→FAIL 1 件</text><text x='60' y='650' font-size='28' fill='#64748b'>新しく現れたテスト 4 件</text><text x='700' y='170' font-size='30' font-weight='bold'>FAIL→PASS 86 件の内訳</text><text x='700' y='240' font-size='26'>シリアル通信</text><rect x='900' y='210' width='288' height='40' fill='#2563eb'/><text x='1198' y='240' font-size='26'>36</text><text x='700' y='302' font-size='26'>BIOS 算術</text><rect x='900' y='272' width='192' height='40' fill='#2563eb'/><text x='1102' y='302' font-size='26'>24</text><text x='700' y='364' font-size='26'>DMA</text><rect x='900' y='334' width='128' height='40' fill='#2563eb'/><text x='1038' y='364' font-size='26'>16</text><text x='700' y='426' font-size='26'>メモリ</text><rect x='900' y='396' width='48' height='40' fill='#2563eb'/><text x='958' y='426' font-size='26'>6</text><text x='700' y='488' font-size='26'>I/O 読み出し</text><rect x='900' y='458' width='16' height='40' fill='#2563eb'/><text x='926' y='488' font-size='26'>2</text><text x='700' y='550' font-size='26'>その他</text><rect x='900' y='520' width='16' height='40' fill='#2563eb'/><text x='926' y='550' font-size='26'>2</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "合格数は 6283 から 6368 に。FAIL→PASS 86 件のスイート別内訳",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "why-total-differs",
+      "kind": "diagram",
+      "heading": "総数が違うわけ",
+      "lines": [
+        "総数が4件違うのは、4台までつなぐ通信モードのテストのせいなのだ。",
+        "前の版では時間切れになって、数に入らないスキップ扱いだったのだ。",
+        "新しい版では転送が終わったけど、2サイクル短くて不合格なのだ。",
+        "このスイートの合格は、どちらの版も0件なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>総数が 4 件違うわけ</text><text x='60' y='245' font-size='30' font-weight='bold'>0.10.5</text><rect x='220' y='190' width='260' height='90' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='350' y='245' font-size='28' text-anchor='middle'>Multi の 4 件</text><line x1='480' y1='235' x2='532' y2='235' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='540' y='190' width='240' height='90' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='660' y='245' font-size='28' text-anchor='middle'>時間切れ</text><line x1='780' y1='235' x2='832' y2='235' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='840' y='190' width='380' height='90' rx='14' fill='#e2e8f0'/><text x='1030' y='245' font-size='28' text-anchor='middle'>SKIPPED（数えない）</text><text x='60' y='405' font-size='30' font-weight='bold' fill='#2563eb'>0.11.0</text><rect x='220' y='350' width='260' height='90' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='350' y='405' font-size='28' text-anchor='middle'>Multi の 4 件</text><line x1='480' y1='395' x2='532' y2='395' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='540' y='350' width='240' height='90' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='660' y='405' font-size='28' text-anchor='middle'>転送が終わる</text><line x1='780' y1='395' x2='832' y2='395' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='840' y='350' width='380' height='90' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='1030' y='405' font-size='26' text-anchor='middle' fill='#dc2626'>2 サイクル短い → FAIL</text><text x='640' y='540' font-size='28' text-anchor='middle' fill='#64748b'>例：00007D5F（期待値 00007D61）</text><text x='640' y='620' font-size='30' text-anchor='middle'>このスイートの合格はどちらも 0 件</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "総数の差 4 件は、通信タイミングの Multi が SKIPPED から FAIL になったため",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "speed",
+      "kind": "diagram",
+      "heading": "速さはほぼ同じ",
+      "lines": [
+        "通しの速さは、中央値で毎秒5690、5580、5339フレームなのだ。",
+        "実験を3回やり直すと中央値が5%ほど動き、版の差はそれより小さいのだ。",
+        "ルア版はシー言語版より、3回とも1.7から4.3%遅かったのだ。",
+        "ただルア版はログを全部出しているので、原因は分けていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>速さ：フレーム/秒の中央値（15 回）</text><line x1='110' y1='600' x2='720' y2='600' stroke='#64748b' stroke-width='2'/><text x='100' y='608' font-size='26' text-anchor='end' fill='#64748b'>0</text><rect x='150' y='258.6' width='130' height='341.4' fill='#94a3b8'/><line x1='215' y1='252' x2='215' y2='268.6' stroke='#0f172a' stroke-width='3'/><text x='215' y='232' font-size='26' text-anchor='middle'>5,690</text><text x='215' y='645' font-size='26' text-anchor='middle'>0.10.5 + C</text><rect x='350' y='265.2' width='130' height='334.8' fill='#94a3b8'/><line x1='415' y1='248.8' x2='415' y2='274.1' stroke='#0f172a' stroke-width='3'/><text x='415' y='232' font-size='26' text-anchor='middle'>5,580</text><text x='415' y='645' font-size='26' text-anchor='middle'>0.11.0 + C</text><rect x='550' y='279.7' width='130' height='320.3' fill='#2563eb'/><line x1='615' y1='270.3' x2='615' y2='303.2' stroke='#0f172a' stroke-width='3'/><text x='615' y='232' font-size='26' text-anchor='middle' fill='#2563eb'>5,339</text><text x='615' y='645' font-size='26' text-anchor='middle'>0.11.0 + Lua</text><rect x='760' y='190' width='470' height='420' rx='16' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='790' y='250' font-size='28' font-weight='bold'>3 回の実験で比べると</text><text x='790' y='310' font-size='26'>中央値は回ごとに約 5% 動く</text><text x='790' y='365' font-size='26'>版の差はそれより小さい</text><text x='790' y='450' font-size='28' font-weight='bold' fill='#2563eb'>Lua は 3 回とも遅め</text><text x='790' y='505' font-size='26'>C より 1.7〜4.3%</text><text x='790' y='560' font-size='26' fill='#64748b'>ログ出力の差を含む</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "通し 1 回の速さの中央値。版の差は回ごとのばらつきより小さい",
+        "after_heading": "速さ"
+      }
+    },
+    {
+      "id": "demo-bench",
+      "kind": "demo",
+      "heading": "録画：15回ずつ計測",
+      "lines": [
+        "シー言語版とルア版を、それぞれ15回ずつ通しで測っているのだ。",
+        "1回はおよそ0.2秒。実機の90倍ほどの速さでテストを回しているのだ。",
+        "どちらも毎秒5000フレーム台で、15回の範囲は重なっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "新しい版なら、ルア54行だけで対話式のテストを最後まで回せたのだ。",
+        "合格は85個増え、86件が不合格から合格になったのだ。",
+        "速さの差は、ばらつきの範囲に収まったのだ。",
+        "ただし代替のバイオスでの数字で、ゲームの遊びやすさは示さないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>まとめ：分かったことと限界</text><rect x='60' y='140' width='560' height='510' rx='16' fill='#eff6ff'/><text x='100' y='205' font-size='32' font-weight='bold' fill='#2563eb'>分かったこと</text><text x='100' y='285' font-size='28'>・Lua 54 行で全自動</text><text x='100' y='355' font-size='28'>・C の対照と結果が一致</text><text x='100' y='425' font-size='28'>・合格 6283 → 6368</text><text x='100' y='495' font-size='28'>・FAIL→PASS 86 件</text><text x='100' y='565' font-size='28'>・速さの差はばらつき以内</text><rect x='660' y='140' width='560' height='510' rx='16' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='700' y='205' font-size='32' font-weight='bold' fill='#64748b'>示さないこと</text><text x='700' y='285' font-size='28'>・代替 BIOS での数字</text><text x='700' y='355' font-size='28'>・どの修正が効いたかは未調査</text><text x='700' y='425' font-size='28'>・ゲームの遊びやすさではない</text><text x='700' y='495' font-size='28'>・Lua の遅れはログ込み</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Lua だけで全自動で回せた。数字は代替 BIOS での正確さで、限界もある",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
