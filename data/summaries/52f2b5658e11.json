@@ -1,0 +1,26 @@
+{
+ "id": "52f2b5658e11",
+ "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+ "title": "Found a backdoor on my NixOS laptop",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51050196",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:12:36Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "NixOS（設定ファイルからシステム全体を再現できるように組み立てる Linux ディストリビューション）のノート PC で、Nix の更新サービスを装ったバックドアを見つけた投稿者が、侵入経路を調べている続報です。問題のファイルは Nix Store（Nix がパッケージを置く読み取り専用の領域）へのリンクではなく、普通のファイルでした。投稿者が AI エージェントにまとめさせた時系列によると、10 月 22 日に約 12MB のバイナリが 95 秒かけて書き込まれました（ダウンロードと見られます）。続いて systemd（Linux のサービス管理の仕組み）のユーザー単位のタイマーとサービスが作られ、実行権限の付与、設定の再読み込み（daemon-reload）を経て、約 4 分で初回起動に至っています。ただし投稿者自身は、バックドアが自分を消して作り直した可能性もあり、この時系列が正確とは限らないと断っています。再読み込みはログ上 fwupd.service（ファームウェア更新サービス）が要求したものですが、投稿者は身を隠すためにそれを利用したと見ています。\n\n投稿者によれば、その日に nixos-rebuild の新しい世代は作られていません。home-manager（ユーザー環境を宣言的に管理する道具）の設定も、git の履歴上は変更がありませんでした。使っている flake の入力（外部の設定やパッケージの取得元）を列挙していて、NUR は入力に入っているものの、実際にパッケージを参照してはいないといいます。こうした点から投稿者は、自分の設定を経由したのではなく、何らかの形で外から入ったと考えています。ただ追跡の手段がなく、auditd（Linux の監査ログ）を有効にしてからファイルを消し、再び現れるかを見るべきかと助言を求めています。",
+ "points": [
+  "NixOS 機に、Nix の更新サービスを装ったユーザー単位の常駐プログラムが置かれていた。",
+  "ファイルは Nix Store 由来ではない通常ファイルで、10 月 22 日に約 4 分で常駐化された。",
+  "再読み込みは fwupd の要求に見せかけていたと投稿者は推測している。",
+  "その日は rebuild も設定変更もしておらず、投稿者は外部からの侵入を疑っている。",
+  "侵入経路は特定できておらず、auditd を有効にして再出現を確かめるかを検討中。"
+ ],
+ "why_you": "Linux の端末が実際にどう侵害され、どう常駐を隠すのかを示す具体例で、セキュリティに関心のある読者には調査の手順も参考になります。",
+ "discussion": "多くのコメントは、これは NixOS 固有の問題ではないと見ています。静的リンクされた Go のバイナリならどのディストリビューションでも動くこと、「curl ... | sh」形式のインストールや悪意ある npm・PyPI パッケージ、AI エージェント用のプロキシやハーネス経由の可能性などが挙がっています。ユーザーのホームに置かれ、ユーザー単位のユニットで動いていた点から、Nix 経由ではないとの見方もあります。rebuild 後に再び現れない限り Nix とは無関係だという指摘もありました。一方で、何なら安全なのかという不安も目立ち、Qubes や GrapheneOS、制限の強いプラットフォームの利点が語られています。ほかに ClamAV が検出できなかったこと、VPS からの攻撃の多さ、10 月の古い話だという声も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">10月22日 バックドア常駐化の流れ</text><line x1=\"320\" y1=\"150\" x2=\"320\" y2=\"540\" stroke=\"#5d6962\" stroke-width=\"4\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\"><circle cx=\"320\" cy=\"150\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"160\" text-anchor=\"end\" fill=\"#5d6962\">22:04</text><text x=\"360\" y=\"160\" fill=\"#17211b\">バイナリ作成開始</text><circle cx=\"320\" cy=\"215\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"225\" text-anchor=\"end\" fill=\"#5d6962\">22:05</text><text x=\"360\" y=\"225\" fill=\"#17211b\">書き込み完了（12MB）</text><circle cx=\"320\" cy=\"280\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"290\" text-anchor=\"end\" fill=\"#5d6962\">22:05</text><text x=\"360\" y=\"290\" fill=\"#17211b\">タイマー作成</text><circle cx=\"320\" cy=\"345\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"355\" text-anchor=\"end\" fill=\"#5d6962\">22:06</text><text x=\"360\" y=\"355\" fill=\"#17211b\">サービス作成</text><circle cx=\"320\" cy=\"410\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"420\" text-anchor=\"end\" fill=\"#5d6962\">22:06</text><text x=\"360\" y=\"420\" fill=\"#17211b\">実行権限を付与</text><circle cx=\"320\" cy=\"475\" r=\"12\" fill=\"#2f6b12\"/><text x=\"290\" y=\"485\" text-anchor=\"end\" fill=\"#5d6962\">22:07</text><text x=\"360\" y=\"485\" fill=\"#17211b\">daemon-reload（fwupd経由）</text><circle cx=\"320\" cy=\"540\" r=\"14\" fill=\"#c4501a\"/><text x=\"290\" y=\"550\" text-anchor=\"end\" fill=\"#5d6962\">22:07</text><text x=\"360\" y=\"550\" fill=\"#c4501a\">初回起動</text></g><rect x=\"300\" y=\"590\" width=\"600\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">この日 rebuild・設定変更なし</text></svg>",
+ "diagram_caption": "10月22日、約4分で常駐化されるまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

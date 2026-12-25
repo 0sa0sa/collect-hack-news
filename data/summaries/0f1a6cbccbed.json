@@ -1,0 +1,33 @@
+{
+ "id": "0f1a6cbccbed",
+ "url": "https://nithinbekal.com/posts/ruby-4-1/",
+ "title": "What's New in Ruby 4.1",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51045612",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:16:00Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Ruby 4.1.0 が、毎年恒例のクリスマスの日に公開されました。この記事は、筆者が特に気に入った変更を選んで紹介したものです。ここでは公式のリリース発表を一次情報として整理します。公式発表によると、ZJIT（プログラムの実行中にコードを機械語へ変換する JIT コンパイラの新世代）が本番で使える段階になりました。公式は YJIT の利用者に対し、両方を試して自分のアプリで速い方を使うよう勧めています。rubybench（Ruby の性能を測るベンチマーク集）では、49 個のうち 30 個で ZJIT が YJIT より速い結果でした。ただし、実際のアプリに近い 16 個では平均で約 3% 遅いとしています。記事は「多くのベンチマークで YJIT を上回った」と書いていますが、公式の方が慎重な書き方です。\n\n並列処理では、Ractor（オブジェクトを互いに隔離したまま並列に動かす仕組み）ごとに GC（不要になったメモリを回収する処理）が動くようになりました。公式の測定では、16 並列の JSON 解析が 4.0 より 8.6 倍速くなり、8 並列以上ではプロセスを複製する fork 方式より速いとしています。Ractor はまだ実験的な機能ですが、起動時の警告は出なくなりました。メモリ使用量は Rails を使ったベンチマークで 96MB となり、4.0 より 16% 減っています。このほか、OpenSSL や RubyGems での耐量子暗号（量子コンピュータでも破られにくい暗号）への対応、Windows での YJIT 対応と公式バイナリの配布も公式発表の目玉です。\n\n細かい機能では、Module#descendants、autoload_relative、MatchData#integer_at、ENV.fetch_values が加わりました。Symbol#to_s が凍結された（変更できない）文字列を返すようになった点は、既存のコードとの互換性に注意が必要です。起動時間については、エラー表示用の gem を必要になるまで読み込まないことで短くなりました。記事は 114ms から 30ms へ縮んだという数値を紹介していますが、公式発表には数値がありません。また、メソッド定義の引数リストの末尾カンマや tap_each などは記事にはあるものの、公式発表には載っていません。",
+ "points": [
+  "ZJIT が本番利用可能になり、公式は YJIT と比べて速い方を選ぶよう勧めている",
+  "実際のアプリに近いベンチマークでは、ZJIT は YJIT より平均約 3% 遅いと公式自身が示している",
+  "Ractor ごとに GC が動くようになり、16 並列の処理が 4.0 より 8.6 倍速くなった",
+  "Rails を使ったベンチマークでメモリ使用量が 4.0 より 16% 減った",
+  "耐量子暗号や Windows 版 YJIT にも対応。一方で Symbol#to_s の凍結など互換性の変更もある"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、JIT やメモリ・並列化の改善と、AI 時代に言語がどうあるべきかという議論の両方が見られる記事です。",
+ "discussion": "議論は大きく二つに分かれました。一つは、クリスマスに毎年リリースする伝統や、開発チームへの感謝、Ruby を書く楽しさを語る好意的な声です。メモリ削減をすぐに役立つ改善として歓迎する声もありました。もう一つは、AI がコードを書く時代に、人間向けの書きやすさを重視した言語がまだ必要なのかを問う声です。Go や Rust、Python を選ぶ理由の方が強いという意見もあります。技術面では、Ractor は GIL（同時に一つのスレッドしか Ruby コードを実行できない制約）を避けるための回り道にすぎず、Thread や Fiber と並んで選択肢が増えすぎているという批判が出ました。ZJIT の「ベンチマークでは速いが実アプリでは遅い」という公式の正直な書き方を面白がる声や、大規模サービスではウォームアップ（JIT が十分に速くなるまでの時間）が長く、頻繁にデプロイする環境では切り替えにくいという指摘もありました。記事のリンクはプレビュー版を指していたという指摘も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"42\" fill=\"#17211b\">Ruby 4.1 の主な変化</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><rect x=\"60\" y=\"150\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"230\" font-size=\"34\" fill=\"#2f6b12\">ZJIT 本番利用可</text><text x=\"230\" y=\"290\" font-size=\"28\" fill=\"#17211b\">YJITと速い方を選ぶ</text><rect x=\"430\" y=\"150\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"230\" font-size=\"34\" fill=\"#2f6b12\">Ractor 個別GC</text><text x=\"600\" y=\"290\" font-size=\"28\" fill=\"#17211b\">16並列で8.6倍速</text><rect x=\"800\" y=\"150\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"230\" font-size=\"34\" fill=\"#2f6b12\">メモリ削減</text><text x=\"970\" y=\"290\" font-size=\"28\" fill=\"#17211b\">4.0比 16%減</text><rect x=\"245\" y=\"380\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"415\" y=\"460\" font-size=\"34\" fill=\"#2f6b12\">耐量子暗号</text><text x=\"415\" y=\"520\" font-size=\"28\" fill=\"#17211b\">RubyGems署名など</text><rect x=\"615\" y=\"380\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"785\" y=\"460\" font-size=\"34\" fill=\"#2f6b12\">Windows対応</text><text x=\"785\" y=\"520\" font-size=\"28\" fill=\"#17211b\">YJITと公式バイナリ</text><text x=\"600\" y=\"630\" font-size=\"28\" fill=\"#c4501a\">実アプリではZJITが約3%遅い</text></g></svg>",
+ "diagram_caption": "公式発表が挙げた Ruby 4.1 の五つの柱",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+  "title": "Ruby 4.1.0 Released | Ruby",
+  "publisher": "Ruby Programming Language",
+  "minutes": 8,
+  "captions": null
+ }
+}

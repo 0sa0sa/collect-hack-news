@@ -1,0 +1,26 @@
+{
+ "id": "fb0020e8228f",
+ "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+ "title": "Anacron was backdoored, what now",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51045657",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:16:18Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Linux の Anacron（電源が切れていた時間があっても、定期処理を後からまとめて実行するツール）にバックドア（不正に侵入するための隠し口）が仕込まれ、約 1 年間誰にも気づかれなかった。このコードは Debian のテスト版や Ubuntu 26.10 などにも入り、Google が何らかの方法で見つけたことで発覚したという。筆者によると、影響はローカル権限昇格（すでにログインできる人が管理者の権限を得ること）にとどまり、外部から直接攻撃できるものではなかった。\n\n筆者は、以前の xz 事件（圧縮ライブラリにバックドアが仕込まれた事件）で挙がった対策の多くは、今回は役に立たないと指摘する。今回は開発者に取り入る社会工学（人をだまして信用を得る手口）がなく、バックドアはリポジトリのコードの中にあり、別の人のレビューも通っていた。そのため筆者はメンテナを責めるのは妥当でないと考える。パッチの提出者に先に信頼を得るよう求めることも、複数人の承認を必須にすることも、効果が薄いか人手が足りず現実的でないとしている。\n\nそのうえで筆者は、中程度の LLM にパッチを見せるとすぐに不審だと判定し、最も下位のモデルはソースコードを見ずにバイナリだけからバックドアを見つけたと述べる。ここから、プロプライエタリな LLM に頼ってでも利用者を守るべきか、使わずにリスクを残すべきかという問いを示す。答えは分からないが、議論を避けるのは利用者のためにならないとしている。",
+ "points": [
+  "Anacron のバックドアは約1年気づかれず、Debian のテスト版や Ubuntu 26.10 にも入った",
+  "影響はローカル権限昇格で、外部から直接攻撃できる経路ではなかったとされる",
+  "社会工学の手口はなくレビューも通っており、xz 事件の対策の多くは効かなかった",
+  "筆者は、事前の信頼獲得や複数人の承認を求めるのは現実的でないと見ている",
+  "LLM はパッチからもバイナリからも異常を見つけられたとして、使うべきかを問うている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、オープンソースの供給網の安全性と、LLM をコードの安全確認に使うことの是非を考える材料になる記事です。",
+ "discussion": "LLM によるレビューを支持する声が多く、使わないのはむしろ無責任だという強い意見もある。一方で、このバックドアはでたらめに見える文字列を含んでいたので、秘密情報を検出する既存のスキャナーでも見つけられたという指摘や、なぜプロプライエタリなモデルに限るのか、オープンウェイトのモデルで十分ではないかという疑問も出ている。メンテナの責任をめぐっては意見が割れた。素性の分からない人からの巨大なパッチや不自然な文字列を受け入れたのは落ち度だという声がある一方、提出者のやり取りの不自然さに気づけば社会的に防げたという見方もある。ほかに、LLM による検査を入れればオープンソースは互いを疑う文化に変わり、検査する AI をだます攻撃も出てくるという懸念や、言語や OS の安全性そのものを高めるべきだという意見もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Anacron のバックドアが広まるまで</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle'><rect x='40' y='130' width='250' height='100' rx='12' fill='#e3eeda' stroke='#c4501a' stroke-width='3'/><text x='165' y='190' fill='#17211b'>不審なパッチ</text><rect x='330' y='130' width='250' height='100' rx='12' fill='#e3eeda'/><text x='455' y='190' fill='#17211b'>レビュー通過</text><rect x='620' y='130' width='250' height='100' rx='12' fill='#e3eeda'/><text x='745' y='190' fill='#17211b'>各ディストリへ</text><rect x='910' y='130' width='250' height='100' rx='12' fill='#e3eeda' stroke='#c4501a' stroke-width='3'/><text x='1035' y='190' fill='#c4501a'>約1年後に発覚</text><line x1='292' y1='180' x2='326' y2='180' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='582' y1='180' x2='616' y2='180' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='872' y1='180' x2='906' y2='180' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><text x='600' y='330' font-size='34' fill='#17211b'>筆者が検討する対策</text><rect x='60' y='370' width='340' height='150' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='230' y='430' fill='#17211b'>先に信頼を求める</text><text x='230' y='480' fill='#c4501a'>効果に疑問</text><rect x='430' y='370' width='340' height='150' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='600' y='430' fill='#17211b'>承認者を増やす</text><text x='600' y='480' fill='#c4501a'>人手が足りない</text><rect x='800' y='370' width='340' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='970' y='430' fill='#17211b'>LLM で検査する</text><text x='970' y='480' fill='#2f6b12'>是非を議論すべき</text></g></svg>",
+ "diagram_caption": "侵入の経路と、筆者が検討する3つの対策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

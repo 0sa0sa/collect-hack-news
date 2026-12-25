@@ -1,0 +1,26 @@
+{
+ "id": "52b1599216e8",
+ "url": "https://microsprite.com/",
+ "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51051388",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:11:56Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Microsprite は、ブラウザだけで使える無料のドット絵（ピクセルアート）エディタです。ペン、塗りつぶし、図形、ディザ（2色を市松状に並べて中間色に見せる技法）、左右対称描画などの道具をそろえ、コマ送りでアニメーションを作れます。前のコマを薄く重ねて表示するオニオンスキン（前後のコマを透かして見せる機能）やレイヤー、PICO-8 などの定番パレットにも対応しています。写真や GIF を読み込んでパレットに合わせたドット絵に変換することもできます。\n\n書き出しは GIF、MP4、PNG のスプライトシート（アニメの各コマを1枚に並べた画像）のほか、ゲームエンジン向けの形式も選べます。Phaser 向けには JSON 付き、Godot 向けには SpriteFrames ファイル付きで出力できます。もう一つの特徴が MCP（AI アプリが外部のツールやサービスを使うための共通の接続規格）への対応です。Claude、ChatGPT、Cursor などに専用の URL を登録してサインインで許可すると、チャットで頼んだスプライトの下書きが自分のアカウントに保存され、エディタで手直しできるとしています。エージェントが触れるのはそのアカウントのスプライトだけだと説明されています。\n\n描画と書き出しはアカウントなしで無料です。無料アカウントではスプライトを 20 個までオンラインに保存できます。10 ドルの買い切りパックを買うと保存枠が増え、128 ピクセル四方のキャンバスも保存・共有できるようになります。アカウントも保存もない子ども向けの版や、文字を読みやすくする表示モードも用意されています。",
+ "points": [
+  "ブラウザだけで動く無料のドット絵エディタで、コマ送りアニメに対応している",
+  "Godot や Phaser 向けのスプライトシートとして書き出せる",
+  "MCP 経由で Claude などの AI にスプライトの下書きを作らせ、アカウントに保存できる",
+  "料金はサブスクではなく 10 ドルの買い切りパックで、保存枠を増やせる",
+  "アカウント不要・保存なしの子ども向け版と、読みやすい表示モードがある"
+ ],
+ "why_you": "AI エージェントを MCP で外部ツールにつなぐ実例であり、ゲーム開発者向けの書き出し機能を持つ開発者ツールでもあるため、両方の関心に直接つながります。",
+ "discussion": "コメントは少なく、論点は分かれています。あるコメントは、ちょうど同じ日に既存のドット絵ツールの後継を Opus に一度の指示で作らせたところ、この製品とよく似たものができたと報告しています。AI で同種のツールが簡単に作れるようになったことを示す話です。別のコメントは、ドット絵専用のエディタは数多くあると指摘しています。長い歴史があり MCP にも対応できるオープンソースの Aseprite と比べて何が優れているのかを、はっきり打ち出すべきだという意見です。一方で、自分が描き始めて雰囲気を決め、アニメーション付けや修正を AI に任せる使い方に可能性を見るコメントもあり、人と AI の分担に期待する声も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">AIの下書きから人の手直し、そして書き出しへ</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><rect x=\"60\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AIアプリ</text><text x=\"210\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">チャットで依頼</text><rect x=\"450\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Microsprite</text><text x=\"600\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">人が手直し</text><rect x=\"840\" y=\"200\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">書き出し</text><text x=\"990\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ゲームや投稿へ</text><line x1=\"365\" y1=\"275\" x2=\"440\" y2=\"275\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"402\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">MCP</text><line x1=\"755\" y1=\"275\" x2=\"830\" y2=\"275\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"400\" width=\"300\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Godot / Phaser</text><text x=\"990\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">GIF / MP4</text><text x=\"990\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">PNGシート</text><rect x=\"60\" y=\"420\" width=\"690\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"405\" y=\"472\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">AIが触れるのは</text><text x=\"405\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">許可したアカウントだけ</text></svg>",
+ "diagram_caption": "AIで下書きし、人が仕上げてゲーム用に書き出す流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

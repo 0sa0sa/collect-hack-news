@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">NixOS機に潜んだバックドア</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="700">設定経由ではなく外部侵入を疑うが、経路は不明</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="236" font-size="26" fill="#5d6962">10月22日の時系列（投稿者のログより）</text>
+<rect x="48" y="256" width="250" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="310" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">12MBを書込み</text>
+<text x="173" y="354" font-size="26" fill="#5d6962" text-anchor="middle">95秒かけて</text>
+<line x1="304" y1="321" x2="352" y2="321" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="359" y="256" width="250" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="310" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">常駐設定を作成</text>
+<text x="484" y="354" font-size="26" fill="#5d6962" text-anchor="middle">自動起動の登録</text>
+<line x1="615" y1="321" x2="663" y2="321" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="670" y="256" width="250" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="310" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">設定の再読込</text>
+<text x="795" y="354" font-size="26" fill="#c4501a" text-anchor="middle">fwupdを装う</text>
+<line x1="926" y1="321" x2="974" y2="321" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="981" y="256" width="250" height="130" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1106" y="310" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">初回起動</text>
+<text x="1106" y="354" font-size="26" fill="#5d6962" text-anchor="middle">常駐が完成</text>
+<text x="48" y="430" font-size="26" fill="#5d6962">※時系列は正確とは限らないと投稿者は注記</text>
+<rect x="48" y="460" width="360" height="212" rx="12" fill="#e3eeda"/>
+<text x="228" y="586" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">約4分</text>
+<text x="228" y="642" font-size="26" fill="#17211b" text-anchor="middle">書込みから起動まで</text>
+<circle cx="468" cy="510" r="8" fill="#2f6b12"/>
+<text x="492" y="520" font-size="30" fill="#17211b">Nix Store外の普通のファイル</text>
+<circle cx="468" cy="576" r="8" fill="#2f6b12"/>
+<text x="492" y="586" font-size="30" fill="#17211b">当日はrebuildも設定変更もなし</text>
+<circle cx="468" cy="642" r="8" fill="#2f6b12"/>
+<text x="492" y="652" font-size="30" fill="#17211b">経路不明、auditdで監視を検討</text>
+</g>
+</svg>

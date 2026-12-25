@@ -1,0 +1,26 @@
+{
+ "id": "5559aabe3bc2",
+ "url": "https://news.ycombinator.com/item?id=51050528",
+ "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51050528",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:12:14Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。この投稿は Hacker News の質問スレッド（Ask HN）で、Anthropic が、学習への利用を拒否（オプトアウト）したユーザーの Claude 利用記録（トレース＝会話やエージェントの操作の記録）を、RL 環境（強化学習でモデルを鍛えるための課題や採点の仕組み）づくりに使っているのではないか、と問うているようです。\n\nコメントを見ると、論点は「学習」という言葉がどこまでを含むかにあるようです。事前学習だけなのか、強化学習やベンチマーク（性能を測るテスト）の作成、人による評価まで含むのかが規約からははっきりしない、という指摘がありました。ほかにも、ZDR（データを保存しない契約）を結んでいても、安全性の自動判定で問題ありとされた会話は最長 2 年保存されうるという規約が紹介されています。また、オプトアウトしたデータが 30 日間保存されることと、社内のエージェント群がそのデータを使ってしまう可能性を心配する声もありました。\n\nこれに対して、「やっていない」と短く否定するコメントや、知人の社員が強く否定したという話もあります。ただ、どれも本文からは裏付けが取れません。",
+ "points": [
+  "本文は取得できず、内容はコメントからの推測に基づく",
+  "オプトアウトした利用記録をRL環境づくりに使うかが問われている",
+  "規約上の「学習」に強化学習やベンチマーク作成が含まれるかが曖昧だと指摘された",
+  "ZDR契約でも、安全判定で問題ありとされた会話は保存されうるという規約が紹介された",
+  "否定する声もあるが、第三者が検証する手段がないことが不信を招いている"
+ ],
+ "why_you": "LLM を開発・利用するときに、自分の会話やエージェントの記録がどう扱われるかは、機密のコードや知見を守るうえで直接関わる問題です。",
+ "discussion": "多くのコメントは懐疑的です。過去に書籍を無断で集めて学習に使ったとされる件を持ち出し、設定画面の切り替えだけでは信用できないという声が目立ちます。一方で、「やっていない」と短く否定するコメントや、社員の知人が強く否定したという話、もし使われていればエージェントが自分独自の手法を言い当てるはずだが、試した限りそうしたことはなかったという経験談もあります。冷静な意見としては、規約の「学習」の定義を詰めるべきだという指摘や、第三者による監査の仕組みを求める声がありました。機密を扱うならオープンウェイトのモデルを自前の機材で動かすしかない、という極端な意見も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>「学習しない」はどこまで？</text><rect x='60' y='270' width='320' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='220' y='330' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>オプトアウトした</text><text x='220' y='372' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>利用記録</text><line x1='380' y1='335' x2='700' y2='175' stroke='#5d6962' stroke-width='3'/><line x1='380' y1='335' x2='700' y2='335' stroke='#5d6962' stroke-width='3'/><line x1='380' y1='335' x2='700' y2='495' stroke='#5d6962' stroke-width='3'/><rect x='700' y='130' width='420' height='90' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='910' y='187' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>事前学習</text><rect x='700' y='290' width='420' height='90' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='910' y='347' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>RL環境づくり？</text><rect x='700' y='450' width='420' height='90' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='910' y='507' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>ベンチマーク作成？</text><text x='600' y='620' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>規約の言葉だけでは範囲が分からない</text></svg>",
+ "diagram_caption": "オプトアウトで除かれる「学習」の範囲が曖昧という論点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

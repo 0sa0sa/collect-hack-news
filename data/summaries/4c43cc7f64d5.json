@@ -1,0 +1,26 @@
+{
+ "id": "4c43cc7f64d5",
+ "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+ "title": "Ruby 4.1.0 Released",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51049178",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:17:17Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "Ruby 4.1.0 が 2026 年 12 月 25 日に公開されました。目玉の一つは、4.0 で入った ZJIT（プログラムの実行中にコードを機械語に変換して速くする JIT コンパイラ）の改良です。本番利用できる段階になり、小さなメソッドとそれに渡すブロックを一つのループにまとめる「インライン化」などに対応しました。発表によると、rubybench では 49 個中 30 個のベンチマークで従来の YJIT より速いものの、実際のアプリに近い 16 個では平均で約 3% 遅いとのことです。そのため開発側は、両方を試して速い方を使うよう勧めています。\n\nメモリ使用量も減りました。Rails を使ったベンチマークでは 96 MB で、4.0 より 16% 少ないとされています。セキュリティ面では、ポスト量子暗号（将来の量子コンピュータでも破られにくいよう設計された暗号）への対応を標準ライブラリ全体に広げました。RubyGems は、OpenSSL が対応していれば gem への署名に ML-DSA を既定で使います。Ractor（Ruby で並列実行を行う単位）では、ガベージコレクション（使われなくなったメモリの回収）を Ractor ごとに行うようになりました。16 並列の例では 4.0 の 8.6 倍速く、8 並列以上ではプロセスを fork する方式よりも速いとされています。\n\nほかに、Windows（MSVC でビルドしたもの）で YJIT が動くようになり、x64 と arm64 の公式バイナリも配布されます。互換性については、Regexp が常に凍結（変更不可）になる、Symbol#to_s が凍結された文字列を返す、ObjectSpace._id2ref が削除される、といった変更があるので注意が必要です。デバッガ rdbg には、コーディングエージェント向けの機能も加わりました。",
+ "points": [
+  "ZJIT が本番利用可能になり、30/49 のベンチで YJIT より速いが、実アプリに近い 16 個では平均約 3% 遅い",
+  "Rails ベンチのメモリ使用量は 96 MB で、4.0 より 16% 減った",
+  "RubyGems の署名に ML-DSA を既定で使うなど、ポスト量子暗号への対応を広げた",
+  "Ractor ごとの GC により、16 並列で 4.0 の 8.6 倍速くなった",
+  "Regexp の凍結や _id2ref の削除など、互換性に影響する変更がある"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、JIT による高速化、並列実行、ポスト量子暗号の普及といった、言語処理系の動きをまとめて知るのに役立つ記事です。",
+ "discussion": "渡されたコメントは、Hacker News 上の本スレッドへのリンクを示す 1 件だけでした。そのため、ZJIT と YJIT のどちらを選ぶか、互換性の変更をどう受け止めるかといった点について、賛否や論点の分かれ方は読み取れません。議論の中身を知るには、リンク先のスレッドを直接見る必要があります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"80\" y=\"90\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">16 並列で JSON を解析した時間（秒）</text><text x=\"80\" y=\"140\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">短いほど速い</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\"><text x=\"80\" y=\"230\" fill=\"#17211b\">4.0 Ractor</text><rect x=\"330\" y=\"195\" width=\"700\" height=\"50\" fill=\"#c4501a\"/><text x=\"1045\" y=\"230\" fill=\"#17211b\">8.27</text><text x=\"80\" y=\"330\" fill=\"#17211b\">4.1 Ractor</text><rect x=\"330\" y=\"295\" width=\"81\" height=\"50\" fill=\"#2f6b12\"/><text x=\"426\" y=\"330\" fill=\"#2f6b12\">0.96</text><text x=\"80\" y=\"430\" fill=\"#17211b\">4.0 fork</text><rect x=\"330\" y=\"395\" width=\"114\" height=\"50\" fill=\"#5d6962\"/><text x=\"459\" y=\"430\" fill=\"#17211b\">1.35</text><text x=\"80\" y=\"530\" fill=\"#17211b\">4.1 fork</text><rect x=\"330\" y=\"495\" width=\"107\" height=\"50\" fill=\"#5d6962\"/><text x=\"452\" y=\"530\" fill=\"#17211b\">1.26</text></g><rect x=\"600\" y=\"300\" width=\"500\" height=\"60\" fill=\"#e3eeda\"/><text x=\"620\" y=\"341\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">Ractor ごとの GC で 8.6 倍速</text><line x1=\"330\" y1=\"180\" x2=\"330\" y2=\"565\" stroke=\"#5d6962\" stroke-width=\"2\"/></svg>",
+ "diagram_caption": "16 並列では 4.1 の Ractor が最も速い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

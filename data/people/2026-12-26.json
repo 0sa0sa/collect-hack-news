@@ -1,0 +1,443 @@
+{
+  "day": "2026-12-26",
+  "since": "2026-12-24T22:06:35.964Z",
+  "until": "2026-12-25T22:06:05.182Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "クリスマス当日で、各社は大きな発表より新モデルの提供開始や割引を出しました。OpenRouter は Moonshot の Kimi K3.2 Flash（1M コンテキスト、入力 $0.30/M）の提供を始めました。エンジニア側では、Theo がエージェント専用の OS「t3os」を公開し、Thorsten Ball が Amp で Astra 6.3 に家の 3D モデルを作らせるなど、エージェントに長時間作業させる試みが目立ちました。一方、形式手法のグループでは「詳細な仕様を渡せば AI で安く作れる」という見方への反論が続きました。tomooda、uehaj、ぴくるすが、仕様・意図・意味の共有は AI でも解決しないと述べています。",
+  "people": [
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 11,
+      "summary": "エージェントが「ただ動く」ことを目指した OS「t3os」を公開しました。Ubuntu の上に作ったもので、本人は「slop の山」と呼んでいます。FAQ では、普段使うノート PC ではなく使っていない古い PC に入れるよう勧めています。サンドボックスは組み込んでおらず、意図的にその逆の設計にしたと説明しています。前に公開したコード改善用のプロンプト集で、大きな成果を報告した利用者がいることも紹介しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2136532744041607632",
+          "note": "エージェント向けの OS「t3os」を公開しました。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136536844557033622",
+          "note": "t3os は使っていない PC に入れるもので、サンドボックスは持たないと説明しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136510743444885575",
+          "note": "プロンプト集を使った利用者が、CPU やメモリ、DB クエリを大幅に減らした例を引用しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "OpenRouter",
+      "name": "OpenRouter",
+      "about": "多数の LLM を 1 つの API で使える中継サービス",
+      "posts": 4,
+      "summary": "Moonshot 初の Flash モデル「Kimi K3.2 Flash」の提供を始めました。1M コンテキストで、画像と動画を入力でき、料金は入力 $0.30/M、出力 $1.20/M です。Mistral 5 Flash と Nano は 12 月 31 日まで 50% 引きです。社員がエージェントに OpenRouter MCP だけを使わせて、13 の画像・動画モデルを比べさせた例も紹介しました。プロンプト 2 回、合計 $3.76 だったとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenRouter/status/2136474367517507698",
+          "note": "Kimi K3.2 Flash の提供開始と料金を告知しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2136237446836998519",
+          "note": "Mistral 5 Flash と Nano を 12 月 31 日まで 50% 引きにしています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2136505195354067383",
+          "note": "エージェントが MCP 経由で 13 モデルを試して順位を付けた例を紹介しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "thorstenball",
+      "name": "Thorsten Ball",
+      "about": "コーディングエージェント Amp を作っている",
+      "posts": 7,
+      "summary": "Lisp で書いたコードを GPU シェーダにコンパイルし、2 万個の雪片を動かすクリスマス用の投稿を出しました。読者が編集もできます。Amp で Astra 6.3 の persistent mode を使い、家の写真 10 枚と設計図の PDF から 3D モデルを作らせた結果を報告しました。iPhone で撮った 1 分の動画だけでも作れたと述べています。Amp の招待コードも配っています。",
+      "highlights": [
+        {
+          "url": "https://x.com/thorstenball/status/2136382769009938609",
+          "note": "GPU シェーダにコンパイルされる Lisp で雪を動かす、編集できる投稿です。"
+        },
+        {
+          "url": "https://x.com/thorstenball/status/2136480465544450458",
+          "note": "Amp 上の Astra 6.3 に、写真と設計図から家の 3D モデルを 1 時間で作らせました。"
+        },
+        {
+          "url": "https://x.com/thorstenball/status/2136532871229927522",
+          "note": "Amp の招待コードへのリンクです。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "mizchi",
+      "name": "mizchi",
+      "about": "フロントエンドのパフォーマンスに強いエンジニア。MoonBit や AI での開発を発信",
+      "posts": 5,
+      "summary": "自作の rustc「zust」で、上位 1000 件の crate を順にビルドしています。いまは 631 / 887 まで進み、350 件目までは全部通ったと報告しました。新しい言語 Blood には、Rust の上位 crate 154 個のロジックを移植しました（PR のタイトルでは 156 個）。Blood で wasm ランタイムを作っており、Blood のリポジトリにバグ報告も多数送っています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mizchi/status/2136372237066473807",
+          "note": "自作 rustc で実際の crate がどこまでビルドできるかの進捗ページです。"
+        },
+        {
+          "url": "https://x.com/mizchi/status/2136347263689773343",
+          "note": "Rust の上位 crate を Blood に移植した PR です。"
+        },
+        {
+          "url": "https://x.com/mizchi/status/2136507534970360043",
+          "note": "Blood に送ったバグ報告の一覧です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "realmpyw",
+      "name": "mpyw",
+      "about": "Go・Rust と Claude・Codex に関心のあるエンジニア。テストオラクルの限界を問いかけている",
+      "posts": 34,
+      "summary": "パッチファイルで書いたバグを埋め込み、テストがそれを検出できるか確かめる、どの言語でも使えるミューテーションテストツール「mutpatch」を公開しました。AI が手書きのミューテーションテストを大量に作るので、保守しやすい形に置き換えるために作ったと説明しています。ビルドを 1 回にまとめる mizchi のツールとは違い、狙った差分でピンポイントに確かめられる点を挙げています。Laravel Go の auth.Validate が、パスワードが違っても nil, nil を返す設計だとして issue を立てました。Opus 5.6 は日本語の出力で英語の用語を無理に訳す傾向が強まったと、例を挙げて指摘しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/realmpyw/status/2136550964064928087",
+          "note": "パッチ形式のミューテーションテストツール mutpatch を公開しました。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2136333658823041520",
+          "note": "Laravel Go の auth.Validate がパスワード違いでもエラーを返さない問題を報告しました。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2136277442822312359",
+          "note": "Opus 5.6 で日本語の言い回しが前より不自然になったと感じると述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "tomooda",
+      "name": "tomooda",
+      "about": "形式仕様（VDM）の実践者。ViennaTalk の作者",
+      "posts": 12,
+      "summary": "「詳細な仕様を渡せば AI でタダ同然に作れる」という意見に反論しています。そう言う人はまともな仕様を書いたことや、テスト・保守をしたことがないのではないかと述べています。AI エージェントは強力な道具だとしつつ、解決できるのはブルックスの言う「偶有的な困難」だけで、本質的な困難は解決しないとしています。AI は人を置き換えるものではなく、人の能力を強める道具だという立場です。",
+      "highlights": [
+        {
+          "url": "https://x.com/tomooda/status/2136573393046769950",
+          "note": "仕様さえあれば AI で安く作れるという見方を批判しています。"
+        },
+        {
+          "url": "https://x.com/tomooda/status/2136575666602823907",
+          "note": "AI エージェントが解決するのは偶有的な困難だけだと述べています。"
+        },
+        {
+          "url": "https://x.com/tomooda/status/2136580483849060423",
+          "note": "AI は人の能力を強める道具だという考えを示しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "uehaj",
+      "name": "uehaj",
+      "about": "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者",
+      "posts": 9,
+      "summary": "「理解は外注できない」という言葉を受けて、AI が形式検証まで担うようになると、人が手放せないものは「意図」に移るのではないかと論じています。受託開発ではすでに意図の一部が外注されていると指摘しました。GitHub Actions がボトルネックだという声に対し、外部 CI エンジンとして作っているソフトウェアファクトリーの記事を紹介しています。AI がシステム全体を見渡せない問題には、メソッドの本体を消してシグネチャとインターフェースだけで開発を続ける案を出しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/uehaj/status/2136223983439856012",
+          "note": "AI が形式検証を担うと、人に残るのは意図になると論じています。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2136256446438490527",
+          "note": "外部 CI エンジンとして作るソフトウェアファクトリーの Qiita 記事を紹介しています。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2136454775537570016",
+          "note": "シグネチャとインターフェースだけの水準で開発する案を出しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "hatsugai",
+      "name": "hatsugai",
+      "about": "形式手法のセミナーの主催者。NII トップエスイーの「モデル検査特論」講師。CSP・Isabelle・Alloy",
+      "posts": 9,
+      "summary": "CSP で書いた実装は、すべてのやり取りがイベントとチャネルを通るため、単体でも合成した系でも動かせると述べています。そのためテストしやすく、実行記録を取って再現もできるとしています。一方、ブラウザ上で CSP を使うと、view のプロセスが DOM 操作に依存してしまうと書いています。ソフトウェア技術者は全員、形式手法の本を読んだ方がよいと勧めました。その理由として、計算機科学やソフトウェア工学の基礎概念をきちんと説明している本が、形式手法の本以外にあまりないことを挙げています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hatsugai/status/2136241217553957251",
+          "note": "CSP による実装はテストや再現がしやすいと述べています。"
+        },
+        {
+          "url": "https://x.com/hatsugai/status/2136348327470104613",
+          "note": "形式手法の本を読めば、仕様と検証への姿勢がよくなると勧めています。"
+        },
+        {
+          "url": "https://x.com/hatsugai/status/2136351002039398845",
+          "note": "形式手法の本は計算機科学の基礎の解説として価値があると述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "pickles_works",
+      "name": "ぴくるす",
+      "about": "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している",
+      "posts": 8,
+      "summary": "コーディングエージェントの進化に疑問を示しています。場当たり的な組み合わせ方がうまくなっただけで、本質的な解決はできていないという意見です。ゴール要求は満たせても、意味を共有できていないため機能要求を満たせていないと感じると述べています。差分 PBT を解説した Zenn 記事を読み、概念はわかったものの、Quint との実際の使い方はまだ見えないと書いています。AI に、自分では変えられない評価や信頼の感覚を持たせる仕組みが必要ではないかという考えも示しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/pickles_works/status/2136358598305350067",
+          "note": "コーディングエージェントは本質的な問題を解決できていないと述べています。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2136368880515752287",
+          "note": "差分 PBT の Zenn 記事を読み、Quint での使い方を考えています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "simonw",
+      "name": "Simon Willison",
+      "about": "Datasette の作者、Django の共同作者",
+      "posts": 7,
+      "summary": "Datasette Lite の派生版「Datasette Edit」を紹介しました。ブラウザだけで SQLite にデータを読み込み、整えて、ダウンロードできる無料ツールです。Datasette のアドベントカレンダー動画 25 本を出し終え、最終回ではプラグインを作って公開する手順を解説しています。別の開発者が作った、AT Protocol で SQLite データベースを共有するサービス dbshare.town も紹介しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/simonw/status/2136237433247453364",
+          "note": "ブラウザで SQLite を編集できる Datasette Edit の紹介動画です。"
+        },
+        {
+          "url": "https://x.com/simonw/status/2136492031333867839",
+          "note": "Datasette プラグインの作り方と公開手順の動画です。"
+        },
+        {
+          "url": "https://x.com/simonw/status/2136238267758673933",
+          "note": "AT Protocol で SQLite を共有する dbshare.town の紹介です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 2,
+      "summary": "Vercel の今週のデプロイ数が、前年の同じ週の 7 倍になったと報告しました。ビルドが終わってから公開されるまでの時間の中央値は、4.24 秒から 1.66 秒に縮んだとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2136240031555858900",
+          "note": "デプロイ数が前年比 7 倍になり、公開までの時間の中央値が 1.66 秒になったと報告しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "nrslib",
+      "name": "nrs",
+      "about": "AI エージェントのチームを指揮する OSS「takt」の作者",
+      "posts": 9,
+      "summary": "AI サービスを従量課金で売れるプラットフォーム「Dotloft」の提供を始め、開発者を募集しています。AI プロダクトを作ろうとする中で TAKT を開発し、課金の仕組みが必要になって Dotloft を作り、会社も設立した経緯を書いています。AI に任せるとおかしな仕様を作るので、しっかりしたものにはまだ知見がいると述べています。AI は大きなものを一気に作るのが苦手で、小さなコアから積み上げる方がうまくいく、UI のセンスがないとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/nrslib/status/2136281602410107294",
+          "note": "従量課金の AI サービス販売基盤 Dotloft の提供開始を告知しています。"
+        },
+        {
+          "url": "https://x.com/nrslib/status/2136429175619850615",
+          "note": "AI は小さなコア機能から積み上げると比較的うまくいくと述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "rizumita",
+      "name": "りず",
+      "about": "生成 AI での開発を研究。仕様と実装のずれ、仕様の不足を検出する形式検証基盤 xiryu の作者",
+      "posts": 3,
+      "summary": "別の開発者が公開したコードグラフ MCP「codegraphen」を、形式記述基盤 xiryu とつなぎました。これで、仕様の変更と実装の変更のずれを、コードグラフ上で機械的に検出できるようになったと報告しています。チューニングしたバイナリを AI に直接生成させ、そのアルゴリズムを取り込んで高速化する方法も紹介しました。推論エンジンでは、ほぼ限界と思われていた性能から 4〜7% 上積みできそうだとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rizumita/status/2136282446308229335",
+          "note": "codegraphen と xiryu をつなぎ、仕様と実装のずれを検出できるようにしました。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2136412816244695500",
+          "note": "推論エンジンのチューニングで 4〜7% の上積みが見込めると述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "TaliaRinger",
+      "name": "Talia Ringer",
+      "about": "証明工学の研究者",
+      "posts": 4,
+      "summary": "ほとんどを AI が書いた論文は読めたものではなく、査読者の時間を無駄にしていると述べています。プライバシーポリシーが適切なら、PL 分野のトップ会議では投稿時に AI 文章検出ツール Pangram で選別すべきだと提案しました。スコアが高い場合は、誤検出や翻訳が原因だという説明を求める運用を考えています。",
+      "highlights": [
+        {
+          "url": "https://x.com/TaliaRinger/status/2136517155776852301",
+          "note": "PL 分野の会議で投稿論文を Pangram で選別する案を出しています。"
+        },
+        {
+          "url": "https://x.com/TaliaRinger/status/2136517422517555327",
+          "note": "AI が書いた論文が査読の負担になっていると述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "swyx",
+      "name": "swyx",
+      "about": "AI エンジニアリングのニュースレターとポッドキャスト",
+      "posts": 4,
+      "summary": "コードレビューのスタートアップ Greptile が、いまでは GitHub の PR の 2% 超をレビューしていると紹介しました。同社 CEO が出演した Latent Space の回も告知しています。運営するイベントのアカウント名を AIE に変えたことと、AIE Europe を 2 月 17〜19 日に ExCeL London で開くことを告知しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/swyx/status/2136238328001482929",
+          "note": "Greptile が GitHub の PR の 2% 超をレビューしていると紹介しています。"
+        },
+        {
+          "url": "https://x.com/swyx/status/2136273442525884711",
+          "note": "アカウント名の変更と、AIE Europe の日程・会場を告知しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "antirez",
+      "name": "antirez",
+      "about": "Redis の作者",
+      "posts": 3,
+      "summary": "DwarfStar に、Pi エージェントとの互換性を高める変更を入れました。最近は外部のエージェントへの対応をおろそかにしていたと述べています。ds4-agent の改良版を出す予定で、少なくとも Pi と OpenCode ではうまく動くようにするとしています。ASML にも及ぶ米国の新しい半導体輸出規制は、自国の都合に合わせすぎていると批判しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/antirez/status/2136529146876498296",
+          "note": "DwarfStar に Pi エージェントとの互換性を高める変更を入れました。"
+        },
+        {
+          "url": "https://x.com/antirez/status/2136529444898759139",
+          "note": "Pi と OpenCode への対応を今後改善すると述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "addyosmani",
+      "name": "Addy Osmani",
+      "about": "Anthropic の Claude Code チーム",
+      "posts": 3,
+      "summary": "エージェントのクラウドセッションは、スマートフォンから始められ、ノート PC を閉じても動き続けるので大きな利点だと述べています。そのうえで、アイデアがすぐ形になる今は、品質の基準を保つのは使う人の責任だとしています。UI から AI が作ったような雑さを取り除く話題には、シンプルさとは雑音を削ることだとコメントしました。",
+      "highlights": [
+        {
+          "url": "https://x.com/addyosmani/status/2136259735682949569",
+          "note": "クラウドセッションの利点と、品質を保つ大切さを述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "hiroyuki_n_1986",
+      "name": "Hiroyuki Nakahata",
+      "about": "ソフトウェアエンジニア。設計上の性質を法則として書いて確かめる ArchSig の作者",
+      "posts": 1,
+      "summary": "アドベントカレンダーを完走し、AAT と ArchSig の 1 年を振り返る Zenn 記事を公開しました。60 万行規模での挫折を経て、SHIGURE に至った経緯を書いた記事です。",
+      "highlights": [
+        {
+          "url": "https://x.com/hiroyuki_n_1986/status/2136426640423153696",
+          "note": "AAT と ArchSig の 1 年を振り返る Zenn 記事へのリンクです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "kentcdodds",
+      "name": "Kent C. Dodds",
+      "about": "React とテストの教育者",
+      "posts": 3,
+      "summary": "Kody 向けの新しいパッケージ「Android Messages」を公開しました。Android の SMS を任意のエージェントにつなげられるもので、UI も付いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/kentcdodds/status/2136237304666828965",
+          "note": "Android の SMS をエージェントにつなぐパッケージの紹介です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "bcherny",
+      "name": "Boris Cherny",
+      "about": "Anthropic で Claude Code を作っている",
+      "posts": 1,
+      "summary": "前から欲しかった小さな道具を作るのが、今ほど簡単な時代はないと述べています。Claude の Artifact で作ったクリスマス向けの作品を引用しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/bcherny/status/2136513920458514691",
+          "note": "小さな道具を作るのがかつてなく簡単になったと述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "poteto",
+      "name": "poteto",
+      "about": "開発手法 pstack・poteto-mode の作者",
+      "posts": 2,
+      "summary": "同じものを何十回も作り直して、ようやくその核心がわかることがあると述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/poteto/status/2136254383751098786",
+          "note": "核心をつかむには同じものを何度も作り直す必要があると述べています。"
+        }
+      ],
+      "group": "engineer"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "OpenAIDevs",
+    "GoogleDeepMind",
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "MistralAI",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "Kimi_Moonshot",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "pidotdev",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "MarcJBrooker",
+    "muratdemirbas",
+    "miike",
+    "AntithesisHQ",
+    "Leonard41111588",
+    "leanprover",
+    "ilyasergey",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "AxiomMathAI",
+    "y_taka_23",
+    "NyxFoundation",
+    "bendlang",
+    "kawasima",
+    "orga_chem",
+    "karpathy",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "mitchellh"
+  ]
+}

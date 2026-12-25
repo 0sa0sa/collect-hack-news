@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="100" font-size="52" font-weight="bold">ZeroTier、管理側の鍵に漏えいの恐れ</text>
+<text x="64" y="155" font-size="30" fill="#2f6b12" font-weight="bold">鍵にアクセスされた恐れ。ネットワークを作り直し全端末の移行を推奨</text>
+<rect x="64" y="230" width="236" height="100" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="182" y="291" font-size="30" text-anchor="middle" fill="#c4501a" font-weight="bold">攻撃者</text>
+<line x1="304" y1="280" x2="370" y2="280" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="380" y="190" width="420" height="180" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="590" y="255" font-size="34" text-anchor="middle" font-weight="bold">コントローラ鍵</text>
+<text x="590" y="305" font-size="26" text-anchor="middle" fill="#5d6962">ネットワークの設定と</text>
+<text x="590" y="342" font-size="26" text-anchor="middle" fill="#5d6962">参加端末を管理する鍵</text>
+<line x1="804" y1="270" x2="870" y2="232" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="804" y1="290" x2="870" y2="328" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="880" y="190" width="340" height="80" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1050" y="241" font-size="30" text-anchor="middle" fill="#c4501a">設定の改ざん</text>
+<rect x="880" y="290" width="340" height="80" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1050" y="341" font-size="30" text-anchor="middle" fill="#c4501a">不正な端末の追加</text>
+<text x="640" y="415" font-size="26" text-anchor="middle" fill="#5d6962">管理側が破られると、つながる全端末に影響</text>
+<rect x="48" y="445" width="368" height="130" rx="12" fill="#e3eeda"/>
+<text x="232" y="500" font-size="26" text-anchor="middle">使われた証拠は</text>
+<text x="232" y="540" font-size="26" text-anchor="middle">まだ確認されていない</text>
+<rect x="456" y="445" width="368" height="130" rx="12" fill="#e3eeda"/>
+<text x="640" y="500" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">推奨：ネットワークを</text>
+<text x="640" y="540" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">作り直し全端末を移す</text>
+<rect x="864" y="445" width="368" height="130" rx="12" fill="#e3eeda"/>
+<text x="1048" y="500" font-size="26" text-anchor="middle">影響は旧管理画面の</text>
+<text x="1048" y="540" font-size="26" text-anchor="middle">利用者のみとの見方</text>
+<text x="64" y="640" font-size="26" fill="#5d6962">※記事本文は取得できず、議論のコメントから分かる範囲</text>
+</g>
+</svg>

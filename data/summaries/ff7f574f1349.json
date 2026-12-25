@@ -1,0 +1,26 @@
+{
+ "id": "ff7f574f1349",
+ "url": "https://grugbrain.dev/",
+ "title": "The Grug Brained Developer (2022)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51049398",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:14:17Z",
+ "status": "ok",
+ "reading_minutes": 20,
+ "summary": "この記事は2022年に公開されたソフトウェア開発のエッセイで、2026年に Hacker News で再び話題になりました。筆者は自分を「頭のよくない原始人の開発者（grug）」に見立て、たどたどしい原始人口調で長年の経験から得た教訓を語ります。いちばんの主張は、最大の敵は複雑さだということです。複雑さは、善意の開発者やプロジェクトマネージャーが気づかないうちにコードへ持ち込む悪霊として描かれています。\n\n対策として筆者が挙げるのは次のようなものです。機能や抽象化（共通部分をまとめて隠す設計）の要求に「ノー」と言うこと。断れないときは、2割のコードで8割の価値を出す解決策にすること。プロジェクトの初期にはコードを分割せず、外とのやり取りが少ない自然な切れ目が見えてくるまで待つこと。テストは、単体テストやエンドツーエンドテスト（システム全体を通して動かす試験）よりも、その中間にある結合テストを重視すること。ほかにも、大規模なリファクタリング（動作を変えずにコードを整理し直すこと）の危険、理由が分からない仕組みをむやみに壊さない姿勢、デバッガやログへの投資、早すぎる最適化をしないこと、使う側の目線で設計した API などが取り上げられています。\n\n後半では、フロントエンドを過剰に複雑にする流行を批判します。また、先輩が人前で、これは自分には難しすぎると認めることの大切さを説き、誰もが自分は偽物だと感じながら働いているという話で締めくくっています。",
+ "points": [
+  "ソフトウェアの最大の敵は複雑さで、それを防ぐ一番の武器は断ることだとしている",
+  "断れないときは、2割のコードで8割の価値を出す解決策をすすめている",
+  "コードの分割は急がず、自然な切れ目が見えてから行うべきだとしている",
+  "テストは単体テストやエンドツーエンドテストより、その中間の結合テストを重視している",
+  "フロントエンドの複雑化や行き過ぎた抽象化、大規模なリファクタリングに注意を促している"
+ ],
+ "why_you": "一致したトピックはありませんが、設計やテスト、コードの保守のしかたについての実践的な教訓をユーモアを交えて学べる、定番の読み物です。",
+ "discussion": "多くのコメントは、文体を楽しみつつ内容に強く共感していて、新人が最初に読むべきだという声や、チームに印刷して配ったという声もあります。目立つ論点は LLM の時代とのつながりです。AI エージェント向けの指示ファイルにすべきだという意見がある一方で、AI が書いたコードの誤りは見つけにくいという警戒の声や、AI が保守するなら複雑さは問題にならないのではという問いかけもあります。批判的な意見としては、原始人口調は幼稚だというもの、そもそも複雑さとは何かが曖昧だというもの、スパゲッティ化したコードの多くは抽象化が多すぎるのではなく少なすぎた結果だというものがあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">複雑さという悪霊と戦う武器</text><rect x=\"440\" y=\"270\" width=\"320\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"600\" y=\"348\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">複雑さ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"130\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"190\">断る</text><rect x=\"820\" y=\"130\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"190\">80/20の解決策</text><rect x=\"60\" y=\"440\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"500\">切れ目を待って分割</text><rect x=\"820\" y=\"440\" width=\"320\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"500\">結合テスト重視</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"><line x1=\"380\" y1=\"200\" x2=\"450\" y2=\"275\"/><line x1=\"820\" y1=\"200\" x2=\"750\" y2=\"275\"/><line x1=\"380\" y1=\"470\" x2=\"450\" y2=\"395\"/><line x1=\"820\" y1=\"470\" x2=\"750\" y2=\"395\"/></g><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">単純さを保つことが最優先</text></svg>",
+ "diagram_caption": "複雑さを抑えるために筆者が挙げる主な手段",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "64097295300f",
+ "url": "https://www.ycombinator.com/companies/collectwise/jobs/uKvLGxS-senior-software-engineer-machine-learning-infrastructure",
+ "title": "CollectWise (YC F24) Is Hiring",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51046929",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T22:10:06Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "CollectWise は、Y Combinator（米国の著名なスタートアップ支援プログラム）の 2024 年秋期に採択されたスタートアップです。生成 AI を使って債権回収の連絡業務を自動化しています。同社は、米国だけで 350 億ドルの市場があり、自社の AI エージェントは人間の担当者の 2 倍の成果をはるかに低いコストで出しているとしています。また、1 年あまりで年換算 300 万ドルの売上規模に達し、消費者への電話をこれまでに 1 億 2,000 万件以上扱ったと説明しています。この記事は、機械学習とインフラを担当するシニアソフトウェアエンジニアの求人です。\n\n仕事の中心は、数百万人の消費者ごとに回収率をできるだけ高めながら、コストを抑えるという最適化の問題です。具体的には、各消費者が支払う見込みを予測するモデル（propensity-to-pay）を作ります。そのうえで、連絡の頻度、時間帯、電話やメッセージなどの手段の組み合わせを一人ずつ決める仕組みを作ります。さらに、消費者の反応を見ながら戦略を更新し続ける仕組みも担当します。A/B テスト（2 つのやり方を比べて効果を測る実験）などで改善の効果を測ることも役割に含まれます。\n\nもう一方の柱はバックエンドです。数千万件の連絡を確実に実行するためのスケジューリング基盤や分散システムを作ります。ここでは、送信量の上限（レート制限）への対応、失敗時の再送、優先順位付け、アカウントの状態変化への即時の対応などを扱います。応募条件は、機械学習とバックエンドの両方で 3 年以上の経験があることと、Python または Node.js、AWS、SQL を使えることです。年収は 20 万〜30 万ドル、株式は 0.2〜0.75% と提示されています。",
+ "points": [
+  "YC F24 採択の CollectWise が、ML とインフラ担当のシニアエンジニアを募集している。",
+  "同社は、生成 AI による債権回収で人間の 2 倍の成果を出していると主張している。",
+  "支払い見込みを予測し、連絡の頻度・時間帯・手段を一人ずつ最適化するのが中心業務。",
+  "数千万件の連絡を確実に実行する分散スケジューリング基盤の設計も担当する。",
+  "年収は 20万〜30万ドル、株式は 0.2〜0.75% と提示されている。"
+ ],
+ "why_you": "AWS 上で数千万件の連絡を処理するスケジューリング基盤やデータパイプラインを作る仕事なので、インフラ・クラウドへの関心と直接つながります。レート制限、再送、可観測性といった、大規模なバックエンドで実際に起きる課題が並んでいるのも参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">募集職種が担う意思決定の流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"220\" width=\"250\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"165\" y=\"275\">支払履歴・</text><text x=\"165\" y=\"315\">行動データ</text><rect x=\"335\" y=\"220\" width=\"250\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"460\" y=\"275\">支払い見込みを</text><text x=\"460\" y=\"315\">予測</text><rect x=\"630\" y=\"220\" width=\"250\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"755\" y=\"265\">頻度・時間帯・</text><text x=\"755\" y=\"305\">手段を最適化</text><rect x=\"925\" y=\"220\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1045\" y=\"275\">大規模に</text><text x=\"1045\" y=\"315\">連絡を実行</text></g><line x1=\"290\" y1=\"285\" x2=\"330\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"585\" y1=\"285\" x2=\"625\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"880\" y1=\"285\" x2=\"920\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><path d=\"M1045,350 L1045,470 L165,470 L165,355\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"605\" y=\"520\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">反応を取り込み戦略を更新</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">回収率を上げつつコストを抑える</text></svg>",
+ "diagram_caption": "予測・最適化・実行・フィードバックの循環",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

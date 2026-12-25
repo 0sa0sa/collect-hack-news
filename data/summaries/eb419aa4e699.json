@@ -1,0 +1,26 @@
+{
+ "id": "eb419aa4e699",
+ "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
+ "title": "Coinbase Hack – $80M+ Stolen",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51049880",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:15:57Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "暗号資産取引所の Coinbase は12月25日、X の公式サポートアカウントで、プラットフォームのバグを突かれて会社の資金が盗まれたことを認めました。同社は「Coinbase のシステムやアカウントへのアクセスはなかった」としており、盗まれたのは会社資金の「ごく一部」で、顧客の資産や会社の業務には影響がないとしています。バグはすでに修正済みで、犯人の追跡と資金の回収を進めているとのことです。ただし、どの機能にバグがあったのか、いつからあったのかは明かしていません。\n\nこの発表の前に、同じ人物のものとみられる複数のウォレット（暗号資産の保管先）から、数時間で約8,000万ドル相当が引き出されたという報告が出ていました。引き出された資産の大半は USDC（米ドルと連動するステーブルコイン）で、ほかに少量の cbBTC（Coinbase がビットコインを包んで発行するトークン）が含まれ、その後約38,000 ETH と1,870万 DAI に交換されたとされます。Coinbase はこの8,000万ドルという額を認めておらず、報告された引き出しのすべてがバグによるものかどうかも説明していません。\n\n記事は背景として、顧客資産の99%以上をコールドストレージ（秘密鍵をネットから切り離した保管）に置く同社の管理体制や、12月に公表された本人確認委託先 AU10TIX の情報漏えい、量子計算機への対策を進める鍵の移行計画にも触れています。",
+ "points": [
+  "Coinbase はプラットフォームのバグを突かれ、会社資金が盗まれたと認めた",
+  "同社はシステムやアカウントへの侵入はなく、顧客資産にも影響はないとしている",
+  "報告では約8,000万ドルが引き出されたが、Coinbase はこの額を認めていない",
+  "引き出された USDC などは約38,000 ETH と1,870万 DAI に交換されたとされる",
+  "バグは修正済みだが、どの機能の欠陥だったかは公表されていない"
+ ],
+ "why_you": "一致した興味トピックはありませんが、大手取引所でソフトウェアのバグが直接の資金流出につながった事例として、セキュリティの話題に関心のある人には参考になります。",
+ "discussion": "目立ったのは、Coinbase の説明への皮肉です。「システムではなくプラットフォームだから大丈夫」という言い回しを揶揄したり、四半期の調整後純利益と同じくらいの額を「少額」と呼べるのかと疑問を投げたりするコメントがありました。「自分で鍵を持たなければ自分のコインではない」という定番の主張も繰り返されています。一方で、8,000万ドルという額は X 上の観測者がつけたもので、Coinbase の言う「少額」と同じものかは確かではないと冷静に指摘する人もいました。AI を使った攻撃やAI任せの開発と結びつける意見もありましたが、AI が関わったという情報はないと断るコメントもあります。ほかに、セルフカストディ（自分で資産を管理すること）の難しさを語る声や、暗号資産全体を否定する声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">報告された流れと Coinbase の説明</text><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"150\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">プラットフォーム</text><text x=\"210\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">のバグ</text><line x1=\"360\" y1=\"225\" x2=\"440\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"150\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">USDC・cbBTC</text><text x=\"600\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">を引き出し</text><line x1=\"750\" y1=\"225\" x2=\"830\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"150\" width=\"300\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"990\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">約38,000 ETH</text><text x=\"990\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">と1,870万 DAI</text><rect x=\"60\" y=\"380\" width=\"520\" height=\"220\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">報告</text><text x=\"320\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">数時間で約8,000万ドル</text><text x=\"320\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">額は同社未確認</text><rect x=\"620\" y=\"380\" width=\"520\" height=\"220\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">Coinbase の説明</text><text x=\"880\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">会社資金の一部のみ</text><text x=\"880\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">顧客資産は無事</text></svg>",
+ "diagram_caption": "バグ経由の引き出しと、報告額・同社説明の食い違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

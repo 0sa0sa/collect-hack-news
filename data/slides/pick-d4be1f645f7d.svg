@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">Rogue：拒否方向を使わないモデル編集</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">拒否時に働くニューロンを90°回転させ、拒否応答を減らす</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="230" width="170" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="133" y="274" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">生成</text>
+<text x="133" y="314" font-size="26" fill="#5d6962" text-anchor="middle">回答を作る</text>
+
+<rect x="248" y="230" width="170" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="333" y="274" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">判定</text>
+<text x="333" y="314" font-size="26" fill="#5d6962" text-anchor="middle">拒否か審査</text>
+
+<rect x="448" y="230" width="170" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="533" y="274" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">採点</text>
+<text x="533" y="314" font-size="26" fill="#5d6962" text-anchor="middle">上位を選ぶ</text>
+
+<rect x="648" y="230" width="170" height="104" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="733" y="274" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">回転</text>
+<text x="733" y="314" font-size="26" fill="#5d6962" text-anchor="middle">2列を90°</text>
+
+<line x1="220" y1="282" x2="245" y2="282" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="420" y1="282" x2="445" y2="282" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="620" y1="282" x2="645" y2="282" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M733,336 L733,372 L133,372 L133,340" fill="none" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<text x="433" y="414" font-size="26" fill="#17211b" text-anchor="middle">繰り返し、損失増が上限0.32に近づくと停止</text>
+<text x="433" y="456" font-size="26" fill="#5d6962" text-anchor="middle">※ニューロン＝層の中の個々のユニット</text>
+
+<rect x="860" y="230" width="372" height="236" rx="12" fill="#e3eeda"/>
+<text x="1046" y="278" font-size="26" fill="#17211b" text-anchor="middle">Qwen4で要求どおり回答</text>
+<text x="1046" y="370" font-size="80" font-weight="bold" fill="#2f6b12" text-anchor="middle">144/156</text>
+<text x="1046" y="432" font-size="26" fill="#5d6962" text-anchor="middle">MMLU-Pro 84.0→83.0</text>
+
+<line x1="48" y1="494" x2="1232" y2="494" stroke="#d8ded9" stroke-width="2"/>
+<rect x="56" y="526" width="16" height="16" fill="#2f6b12"/>
+<text x="90" y="544" font-size="28" fill="#17211b">拒否方向は使わず、ニューロン単位で編集</text>
+<rect x="56" y="580" width="16" height="16" fill="#2f6b12"/>
+<text x="90" y="598" font-size="28" fill="#17211b">90°回転なので行列の特異値は変わらない</text>
+<rect x="56" y="634" width="16" height="16" fill="#c4501a"/>
+<text x="90" y="652" font-size="28" fill="#17211b">符号反転で出る「逆向きの回答」を避ける</text>
+</g>
+</svg>

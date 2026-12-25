@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="102" font-size="52" font-weight="bold">どの言語でも光らせる3Dツリー</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12" font-weight="bold">パターンは座標を読み色を出すだけ。どの言語でも書ける</text>
+<line x1="48" y1="186" x2="1232" y2="186" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="215" width="240" height="180" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="168" y="272" font-size="28" font-weight="bold" text-anchor="middle">座標CSV</text>
+<text x="168" y="322" font-size="26" text-anchor="middle" fill="#5d6962">LEDの3D位置</text>
+<text x="168" y="362" font-size="26" text-anchor="middle" fill="#5d6962">を記録</text>
+<rect x="362" y="215" width="240" height="180" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="482" y="272" font-size="28" font-weight="bold" text-anchor="middle" fill="#2f6b12">パターン</text>
+<text x="482" y="322" font-size="26" text-anchor="middle">好きな言語で</text>
+<text x="482" y="362" font-size="26" text-anchor="middle">色を出力</text>
+<rect x="677" y="215" width="240" height="180" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="797" y="272" font-size="28" font-weight="bold" text-anchor="middle">制御プログラム</text>
+<text x="797" y="322" font-size="26" text-anchor="middle" fill="#5d6962">Raspberry Pi 5</text>
+<text x="797" y="362" font-size="26" text-anchor="middle" fill="#5d6962">で順に実行</text>
+<rect x="992" y="215" width="240" height="180" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1112" y="272" font-size="28" font-weight="bold" text-anchor="middle">ツリー</text>
+<text x="1112" y="322" font-size="26" text-anchor="middle" fill="#5d6962">LED 1000個</text>
+<text x="1112" y="362" font-size="26" text-anchor="middle" fill="#5d6962">その色で光る</text>
+<line x1="294" y1="305" x2="356" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="608" y1="305" x2="671" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="923" y1="305" x2="986" y2="305" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="48" y="436" font-size="26" fill="#5d6962">パターンはDocker（実行環境ごと持ち運べるソフトの包み）で配布</text>
+<rect x="48" y="462" width="330" height="210" rx="14" fill="#e3eeda"/>
+<text x="213" y="580" font-size="112" font-weight="bold" text-anchor="middle" fill="#2f6b12">1000</text>
+<text x="213" y="638" font-size="30" text-anchor="middle">個のLEDを制御</text>
+<circle cx="428" cy="502" r="9" fill="#2f6b12"/>
+<text x="452" y="512" font-size="28">2進数の点滅を8方向から撮り3D位置決め</text>
+<circle cx="428" cy="567" r="9" fill="#2f6b12"/>
+<text x="452" y="577" font-size="28">座標を読み色を書き出すだけの簡単な仕組み</text>
+<circle cx="428" cy="632" r="9" fill="#2f6b12"/>
+<text x="452" y="642" font-size="28">Scratch風の言語で高校生・小学生も参加</text>
+</g>
+</svg>

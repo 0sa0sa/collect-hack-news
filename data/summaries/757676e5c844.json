@@ -1,0 +1,26 @@
+{
+ "id": "757676e5c844",
+ "url": "https://mgba.io/2026/12/23/mgba-0.11.0/",
+ "title": "mGBA 0.11.0",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/zofm3d/mgba_0_11_0",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:14:46Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "GBA（ゲームボーイアドバンス）とゲームボーイのエミュレーター（別の機械の動作をソフトで再現するプログラム）である mGBA の新版 0.11.0 が公開された。前の版から4年以上かかり、変更は約1,500件にのぼる。多くは目に見えない整理だが、目立つ新機能もいくつかある。\n\n中心は Lua スクリプト（利用者が書ける小さなプログラム）の大幅な拡張だ。画像を作って加工する機能、ゲーム画面の上や横に絵を重ねて表示する Canvas、キーボード・マウス・コントローラーの入力を直接読む機能、デバッガー（プログラムの動きを止めて調べる道具）との連携が加わった。ほかに、ゲーム画面の周りに好きな画像を置ける枠の機能、どのメモリがどう読み書きされたかを記録する「メモリアクセスロガー」、画面を開かずに自動テストを回せる mgba-headless も入った。通信ケーブルで2台をつなぐ遊び方（リンクプレイ）は不安定だったため作り直され、将来のネット対戦の土台になるという。3DS と Vita では、ホーム画面から1本のゲームを直接起動できるランチャー（フォワーダー）も作れるようになった。\n\n開発者は、中心となる開発者は自分1人で時間も限られていると述べ、次の版はもっと小さくすると言う。RetroAchievements（昔のゲームに実績機能を足すサービス）への対応などを優先する予定だ。また、生成AIでコードを書かない方針をはっきり示した。理由として、生成AIは作り手のコミュニティを壊すこと、出てくるコードの質が自分の基準に届かず、直すほうが手間がかかることを挙げている。",
+ "points": [
+  "mGBA 0.11.0 は前の版から4年以上かけて公開され、約1,500件の変更を含む",
+  "Lua スクリプトで画像描画、画面への重ね表示、ユーザー入力の取得ができるようになった",
+  "メモリアクセスロガーや範囲ウォッチポイントなど、開発者向けの調べる道具が増えた",
+  "GBA のリンクプレイを作り直し、将来のネット対戦の土台にした",
+  "開発者は燃え尽きへの答えにはならないとして、生成AIを使わない方針を明言した"
+ ],
+ "why_you": "一致した興味トピックはないが、長く続くオープンソースを1人で保守する難しさと、生成AIを開発に使うことへの反対意見がはっきり書かれており、ソフトウェア開発全般に関心がある読者には読みどころがある。",
+ "discussion": "渡されたコメントは1件だけで、議論が広がったわけではない。そのコメントは、自分も以前 DS（GBA の延長にあたる携帯機）のエミュレーターを作ろうとして、GBA 部分がある程度動いたところでやめた経験を語っている。そのうえで、GBA エミュレーターの開発が今も続いていること、そしてレトロゲームの世界に生成AIの流行に乗らず、好きなことを地道に続ける人がいることを歓迎している。本文の生成AIを使わない姿勢に賛同する見方だが、反対意見は渡されていないので、賛否の分かれ方は分からない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">mGBA 0.11.0 の主な変更</text><rect x=\"440\" y=\"280\" width=\"320\" height=\"110\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"600\" y=\"332\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#ffffff\" text-anchor=\"middle\">mGBA 0.11.0</text><text x=\"600\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">約1,500件の変更</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"120\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"230\" y=\"170\">Lua スクリプト拡張</text><text x=\"230\" y=\"210\" fill=\"#5d6962\">画像・重ね表示・入力</text><rect x=\"800\" y=\"120\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"970\" y=\"170\">開発者向け機能</text><text x=\"970\" y=\"210\" fill=\"#5d6962\">メモリ記録・自動テスト</text><rect x=\"60\" y=\"440\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"230\" y=\"490\">リンクプレイ刷新</text><text x=\"230\" y=\"530\" fill=\"#5d6962\">ネット対戦の土台</text><rect x=\"800\" y=\"440\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"970\" y=\"490\">枠・フォワーダー</text><text x=\"970\" y=\"530\" fill=\"#5d6962\">3DS / Vita で直接起動</text></g><g stroke=\"#5d6962\" stroke-width=\"4\"><line x1=\"400\" y1=\"200\" x2=\"470\" y2=\"280\"/><line x1=\"800\" y1=\"200\" x2=\"730\" y2=\"280\"/><line x1=\"400\" y1=\"480\" x2=\"470\" y2=\"390\"/><line x1=\"800\" y1=\"480\" x2=\"730\" y2=\"390\"/></g><text x=\"600\" y=\"630\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">方針: 生成AIは使わない</text></svg>",
+ "diagram_caption": "0.11.0 の4つの柱と生成AIを使わない方針",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

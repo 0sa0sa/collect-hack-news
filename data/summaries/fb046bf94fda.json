@@ -1,0 +1,26 @@
+{
+ "id": "fb046bf94fda",
+ "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+ "title": "A proposal for a new KDE design system",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51046184",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:13:18Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "KDE Plasma（Linux向けのデスクトップ環境）とそのアプリ向けに、開発者の一人が個人として新しい見た目の体系「Tokamak」を提案した記事です。筆者は、KDEとして決めたことではなく自分の案だと断っています。画面を4種類の「素材」で組み立てるのが基本です。窓の背景のように常に表示される不透明なPastel、メニューやポップアップに使う、背後をぼかした半透明のFrost、ボタンなど直接触る部品で、ポインタが近づくと光るGlaze、操作中の要素の周りをぼかして目立たせるVeilの4つです。\n\n動きの規則も細かく決めています。位置や大きさの変化にはばね（行き過ぎず跳ね返らない動き）を使い、色だけの変化はフェードにします。斜めの移動は直線でなく弧を描き、メニューは開いた元の要素から伸び出て、そこへ戻るように閉じます。画面の切り替えは進む方向に合わせてずらします。アイコンは、操作や状態を表す線画のシンボリックアイコンと、アプリやフォルダを表すカラーアイコンに分け、それぞれ描き方を定めています。\n\n実装は筆者の手元のブランチでもう動いていて、試せるISOイメージもあります。CSSでアプリを描くUnionを拡張して複数の影・グラデーション・アニメーションに対応させ、ウィンドウマネージャのKWinでは窓ごとのぼかしやVeilの効果を追加しました。Qtやいくつかのアプリにも手を入れています。ただし、KDEにはまだ何も提出しておらず、提出するかどうかは反響しだいだとしています。",
+ "points": [
+  "KDE向けの個人の提案で、KDEの公式な方針ではない",
+  "画面をPastel・Frost・Glaze・Veilの4つの素材で組み立てる",
+  "動きはばねとフェードで表し、弧を描く移動や元の要素から開く動きを決めている",
+  "見た目はCSSファイルとアイコン、配色だけで定義し、Union・KWin・Qtを拡張して実現",
+  "変更はまだKDEに提出しておらず、反響を見て決める"
+ ],
+ "why_you": "見た目を素材・動き・アイコンという部品に分けて規則化し、描画エンジンやウィンドウマネージャにどう責任を割り振るかを示しているので、設計・アーキテクチャの例として読めます。",
+ "discussion": "全体としては好意的な声が多く、特にどの方向から現れるかが分かるアニメーションと、Oxygen系の柔らかいシンボリックアイコンが評価されています。今の見た目を大きく変えない段階的な改良なので、既存の利用者も迷わないという意見もあります。一方で、見た目を飾っただけで、KDEの本当の問題である余白の使い方や一貫性のなさには手を付けていないという批判や、Windows 11に似ているという指摘があります。ほかにも、フォルダアイコンの読みにくさ、ボタンらしく見えないこと、画面の端から離れたタスクバーはフィッツの法則（端に置くと狙いやすい）に反するのではという懸念、アニメーションを切りたいという声が出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='90' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Tokamakを形づくる4つの素材</text><rect x='40' y='170' width='260' height='360' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='170' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>Pastel</text><text x='170' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>不透明な面</text><text x='170' y='400' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>窓の背景</text><text x='170' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>サイドバー</text><rect x='325' y='170' width='260' height='360' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='455' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>Frost</text><text x='455' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ぼかし半透明</text><text x='455' y='400' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>メニュー</text><text x='455' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>パネル・通知</text><rect x='615' y='170' width='260' height='360' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='745' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>Glaze</text><text x='745' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>触る部品</text><text x='745' y='400' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ボタン・タブ</text><text x='745' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ポインタで光る</text><rect x='900' y='170' width='260' height='360' rx='16' fill='#ffffff' stroke='#2f6b12' stroke-width='3' stroke-dasharray='12 8'/><text x='1030' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>Veil</text><text x='1030' y='340' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>周りをぼかす</text><text x='1030' y='400' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>操作中の窓や</text><text x='1030' y='445' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>メニューを強調</text><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>すべてCSSで定義し、Union・KWinが描く</text></svg>",
+ "diagram_caption": "Tokamakの4素材と、それぞれの使いどころ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

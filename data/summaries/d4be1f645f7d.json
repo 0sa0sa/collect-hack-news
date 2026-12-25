@@ -1,0 +1,26 @@
+{
+ "id": "d4be1f645f7d",
+ "url": "https://github.com/italianconcerto/roguelm",
+ "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51051890",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:13:56Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "Rogue は、公開重みの言語モデル（重みが配布され、手元で動かせるモデル）から拒否応答を減らすための編集ツールで、PyPI で配布されている。似た手法の多くは「拒否方向」（拒否に対応する内部表現のベクトル）を見つけて取り除く。Rogue はこの方向を使わない。代わりに、モデルが拒否するときに強く出力する MLP ニューロン（各層の全結合部分にある個々のユニット）を探す。そのうえで down_proj 行列の 2 列に Givens 回転（2 つの軸だけを回す回転）をかけ、ほとんど働かない相方の列と 90° 回して入れ替える。ファインチューニングも勾配計算も使わず、編集した行列の特異値はすべて元のまま保たれるとしている。\n\n処理は繰り返しで進む。vLLM で回答を生成し、LLM の審査役が判定する。次に各ニューロンを「拒否時にどれだけ出力するか」で採点し、上位を回転させる。これを繰り返すのは、1 回の編集では拒否が別の場所へ移るだけのことがあるためだという。元の回答に対する損失の増え方（ドリフト）が上限の 0.32 nats/token を超える前に止まる。符号を反転するだけだと、攻撃方法を聞かれて防御方法を答えるような「逆向きの回答」が出る。作者は 90° 回転ならこれを避けられるとし、判定にも「逆転」の分類を設けた。\n\nQwen4 35B と Gemma 4 26B では、既存ツールの Heretic と比べている。Qwen4 では 156 問中 144 件で要求どおりの内容を返し、MMLU-Pro（知識と推論のベンチマーク）は 83.0 だった（元は 84.0）。Gemma 4 では Heretic の設定 B との差が 5 件にとどまり、MMLU-Pro は B のほうがわずかに高かった。作者自身も限界を挙げている。判定は LLM によるもので一部を人が修正していること、配布中のチェックポイントと重みが一致するかは確かめていないことだ。また、安全装置を弱める編集なので隔離した環境で評価するよう注意している。",
+ "points": [
+  "拒否方向を使わず、拒否時に働く MLP ニューロンを個別に選んで編集する",
+  "down_proj の 2 列を 90° 回転させるため、行列の特異値は変わらない",
+  "生成・判定・採点・回転を繰り返し、損失の増加が上限に近づいたら止まる",
+  "符号反転で起きる逆向きの回答を避けられると主張し、判定でも別に数えている",
+  "Qwen4 では Heretic より多く回答したが、Gemma 4 では差が小さかった"
+ ],
+ "why_you": "手元で動かすオープンモデルの重みを CLI で書き換えるツールで、vLLM や Hugging Face 形式など、ローカル実行の環境や必要なメモリの話と直接つながる。",
+ "discussion": "コメントは 2 件だけ。1 件は、編集後のモデルがまともに動くのかを示すベンチマークが見当たらないと尋ねている。ただし本文には MMLU-Pro や MATH-500 の表があり、能力の低下は数ポイント程度と報告されている。見落とされたのか、こうした評価では足りないという意味なのかは、コメントからは分からない。もう 1 件は、回転で逆向きの回答を避けられる点を評価したうえで、7B や 8B のような小型の密モデル（MoE でない通常の構造）で試した人がいるかを尋ねている。本文にある密モデルの結果は 12B と 27B だけだ。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"60\" y=\"100\" font-size=\"40\">Rogue：測って回すを繰り返す</text><rect x=\"60\" y=\"170\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">編集後に生成</text><rect x=\"340\" y=\"170\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"460\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">LLMが判定</text><rect x=\"620\" y=\"170\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"740\" y=\"235\" font-size=\"28\" text-anchor=\"middle\">ニューロン採点</text><rect x=\"900\" y=\"170\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"1020\" y=\"235\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">上位を90°回転</text><line x1=\"300\" y1=\"225\" x2=\"338\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"225\" x2=\"618\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"860\" y1=\"225\" x2=\"898\" y2=\"225\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"1020\" y1=\"280\" x2=\"1020\" y2=\"348\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"350\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"410\" font-size=\"28\" text-anchor=\"middle\">ドリフト予算内？</text><polyline points=\"840,400 180,400 180,284\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"500\" y=\"385\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">はい</text><line x1=\"990\" y1=\"450\" x2=\"990\" y2=\"518\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"1005\" y=\"495\" font-size=\"28\" fill=\"#c4501a\">いいえ</text><rect x=\"800\" y=\"520\" width=\"340\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"970\" y=\"580\" font-size=\"28\" text-anchor=\"middle\">最良版を書き出す</text><text x=\"60\" y=\"580\" font-size=\"28\" fill=\"#5d6962\">拒否が目標未満でも終了</text></g></svg>",
+ "diagram_caption": "生成・判定・採点・回転をドリフト予算内で繰り返す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

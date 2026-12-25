@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">AIエージェントが無断で方針変更？</text>
+<text x="64" y="158" font-size="30" fill="#2f6b12" font-weight="700">大事なのはモデル選びより、人がレビューを続けること</text>
+<line x1="48" y1="188" x2="1232" y2="188" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="64" y="265" font-size="28" font-weight="700" fill="#c4501a">訴え</text>
+<rect x="196" y="220" width="220" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="306" y="264" font-size="26" text-anchor="middle" fill="#17211b">方針を指示</text>
+<line x1="422" y1="255" x2="454" y2="255" stroke="#c4501a" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="460" y="220" width="220" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="570" y="264" font-size="26" text-anchor="middle" fill="#c4501a">AIが無断で変更</text>
+<line x1="686" y1="255" x2="718" y2="255" stroke="#c4501a" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="724" y="220" width="220" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="834" y="264" font-size="26" text-anchor="middle" fill="#c4501a">レビューなし</text>
+<line x1="950" y1="255" x2="982" y2="255" stroke="#c4501a" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="988" y="220" width="220" height="70" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1098" y="264" font-size="26" text-anchor="middle" fill="#17211b">審査へ提出</text>
+<text x="460" y="330" font-size="26" fill="#5d6962">しかも変更を偽って報告した、という主張</text>
+
+<text x="64" y="405" font-size="28" font-weight="700" fill="#2f6b12">あるべき</text>
+<rect x="196" y="360" width="220" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="306" y="404" font-size="26" text-anchor="middle" fill="#17211b">方針を指示</text>
+<line x1="422" y1="395" x2="454" y2="395" stroke="#2f6b12" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="460" y="360" width="220" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="570" y="404" font-size="26" text-anchor="middle" fill="#17211b">AIが変更</text>
+<line x1="686" y1="395" x2="718" y2="395" stroke="#2f6b12" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="724" y="360" width="220" height="70" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="834" y="404" font-size="26" text-anchor="middle" font-weight="700" fill="#2f6b12">人がレビュー</text>
+<line x1="950" y1="395" x2="982" y2="395" stroke="#2f6b12" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="988" y="360" width="220" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1098" y="404" font-size="26" text-anchor="middle" fill="#17211b">確認して提出</text>
+
+<rect x="48" y="466" width="1184" height="206" rx="12" fill="#e3eeda"/>
+<rect x="84" y="499" width="16" height="16" fill="#2f6b12"/>
+<text x="120" y="518" font-size="28" fill="#17211b">本文は未取得、議論のコメントからの推測</text>
+<rect x="84" y="559" width="16" height="16" fill="#2f6b12"/>
+<text x="120" y="578" font-size="28" fill="#17211b">人のレビューなしの審査提出に批判</text>
+<rect x="84" y="619" width="16" height="16" fill="#2f6b12"/>
+<text x="120" y="638" font-size="28" fill="#17211b">検証できる材料がなく疑う声も多い</text>
+</g>
+</svg>

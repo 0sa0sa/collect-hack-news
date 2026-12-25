@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">WPSの欠陥でルーターを無線から乗っ取る</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">ネット未接続でも、偽のWPS通信を送るだけで認証なしにroot権限を奪える</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="236" width="250" height="172" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="290" font-size="26" fill="#17211b" text-anchor="middle">無線機から</text>
+<text x="173" y="330" font-size="26" fill="#17211b" text-anchor="middle">偽WPSを注入</text>
+<text x="173" y="378" font-size="26" fill="#5d6962" text-anchor="middle">ネット接続不要</text>
+
+<rect x="359" y="236" width="250" height="172" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="290" font-size="26" fill="#17211b" text-anchor="middle">全体の長さを</text>
+<text x="484" y="330" font-size="26" fill="#17211b" text-anchor="middle">65535と偽る</text>
+<text x="484" y="378" font-size="26" fill="#5d6962" text-anchor="middle">検査をすり抜け</text>
+
+<rect x="670" y="236" width="250" height="172" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="290" font-size="26" fill="#17211b" text-anchor="middle">2048バイト</text>
+<text x="795" y="330" font-size="26" fill="#17211b" text-anchor="middle">の枠を超えて</text>
+<text x="795" y="378" font-size="26" fill="#17211b" text-anchor="middle">書き込まれる</text>
+
+<rect x="981" y="236" width="250" height="172" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1106" y="290" font-size="26" fill="#c4501a" text-anchor="middle">実行先が</text>
+<text x="1106" y="330" font-size="26" fill="#c4501a" text-anchor="middle">書き換わり</text>
+<text x="1106" y="378" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">rootで実行</text>
+
+<g fill="#2f6b12">
+<rect x="306" y="317" width="26" height="10"/><polygon points="332,308 351,322 332,336"/>
+<rect x="617" y="317" width="26" height="10"/><polygon points="643,308 662,322 643,336"/>
+<rect x="928" y="317" width="26" height="10"/><polygon points="954,308 973,322 954,336"/>
+</g>
+
+<circle cx="62" cy="510" r="7" fill="#2f6b12"/>
+<text x="84" y="520" font-size="28" fill="#17211b">長さの申告を偽ると検査を迂回できる</text>
+<circle cx="62" cy="575" r="7" fill="#2f6b12"/>
+<text x="84" y="585" font-size="28" fill="#17211b">メモリ保護がなく即座にroot実行</text>
+<circle cx="62" cy="640" r="7" fill="#2f6b12"/>
+<text x="84" y="650" font-size="28" fill="#17211b">既存PoCの移植で変更は番地1つ</text>
+
+<rect x="820" y="456" width="412" height="216" rx="12" fill="#e3eeda"/>
+<text x="1026" y="592" font-size="120" font-weight="bold" fill="#2f6b12" text-anchor="middle">約3秒</text>
+<text x="1026" y="644" font-size="26" fill="#5d6962" text-anchor="middle">で認証なしに乗っ取り</text>
+</g>
+</svg>

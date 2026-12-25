@@ -1,0 +1,26 @@
+{
+ "id": "19c10bcb0369",
+ "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+ "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51051727",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:12:41Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Googleは、データセンター建設に必要な重い設備（冷却装置のチラー、発電機、変圧器など）の調達を追跡するため、社内向けのサプライチェーンAI基盤を作ったと公式ブログで紹介している。これらの設備は製造に9〜12か月以上かかり、1回分の納入が欠けるだけでサーバーホールの完成が遅れかねない。情報は十数のシステムにある100以上のデータ源に散らばっていた。そのため、運用担当者はシステムをまたぐ質問に答えにくく、社内ツールを作るエンジニアも正しい表を探す手間に苦しんでいた。\n\n基盤はADK（Googleのエージェント開発キット）、Gemini、BigQuery、Spanner、MCP（AIに外部の道具やデータをつなぐ共通規約）で作られている。中心にあるのは「概念ファースト」のルーターで、業務の概念ごとに、正式な表、必ず付ける絞り込み条件、どの時点のデータを使うかを、版管理された契約としてまとめている。AIが作ったSQLは、構文解析で検証され、利用者の権限に合わせて直されてから実行される。契約書の監査では、まず検索で候補を絞り、並列のワーカーが項目を抜き出し、最後にPythonで集計・検証する。同じ仕組みはRemote MCPでも公開され、IDEのコーディングエージェントも同じ権限管理の下で使える。\n\nGoogleによると、運用開始から数週間で、計画データの同期漏れのために納入済みのチラーが二重に数えられ、実際には足りていなかった問題を見つけた。指摘は人が確認し、発注の修正につながったという。ただし、効果の具体的な数値は示されていない。",
+ "points": [
+  "データセンター設備は製造に9〜12か月以上かかり、1回分の欠品でも建設が遅れうる",
+  "業務の概念ごとに正式な表と必須条件を定めた契約で、AIの誤った結合を防ぐ",
+  "生成されたSQLは構文解析で検証し、利用者の権限に合わせて直してから実行する",
+  "同じ仕組みをRemote MCPで公開し、IDEのコーディングAIからも使えるようにした",
+  "同期漏れで隠れていたチラー不足を見つけ、人の確認を経て発注を修正したという"
+ ],
+ "why_you": "ADKとMCPを使い、運用担当向けのチャットとIDEのコーディングエージェントの両方を、同じ統制レイヤーで支えた企業での実例です。LLMにスキーマや業務ルールをどう渡すかを考えるうえで参考になります。",
+ "discussion": "トップレベルのコメントは1件だけです。その組織で数年働いていたという人が、AIの良い使い方だと評価しています。この人によれば、もともと計画と調達のシステムがばらばらで使い勝手がひどく、間違いが起きやすかったので、今より悪くなることはないとのことです。反対意見や技術的な疑問は出ておらず、議論は広がっていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">1つの統制レイヤーで2種類の利用者を支える</text><rect x=\"40\" y=\"170\" width=\"290\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"185\" y=\"235\" font-size=\"28\">運用チャット</text><rect x=\"40\" y=\"370\" width=\"290\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"185\" y=\"425\" font-size=\"28\">コーディングAI</text><text x=\"185\" y=\"470\" font-size=\"28\" fill=\"#5d6962\">Remote MCP経由</text><rect x=\"400\" y=\"150\" width=\"360\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"580\" y=\"210\" font-size=\"28\">2段階IAMの関門</text><rect x=\"400\" y=\"310\" width=\"360\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"580\" y=\"365\" font-size=\"28\" fill=\"#2f6b12\" font-weight=\"bold\">ADK概念ルーター</text><text x=\"580\" y=\"410\" font-size=\"28\">正式な表と必須条件</text><rect x=\"830\" y=\"150\" width=\"340\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1000\" y=\"205\" font-size=\"28\">構造化データの経路</text><text x=\"1000\" y=\"250\" font-size=\"28\" fill=\"#5d6962\">SQL検証→実行</text><rect x=\"830\" y=\"400\" width=\"340\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1000\" y=\"455\" font-size=\"28\">契約文書の経路</text><text x=\"1000\" y=\"500\" font-size=\"28\" fill=\"#5d6962\">検索→並列抽出</text><rect x=\"400\" y=\"530\" width=\"360\" height=\"90\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"580\" y=\"585\" font-size=\"28\">結果は人が確認</text><line x1=\"330\" y1=\"225\" x2=\"396\" y2=\"205\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"330\" y1=\"430\" x2=\"398\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"250\" x2=\"580\" y2=\"306\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"360\" x2=\"826\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"390\" x2=\"826\" y2=\"460\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"440\" x2=\"580\" y2=\"526\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "共通の権限関門と概念ルーターを経て、2つの経路でデータを扱う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

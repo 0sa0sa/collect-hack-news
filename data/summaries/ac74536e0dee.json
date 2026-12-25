@@ -1,0 +1,26 @@
+{
+ "id": "ac74536e0dee",
+ "url": "https://progklub.si/news/programmable-christmas-tree/",
+ "title": "A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51049564",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:13:05Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "スロベニアのリュブリャナ大学数学物理学部のプログラミングクラブが、数学系YouTuberのMatt Parker氏の企画に触発されて作った、プログラムで光り方を変えられるクリスマスツリーの紹介です。今年で4年目になり、毎年の恒例行事になっています。ツリーには1000個のRGB LED（WS2811という、1個ずつ色を指定できるLED）が付いています。各LEDに自分のIDを2進数で点滅させ、それを8方向から撮影して、全LEDの3次元の位置を割り出しました。\n\nこの企画の特徴は、アニメーション（パターン）をどのプログラミング言語でも書けるようにした点です。各パターンはDockerイメージ（実行環境ごと持ち運べるソフトの包み）にまとめます。中のプログラムはCSVファイルからLEDの座標を読み、各LEDの色を標準出力に書き出します。Raspberry Pi 5で動く制御プログラムがパターンを順に実行し、その出力どおりにLEDを光らせます。双方向に操作できるパターンにも対応しています。Webサイトではパターンの一覧と、ツリーのリアルタイムのシミュレーションを見られます。\n\nプログラミングに不慣れな人向けに、MicrosoftのMakeCodeを使ったScratch風のビジュアル言語「Jelkly」も作りました。実際に高校の授業で1年生がパターンを作り、小学校からも作品が届いたそうです。経験者向けには、Pyodide（ブラウザ内で動くWASM版Python）を使ったエディタ「Jelkonda」があります。ほかにもMinecraftサーバー上のシミュレーションや、Prometheus（システムの稼働状況を監視するツール）による監視まで用意しています。",
+ "points": [
+  "1000個のLEDを、2進数の点滅を8方向から撮影する方法で3次元に位置決めした",
+  "パターンはDockerイメージとして、どの言語でも書ける",
+  "座標CSVを読み、色を標準出力に書き出すだけの簡単な仕組み",
+  "Scratch風のJelklyで高校生や小学生もパターンを作った",
+  "ブラウザで動くPythonエディタやMinecraft上のシミュレーションもある"
+ ],
+ "why_you": "LEDの3次元座標をもとに空間的なアニメーションを作る点や、Webでツリーをリアルタイムにシミュレーションする点が、3D・Webグラフィックスへの関心と重なります。",
+ "discussion": "コメントは2件だけで、議論はあまり広がっていません。1件は作者側の投稿とみられ、マット・パーカー氏に触発されて4年目になったという経緯を説明しています。もう1件は、市販の安いクリスマスライトにも、アプリでスキャンして3次元の位置を取り、スマホで絵を描くと光る製品があると紹介しています。手作りの企画と既製品を比べる視点ですが、評価が割れるような議論にはなっていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\">パターンが光になるまで</text><rect x=\"40\" y=\"260\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"165\" y=\"325\" font-size=\"30\" text-anchor=\"middle\">座標CSV</text><text x=\"165\" y=\"368\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">LED 1000個</text><rect x=\"340\" y=\"260\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"465\" y=\"325\" font-size=\"30\" text-anchor=\"middle\">Docker</text><text x=\"465\" y=\"368\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">パターン</text><rect x=\"640\" y=\"260\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"765\" y=\"325\" font-size=\"30\" text-anchor=\"middle\">標準出力</text><text x=\"765\" y=\"368\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">各LEDの色</text><rect x=\"940\" y=\"260\" width=\"220\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1050\" y=\"325\" font-size=\"30\" text-anchor=\"middle\">Raspberry</text><text x=\"1050\" y=\"368\" font-size=\"30\" text-anchor=\"middle\">Pi 5</text><line x1=\"290\" y1=\"335\" x2=\"335\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"590\" y1=\"335\" x2=\"635\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"890\" y1=\"335\" x2=\"935\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"1050\" y1=\"410\" x2=\"1050\" y2=\"495\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"1050\" y=\"540\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">ツリーが光る</text><text x=\"465\" y=\"200\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">どの言語でも書ける</text><text x=\"465\" y=\"500\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Jelkly・Jelkondaで作成</text></g></svg>",
+ "diagram_caption": "Dockerのパターンが座標を読み、色を出力する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

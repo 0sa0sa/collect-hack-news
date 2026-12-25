@@ -1,0 +1,26 @@
+{
+ "id": "70ad6a817218",
+ "url": "https://news.ycombinator.com/item?id=51048950",
+ "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51048950",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:16:46Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルによると、投稿者はBitbucket（Atlassian社のGitリポジトリ・ホスティングサービス）で、何年も前に作ったリポジトリを警告なしに削除されたと訴えています。\n\nコメントによると、同じ目に遭った人は多いようです。対象は無料プランのワークスペース（リポジトリなどをまとめて置く単位）でした。6か月以上使われず無効化されたものが、恒久的に削除されたとみられます。削除後の通知メールは「情報提供のみ、対応は不要」という書き出しで、前年のコミュニティ投稿で告知済みだと説明していたそうです。事前に「無料ワークスペースの今後の変更」という件名のメールを1通受け取っていた人もいます。ただ、件名があいまいで見落としたという声が目立ちます。一方で、警告メールを複数受け取ったという人もいて、受け取り方には差があります。\n\n別のコメントは、Atlassianから届いた連絡を紹介しています。それによると、CLI（コマンドライン）からの利用が「活動」として数えられないバグがあり、誤って無効化されたワークスペースを復元するとのことです。サポートに問い合わせて、約1か月後に復元された例も報告されています。ただし、すべての削除が取り消されるのかは、コメントからは分かりません。",
+ "points": [
+  "本文は取得できず、要約はコメントのみに基づく",
+  "無料で長く使われていないワークスペースが恒久削除されたとみられる",
+  "事前の告知メールは件名があいまいで見落とした人が多い",
+  "CLIの利用を活動と数えないバグがあり、復元の連絡もあったという",
+  "ローカルのクローンではissueやPRの議論までは戻らないとの指摘がある"
+ ],
+ "why_you": "一致したトピックはありません。それでも、クラウドに置いたコードや資産をどう守るかは、開発者なら誰にでも関わる話題です。",
+ "discussion": "多くのコメントは、Atlassianの伝え方を批判しています。取り返しのつかない削除なのに、30日前・7日前・前日といった段階的な警告がなかった点が問題視されています。削除後の通知に「対応不要」と書いたことにも反発が集まりました。一方で、警告メールは届いていた、無料サービスが永続すると期待するほうが甘い、年末の休暇中にサポートの対応を期待するのは無理がある、という冷静な意見もあります。対策として多く挙がったのは、3-2-1バックアップ（3つの複製を2種類の媒体に置き、1つは別の場所に保管する方法）と自前ホスティングです。Forgejoのミラー機能による定期同期や、Software Heritageのアーカイブで探す方法も紹介されました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">コメントから見える削除の流れ</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"40\" y=\"230\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"165\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">告知メール</text><text x=\"165\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">件名があいまい</text><rect x=\"330\" y=\"230\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"455\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">6か月以上</text><text x=\"455\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">未使用で無効化</text><rect x=\"620\" y=\"230\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"745\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">恒久削除</text><text x=\"745\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">事後に通知</text><rect x=\"910\" y=\"230\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1035\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">一部は復元</text><text x=\"1035\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">判定にバグ</text><line x1=\"292\" y1=\"300\" x2=\"326\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"582\" y1=\"300\" x2=\"616\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"872\" y1=\"300\" x2=\"906\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"250\" y=\"470\" width=\"700\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"537\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">対策: 手元と別の場所に複製</text></svg>",
+ "diagram_caption": "コメントから再構成した削除の経緯と対策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

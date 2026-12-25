@@ -1,0 +1,26 @@
+{
+ "id": "765d055beac2",
+ "url": "https://pixelart.studio/",
+ "title": "Show HN: Open-source Pixel Art games harness",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51048456",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T22:09:53Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "pixelart.studio は、手元の AI エージェントにピクセルアート（ドット絵）風のゲームを作らせるための仕組みを公開したサイトです。サイトはこれを「AI のための参考書」と呼んでいます。AI はここで、良いドット絵の作り方を調べられます。中身は、運営者が作ったゲームの描画コード、ゲームをまるごと作る手順（レシピ）、短いガイドです。それを使ってどうゲームを組み立てるかは AI 側に任されています。流れは、AI が調べ、作り、利用者が遊んで直してほしい所を伝える、というものです。\n\n接続には MCP（AI アシスタントに外部の道具やデータをつなぐための共通の仕組み）を使います。Claude と Codex には、ターミナルに貼り付けるだけで登録できるコマンドが用意されています。ほかのクライアントでも、リモートの MCP サーバーとしてアドレスを登録すれば使えます。サインインはブラウザで行います。サイトによると、料金は無料で、ソースは GitHub で公開されています。できたゲームを売ることもできるとしています。\n\nサイトには、すべてコードで描かれた自作ゲームが 100 本以上並んでいます。嵐の電撃を誘導するゲームや、磁石の極を切り替えて飛ぶゲームなど、どれも仕掛けが一つずつ違い、ブラウザですぐに遊べるとしています。ただし、それぞれのゲームの出来やどこまで作り込まれているかは、本文からは分かりません。",
+ "points": [
+  "手元の AI に、ドット絵ゲームの作り方を調べさせる MCP サーバーを公開している",
+  "中身は、自作ゲームの描画コード、ゲームを作る手順、短いガイドの三つ",
+  "Claude や Codex にはコマンド 1 行で登録でき、ほかのクライアントでも使える",
+  "無料のオープンソースで、作ったゲームは売ってもよいとしている",
+  "コードで描いた自作ゲームが 100 本以上あり、ブラウザで遊べる"
+ ],
+ "why_you": "利用者が普段使っている AI エージェントやターミナルに MCP でつなぐ開発者向けの道具なので、開発者ツールやローカル実行への関心と重なります。",
+ "discussion": "反応は否定的なものが多めでした。目立ったのは、AI が量産した低品質なゲーム（いわゆるスロップ）が増えて、良い作品が埋もれてしまうという懸念です。実際に遊んだ人からは「技術デモのようで退屈」「スマホでは操作がうまくいかず、テストプレイしたのか疑問」といった具体的な不満が出ています。ほかにも、既存のエンジン（Bevy など）があるのに作り直す意味があるのか、という指摘がありました。サイトの文章が AI っぽいという声や、AI に作品の複製をさせない仕組みは簡単にかわされるだろうという皮肉もあります。一方で、「かわいい」「友人向けの記念ゲームを作りたい」と好意的な声も少しありました。また、絵をそろえる道具として欲しいのであって、ゲームを丸ごと作ってほしいわけではない、という線引きをする人もいます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">AI のための「参考書」でゲームを作る</text><rect x=\"60\" y=\"170\" width=\"340\" height=\"330\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"225\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">参考書（MCP）</text><text x=\"230\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">自作ゲームの描画コード</text><text x=\"230\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">ゲームを作る手順</text><text x=\"230\" y=\"440\" font-size=\"28\" text-anchor=\"middle\">短いガイド</text><rect x=\"470\" y=\"240\" width=\"260\" height=\"190\" rx=\"16\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"600\" y=\"320\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">あなたの AI</text><text x=\"600\" y=\"370\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">Claude・Codex など</text><rect x=\"800\" y=\"240\" width=\"340\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"320\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">ドット絵ゲーム</text><text x=\"970\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">ブラウザで遊べる</text><line x1=\"465\" y1=\"335\" x2=\"405\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"435\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">調べる</text><line x1=\"735\" y1=\"335\" x2=\"795\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"765\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">作る</text><path d=\"M970,435 C970,560 600,560 600,435\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"785\" y=\"600\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">遊んで、直してもらう</text></g></svg>",
+ "diagram_caption": "AI が参考書を調べて作り、遊んで直してもらう流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

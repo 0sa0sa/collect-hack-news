@@ -1,0 +1,25 @@
+{
+ "id": "511bd40e5f84",
+ "url": "https://abhi.now/blog/an-eink-keychain-thing/",
+ "title": "I Got an E-Ink Keychain Thing",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/tb7z1m/i_got_e_ink_keychain_thing",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:14:23Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "筆者はセキュリティエンジニアで、カラーの電子ペーパー（電力なしで表示を保てる画面）を載せたキーホルダーを手に入れた経緯を書いている。最初は鍵探し機能も持つ Kodak の製品を米国の友人宅宛てに予約したが、入荷待ちが続き、値段や実際に使うかどうかに迷い始めた。そこで中国から送ってくれる安い類似品を、本人も怪しいと認めるサイトで注文し、約20日で届いたという。\n\n届いたものは、電子ペーパーと基板を3Dプリントの樹脂に収めただけの厚さ4〜5mmほどの小さな板だった。電池も無線通信もGPSもない。スマートフォンの NFC（かざして使う近距離無線）から届く電力と信号で画像を一気に書き込み、そのあとは電子ペーパーの性質で電源なしに絵が残る仕組みになっている。\n\n販売元が案内する公式アプリは、位置情報、Bluetooth 機器、端末の識別情報など多くの権限への同意を求めた。筆者はそれを嫌い、書き込みの通信手順を解析して、LLM でコードを生成しながら「Pinku」という自作アプリを作った。ただし記事には、タグの入手先、コード、通信手順の詳しい中身は書かれていない。",
+ "points": [
+  "筆者は Kodak 製品の到着を待ちきれず、中国の怪しげなサイトから安い電子ペーパータグを買った",
+  "タグに電池や無線はなく、スマホの NFC で画像を書き込むと電源なしで表示が残る",
+  "公式アプリが求める権限が多すぎたため、通信手順を解析して自作アプリを作った",
+  "自作アプリのコードは LLM で生成したが、手順の詳細や入手先は記事にない"
+ ],
+ "why_you": "一致した興味トピックはないが、不要な権限を求める公式アプリを避け、プロトコル解析で自前のツールに置き換えた実例として、プライバシーや自作ツールに関心のある人には参考になると思われる。",
+ "discussion": "多くのコメントは好意的で、話は面白く、電池を使わず NFC だけで動く点が良いという声が目立つ。電子ペーパーは想像がふくらんで楽しい、鍵探し機能があれば買う理由にしやすい、という感想もあった。いちばん多かった不満は情報が足りないことで、タグの入手先、コード、書き込み手順に面白い点があったかが書かれておらず再現できない、という指摘が繰り返されている。あるコメントは、自分も似た NFC 電子ペーパーの出来の悪い公式アプリを LLM の助けで30分ほどで置き換えたと書き、気に入らないアプリを自作するのは LLM の良い使い道だと評価している。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">電池のいらない電子ペーパータグ</text><rect x=\"80\" y=\"200\" width=\"300\" height=\"220\" rx=\"20\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">スマートフォン</text><text x=\"230\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">自作アプリ Pinku</text><line x1=\"390\" y1=\"310\" x2=\"790\" y2=\"310\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"790,292 820,310 790,328\" fill=\"#2f6b12\"/><text x=\"605\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">NFC で画像を書き込む</text><text x=\"605\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">かざすだけ</text><rect x=\"830\" y=\"200\" width=\"290\" height=\"220\" rx=\"20\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"975\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">電子ペーパー</text><text x=\"975\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">キーホルダー</text><text x=\"975\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">電源なしで絵が残る</text><text x=\"230\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">権限の多い公式アプリ</text><text x=\"230\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">は使わない</text><text x=\"975\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">電池・無線・GPSなし</text></svg>",
+ "diagram_caption": "スマホの NFC で書き込み、電源なしで表示が残る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

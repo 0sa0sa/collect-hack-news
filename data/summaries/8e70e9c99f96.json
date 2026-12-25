@@ -1,0 +1,33 @@
+{
+ "id": "8e70e9c99f96",
+ "url": "https://www.phoronix.com/news/KDE-Tokamak-Design-Style",
+ "title": "New \"Tokamak\" Visual Style Shown For KDE Plasma - Phoronix",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/7vpva4/new_tokamak_visual_style_shown_for_kde",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T22:09:24Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "KDE Plasma（Linux 向けのデスクトップ環境）とそのアプリ向けに、KDE の開発者でデザイナーの Niccolò Venerandi 氏が、新しい見た目「Tokamak」を個人で設計した（記事では名前が「Vé」と略されている）。本人は「個人の提案で、KDE の決定ではない」と断っている。変更はまだ KDE 本体に出しておらず、すべての画面がモックアップどおりになったわけでもない。仕様ページ、アプリ 47 画面と Plasma 29 画面のモックアップ、実際に試せる ISO イメージを公開した。提出するかどうかは反応を見て決めるという。\n\n設計の中心は 4 つの「素材」だ。Pastel はウィンドウの背景に使う不透明な面。Frost はポップアップやパネル向けで、背景を強くぼかし、彩度などを補正したうえで色を重ねる。Glaze はボタンなど押せる要素の面で、ポインタが近づくと光る。Veil は、作業中の要素の周りを少しぼかして目立たせる。動きは、行き過ぎも跳ね返りもしない「ばね」を基本にする。動く距離で長さを決め、縦と横の速さを変えて弧を描かせ、開く要素は呼び出した元の場所から伸びる。アイコンにも細かな規則がある。\n\n実装として、CSS で Qt アプリを描く Union に複数の影・グラデーション・アニメーションを足した。KWin（ウィンドウを管理する部分）にはウィンドウごとのぼかしと、周りをぼかす新しい効果を加え、Qt のメニュー周りや Dolphin などのアプリも直した。スタイル自体は CSS、アイコン、配色だけでできているとしている。",
+ "points": [
+  "Tokamak は個人の提案で、KDE の決定ではなく、まだ KDE 本体に提出されていない",
+  "Pastel・Frost・Glaze・Veil の 4 素材で画面を組み立てる",
+  "跳ね返らないばね、弧を描く移動、元の場所から伸びる表示など、動きにも規則を決めた",
+  "Union・KWin・Qt・各アプリを改修し、スタイル自体は CSS などだけで書いた",
+  "試せる ISO とモックアップを公開し、反応を見て提出するかを決めるという"
+ ],
+ "why_you": "見た目を「素材」と「動きの規則」という仕組みとして定め、Union・KWin・Qt のどこに何を足したかまで書いているので、デザインシステムを層に分けて作る例として読める。",
+ "discussion": "評価は分かれている。批判では、Microsoft や Apple の半透明の素材の流行をなぞっているだけで、それは KDE のいつものやり方だという声や、小文字を大文字風にした書体はすぐ古くなるという指摘がある。一方で、とても上品だという好意的な反応もあり、アニメーションはもっと速くてよいが KDE なら設定で変えられるだろうという意見も出た。古さについても見方が割れる。今の KDE は 2000 年代のままに見えたので歓迎だという人がいる一方、Windows 2000 のように使いやすい形を変えずに続ければよいという人もいる。ボタンに枠線がなく文字だけが浮く最近の流行（各社に共通）が苦手だという声もあるが、無償で作業を公開した設計者には敬意が示されている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Tokamak を形づくる 4 つの素材</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><rect x=\"30\" y=\"170\" width=\"270\" height=\"300\" rx=\"20\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"165\" y=\"250\" font-size=\"40\" fill=\"#2f6b12\">Pastel</text><text x=\"165\" y=\"330\" font-size=\"28\" fill=\"#17211b\">不透明な土台</text><text x=\"165\" y=\"400\" font-size=\"28\" fill=\"#5d6962\">ウィンドウ背景</text><rect x=\"320\" y=\"170\" width=\"270\" height=\"300\" rx=\"20\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" stroke-dasharray=\"10 6\"/><text x=\"455\" y=\"250\" font-size=\"40\" fill=\"#2f6b12\">Frost</text><text x=\"455\" y=\"330\" font-size=\"28\" fill=\"#17211b\">ぼかした半透明</text><text x=\"455\" y=\"400\" font-size=\"28\" fill=\"#5d6962\">メニュー・パネル</text><rect x=\"610\" y=\"170\" width=\"270\" height=\"300\" rx=\"20\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"745\" y=\"250\" font-size=\"40\" fill=\"#c4501a\">Glaze</text><text x=\"745\" y=\"330\" font-size=\"28\" fill=\"#17211b\">押せる所が光る</text><text x=\"745\" y=\"400\" font-size=\"28\" fill=\"#5d6962\">ボタン・タブ</text><rect x=\"900\" y=\"170\" width=\"270\" height=\"300\" rx=\"20\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1035\" y=\"250\" font-size=\"40\" fill=\"#5d6962\">Veil</text><text x=\"1035\" y=\"330\" font-size=\"28\" fill=\"#17211b\">周りをぼかす</text><text x=\"1035\" y=\"400\" font-size=\"28\" fill=\"#5d6962\">作業中の窓の周囲</text><text x=\"600\" y=\"580\" font-size=\"30\" fill=\"#17211b\">動き：跳ねないばね ＋ 弧を描く移動</text></g></svg>",
+ "diagram_caption": "役割で使い分ける 4 素材と、動きの基本規則",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+  "title": "A proposal for a new KDE design system",
+  "publisher": "LibreNews",
+  "minutes": 8,
+  "captions": null
+ }
+}

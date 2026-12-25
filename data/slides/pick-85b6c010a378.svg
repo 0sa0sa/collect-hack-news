@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">Rust 1.101.0 公開</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">Cargo のビルド設定が柔軟になり、成果物から絶対パスを消せる</text>
+<rect x="48" y="210" width="340" height="220" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="256" font-size="28" font-weight="700" fill="#c4501a">Before</text>
+<text x="72" y="310" font-size="26" fill="#17211b">/home/ユーザー名/…</text>
+<text x="72" y="360" font-size="26" fill="#c4501a">名前が漏れる</text>
+<text x="72" y="404" font-size="26" fill="#c4501a">再現性も低い</text>
+<line x1="400" y1="320" x2="462" y2="320" stroke="#5d6962" stroke-width="4"/>
+<polygon points="462,306 482,320 462,334" fill="#5d6962"/>
+<rect x="494" y="210" width="340" height="220" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="518" y="256" font-size="28" font-weight="700" fill="#2f6b12">After: trim-paths</text>
+<text x="518" y="310" font-size="26" fill="#17211b">パスを伏せる</text>
+<text x="518" y="360" font-size="26" fill="#2f6b12">漏れない</text>
+<text x="518" y="404" font-size="26" fill="#2f6b12">毎回同じ成果物</text>
+<rect x="868" y="210" width="364" height="220" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1050" y="318" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">10年近く</text>
+<text x="1050" y="370" font-size="26" fill="#5d6962" text-anchor="middle">最初の要望から</text>
+<text x="1050" y="408" font-size="26" fill="#5d6962" text-anchor="middle">安定化まで</text>
+<text x="48" y="478" font-size="26" fill="#5d6962">trim-paths: 成果物から絶対パスを消す設定</text>
+<rect x="48" y="510" width="378" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="48" y="510" width="8" height="162" fill="#2f6b12"/>
+<text x="80" y="574" font-size="26" fill="#17211b">build.profile で</text>
+<text x="80" y="622" font-size="26" fill="#17211b">既定プロファイルを選択</text>
+<rect x="451" y="510" width="378" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="451" y="510" width="8" height="162" fill="#2f6b12"/>
+<text x="483" y="574" font-size="26" fill="#17211b">関数ごとに最適化を</text>
+<text x="483" y="622" font-size="26" fill="#17211b">指定（ヒント扱い）</text>
+<rect x="854" y="510" width="378" height="162" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<rect x="854" y="510" width="8" height="162" fill="#2f6b12"/>
+<text x="886" y="574" font-size="26" fill="#17211b">git 依存は git で取得</text>
+<text x="886" y="622" font-size="26" fill="#17211b">SSH 設定や認証が効く</text>
+</g>
+</svg>

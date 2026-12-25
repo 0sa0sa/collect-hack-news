@@ -1,0 +1,26 @@
+{
+ "id": "ab259b22dc11",
+ "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
+ "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51043481",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T22:09:41Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Claude Max（Anthropic の上位有料プラン）を半年使ってきた開発者が、Google Play で月額 265.62 ドルを更新した 2 日後にアカウントを止められ、返金も断られたと訴える文書です。投稿者はエージェント向けのリモートデスクトップツール RockDesk の開発者だと名乗っています。年末の利用枠 2 倍キャンペーン中、更新の直後から Claude Code（ターミナルで使う Anthropic のコーディング支援ツール）を集中的に使っていたと説明しています。\n\n文書の時系列は次のとおりです。12 月 21 日に支払い、23 日 8 時 51 分に停止されました。同じ時刻に、Web 画面には「異常な利用」、安全対策チームのメールには「対応国ポリシー（Supported Countries Policy）違反」と、別々の理由が示されました。Google Play からも同じ分に、解約と返金しない旨の通知が届いたといいます。24 日の不服申し立てには、決定は最終で詳しくは説明できず返金もできない、という定型の返信が来ました。\n\n投稿者はこの文書を、カリフォルニア州司法長官や FTC（米連邦取引委員会）への申し立てに使う証拠集として作っています。論点は 2 つで、停止理由が食い違っているのに根拠が示されないこと、そして支払った期間の約 93%（残り約 28 日分）が返ってこないのは不当だということです。ただし、どれも投稿者一人の主張で、Anthropic 側の説明は本文からは分かりません。",
+ "points": [
+  "月額265.62ドルの更新から48時間以内に、Claudeのアカウントが止められた",
+  "停止理由は、画面では「異常な利用」、メールでは「対応国ポリシー違反」と食い違った",
+  "不服申し立ては定型文で退けられ、根拠の説明も返金もなかった",
+  "投稿者は、残り約28日分（約93%）の料金を返さないのは不当だと主張している",
+  "本文は投稿者一人の言い分で、Anthropic側の見解は示されていない"
+ ],
+ "why_you": "Claude Code のような LLM のコーディング支援ツールを仕事で頼りにすると、提供元の判断ひとつで急に使えなくなることがあります。この記事は、そうした事業者に依存するリスクを考える具体例になります。",
+ "discussion": "反応は大きく 2 つに分かれました。一方は、チャージバック（カード会社を通じた支払い取り消し）やカードの異議申し立てを勧める短いコメントや、弁護士を雇う・少額訴訟を起こすべきだという助言です。テック企業は成長するとアカウントを説明なく止めるようになる、と嘆く声もありました。もう一方は投稿者に懐疑的です。停止理由が対応国ポリシー違反なのに、どこの国から使っていたかを投稿者が明かしていない、という指摘が目立ちました。あるコメントは、投稿者のサイトに中国法を準拠法とする記載があるとして、規約どおりの停止ではないかと述べています。弁護士を名乗る人は、AI の力を借りた本人訴訟の危うさと、話が片側からしか聞こえていないことを指摘しました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">支払いから停止・返金拒否まで</text><line x1=\"200\" y1=\"180\" x2=\"1000\" y2=\"180\" stroke=\"#5d6962\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"180\" r=\"14\" fill=\"#2f6b12\"/><circle cx=\"600\" cy=\"180\" r=\"14\" fill=\"#c4501a\"/><circle cx=\"1000\" cy=\"180\" r=\"14\" fill=\"#c4501a\"/><text x=\"200\" y=\"145\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">12/21</text><text x=\"600\" y=\"145\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">12/23 08:51</text><text x=\"1000\" y=\"145\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">12/24</text><rect x=\"40\" y=\"230\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"200\" y=\"285\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">$265.62を支払い</text><text x=\"200\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">30日分の更新</text><rect x=\"430\" y=\"230\" width=\"340\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">アカウント停止</text><rect x=\"430\" y=\"340\" width=\"340\" height=\"70\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"385\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">画面: 異常な利用</text><rect x=\"430\" y=\"430\" width=\"340\" height=\"70\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"475\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">メール: 対応国違反</text><rect x=\"840\" y=\"230\" width=\"320\" height=\"130\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"285\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">不服申立て却下</text><text x=\"1000\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">根拠の説明なし</text><text x=\"600\" y=\"590\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\" text-anchor=\"middle\">残り約28日分（約93%）は返金なし</text></svg>",
+ "diagram_caption": "支払いの2日後に停止され、理由は食い違い、返金も拒否された経緯",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,33 @@
+{
+ "id": "4c7248a3634d",
+ "url": "https://github.com/Ionavel/WPSplinter-askey",
+ "title": "Broadcom WPS RCE Exploit to the Askey RTF3505VW (Movistar)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51045685",
+ "picked_on": "2026-12-25",
+ "fetched_at": "2026-12-25T22:11:20Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "この記事は、Broadcom 製チップを使う無線ルーターに潜む WPS（Wi-Fi Protected Setup、ボタン操作などで機器を簡単に無線接続させる仕組み）の深刻な欠陥を突く攻撃ツールを、Movistar（スペインの通信会社）が配る Askey RTF3505VW というルーターに移植した記録です。欠陥は Broadcom の wps_monitor というプログラムが、分割して届く WPS メッセージを一つにつなぎ直す処理にあります。送り主が申告する全体長を declared_len=0xFFFF（65535）にすると、受信済みかを判定する比較が常に「まだ足りない」と答え続け、2048 バイトの領域を超えてデータが書き込まれます（バッファオーバーフロー、想定より多く書いて領域をはみ出す欠陥）。\n\nこのはみ出しで関数ポインタが攻撃者のシェルコードの番地に書き換えられ、しかもその領域は読み書き実行がすべて許された状態（NX や ASLR などの防御なし）のため、コードがその場で root 権限で動きます。攻撃者はネットワークに接続する必要がなく、周囲の電波を注入できるモニターモードの無線アダプタから偽の WPS 手順を送り込むだけで、約3秒で乗っ取れると著者は述べています。root を取れば SSID とパスワードを書き換えたり、任意のポートに root のシェルを開いたりできます。\n\n著者はこれを新しい脆弱性の公表ではなく、既存の実証コード（WPSplinter、作者 Ricardo José RF、欠陥の発見・報告は Quentin Kaiser）を自分の手元のルーターに移す作業だと位置づけています。移植で変えた値は STA 構造体の基準番地ひとつ（0x438C60→0x4378B0）だけで、他のずれは同じでした。付随して、/etc/passwd にパスワードが平文で置かれ UID 0 の保守用アカウントがあること、nvram から Wi-Fi や ISP の資格情報が読めることも報告しています。",
+ "points": [
+  "declared_len=0xFFFF で長さ検査を迂回し、2048バイトの再構成領域を溢れさせる欠陥。",
+  ".bss が RWX で防御もなく、書き換えた関数ポインタ先のコードが root で動く。",
+  "ネット未接続のまま、モニターモードで偽WPS手順を注入するだけで約3秒で侵入。",
+  "既存PoC WPSplinterの移植で、変更点はSTA基準番地0x4378B0ひとつだけ。",
+  "/etc/passwdの平文パスワードやnvram内のISP資格情報も併せて判明。"
+ ],
+ "why_you": "無線LANの入口であるWPSの実装欠陥から、認証なしでルーターをroot奪取できる実例で、家庭やISP機器のネットワークセキュリティに直結する話題です。",
+ "discussion": "コメントは少なく、目立つのはパケットの断片化（分割送信）処理の危うさを指摘する一言です。高速な通信路と、分割されたデータを元に戻す複雑な処理の組み合わせが事故を生みやすい定番の「落とし穴」だと述べ、今回も再構成処理の欠陥だった点を重ねています。賛否が割れるような論争にはなっておらず、脆弱性の根がよくある弱点にあるという受け止めが示される程度です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"12\" markerHeight=\"12\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"52\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">WPS RCE 攻撃の流れ</text><rect x=\"220\" y=\"92\" width=\"760\" height=\"82\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"142\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">攻撃者 — 未接続・モニターモード</text><line x1=\"600\" y1=\"174\" x2=\"600\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"220\" y=\"192\" width=\"760\" height=\"82\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"242\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">偽の WPS handshake を注入</text><line x1=\"600\" y1=\"274\" x2=\"600\" y2=\"290\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"220\" y=\"292\" width=\"760\" height=\"94\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"328\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">再構成バッファを超過</text><text x=\"600\" y=\"366\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">declared_len=0xFFFF</text><line x1=\"600\" y1=\"386\" x2=\"600\" y2=\"402\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"220\" y=\"404\" width=\"760\" height=\"82\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"454\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">root でシェルコード実行</text><line x1=\"600\" y1=\"486\" x2=\"600\" y2=\"502\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"220\" y=\"504\" width=\"760\" height=\"82\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"554\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Wi-Fi 乗っ取り＋bind shell</text></svg>",
+ "diagram_caption": "未接続の攻撃者がroot奪取に至る流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://ionavel.github.io/posts/wps-rce-on-movistar-router/",
+  "title": "WPS RCE on Movistar Router",
+  "publisher": "Ionavel",
+  "minutes": 10,
+  "captions": null
+ }
+}

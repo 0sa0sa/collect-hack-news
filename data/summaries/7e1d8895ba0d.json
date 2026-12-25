@@ -1,0 +1,26 @@
+{
+ "id": "7e1d8895ba0d",
+ "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+ "title": "The Grug Brained AI-Developer: An LLM appendix",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/uxh33q/grug_brained_ai_developer_llm_appendix",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:11:56Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "この記事は、ソフトウェア開発の格言集として知られる「Grug Brained Developer」に、非公式の付録として LLM（大規模言語モデル）編を書き足したものです。原典と同じく、原始人の「grug」がたどたどしい口調で語る形を取っています。grug が恐れる「複雑さの悪魔」にとって、LLM は大量のコードを一瞬で生み出してくれる心強い味方になってしまった、というのが全体の土台です。\n\n筆者は、LLM が役立つ場面もはっきり認めています。構文を忘れたとき、似たテストを何十個も書くとき、コメントのない古いコードを読み解くときなどです。ただし、効くのは「人間がもう答えを知っている」ときで、答えを知らずに任せると危ないと強調します。その代表が「70% 問題」です。LLM は 70% まではすぐに連れて行ってくれますが、残り 30% を仕上げるには、LLM の考えを読み解いてから誤りを直す必要があり、最初から自分で書くより時間がかかるといいます。ほかにも、SQL インジェクション（入力を細工してデータベースを不正に操る攻撃）のようなセキュリティの穴、少しずつ違う重複コードの増殖、書く時間がレビューの時間に移っただけで全体は速くなっていない点などが挙げられています。\n\n筆者の勧めは、LLM を「本はすべて読んだが実務経験のないインターン」として扱うことです。小さな単位で頼み、出てきたコードは全部読んでテストし、LLM 自身に前提や考えた端のケースを説明させます。セキュリティ、お金、個人データ、設計判断には使わないよう勧め、最後は「誰かがコードを理解していなければならない」という結論で締めくくっています。",
+ "points": [
+  "原典「Grug Brained Developer」に LLM 編を書き足した非公式の付録",
+  "LLM が効くのは、人間がすでに答えを知っていて手間を省きたいとき",
+  "70% まではすぐ届くが、残り 30% の修正のほうが手間がかかると指摘",
+  "生成は速いものの、時間がレビューに移っただけで全体は速くならない",
+  "小さく頼み、全部読んでテストし、セキュリティや設計には使わないよう勧める"
+ ],
+ "why_you": "AI エージェントや LLM を開発に取り入れるときに、どこで役立ちどこで複雑さが増えるかを、現場の目線で整理した読み物です。コーディングエージェントの使い方を考えるときの判断材料になります。",
+ "discussion": "渡されたコメントは 3 件だけで、どれも LLM に懐疑的です。あるコメントは、記事が LLM の用途に挙げた「ドキュメント作成」に反論し、LLM の書く文書は冗長なうえ、物事が実際に何をするのかの説明が下手だと述べています。別のコメントは、LLM こそ文字どおりの「複雑さの悪魔」に最も近いと皮肉っています。もう一つは、記事の方向性は評価しつつも、「責任ある使い方」の注意書きが増えるたびに、いっそ使わないほうが楽なのではと感じると書いています。記事の主張を擁護する立場のコメントは見当たらず、記事よりさらに慎重な側に寄った反応が中心です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"42\" fill=\"#17211b\">LLMの「70%問題」</text><rect x=\"100\" y=\"160\" width=\"700\" height=\"120\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"450\" y=\"232\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">最初の70%：すぐ届く</text><rect x=\"800\" y=\"160\" width=\"300\" height=\"120\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"950\" y=\"232\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">残り30%</text><text x=\"600\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">残りを仕上げるのに必要な手順</text><rect x=\"90\" y=\"400\" width=\"300\" height=\"110\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"240\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">LLMの意図を読む</text><rect x=\"450\" y=\"400\" width=\"300\" height=\"110\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">誤りを見つける</text><rect x=\"810\" y=\"400\" width=\"300\" height=\"110\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"960\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">直す</text><line x1=\"392\" y1=\"455\" x2=\"440\" y2=\"455\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"448,455 434,446 434,464\" fill=\"#5d6962\"/><line x1=\"752\" y1=\"455\" x2=\"800\" y2=\"455\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"808,455 794,446 794,464\" fill=\"#5d6962\"/><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">複雑さが二重になる</text></svg>",
+ "diagram_caption": "最初の70%は速いが、残りの仕上げに手間がかかる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

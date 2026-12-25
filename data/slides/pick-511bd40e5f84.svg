@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="104" font-size="52" font-weight="700">電子ペーパーのキーホルダー</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12" font-weight="700">公式アプリの権限が多すぎて、通信を解析し自作アプリに</text>
+<line x1="64" y1="192" x2="1216" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="216" width="320" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="224" y="262" font-size="30" font-weight="700" text-anchor="middle">公式アプリ</text>
+<text x="224" y="304" font-size="26" fill="#c4501a" text-anchor="middle">権限が多すぎる</text>
+<rect x="64" y="350" width="320" height="110" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="224" y="396" font-size="30" font-weight="700" text-anchor="middle">自作アプリ</text>
+<text x="224" y="438" font-size="26" fill="#2f6b12" text-anchor="middle">LLMでコード生成</text>
+<line x1="384" y1="405" x2="634" y2="350" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<text x="500" y="336" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">NFCでかざす</text>
+<text x="524" y="420" font-size="26" fill="#5d6962" text-anchor="middle">電力と画像</text>
+<rect x="640" y="250" width="280" height="190" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="780" y="310" font-size="30" font-weight="700" text-anchor="middle">タグ本体</text>
+<text x="780" y="358" font-size="26" text-anchor="middle">電池なし</text>
+<text x="780" y="400" font-size="26" text-anchor="middle">無線・GPSなし</text>
+<line x1="922" y1="345" x2="978" y2="345" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="984" y="270" width="232" height="150" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1100" y="334" font-size="28" font-weight="700" text-anchor="middle">電源なしで</text>
+<text x="1100" y="378" font-size="28" font-weight="700" text-anchor="middle">絵が残る</text>
+<line x1="64" y1="490" x2="1216" y2="490" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="78" cy="539" r="7" fill="#2f6b12"/>
+<text x="100" y="548" font-size="26">電池なし、NFCの電力で書き込む</text>
+<circle cx="78" cy="593" r="7" fill="#2f6b12"/>
+<text x="100" y="602" font-size="26">公式アプリは権限を求めすぎる</text>
+<circle cx="78" cy="647" r="7" fill="#c4501a"/>
+<text x="100" y="656" font-size="26">入手先やコードは記事にない</text>
+<rect x="884" y="510" width="332" height="162" rx="12" fill="#e3eeda"/>
+<text x="1050" y="598" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">4〜5mm</text>
+<text x="1050" y="646" font-size="26" fill="#5d6962" text-anchor="middle">タグの厚さ</text>
+</g>
+</svg>

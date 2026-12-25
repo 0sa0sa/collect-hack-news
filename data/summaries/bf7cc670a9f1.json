@@ -1,0 +1,26 @@
+{
+ "id": "bf7cc670a9f1",
+ "url": "https://arjunbajaj.com/roc-is-sans-io/",
+ "title": "Roc is sans-io",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/dwk7u1/roc_is_sans_io",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-25T22:15:27Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Roc は v0.1 に達したばかりの新しい関数型言語です。筆者がチュートリアルを試して特に注目したのは、言語自体が純粋（副作用を持たない）である点です。ファイル・時計・ネットワークなどの入出力は言語にも標準ライブラリにもなく、「プラットフォーム」と呼ぶ外部のホストプログラム（Rust・Zig・C などで書く）から渡してもらいます。副作用のある関数は名前の末尾に `!` を付ける決まりで、純粋な関数からは呼べないようコンパイラが確かめます。\n\nこのためプログラムのどこからでも勝手に入出力に触れることができません。筆者はこれが sans-io（ロジックを入出力から切り離し、純粋な関数や状態機械として書く設計）に自然に合うと述べています。本物のホストを模擬のホストに差し替えれば、DST（決定的シミュレーションテスト：毎回同じ結果になる条件でシステム全体を試す手法）もやりやすくなるとしています。Zig 0.16 の std.Io のように、入出力を引数で渡す流れがほかの言語にもあることにも触れています。\n\n例として、信号機と横断歩道の状態機械を純粋なモジュールで書き、待ち時間は「こう待ちたい」という値を返すだけにして、実際に待つ処理は main 側に任せる構成を示しています。筆者は Raspberry Pi の RP2040/RP2350 向けにコンパイラを独自に改造し、マイコンで動かせるようにしたそうです。picoroc というプロジェクトを準備中ですが、リポジトリはまだ空とのことです。",
+ "points": [
+  "Roc は純粋な言語で、入出力はすべてホスト側のプラットフォームから受け取る",
+  "副作用のある関数は名前に ! を付け、純粋な関数からは呼べないようコンパイラが確かめる",
+  "勝手に入出力できないため、sans-io 設計や決定的なテストと相性がよい",
+  "信号機の例では、待ち時間を値として返すだけにして実際の待機は呼び出し側に任せている",
+  "筆者は RP2040/RP2350 向けにコンパイラを改造し、マイコンでの利用を準備している"
+ ],
+ "why_you": "一致した興味トピックはありませんが、テストしやすい設計や組み込み開発、言語設計に関心のある人には参考になる内容です。",
+ "discussion": "コメントは 1 件だけです。そのコメントは Erlang の考え方を取り入れる言語が増えてほしいとしています。Erlang のように関数の引数の並びそのものでパターンマッチ（値の形で場合分けする機能）を書ければ、記事中の `match` の決まり文句が減ると主張しています。小さな文法の違いに見えても、状態機械をはっきり書けるようになり、プログラムの考え方まで変わるという意見です。反論や別の論点は出ていません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" font-weight=\"bold\">Roc の sans-io 構成</text><rect x=\"60\" y=\"150\" width=\"420\" height=\"240\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"270\" y=\"220\" font-size=\"34\" font-weight=\"bold\">ホスト側</text><text x=\"270\" y=\"285\" font-size=\"28\">時計・入出力・通信</text><text x=\"270\" y=\"340\" font-size=\"28\" fill=\"#5d6962\">Rust・Zig・C など</text><rect x=\"720\" y=\"150\" width=\"420\" height=\"240\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"930\" y=\"220\" font-size=\"34\" font-weight=\"bold\">Roc のコード</text><text x=\"930\" y=\"285\" font-size=\"28\">純粋な関数・状態機械</text><text x=\"930\" y=\"340\" font-size=\"28\" fill=\"#5d6962\">勝手に入出力できない</text><line x1=\"490\" y1=\"240\" x2=\"708\" y2=\"240\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"600\" y=\"222\" font-size=\"28\">効果関数 !</text><line x1=\"710\" y1=\"310\" x2=\"492\" y2=\"310\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"600\" y=\"355\" font-size=\"28\">望む効果を返す</text><rect x=\"60\" y=\"470\" width=\"420\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"270\" y=\"530\" font-size=\"32\" font-weight=\"bold\">模擬ホスト</text><text x=\"270\" y=\"578\" font-size=\"28\" fill=\"#5d6962\">テストで差し替え</text><line x1=\"270\" y1=\"462\" x2=\"270\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 6\" marker-end=\"url(#ag)\"/><rect x=\"720\" y=\"470\" width=\"420\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"930\" y=\"530\" font-size=\"32\" font-weight=\"bold\">決定的なテスト</text><text x=\"930\" y=\"578\" font-size=\"28\">毎回同じ結果になる</text><line x1=\"490\" y1=\"540\" x2=\"708\" y2=\"540\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/></g></svg>",
+ "diagram_caption": "入出力はホストが担い、Roc 側は純粋なロジックだけを持つ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
