@@ -22,6 +22,7 @@ from digest.store import MAX_PER_DAY, published, url_key
 from digest.summaries import Summary, load_summaries
 
 SITE_TITLE = "Tech Digest"
+AVATARS = Path(__file__).parent / "avatars"  # each tracked X account's own icon, <handle lowercased>.<ext>
 PICKS_N = 10
 TOP_N = 15
 SOURCE_LABEL = {"hn": "Hacker News", "lobsters": "Lobsters", "x": "X"}
@@ -60,6 +61,14 @@ def safe_md_inline(text: str) -> str:
 def excerpt(text: str, n: int = EXCERPT_LEN) -> str:
     plain = re.sub(r"[*_`#>]+", "", re.sub(r"\s+", " ", text)).strip()
     return plain if len(plain) <= n else plain[:n].rstrip() + "…"
+
+
+SENTENCE = re.compile(r"[^。]+?(?:。[」』）)]*|$)")
+
+
+def sentences(text: str) -> list[str]:
+    """Japanese prose -> its sentences, each keeping its 。 (and a closing bracket right after it)."""
+    return [m.group(0).strip() for m in SENTENCE.finditer(text.strip()) if m.group(0).strip()]
 
 
 def ja_date(d: str, year: bool = True) -> str:
@@ -456,41 +465,72 @@ class Site:
             f"<div class=\"post-body\">{self.videos(body)}</div></article>"
         )
 
+    def avatar(self, handle: str, name: str, cls: str = "avatar") -> str:
+        """The account's own X icon (src/digest/avatars/), or its initial on a tinted disc when we have none."""
+        f = next(AVATARS.glob(f"{handle.lower()}.*"), None)
+        if f:
+            return f'<img class="{cls}" src="{self.u("avatars/" + f.name)}" alt="" width="48" height="48" loading="lazy" decoding="async">'
+        return f'<span class="{cls} avatar-initial" aria-hidden="true">{escape(name[:1].upper())}</span>'
+
     def people_page(self, r: Report) -> str:
         def jst(ts: str) -> str:
             t = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(JST)
             return f"{t.month}月{t.day}日 {t.hour}:{t.minute:02d}"
         tracked = len(r.people) + len(r.quiet)
         names = {p.handle: p for p in self.people}
+        group_of = lambda h: names[h].group if h in names else "engineer"
 
         def person(p) -> str:
+            lines = sentences(p.summary)
+            summary = (f'<ul class="person-summary">{"".join(f"<li>{safe_md_inline(x)}</li>" for x in lines)}</ul>'
+                       if len(lines) > 1 else safe_md(p.summary))
             return (f'<section class="person" aria-labelledby="p-{escape(p.handle)}">'
-                    f'<h3 id="p-{escape(p.handle)}">{escape(p.name)}</h3>'
+                    f'<header class="person-head">{self.avatar(p.handle, p.name)}'
+                    f'<div><h3 id="p-{escape(p.handle)}">{escape(p.name)}</h3>'
                     f'<p class="person-meta"><a href="https://x.com/{escape(p.handle)}">@{escape(p.handle)}</a>'
-                    f'<span class="muted">{escape(p.about)}・投稿 {p.posts} 件</span></p>'
-                    f"{safe_md(p.summary)}<ul class=\"person-posts\">"
-                    + "".join(f'<li>{safe_md_inline(h.note)} <a href="{escape(h.url)}">投稿を見る ↗</a></li>' for h in p.highlights)
+                    f'<span class="muted">{escape(p.about)}</span></p></div>'
+                    f'<span class="person-count" title="この期間の技術の投稿">{p.posts}<small>件</small></span></header>'
+                    f'{summary}<ul class="person-posts">'
+                    + "".join(f'<li><span>{safe_md_inline(h.note)}</span><a class="post-link" href="{escape(h.url)}">投稿 ↗</a></li>'
+                              for h in p.highlights)
                     + "</ul></section>")
 
-        people = ""
+        people, nav = "", ""
         for group, label in GROUPS.items():
             active = [p for p in r.people if p.group == group]
-            quiet = [names[h].name if h in names else h for h in r.quiet if (names[h].group if h in names else "engineer") == group]
+            quiet = [h for h in r.quiet if group_of(h) == group]
             if not active and not quiet:
                 continue
-            people += (f'<h2 class="people-group">{label}</h2>' + "".join(person(p) for p in active)
-                       + (f'<p class="muted person-quiet">この期間に技術の話の投稿がなかったアカウント: {"、".join(map(escape, quiet))}</p>'
-                          if quiet else ""))
+            nav += (f'<li><a href="#g-{group}"><span class="group-dot group-{group}"></span>{label}'
+                    f'<span class="muted">{len(active)}/{len(active) + len(quiet)}</span></a></li>')
+            chips = "".join(
+                f'<li title="{escape(names[h].about if h in names else "")}">'
+                f'{self.avatar(h, names[h].name if h in names else h, "avatar avatar-sm")}'
+                f'{escape(names[h].name if h in names else h)}</li>' for h in quiet)
+            people += (f'<h2 class="people-group group-{group}" id="g-{group}">{label}</h2>' + "".join(person(p) for p in active)
+                       + (f'<details class="person-quiet"><summary>この期間に技術の投稿がなかった {len(quiet)} アカウント</summary>'
+                          f'<ul class="quiet-list">{chips}</ul></details>' if quiet else ""))
         model = MODEL_NAME.get(r.model, r.model)
+        points = "".join(f"<li>{escape(x)}</li>" for x in sentences(r.overview))
+        stats = (f'<dl class="stats"><div><dt>追っているアカウント</dt><dd>{tracked}</dd></div>'
+                 f'<div><dt>技術の話を書いた</dt><dd>{len(r.people)}</dd></div>'
+                 f'<div><dt>技術の投稿</dt><dd>{sum(p.posts for p in r.people)}<small>件</small></dd></div></dl>')
         return (
             f'<article class="post people"><header class="post-head">'
             f'<time datetime="{r.day}">{ja_date(r.day)}</time><h1>AI 企業とエンジニアの動向</h1>'
-            f'<p class="lede">{escape(r.overview)}</p>'
-            f'<p class="muted">{jst(r.since)}〜{jst(r.until)}（日本時間）の X の投稿から。'
-            f"追っている {tracked} アカウントのうち {len(r.people)} が技術の話を書きました。</p></header>"
+            f'{stats}<section class="overview" aria-label="今日の要点"><h2>今日の要点</h2><ul>{points}</ul></section>'
+            f'<nav class="group-nav" aria-label="グループ"><ul>{nav}</ul></nav>'
+            f'<p class="muted period">{jst(r.since)}〜{jst(r.until)}（日本時間）の X の投稿から。</p></header>'
             f'<div class="post-body">{people}</div>'
             f'<p class="pick-credit">要約: {escape(model)}（自動生成）。各アカウント自身の公開投稿だけを読み、リポストと他のアカウントの投稿は含めていません。'
+            "アイコンは各アカウントの X のプロフィール画像です。"
             "誤りが含まれることがあるので、正確な内容は元の投稿で確かめてください。</p></article>")
+
+    def avatar_stack(self, r: Report, n: int = 8) -> str:
+        shown = r.people[:n]
+        more = len(r.people) - len(shown)
+        return ('<span class="avatar-stack">' + "".join(self.avatar(p.handle, p.name, "avatar avatar-xs") for p in shown)
+                + (f'<span class="avatar-more">+{more}</span>' if more > 0 else "") + "</span>")
 
     def build(self) -> None:
         if self.out.exists():
@@ -498,6 +538,7 @@ class Site:
         self.out.mkdir(parents=True)
         for icon in ("favicon.svg", "apple-touch-icon.png"):
             shutil.copy(Path(__file__).parent / icon, self.out / icon)
+        shutil.copytree(AVATARS, self.out / "avatars")
         data_dir = self.root / "data"
         ranked = published(data_dir, self.topics)
         days = list(ranked)
@@ -524,9 +565,9 @@ class Site:
             self.write(f"people/{d}/index.html", self.page(f"{d} の AI 企業とエンジニアの動向", self.people_page(r), "post-page"))
         self.write("people/index.html", self.page("AI 企業とエンジニアの動向", (
             '<header class="page-head"><h1>AI 企業とエンジニアの動向</h1>'
-            f'<p class="muted">LLM 企業・AI ツールの公式アカウントと、エンジニア合わせて {len(self.people)} アカウントが X に書いた技術の話を、毎朝まとめています。</p></header>'
+            f'<p class="muted">LLM 企業・AI ツールの公式アカウント、形式手法・検証の専門家、エンジニア合わせて {len(self.people)} アカウントが X に書いた技術の話を、毎朝まとめています。</p></header>'
             + ('<ul class="days">' + "".join(
-                f'<li><a href="{self.u(f"people/{d}/")}">{ja_date(d)}</a><span class="muted">{len(r.people)} アカウント</span></li>'
+                f'<li><a href="{self.u(f"people/{d}/")}">{ja_date(d)}</a>{self.avatar_stack(r)}<span class="muted">{len(r.people)} アカウント</span></li>'
                 for d, r in reports.items()) + "</ul>" if reports else '<p class="muted">まだレポートはありません。</p>')),
             "archive-page"))
 
@@ -560,7 +601,9 @@ class Site:
         aside = '<section aria-labelledby="notes"><h2 id="notes">手を動かした記事</h2>' + self.posts_html(posts) + "</section>"
         if reports:
             d, r = next(iter(reports.items()))
-            aside = (f'<section aria-labelledby="people"><h2 id="people">AI 企業とエンジニアの動向</h2><p>{escape(r.overview)}</p>'
+            aside = (f'<section aria-labelledby="people" class="side-people"><h2 id="people">AI 企業とエンジニアの動向</h2>'
+                     f'<a class="side-avatars" href="{self.u(f"people/{d}/")}">{self.avatar_stack(r, 10)}</a>'
+                     f'<ul class="side-points">{"".join(f"<li>{escape(x)}</li>" for x in sentences(r.overview)[:3])}</ul>'
                      f'<p class="more"><a href="{self.u(f"people/{d}/")}">{ja_date(d, False)}のレポートを読む</a></p></section>') + aside
         body = f'<div class="home"><div class="home-main">{main}</div><aside class="home-side">{aside}{popular}</aside></div>'
         self.write("index.html", self.page(SITE_TITLE, body, "home-page"))

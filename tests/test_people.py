@@ -1,3 +1,4 @@
+import re
 import json
 from pathlib import Path
 
@@ -112,7 +113,7 @@ def test_site_renders_report_and_links_it(tmp_path):
     Site(root, out, [], "/", "").build()
     page = (out / "people/2026-12-23/index.html").read_text(encoding="utf-8")
     assert "パーサの話題が中心でした。" in page and f'href="{A1}"' in page
-    assert 'href="https://x.com/alice"' in page and "技術の話の投稿がなかったアカウント: Bob" in page
+    assert 'href="https://x.com/alice"' in page and re.search(r'class="quiet-list">.*Bob</li>', page)
     for other in ("index.html", "archive/index.html", "people/index.html"):
         assert 'href="/people/2026-12-23/"' in (out / other).read_text(encoding="utf-8")
 
@@ -134,7 +135,7 @@ def test_report_groups_org_accounts_before_engineers(tmp_path):
     assert {p.handle: p.group for p in report.people} == {"alice": "engineer", "acme": "org"}
     Site(root, tmp_path / "_site", [], "/", "").build()
     page = (tmp_path / "_site/people/2026-12-23/index.html").read_text(encoding="utf-8")
-    assert page.index("LLM 企業・ツール") < page.index("Acme AI") < page.index(">エンジニア<") < page.index(">Alice<")
+    assert page.index('id="g-org"') < page.index(">Acme AI<") < page.index('id="g-engineer"') < page.index(">Alice<")
 
 
 def test_unknown_group_is_refused(tmp_path):

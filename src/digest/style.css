@@ -105,13 +105,51 @@ section:first-of-type>h2{margin-top:1.5rem}
 .day-digest a{color:var(--zunda-deep);font-weight:600}
 
 /* engineer report */
-.person{margin:2.5rem 0 0}
-.people-group{margin:3rem 0 0;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
-.person h3{margin:0 0 .2rem}
-.person-meta{display:flex;flex-wrap:wrap;gap:.25rem .8rem;margin:0 0 .8rem;font-size:.875rem}
-.person-posts{padding-left:1.2rem}
-.person-posts li{margin:.35rem 0}
-.person-quiet{margin-top:2.5rem;font-size:.875rem}
+.avatar{flex:none;width:3rem;height:3rem;border-radius:50%;object-fit:cover;background:var(--wash);border:1px solid var(--line)}
+.avatar-initial{display:inline-grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--zunda-deep)}
+.avatar-sm{width:1.5rem;height:1.5rem;font-size:.75rem}
+.avatar-xs{width:2rem;height:2rem;font-size:.7rem;border:2px solid var(--paper)}
+.avatar-stack{display:inline-flex;align-items:center}
+.avatar-stack .avatar+.avatar{margin-left:-.3rem}
+.avatar-more{margin-left:.35rem;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.25rem 0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem}
+.stats dt{font-size:.75rem;color:var(--muted)}
+.stats dd{margin:0;font-family:var(--display);font-weight:700;font-size:1.75rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.stats small,.person-count small{font-size:.55em;margin-left:.15em;color:var(--muted)}
+.overview{background:var(--wash);border-radius:.75rem;padding:.9rem 1.1rem;margin:0 0 1.25rem}
+.post .overview h2{font-size:1rem;margin:0 0 .4rem;padding:0;border:0}
+.overview ul,.side-points{margin:0;padding-left:1.15rem}
+.overview li,.side-points li{margin:.3rem 0;line-height:1.7}
+.overview li::marker,.side-points li::marker,.person-summary li::marker{color:var(--zunda)}
+.group-nav ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 .75rem;padding:0}
+.group-nav a{display:inline-flex;align-items:center;gap:.45rem;padding:.2rem .7rem;border:1px solid var(--line);border-radius:2rem;
+  color:var(--ink);text-decoration:none;font-size:.875rem;background:var(--surface)}
+.group-nav a:hover{border-color:var(--zunda)}
+.group-nav .muted{font-variant-numeric:tabular-nums;font-size:.8125rem}
+.group-dot{width:.6rem;height:.6rem;border-radius:50%;background:currentColor}
+.group-org{--g:#7b61c9}.group-verification{--g:#2f8a8a}.group-engineer{--g:#c4501a}
+.group-dot.group-org,.group-dot.group-verification,.group-dot.group-engineer{background:var(--g)}
+.period{font-size:.8125rem;margin:0}
+.post-body .people-group{margin:3rem 0 0;padding:1rem 0 .4rem;border-top:3px solid var(--g,var(--ink))!important;border-bottom:1px solid var(--line)}
+.person{margin:1.25rem 0 0;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:.75rem}
+.person-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
+.person-head>div{flex:1;min-width:0}
+.post .person h3{margin:0;font-size:1.125rem;line-height:1.4}
+.person-meta{display:flex;flex-wrap:wrap;gap:0 .7rem;margin:0;font-size:.8125rem;line-height:1.6}
+.person-count{flex:none;font-family:var(--display);font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.post .person-summary{margin:.4rem 0;padding-left:1.15rem}
+.person-summary li{margin:.25rem 0}
+.post .person-posts{list-style:none;margin:.75rem 0 0;padding:0;border-top:1px dashed var(--line)}
+.person-posts li{display:flex;gap:.75rem;align-items:baseline;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.9375rem}
+.post-link{flex:none;font-size:.8125rem;white-space:nowrap}
+.person-quiet{margin-top:1rem;font-size:.875rem;color:var(--muted)}
+.person-quiet summary{cursor:pointer}
+.post .quiet-list{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:.6rem 0 0}
+.quiet-list li{display:inline-flex;align-items:center;gap:.35rem;padding:.15rem .6rem .15rem .2rem;border:1px solid var(--line);border-radius:2rem;font-size:.8125rem;margin:0}
+.side-avatars{display:block;margin:.2rem 0 .6rem;text-decoration:none}
+.days li .avatar-stack{margin:0 .6rem}
+@media (max-width:30rem){.stats dd{font-size:1.4rem}.person{padding:.85rem}}
 
 /* post */
 .post{max-width:40rem;margin:0 auto;counter-reset:fig}
