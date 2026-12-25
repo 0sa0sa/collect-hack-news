@@ -1,0 +1,66 @@
+# UM66T melody ROM, as posted in the Hacker News Christmas thread (item 51039205): claimed vs measured.
+# Input: one saved copy of the post (fetched once, sha256-pinned). Same container for both sides
+# (2 CPUs, 2 GB, --network none). Python 3.12 from the image + numpy 2.3.5 (pinned wheel).
+# before: the post as written: parse the two ROM tables and check that its labels agree with its bits
+# after:  recompute f and cents from N, test the start column against every 7-bit LFSR, simulate the
+#         register tick by tick and FFT the tones, compare the decoded tunes with public-domain scores
+# `uv run digest term um66t-melody-rom`.
+title = "UM66T のメロディ ROM: 投稿の表を、計算し直して鳴らして確かめる"
+
+[fetch]  # the only phase with network: the HN post (public data) and the numpy wheel, both by sha256
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Before: 投稿に書かれた ROM の表をそのまま読む"
+dir = "lab"
+show = ["lab/common.py#L81-L97"]
+artifacts = ["lab/results/before/*.json"]
+
+  [[side.step]]
+  title = "保存した投稿 1 件（ネットワークなし）のハッシュと、numpy の版を確かめる"
+  cmd = "sha256sum /work/cache/hn-51039205.json && ls /work/cache/py | grep dist-info"
+  expect = "01f19fe68d06be3c425882f8a2d60ed6c1a2814cd72c7abe517b3f959dab0784"
+
+  [[side.step]]
+  title = "確認: わざと 1 語のビットを書き換えた写しは、はっきり失敗するか"
+  cmd = "sed 's/w08: 100100/w08: 101000/' /work/cache/hn-51039205.json > /tmp/broken.json && UM66T_POST=/tmp/broken.json python3 -I claims.py /tmp/broken-claims.json"
+  expect = "SANITY FAIL: 1 words whose bits do not match their label, first w08"
+  exit = 1
+
+  [[side.step]]
+  title = "64 語と 11 行を読み取り、ラベルがビットと一致するか確かめて、主張を並べる"
+  cmd = "python3 -I claims.py results/before/claims.json"
+  expect = "labels agree with bits: 62/62 words"
+
+[[side]]
+name = "after"
+title = "After: 自分で計算し、LFSR を動かして鳴らし、楽譜と比べる"
+dir = "lab"
+show = ["lab/common.py#L105-L113"]
+artifacts = ["lab/results/after/*.json", "lab/results/after/wav/*.wav"]
+
+  [[side.step]]
+  title = "32768/N と平均律からのずれ（セント）を計算し直し、投稿の表と比べる"
+  cmd = "python3 -I cents.py results/after/cents.json"
+  expect = "N is the closest integer for 11/11 notes"
+
+  [[side.step]]
+  title = "start 列が 1 つの 7 ビット LFSR で説明できるか、2032 通りを総当たりする"
+  cmd = "python3 -I lfsr.py results/after/lfsr.json"
+  expect = "simulated shifts to the end state = N for all 11 notes"
+
+  [[side.step]]
+  title = "LFSR を 1 刻みずつ動かして音を作り、FFT で周波数を測る（WAV も書く）"
+  cmd = "python3 -I tone.py results/after/lfsr.json results/after/tone.json results/after/wav"
+  expect = "wrote results/after/tone.json"
+
+  [[side.step]]
+  title = "復元した旋律を、パブリックドメインの楽譜と編集距離で比べる"
+  cmd = "python3 -I melody.py results/after/melody.json"
+  expect = "wrote results/after/melody.json"
+
+  [[side.step]]
+  title = "結果を 1 つの表にまとめる"
+  cmd = "python3 -I summary.py results/after results/after/summary.json"
+  expect = "wrote results/after/summary.json"
