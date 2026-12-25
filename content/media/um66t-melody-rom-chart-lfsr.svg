@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">start 列は、1 つの 7 ビット LFSR の「終点から N 歩手前」だった</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">右シフト、下位 2 ビットの XOR を最上位へ戻す LFSR（周期 127）。どの音も start から N 回シフトすると 1000000 に着く</text>
+<line x1="120" x2="1180" y1="330" y2="330" stroke="#666666" stroke-width="2"/>
+<line x1="1180.0" x2="1180.0" y1="324" y2="336" stroke="#666666"/>
+<text x="1180.0" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="1062.2" x2="1062.2" y1="324" y2="336" stroke="#666666"/>
+<text x="1062.2" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="944.4" x2="944.4" y1="324" y2="336" stroke="#666666"/>
+<text x="944.4" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="826.7" x2="826.7" y1="324" y2="336" stroke="#666666"/>
+<text x="826.7" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="708.9" x2="708.9" y1="324" y2="336" stroke="#666666"/>
+<text x="708.9" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="591.1" x2="591.1" y1="324" y2="336" stroke="#666666"/>
+<text x="591.1" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="473.3" x2="473.3" y1="324" y2="336" stroke="#666666"/>
+<text x="473.3" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">60</text>
+<line x1="355.6" x2="355.6" y1="324" y2="336" stroke="#666666"/>
+<text x="355.6" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">70</text>
+<line x1="237.8" x2="237.8" y1="324" y2="336" stroke="#666666"/>
+<text x="237.8" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">80</text>
+<line x1="120.0" x2="120.0" y1="324" y2="336" stroke="#666666"/>
+<text x="120.0" y="360.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">90</text>
+<text x="650.0" y="540.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">横軸: 終点（1000000）までの残りシフト回数</text>
+<circle cx="1180" cy="330" r="10" fill="#191919"/>
+<text x="1180.0" y="308.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">終点</text>
+<line x1="190.7" x2="190.7" y1="330" y2="280.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="190.7" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="190.7" y="270.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">G4  N=84</text>
+<line x1="308.4" x2="308.4" y1="330" y2="404.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="308.4" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="308.4" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">A4  N=74</text>
+<line x1="402.7" x2="402.7" y1="330" y2="220.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="402.7" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="402.7" y="210.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">B4  N=66</text>
+<line x1="438.0" x2="438.0" y1="330" y2="464.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="438.0" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="438.0" y="490.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">C5  N=63</text>
+<line x1="520.4" x2="520.4" y1="330" y2="280.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="520.4" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="520.4" y="270.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">D5  N=56</text>
+<line x1="591.1" x2="591.1" y1="330" y2="404.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="591.1" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="591.1" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">E5  N=50</text>
+<line x1="626.4" x2="626.4" y1="330" y2="220.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="626.4" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="626.4" y="210.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">F5  N=47</text>
+<line x1="685.3" x2="685.3" y1="330" y2="464.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="685.3" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="685.3" y="490.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">G5  N=42</text>
+<line x1="744.2" x2="744.2" y1="330" y2="280.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="744.2" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="744.2" y="270.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">A5  N=37</text>
+<line x1="791.3" x2="791.3" y1="330" y2="404.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="791.3" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="791.3" y="430.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">B5  N=33</text>
+<line x1="814.9" x2="814.9" y1="330" y2="220.0" stroke="#e5e5e5" stroke-width="2"/>
+<circle cx="814.9" cy="330" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="814.9" y="210.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="700">C6  N=31</text>
+<text x="50.0" y="600.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">2032 通り（形 4 種 × タップ 127 × XOR/XNOR × ビットの向き 2）を総当たりして、合うのはこの 1 つと、その左右反転だけ。</text>
+<text x="50.0" y="632.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">対照: 同じ 11 個の start 値を別の音に入れ替えた表 10000 通りでは、合ったのは 0 通り。</text>
+<text x="50.0" y="664.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">表が内部で矛盾していないことは示すが、実物のチップを読んだ値かどうかは示さない。</text>
+</svg>
