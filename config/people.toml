@@ -4,6 +4,8 @@
 #   the operator asked for experts and values people who have argued against formal methods; each "about" cites the stance).
 #   On 2026-12-25 the operator asked to add the formal-methods people they had recently followed on X;
 #   hatsugai, y_taka_23, NyxFoundation and bendlang came from that list, filtered by bio.
+#   Later that day the operator shared posts about xiryu, Souther and test oracles and asked to watch those people
+#   and the people around them; the rest came from X searches on those topics, checked by bio and recent posts.
 # group "engineer" (the default): engineers the operator chose on 2026-12-23.
 # The operator agreed to publish these names and handles; the privacy gate refuses any other handle in data/people/.
 # `about` comes from each profile as checked on 2026-12-23; keep it to their public role.
@@ -231,6 +233,42 @@ about = "AI の誤りを証明で防ぐとうたうプログラミング言語 B
 group = "verification"
 
 [[person]]
+handle = "rizumita"
+name = "りず"
+about = "生成 AI での開発を研究。仕様と実装のずれ、仕様の不足を検出する形式検証基盤 xiryu の作者"
+group = "verification"
+
+[[person]]
+handle = "kawasima"
+name = "kawasima"
+about = "ソフトウェアアーキテクト。業務ルールを実行可能な仕様にする Souther で仕様を書いている"
+group = "verification"
+
+[[person]]
+handle = "pickles_works"
+name = "ぴくるす"
+about = "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している"
+group = "verification"
+
+[[person]]
+handle = "orga_chem"
+name = "Kuniwak"
+about = "プロジェクト管理と検証を数理的に支援したい。「形式手法ガチでやってみた」を書いている"
+group = "verification"
+
+[[person]]
+handle = "tomooda"
+name = "tomooda"
+about = "形式仕様（VDM）の実践者。ViennaTalk の作者"
+group = "verification"
+
+[[person]]
+handle = "hiroyuki_n_1986"
+name = "Hiroyuki Nakahata"
+about = "ソフトウェアエンジニア。設計上の性質を法則として書いて確かめる ArchSig の作者"
+group = "verification"
+
+[[person]]
 handle = "poteto"
 name = "poteto"
 about = "開発手法 pstack・poteto-mode の作者"
@@ -304,3 +342,23 @@ about = "t3 stack の作者、開発者向け YouTube"
 handle = "kentcdodds"
 name = "Kent C. Dodds"
 about = "React とテストの教育者"
+
+[[person]]
+handle = "realmpyw"
+name = "mpyw"
+about = "Go・Rust と Claude・Codex に関心のあるエンジニア。テストオラクルの限界を問いかけている"
+
+[[person]]
+handle = "mizchi"
+name = "mizchi"
+about = "フロントエンドのパフォーマンスに強いエンジニア。MoonBit や AI での開発を発信"
+
+[[person]]
+handle = "uehaj"
+name = "uehaj"
+about = "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者"
+
+[[person]]
+handle = "nrslib"
+name = "nrs"
+about = "AI エージェントのチームを指揮する OSS「takt」の作者"
