@@ -1,0 +1,74 @@
+# Futhark 1.0: programs with nonuniform nested parallelism, compiled for the GPU.
+# before: Futhark 0.25.37 (last 0.25.x), after: Futhark 1.0.1. Same 5 programs.
+# Both compilers are the official prebuilt linux-x86_64 tarballs from
+# github.com/diku-dk/futhark Releases, checked against the sha256 digests
+# GitHub publishes for the assets. `uv run digest term futhark-irregular-nested`.
+title = "大きさがばらばらな入れ子の並列、GPU 向けにコンパイルできるか"
+
+[fetch]  # the only phase with network: the two release tarballs into .cache/term/
+cmd = ["bash fetch.sh /work/cache/f"]
+
+[[side]]
+name = "before"
+title = "Futhark 0.25.37（0.25 系の最終版）"
+dir = "before"
+show = ["progs/shrink.fut#L1-L15"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "コンパイラと機械を確かめる"
+  cmd = "bash ../env.sh /work/cache/f/0.25.37/futhark"
+  expect = "Futhark 0.25.37"
+
+  [[side.step]]
+  title = "5 本を GPU 向け（OpenCL）にコンパイルする"
+  cmd = "python3 ../gpucheck.py /work/cache/f/0.25.37/futhark ../progs results/gpu.json"
+  expect = "GPU code generated: 3/5 programs"
+
+  [[side.step]]
+  title = "断られた 1 本のエラーをそのまま見る"
+  cmd = "bash ../compile.sh /work/cache/f/0.25.37/futhark ../progs/shrink.fut"
+  expect = "Known compiler limitation"
+  exit = 1
+
+[[side]]
+name = "after"
+title = "Futhark 1.0.1"
+dir = "after"
+show = ["progs/tri.fut#L1-L8"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "コンパイラと機械を確かめる"
+  cmd = "bash ../env.sh /work/cache/f/1.0.1/futhark"
+  expect = "Futhark 1.0.1"
+
+  [[side.step]]
+  title = "同じ 5 本を GPU 向け（OpenCL）にコンパイルする"
+  cmd = "python3 ../gpucheck.py /work/cache/f/1.0.1/futhark ../progs results/gpu.json"
+  expect = "GPU code generated: 5/5 programs"
+
+  [[side.step]]
+  title = "さっき断られた 1 本が通るのを見る"
+  cmd = "bash ../compile.sh /work/cache/f/1.0.1/futhark ../progs/shrink.fut"
+  expect = "shrink.c"
+
+  [[side.step]]
+  title = "入力と正解を Python で作る（乱数の種は固定）"
+  cmd = "python3 ../gen.py ../data"
+  expect = "spmv.in"
+
+  [[side.step]]
+  title = "検算: 逐次 C の答えを Python の正解と照らす"
+  cmd = "bash ../sanity.sh /work/cache/f/1.0.1/futhark c"
+  expect = "SANITY-c-OK"
+
+  [[side.step]]
+  title = "検算: マルチコアの答えも同じ正解と照らす"
+  cmd = "bash ../sanity.sh /work/cache/f/1.0.1/futhark multicore"
+  expect = "SANITY-multicore-OK"
+
+  [[side.step]]
+  title = "逐次 C とマルチコアの速さを 10 回ずつ測る"
+  cmd = "python3 ../bench.py /work/cache/f/1.0.1/futhark ../progs results"
+  expect = "speedup"
