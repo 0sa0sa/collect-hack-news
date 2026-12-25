@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560">
+<rect width="1280" height="560" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">視点の数と、位置の誤差（中央値、ツリーの高さ 200 cm に対する %）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">ノイズ中、10 本の木。点 = 10 本の中央値、横線 = 最小〜最大。横軸は対数</text>
+<line x1="300.0" y1="130" x2="300.0" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="300.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.03%</text>
+<line x1="456.9" y1="130" x2="456.9" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="456.9" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.1%</text>
+<line x1="600.0" y1="130" x2="600.0" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="600.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0.3%</text>
+<line x1="756.9" y1="130" x2="756.9" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="756.9" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1%</text>
+<line x1="900.0" y1="130" x2="900.0" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="900.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">3%</text>
+<line x1="1056.9" y1="130" x2="1056.9" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1056.9" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<line x1="1200.0" y1="130" x2="1200.0" y2="440" stroke="#e5e5e5" stroke-width="1"/>
+<text x="1200.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">30%</text>
+<text x="60.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">2 方向（0°・90°）</text>
+<line x1="999.3" y1="156" x2="1026.1" y2="156" stroke="#257de0" stroke-width="2"/>
+<circle cx="1006.2" cy="156.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="1040.1" y="162.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">6.78%</text>
+<line x1="1007.1" y1="184" x2="1068.4" y2="184" stroke="#f47230" stroke-width="2"/>
+<path d="M1036.1,174.0 L1046.1,184.0 L1036.1,194.0 L1026.1,184.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="1082.4" y="190.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">8.52%</text>
+<text x="60.0" y="286.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">4 方向（90° おき）</text>
+<line x1="806.6" y1="266" x2="819.2" y2="266" stroke="#257de0" stroke-width="2"/>
+<circle cx="810.8" cy="266.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="833.2" y="272.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1.51%</text>
+<line x1="481.8" y1="294" x2="487.7" y2="294" stroke="#f47230" stroke-width="2"/>
+<path d="M486.4,284.0 L496.4,294.0 L486.4,304.0 L476.4,294.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="501.7" y="300.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.13%</text>
+<text x="60.0" y="396.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">8 方向（45° おき）</text>
+<line x1="726.0" y1="376" x2="732.9" y2="376" stroke="#257de0" stroke-width="2"/>
+<circle cx="729.1" cy="376.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="746.9" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.81%</text>
+<line x1="419.6" y1="404" x2="427.8" y2="404" stroke="#f47230" stroke-width="2"/>
+<path d="M422.5,394.0 L432.5,404.0 L422.5,414.0 L412.5,404.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="441.8" y="410.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">0.08%</text>
+<circle cx="300.0" cy="514.0" r="7" fill="#257de0"/>
+<text x="316.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">Before: クラブの計算（正射影）</text>
+<path d="M636.8,505.0 L645.8,514.0 L636.8,523.0 L627.8,514.0 Z" fill="#f47230"/>
+<text x="652.8" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">After: ピンホールの光線</text>
+</svg>
