@@ -1,0 +1,26 @@
+{
+ "id": "88250b1c5bf0",
+ "url": "https://techblog.enechain.com/entry/realtime-delivery-server-design",
+ "title": "GoとRedisで作るリアルタイム差分配信基盤 - enechain Tech Blog",
+ "source": "x",
+ "discussion_url": "https://techblog.enechain.com/entry/realtime-delivery-server-design",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:33:12Z",
+ "status": "ok",
+ "reading_minutes": 34,
+ "summary": "電力などのエネルギー取引マーケットプレイスを運営するenechainが、取引画面のテーブルをブラウザへリアルタイムに届ける社内基盤の設計を紹介した記事です。テーブル全体（全量）を毎回送り直すと、テーブルが大きくなるほど遅くなります。そこで、変わった行（差分）だけを送る差分配信を採用しました。ただし差分配信には、変更の通知を途中で1つ取りこぼしてもエラーにならず、古いデータを配信し続けるという弱点があります。\n\n基盤はデータソース、Worker、Redis（メモリ上で高速に動くデータストア）、GoのServer、ブラウザの5つの部品でできています。基本方針は「差分は計算を減らすための最適化にすぎず、信用できないときは全量を取得し直す」です。区間ごとに全量へ戻る条件を決めています。通知の抜けはバージョン番号の連番が飛んだことで、Redisのデータ消失は保存しておいた乱数が変わったことで検知します。条件はServer側だけで12個あり、半分ほどは実装を進める中で見つかったそうです。計測では、差分の読み込みで約45msが約0.9msに縮みました。\n\n認可（誰に何を見せるかの判断）は、データを持つ側のチームが判定関数として実装し、基盤はそれを呼び出すだけです。判定関数は行ごとに独立していることを約束させています。そのため変更された行だけを判定でき、さらに結果が同じ閲覧者をまとめるなどの工夫で、判定の回数を減らしています。",
+ "points": [
+  "差分配信は、通知を取りこぼしてもエラーにならず古いデータが残るという弱点がある",
+  "差分は最適化と割り切り、信用できなければどの区間でも全量を取得し直す",
+  "通知の抜けは連番で、Redisのデータ消失は保存した乱数の変化で検知する",
+  "差分と全量で同じ結果になることをテストで確かめ、全量処理へ切り戻す設定も残す",
+  "認可はデータ側が実装した判定関数に任せ、変更された行だけを判定する"
+ ],
+ "why_you": "差分同期で起きる「エラーにならない取りこぼし」への備え方や、認可の責務をどこに置くかといった、設計・アーキテクチャ上の判断が具体的に書かれています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c4501a\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"90\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">差分は最適化、信用できなければ全量へ</text><rect x=\"30\" y=\"230\" width=\"200\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"130\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">データソース</text><rect x=\"265\" y=\"230\" width=\"200\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"365\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">Worker</text><rect x=\"500\" y=\"230\" width=\"200\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"285\" font-size=\"28\" text-anchor=\"middle\">Store</text><text x=\"600\" y=\"325\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">(Redis)</text><rect x=\"735\" y=\"230\" width=\"200\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"835\" y=\"285\" font-size=\"28\" text-anchor=\"middle\">Server</text><text x=\"835\" y=\"325\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">(Go)</text><rect x=\"970\" y=\"230\" width=\"200\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1070\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">ブラウザ</text><text x=\"600\" y=\"180\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">実線：通常は差分だけ流す</text><line x1=\"232\" y1=\"270\" x2=\"262\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"467\" y1=\"270\" x2=\"497\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"702\" y1=\"270\" x2=\"732\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"937\" y1=\"270\" x2=\"967\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><path d=\"M365 352 Q248 420 130 352\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#b)\"/><path d=\"M835 352 Q718 420 600 352\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#b)\"/><path d=\"M1070 352 Q953 420 835 352\" fill=\"none\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#b)\"/><text x=\"600\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">点線：抜けを検知したら全量を取り直す</text><rect x=\"150\" y=\"520\" width=\"900\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"566\" font-size=\"28\" text-anchor=\"middle\">検知：連番の飛び・乱数の変化</text><text x=\"600\" y=\"604\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">件数上限超え・適用の失敗 など</text></g></svg>",
+ "diagram_caption": "どの区間も、差分が信用できなければ全量に戻れる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

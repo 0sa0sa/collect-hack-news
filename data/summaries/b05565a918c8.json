@@ -1,0 +1,26 @@
+{
+ "id": "b05565a918c8",
+ "url": "https://www.m3tech.blog/entry/lean-quine",
+ "title": "Leanで「自分がQuineであること」を証明するQuineを書く - エムスリーテックブログ",
+ "source": "x",
+ "discussion_url": "https://www.m3tech.blog/entry/lean-quine",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:33:23Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "エムスリーのアドベントカレンダー最終日の記事で、Lean（定理証明にも使えるプログラミング言語）を使い、「自分自身がQuineであること」を型検査の段階で証明してしまうQuineを紹介しています。Quineとは、実行すると自分のソースコードをそのまま出力するプログラムのことです。完成品は1行100文字の形にそろえられ、空白部分がM3のアスキーアートになっています。\n\n肝になるのは最終行のtheorem（定理）です。出力する文字列を入出力から切り離して `o` という普通の文字列の値として定義し、ファイルの中身をコンパイル時に文字列として取り込む `include_str` と等しいことを、`decide +kernel`（等しいかをLeanのカーネル、つまり信頼の核になる検査部分に直接計算させる手段）で確かめます。末尾のコメントを1文字変えるだけでも証明が失敗し、コンパイルが止まります。普通は実行結果とソースのdiffを取って確かめますが、この方法では型検査が通ること自体が証明になります。筆者の環境（Lean 4.37.1）では、2626字の文字列を比べるのに5〜10秒ほどかかるそうです。\n\n後半はLeanならではの難しさを扱っています。宣言は上から順に処理されるため、theoremを最後に置くには復号処理（ジェネレーター）を前半に書く必要があり、398字まで切り詰める工夫を表で示しています。ほかに、改行後の引数はコマンドの開始列より右に置かないといけないレイアウト規則への対処や、出力の生成部分がLeanの停止性検査（必ず計算が終わるかの確認）を通っている点にも触れています。",
+ "points": [
+  "出力文字列oとファイル自身の中身が等しいという定理を最終行に置いている",
+  "include_strとdecide +kernelの2つで「出力=ソース」を証明している",
+  "コメントを1文字変えるだけで証明が失敗し、コンパイルが止まる",
+  "宣言が上から順に処理されるため、復号処理を前半398字に詰め込んでいる",
+  "改行後の引数の位置の制約に対し、関数本体を括弧で包んで対処している"
+ ],
+ "why_you": "型検査が通ること自体がプログラムの性質の証明になるという、形式検証の考え方が遊び心のある題材で具体的に示されています。カーネルだけを信頼すればよい構成や停止性の検査など、「型で守る」発想の手触りがつかめる記事です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">型検査でQuineであることを証明</text><rect x=\"80\" y=\"130\" width=\"420\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"290\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ファイル quine.lean</text><rect x=\"700\" y=\"130\" width=\"420\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"910\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">復号→挿入→整形</text><line x1=\"290\" y1=\"230\" x2=\"290\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"310\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">include_str</text><line x1=\"910\" y1=\"230\" x2=\"910\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"930\" y=\"290\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">def o</text><rect x=\"80\" y=\"340\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"290\" y=\"397\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ソースの文字列</text><rect x=\"700\" y=\"340\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"910\" y=\"397\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">出力の文字列 o</text><line x1=\"290\" y1=\"430\" x2=\"480\" y2=\"520\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"910\" y1=\"430\" x2=\"720\" y2=\"520\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"330\" y=\"525\" width=\"540\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"572\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">theorem: o = ソース</text><text x=\"600\" y=\"614\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">decide +kernel で検査</text><text x=\"60\" y=\"600\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">一致→型検査が通る</text><text x=\"890\" y=\"600\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">1文字違い→失敗</text></svg>",
+ "diagram_caption": "出力oとファイル自身の一致をカーネルが検査する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

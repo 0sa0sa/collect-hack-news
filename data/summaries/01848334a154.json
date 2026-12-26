@@ -1,0 +1,26 @@
+{
+ "id": "01848334a154",
+ "url": "https://zenn.dev/ncdc/articles/dcec80b0c067b0",
+ "title": "なぜ今形式検証なのか",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/ncdc/articles/dcec80b0c067b0",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:32:00Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "筆者が、最近よく目にする形式検証とLeanについて調べたことをまとめた記事です。形式検証とは、要求を形式的な仕様として書き、論理を使って設計や実装の性質を確かめる手法です。テストは具体的な入力で期待どおりに動くかを確かめます。形式検証は「残高が負にならない」のような守るべきルールを扱い、決めた前提と範囲の中ならどの入力でも破られないことを、証明や網羅的な探索で示します。ただし、その範囲の外は保証しません。また、実装とは別にモデルを作った場合は、モデルと実際のコードが一致しているかを別に確かめる必要があります。\n\nLean 4は、依存型（値に応じた条件を型として表せる仕組み）を持つ関数型言語と、定理証明器（証明が正しいかを機械で確かめる道具）を一つにしたものです。プログラムも命題も証明も同じ言語で書け、小さな中核部分（カーネル）が証明を検査します。記事では「任意の自然数nでn+0=n」の簡単な証明を例に挙げています。pstackには検証用のスキルを作るためのメタスキルがあり、対象に応じて手法を選び分けます。操作の順序が問題ならTLA+のモデル検査、オーバーフローなどなら実コードを解析する検証器、入力の大きさに上限を置かない性質なら定理証明です。Leanは、この定理証明に使う道具の候補の一つという位置づけです。\n\n「なぜ今なのか」について、記事は次のように説明しています。AIが短時間で大量のコードを書くようになり、エージェントの仕事を信頼するための検証の仕組みが重要になった、という点です。紹介されている講演では、こうした手法自体は昔からあり、作成や保守の手間が大きかったが、エージェントがその手間を下げられると説明されています。筆者は、人間がコードレビューをする機会が減るなかで、形式検証はコードを信頼してよいかを判断する強い手がかりになると考えています。",
+ "points": [
+  "テストは具体的な入力を試し、形式検証は前提の範囲でルールが常に守られることを示す",
+  "形式検証は範囲外を保証せず、モデルと実コードの一致は別に確かめる必要がある",
+  "Lean 4はプログラムと証明を同じ言語で書き、小さなカーネルが証明を検査する",
+  "検証の手法は対象で使い分ける。順序はTLA+、上限なしの性質は定理証明が向く",
+  "AIでコードが増えたが、検証の仕組みを作る手間もAIで下げられるようになった"
+ ],
+ "why_you": "テストと形式検証の違いを、保証できる範囲と限界の観点から整理しています。Leanが型と証明で性質を守る仕組みも入門向けに説明しているため、品質や仕様、型で守る話題に関心のある読者に直接つながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">テストと形式検証の違い</text><rect x=\"80\" y=\"110\" width=\"480\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"320\" y=\"170\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\">テスト</text><text x=\"320\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">具体的な入力を試す</text><rect x=\"640\" y=\"110\" width=\"480\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"170\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">形式検証</text><text x=\"880\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ルールを証明・網羅探索</text><line x1=\"880\" y1=\"280\" x2=\"880\" y2=\"330\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"370\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">検証対象に応じて手法を選ぶ</text><line x1=\"220\" y1=\"395\" x2=\"980\" y2=\"395\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"220\" y1=\"395\" x2=\"220\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"600\" y1=\"395\" x2=\"600\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"980\" y1=\"395\" x2=\"980\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"4\"/><rect x=\"60\" y=\"430\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">操作順序の問題</text><text x=\"220\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">TLA+ モデル検査</text><rect x=\"440\" y=\"430\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">オーバーフロー等</text><text x=\"600\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">実コードの検証器</text><rect x=\"820\" y=\"430\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"495\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">上限なしの性質</text><text x=\"980\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">定理証明（Lean）</text></svg>",
+ "diagram_caption": "テストと形式検証の違い、対象ごとの検証手法の選び方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

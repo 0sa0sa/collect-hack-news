@@ -1,0 +1,26 @@
+{
+ "id": "2677e8764137",
+ "url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+ "title": "AI駆動開発でエンジニアは仕様・実装・テストを垂直統合する：品質とスピードを両立させる開発体制",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:32:20Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "SOMPO Digital Labのエンジニアが、損保ジャパンの基幹システムを内製で開発するチームで、2026年の1年間に開発体制をどう変えたかを報告している。AIで実装は速くなった。しかし仕様書はほぼ2人で書き、手動テストのテストケース（人が画面を操作して確かめる手順と期待結果）はQAエンジニアが中心に作っていた。そのため実装の前後で待ちが生じ、工程の中に単一障害点（そこが止まると全体が止まる箇所）ができていたという。\n\nそこでチームは、1つの変更について仕様書・実装・テストを1人のエンジニアが通して担当する「工程の垂直統合」に切り替えた。仕様書の書き方やレビューの観点をAIが読める手順書にまとめたので、慣れていない人も書けるようになった。実装者のうち仕様書も書く人は、1〜3月の8人中1人から、7月以降は全員に広がった。10〜12月のベロシティ（チームが一定期間にこなせる作業量）とチケットの完了件数は、どちらも前の四半期の約1.7倍になったとしている。仕様書はすべて同じリポジトリに共通の型で置き、仕様書どうしの食い違いはAIで検出する。こうして、書き手が増えても仕様がずれにくい状態を保っている。\n\nエンジニアは仕様を自分の責任範囲と考えるようになり、仕様書どうしの矛盾を指摘したり不具合を起票したりすることが増えた。12月にはエンジニアの起票が全体の35%を占めた。一方で、1人が全部を担うと思い込みも入り込むため、仕様担当やQAによるレビューは残している。課題は、仕様書に「なぜそう決めたか」が残っておらず、レビューが経緯を知る人に集中することだ。対策として、ADR（設計判断とその理由を残す記録）を書き始めた。",
+ "points": [
+  "AIで実装が速くなるほど、仕様書とテストケースを作る工程の待ちが目立つようになった",
+  "1つの変更を1人が仕様から実装・テストまで担当する「垂直統合」に移った",
+  "仕様書を書く実装者は、8人中1人から全員に増えた",
+  "チケットの完了件数は約1.7倍に増え、着手から完了までの日数も縮んだ",
+  "仕様の理由が残っていないためレビューが一部の人に集中し、ADRで対策を始めた"
+ ],
+ "why_you": "仕様書・実装・テストを誰が担うかを変えたことで、品質と開発速度がどう動いたかを実データで示している。テスト・品質・仕様に関心がある読者に直接つながる事例だ。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">工程の垂直統合</text><text x=\"300\" y=\"140\" font-size=\"32\" text-anchor=\"middle\" fill=\"#c4501a\">以前：工程ごとに分担</text><rect x=\"80\" y=\"170\" width=\"440\" height=\"90\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"300\" y=\"225\" font-size=\"28\" text-anchor=\"middle\">仕様書（ほぼ2人）</text><line x1=\"300\" y1=\"260\" x2=\"300\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"80\" y=\"305\" width=\"440\" height=\"90\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"300\" y=\"360\" font-size=\"28\" text-anchor=\"middle\">実装（AIで高速）</text><line x1=\"300\" y1=\"395\" x2=\"300\" y2=\"435\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"80\" y=\"440\" width=\"440\" height=\"90\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"300\" y=\"495\" font-size=\"28\" text-anchor=\"middle\">テストケース（QA中心）</text><text x=\"300\" y=\"590\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">前後で順番待ち</text><text x=\"900\" y=\"140\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">いま：1人が縦に通す</text><g stroke=\"#2f6b12\" stroke-width=\"3\" fill=\"#e3eeda\"><rect x=\"690\" y=\"170\" width=\"120\" height=\"360\"/><rect x=\"840\" y=\"170\" width=\"120\" height=\"360\"/><rect x=\"990\" y=\"170\" width=\"120\" height=\"360\"/></g><g font-size=\"28\" text-anchor=\"middle\"><text x=\"750\" y=\"260\">仕様</text><text x=\"750\" y=\"360\">実装</text><text x=\"750\" y=\"460\">テスト</text><text x=\"900\" y=\"260\">仕様</text><text x=\"900\" y=\"360\">実装</text><text x=\"900\" y=\"460\">テスト</text><text x=\"1050\" y=\"260\">仕様</text><text x=\"1050\" y=\"360\">実装</text><text x=\"1050\" y=\"460\">テスト</text></g><text x=\"900\" y=\"590\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">AIで不整合を検出</text><text x=\"900\" y=\"635\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">QA・仕様担当がレビュー</text></g></svg>",
+ "diagram_caption": "工程の分担をやめ、1人が仕様からテストまで担当する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

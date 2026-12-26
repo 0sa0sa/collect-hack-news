@@ -1,0 +1,26 @@
+{
+ "id": "f607f925bca6",
+ "url": "https://security-community.jp/blog/deception-technology-vendors",
+ "title": "2027年版：デセプション技術ベンダー11選——ハニーポット・デコイツールの比較",
+ "source": "x",
+ "discussion_url": "https://security-community.jp/blog/deception-technology-vendors",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:33:43Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "この記事は、デセプション技術（攻撃者をだますためのおとりを社内に置く防御手法）の製品11種を比べた英語記事を、日本語で紹介したページです。ただし、渡された本文にあるのは紹介文と結論だけです。11製品の名前や製品ごとの比較は含まれておらず、「ポイント」の欄も空になっています。\n\n記事によると、AIを使う攻撃者は人間よりずっと速く偵察（侵入先の下調べ）を進めるため、これまでの防御だけでは追いつきにくくなっています。そこで、攻撃者がほぼ確実に触れる場所におとりを置く方法が改めて注目されています。おとりには、デコイ（偽のサーバーや資産）やハニートークン（触れられると通知が届く偽の認証情報など）があります。攻撃者を間違った方向へ誘導できるうえ、誤報の少ない確かな警報も得られます。さらにAIでおとりを作る手間が下がったため、守る側は少ない負担で攻撃者に時間と資源を浪費させられる、非対称な防御になるとしています。\n\n結論では、守れる範囲、運用の手間、攻撃を遅らせる力が製品ごとに大きく違うと述べています。そのうえで、Webアプリを狙うAIエージェント型の攻撃（例としてARTEXが挙げられています）にはAikido Sidequestが最も直接的な対策だとしています。最初の一歩としては、Zen（Node.jsとGoに対応、.NET・PHP・Javaはベータ）の導入を勧めています。原文はAikido Securityの記事と思われるため、特定の製品を推す立場から書かれている可能性を頭に置いて読む必要があります。",
+ "points": [
+  "AIを使う攻撃者は偵察が速く、従来の防御だけでは対応しにくいと記事は指摘する。",
+  "デコイやハニートークンを置き、攻撃者を誤誘導しつつ確度の高い警報を得るのが狙い。",
+  "AIでおとりを作るコストが下がり、攻撃者に時間を浪費させる非対称な防御になるという。",
+  "製品ごとに守れる範囲、運用の手間、攻撃を遅らせる力が大きく異なるとしている。",
+  "本文には11製品の一覧がなく、結論ではAikido SidequestとZenを推している。"
+ ],
+ "why_you": "セキュリティ・ネットワークに関心がある読者にとって、AIを使う自動化された攻撃に対し、おとりで検知と時間稼ぎをするという防御の考え方を知る手がかりになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>デセプション技術の考え方</text><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><rect x='60' y='260' width='280' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='200' y='318' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>AI攻撃者</text><text x='200' y='360' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>高速な偵察</text><line x1='340' y1='325' x2='470' y2='325' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='480' y='230' width='300' height='190' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='630' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>おとり</text><text x='630' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>デコイ</text><text x='630' y='385' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ハニートークン</text><line x1='780' y1='290' x2='880' y2='210' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><line x1='780' y1='360' x2='880' y2='440' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='890' y='140' width='270' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1025' y='192' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>確かな検知</text><text x='1025' y='232' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>誤報が少ない</text><rect x='890' y='390' width='270' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='1025' y='442' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>時間を浪費</text><text x='1025' y='482' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>攻撃を遅らせる</text><text x='600' y='600' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>AIでおとりの作成コストが下がり非対称な防御に</text></svg>",
+ "diagram_caption": "おとりに触れた攻撃者を検知し、時間を浪費させる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

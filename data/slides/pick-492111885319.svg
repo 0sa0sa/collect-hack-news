@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4501a"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="102" font-size="52" font-weight="700" fill="#17211b">ポーリングをやめてDBコスト30%減</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">変更があった時だけ画面に通知する仕組みで負荷が半減した</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="274" font-size="30" font-weight="700" fill="#c4501a">Before</text>
+<rect x="200" y="235" width="120" height="60" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="260" y="274" font-size="26" fill="#17211b" text-anchor="middle">画面</text>
+<text x="460" y="258" font-size="26" fill="#c4501a" text-anchor="middle">30秒ごと・9本のAPI</text>
+<line x1="330" y1="278" x2="588" y2="278" stroke="#c4501a" stroke-width="3" marker-end="url(#ahr)"/>
+<rect x="600" y="235" width="160" height="60" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="680" y="274" font-size="26" fill="#17211b" text-anchor="middle">API・DB</text>
+<text x="200" y="333" font-size="26" fill="#5d6962">→ 返事はほぼ「変更なし」</text>
+<line x1="48" y1="352" x2="840" y2="352" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="410" font-size="30" font-weight="700" fill="#2f6b12">After</text>
+<rect x="200" y="370" width="120" height="60" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="260" y="409" font-size="26" fill="#17211b" text-anchor="middle">予約変更</text>
+<line x1="322" y1="400" x2="358" y2="400" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="360" y="370" width="130" height="60" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="425" y="409" font-size="26" fill="#17211b" text-anchor="middle">Pub/Sub</text>
+<text x="425" y="466" font-size="26" fill="#5d6962" text-anchor="middle">中継役</text>
+<line x1="492" y1="400" x2="528" y2="400" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="530" y="370" width="150" height="60" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="605" y="409" font-size="26" fill="#17211b" text-anchor="middle">Firestore</text>
+<text x="605" y="466" font-size="26" fill="#5d6962" text-anchor="middle">変化を配信</text>
+<line x1="682" y1="400" x2="718" y2="400" stroke="#2f6b12" stroke-width="3" marker-end="url(#ahg)"/>
+<rect x="720" y="370" width="110" height="60" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="775" y="409" font-size="26" fill="#17211b" text-anchor="middle">画面</text>
+<rect x="880" y="215" width="352" height="275" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1056" y="257" font-size="26" fill="#5d6962" text-anchor="middle">予約検索APIの</text>
+<text x="1056" y="292" font-size="26" fill="#5d6962" text-anchor="middle">秒間リクエスト</text>
+<text x="1056" y="345" font-size="36" fill="#c4501a" text-anchor="middle">約2,000 →</text>
+<text x="1056" y="425" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">約1,000</text>
+<text x="1056" y="470" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">半減</text>
+<rect x="48" y="512" width="1184" height="160" rx="12" fill="#e3eeda"/>
+<rect x="80" y="533" width="16" height="16" fill="#2f6b12"/>
+<text x="116" y="551" font-size="28" fill="#17211b">変更の少なさに比べ問い合わせが多すぎた</text>
+<rect x="80" y="580" width="16" height="16" fill="#2f6b12"/>
+<text x="116" y="598" font-size="28" fill="#17211b">通知は薬局ごとに10秒単位で1回にまとめる</text>
+<rect x="80" y="627" width="16" height="16" fill="#2f6b12"/>
+<text x="116" y="645" font-size="28" fill="#17211b">全ケースをテストし通知漏れはゼロ</text>
+</g>
+</svg>

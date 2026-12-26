@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">zr：Ruby製のRubyコンパイラ</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">Rubyを単体で動くバイナリへ。出力は本家と1バイト一致</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="230" width="185" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="156" y="277" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">Ruby</text>
+<text x="156" y="317" font-size="26" fill="#5d6962" text-anchor="middle">プログラム</text>
+
+<rect x="293" y="230" width="185" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="385" y="277" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">構文解析</text>
+<text x="385" y="317" font-size="26" fill="#5d6962" text-anchor="middle">prism移植</text>
+
+<rect x="522" y="230" width="185" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="614" y="277" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">HIR</text>
+<text x="614" y="317" font-size="26" fill="#5d6962" text-anchor="middle">名前解決の木</text>
+
+<rect x="751" y="230" width="185" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="843" y="277" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">SSA IR</text>
+<text x="843" y="317" font-size="26" fill="#5d6962" text-anchor="middle">共通の中間形</text>
+
+<rect x="980" y="212" width="236" height="64" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1098" y="254" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">aarch64機械語</text>
+<rect x="980" y="294" width="236" height="64" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1098" y="336" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">WebAssembly</text>
+
+<line x1="251" y1="285" x2="289" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="480" y1="285" x2="518" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="709" y1="285" x2="747" y2="285" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="938" y1="275" x2="976" y2="246" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="938" y1="295" x2="976" y2="324" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<text x="640" y="410" font-size="26" fill="#5d6962" text-anchor="middle">コンパイラからメモリ回収までRuby製、Cなし</text>
+
+<rect x="64" y="455" width="360" height="210" rx="12" fill="#e3eeda"/>
+<text x="244" y="560" font-size="72" font-weight="700" fill="#2f6b12" text-anchor="middle">1バイト</text>
+<text x="244" y="622" font-size="26" fill="#17211b" text-anchor="middle">単位で本家rubyと一致</text>
+
+<rect x="472" y="490" width="14" height="14" fill="#2f6b12"/>
+<text x="504" y="507" font-size="28" fill="#17211b">単体で動き、ruby本体は不要</text>
+<rect x="472" y="552" width="14" height="14" fill="#2f6b12"/>
+<text x="504" y="569" font-size="28" fill="#17211b">作者ベンチでruby・YJITより速い</text>
+<rect x="472" y="614" width="14" height="14" fill="#c4501a"/>
+<text x="504" y="631" font-size="28" fill="#c4501a">hello worldでも数十MBと大きい</text>
+</g>
+</svg>

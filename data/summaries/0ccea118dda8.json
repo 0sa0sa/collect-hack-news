@@ -1,0 +1,26 @@
+{
+ "id": "0ccea118dda8",
+ "url": "https://zenn.dev/calloc134/articles/4f96b0fe093489",
+ "title": "インデックスとは何？MySQL(InnoDB)とPostgreSQLのインデックスの違いとは？調べてみました",
+ "source": "x",
+ "discussion_url": "https://zenn.dev/calloc134/articles/4f96b0fe093489",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:33:40Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "データベースのインデックス（辞書の索引のように、全行を調べずに目的のデータへたどり着くための構造）について、筆者が基礎から調べてまとめた記事です。まず二分探索木と平衡二分木（左右の高さが偏らないように保つ木）を説明します。次に、1つのノードが複数のキーを持ち、すべての葉が同じ深さになる B-Tree を紹介します。さらに、データを葉だけに置き、葉どうしを連結リストでつないだ B+Tree へと順に説明を進めます。MySQL（InnoDB）も PostgreSQL も、この B+Tree を使っています。\n\n両者の違いは、行データの置き場所にあります。InnoDB は主キーの木の葉に行データそのものを入れるクラスタ化インデックスです。主キー以外のインデックスは主キーの値を持っていて、そこからもう一度主キーの木をたどります。PostgreSQL はインデックスとは別の場所に行データを置き、主キーを含むどのインデックスもそこへのポインタを持ちます。筆者によると、クラスタ化には主キー検索や範囲検索が速く、キャッシュが効きやすいという利点があります。一方で、主キー以外での検索や挿入のコストは高くなるとしています。\n\n後半では、UUIDv4（ランダムに作る一意な識別子）を主キーにした場合を考えます。連番なら新しいデータが木の右端に集まってキャッシュが効きますが、ランダムな値では木全体に散らばるため、読み込みの効率はどちらの DB でも下がると筆者は見ています。書き込みについては、PostgreSQL のほうが影響は小さいと推測しています。ただし筆者自身が「自信ないです」と書いており、検証済みの結論ではありません。",
+ "points": [
+  "MySQL(InnoDB)とPostgreSQLは、どちらもB+Treeをインデックスに使っている",
+  "InnoDBは主キーの木の葉に行データを持つクラスタ化インデックスを使う",
+  "PostgreSQLは行データを別の場所に置き、インデックスはそこへのポインタを持つ",
+  "クラスタ化は主キー検索・範囲検索に強く、主キー以外での検索や挿入では不利になる",
+  "ランダムなUUIDを主キーにするとキャッシュ効率が落ち、書き込みの差は筆者の推測にとどまる"
+ ],
+ "why_you": "インフラやクラウドで DB を選んだりテーブルを設計したりするとき、主キーに連番と UUID のどちらを使うかは性能に直接かかわります。MySQL と PostgreSQL の内部構造の違いを知っておくと、その判断がしやすくなります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"72\" font-size=\"40\" fill=\"#17211b\">行データはどこにある？</text><rect x=\"60\" y=\"110\" width=\"520\" height=\"490\" fill=\"#e3eeda\" rx=\"16\"/><rect x=\"620\" y=\"110\" width=\"520\" height=\"490\" fill=\"#e3eeda\" rx=\"16\"/><text x=\"320\" y=\"170\" font-size=\"34\" fill=\"#17211b\">MySQL（InnoDB）</text><rect x=\"110\" y=\"200\" width=\"420\" height=\"100\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" rx=\"10\"/><text x=\"320\" y=\"260\" font-size=\"28\" fill=\"#17211b\">副インデックス</text><line x1=\"320\" y1=\"300\" x2=\"320\" y2=\"372\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"345\" y=\"346\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"start\">主キー値</text><rect x=\"110\" y=\"380\" width=\"420\" height=\"140\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\" rx=\"10\"/><text x=\"320\" y=\"435\" font-size=\"28\" fill=\"#17211b\">主キーのB+Tree</text><text x=\"320\" y=\"485\" font-size=\"28\" fill=\"#2f6b12\">葉に行データを格納</text><text x=\"320\" y=\"568\" font-size=\"30\" fill=\"#2f6b12\">クラスタ化インデックス</text><text x=\"880\" y=\"170\" font-size=\"34\" fill=\"#17211b\">PostgreSQL</text><rect x=\"670\" y=\"200\" width=\"420\" height=\"100\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" rx=\"10\"/><text x=\"880\" y=\"260\" font-size=\"28\" fill=\"#17211b\">主キー・副インデックス</text><line x1=\"880\" y1=\"300\" x2=\"880\" y2=\"372\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><text x=\"905\" y=\"346\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"start\">ポインタ</text><rect x=\"670\" y=\"380\" width=\"420\" height=\"140\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\" rx=\"10\"/><text x=\"880\" y=\"435\" font-size=\"28\" fill=\"#17211b\">行データ</text><text x=\"880\" y=\"485\" font-size=\"28\" fill=\"#2f6b12\">インデックスとは別</text><text x=\"880\" y=\"568\" font-size=\"30\" fill=\"#2f6b12\">非クラスタ化インデックス</text><text x=\"600\" y=\"645\" font-size=\"28\" fill=\"#5d6962\">InnoDBは主キー以外で引くと2段階</text></g></svg>",
+ "diagram_caption": "InnoDBとPostgreSQLで異なる行データの置き場所",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

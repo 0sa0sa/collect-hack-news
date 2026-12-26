@@ -1,0 +1,26 @@
+{
+ "id": "1172196e06a8",
+ "url": "https://github.com/Chisiki1/multi-agent-orchestrator",
+ "title": "GitHub - Chisiki1/multi-agent-orchestrator: A thin, deterministic kernel for long-running multi-model work units — frozen contracts, an issue ledger for verification findings, per-unit budgets and stops, and resumable per-unit checkpoints.",
+ "source": "x",
+ "discussion_url": "https://github.com/Chisiki1/multi-agent-orchestrator",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:32:25Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "このリポジトリは、複数のAIモデルに長い作業を任せるための薄い「カーネル」（中核部分だけを担う小さな基盤）です。作業の単位は1件の「注文」です。実行前に、目標・合格基準・触ってよいパス・予算・承認が要る操作を「契約」として固め、ハッシュ（内容から計算する指紋のような値）を付けます。ハッシュが合わなければ開始を拒みます。目標や基準が欠けていれば、推測で進めずに質問を返します。\n\n進めるか止めるかは、モデルの判断ではなく決まったルールのコードが決めます。作業役とは別の検証役が、固めた基準に照らして成果物を判定します。指摘は「課題台帳」に記録され、一部だけ合格しても試行回数は戻りません。対応は、やり直し→計画のやり直し→人の判断、の順に段階的に引き上げられます。トークン数や呼び出し回数などの予算、ラウンド数の上限、進捗が止まったことの検知が、それぞれ別々に停止の条件になります。止まるときは、理由・未解決の課題・必要な判断を書いた報告を残します。\n\n状態には識別子やハッシュ、カウンタだけを持たせ、中身はファイルとして保存し、読むたびにハッシュで確かめます。単位ごとにSQLiteのチェックポイント（途中状態の保存）があり、別のプロセスからでも再開できます。土台はLangGraph（エージェントの処理をグラフとして組むライブラリ）です。38個のテストとオフライン評価は外部サービスなしで通るとされています。一方、実際のエージェント製品を動かすドライバや比較ベンチマークは含まれていません。",
+ "points": [
+  "実行前に注文を契約として固めてハッシュを付け、食い違えば開始しない",
+  "進行・予算・承認・停止はモデルではなく決まったルールのコードが決める",
+  "検証の指摘は課題台帳に記録し、やり直し→再計画→人の判断と段階を上げる",
+  "状態は薄く保ち、成果物はSHA-256で確かめ、別プロセスからも再開できる",
+  "テストは外部サービスなしで通るが、実製品用のドライバや性能比較は含まない"
+ ],
+ "why_you": "AIエージェントを長く動かすときに起きやすい、無限ループ、検証の甘さ、途中で止まったあとの再開といった問題に、設計でどう対処するかを示す具体例です。エージェントの仕組みを自分で組む人の参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"62\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">契約を固めてから作業し、台帳で段階的に対処</text><g fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"><rect x=\"30\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"224\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"418\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"612\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"806\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"1000\" y=\"130\" width=\"170\" height=\"90\" rx=\"10\"/></g><g font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"115\" y=\"185\">注文</text><text x=\"309\" y=\"185\">契約を凍結</text><text x=\"503\" y=\"185\">計画</text><text x=\"697\" y=\"185\">作業</text><text x=\"891\" y=\"185\">検証</text><text x=\"1085\" y=\"185\">完了</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"200\" y1=\"175\" x2=\"222\" y2=\"175\"/><line x1=\"394\" y1=\"175\" x2=\"416\" y2=\"175\"/><line x1=\"588\" y1=\"175\" x2=\"610\" y2=\"175\"/><line x1=\"782\" y1=\"175\" x2=\"804\" y2=\"175\"/><line x1=\"976\" y1=\"175\" x2=\"998\" y2=\"175\"/><line x1=\"891\" y1=\"220\" x2=\"891\" y2=\"308\"/><polyline points=\"806,355 740,355 740,498\"/><line x1=\"660\" y1=\"500\" x2=\"660\" y2=\"222\"/><line x1=\"503\" y1=\"500\" x2=\"503\" y2=\"222\"/><line x1=\"891\" y1=\"400\" x2=\"891\" y2=\"498\"/></g><text x=\"1087\" y=\"112\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">合格</text><text x=\"905\" y=\"275\" font-size=\"28\" fill=\"#c4501a\">不合格</text><rect x=\"806\" y=\"310\" width=\"170\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"891\" y=\"365\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">課題台帳</text><g fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"><rect x=\"418\" y=\"500\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"612\" y=\"500\" width=\"170\" height=\"90\" rx=\"10\"/><rect x=\"806\" y=\"500\" width=\"170\" height=\"90\" rx=\"10\"/></g><g font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><text x=\"503\" y=\"555\">②再計画</text><text x=\"697\" y=\"555\">①やり直し</text><text x=\"891\" y=\"555\">③人の判断</text></g><text x=\"600\" y=\"645\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">予算や回数の上限でも止まり、理由を報告</text></g></svg>",
+ "diagram_caption": "注文を契約として固め、不合格時は段階的に対処する流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

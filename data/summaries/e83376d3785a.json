@@ -1,0 +1,26 @@
+{
+ "id": "e83376d3785a",
+ "url": "https://speakerdeck.com/ickx/jie-ceng-hua-zi-dong-tesutodekai-fa-niji-dong-li-wo",
+ "title": "階層化自動テストで開発に機動力を",
+ "source": "x",
+ "discussion_url": "https://speakerdeck.com/ickx/jie-ceng-hua-zi-dong-tesutodekai-fa-niji-dong-li-wo",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:32:34Z",
+ "status": "ok",
+ "reading_minutes": 16,
+ "summary": "Web開発の自動テストを、関心ごとに分けた「階層」として組み直す方法を紹介した講演スライドです。発表者は品質を「要求を満たしていること」と定義し、要求を下回るだけでなく上回ることも高品質ではないとしています。そのうえで、単一責任原則（1つの部品は1つの役割だけを持つ）と開放閉鎖原則（拡張しやすく、既存部分の修正は不要にする）をテストにも当てはめます。\n\n従来は E2E テスト（ブラウザ操作で画面遷移から表示までを通しで確かめるテスト）に検証を詰め込みすぎていました。そのため出力が少し変わるだけで大量の修正が必要になり、「E2E は必ず破綻する」と言われてきた、というのが出発点です。スライドでは、テストで見る対象を「フロー（流れ）」と「状態（特定条件での出力内容）」に分け、さらに「複数リクエストが必要」「1リクエストで完結」「変数の確認で完結」という完結できる単位で整理します。E2E が受け持つのは、複数 URL をまたぐ遷移が妥当に流れるかだけです。単一 URL のレスポンス、入力検証、描画前に割り当てた変数の確認、クラス・関数の入出力はそれぞれ別の層で確かめ、処理の呼び出しの連なりは PHPStan（PHP の静的解析ツール）などで保証する、としています。\n\n層が独立していると、変更の影響を一部の層にとどめられ、保守の手間が減ります。また、ビジネス上の重要度でテストの優先順位を決めやすくなり、開発のテンポも上がると発表者は主張しています。層は必要に応じて増やしたり減らしたりしてよいとしています。付録では、テスト用のマスタデータの初期化に時間がかかる問題への対策として、MySQL でデータベースを分ける方法に触れています。",
+ "points": [
+  "品質とは要求を満たすことで、要求を下回るのも上回るのも高品質ではないとする。",
+  "E2Eに何でも詰め込んだことが、修正が膨らみメンテが破綻する原因だと指摘する。",
+  "テストで見る対象を「フロー」と「状態」に分け、完結できる単位で層を作る。",
+  "E2Eは複数URLの遷移が流れるかだけを見て、細かい表示の確認は下の層に任せる。",
+  "描画前の変数割り当てや入力検証は、xUnitで先に確かめられると説明する。"
+ ],
+ "why_you": "テストの範囲と責務を層ごとに決め、要求（仕様）を満たしているかを効率よく確かめる設計の話なので、テスト・品質・仕様への関心に直接つながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"64\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">テストを「フロー」と「状態」で階層化</text><rect x=\"340\" y=\"100\" width=\"400\" height=\"60\" fill=\"#2f6b12\"/><text x=\"540\" y=\"141\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffffff\">フロー</text><rect x=\"760\" y=\"100\" width=\"400\" height=\"60\" fill=\"#2f6b12\"/><text x=\"960\" y=\"141\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffffff\">状態</text><text x=\"40\" y=\"238\" font-size=\"28\" fill=\"#5d6962\">複数リクエスト</text><text x=\"40\" y=\"343\" font-size=\"28\" fill=\"#5d6962\">単一リクエスト</text><text x=\"40\" y=\"448\" font-size=\"28\" fill=\"#5d6962\">変数・型で完結</text><text x=\"40\" y=\"553\" font-size=\"28\" fill=\"#5d6962\">クラス・関数</text><rect x=\"340\" y=\"180\" width=\"400\" height=\"95\" fill=\"#e3eeda\"/><text x=\"540\" y=\"220\" font-size=\"28\" text-anchor=\"middle\">複数URLの一連操作</text><text x=\"540\" y=\"258\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">E2E</text><rect x=\"760\" y=\"180\" width=\"400\" height=\"95\" fill=\"none\" stroke=\"#5d6962\" stroke-dasharray=\"8 6\"/><rect x=\"340\" y=\"285\" width=\"400\" height=\"95\" fill=\"none\" stroke=\"#5d6962\" stroke-dasharray=\"8 6\"/><rect x=\"760\" y=\"285\" width=\"400\" height=\"95\" fill=\"#e3eeda\"/><text x=\"960\" y=\"325\" font-size=\"28\" text-anchor=\"middle\">単一URLのレスポンス</text><text x=\"960\" y=\"363\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">E2E・xUnit使い分け</text><rect x=\"340\" y=\"390\" width=\"400\" height=\"95\" fill=\"#e3eeda\"/><text x=\"540\" y=\"430\" font-size=\"28\" text-anchor=\"middle\">処理コールツリー</text><text x=\"540\" y=\"468\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">静的解析</text><rect x=\"760\" y=\"390\" width=\"400\" height=\"95\" fill=\"#e3eeda\"/><text x=\"960\" y=\"430\" font-size=\"28\" text-anchor=\"middle\">入力検証・変数割当</text><text x=\"960\" y=\"468\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">xUnit</text><rect x=\"340\" y=\"495\" width=\"400\" height=\"95\" fill=\"none\" stroke=\"#5d6962\" stroke-dasharray=\"8 6\"/><rect x=\"760\" y=\"495\" width=\"400\" height=\"95\" fill=\"#e3eeda\"/><text x=\"960\" y=\"535\" font-size=\"28\" text-anchor=\"middle\">クラス・関数の入出力</text><text x=\"960\" y=\"573\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">xUnit</text><text x=\"600\" y=\"643\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">各層は独立し、自分の責務だけを検証</text></g></svg>",
+ "diagram_caption": "完結できる単位ごとに、フローと状態を別の層で検証する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

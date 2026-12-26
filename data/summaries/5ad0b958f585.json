@@ -1,0 +1,26 @@
+{
+ "id": "5ad0b958f585",
+ "url": "https://kaminashi-developer.hatenablog.jp/entry/2026/12/25/cli-design-for-ai-agents",
+ "title": "AI エージェントにも使われる前提で運用 CLI を設計する - カミナシ エンジニアブログ",
+ "source": "x",
+ "discussion_url": "https://kaminashi-developer.hatenablog.jp/entry/2026/12/25/cli-design-for-ai-agents",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:31:48Z",
+ "status": "ok",
+ "reading_minutes": 18,
+ "summary": "カミナシのエンジニアが、社内向けの運用CLI（コマンドラインで操作するツール）をGoで作った際の設計判断をまとめた記事です。題材はAWS上の処理の失敗を一覧・確認・まとめて再実行するツールで、人が直接打つだけでなく、Claude CodeのようなAIエージェント（自律的にコマンドを実行するAI）からも使われることを最初から前提にしています。設計の土台にはCommand Line Interface Guidelines（clig.dev、CLI設計の指針集）を置き、MCPサーバー（AIにツールを提供する仕組み）を別に作らず、1つのCLIを人とエージェントの両方に対応させる道を選んだとしています。\n\n著者はエージェントの特徴として、対話できない環境で動くこと、終了コードや構造化出力で確実に分岐させたいこと、出力に書かれた次のコマンドを素直に実行しがちなことを挙げます。そのため、標準入力がTTY（人が操作する端末）でなければ入力を待たない、`--json`指定時はstderrまでJSON Lines（1行1つのJSON）にする、終了コードを「再実行すれば通るか」で分ける、といった方針を決めました。`/dev/null`を端末と誤判定する落とし穴や、AWS SDKが時刻ずれによる認証エラーを再試行可能として扱う点への対処も紹介されています。\n\nいちばんの論点は、取り消せない操作の同意の取り方です。`--force`のようなフラグだとエージェントが案内どおりに付けてしまうため、操作対象のAWSアカウントIDを`--confirm`に書かせ、案内文にはその値を埋めないようにしました。著者は、人の使いやすさとエージェントの確実さはほぼ同じ方向を向き、扱いを変えたのはこの同意の一点だけだったと振り返っています。",
+ "points": [
+  "人もAIエージェントも使う前提で、運用CLIをclig.devに沿って設計した事例",
+  "stdinが端末でなければ入力を待たず、/dev/nullを端末とみなさない判定を使う",
+  "--json時はstderrもJSON Linesにし、codeとexit_codeだけを固定の契約とする",
+  "終了コードは「再実行すれば通るか」で分け、時刻ずれの認証エラーは再試行扱いにする",
+  "破壊的操作は--confirmにアカウントIDを書かせ、案内には値を埋めない"
+ ],
+ "why_you": "AIエージェントに実行させる前提の開発者ツールを、どんな設計の工夫で安全かつ確実に使えるようにするかという具体例で、エージェント開発とCLI設計の両方の関心に直結します。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">人とAIエージェントで共通か、分けるか</text><rect x=\"60\" y=\"120\" width=\"640\" height=\"500\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"380\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">両者にプラス</text><text x=\"110\" y=\"255\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・端末でなければ入力を待たない</text><text x=\"110\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・エラーをJSON Linesで返す</text><text x=\"110\" y=\"415\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・終了コードで再実行可否を示す</text><text x=\"110\" y=\"495\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">・次のコマンドを案内する</text><rect x=\"750\" y=\"120\" width=\"390\" height=\"500\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"945\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">扱いを分ける</text><text x=\"945\" y=\"255\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">破壊的操作の同意</text><text x=\"945\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">--force ではなく</text><text x=\"945\" y=\"395\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">--confirm ID</text><text x=\"945\" y=\"475\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">案内に値を埋めない</text><text x=\"945\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">終了コード6で停止</text></svg>",
+ "diagram_caption": "大半の工夫は共通、同意の取り方だけ分けた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

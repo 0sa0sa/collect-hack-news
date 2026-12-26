@@ -1,0 +1,26 @@
+{
+ "id": "4219ba422aae",
+ "url": "https://softmedia.sakura.ne.jp/blog/2026-12-01-%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E3%81%BF%E3%81%9F%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%A9%B1/",
+ "title": "デザインからみたソフトウェアテストの話",
+ "source": "x",
+ "discussion_url": "https://softmedia.sakura.ne.jp/blog/2026-12-01-%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E3%81%BF%E3%81%9F%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%A9%B1/",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:32:48Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "デザインを学ぶ大学生が、ソフトウェアテストを学び始めて気づいた「デザインとテストの考え方は似ているのでは」という感想をまとめたブログ記事です。きっかけは、ソフトウェアテストの仕事をしていた亡き父の仕事を知りたいという思いでした。テストの専門家に連絡して学び方を教わり、入門マンガやASTER（ソフトウェアテストの普及を進める団体）のセミナー教材で勉強を始めています。\n\n筆者はまず品質の定義に注目します。「要件に合っていること」だけでなく「ユーザーが満足すること」も品質に入るという考え方は、ユーザー視点を重んじるデザインに近いと感じたそうです。一方で、性能やバグの有無といった技術的な視点も欠かせない点がデザインとの違いだとし、品質という概念はデザイナーとエンジニアが共有しやすい共通言語になりうると述べています。\n\n続いて、テストの目的（欠陥を見つける、品質が十分かを確かめて示す、判断材料を出す、欠陥を作り込まないようにする）を紹介します。さらに、早い段階からテストを行うべきという原則が、企画の初めから関わるのが良いとされるデザインの考え方と重なると指摘しています。デザインの品質をどうテストするかは今後の課題として残されており、勉強途中の素朴な考察という位置づけの記事です。",
+ "points": [
+  "デザインを学ぶ学生が、亡き父の仕事を知るためにソフトウェアテストを学び始めた",
+  "品質には要件への適合とユーザー満足の両方が含まれると知り、デザインとの共通点を感じた",
+  "性能やバグなど技術的な視点を持つ点が、デザインとの違いだと筆者は捉えている",
+  "早期にテストする原則は、企画段階から関わるデザインの考え方と重なると指摘",
+  "デザインの品質をどう確かめるかは、まだ答えの出ていない問いとして残されている"
+ ],
+ "why_you": "品質とは何か、テストの目的は何かという基本を、分野外の学習者の目線で捉え直しています。テストや品質の考え方がデザインなど他の分野とどうつながるかを考えるきっかけになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">デザインとテストの重なり</text><rect x=\"60\" y=\"150\" width=\"320\" height=\"400\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"220\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">デザイン</text><text x=\"220\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ユーザー体験</text><text x=\"220\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">作ることを重視</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"400\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"980\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">テスト・品質保証</text><text x=\"980\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">要件への適合</text><text x=\"980\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">性能・欠陥の確認</text><rect x=\"430\" y=\"150\" width=\"340\" height=\"400\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"210\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">共通点</text><text x=\"600\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">品質＝ユーザー満足</text><text x=\"600\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">早い段階から関わる</text><text x=\"600\" y=\"470\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">品質を共通言語に</text><line x1=\"380\" y1=\"350\" x2=\"422\" y2=\"350\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"820\" y1=\"350\" x2=\"778\" y2=\"350\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">課題：デザインの品質の測り方</text></svg>",
+ "diagram_caption": "デザインとテストに共通する品質の考え方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

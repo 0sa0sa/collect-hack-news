@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">デザインとテストは似ている？</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">「品質」はデザインとテストの共通言語になりうる</text>
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="220" width="320" height="240" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="208" y="310" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">デザイン</text>
+<text x="208" y="375" font-size="26" fill="#5d6962" text-anchor="middle">ユーザー視点を</text>
+<text x="208" y="415" font-size="26" fill="#5d6962" text-anchor="middle">大切にする</text>
+<rect x="448" y="220" width="384" height="240" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="290" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">共通点：品質</text>
+<text x="640" y="360" font-size="26" fill="#17211b" text-anchor="middle">ユーザーの満足</text>
+<text x="640" y="410" font-size="26" fill="#17211b" text-anchor="middle">早い段階から関わる</text>
+<rect x="912" y="220" width="320" height="240" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1072" y="310" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">テスト</text>
+<text x="1072" y="375" font-size="26" fill="#5d6962" text-anchor="middle">性能やバグなど</text>
+<text x="1072" y="415" font-size="26" fill="#5d6962" text-anchor="middle">技術面も見る</text>
+<line x1="376" y1="340" x2="438" y2="340" stroke="#5d6962" stroke-width="4" marker-end="url(#arw)"/>
+<line x1="904" y1="340" x2="842" y2="340" stroke="#5d6962" stroke-width="4" marker-end="url(#arw)"/>
+<line x1="48" y1="492" x2="1232" y2="492" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="66" cy="535" r="8" fill="#2f6b12"/>
+<text x="90" y="545" font-size="28" fill="#17211b">品質＝要件に合う＋ユーザーが満足</text>
+<circle cx="66" cy="590" r="8" fill="#2f6b12"/>
+<text x="90" y="600" font-size="28" fill="#17211b">技術的な視点はデザインとの違い</text>
+<circle cx="66" cy="645" r="8" fill="#c4501a"/>
+<text x="90" y="655" font-size="28" fill="#17211b">デザインの品質の確かめ方は未解決</text>
+</g>
+</svg>

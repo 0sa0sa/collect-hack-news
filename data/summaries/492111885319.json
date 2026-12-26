@@ -1,0 +1,26 @@
+{
+ "id": "492111885319",
+ "url": "https://developers.cyberagent.co.jp/blog/archives/60762/",
+ "title": "ポーリング処理廃止によるイベント駆動アーキテクチャへの移行 ― DBコスト30%削減の実現 | CyberAgent Developers Blog",
+ "source": "x",
+ "discussion_url": "https://developers.cyberagent.co.jp/blog/archives/60762/",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T00:33:03Z",
+ "status": "ok",
+ "reading_minutes": 21,
+ "summary": "サイバーエージェントの薬局向け予約管理システムで、画面の定期的な問い合わせ（ポーリング）をやめ、変更があったときだけ通知を送るイベント駆動型の仕組みに切り替えた事例です。チームによると、予約検索APIの秒間リクエスト数は約2,000から約1,000に半減し、DBのコストは30%下がりました。\n\nこれまでは、薬剤師の画面が30秒ごとに9本のAPIを呼んでいました。導入した薬局が倍に増えたことでDBのコストが上がり続け、対策が必要になりました。分析すると、予約データの変更はポーリングの回数よりずっと少なく、ほとんどのリクエストは「変更なし」を返すだけでした。新しい仕組みでは、まず予約の変更をCloud Pub/Sub（システム間でメッセージを非同期に受け渡すサービス）に流します。これを専用のマイクロサービスが受け取り、薬局ごとのFirestore（変更をリアルタイムに配信できるデータベース）の文書を更新します。画面はその変更を受け取ったときだけAPIを呼びます。WebSocketのように接続を自前で管理する方式は、扱いが複雑でスケールさせにくいことから採用を見送りました。\n\n短い時間に変更が重なると、通知がまた大量に発生してしまいます。そこでCloud Tasks（指定した時刻にHTTPリクエストを1回送るサービス）を使い、薬局ごとに10秒単位で通知をまとめるスロットリング（間引き）を入れました。イベント駆動では発火が1回漏れるだけで画面の情報が古いまま残るため、変更が起きうるケースをすべて洗い出してテストしました。リリース後の発火漏れはゼロだったとしています。ほかに注意点として、Firestore自体の費用の見積もり、イベントの欠損や順序の入れ替わりへの備えも挙げています。",
+ "points": [
+  "30秒ごとのポーリングで毎回9本のAPIを呼び、予約検索APIへの負荷が秒間約2,000件に達していた",
+  "予約の変更をPub/Sub経由で流し、Firestoreを通じて画面に知らせるプッシュ型に切り替えた",
+  "変更が続けて起きたときは、Cloud Tasksで薬局ごとに10秒単位の通知1回にまとめた",
+  "発火漏れを防ぐため、予約に変更が起きうるケースを洗い出し、リグレッションテストにも組み込んだ",
+  "秒間リクエストは50%、DBコストは30%減り、画面への反映もほぼリアルタイムになったとしている"
+ ],
+ "why_you": "プル型からプッシュ型への転換、Pub/Subによる疎結合、スロットリングの設計判断など、設計・アーキテクチャを考えるうえで具体的な手がかりが詰まった事例です。技術を選ぶ際に比べた選択肢とその理由も書かれています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">変更時だけ通知するイベント駆動</text><rect x=\"60\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"220\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">予約サービス</text><rect x=\"440\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">Cloud Pub/Sub</text><rect x=\"820\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"980\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">伝播サービス</text><rect x=\"820\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"980\" y=\"470\" font-size=\"28\" text-anchor=\"middle\">Firestore</text><rect x=\"440\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"600\" y=\"470\" font-size=\"28\" text-anchor=\"middle\">フロントエンド</text><rect x=\"60\" y=\"400\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"220\" y=\"470\" font-size=\"28\" text-anchor=\"middle\">API（必要時のみ）</text><line x1=\"380\" y1=\"200\" x2=\"436\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><line x1=\"760\" y1=\"200\" x2=\"816\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><line x1=\"980\" y1=\"260\" x2=\"980\" y2=\"396\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"955\" y=\"340\" font-size=\"28\" text-anchor=\"end\" fill=\"#c4501a\">Cloud Tasksで10秒集約</text><line x1=\"820\" y1=\"460\" x2=\"764\" y2=\"460\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><line x1=\"440\" y1=\"460\" x2=\"384\" y2=\"460\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"600\" y=\"615\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">30秒ごとのポーリングを廃止</text></g></svg>",
+ "diagram_caption": "予約変更をPub/SubとFirestoreで画面へ届ける流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
