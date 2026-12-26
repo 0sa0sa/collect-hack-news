@@ -1,0 +1,110 @@
+# vibe-supplicant (Go WiFi supplicant, commit 79af2dc): does its key derivation and
+# handshake code give the bytes the standards say?
+# before: what the article offers as evidence - the repository's own tests (go test -race,
+# as `make test` does), counted and with coverage.
+# after: an outside check - published vectors transcribed from IEEE 802.11 / RFCs, plus
+# 2,300 random inputs whose expected values come from an independent reference
+# (Python hashlib/hmac + OpenSSL CLI + integer P-256 arithmetic, ref/ref.py), fed to the
+# supplicant's own functions; PMK timing next to OpenSSL; and a timing check of the
+# claim that SAE hunting and pecking does not leak which counter hit first.
+# No radio, no netlink, no privileges: only pure functions are called.
+# `uv run digest term go-wifi-supplicant-vectors`
+title = "Go 製 WiFi サプリカントの鍵導出を、外のテストベクタで確かめる"
+
+[fetch]  # the only phase with network: the public repository at a pinned commit, and its pinned Go modules (go.sum)
+cmd = [
+  "[ -d /work/cache/src/.git ] || git clone -q https://github.com/gokrazy/vibe-supplicant /work/cache/src",
+  "cd /work/cache/src && git -c advice.detachedHead=false checkout -q 79af2dcb4c50d0990f1bd3a991ea85271bbbf0bd && git rev-parse HEAD",
+  "cd /work/cache/src && go mod download && go mod verify",
+]
+
+[[side]]
+name = "before"
+title = "記事が根拠にするもの: リポジトリ自身のテスト"
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "Go と、固定したコミットを確かめる"
+  cmd = "go version && git -C /work/cache/src log -1 --format='%H %cs'"
+  expect = "79af2dcb4c50d0990f1bd3a991ea85271bbbf0bd"
+
+  [[side.step]]
+  title = "コードとテストの行数を数える（記事: 約 1.3 万行 + テスト 1.4 万行）"
+  cmd = "rm -rf /tmp/vs-before && cp -r /work/cache/src /tmp/vs-before && python3 tools/loc.py /tmp/vs-before results/before/loc.json"
+  expect = "code"
+
+  [[side.step]]
+  title = "go vet で静的な検査をする"
+  cmd = "cd /tmp/vs-before && go vet ./... && echo 'go vet: no findings'"
+  expect = "go vet: no findings"
+
+  [[side.step]]
+  title = "go test -race を 3 回まわし、カバレッジも取る"
+  cmd = "python3 tools/repotests.py /tmp/vs-before results/before 3"
+  expect = "statement coverage"
+
+  [[side.step]]
+  title = "リポジトリが持っているテストベクタを数える"
+  cmd = "python3 tools/repovectors.py /tmp/vs-before results/before/repovectors.json"
+  expect = "Wycheproof"
+
+  [[side.step]]
+  title = "定数時間についてのテストを読む"
+  cmd = "grep -n -B4 -A9 'func TestHuntRounds' /tmp/vs-before/internal/sae/sae_test.go"
+  expect = "no test shows"
+
+[[side]]
+name = "after"
+title = "外から確かめる: 公開ベクタ + 独立実装との突き合わせ + 時間"
+show = ["ref/ref.py#L145-L158", "gotest/sae/zz_ext_sae_test.go#L162-L174"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "道具の版と、固定したコミットを確かめる"
+  cmd = "go version && openssl version && python3 --version && git -C /work/cache/src rev-parse HEAD"
+  expect = "79af2dcb4c50d0990f1bd3a991ea85271bbbf0bd"
+
+  [[side.step]]
+  title = "参照実装が公開テストベクタ 18 本を再現するか（健全性チェック）"
+  cmd = "python3 -I ref/ref.py selfcheck ref/vectors.json"
+  expect = "18/18 published vectors"
+
+  [[side.step]]
+  title = "参照実装で 2,300 件のランダムな入力と答えを作る"
+  cmd = "mkdir -p results/after && python3 -I ref/ref.py gen ref/vectors.json results/cases.json 20261227"
+  expect = "18 published vectors + 2300 random cases"
+
+  [[side.step]]
+  title = "照合用のテストを、リポジトリの写しに置く"
+  cmd = "rm -rf /tmp/vs-after && cp -r /work/cache/src /tmp/vs-after && cp gotest/supplicant/*.go /tmp/vs-after/internal/supplicant/ && cp gotest/sae/*.go /tmp/vs-after/internal/sae/ && ls /tmp/vs-after/internal/*/zz_ext_*"
+  expect = "zz_ext_sae_test.go"
+
+  [[side.step]]
+  title = "わざと 9 か所を 1 ビット壊した答えで、照合が食い違いを見つけるか（対照）"
+  cmd = "W=$PWD; python3 tools/mutate.py results/cases.json results/cases-mut.json && mkdir -p /tmp/mut && n=$(cd /tmp/vs-after && CASES=$W/results/cases-mut.json RESULT_DIR=/tmp/mut go test -count=1 -run '^TestVecCheck(Vectors|SAE)$' ./internal/supplicant ./internal/sae 2>&1 | grep -c 'MISMATCH'); echo \"mismatches reported: $n (want 9)\"; [ \"$n\" = 9 ]"
+  expect = "mismatches reported: 9 (want 9)"
+
+  [[side.step]]
+  title = "WPA2 の鍵導出（PMK・PRF・KDF・PTK）と AES-CMAC・鍵の unwrap を照合する"
+  cmd = "W=$PWD; cd /tmp/vs-after && CASES=$W/results/cases.json RESULT_DIR=$W/results/after go test -count=1 -v -run '^TestVecCheckVectors$' ./internal/supplicant 2>&1 | grep -E 'match|MISMATCH|--- |^ok|FAIL'"
+  expect = "--- PASS: TestVecCheckVectors"
+
+  [[side.step]]
+  title = "WPA3 の SAE（PWE・コミット・KCK/PMK・確認値）を照合する"
+  cmd = "W=$PWD; cd /tmp/vs-after && CASES=$W/results/cases.json RESULT_DIR=$W/results/after go test -count=1 -v -run '^TestVecCheckSAE$' ./internal/sae 2>&1 | grep -E 'match|MISMATCH|--- |^ok|FAIL'"
+  expect = "--- PASS: TestVecCheckSAE"
+
+  [[side.step]]
+  title = "PMK を 1 回導出する時間: vibe-supplicant と OpenSSL（20 回 × 3 巡）"
+  cmd = "W=$PWD; for i in 1 2 3; do (cd /tmp/vs-after && RUN=$i RESULT_DIR=$W/results/after go test -count=1 -v -run '^TestVecCheckPMKTime$' ./internal/supplicant | grep 'PMK:'); python3 -I ref/ref.py pmktime 20 results/after/pmktime-openssl-run$i.json; done"
+  expect = "OpenSSL PBKDF2"
+
+  [[side.step]]
+  title = "SAE の PWE 探索が、当たった回で時間を変えないか（60 パスワード × 21 回 × 3 巡）"
+  cmd = "W=$PWD; for i in 1 2 3; do (cd /tmp/vs-after && CASES=$W/results/cases.json RUN=$i RESULT_DIR=$W/results/after go test -count=1 -v -run '^TestVecCheckHuntTiming$' ./internal/sae 2>&1 | grep -E 'µs|ratio|SANITY|--- '); done"
+  expect = "late/early ratio"
+
+  [[side.step]]
+  title = "Before と並べてまとめる"
+  cmd = "python3 tools/summarize.py /work/out/results/before results/after"
+  expect = "independent check"
