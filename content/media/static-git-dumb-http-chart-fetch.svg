@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">5 コミット push された後の fetch で受け取るバイト数（対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">棒 = 中央値（各 10 回。dumb は毎回同じ値、smart の揺れは 15 バイト以内）。右 = リクエスト数 / fetch 時間の中央値（RTT 0 ms → 20 ms）</text>
+<line x1="400.0" y1="140" x2="400.0" y2="590" stroke="#e5e5e5"/>
+<text x="400.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 B</text>
+<line x1="508.0" y1="140" x2="508.0" y2="590" stroke="#e5e5e5"/>
+<text x="508.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 kB</text>
+<line x1="616.0" y1="140" x2="616.0" y2="590" stroke="#e5e5e5"/>
+<text x="616.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 kB</text>
+<line x1="724.0" y1="140" x2="724.0" y2="590" stroke="#e5e5e5"/>
+<text x="724.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 kB</text>
+<line x1="832.0" y1="140" x2="832.0" y2="590" stroke="#e5e5e5"/>
+<text x="832.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 MB</text>
+<line x1="940.0" y1="140" x2="940.0" y2="590" stroke="#e5e5e5"/>
+<text x="940.0" y="614.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 MB</text>
+<text x="380.0" y="183.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">smart（push のみ）</text>
+<rect x="400" y="160" width="249.1" height="34" rx="4" fill="#257de0"/>
+<text x="659.1" y="183.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">20.2 kB</text>
+<text x="1140.0" y="183.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">3 回 / 0.019 秒 → 0.091 秒</text>
+<text x="380.0" y="275.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">dumb・push のみ（古いまま）</text>
+<rect x="400" y="252" width="73.4" height="34" rx="4" fill="#00b894"/>
+<text x="483.4" y="275.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0.5 kB</text>
+<text x="1140.0" y="275.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2 回 / 0.004 秒</text>
+<text x="400.0" y="308.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">サーバーの info/refs が古いので、新しいコミットは届かない</text>
+<text x="380.0" y="367.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">dumb・update-server-info</text>
+<rect x="400" y="344" width="269.8" height="34" rx="4" fill="#f47230"/>
+<text x="679.8" y="367.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">31.5 kB</text>
+<text x="1140.0" y="367.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">39 回 / 0.011 秒 → 0.389 秒</text>
+<text x="380.0" y="459.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">dumb・repack -d</text>
+<rect x="400" y="436" width="255.5" height="34" rx="4" fill="#f47230"/>
+<text x="665.5" y="459.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">23.2 kB</text>
+<text x="1140.0" y="459.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8 回 / 0.012 秒 → 0.239 秒</text>
+<text x="380.0" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">dumb・repack -a -d</text>
+<rect x="400" y="528" width="433.7" height="34" rx="4" fill="#f47230"/>
+<text x="843.7" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">1,036.2 kB</text>
+<text x="1140.0" y="551.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8 回 / 0.064 秒 → 0.296 秒</text>
+<text x="1140.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">リクエスト / 時間</text>
+</svg>
