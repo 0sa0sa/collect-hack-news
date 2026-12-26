@@ -1,0 +1,13 @@
+[package]
+name = "hesim"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# Mozilla's Happy Eyeballs v3 state machine, tag v2.0.0 of the official repository
+# (the crates.io name "happy-eyeballs" belongs to an unrelated crate).
+happy-eyeballs = { git = "https://github.com/mozilla/happy-eyeballs", rev = "e1cafefc315469ffca8d4302523eb6f012147aa9" }
+
+[profile.release]
+debug = false

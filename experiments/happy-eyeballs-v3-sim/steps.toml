@@ -1,0 +1,104 @@
+# Happy Eyeballs: how fast does a dual-stack client get its first connection?
+# before: no racing (one address at a time) and RFC 8305 (v2), both written here.
+# after:  Mozilla's Happy Eyeballs v3 state machine (github.com/mozilla/happy-eyeballs,
+#         tag v2.0.0 = e1cafefc), driven by the same simulator.
+# Everything is virtual time: no socket is opened, every step runs with --network none.
+# `uv run digest term happy-eyeballs-v3-sim`
+title = "Happy Eyeballs v3 を仮想の時計で動かし、v2・逐次と比べる"
+
+[fetch]  # the only phase with network: the pinned git rev + crates.io deps checked against Cargo.lock
+cmd = ["cd sim && cargo fetch --locked"]
+
+[[side]]
+name = "before"
+title = "逐次（1 つずつ）と RFC 8305 (v2) を自作して、同じ模擬ネットワークで走らせる"
+dir = "sim"
+show = ["sim/src/machines.rs#L163-L203"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "道具と、固定した依存（コミットとチェックサム）を確かめる"
+  cmd = "rustc --version && grep -A2 'name = \"happy-eyeballs\"' Cargo.lock && echo \"crates.io checksums: $(grep -c '^checksum' Cargo.lock)\""
+  expect = "rev=e1cafefc315469ffca8d4302523eb6f012147aa9"
+
+  [[side.step]]
+  title = "シミュレータをオフラインでビルドする"
+  cmd = "cargo build --release --offline --locked 2>&1 | tail -n 2"
+  expect = "Finished"
+
+  [[side.step]]
+  title = "手計算した値と一致するか確かめる（外れたら失敗）"
+  cmd = "target/release/hesim check seq,v2"
+  expect = "all checks passed"
+
+  [[side.step]]
+  title = "IPv6 が黒穴のとき、v2 は何をするか（イベントの記録）"
+  cmd = "target/release/hesim trace v6-blackhole v2"
+  expect = "SUCCEEDED via v4/tcp"
+
+  [[side.step]]
+  title = "11 の場面で、最初の接続までの仮想時間を測る"
+  cmd = "target/release/hesim scenarios seq,v2 ../results/before/scenarios.json"
+  expect = "wrote ../results/before/scenarios.json"
+
+  [[side.step]]
+  title = "遅延をばらつかせた 1 万回の試行（シード固定）"
+  cmd = "target/release/hesim mc seq,v2 10000 1 ../results/before/mc.json"
+  expect = "wrote ../results/before/mc.json"
+
+  [[side.step]]
+  title = "1 回の呼び出しにかかる実時間（11 回）"
+  cmd = "target/release/hesim bench v2 ../results/before/bench.json"
+  expect = "wrote ../results/before/bench.json"
+
+[[side]]
+name = "after"
+title = "Mozilla の Happy Eyeballs v3 ライブラリを、同じ模擬ネットワークで走らせる"
+dir = "sim"
+show = ["sim/src/driver.rs#L139-L192"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "道具と、固定した依存（コミットとチェックサム）を確かめる"
+  cmd = "rustc --version && grep -A2 'name = \"happy-eyeballs\"' Cargo.lock && echo \"crates.io checksums: $(grep -c '^checksum' Cargo.lock)\""
+  expect = "rev=e1cafefc315469ffca8d4302523eb6f012147aa9"
+
+  [[side.step]]
+  title = "シミュレータをオフラインでビルドする"
+  cmd = "cargo build --release --offline --locked 2>&1 | tail -n 2"
+  expect = "Finished"
+
+  [[side.step]]
+  title = "手計算との一致と、対照（v3-ctl が v2 と同じ）を確かめる"
+  cmd = "target/release/hesim check v3,v3-noh3,v3-ctl"
+  expect = "all checks passed"
+
+  [[side.step]]
+  title = "IPv6 が黒穴のとき、v3 は何をするか"
+  cmd = "target/release/hesim trace v6-blackhole v3"
+  expect = "SUCCEEDED via v4/tcp"
+
+  [[side.step]]
+  title = "HTTP/3 を広告しているのに UDP が塞がれているとき"
+  cmd = "target/release/hesim trace h3-udp-blocked v3"
+  expect = "SUCCEEDED via v6/tcp"
+
+  [[side.step]]
+  title = "11 の場面で、最初の接続までの仮想時間を測る"
+  cmd = "target/release/hesim scenarios v3,v3-ctl ../results/after/scenarios.json"
+  expect = "wrote ../results/after/scenarios.json"
+
+  [[side.step]]
+  title = "同じ 1 万回の試行（v3、HTTP/3 なし、対照）"
+  cmd = "target/release/hesim mc v3,v3-noh3,v3-ctl 10000 1 ../results/after/mc.json"
+  expect = "wrote ../results/after/mc.json"
+
+  [[side.step]]
+  title = "接続試行の間隔（既定 250 ms）を変えてみる"
+  cmd = "target/release/hesim sweep 10000 1 ../results/after/sweep.json"
+  expect = "wrote ../results/after/sweep.json"
+
+  [[side.step]]
+  title = "1 回の呼び出しにかかる実時間（11 回）"
+  cmd = "target/release/hesim bench v3 ../results/after/bench.json"
+  expect = "wrote ../results/after/bench.json"
