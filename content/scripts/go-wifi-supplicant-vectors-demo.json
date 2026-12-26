@@ -1,0 +1,213 @@
+{
+  "title": "Go製WiFiサプリカントの鍵導出を外のテストベクタで確かめる（実演）",
+  "scenes": [
+    {
+      "id": "intro-pin-commit",
+      "kind": "demo",
+      "heading": "版とコミットの確認",
+      "lines": [
+        "AIと書いたGoのWiFiサプリカントを、まず自身のテストで見るのだ",
+        "最初のコマンドで、Goの版と固定したコミットを確かめているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-loc-vet",
+      "kind": "demo",
+      "heading": "行数と静的検査",
+      "lines": [
+        "行数を数えるのだ。コード12,341行、テスト13,583行と出ているのだ",
+        "記事の約1.3万行と1.4万行に、ほぼ合っているのだ",
+        "続けてgo vetで静的な検査。指摘はなしと出たのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-race-tests",
+      "kind": "demo",
+      "heading": "テストを3回実行",
+      "lines": [
+        "ここではgo testにレース検査を付けて、3回まわすのだ",
+        "run 1から3まで、どれも1,082件合格、失敗0なのだ",
+        "全体のカバレッジは78.1%、crypto.goは100%なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-vectors-hunt",
+      "kind": "demo",
+      "heading": "手持ちのベクタと定数時間",
+      "lines": [
+        "リポジトリが持つベクタを数えるのだ。ワイチェプルーフは102件と42件",
+        "次にgrepで、定数時間についてのテスト関数を表示するのだ",
+        "どの回も同じ仕事をすることは、どのテストも示さないとあるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "ビフォーのまとめ",
+      "lines": [
+        "ビフォーのまとめなのだ。自身のテストは全部通っているのだ",
+        "ここからアフター。リポジトリの外の答えで確かめるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-tools-selfcheck",
+      "kind": "demo",
+      "heading": "参照実装の健全性チェック",
+      "lines": [
+        "Go、OpenSSL 3.0.13、Pythonの版と、同じコミットを確かめるのだ",
+        "規格書とRFCから書き写したベクタ18本を、参照実装で再現するのだ",
+        "最後の行に18分の18。書き写しの誤りはないと分かったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-gen-place",
+      "kind": "demo",
+      "heading": "答えを作り、テストを置く",
+      "lines": [
+        "参照実装で、乱数の種を固定して2,300件の入力と答えを作るのだ",
+        "出力に、PMK 200、PRF 500など種類ごとの件数が並んでいるのだ",
+        "次は照合用のテストを、リポジトリの写しのパッケージ内に置くのだ",
+        "lsの出力にある2つのファイルが、そのテストなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-negative-control",
+      "kind": "demo",
+      "heading": "わざと壊して対照",
+      "lines": [
+        "ここは対照なのだ。答えのうち9か所を、わざと1ビット壊すのだ",
+        "全部一致は、照合が壊れていても出てしまう結果だからなのだ",
+        "最後の行を見るのだ。食い違いは9件、期待どおりなのだ",
+        "照合の仕組みは、ちゃんと違いを見つけられると分かったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-wpa2-match",
+      "kind": "demo",
+      "heading": "WPA2側の照合",
+      "lines": [
+        "WPA2の鍵導出とAES-CMAC、鍵のアンラップを照合するのだ",
+        "各行が200分の200、500分の500と、すべて一致しているのだ",
+        "改ざんした鍵200件も全部拒否。合計2,318個が一致なのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sae-match",
+      "kind": "demo",
+      "heading": "WPA3のSAEを照合",
+      "lines": [
+        "次はWPA3のSAEなのだ。PWE、コミット、鍵、確認値を比べるのだ",
+        "ここも全行が一致で、合計1,400個。パスなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pmk-time",
+      "kind": "demo",
+      "heading": "PMKを作る時間",
+      "lines": [
+        "PMKを1回作る時間を、サプリカントとOpenSSLで3巡測るのだ",
+        "Go側の中央値は0.72ミリ秒前後、OpenSSLは1ミリ秒前後なのだ",
+        "接続ごとに1回だけの計算なので、体感の差にはならないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-hunt-timing",
+      "kind": "demo",
+      "heading": "PWE探索の時間差",
+      "lines": [
+        "最後の計測は、PWE探索が当たった回で時間を変えるかなのだ",
+        "huntの早い組と遅い組は、どちらも約780マイクロ秒なのだ",
+        "比の行を見るのだ。huntは0.992、早く抜ける対照は4.076なのだ",
+        "測り方は漏れを見つけられて、huntには時間差が見えなかったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "after-10"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "並べてまとめる",
+      "lines": [
+        "最後に、ビフォーとアフターを並べたまとめを出すのだ",
+        "外から確かめた3,718個の値は、すべて一致したのだ",
+        "ただ状態遷移やカーネルとのやりとりは、確かめていないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-10",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
