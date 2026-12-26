@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">AI製WiFiサプリカントを外の答えで検証</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="bold">鍵の計算は外部の答え3,718個とすべて一致した</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="240" width="300" height="100" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="198" y="282" font-size="26" text-anchor="middle" fill="#17211b">公開テストベクタ</text>
+<text x="198" y="320" font-size="26" text-anchor="middle" fill="#5d6962">18本（規格・RFC）</text>
+<rect x="48" y="360" width="300" height="100" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="198" y="402" font-size="26" text-anchor="middle" fill="#17211b">別の実装の答え</text>
+<text x="198" y="440" font-size="26" text-anchor="middle" fill="#5d6962">2,300件</text>
+<line x1="350" y1="292" x2="406" y2="328" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="350" y1="408" x2="406" y2="372" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="410" y="280" width="200" height="140" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="510" y="340" font-size="26" text-anchor="middle" fill="#17211b">サプリカント</text>
+<text x="510" y="380" font-size="26" text-anchor="middle" fill="#17211b">の鍵計算</text>
+<line x1="612" y1="350" x2="694" y2="350" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="700" y="240" width="532" height="220" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="966" y="290" font-size="28" text-anchor="middle" fill="#5d6962">バイト単位で比べた値</text>
+<text x="966" y="392" font-size="96" font-weight="bold" text-anchor="middle" fill="#2f6b12">3,718個</text>
+<text x="966" y="438" font-size="30" font-weight="bold" text-anchor="middle" fill="#17211b">すべて一致</text>
+<text x="48" y="500" font-size="26" fill="#5d6962">サプリカント＝WiFi接続の鍵を作るプログラム</text>
+<rect x="48" y="530" width="376" height="142" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="236" y="590" font-size="26" text-anchor="middle" fill="#17211b">わざと壊した9か所</text>
+<text x="236" y="632" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">9か所とも検出</text>
+<rect x="452" y="530" width="376" height="142" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="640" y="590" font-size="26" text-anchor="middle" fill="#17211b">SAEの時間差なし</text>
+<text x="640" y="632" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">比 0.992〜1.008</text>
+<rect x="856" y="530" width="376" height="142" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="1044" y="590" font-size="26" text-anchor="middle" fill="#17211b">状態遷移や</text>
+<text x="1044" y="632" font-size="26" text-anchor="middle" fill="#c4501a" font-weight="bold">カーネル部分は対象外</text>
+</g>
+</svg>

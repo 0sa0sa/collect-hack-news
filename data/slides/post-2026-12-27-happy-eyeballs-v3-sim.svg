@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="100" font-size="52" font-weight="700" fill="#17211b">Happy Eyeballs v3を仮想時計で試す</text>
+<text x="48" y="152" font-size="30" font-weight="700" fill="#2f6b12">v3はHTTPSレコード次第で速くも遅くもなる</text>
+<line x1="48" y1="180" x2="1232" y2="180" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="226" font-size="26" fill="#5d6962">v2 → v3：最初の接続までの時間（模擬）</text>
+<rect x="48" y="245" width="772" height="70" rx="10" fill="#e3eeda"/>
+<rect x="64" y="258" width="88" height="44" rx="8" fill="#2f6b12"/>
+<text x="108" y="289" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">速い</text>
+<text x="172" y="290" font-size="28" fill="#17211b">HTTP/3を広告</text>
+<text x="800" y="291" font-size="30" text-anchor="end"><tspan fill="#5d6962">70 → </tspan><tspan fill="#2f6b12" font-weight="700">45 ms</tspan></text>
+<rect x="48" y="325" width="772" height="70" rx="10" fill="#e3eeda"/>
+<rect x="64" y="338" width="88" height="44" rx="8" fill="#2f6b12"/>
+<text x="108" y="369" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">速い</text>
+<text x="172" y="370" font-size="28" fill="#17211b">IPのヒントあり</text>
+<text x="800" y="371" font-size="30" text-anchor="end"><tspan fill="#5d6962">350 → </tspan><tspan fill="#2f6b12" font-weight="700">70 ms</tspan></text>
+<rect x="48" y="405" width="772" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="418" width="88" height="44" rx="8" fill="#c4501a"/>
+<text x="108" y="449" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">遅い</text>
+<text x="172" y="450" font-size="28" fill="#17211b">HTTPS応答が遅い</text>
+<text x="800" y="451" font-size="30" text-anchor="end"><tspan fill="#5d6962">70 → </tspan><tspan fill="#c4501a" font-weight="700">120 ms</tspan></text>
+<rect x="48" y="485" width="772" height="70" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="498" width="88" height="44" rx="8" fill="#c4501a"/>
+<text x="108" y="529" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">遅い</text>
+<text x="172" y="530" font-size="28" fill="#17211b">UDPが塞がれる</text>
+<text x="800" y="531" font-size="30" text-anchor="end"><tspan fill="#5d6962">70 → </tspan><tspan fill="#c4501a" font-weight="700">570 ms</tspan></text>
+<rect x="860" y="200" width="372" height="200" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1046" y="245" font-size="26" fill="#5d6962" text-anchor="middle">1万回試行の p99</text>
+<text x="1046" y="335" font-size="80" font-weight="700" fill="#c4501a" text-anchor="middle">704 ms</text>
+<text x="1046" y="380" font-size="26" fill="#5d6962" text-anchor="middle">v2は614 ms</text>
+<rect x="860" y="420" width="372" height="135" rx="12" fill="#e3eeda"/>
+<text x="884" y="460" font-size="26" font-weight="700" fill="#17211b">HTTPSレコード：</text>
+<text x="884" y="496" font-size="26" fill="#17211b">接続前にHTTP/3対応や</text>
+<text x="884" y="532" font-size="26" fill="#17211b">住所のヒントを渡すDNS</text>
+<rect x="48" y="588" width="376" height="84" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="640" font-size="26" fill="#17211b" text-anchor="middle">IPv6不調はv2と同等</text>
+<rect x="452" y="588" width="376" height="84" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="640" font-size="26" fill="#17211b" text-anchor="middle">差はHTTPSレコード由来</text>
+<rect x="856" y="588" width="376" height="84" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="640" font-size="26" fill="#17211b" text-anchor="middle">待ち時間の調整が効く</text>
+</g>
+</svg>

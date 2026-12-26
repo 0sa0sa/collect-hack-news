@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">glibc の立方根 cbrt は単調でない</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">glibc 2.39 は隣り合う入力の14%で逆転。CORE-MATHは0件</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="212" width="612" height="130" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="254" font-size="26" fill="#c4501a" font-weight="bold">Before: glibc 2.39</text>
+<text x="72" y="310" font-size="28">入力 x &lt; y</text>
+<line x1="245" y1="300" x2="295" y2="300" stroke="#5d6962" stroke-width="3"/>
+<polygon points="295,292 310,300 295,308" fill="#5d6962"/>
+<text x="325" y="310" font-size="28">出力 ∛x &gt; ∛y</text>
+<rect x="520" y="276" width="116" height="46" rx="8" fill="#c4501a"/>
+<text x="578" y="309" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="bold">逆転</text>
+<rect x="48" y="362" width="612" height="130" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="72" y="404" font-size="26" fill="#2f6b12" font-weight="bold">After: CORE-MATH（正しく丸める）</text>
+<text x="72" y="460" font-size="28">入力 x &lt; y</text>
+<line x1="245" y1="450" x2="295" y2="450" stroke="#5d6962" stroke-width="3"/>
+<polygon points="295,442 310,450 295,458" fill="#5d6962"/>
+<text x="325" y="460" font-size="28">出力 ∛x ≤ ∛y</text>
+<rect x="500" y="426" width="140" height="46" rx="8" fill="#2f6b12"/>
+<text x="570" y="458" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="bold">順序どおり</text>
+<text x="48" y="560" font-size="26" fill="#5d6962">x, y は隣り合う double（すぐ次の値）</text>
+<text x="48" y="610" font-size="26" fill="#5d6962">ulp = 隣の値との間隔（最小の目盛り）</text>
+<text x="700" y="240" font-size="26" fill="#5d6962">glibc で大小が逆転した組</text>
+<text x="700" y="340" font-size="110" fill="#c4501a" font-weight="bold">14.17%</text>
+<text x="700" y="390" font-size="26" fill="#5d6962">10.7億組中 1.5億組</text>
+<circle cx="710" cy="461" r="7" fill="#2f6b12"/>
+<text x="728" y="470" font-size="26">glibcは半分が正しく丸められない</text>
+<circle cx="710" cy="521" r="7" fill="#2f6b12"/>
+<text x="728" y="530" font-size="26">誤差は最大 3.29 ulp</text>
+<circle cx="710" cy="581" r="7" fill="#2f6b12"/>
+<text x="728" y="590" font-size="26">CORE-MATHは逆転0、速さも同等</text>
+</g>
+</svg>
