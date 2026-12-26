@@ -1,0 +1,179 @@
+{
+  "title": "glibc の cbrt は単調か: ターミナルで glibc 2.39 と CORE-MATH を比べる",
+  "scenes": [
+    {
+      "id": "before-setup",
+      "kind": "demo",
+      "heading": "前半は今の glibc",
+      "lines": [
+        "前半は、ウブントゥ24.04の glibc 2.39 で試すのだ。",
+        "最初のコマンドで、glibc とコンパイラの版、CPUを確かめるのだ。",
+        "build.sh の出力で、libm の立方根を外から読み込んでいると分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sanity",
+      "kind": "demo",
+      "heading": "記事の2つの数を再現",
+      "lines": [
+        "答え合わせの上の方を見ると、27の立方根がぴったり3にならないのだ。",
+        "下の方の行では、記事の隣り合う2つの数で、出力の大小が逆なのだ。",
+        "前後41個を並べる次の手順では、出力が3回下がったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-mono-core",
+      "kind": "demo",
+      "heading": "10.7億組で逆転を数える",
+      "lines": [
+        "次は1から8の区間で、隣り合う組およそ10.7億組を数えるのだ。",
+        "違反は1億5229万組、およそ7組に1組で逆転しているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-wide-ulp",
+      "kind": "demo",
+      "heading": "全範囲と誤差",
+      "lines": [
+        "全部の指数の範囲から6700万組でも、ほぼ同じ割合で逆転したのだ。",
+        "次は200ビットの MPFR を正解にして、500万点で誤差を測るのだ。",
+        "約半分が正しく丸められず、最大誤差は3.29ユーエルピーなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bench-f32",
+      "kind": "demo",
+      "heading": "速さと単精度版",
+      "lines": [
+        "速さは1000万回を21回測り、中央値は1回4.138ナノ秒なのだ。",
+        "単精度版は、0以上の有限な float 約21億個を全部調べるのだ。",
+        "34万4980組で逆転し、10.6%が正しく丸められていなかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-8",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-after",
+      "kind": "demo",
+      "heading": "後半はコアマス版",
+      "lines": [
+        "ここで前半のまとめが映り、後半のコアマス版に切り替わるのだ。",
+        "コアマスは正しく丸める実装で、コミットを固定したソースを使うのだ。",
+        "出どころの表示で、glibc の git に取り込まれた版だと確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build-sanity",
+      "kind": "demo",
+      "heading": "順序が保たれる",
+      "lines": [
+        "ビルドの出力では、libm を読み込まず、関数がバイナリの中にあるのだ。",
+        "答え合わせでは、ちょうど3乗の6つの数が6つともぴったり返ったのだ。",
+        "記事の2つの数も順序どおりで、前後41個で一度も下がらなかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-mono-core",
+      "kind": "demo",
+      "heading": "逆転は0組",
+      "lines": [
+        "同じ10.7億組を数えると、違反の数は0なのだ。",
+        "走査にかかった時間も、前半の8.5秒に対して4.5秒だったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-wide-ulp",
+      "kind": "demo",
+      "heading": "誤差は0.5以内",
+      "lines": [
+        "全指数範囲の6700万組でも、逆転は0なのだ。",
+        "500万点の誤差では、正しく丸められていないものが0なのだ。",
+        "最大誤差は0.5ユーエルピー、正しく丸めたときの上限そのものなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "速さを測り直す",
+      "lines": [
+        "1回の計測には外れ値があったので、丸ごと7回測り直すのだ。",
+        "プロセスを分けて交互に測り、glibc は4.214、コアマスは3.806ナノ秒なのだ。",
+        "比は中央値1.10倍で、正しく丸めても遅くならなかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-10"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-f32-end",
+      "kind": "demo",
+      "heading": "単精度版も全数で",
+      "lines": [
+        "最後は単精度版を、約21億個全部で調べるのだ。",
+        "逆転も、正しく丸められていない数も、どちらも0なのだ。",
+        "まとめが映って、録画はここで終わりなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-10",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
