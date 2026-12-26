@@ -1,0 +1,119 @@
+# glibc cbrt vs CORE-MATH cr_cbrt: monotonicity, error against MPFR, speed.
+# before: Ubuntu 24.04's glibc 2.39 libm (cbrt, cbrtf), as the distribution ships it.
+# after:  CORE-MATH's correctly rounded cbrt / cbrtf (cr_cbrt / cr_cbrtf), built
+#         from source at a pinned commit (fetch.sh). Same harness (src/cbrtlab.c),
+#         same flags, same inputs and seeds on both sides.
+# Network only in [fetch]; every step runs with --network none.
+# `uv run digest term glibc-cbrt-monotonic`
+title = "立方根 cbrt は単調か: glibc 2.39 vs CORE-MATH"
+
+[fetch]
+# gitlab.inria.fr answered every request with a "busy server" page for 35+ minutes
+# on 2026-12-27, so this run takes the same CORE-MATH files from glibc's git.
+# With INRIA reachable: SOURCE=inria CORE_MATH_COMMIT=<sha> bash fetch.sh
+cmd = ["SOURCE=glibc GLIBC_COMMIT=6855b7cdf22739896170a12e45f6d5c723ebe876 bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "glibc 2.39 の cbrt / cbrtf（Ubuntu 24.04 のパッケージそのまま）"
+show = ["src/cbrtlab.c#L26-L29"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "glibc・コンパイラ・CPU の版を確かめる"
+  cmd = "ldd --version | head -1 && gcc --version | head -1 && uname -m"
+  expect = "GLIBC 2.39"
+
+  [[side.step]]
+  title = "同じ計測プログラムを glibc の cbrt でビルドする"
+  cmd = "bash build.sh glibc"
+  expect = "cbrt@GLIBC"
+
+  [[side.step]]
+  title = "答え合わせ（特殊値・MPFR との誤差・記事の 2 つの数）"
+  cmd = "bin/lab-glibc sanity"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "記事の数の前後 41 個で出力を並べる"
+  cmd = "bin/lab-glibc trace before/results/trace.json 20"
+
+  [[side.step]]
+  title = "[1, 8) の隣り合う double 約 10.7 億組で逆転を数える"
+  cmd = "bin/lab-glibc mono before/results/mono-core.json 1024 1048576 core"
+  expect = "workload check ok"
+
+  [[side.step]]
+  title = "全指数範囲（非正規化数を含む）から 6700 万組"
+  cmd = "bin/lab-glibc mono before/results/mono-wide.json 1024 65536 wide"
+  expect = "workload check ok"
+
+  [[side.step]]
+  title = "MPFR（200 ビット）と比べた誤差を 500 万点で測る"
+  cmd = "bin/lab-glibc ulp before/results/ulp.json 4000000 1000000"
+  expect = "set=wide"
+
+  [[side.step]]
+  title = "1 回あたりの時間（1000 万回 × 21 回、ウォームアップ後）"
+  cmd = "bin/lab-glibc bench before/results/bench.json 21 10000000"
+  expect = "identity"
+
+  [[side.step]]
+  title = "単精度 cbrtf を 0 以上の有限な float 全部（約 21 億個）で調べる"
+  cmd = "bin/lab-glibc f32 before/results/f32.json"
+  expect = "workload check ok"
+
+[[side]]
+name = "after"
+title = "CORE-MATH の cr_cbrt / cr_cbrtf（正しく丸める実装、コミット固定）"
+show = ["src/cbrtlab.c#L30-L35"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "CORE-MATH の出どころ（固定したコミット）とコンパイラの版を確かめる"
+  cmd = "cat /work/cache/cm/SOURCE.txt && gcc --version | head -1 && uname -m"
+  expect = "core-math"
+
+  [[side.step]]
+  title = "同じ計測プログラムを CORE-MATH の cr_cbrt でビルドする"
+  cmd = "bash build.sh core-math"
+  expect = "T cr_cbrtf"
+
+  [[side.step]]
+  title = "答え合わせ（特殊値・MPFR との誤差・記事の 2 つの数）"
+  cmd = "bin/lab-core-math sanity"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "記事の数の前後 41 個で出力を並べる"
+  cmd = "bin/lab-core-math trace after/results/trace.json 20"
+
+  [[side.step]]
+  title = "[1, 8) の隣り合う double 約 10.7 億組で逆転を数える"
+  cmd = "bin/lab-core-math mono after/results/mono-core.json 1024 1048576 core"
+  expect = "workload check ok"
+
+  [[side.step]]
+  title = "全指数範囲（非正規化数を含む）から 6700 万組"
+  cmd = "bin/lab-core-math mono after/results/mono-wide.json 1024 65536 wide"
+  expect = "workload check ok"
+
+  [[side.step]]
+  title = "MPFR（200 ビット）と比べた誤差を 500 万点で測る"
+  cmd = "bin/lab-core-math ulp after/results/ulp.json 4000000 1000000"
+  expect = "set=wide"
+
+  [[side.step]]
+  title = "1 回あたりの時間（1000 万回 × 21 回、ウォームアップ後）"
+  cmd = "bin/lab-core-math bench after/results/bench.json 21 10000000"
+  expect = "identity"
+
+  [[side.step]]
+  title = "速さを丸ごと 7 回測り直す（glibc と交互に、プロセスごと）"
+  cmd = "bash build.sh glibc > /dev/null && python3 repeat.py 7 after/results/repeat.json"
+  expect = "glibc / core-math per round"
+
+  [[side.step]]
+  title = "単精度 cr_cbrtf を 0 以上の有限な float 全部（約 21 億個）で調べる"
+  cmd = "bin/lab-core-math f32 after/results/f32.json"
+  expect = "workload check ok"
