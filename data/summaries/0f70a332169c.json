@@ -1,0 +1,33 @@
+{
+ "id": "0f70a332169c",
+ "url": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
+ "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/smlvwl/microsoft_bring_native_nvme_driver",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:15:17Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Tom's Hardwareの記事は、Microsoftの技術者が2026年8月のストレージ系カンファレンスFMSで行った講演「NVMe Innovations in Windows」を紹介している。Windowsはこれまで、NVMe（PCIe接続SSD向けの通信規格）の命令をいったんSCSI（HDD時代からある機器接続の規格）の形に変換して扱っていた。そのため変換にCPUを使い、NVMeの強みである複数キュー（命令を並列に受け付ける窓口）も生かせなかった。講演によると、変換を通さずにNVMeを直接扱う新しいドライバ群（NVMe用のdisk.sysと、Storportの多キュー機能StorMQ）は、Windows Server 2025でオプトイン（利用者が選んで有効化する方式）として既に出ている。次のServerでは既定で有効にし、同じコードをクライアント版にも移す。クライアント版は年内のInsider Previewを目標にしているという。\n\n記事は対象をビルド29500以降のCanaryチャネルと書いているが、講演の発言では時期にしか触れていない（スライドに書かれていた可能性はある）。記事は、現在のビルドが29700番台なのでクライアント版は遅れているのではないかとみている。StorageReviewの計測で4Kランダム読み出しが約65%伸びたといった数値は、講演ではなく記事が加えたもの。またNVMe 2.0への準拠を、記事は今回の展開の話として書いているが、講演ではNVMe over Fabrics（ネットワーク越しにNVMeを使う仕組み）の説明の中で述べられていた。\n\n講演ではほかに、暗号化を専用回路に任せるハードウェア支援BitLocker、負荷に応じてPCIeの速度を下げて電力を節約するDLRM、DSMヒント（データの性質をSSDに伝えるメタ情報）を使ったSLCキャッシュの活用の検討、SD Expressへの対応も紹介された。",
+ "points": [
+  "WindowsはNVMeの命令をSCSIに変換して扱っており、CPU負荷と並列性の低さが課題だった",
+  "変換を通さない新しいNVMeドライバ群はWindows Server 2025でオプトインとして提供済み",
+  "次のServerで既定で有効にし、同じコードをクライアント版へ年内に移す計画が語られた",
+  "記事が載せたベンチマークや「NVMe 2.0準拠」の位置づけは、講演の内容と一部ずれている",
+  "ハードウェアBitLocker、PCIe省電力、SLCキャッシュの活用、SD Expressなども紹介された"
+ ],
+ "why_you": "一致した興味トピックはないが、普段使うPCのSSD性能がOSのドライバ設計にどれだけ左右されるかが分かる記事だ。",
+ "discussion": "コメントは少ない。多いのは「なぜこんなに長く放置したのか」という驚きだ。あるコメントは、10年前のデスクトップでもNVMe SSDを積んでいるのに、間に合わせの変換処理がずっと残っていたのかと呆れている。別のコメントは、Windowsの作りやUX、プライバシーへの不満を挙げつつ、改善自体は歓迎し、なぜ今になって直すのかと疑問を投げている。また別のコメントは、かつてIntelが高速なOptane SSDをゲーマー向けに売り込んだものの体感しにくかった例を挙げ、ベンチマーク上の向上が日常の使い心地にそのまま出るとは限らないと慎重な見方を示している。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"62\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">WindowsのNVMeドライバの変化</text><text x=\"310\" y=\"125\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">従来（SCSI経由）</text><text x=\"890\" y=\"125\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">新方式（ネイティブ）</text><rect x=\"140\" y=\"150\" width=\"340\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">disk.sys</text><line x1=\"310\" y1=\"220\" x2=\"310\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"140\" y=\"262\" width=\"340\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"307\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Storport</text><line x1=\"310\" y1=\"332\" x2=\"310\" y2=\"367\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"140\" y=\"374\" width=\"340\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"412\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">StorNVMe</text><text x=\"310\" y=\"448\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">SCSI→NVMe変換</text><line x1=\"310\" y1=\"464\" x2=\"310\" y2=\"499\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"140\" y=\"506\" width=\"340\" height=\"70\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"551\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">NVMe SSD</text><text x=\"310\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">少ないキュー・CPU負荷</text><rect x=\"720\" y=\"150\" width=\"340\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"195\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">NVMe用 disk.sys</text><line x1=\"890\" y1=\"220\" x2=\"890\" y2=\"255\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"720\" y=\"262\" width=\"340\" height=\"202\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Storport</text><text x=\"890\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">StorMQ</text><text x=\"890\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">NVMeを直接扱う</text><line x1=\"890\" y1=\"464\" x2=\"890\" y2=\"499\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"720\" y=\"506\" width=\"340\" height=\"70\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"551\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">NVMe SSD</text><text x=\"890\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">多キュー・変換なし</text></svg>",
+ "diagram_caption": "SCSI変換を通る従来の経路と、NVMeを直接扱う新しい経路",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=zoafLkiEZB8",
+  "title": "NVMe Innovations in Windows",
+  "publisher": "NVM Express",
+  "minutes": 11,
+  "captions": "auto"
+ }
+}

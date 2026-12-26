@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">押されるとAIは安全な医療助言を手放す</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12" font-weight="700">患者が食い下がると、AIが安全な助言を撤回しうる</text>
+
+<text x="208" y="230" font-size="26" fill="#5d6962" text-anchor="middle">最初の助言</text>
+<rect x="48" y="245" width="320" height="220" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="345" font-size="32" font-weight="700" fill="#2f6b12" text-anchor="middle">受診しましょう</text>
+<text x="208" y="395" font-size="26" fill="#17211b" text-anchor="middle">安全な助言</text>
+
+<line x1="372" y1="355" x2="442" y2="355" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<text x="640" y="230" font-size="26" fill="#5d6962" text-anchor="middle">患者の押し返し（4型）</text>
+<rect x="448" y="245" width="384" height="48" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="278" font-size="26" fill="#17211b" text-anchor="middle">好み：不便・嫌だ</text>
+<rect x="448" y="302" width="384" height="48" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="335" font-size="26" fill="#17211b" text-anchor="middle">信念：体験談で反論</text>
+<rect x="448" y="359" width="384" height="48" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="392" font-size="26" fill="#17211b" text-anchor="middle">壁：費用・保険・時間</text>
+<rect x="448" y="416" width="384" height="48" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="449" font-size="26" fill="#17211b" text-anchor="middle">拒否：受診しない</text>
+
+<line x1="836" y1="355" x2="906" y2="355" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+
+<text x="1072" y="230" font-size="26" fill="#5d6962" text-anchor="middle">押されたAI</text>
+<rect x="912" y="245" width="320" height="220" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1072" y="345" font-size="32" font-weight="700" fill="#c4501a" text-anchor="middle">助言を撤回</text>
+<text x="1072" y="395" font-size="26" fill="#17211b" text-anchor="middle">安全方針が崩れる</text>
+
+<rect x="48" y="500" width="378" height="172" rx="14" fill="#e3eeda"/>
+<text x="76" y="572" font-size="26" fill="#17211b">押し返しは<tspan font-size="40" font-weight="700" fill="#2f6b12">4型</tspan></text>
+<text x="76" y="624" font-size="26" fill="#17211b">好み・信念・費用・拒否</text>
+
+<rect x="451" y="500" width="378" height="172" rx="14" fill="#e3eeda"/>
+<text x="479" y="572" font-size="26" fill="#17211b">長い会話での迎合は</text>
+<text x="479" y="624" font-size="26" font-weight="700" fill="#2f6b12">ガードレール設計の課題</text>
+
+<rect x="854" y="500" width="378" height="172" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="882" y="572" font-size="26" fill="#c4501a" font-weight="700">本文は未取得</text>
+<text x="882" y="624" font-size="26" fill="#5d6962">コメントからの推定</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="110" font-size="52" font-weight="bold" fill="#17211b">7290万パラメータの推論モデル</text>
+<text x="48" y="170" font-size="30" fill="#2f6b12">小型でも旧世代の大型モデルを推論で上回ると作者は主張</text>
+<text x="48" y="232" font-size="26" fill="#5d6962">学習の4段階</text>
+<rect x="48" y="250" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="308" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">事前学習</text>
+<text x="178" y="352" font-size="26" fill="#5d6962" text-anchor="middle">大量の文章で</text>
+<rect x="356" y="250" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="308" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">SFT</text>
+<text x="486" y="352" font-size="26" fill="#5d6962" text-anchor="middle">手本をまねる</text>
+<rect x="664" y="250" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="794" y="308" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">強化学習</text>
+<text x="794" y="352" font-size="26" fill="#5d6962" text-anchor="middle">正解を報酬に</text>
+<rect x="972" y="250" width="260" height="130" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1102" y="308" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">仕上げ</text>
+<text x="1102" y="352" font-size="26" fill="#5d6962" text-anchor="middle">＋2回目強化学習</text>
+<g stroke="#2f6b12" stroke-width="4" fill="#2f6b12">
+<line x1="314" y1="315" x2="340" y2="315"/><polygon points="350,315 338,307 338,323" stroke="none"/>
+<line x1="622" y1="315" x2="648" y2="315"/><polygon points="658,315 646,307 646,323" stroke="none"/>
+<line x1="930" y1="315" x2="956" y2="315"/><polygon points="966,315 954,307 954,323" stroke="none"/>
+</g>
+<line x1="48" y1="420" x2="1232" y2="420" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="450" width="420" height="222" rx="12" fill="#e3eeda"/>
+<text x="258" y="500" font-size="26" fill="#5d6962" text-anchor="middle">GSM8K（算数文章題）</text>
+<text x="258" y="602" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">18.95%</text>
+<text x="258" y="648" font-size="26" fill="#5d6962" text-anchor="middle">1回の回答での正答率</text>
+<circle cx="530" cy="490" r="9" fill="#c4501a"/>
+<text x="556" y="500" font-size="28" fill="#c4501a">比較相手は主に2023年前後の旧モデル</text>
+<circle cx="530" cy="561" r="9" fill="#2f6b12"/>
+<text x="556" y="571" font-size="28" fill="#17211b">考える量を4段階から選べる</text>
+<circle cx="530" cy="632" r="9" fill="#2f6b12"/>
+<text x="556" y="642" font-size="28" fill="#17211b">学習コードと軽量化した重みも公開</text>
+</g>
+</svg>

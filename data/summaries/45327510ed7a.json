@@ -1,0 +1,26 @@
+{
+ "id": "45327510ed7a",
+ "url": "https://status.gem.com",
+ "title": "We are investigating a security incident affecting the Gem platform",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51061402",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:12:30Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "採用支援サービスGemのステータスページ（サービスの稼働状況を知らせる公式ページ）に掲載された障害情報です。2026年12月24日の朝（米国太平洋時間）、Gemは「サービスに問題が起きており調査中」と告知しました。同じ日の午後の更新で、原因がセキュリティインシデント（不正アクセスなど安全上の事案）であることを明らかにしています。\n\nGemは予防措置として、プラットフォーム全体をオフラインにしたとしています。あわせて、利用中のログインセッションをすべて終了させ、APIや外部連携の認証情報も失効させました。このため、ATS（応募者管理システム）やSlackなどとの連携は止まっています。影響を受けた顧客には個別に連絡し、必要な対応を伝えるとのことです。次の更新は同日20時までに出すと予告していました。\n\nステータスページでは、Webアプリ、連携機能、ブラウザ拡張、日程調整、AI機能、API、ホームページまで、すべての項目が「Major Outage（重大な停止）」になっています。被害の範囲や原因、侵入があったかどうかの詳細は、本文からは分かりません。",
+ "points": [
+  "Gemは12月24日にセキュリティインシデントの調査中であると公表した",
+  "予防措置として全サービスを停止し、全セッションを終了させた",
+  "APIや外部連携の認証情報を失効させ、ATSやSlackとの連携が止まった",
+  "影響を受けた顧客には個別に連絡するとしている",
+  "ホームページを含め、全項目が重大な停止の状態と表示されている"
+ ],
+ "why_you": "多くの企業が使うSaaSでのセキュリティ事案です。認証情報の失効やサービスの全停止といった初動対応の実例として、セキュリティに関心のある読者の参考になります。",
+ "discussion": "まず「Gemとは何か」という戸惑いが目立ち、あるコメントがAIを使った採用支援プラットフォームだと補足しています。RubyGemsとは無関係だという指摘もありました。大手テック企業を含む顧客の一覧を挙げて、全面停止の影響の大きさを指摘する声もあります。採用データやメール送信と連携したシステムは攻撃者にとって魅力的な標的だ、という見方も出ています。一方で、2日以上新しい情報が出ていないことを、事案対応の悪い例として批判するコメントがありました。AIを使った攻撃と結びつける推測も一部にありますが、根拠は示されていません。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Gemのインシデント対応（12月24日）</text><rect x='80' y='150' width='440' height='130' rx='12' fill='#e3eeda'/><text x='300' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>09:22 PST</text><text x='300' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>障害の調査を開始</text><line x1='520' y1='215' x2='660' y2='215' stroke='#2f6b12' stroke-width='5'/><polygon points='660,200 690,215 660,230' fill='#2f6b12'/><rect x='690' y='150' width='440' height='130' rx='12' fill='#e3eeda'/><text x='910' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>14:40 PST</text><text x='910' y='250' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>セキュリティ事案と発表</text><line x1='910' y1='280' x2='910' y2='340' stroke='#2f6b12' stroke-width='5'/><polygon points='895,340 910,370 925,340' fill='#2f6b12'/><text x='600' y='410' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>予防措置</text><rect x='80' y='440' width='320' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='240' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>全サービス停止</text><rect x='440' y='440' width='320' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='600' y='510' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>全セッション終了</text><rect x='800' y='440' width='320' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='960' y='495' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>API・連携の</text><text x='960' y='535' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>認証情報を失効</text><text x='600' y='630' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ATSやSlackとの連携も停止</text></svg>",
+ "diagram_caption": "障害の告知からセキュリティ事案の公表、予防措置までの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

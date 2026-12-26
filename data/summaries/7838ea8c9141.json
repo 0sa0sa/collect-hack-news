@@ -1,0 +1,26 @@
+{
+ "id": "7838ea8c9141",
+ "url": "https://ytimesy.com/blog/bash-only",
+ "title": "Bash is the only tool a coding agent needs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51055600",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T22:08:57Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "コーディングエージェント（AIがコードを読み書きして作業を進めるプログラム）には、ふつう read・write・edit・bash という4つのファイル操作ツールが与えられています。専用ツールが用意されたのは、以前のモデルがシェル経由の編集を苦手としていたからです。引用符を壊したり、sed（テキストを置換するコマンド）を書き損じたり、1行を変えるためにファイル全体を書き直したりしていました。筆者は、GPT-6.3 Astra や Opus 5.6 のような新しいモデルにもこれらのツールが要るのかを確かめました。\n\n検証には、かつて失敗しやすかった場面を集めた10個の小さな課題を使いました。入れ子の引用符、Makefile のタブ、Windows の改行コードなどです。各課題には隠しチェックがあり、関係ないファイルを変えた場合も失敗と判定します。4モデルが、4ツールありの条件と bash だけの条件で、それぞれ各課題を3回ずつ解きました。結果は240回すべて合格でした。入力トークン（各ステップでモデルが読み直す指示・ツール一覧・それまでの経過の量）は bash だけのほうが20〜38%少なく、10課題すべてで減りました。4ツールを使える条件でも read は一度も使われていません。自社エージェントの実際の構成で試すと、トークンは59%、コストは46%減りました。小型モデルでも合格数はほぼ変わりませんでした。\n\nさらに筆者は、自分の Claude Code の利用履歴8週間分を調べました。Opus 5.6 は、コードの編集に edit ツールを一度も使わず、bash で編集していました。この結果を受けて、筆者は自社エージェントから read・write・edit を削除しています。ただし、課題は筆者自身が選んだ小さなものです。本文の比較は合否・トークン・時間・コストに限られ、権限管理や安全性は扱っていません。",
+ "points": [
+  "4モデル・240回の試行は、4ツールありでも bash だけでもすべて合格した",
+  "bash だけにすると入力トークンが20〜38%減り、10課題すべてで少なくなった",
+  "4ツールを使える条件でも、read は120回の試行で一度も使われなかった",
+  "実際の作業履歴でも、Opus 5.6 はコードの編集に edit を使わず bash を使っていた",
+  "筆者はこの結果を受けて、自社エージェントから read・write・edit を削除した"
+ ],
+ "why_you": "エージェントにどのツールを与えるかは、LLM を使った開発で性能とコストを左右する設計判断です。この記事は、最新モデルではツールを絞るほうが安く速くなり得ることを、具体的な数値で示しています。",
+ "discussion": "「動くか」と「使ってよいか」は別、という見方が目立ちました。範囲の狭いツールのほうが権限を管理しやすく、サンドボックス（隔離された実行環境）にも閉じ込めやすい、と指摘する声が多くあります。bash に何でもできる自由を渡すのは危ういので、VM の中でしか許さないという意見もありました。モデルは特定の形のツール（apply_patch など）と組み合わせて訓練されているので、主流のハーネスに合わせるべきだという指摘もあります。実際には bash は Python を動かす手段になっている、という観察もありました。ほかに、画像や音声を会話に入れられない、todo や質問のような UI 用のツールはやはり便利だ、という声があります。トークン効率ばかり測って出力の質を測っていない、ローカルモデルでも同じ結果になるのか、同じ発想は以前からあった、という疑問や反論も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 Z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">ファイル操作ツールを bash に一本化</text><rect x=\"80\" y=\"120\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"280\" y=\"170\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\" text-anchor=\"middle\">従来: 4つのツール</text><text x=\"280\" y=\"235\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\" text-anchor=\"middle\">read</text><text x=\"280\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\" text-anchor=\"middle\">write</text><text x=\"280\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\" text-anchor=\"middle\">edit</text><text x=\"280\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">bash</text><line x1=\"500\" y1=\"270\" x2=\"690\" y2=\"270\" stroke=\"#2f6b12\" stroke-width=\"5\" marker-end=\"url(#ar)\"/><rect x=\"720\" y=\"120\" width=\"400\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"920\" y=\"170\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">新: bash のみ</text><text x=\"920\" y=\"280\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"44\" fill=\"#17211b\" text-anchor=\"middle\">bash</text><text x=\"920\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">読む・作る・変える</text><rect x=\"80\" y=\"470\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"240\" y=\"545\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">240回すべて合格</text><rect x=\"440\" y=\"470\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"600\" y=\"530\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">入力トークン</text><text x=\"600\" y=\"572\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">20〜38%減</text><rect x=\"800\" y=\"470\" width=\"320\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"960\" y=\"530\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">read の使用</text><text x=\"960\" y=\"572\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\" text-anchor=\"middle\">120回中 0回</text></svg>",
+ "diagram_caption": "4ツールを bash だけにしても全試行が合格し、トークンが減った",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

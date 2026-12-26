@@ -1,0 +1,26 @@
+{
+ "id": "1834577136e1",
+ "url": "https://news.ycombinator.com/item?id=51061881",
+ "title": "Tell HN: Everyone is building something and no one is using anything",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51061881",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:13:26Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Hacker News の「Tell HN」（利用者が意見や体験を共有する投稿形式）で、投稿者はいまソフトウェアの需要と供給が釣り合っていないと訴えた。使い捨ての粗悪品ではない、きちんとしたプロジェクトが毎日数千も公開されている。それなのに、実際にインストールして使う人がほとんどいないという。\n\n投稿者が問題視するのは、かつてニッチなコミュニティで「使う側」だった人たちまで、自分用のものを作ることに時間を費やしている点だ。誰もが自分のものを作っているので、互いの成果物を試す人がいない。コードはあふれているのに方向性がなく、全体をまとめる役がいない、と投稿者は述べている。\n\n解決策として投稿者は、AIエージェント（指示を受けて自律的に作業するAIプログラム）の使い方を変えることを提案している。AIの利用量（トークン）を何に使ってほしいかを、利用者が選択肢から選べるようにする。そのうえで、取り組む課題は大きな組織が決める。そうすれば、少なくとも価値のある成果は出るのではないかという考えだ。本文は短い問題提起にとどまり、具体的なデータや事例は示されていない。",
+ "points": [
+  "質の悪くないソフトが毎日大量に公開されているのに、使う人がほとんどいないと投稿者は指摘している",
+  "かつて「使う側」だった人まで自分用のものを作り、互いの成果物を試さなくなっている",
+  "あふれるコードに方向性を与える「まとめ役」がいないことを投稿者は問題視している",
+  "AIの利用量を何に使うかを利用者が選び、課題は大きな組織が決める仕組みを提案している",
+  "本文は短い問題提起で、裏付けとなるデータや具体例は示されていない"
+ ],
+ "why_you": "一致した興味トピックはないが、AIでソフトウェアを作るのが簡単になった結果、何が起きているかを知る手がかりになる。",
+ "discussion": "反応は大きく分かれた。自分だけが使うソフトを作れるのは素晴らしいことで、大組織の影響が弱まるのはむしろ良い、という肯定派が目立つ。自作ツールを毎日使っているという声も複数あった。一方で懐疑派は、作るのは簡単になったが、人に使われる良いソフトには今も時間と判断力が要ると指摘する。個人の自作ソフトにはバグやセキュリティの問題が潜みがちだという意見もある。たとえ話としては、宅録で誰でも曲を出せるようになった音楽、1983年のビデオゲーム市場の崩壊、本があふれて見つけにくくなった状況が挙げられた。品質と見つけやすさが下がれば、かえって既存の大手が有利になるという見方もある。ほかに、需要を確かめる重要さは以前からある話だという指摘、似たプロジェクトを探せる仕組みが欲しいという提案、いずれ飽きて落ち着くという予想もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">作る人ばかりで、使う人がいない</text><rect x=\"80\" y=\"170\" width=\"380\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"270\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">供給</text><text x=\"270\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">毎日大量の</text><text x=\"270\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">プロジェクト公開</text><text x=\"270\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">元の利用者も作る側へ</text><rect x=\"740\" y=\"170\" width=\"380\" height=\"300\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"930\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">需要</text><text x=\"930\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">インストールして</text><text x=\"930\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">使う人はわずか</text><text x=\"930\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">互いに試さない</text><line x1=\"470\" y1=\"320\" x2=\"720\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">届かない</text><rect x=\"300\" y=\"530\" width=\"600\" height=\"100\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"600\" y=\"575\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">提案：まとめ役が課題を決め</text><text x=\"600\" y=\"613\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">AIの使い道を選べる仕組みに</text></svg>",
+ "diagram_caption": "供給が増えても使う人に届かない構図と、投稿者の提案",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

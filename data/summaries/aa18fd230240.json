@@ -1,0 +1,26 @@
+{
+ "id": "aa18fd230240",
+ "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+ "title": "Glibc cbrt is not monotonic",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/h30ad1/glibc_cbrt_is_not_monotonic",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:15:50Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "数学の世界では立方根（3乗するとその数になる値）は単調増加の関数で、x が y より小さければ ∛x も必ず ∛y より小さくなります。筆者は数値の列を並べ替え、その立方根を出力していたときに、順序がところどころ崩れることに気付きました。崩れたのは、値の差が千兆分の数程度しかないときだけです。調べると、GNU の C 標準ライブラリ glibc（Linux で広く使われる基本ライブラリ）の cbrt 関数が単調性を守っておらず、ごく近い 2 つの倍精度浮動小数点数で大小関係が逆転していました。筆者はこれを再現する短い C++ のコードも示しています。\n\n筆者が仕様を調べたところ、glibc のマニュアルは単調性を目標にしないと明記していました。sqrt などを除き、結果を正しく丸める（誤差 0.5 ULP 未満。ULP は浮動小数点数の隣の値との間隔）ことも保証していません。C 言語の規格（C23）も、浮動小数点の規格 IEEE 754 も cbrt に精度の要件を課していないため、この挙動は規格違反ではないと結論づけています。筆者は cbrt の歴史をたどり、説明のない定数が並ぶ glibc の実装も強い口調で批判しています。\n\nただし、正しく丸める実装を提供する INRIA の CORE-MATH プロジェクトから、単精度の cbrtf はすでに glibc に取り込まれています。まだリリースされていない glibc 2.45 のリリースノートには、倍精度の cbrt も取り込むと書かれています。筆者は、この問題は 2.45 で解消される見込みだとしています（筆者自身はまだ検証していません）。",
+ "points": [
+  "glibc の倍精度 cbrt は、ごく近い 2 つの値で大小関係を逆転させることがある",
+  "glibc のマニュアルは単調性も、正しく丸めることも目標にしないと明記している",
+  "C23 も IEEE 754 も cbrt に精度の要件がなく、規格違反ではない",
+  "単精度の cbrtf は CORE-MATH 由来の正しく丸める実装にすでに置き換わった",
+  "未リリースの glibc 2.45 で、倍精度 cbrt も置き換えられる予定"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも、数値計算や並べ替えの結果をそのまま信じているコードに思わぬ落とし穴があることを示す事例なので、浮動小数点を扱う人には参考になります。",
+ "discussion": "反応は筆者に同情的で、面白がるものがほとんどです。あるコメントは背景を補足しています。謎の定数は、多項式で関数を近似したときの係数（ミニマックス近似の係数）で、Sollya などのツールで求めます。きちんとした実装なら、その導出の根拠もコードと一緒に示すべきだと述べています。同じコメントは、glibc の cbrt が正しく丸めず、誤差 1 ULP 未満の「忠実な丸め」にとどまる以上、単調でないのは驚くことではないとも指摘しています。さらに、忠実な丸めを許したことがハードウェアやソフトウェアをまたいだ再現性を損ねてきたとして、IEEE 754 の次の版で正しい丸めを必須にする議論があると紹介しています。そのほか、サイトの見た目が Wikipedia にそっくりだという感想や、glibc のコードを読んだ後の後悔を語る筆者の一文を気に入ったという声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">立方根で大小関係が逆転する</text><rect x=\"60\" y=\"140\" width=\"260\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"208\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">x1 &lt; x2</text><line x1=\"330\" y1=\"195\" x2=\"820\" y2=\"195\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"575\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">glibc 2.44 の cbrt</text><text x=\"575\" y=\"235\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">忠実な丸め（1 ULP 未満）</text><rect x=\"840\" y=\"140\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"990\" y=\"208\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">∛x1 &gt; ∛x2</text><text x=\"990\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">順序が逆転しうる</text><rect x=\"60\" y=\"390\" width=\"260\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"190\" y=\"458\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#17211b\">x1 &lt; x2</text><line x1=\"330\" y1=\"445\" x2=\"820\" y2=\"445\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"575\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">CORE-MATH 由来の実装</text><text x=\"575\" y=\"485\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">正しい丸め（0.5 ULP 未満）</text><rect x=\"840\" y=\"390\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"458\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">∛x1 ≤ ∛x2</text><text x=\"990\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">単調性が保たれる</text><text x=\"600\" y=\"625\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">glibc 2.45 で倍精度 cbrt も置き換え予定</text></svg>",
+ "diagram_caption": "丸め方の違いで単調性が保たれるかが変わる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

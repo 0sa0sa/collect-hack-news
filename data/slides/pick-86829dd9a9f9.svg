@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">WholeChip：Mac上のFP8学習</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="700">Swift と Metal だけで、MLX より 2.1〜2.4 倍速く学習</text>
+<rect x="48" y="200" width="760" height="280" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="246" font-size="26" fill="#5d6962">約1.3億パラメータのモデルの学習速度</text>
+<text x="72" y="311" font-size="26">MLX（BF16）</text>
+<rect x="310" y="276" width="170" height="50" rx="6" fill="#c4501a"/>
+<text x="496" y="311" font-size="26" fill="#c4501a" font-weight="700">1倍</text>
+<text x="72" y="386" font-size="26">WholeChip（FP8）</text>
+<rect x="310" y="351" width="355" height="50" rx="6" fill="#2f6b12"/>
+<rect x="665" y="351" width="53" height="50" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="72" y="452" font-size="26" fill="#5d6962">FP8＝8ビットの数値。粗いが速く省メモリ</text>
+<rect x="840" y="200" width="392" height="280" rx="12" fill="#e3eeda"/>
+<text x="1036" y="258" font-size="26" text-anchor="middle" fill="#5d6962">MLX と比べた学習速度</text>
+<text x="1036" y="355" font-size="56" text-anchor="middle" font-weight="700" fill="#2f6b12">2.09〜2.40</text>
+<text x="1036" y="425" font-size="36" text-anchor="middle" font-weight="700" fill="#2f6b12">倍速い</text>
+<line x1="48" y1="506" x2="1232" y2="506" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="524" width="14" height="28" fill="#2f6b12"/>
+<text x="80" y="549" font-size="28">外部ライブラリなし、Swift＋Metal製</text>
+<rect x="48" y="576" width="14" height="28" fill="#c4501a"/>
+<text x="80" y="601" font-size="28">検証損失は FP16 よりわずかに悪化</text>
+<rect x="48" y="628" width="14" height="28" fill="#c4501a"/>
+<text x="80" y="653" font-size="28">計測は M6 機1台のみ、非公開APIに依存</text>
+</g>
+</svg>

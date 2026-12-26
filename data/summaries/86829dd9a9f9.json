@@ -1,0 +1,26 @@
+{
+ "id": "86829dd9a9f9",
+ "url": "https://github.com/RavenscarAI/WholeChip",
+ "title": "Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51066633",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:12:58Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "WholeChip は、Apple Silicon の Mac 上で言語モデルを学習・検証するための実験的なツール群です。外部ライブラリに頼らず、Swift と Metal 4.1（Apple の GPU 向けプログラミング基盤）で書かれています。中心となるのは FP8（8 ビットの浮動小数点形式。16 ビットより粗い代わりに速く、メモリも少なくて済む）による学習です。作者らの計測では、約 1.3 億パラメータのモデルを学習したとき、Python 版の MLX（Apple の機械学習フレームワーク）を BF16 で使った場合と比べて 2.09〜2.40 倍の処理速度が出たとしています。400 ステップの学習では、FP16 と比べて検証損失がわずかに悪化（+0.028）しましたが、その差は少しずつ広がっているとも書かれています。\n\nほかに、M6 の Neural Engine（ANE、推論向けの専用回路）を調べた結果も載っています。たとえば、4 ビットの重み表現は動くが int8 の量子化は受け付けない、といった挙動を CPU の計算結果と照らし合わせて確かめています。また、学習済みの「教師」モデルを ANE で、それを手本に学ぶ「生徒」モデルを GPU で同時に動かす蒸留（大きなモデルの知識を小さなモデルに移す手法）も試しています。生徒の損失は少し良くなりましたが、生徒だけで学習するより全体の速度は 24.5% 落ちると、作者ら自身が書いています。\n\n計測はすべて 16GB の M6 Mac mini 1 台で行われており、ほかの機種での動作は確かめられていません。ANE は公開されていない内部 API を通して使っているため、macOS が更新されると動かなくなるおそれがあります。この点も本文で注意されています。",
+ "points": [
+  "Swift と Metal 4.1 だけで書かれた、Apple Silicon 向けの FP8 学習ツール群",
+  "作者らの計測では、Python 版 MLX（BF16）より 2.09〜2.40 倍速く学習できた",
+  "FP16 と比べると検証損失がわずかに悪く、その差はゆっくり広がっている",
+  "M6 の Neural Engine の制約を調べ、CPU の計算結果と照らし合わせて確かめた",
+  "計測は 16GB の M6 機 1 台だけ。非公開 API を使うため将来壊れるおそれがある"
+ ],
+ "why_you": "Mac の上で、クラウドを使わずにモデルの学習や 30B 級モデルとのチャットを試せるツールです。ローカル実行や開発者ツールに関心がある読者に直接関わります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"60\" y=\"85\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">学習速度の比較（tok/s、作者計測）</text><text x=\"60\" y=\"228\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">MLX BF16</text><rect x=\"360\" y=\"180\" width=\"335\" height=\"80\" fill=\"#e3eeda\"/><text x=\"715\" y=\"232\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">12,725</text><text x=\"60\" y=\"358\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">WholeChip FP16</text><rect x=\"360\" y=\"310\" width=\"421\" height=\"80\" fill=\"#5d6962\"/><text x=\"801\" y=\"362\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">15,980</text><text x=\"60\" y=\"488\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">WholeChip FP8</text><rect x=\"360\" y=\"440\" width=\"700\" height=\"80\" fill=\"#2f6b12\"/><text x=\"1040\" y=\"492\" text-anchor=\"end\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">26,549（2.09×）</text><text x=\"60\" y=\"610\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">Stories110M・b=8, m=1・16GB の M6 機 1 台での計測</text></svg>",
+ "diagram_caption": "MLX と WholeChip の FP16・FP8 の学習速度の比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

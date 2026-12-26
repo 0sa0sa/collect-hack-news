@@ -1,0 +1,26 @@
+{
+ "id": "4a5d5e71f932",
+ "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+ "title": "The bitter lesson of biology: Compute doesn’t always win",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51061657",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:16:18Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "筆者は、AIが今後5〜10年で生物学の100年分の進歩を圧縮し、多くの病気を治すという見通しに疑問を示す。その楽観の土台には、Rich Suttonが2019年に書いたエッセイ「The Bitter Lesson」があると筆者は見る。これは、計算資源を使う汎用的な探索や学習のほうが、人が組み込んだ専門知識よりも最終的には強いという主張だ。チェスや囲碁、自然言語処理ではそのとおりになった。しかし生物学では計算が常に勝つとは限らない、というのが筆者の言う「生物学の苦い教訓」である。\n\n筆者はまず、部品の働きすら分かっていない点を挙げる。ヒトのタンパク質をつくる遺伝子は約2万あるが、研究が集中しているのは約2,000にとどまる。また生物は文脈によって振る舞いが変わり、同じ実験でも研究室ごとに結果がずれる。前臨床で有望だったがん治療薬のうち、ヒトで成功するのは8%未満だという。データはウェットラボ（試薬や細胞を実際に扱う実験室）で一つずつ測るしかない。小さく雑音の多いデータに大きなモデルを当てても、雑音を覚えるだけになる。シミュレーションでデータを補っても、学んだモデルはシミュレータの近似をそのまま受け継ぐだけだ、とも筆者は指摘する。\n\nタンパク質言語モデルやAlphaFold 3（タンパク質の立体構造を予測するAI）が成功したのは、進化の配列データやPDB（タンパク質構造のデータベース）という巨大なデータが既にあったからで、例外にすぎないと筆者はみる。進歩に必要なのは、よりよい測定法、地道なデータ整備、物理や生物の知識との組み合わせ、そして高価なヒトのデータであり、10年では足りないと結論づけている。",
+ "points": [
+  "AIで10年以内に病気の大半を治すという見通しを、筆者は楽観的すぎると批判している",
+  "ヒトの遺伝子約2万のうち、研究が集中するのは約2,000にとどまる",
+  "生物のデータは実験でしか得られず、量が少なく雑音も多いため、規模を大きくするだけでは効かない",
+  "シミュレーションで学んだモデルはシミュレータの近似を引き継ぎ、新しい知見は生まないと筆者は言う",
+  "AlphaFoldなどが成功したのは、既存の巨大なデータがあったための例外だとしている"
+ ],
+ "why_you": "一致したトピックはないが、AIの規模拡大がどこまで通用するかという、AI全般にかかわる論点を扱った記事である。",
+ "discussion": "意見ははっきり分かれた。筆者に反対する側は、生物学も有限の複雑さしかないので時間と計算をかければ解けると考える。論文や医療記録には活かされていないデータが大量に眠っていること、AIが実験そのものを自動化できることも挙げている。一方、合成生物学に長く携わった人は筆者に賛同した。生物には部品どうしの明確な境界がなく、すべてが確率的で、例外のない規則もないと述べている。流体計算の専門家は、シミュレーションだけに頼ったF1チームが惨敗した例を紹介し、現実のデータが欠かせないと語った。ウェットラボですら確かな基準にはならず、臨床試験でも薬の大半は失敗するという指摘もあった。技術面では、Stockfishは人が設計した入力特徴を今も使っている、AlphaFold 3は配列アライメント（MSA）がないと性能が大きく落ちる、といった反論が寄せられた。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">計算で勝てる分野と生物学の違い</text><rect x=\"80\" y=\"130\" width=\"480\" height=\"420\" rx=\"20\" fill=\"#e3eeda\"/><text x=\"320\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">囲碁・言語</text><text x=\"320\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ルールが明確</text><text x=\"320\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">データが大量にある</text><text x=\"320\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">自己対戦は無料</text><rect x=\"140\" y=\"440\" width=\"360\" height=\"70\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"320\" y=\"486\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">計算量で勝てる</text><rect x=\"640\" y=\"130\" width=\"480\" height=\"420\" rx=\"20\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"880\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">生物学</text><text x=\"880\" y=\"270\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">部品の働きが未解明</text><text x=\"880\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">データが少なく雑音</text><text x=\"880\" y=\"390\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">実験でしか測れない</text><rect x=\"700\" y=\"440\" width=\"360\" height=\"70\" rx=\"12\" fill=\"#c4501a\"/><text x=\"880\" y=\"486\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">実験と知識が鍵</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">物理の制約は捨てられない前提</text></svg>",
+ "diagram_caption": "計算が効く条件と生物学の現実を比べた図",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "056ddb8d4d57",
+ "url": "https://roughlyhere.com/",
+ "title": "Roughly Here: Finds where you are from network delay alone",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51053815",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:11:23Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "本文は取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめたものです。タイトルによると、Roughly Here は「ネットワークの遅延（データが往復するのにかかる時間）だけ」から利用者のおおよその現在地を推定するWebサイトです。コメントからは、ブラウザが各地のサーバーと通信して応答時間を測り、地図上に推定地点と誤差の円を描く仕組みと思われます。海底ケーブルの地図も表示されるようで、あるコメントによるとそのデータは OpenStreetMap（誰でも編集できる地図データベース）から取っていると About に書かれているそうです。\n\n精度の報告はばらばらです。100km 以内で毎回当たったという人もいれば、数百〜2000km ずれた、Stockholm にいるのに Zurich と出た、という人もいます。プロバイダーの回線がどこで集約されるか（例: 南西ドイツの回線は Frankfurt で終端される）に結果が引っ張られるという指摘が複数ありました。同じ回線でもブラウザによって結果が大きく変わった、Tor ではサーバーに届かなかった、という報告もあります。接続先サーバーの情報やソースコードの公開状況は、コメントからは分かりません。",
+ "points": [
+  "本文は取得できず、内容はタイトルとコメントからの推測にとどまる。",
+  "通信の遅延だけで現在地を推定し、地図に推定地点と誤差の円を描くサイトと思われる。",
+  "精度の報告は100km以内から2000kmのずれまで大きく分かれている。",
+  "回線がどこで集約されるかや、大きなデータセンターへの経路に結果が左右されるという指摘が多い。",
+  "VPNの出口が本当にその国にあるかを確かめる用途や、不正検知への応用を挙げる声がある。"
+ ],
+ "why_you": "IPアドレスを使わず遅延だけで位置が漏れうるという話で、ネットワークの仕組みとプライバシー・セキュリティの両方に関わります。VPN利用者が自分の出口の位置を確かめる道具にもなりえます。",
+ "discussion": "反応は「よくできている」「不気味だ」が混ざり、多くの人が自分の結果の誤差を報告しています。うまく当たった人は大都市や回線の終点近くにいる傾向があり、外れた人は回線が遠くの都市を経由している場合が目立ちます。研究経験があるというコメントは、インターネットの距離は地図上の距離と一致せず（三角不等式、つまり「回り道の方が速い」ことがよく起きる）、遅延からの三角測量は不安定になりやすいと説明し、ネットワークの階層構造を使う先行研究を紹介しています。応用面では、改ざんできない位置確認として不正検知に使えるという意見と、VPNの実際の出口を確かめたいという要望が出ました。一方で、精度が1000km単位なら大したことはない、もっとサーバーを増やす必要があるという厳しい見方もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">遅延から現在地を推定する考え方</text><rect x=\"60\" y=\"270\" width=\"260\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"337\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ブラウザ</text><rect x=\"470\" y=\"130\" width=\"260\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"186\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">サーバーA</text><rect x=\"470\" y=\"280\" width=\"260\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"336\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">サーバーB</text><rect x=\"470\" y=\"430\" width=\"260\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"486\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">サーバーC</text><line x1=\"320\" y1=\"300\" x2=\"465\" y2=\"180\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"320\" y1=\"325\" x2=\"465\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"320\" y1=\"350\" x2=\"465\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"390\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">往復時間</text><line x1=\"740\" y1=\"325\" x2=\"850\" y2=\"325\" stroke=\"#2f6b12\" stroke-width=\"4\"/><polygon points=\"850,310 878,325 850,340\" fill=\"#2f6b12\"/><circle cx=\"1020\" cy=\"325\" r=\"110\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><circle cx=\"1020\" cy=\"325\" r=\"10\" fill=\"#2f6b12\"/><text x=\"1020\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">推定地点</text><text x=\"1020\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">誤差の円</text><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">回線の経由地で大きくずれることも</text></svg>",
+ "diagram_caption": "各地のサーバーへの遅延から位置を推定する（コメントからの推測）",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

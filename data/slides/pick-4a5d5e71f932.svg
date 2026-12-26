@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">生物学では計算が勝つとは限らない</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="700">AIで10年で病気を治す見通しは楽観的すぎる</text>
+<rect x="48" y="200" width="576" height="248" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="336" y="248" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">囲碁・言語：計算が勝った</text>
+<rect x="72" y="290" width="230" height="120" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="187" y="342" font-size="26" fill="#17211b" text-anchor="middle">巨大なデータ</text>
+<text x="187" y="380" font-size="26" fill="#17211b" text-anchor="middle">＋計算</text>
+<line x1="310" y1="350" x2="366" y2="350" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="376" y="290" width="230" height="120" rx="10" fill="#2f6b12"/>
+<text x="491" y="360" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">強くなる</text>
+<rect x="656" y="200" width="576" height="248" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="944" y="248" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">生物学：計算だけでは勝てない</text>
+<rect x="680" y="290" width="230" height="120" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="795" y="342" font-size="26" fill="#17211b" text-anchor="middle">少なく</text>
+<text x="795" y="380" font-size="26" fill="#17211b" text-anchor="middle">雑音の多いデータ</text>
+<line x1="918" y1="350" x2="974" y2="350" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="984" y="290" width="230" height="120" rx="10" fill="#c4501a"/>
+<text x="1099" y="342" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">雑音を</text>
+<text x="1099" y="380" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">覚えるだけ</text>
+<rect x="48" y="476" width="420" height="196" rx="14" fill="#e3eeda"/>
+<text x="258" y="568" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">約2,000</text>
+<text x="258" y="614" font-size="26" fill="#17211b" text-anchor="middle">全約2万の遺伝子で</text>
+<text x="258" y="652" font-size="26" fill="#17211b" text-anchor="middle">研究が集中する数</text>
+<circle cx="522" cy="520" r="8" fill="#2f6b12"/>
+<text x="546" y="530" font-size="28" fill="#17211b">データは実験で1つずつ測るしかない</text>
+<circle cx="522" cy="582" r="8" fill="#2f6b12"/>
+<text x="546" y="592" font-size="28" fill="#17211b">模擬データはシミュレータの近似を継ぐ</text>
+<circle cx="522" cy="644" r="8" fill="#2f6b12"/>
+<text x="546" y="654" font-size="28" fill="#17211b">AlphaFoldは巨大データがあった例外</text>
+</g>
+</svg>

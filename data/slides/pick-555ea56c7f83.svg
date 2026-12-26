@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="700" fill="#17211b">Gitリポジトリを静的サイトで公開</text>
+<text x="48" y="172" font-size="30" font-weight="700" fill="#2f6b12">GitHubをやめ、自作の静的HTMLで自分のドメインに公開</text>
+<rect x="48" y="226" width="260" height="150" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="290" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">push</text>
+<text x="178" y="338" font-size="26" fill="#5d6962" text-anchor="middle">手元から送る</text>
+<line x1="312" y1="301" x2="350" y2="301" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="356" y="226" width="260" height="150" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="290" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">bareリポジトリ</text>
+<text x="486" y="338" font-size="26" fill="#5d6962" text-anchor="middle">保管専用</text>
+<line x1="620" y1="301" x2="658" y2="301" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="664" y="226" width="260" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="794" y="290" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">フック</text>
+<text x="794" y="338" font-size="26" fill="#5d6962" text-anchor="middle">テスト＋生成</text>
+<line x1="928" y1="301" x2="966" y2="301" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="972" y="226" width="260" height="150" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1102" y="290" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">静的HTML</text>
+<text x="1102" y="338" font-size="26" fill="#5d6962" text-anchor="middle">配るだけ</text>
+<line x1="48" y1="414" x2="1232" y2="414" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="580" font-size="160" font-weight="700" fill="#2f6b12" text-anchor="middle">0</text>
+<text x="218" y="628" font-size="26" fill="#17211b" text-anchor="middle">JavaScript</text>
+<text x="218" y="664" font-size="26" fill="#17211b" text-anchor="middle">外部サービスも不使用</text>
+<rect x="430" y="446" width="802" height="64" rx="10" fill="#e3eeda"/>
+<rect x="452" y="468" width="20" height="20" fill="#2f6b12"/>
+<text x="492" y="488" font-size="28" fill="#17211b">GitHub Actionsはシェルで代替</text>
+<rect x="430" y="527" width="802" height="64" rx="10" fill="#e3eeda"/>
+<rect x="452" y="549" width="20" height="20" fill="#2f6b12"/>
+<text x="492" y="569" font-size="28" fill="#17211b">Git専用ソフトなしでclone可能</text>
+<rect x="430" y="608" width="802" height="64" rx="10" fill="#e3eeda"/>
+<rect x="452" y="630" width="20" height="20" fill="#2f6b12"/>
+<text x="492" y="650" font-size="28" fill="#17211b">動くアプリなし＝攻撃の入口が狭い</text>
+</g>
+</svg>

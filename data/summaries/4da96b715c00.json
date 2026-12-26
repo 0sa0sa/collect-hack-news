@@ -1,0 +1,26 @@
+{
+ "id": "4da96b715c00",
+ "url": "https://news.ycombinator.com/item?id=51061126",
+ "title": "Ask HN: Why are phone networks not compromised yet?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51061126",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:16:14Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この投稿は本文を取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルとコメントからは、投稿者が「AIを使った攻撃が増えているのに、なぜ電話網はまだ破られていないのか」と問いかけたものと思われます。\n\nコメントの大半は、前提そのものを否定しています。電話網はもともと安全ではなく、何度も侵害されてきたという指摘です。根拠として次のような例が挙がっています。発信者番号は誰でも偽装でき、迷惑電話や詐欺が何年も続いていること。SS7（通話やSMSを制御する古い信号方式）には、位置の追跡や認証コードの傍受を許す弱点があること。米国の通信会社の通話記録が大量に盗まれたSalt Typhoon事件。過去に国家が通信事業者に侵入した事例もあります。\n\n一方で、別の見方もあります。通信事業者は長年セキュリティ専門の体制を持ち、設備の多くをインターネットから切り離して運用しています。いまAIで急増している攻撃は、ネットに公開されたWebアプリの設定ミスを突くものが中心だというのです。そのため、一般の攻撃者には電話網は狙いにくいとされます。また、盗聴できる状態と網を止められる状態は別の段階であり、攻撃者には止めるより盗み聞きし続けるほうが得だ、という整理も出ています。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かる範囲に限られる",
+  "多くの人は、電話網は昔から侵害されており「まだ安全」という前提が誤りだと答えた",
+  "発信者番号の偽装やSS7の弱点など、仕組みそのものに信頼の土台がないとの指摘",
+  "Salt Typhoonなど、国家による通信事業者への侵入事例が根拠に挙がった",
+  "閉じたネットワークで守られ、AIによる手軽な攻撃の標的になりにくいとの見方もある"
+ ],
+ "why_you": "一致した興味トピックはありません。セキュリティや通信インフラの現状に関心がある読者には、議論の整理として役立ちます。",
+ "discussion": "大多数は「電話網はすでに侵害されている、あるいは最初から安全でなかった」という立場です。番号偽装による迷惑電話、SS7やDiameter（携帯網の信号方式）の悪用、国家による侵入が根拠に挙がっています。SMSを二段階認証に使うのは誤りだという助言もあります。少数派は、通信事業者の防御体制やネットから切り離された運用を挙げ、AIによる手軽な攻撃では破りにくいと説明しています。「盗聴」と「停止」を分けて考えるべきだという整理や、電力など他のインフラのほうが心配だという声もありました。皮肉で短く返すコメントも多く見られます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">議論で示された「侵害」の2段階</text><rect x=\"80\" y=\"150\" width=\"480\" height=\"420\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">盗聴・追跡</text><text x=\"320\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">番号の偽装</text><text x=\"320\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">SS7の悪用</text><text x=\"320\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">通話記録の窃取</text><text x=\"320\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">すでに起きている</text><rect x=\"640\" y=\"150\" width=\"480\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"880\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#c4501a\">網の停止</text><text x=\"880\" y=\"290\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ネットから分離</text><text x=\"880\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">専門の防御体制</text><text x=\"880\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">止めるより盗聴が得</text><text x=\"880\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">起きにくい</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コメントの整理に基づく</text></svg>",
+ "diagram_caption": "盗聴はすでに起きているが、網の停止は起きにくいとする見方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

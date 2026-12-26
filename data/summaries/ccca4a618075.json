@@ -1,0 +1,26 @@
+{
+ "id": "ccca4a618075",
+ "url": "https://namios.dev/#",
+ "title": "Simpler, Faster, Alternative to Nix",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51060641",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:14:25Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "nami は、Linux と macOS 向けの宣言型（あるべき状態を書いておくと、ツールがその状態に合わせてくれる方式）のパッケージマネージャです。Rust で書かれています。インストールするアプリ、ドットファイル（設定ファイル）、環境変数、サービスを、独自言語で書いた 1 つのファイルにまとめて管理できます。Nix（再現性の高い宣言型パッケージ管理の仕組み）と比べられますが、nami は Nix にも Nix 言語にも依存しません。nixpkgs（Nix のパッケージ集）のビルド済みパッケージを、Flathub、Homebrew、AUR（Arch Linux のユーザー投稿パッケージ集）、PyPI などと並ぶ取得元の 1 つとして使う、という位置づけです。\n\n機能は多岐にわたります。変更のたびに世代を記録し、undo で前の状態に戻せます。home フォルダのファイルはシンボリックリンクで配置されます。プロジェクトごとにツール・タスク・サービスを定義し、nami.lock でバージョンを固定できます。依存関係をすべて含んだ単一実行ファイルを作る機能、git を介した複数マシン間の同期、GUI クライアントもあります。apt や Homebrew、nvm、Docker Compose、chezmoi、Ansible などの置き換えをうたっています。インストールスクリプトは署名と checksum を検証する作りです。現在はアルファ版とされています。\n\nほかに、1 つのファイルからコンピュータ全体を構成する OS として namiOS も紹介されています。",
+ "points": [
+  "nami は Rust 製の宣言型パッケージマネージャで、Linux と macOS に対応する",
+  "nixpkgs は取得元の 1 つにすぎず、Nix や Nix 言語には依存しない",
+  "パッケージ、ドットファイル、環境変数、サービスを 1 ファイルで管理する",
+  "世代管理による undo、プロジェクト環境、単一実行ファイル化、複数マシン同期を備える",
+  "アルファ版で、OS 版の namiOS も公開されている"
+ ],
+ "why_you": "一致したトピックはありません。Nix のような宣言型の環境管理に関心がある人には、比較材料になる記事です。",
+ "discussion": "否定的・懐疑的な声が多くを占めました。プロジェクトが新しいこと、開発者が誰なのか分からないこと、AI で大量に生成されたように見えることを理由に、使うのをためらう人が目立ちます。また、Nix の強みはパッケージ数ではなく、パッケージングを根本から作り直したところや、ビルド設定を上書きできるところにある、という指摘がありました。ビルド済みバイナリを集めるだけでは代わりにならない、という意見です。条件分岐が書けないこと、独自言語をまた覚える必要があること、curl | sh でインストールさせることも批判されました。一方で、Nix 言語が難しいと感じる人には魅力的だという声や、namiOS を実際に試して完成度が高かったという好意的な報告もあります。AI を使えば Nix の学習コストは問題にならないので不要だ、という反対の立場もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">1 つの宣言ファイルから環境を作る</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><rect x=\"60\" y=\"130\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"175\" text-anchor=\"middle\">nixpkgs</text><rect x=\"60\" y=\"220\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"265\" text-anchor=\"middle\">Flathub</text><rect x=\"60\" y=\"310\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"355\" text-anchor=\"middle\">Homebrew</text><rect x=\"60\" y=\"400\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"445\" text-anchor=\"middle\">AUR</text><rect x=\"60\" y=\"490\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"535\" text-anchor=\"middle\">PyPI・npm など</text><rect x=\"470\" y=\"260\" width=\"260\" height=\"170\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"335\" text-anchor=\"middle\" fill=\"#2f6b12\">user.nami</text><text x=\"600\" y=\"380\" text-anchor=\"middle\" fill=\"#5d6962\">宣言ファイル</text><rect x=\"840\" y=\"150\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"195\" text-anchor=\"middle\">パッケージ</text><rect x=\"840\" y=\"250\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"295\" text-anchor=\"middle\">ドットファイル</text><rect x=\"840\" y=\"350\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"395\" text-anchor=\"middle\">環境変数・設定</text><rect x=\"840\" y=\"450\" width=\"300\" height=\"70\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"990\" y=\"495\" text-anchor=\"middle\">サービス</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\"><line x1=\"360\" y1=\"165\" x2=\"470\" y2=\"320\"/><line x1=\"360\" y1=\"255\" x2=\"470\" y2=\"330\"/><line x1=\"360\" y1=\"345\" x2=\"470\" y2=\"345\"/><line x1=\"360\" y1=\"435\" x2=\"470\" y2=\"360\"/><line x1=\"360\" y1=\"525\" x2=\"470\" y2=\"370\"/><line x1=\"730\" y1=\"320\" x2=\"840\" y2=\"185\"/><line x1=\"730\" y1=\"335\" x2=\"840\" y2=\"285\"/><line x1=\"730\" y1=\"355\" x2=\"840\" y2=\"385\"/><line x1=\"730\" y1=\"370\" x2=\"840\" y2=\"485\"/></g><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">変更は世代として記録し undo できる</text></svg>",
+ "diagram_caption": "複数の取得元を 1 ファイルの宣言でまとめて管理する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

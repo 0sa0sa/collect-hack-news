@@ -1,0 +1,26 @@
+{
+ "id": "62f0555d7b3e",
+ "url": "https://news.ycombinator.com/item?id=51063238",
+ "title": "Ask HN: What is with the whole stop reading code posts?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51063238",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:14:49Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Hacker News に投稿された「Ask HN」（利用者が他の利用者に問いかける形式の投稿）です。投稿者は、ここ半年ほど「プログラミングは終わった」「コードは読まなくていい、LLM（大規模言語モデル）に指示するだけでいい」という主張が増えていることに疑問を投げかけています。投稿者の考えでは、コードはプログラムの振る舞いを最も正確に書き表したもので、自然言語で同じ正確さを出すことはできません。\n\n理由は三つ挙げられています。一つ目は、慣れたコードベースなら、コードを読むのも説明文を読むのも熟練者にはほぼ同じ時間で済むこと。二つ目は、他人が頼るシステムに責任を持つには、細かな判断の積み重ねまで理解した確かなメンタルモデル（頭の中にある仕組みの理解）が要り、その細部は文書よりコードに表れていること。三つ目は、後輩の成果物をレビューして育てることが好きで、出力を読まなければ人を育てられないことです。\n\nさらに投稿者は、アセンブリから高水準言語への移行と同じだという比較を退けています。コンパイルはおおむね決定的（同じ入力から同じ結果が出る）ですが、LLM は振る舞いそのものを決めてしまうからです。つまり前者は面倒な作業を任せるもので、後者は判断を任せるものだという主張です。なお投稿者自身もコードの 99% を LLM で書いており、そのうえで重要な部分は細かく読んでいると述べています。",
+ "points": [
+  "コードはプログラムの振る舞いを最も正確に書き表したものだと投稿者は主張する",
+  "熟練者なら、コードを読むのも説明文を読むのも時間はほぼ同じだという",
+  "責任を持つシステムには、細部まで含めたメンタルモデルが要ると説く",
+  "コンパイラは作業を任せるもの、LLM は判断を任せるもので別物だと区別する",
+  "投稿者も 99% を LLM で書くが、重要な部分は細かく読んでいる"
+ ],
+ "why_you": "一致したトピックはありませんが、LLM でコードを書く時代に人がコードを読む意味をどう考えるかという、開発者全般に関わる問いを扱っています。",
+ "discussion": "意見ははっきり分かれています。投稿者に賛成する人は、LLM の入力と出力の間にはプログラミング言語のような厳密な意味の対応がないので、コードを読まなければ振る舞いを確かな根拠で推論できないと補足しています。一方で、もう読んでいないと答える人も少なくありません。理由としては、AI に要約や図を作らせるほうが速い、変更が速すぎて熟知したコードベースなど成り立たない、成果を 5〜10 倍求められて読む時間がない、といった実務の事情が挙がっています。会社は読むことに給料を払わないので読まないという、動機のずれを指摘する声もありました。重要な部分だけ読んで残りは linter（コードの書き方を自動で点検する道具）に任せる中間の立場もあります。また、こうした論調の背景には宣伝や AI 企業による世論操作があるのではないかという冷ややかな見方も出ています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>任せているものの違い</text><rect x='80' y='160' width='480' height='420' rx='16' fill='#e3eeda'/><text x='320' y='220' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>コンパイラ</text><text x='320' y='310' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>高水準コード</text><text x='320' y='370' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#5d6962'>↓</text><text x='320' y='430' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>機械語</text><text x='320' y='520' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>面倒な作業を任せる</text><rect x='640' y='160' width='480' height='420' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='880' y='220' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a'>LLM</text><text x='880' y='310' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>自然言語の指示</text><text x='880' y='370' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#5d6962'>↓</text><text x='880' y='430' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>コード</text><text x='880' y='520' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>判断そのものを任せる</text></svg>",
+ "diagram_caption": "投稿者による、コンパイラと LLM の役割の違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

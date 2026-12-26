@@ -1,0 +1,26 @@
+{
+ "id": "423c833c362c",
+ "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/",
+ "title": "My vibe-coded Go WiFi supplicant gets me online",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/bbzmrx/my_vibe_coded_go_wifi_supplicant_gets_me",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:14:05Z",
+ "status": "ok",
+ "reading_minutes": 11,
+ "summary": "gokrazy（Raspberry Pi などで Go 製プログラムだけを動かすための Linux ベースの基盤）では、暗号化された WiFi につなぐのに長年苦労してきました。暗号鍵の交換を受け持つユーザー空間のプログラム「サプリカント」は C 製の wpa_supplicant や iwd しかなく、Go で一から書くには複雑すぎると考えられていたためです。2022 年からは無線チップのファームウェアに内蔵されたサプリカントを使って WPA2-PSK に接続していました。ところが 2026 年 11 月、Raspberry Pi のカーネル更新でこの機能が無効になり、筆者は一時的なパッチで急場をしのぎました。\n\nこれをきっかけに、筆者はコーディングエージェント（AI に自律的にコードを書かせる道具）を使って Go 製のサプリカント vibe-supplicant を作りました。まず仮想の無線環境（mac80211_hwsim と hostapd）で試作し、次に実機の Pi 2 台、アクセスポイント、USB WiFi、スマートプラグをそろえたテストラボを用意して、エージェント自身が動作を確かめられるようにしました。実装担当とレビュー担当に別々のモデルを当て、意見がおおむね一致するまで往復させています。数日で Go のコード約 1.3 万行とテスト約 1.4 万行ができ、WPA3 や企業向けの認証方式、ローミングなどにも対応しました。\n\n筆者はコードをすべて読んだうえで、それでも「レビューしたことは理解したことと同じではない」と注意を促しています。安全面では、メモリ安全な Go を使うこと、暗号処理の大半を標準ライブラリなどの既存実装に任せること、機能を絞って攻撃面を小さくすることを挙げています。結論として、良い開発環境と自動で回る検証を用意すれば、残りはエージェントが埋めてくれると述べ、ソースが公開されている Open Source の価値があらためて大きいと強調しています。",
+ "points": [
+  "カーネル更新で、ファームウェア内蔵のサプリカントに頼る方式が使えなくなった",
+  "仮想環境と実機ラボを用意して、エージェントが自分で動作を確かめられるようにした",
+  "実装役とレビュー役に別々の AI を当て、指摘が収束するまで往復させた",
+  "WPA3・企業向け認証・ローミングなどに対応し、筆者のノート PC で数週間使えている",
+  "筆者はレビューしたことと理解したことは別物だと注意している"
+ ],
+ "why_you": "一致したトピックはありませんが、AI エージェントを使った開発で検証環境をどう組むか、生成されたコードとどう向き合うかを考えるうえで参考になる具体例です。",
+ "discussion": "反応の多くは記事に好意的でした。中でも、レビューしても理解したことにはならないという指摘に共感が集まっています。あるコメントは、AI に変更計画を立てさせて質問させ、最初の草稿から何度もレビューを重ねる自分の進め方を紹介しています。そのうえで、自分の中に明確な設計像がないと建設的な批判ができないと述べました。一方で、Go がメモリ安全だという記事の主張には反論があります。シングルスレッドなら安全でも、マルチスレッドではデータ競合によって安全性が崩れうるという指摘です。ほかに、新しいモデルが出るたびにアプリを作り直せるのがバイブコーディングの面白さだという意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">エージェント開発と検証の流れ</text><rect x=\"80\" y=\"120\" width=\"380\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"270\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">実装エージェント</text><rect x=\"740\" y=\"120\" width=\"380\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"930\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">レビューエージェント</text><line x1=\"470\" y1=\"155\" x2=\"728\" y2=\"155\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"730\" y1=\"200\" x2=\"472\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"258\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">収束するまで往復</text><line x1=\"270\" y1=\"235\" x2=\"270\" y2=\"318\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">自動で回る検証の層</text><rect x=\"100\" y=\"360\" width=\"480\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"340\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">シミュレーション照合</text><rect x=\"620\" y=\"360\" width=\"480\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"860\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">実機ラボ</text><rect x=\"100\" y=\"500\" width=\"480\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"340\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">RFC テストベクタ</text><rect x=\"620\" y=\"500\" width=\"480\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"860\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ファズテスト</text></svg>",
+ "diagram_caption": "2 つの AI の往復と、4 層の自動検証で作った",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

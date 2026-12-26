@@ -1,0 +1,26 @@
+{
+ "id": "f43f64893a4c",
+ "url": "https://github.com/bazelbuild/bazel/issues/32824",
+ "title": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51052680",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:10:56Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Bazel（Google が開発した大規模向けビルドシステム）の GitHub issue で、Java で書かれた本体を Rust へ少しずつ移植する計画「Project Skymetal」が示された。Java と JVM（Java 仮想マシン）は 20 年間よく働いてきたが、巨大なモノレポ（多数のプロジェクトを 1 つにまとめたリポジトリ）では、オブジェクトごとのメモリの余分、ポインタだらけのデータ構造、ビルドのたびに出る大量の一時的なメモリ確保、GC（使われなくなったメモリを自動で回収する仕組み）の負荷、起動と JIT（実行時コンパイル）の準備時間が限界になっているという。初期の試作をもとに、リモートキャッシュがほぼ効くビルドで、ピーク時のメモリ使用量（RSS）を 50% 以上、CPU 時間と実時間を 25% 以上減らすことを目指している。\n\nビルド API や Starlark（Bazel の設定言語）の動きは変えない移植とし、最終的には JVM を完全になくす。Go は大きなヒープで GC の負担が残る、Zig はまだ安定していない、C++ は並行処理のデータ競合を抑えにくい、という理由で Rust を選んだ。Rust ならメモリが決まったタイミングで解放され、スレッド安全性もコンパイル時に確かめられ、先行例の buck2 も参考にできる。一気に作り直さないのは、長年の細かな挙動に頼る利用者が多くて危険だからで、Java 版を正解の基準として残しながら、機能フラグの裏で部分ごとに切り替えていく。\n\n移植中は Java と Rust が同じプロセスに同居する。境界をまたぐたびにデータをコピーすると効果が消えるため、移植した型は Rust 側のメモリに固定レイアウトで 1 つだけ置き、Java はそのアドレスを持って決まった位置を直接読む。PathFragment（パスを表す型）などの基礎的な型から先に移し、Skyframe（Bazel の評価エンジン）をいつ移すかはまだ議論中とされている。",
+ "points": [
+  "Bazel を Java から Rust へ段階的に移植する計画が issue として公開された",
+  "ピーク時のメモリ 50% 以上、CPU 時間と実時間 25% 以上の削減を目指す",
+  "ビルド API と Starlark の動きは変えず、最終的に JVM を完全になくす",
+  "Java 版を正解の基準として残し、機能フラグの裏で少しずつ切り替える",
+  "Java と Rust が同じメモリ上のデータをコピーせずに直接読み合う設計"
+ ],
+ "why_you": "大規模なシステムを止めずに別の言語へ移す進め方と、二つの言語がメモリを共有する設計が具体的に書かれており、設計・アーキテクチャの実例として参考になる。",
+ "discussion": "Hacker News のコメントはおおむね歓迎している。あるコメントは、Meta の buck1 が JVM から Rust の buck2 に移ったときにメモリ不足が減り、ビルドが速くなったという経験を挙げた。ただし buck2 の改善には言語の変更だけでなく設計の作り直しによる部分もあったと付け加えている。別のコメントは、Java の値型を導入する Project Valhalla が長く遅れているため、この流れは避けられなかったと見ている。一方 issue 上では、Go でもメモリ管理を工夫すれば GC は問題にならない、まず測定と設計文書が先だという反論が出た。それに対して、GC の問題を回避する工夫に労力を使うより、最初から GC のない言語を選ぶほうが筋がよいという反論も返されている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">同じプロセスで Java と Rust が同居</text><rect x=\"60\" y=\"140\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"230\" y=\"200\" font-size=\"32\" text-anchor=\"middle\">Java 側</text><text x=\"230\" y=\"260\" font-size=\"28\" text-anchor=\"middle\">薄いラッパー</text><text x=\"230\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">アドレスだけ持つ</text><rect x=\"800\" y=\"140\" width=\"340\" height=\"220\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"200\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">Rust 側</text><text x=\"970\" y=\"260\" font-size=\"28\" text-anchor=\"middle\">データを直接操作</text><text x=\"970\" y=\"310\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">メモリを確保・解放</text><rect x=\"360\" y=\"440\" width=\"480\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"490\" font-size=\"30\" text-anchor=\"middle\">ヒープ外のデータ 1 つ</text><text x=\"600\" y=\"540\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">各項目の位置が固定</text><line x1=\"230\" y1=\"360\" x2=\"450\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"190\" y=\"420\" font-size=\"28\" fill=\"#5d6962\">その場で読む</text><line x1=\"970\" y1=\"360\" x2=\"750\" y2=\"440\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"420\" font-size=\"28\" fill=\"#2f6b12\">直接扱う</text><text x=\"600\" y=\"630\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">境界をまたいでもコピーしない</text></g></svg>",
+ "diagram_caption": "移植中は Java と Rust が同じデータをコピーせずに共有する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

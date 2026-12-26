@@ -1,0 +1,26 @@
+{
+ "id": "4871c4a52f80",
+ "url": "https://www.eevblog.com/forum/microcontrollers/in-browser-stm32-bare-metal-ide/",
+ "title": "In-browser STM32 bare metal Arduino-like IDE",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51056331",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-26T22:09:29Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "電子工作系フォーラムで、ブラウザだけでSTM32（STマイクロ製の32ビットマイコン）向けのベアメタル（OSを使わず直接ハードを動かす）プログラムを書き、ビルドして書き込める、Arduino風の簡易IDEが紹介された。本文は、そのスレッドで交わされた質問と作者の回答のやりとりである。\n\n作者の説明によると、このアプリはGitHub Pages上のファイル群（CMSIS（ARMが定めたマイコン向けの標準ソフト層）などのパッケージ）をブラウザのメモリに読み込み、仮想的なファイルシステムを作る。コンパイラには本物のClangをWebAssembly（ブラウザで動く実行形式）に変換したものを使い、Makefileは本物のGNU makeではなく、JavaScriptで書いた簡易パーサーで解釈する。プロジェクトをzipでダウンロードして手元で make すれば、ブラウザと同一のバイナリが得られるという。\n\n起動処理はST提供のスタートアップファイルをそのまま使い、メモリ初期化後に SystemInit() と main() を呼ぶ。ブラウザ外で書き込む方法としては、STM32CubeProgのコマンドラインツールやオープンソースのstlinkが挙げられた。ある質問者は、大きなソースツリーを検索する機能がないことを不便として挙げている。",
+ "points": [
+  "ブラウザ内でSTM32向けのコードを編集・ビルドできるArduino風IDE",
+  "コンパイラは本物のClangをWebAssembly化したものをブラウザで動かす",
+  "Makefileは本物のmakeではなく、JavaScriptで書いた簡易パーサーで処理する",
+  "手元でmakeすればブラウザと同一のバイナリが得られると作者は述べている",
+  "ファイル検索機能がなく、大きなソースツリーを追いにくいという声がある"
+ ],
+ "why_you": "WebAssemblyとブラウザAPIを組み合わせ、本来はデスクトップで使う開発環境をWebアプリとして実現した例で、フロントエンドでどこまでできるかを知る参考になる。",
+ "discussion": "全体としては好意的な反応が多い。かつてのMbedオンラインIDE（ブラウザで使えたマイコン開発環境）を思い出すという懐かしむ声や、MicroPython向けに似たものを作ったという紹介があった。一方で実用面の指摘もある。LinuxではChromeがWebUSB（ブラウザからUSB機器を扱うAPI）でST-Linkを使えるように、事前にudevルール（デバイスの権限設定）が要ること。普通のブラウザならどれでもよいわけではなくChrome系に限られること。また、ソースへのリンクが分かりにくく、リンク先のスレッドからGitHubを探す必要があったという声も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ブラウザ内でSTM32をビルドする流れ</text><rect x=\"60\" y=\"150\" width=\"1080\" height=\"330\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"90\" y=\"195\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">ブラウザ（メモリ内）</text><rect x=\"90\" y=\"230\" width=\"300\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"240\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">仮想ファイル</text><text x=\"240\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">CMSIS・ソース</text><rect x=\"450\" y=\"230\" width=\"300\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">簡易make</text><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">JavaScript製</text><rect x=\"810\" y=\"230\" width=\"300\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"960\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Clang</text><text x=\"960\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">WebAssembly版</text><line x1=\"390\" y1=\"330\" x2=\"440\" y2=\"330\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"440,318 450,330 440,342\" fill=\"#17211b\"/><line x1=\"750\" y1=\"330\" x2=\"800\" y2=\"330\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"800,318 810,330 800,342\" fill=\"#17211b\"/><line x1=\"960\" y1=\"430\" x2=\"960\" y2=\"530\" stroke=\"#17211b\" stroke-width=\"4\"/><polygon points=\"948,530 960,545 972,530\" fill=\"#17211b\"/><rect x=\"760\" y=\"550\" width=\"400\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"960\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ファームウェア</text><rect x=\"90\" y=\"550\" width=\"560\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"370\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">手元でmakeしても同一</text><line x1=\"650\" y1=\"595\" x2=\"750\" y2=\"595\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/></svg>",
+ "diagram_caption": "メモリ上のファイルを簡易makeとWasm版Clangでビルド",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

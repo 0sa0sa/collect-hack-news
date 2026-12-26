@@ -1,0 +1,26 @@
+{
+ "id": "555ea56c7f83",
+ "url": "https://alexwlchan.net/2026/static-git/",
+ "title": "Publishing Git repos with a static site generator",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/12fja2/publishing_git_repos_with_static_site",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:13:29Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "筆者は今年、個人のコードを GitHub から移し、自分のドメインで公開する仕組みに切り替えました。公開リポジトリは自作の静的サイトジェネレーター（あらかじめ HTML ファイルを作っておき、サーバーはそれを配るだけにする道具）で HTML に変換されます。ページは README、コミット履歴、ファイルツリー、個々のファイル、リリース履歴の各画面です。JavaScript も外部サービスも使っていません。きっかけは、米国の IT 企業への依存を減らしたいこと、GitHub の方針や信頼性への不満、そして個人のプロジェクトには共同作業の機能がいらないことでした。着想元は、Git リポジトリを静的 HTML にする既存ツール Stagit です。\n\n仕組みは次のとおりです。Mac mini につないだディスクに bare リポジトリ（作業ファイルを持たない保管専用のリポジトリ）を置き、push すると post-receive フック（受け取った直後に動くスクリプト）がテストを実行して、必要ならサイトを作り直します。生成には pygit2 を使い、読み取った結果は最新のコミット ID ごとにキャッシュします。Caddy は .git ディレクトリもそのまま配るので、Git の「dumb protocol」（普通のファイル配信だけで clone できる方式）によってサーバーに Git 専用のソフトがなくても clone できます。GitHub Actions はプロジェクトごとのシェルスクリプトに置き換え、外部からの貢献はメールでパッチを受け付けます。\n\nGitLab や Codeberg への移行、Gitea の自前運用も検討しました。しかし、別の依存先に替わるだけだったり、公開サービスが増えて攻撃される入口が広がったりするため選びませんでした。今後は、差分表示の改善、古い版のファイルを閲覧できるようにすること、そしてこの仕組み自体のソースコードの公開を目指しています。",
+ "points": [
+  "個人のコードを GitHub から自ドメインの静的サイトへ移した",
+  "pygit2 でリポジトリを読み、README・履歴・ファイルツリーを HTML 化する",
+  "JavaScript なしで、フォルダの開閉は HTML の details 要素で実現している",
+  "push 時のフックとシェルスクリプトで GitHub Actions の代わりをさせている",
+  "公開サービスを増やさずに済み、攻撃される入口が狭くなる利点がある"
+ ],
+ "why_you": "一致したトピックはありませんが、自前のサーバーでのコード公開や、静的サイトで運用の手間を減らす方法に関心がある人には参考になります。",
+ "discussion": "コメントの多くは好意的で、プロジェクトのページがサイトの他のページと同じ見た目で読めることや、全部が静的なことが称賛されています。同じような静的 Git ホスティングの道具として、Tangled ネットワークと連携できるものや、他の人が作ったジェネレーターも紹介されました。ある指摘は、メールでパッチを送るのは「昔ながらの pull request」ではなくもっと古いやり方だとし、本来の pull request は、貢献者が自分のリポジトリを公開して、その場所を伝える方式だと補足しています。セキュリティの面では、動くアプリケーションがないので攻撃の入口が小さいと評価する声がありました。HTTP サーバーの部分も、S3 のようなストレージサービスに任せれば、さらにリスクを減らせるという意見も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Git リポジトリを静的サイトで公開</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"200\" width=\"240\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"160\" y=\"260\">Mac mini の</text><text x=\"160\" y=\"300\">bare リポジトリ</text><rect x=\"330\" y=\"200\" width=\"240\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"450\" y=\"260\">push 時フック</text><text x=\"450\" y=\"300\">テスト実行</text><rect x=\"620\" y=\"200\" width=\"240\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"740\" y=\"260\">pygit2 で</text><text x=\"740\" y=\"300\">HTML を生成</text><rect x=\"910\" y=\"200\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1035\" y=\"260\">Caddy が</text><text x=\"1035\" y=\"300\">ファイルを配信</text></g><g stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"><line x1=\"282\" y1=\"270\" x2=\"326\" y2=\"270\"/><line x1=\"572\" y1=\"270\" x2=\"616\" y2=\"270\"/><line x1=\"862\" y1=\"270\" x2=\"906\" y2=\"270\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\"><text x=\"740\" y=\"400\">HTML・tar.gz・.git</text><text x=\"1035\" y=\"400\">clone も閲覧も可能</text></g><rect x=\"200\" y=\"480\" width=\"800\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">サーバーに Git 専用ソフト不要</text><text x=\"600\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">JavaScript なし・外部依存なし</text></svg>",
+ "diagram_caption": "push から静的配信までの公開の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

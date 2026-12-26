@@ -1,0 +1,26 @@
+{
+ "id": "f48c434afef5",
+ "url": "https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00",
+ "title": "Happy Eyeballs v3 in Firefox",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51058181",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:15:49Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Happy Eyeballs（IPv4 と IPv6 など複数の接続手段を少しずつずらして同時に試し、早くつながったものを使う手法)の第3版を Firefox に実装した報告です。IETF（インターネット標準を決める団体）の第125回会合で、Mozilla の技術者が発表した資料です。資料の時点では Firefox Nightly（開発版）に入っていて、既定では無効でした。about:config で設定を切り替えると試せます。DoH（暗号化した DNS 問い合わせ）を有効にすると、どの OS でも DNS の HTTPS レコード（接続先が対応するプロトコルなどを伝える情報）を使えるとしています。\n\n実装は標準の草案からほぼ外れていません。名前解決や接続の待ち時間は、Firefox で計測した99パーセンタイル付近の値をもとに調整する予定です。プロキシへの対応も検討しています。テレメトリ（利用状況の計測）によると、接続確立にかかる時間の中央値は 73ms ですが、99パーセンタイルは 1.7 秒、99.9パーセンタイルは 11 秒と、遅い側に長く伸びています。\n\nアルゴリズム本体は、Firefox に依存しない Rust ライブラリとして公開されています。入出力と時間を外から与える決定的な状態機械として作られており、MIT と Apache のライセンスです。この作りのおかげでテストが書きやすく、標準化の作業部会にも役立つのではないかと提案しています。今後は数週間で Nightly で有効にし、数か月で正式版に出す計画とされています。",
+ "points": [
+  "Firefox が Happy Eyeballs v3 を実装し、資料の時点では Nightly で既定無効だった",
+  "標準の草案からの大きな逸脱はなく、待ち時間は実測の99パーセンタイル付近で調整する予定",
+  "接続確立時間の中央値は 73ms だが、99.9パーセンタイルは 11 秒と遅い側に長く伸びる",
+  "本体は Firefox に依存しない Rust ライブラリで、決定的な状態機械として作られている",
+  "数週間で Nightly で有効にし、数か月で正式版に出す計画を示した"
+ ],
+ "why_you": "一致したトピックはありません。ブラウザがどう接続先を選んでいるかや、IPv6 への移行に関心がある人には参考になる内容です。",
+ "discussion": "多くのコメントは、資料も公式サイトも Happy Eyeballs が何なのかを説明しておらず分かりにくいと指摘し、草案や百科事典の説明を貼って補っていました。発表者本人とみられるコメントは、その後全デスクトップ正式版で有効にし、A/B 実験で描画開始までの時間がどのパーセンタイルでも短くなったと補足しています。評価は分かれています。仕様の設計を高く評価し、Node.js や .NET の実装の弱さを嘆く声がある一方で、壊れた IPv6 設定を隠してしまうので不要だという反対意見もあります。ほかに、ISP が特定の IP だけをブロックする環境で役立つという声、モバイル回線で通信量が増えないかという疑問、セキュリティを心配する声も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Happy Eyeballs v3 の接続の流れ</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"130\" width=\"320\" height=\"300\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"220\" y=\"185\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">DNS 問い合わせ</text><text x=\"220\" y=\"260\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">HTTPS</text><text x=\"220\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">AAAA (IPv6)</text><text x=\"220\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">A (IPv4)</text><line x1=\"390\" y1=\"280\" x2=\"470\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"480\" y=\"130\" width=\"300\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"630\" y=\"190\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">① IPv6 で</text><text x=\"630\" y=\"235\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">接続を試す</text><rect x=\"480\" y=\"300\" width=\"300\" height=\"130\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"630\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">② 少し待って</text><text x=\"630\" y=\"405\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">IPv4 も試す</text><line x1=\"790\" y1=\"195\" x2=\"870\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"790\" y1=\"365\" x2=\"870\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"880\" y=\"215\" width=\"270\" height=\"130\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"1015\" y=\"275\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">先につながった</text><text x=\"1015\" y=\"320\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">方を使う</text><rect x=\"60\" y=\"490\" width=\"1090\" height=\"130\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"605\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Rust ライブラリの状態機械が「次の行動」を指示</text><text x=\"605\" y=\"595\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">入出力と時間は外から与える（Firefox 非依存）</text></svg>",
+ "diagram_caption": "DNS 結果を待ちつつ IPv6 と IPv4 を順に試す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

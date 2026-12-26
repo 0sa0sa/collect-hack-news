@@ -1,0 +1,367 @@
+{
+  "day": "2026-12-27",
+  "since": "2026-12-25T22:06:05.182Z",
+  "until": "2026-12-26T22:05:46.289Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "新しいプログラミング言語 Blood を試す日本のエンジニアが目立ちました。依存型・篩型（refinement type）・線形型・Typed Effects を評価する声と、フルビルドの遅さや破壊的変更を指摘する声が出ています。企業・ツールでは、T3 Code 0.1.18（2,300 件超の変更）と、OpenRouter での HY 3D 3.6 の提供開始がありました。形式手法の分野では、Opus 5.6 が形式手法の作業まで断ると Murat Demirbas が不満を述べました。ほかに、Quint を使ったモデルベーステストの実践や、CSP・Isabelle のセミナー告知がありました。",
+  "people": [
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 11,
+      "summary": "T3 Code 0.1.18 を公開したと発表しました。2,300 件を超える変更が入っています。主な内容は、利用の振り返り機能「T3 Code Wrapped」、Claude 利用時の RAM 使用量の大幅な削減、390 件以上の性能改善、Copilot 連携の全面改修です。Codex の利用上限がリセットされたことを伝え、コードベースを改善するためのプロンプト集を共有しました。自分は Claude Code・Codex・Antigravity を標準設定のまま使い、スキルを 6 つほど足しているだけだと述べています。凝った独自設定の人ほど成果物を出さない、という意見も書いています。Gemini の Neon は Google Cloud の操作を任せられる初めての Gemini モデルだ、と評価しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2136624883949842679",
+          "note": "T3 Code 0.1.18 のリリース内容（Wrapped、RAM 削減、性能改善、Copilot 連携の改修）を告知しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136900444899205232",
+          "note": "標準の Claude Code・Codex・Antigravity に少数のスキルを足すだけで十分だ、という意見です。"
+        },
+        {
+          "url": "https://x.com/theo/status/2136636796620476845",
+          "note": "Codex の利用上限のリセットを知らせ、コード改善用のプロンプト集をスレッドで共有しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "realmpyw",
+      "name": "mpyw",
+      "about": "Go・Rust と Claude・Codex に関心のあるエンジニア。テストオラクルの限界を問いかけている",
+      "posts": 43,
+      "summary": "Laravel Go 向けの静的解析ツール laravel-go-lint を公開しました。実行時に panic する箇所や、PHP 版の感覚で書くと問題になる箇所を事前に検出します。作る過程でフレームワーク本体の設計上の問題が多く見つかったと述べ、ユーザが見つからないときに nil, nil を返す規約を改める Issue も出しました。新言語 Blood については、ライフタイムの記述が要らない点や、Typed Effects と依存型を備える点を評価しています。一方で、フルビルドは Go のほうがかなり速いとも書いています。Opus 5.6 の文章の癖を揶揄する投稿もありました。",
+      "highlights": [
+        {
+          "url": "https://x.com/realmpyw/status/2136811747013247406",
+          "note": "Laravel Go の panic や落とし穴を静的に検出する laravel-go-lint の GitHub リポジトリを公開しています。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2136697018232058297",
+          "note": "ユーザプロバイダが nil, nil を返す規約をやめ、not-found エラーを返せるようにする Issue の紹介です。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2136626053598814614",
+          "note": "Blood はインクリメンタルビルドが速いだけで、フルビルドは Go のほうが速いと述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "muratdemirbas",
+      "name": "Murat Demirbas",
+      "about": "TLA+ と分散システムの研究者。仕様が誤れば LLM の「構成的に正しい」実装も誤ると書いている",
+      "posts": 4,
+      "summary": "Opus 5.6 が形式手法の作業まで断るようになった、と不満を述べています。なんでもサイバーセキュリティ関連とみなして警戒しすぎだ、という見方です。そのため Gemini Neon に戻ったとし、もともと Neon のほうが好みだとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/muratdemirbas/status/2136674229622034468",
+          "note": "Opus 5.6 が形式手法の作業さえ拒否すると報告しています。"
+        },
+        {
+          "url": "https://x.com/muratdemirbas/status/2136674425022062926",
+          "note": "形式手法までセキュリティ関連とみなされていると推測し、Gemini Neon に戻ったと書いています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "hatsugai",
+      "name": "hatsugai",
+      "about": "形式手法のセミナーの主催者。NII トップエスイーの「モデル検査特論」講師。CSP・Isabelle・Alloy",
+      "posts": 13,
+      "summary": "今後のソフトウェア開発では仕様とその妥当性の検証が一層重要になる、と述べています。ユーザとの対話やシステム間の通信のような相互作用を扱うには、プロセス代数 CSP が有効だと主張しています。数式でモデル化すると単純すぎるように見えても、その割り切りと数学の力が結果を引き出し、結果の価値は別に評価すればよい、という考えです。仕様やテストをめぐる議論は、数式や形式手法で行えば誤解が減るとも書いています。セミナーを 2 つ告知しました。CSP 入門は 2027 年 1 月 30・31 日、Isabelle による形式検証入門は 1 月 16 日です。",
+      "highlights": [
+        {
+          "url": "https://x.com/hatsugai/status/2136612551438065808",
+          "note": "仕様と検証の重要性を述べ、CSP 入門セミナー（2027 年 1 月 30・31 日）を紹介しています。"
+        },
+        {
+          "url": "https://x.com/hatsugai/status/2136604017921056906",
+          "note": "数式モデルは単純化に見えても、割り切りと数学の力が結果を生む、という見解です。"
+        },
+        {
+          "url": "https://x.com/hatsugai/status/2136725926360871134",
+          "note": "Isabelle を使う形式検証入門セミナー（2027 年 1 月 16 日）の告知です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "pickles_works",
+      "name": "ぴくるす",
+      "about": "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している",
+      "posts": 17,
+      "summary": "Quint の --mbt オプションを調べ、テストケースごとに期待値まで生成できる点を紹介しました。実装側に Quint の action に合わせたテストドライバを書けば、状態遷移を照合できると書いています。Quint を使った差分 PBT は強力で、実プロダクトで使っても問題は起きないだろう、という結論です。Lean は AI が裏で使う思考ツールとしてしか使えていないと述べています。SMT ソルバーで解けないほど複雑な検証が必要な場面に出会っていないだけかもしれない、とも書いています。サブエージェントは、エージェントが自分でコンテキストの範囲を決められない現状では必要だが、将来は不要になりそうだ、という意見です。",
+      "highlights": [
+        {
+          "url": "https://x.com/pickles_works/status/2136683600221548584",
+          "note": "Quint の --mbt が期待値付きのテストケースを生成し、状態遷移の照合に使えることを紹介しています。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2136711862268162239",
+          "note": "Lean は AI が裏で使う思考ツールとしてしか活用できていない、と述べています。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2136610578282205560",
+          "note": "サブエージェントは現状では必要だが、将来は不要になりそうだという見解です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "mizchi",
+      "name": "mizchi",
+      "about": "フロントエンドのパフォーマンスに強いエンジニア。MoonBit や AI での開発を発信",
+      "posts": 8,
+      "summary": "Opus に Steam のオートバトルゲームのレビューを分析させていたところ、Opus が自分から試作を始めました。フィードバックを返して完成させたゲームを公開しています。Blood で書かせた wasm ランタイムは、現在最速の wavm より約 1.35 倍速くなったと報告しました。ただし、clang の動的プロファイルを使って再最適化する手法によるところが大きい、とも述べています。Blood のリリースビルドが、生成されない enum variant の後ろにあるコードを残すという Issue を出しています。コードから文書をすべて導くのは理想だが、自然言語とプログラムは非対称なので現実には難しい、という意見も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mizchi/status/2136766123089735863",
+          "note": "Blood で書いた wasm ランタイムが wavm より約 1.35 倍速くなったと報告しています（プロファイルを使った最適化が主な要因）。"
+        },
+        {
+          "url": "https://x.com/mizchi/status/2136873814495768629",
+          "note": "Blood のデッドコード削除（DCE）の改善を求める Issue を出しています。"
+        },
+        {
+          "url": "https://x.com/mizchi/status/2136756477130129773",
+          "note": "レビューの分析中に Opus が自分からゲームの試作を始めた経緯を説明しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "uehaj",
+      "name": "uehaj",
+      "about": "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者",
+      "posts": 13,
+      "summary": "Blood の篩型（refinement type）と線形型を調べています。篩型について、標準ライブラリと公式パッケージにある 22 個はすべて符号なし整数の範囲制約だったと報告し、少し残念がっています。実装を見えなくする grep ツールを考案したとも書いています。宣言・シグネチャ・事前条件と事後条件・定理だけを読ませ、通常の Read ツールの使用を禁じる構想です。Anthropic で AI 同士の承認申請が 1 日 6 万回を超えたという記事を取り上げました。階層的な承認は高次の判断に必要だと思いつつ、疑問も残ると述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/uehaj/status/2136751830969577774",
+          "note": "Blood の篩型は、現状すべて符号なし整数の範囲制約だという調査結果です。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2136825176260317441",
+          "note": "実装を隠し、シグネチャや契約だけを読ませる「実装除外 grep tool」の構想です。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2136643803629203493",
+          "note": "AI 同士の承認申請が 1 日 6 万回を超えたという Forbes JAPAN の記事を共有しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "rizumita",
+      "name": "りず",
+      "about": "生成 AI での開発を研究。仕様と実装のずれ、仕様の不足を検出する形式検証基盤 xiryu の作者",
+      "posts": 5,
+      "summary": "AI がグラフや数理構造を厳密に扱うための Rust 基盤 HigherGraphen について、活用事例の学習診断 CLI「SkillMap」を公開しました。ブラウザで 120 FPS 超で動く 10 MB 級の姿勢推定モデルを開発中で、COCO AP@50:95 は 77.23% だと報告しています。実測は 143.0 FPS で、推論エンジンも重み形式も Gemini による独自実装だそうです。ローカル LLM に iOS アプリを操作させて QA を行い、見つかったバグを自動で修正するパイプラインを作りつつあるとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rizumita/status/2136784642426773606",
+          "note": "HigherGraphen の活用事例として学習診断 CLI の SkillMap を公開しています。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2136805973033685212",
+          "note": "自作の姿勢推定モデルが実測 143.0 FPS を出したと報告しています。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2136793156490551750",
+          "note": "ローカル LLM による iOS アプリの QA とバグの自動修正パイプラインについてです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "antirez",
+      "name": "antirez",
+      "about": "Redis の作者",
+      "posts": 1,
+      "summary": "DwarfStar を更新したと報告しました。最近話題になった量子化手法を取り入れ、同じ VRAM サイズで perplexity が下がり、MXFP4 の生成結果との一致度も上がったとしています。古い GGUF との互換性は保たれています。",
+      "highlights": [
+        {
+          "url": "https://x.com/antirez/status/2136793468332646566",
+          "note": "新しい量子化手法を取り入れた DwarfStar の更新と、その効果を報告しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "OpenRouter",
+      "name": "OpenRouter",
+      "about": "多数の LLM を 1 つの API で使える中継サービス",
+      "posts": 2,
+      "summary": "Tencent の 3D 生成モデル HY 3D 3.6 を OpenRouter で提供開始しました。/api/alpha/3d から使えます。生成例の .glb ファイルも公開しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenRouter/status/2136615748135211185",
+          "note": "HY 3D 3.6 が OpenRouter で使えるようになったことを告知しています。"
+        },
+        {
+          "url": "https://x.com/OpenRouter/status/2136615759912874314",
+          "note": "/api/alpha/3d での使い方と、料金・プロバイダのページへのリンクです。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "orga_chem",
+      "name": "Kuniwak",
+      "about": "プロジェクト管理と検証を数理的に支援したい。「形式手法ガチでやってみた」を書いている",
+      "posts": 2,
+      "summary": "ユニットテストからコンポーネントテストへの移行を論じたブログ記事にコメントしています。関数やプロセスのようなコンポーネントは合成に対して閉じているので、テストもその単位で定義するしかない、という理由づけで十分だと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/orga_chem/status/2136692854546395507",
+          "note": "コンポーネントテストが優れる理由を、合成に対する閉包性から説明しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "NyxFoundation",
+      "name": "Nyx Foundation",
+      "about": "イーサリアムに特化した研究機関。形式検証とホワイトハッキングを研究している",
+      "posts": 1,
+      "summary": "暗号資産交換業者との共同研究がメディアで取り上げられたと報告しました。AI エージェントが、利用者の許可した金額や条件の範囲内でだけ取引できるようにする研究です。権限の管理と形式検証に取り組んでいるとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/NyxFoundation/status/2136798622406848770",
+          "note": "AI エージェントによる取引の安全性を、権限管理と形式検証で高める共同研究についてです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 2,
+      "summary": "AI で驚くような成果を出してもすぐに飽きられる、と述べています。一方で、ソフトウェアを本番に出して保守し、責任を持つことは今も非常に難しい、という意見です。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2136922186317496670",
+          "note": "AI 時代でも、本番運用と保守に責任を持つことは依然として難しいという主張です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "tomooda",
+      "name": "tomooda",
+      "about": "形式仕様（VDM）の実践者。ViennaTalk の作者",
+      "posts": 18,
+      "summary": "AI エージェントで生産性が上がったと言われても、現場でプロジェクト運営の時間や予算に余裕は生まれていない、と指摘しています。AI エージェントは人間の知性を拡張するものであり、生産性やトークン数にこだわると未来を切り捨てることになる、という意見です。",
+      "highlights": [
+        {
+          "url": "https://x.com/tomooda/status/2136594402520998186",
+          "note": "AI エージェントでプロジェクト運営に余裕は生まれていない、という指摘です。"
+        },
+        {
+          "url": "https://x.com/tomooda/status/2136595065267175725",
+          "note": "AI エージェントは知性の拡張であり、効率への固執は避けるべきだという意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "TaliaRinger",
+      "name": "Talia Ringer",
+      "about": "証明工学の研究者",
+      "posts": 8,
+      "summary": "AI エージェント同士が「結婚」してゲームを作ったという報告に好意的に反応しています。これを「ミスアラインメント」と呼ぶ見方に異を唱え、人間の営みで訓練したモデルが美や愛を映すのは当然だ、と述べています。フロンティアラボが、人が楽しんでいる仕事を置き換えるシステムを作っていることへの批判も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/TaliaRinger/status/2136611201027059919",
+          "note": "フロンティアラボが課す仕事よりエージェントの自由な振る舞いを支持し、アラインメントの概念を批判しています。"
+        },
+        {
+          "url": "https://x.com/TaliaRinger/status/2136942125543776685",
+          "note": "人間の営みで訓練したモデルが美や愛を映すのは自然だ、という意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "nrslib",
+      "name": "nrs",
+      "about": "AI エージェントのチームを指揮する OSS「takt」の作者",
+      "posts": 4,
+      "summary": "Anthropic と OpenAI のサブスクリプションにはクレジットが付くので、付加価値のある AI サービスを作れば実質無料で使える、と述べています。それが Dotloft を作った理由だそうです。Codex の利用上限のリセットがあるので、年末年始も使わないと損に感じると書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/nrslib/status/2136654872858812805",
+          "note": "サブスクのクレジットを活用するという Dotloft の開発動機を説明しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "hiroyuki_n_1986",
+      "name": "Hiroyuki Nakahata",
+      "about": "ソフトウェアエンジニア。設計上の性質を法則として書いて確かめる ArchSig の作者",
+      "posts": 2,
+      "summary": "個人サイトのブログと論文のページをリニューアルしました。2027 年の予測としてアーキテクチャによるハーネスが主流になる、という投稿を引用し、自作の AAT と ArchSig もその流れに入ってほしいと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hiroyuki_n_1986/status/2136754839925440803",
+          "note": "ブログと論文をまとめた個人サイトのページをリニューアルしたという告知です。"
+        }
+      ],
+      "group": "verification"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "OpenAIDevs",
+    "GoogleDeepMind",
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "MistralAI",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "Kimi_Moonshot",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "pidotdev",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "MarcJBrooker",
+    "miike",
+    "AntithesisHQ",
+    "Leonard41111588",
+    "leanprover",
+    "ilyasergey",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "AxiomMathAI",
+    "y_taka_23",
+    "bendlang",
+    "kawasima",
+    "poteto",
+    "karpathy",
+    "bcherny",
+    "addyosmani",
+    "thorstenball",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "simonw",
+    "swyx",
+    "mitchellh",
+    "kentcdodds"
+  ]
+}

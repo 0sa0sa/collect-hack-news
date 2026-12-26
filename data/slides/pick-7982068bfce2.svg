@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">Bookworm：3DのPDFリーダー</text>
+<text x="48" y="166" font-size="30" fill="#2f6b12" font-weight="700">PDFなど5形式を、ブラウザで立体の本としてめくって読める</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="236" width="340" height="208" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="218" y="300" font-size="30" font-weight="700" text-anchor="middle">本のファイル</text>
+<text x="218" y="354" font-size="26" fill="#5d6962" text-anchor="middle">PDF・EPUB・FB2</text>
+<text x="218" y="396" font-size="26" fill="#5d6962" text-anchor="middle">TXT・CBZ</text>
+
+<line x1="396" y1="340" x2="446" y2="340" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+
+<rect x="456" y="236" width="360" height="208" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="636" y="300" font-size="30" font-weight="700" text-anchor="middle">共通のページ置き場</text>
+<text x="636" y="354" font-size="26" fill="#5d6962" text-anchor="middle">形式の違いを吸収し</text>
+<text x="636" y="396" font-size="26" fill="#5d6962" text-anchor="middle">ページ単位にそろえる</text>
+
+<line x1="824" y1="340" x2="874" y2="340" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+
+<rect x="884" y="236" width="348" height="208" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1058" y="300" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">立体の本で表示</text>
+<text x="1058" y="354" font-size="26" fill="#5d6962" text-anchor="middle">Three.js</text>
+<text x="1058" y="396" font-size="26" fill="#5d6962" text-anchor="middle">（Web用の3D描画）</text>
+
+<rect x="48" y="496" width="320" height="176" rx="14" fill="#e3eeda"/>
+<text x="208" y="542" font-size="26" fill="#5d6962" text-anchor="middle">対応ファイル形式</text>
+<text x="176" y="650" font-size="100" font-weight="700" fill="#2f6b12" text-anchor="middle">5</text>
+<text x="250" y="646" font-size="36" font-weight="700" fill="#2f6b12" text-anchor="middle">形式</text>
+
+<circle cx="436" cy="530" r="8" fill="#2f6b12"/>
+<text x="460" y="540" font-size="28">ページのたわみ・紙の色まで再現</text>
+<circle cx="436" cy="588" r="8" fill="#2f6b12"/>
+<text x="460" y="598" font-size="28">蛍光ペン・手書き・全文検索</text>
+<circle cx="436" cy="646" r="8" fill="#2f6b12"/>
+<text x="460" y="656" font-size="28">データはブラウザ内、同期は暗号化</text>
+</g>
+</svg>

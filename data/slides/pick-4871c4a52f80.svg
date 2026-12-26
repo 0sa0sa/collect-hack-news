@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">ブラウザで動くSTM32開発環境</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">ClangをWebAssembly化し、ビルドまでブラウザで完結</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="68" y="230" width="340" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="238" y="292" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">部品を読み込む</text>
+<text x="238" y="342" font-size="26" fill="#5d6962" text-anchor="middle">CMSIS等をメモリへ</text>
+<rect x="470" y="230" width="340" height="150" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="292" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">Clangでビルド</text>
+<text x="640" y="342" font-size="26" fill="#5d6962" text-anchor="middle">Wasm化して動かす</text>
+<rect x="872" y="230" width="340" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1042" y="292" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">makeはJSで代用</text>
+<text x="1042" y="342" font-size="26" fill="#5d6962" text-anchor="middle">簡易パーサーで解釈</text>
+<path d="M418 305 L456 305 M444 293 L458 305 L444 317" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<path d="M820 305 L858 305 M846 293 L860 305 L846 317" stroke="#2f6b12" stroke-width="4" fill="none"/>
+<text x="640" y="438" font-size="26" fill="#5d6962" text-anchor="middle">STM32＝マイコン　Wasm＝ブラウザで動く実行形式</text>
+<rect x="48" y="486" width="560" height="186" rx="14" fill="#e3eeda"/>
+<text x="328" y="548" font-size="28" fill="#17211b" text-anchor="middle">手元でmakeしても</text>
+<text x="328" y="626" font-size="52" font-weight="bold" fill="#2f6b12" text-anchor="middle">同一のバイナリ</text>
+<circle cx="666" cy="526" r="8" fill="#2f6b12"/>
+<text x="690" y="536" font-size="28" fill="#17211b">ブラウザだけで編集・ビルド</text>
+<circle cx="666" cy="586" r="8" fill="#2f6b12"/>
+<text x="690" y="596" font-size="28" fill="#17211b">書き込みはChrome系のみ</text>
+<circle cx="666" cy="646" r="8" fill="#c4501a"/>
+<text x="690" y="656" font-size="28" fill="#17211b">ファイル検索がなく不便との声</text>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="bold" fill="#17211b">bash だけでエージェントは足りる</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12">最新モデルは bash だけで全課題に合格し、トークンも減った</text>
+<line x1="64" y1="200" x2="1216" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="232" width="360" height="248" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="244" y="280" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">4ツール（従来）</text>
+<rect x="84" y="304" width="150" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="159" y="342" font-size="28" fill="#c4501a" text-anchor="middle">read</text>
+<rect x="254" y="304" width="150" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="329" y="342" font-size="28" fill="#c4501a" text-anchor="middle">write</text>
+<rect x="84" y="376" width="150" height="56" rx="8" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="159" y="414" font-size="28" fill="#c4501a" text-anchor="middle">edit</text>
+<rect x="254" y="376" width="150" height="56" rx="8" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="329" y="414" font-size="28" fill="#2f6b12" text-anchor="middle">bash</text>
+<text x="244" y="466" font-size="26" fill="#5d6962" text-anchor="middle">専用のファイル操作</text>
+<line x1="440" y1="356" x2="508" y2="356" stroke="#2f6b12" stroke-width="6"/>
+<polygon points="508,340 528,356 508,372" fill="#2f6b12"/>
+<rect x="544" y="232" width="320" height="248" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="704" y="280" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">bash だけ</text>
+<rect x="624" y="336" width="160" height="60" rx="8" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="704" y="376" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">bash</text>
+<text x="704" y="466" font-size="26" fill="#5d6962" text-anchor="middle">＝コマンドを実行</text>
+<rect x="896" y="232" width="320" height="248" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1056" y="282" font-size="28" fill="#17211b" text-anchor="middle">入力トークン</text>
+<text x="1056" y="312" font-size="26" fill="#5d6962" text-anchor="middle">（モデルが読む量）</text>
+<text x="1056" y="398" font-size="72" font-weight="bold" fill="#2f6b12" text-anchor="middle">20〜38%</text>
+<text x="1056" y="454" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">減少</text>
+<circle cx="80" cy="531" r="8" fill="#2f6b12"/>
+<text x="100" y="541" font-size="28" fill="#17211b">240回の試行は、どちらの条件もすべて合格</text>
+<circle cx="80" cy="586" r="8" fill="#2f6b12"/>
+<text x="100" y="596" font-size="28" fill="#17211b">4ツールありでも read は一度も使われず</text>
+<circle cx="80" cy="641" r="8" fill="#2f6b12"/>
+<text x="100" y="651" font-size="28" fill="#17211b">自社エージェントではコストが46%減</text>
+</g>
+</svg>

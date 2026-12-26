@@ -1,0 +1,33 @@
+{
+ "id": "6d9ab5267e14",
+ "url": "https://arxiv.org/abs/1507.05724",
+ "title": "HORNET: High-Speed Onion Routing at the Network Layer (2016)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51054650",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:12:54Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "HORNETは、通信の送り手と受け手の関係を隠す匿名通信を、ネットワーク層（パケットの経路選択を担う層）で高速に行う仕組みを提案した2016年の論文です。Torのようなオニオンルーティング（データを何重にも暗号化し、中継ノードが1枚ずつはがして転送する方式）は、中継ノードが接続ごとの状態を覚えておく必要があります。そのため同時に扱える接続の数に限界がありました。\n\nHORNETは、この状態を中継ノードには残しません。各ノードが自分だけの秘密で暗号化した状態（転送セグメント）を、送信者がパケットのヘッダにまとめて載せて送ります。準備段階では、Sphinx（安全性が証明された匿名化プロトコル）を使って、公開鍵による鍵交換を1回だけ行います。その後のデータ転送では、処理の軽い共通鍵暗号だけを使います。著者らは、市販のハードウェアで作った120Gb/sのソフトウェアルーターで、匿名トラフィックを最大93.5Gb/sで処理できたとしています。\n\n前提と限界も論文に書かれています。経路の情報を送信者が取得できるSCIONなどの次世代ネットワーク構造が前提で、経路や公開鍵を匿名のまま取得する一般的な方法は今後の課題とされています。また、特定の人に狙いを絞り、通信量の変化から相手を突き止める攻撃は防げないと、著者ら自身が述べています。なお、記事の本文は取得できなかったため、この要約はURL先の論文そのものに基づいています。",
+ "points": [
+  "中継ノードに接続ごとの状態を置かず、状態は暗号化してパケットのヘッダに載せる",
+  "公開鍵による鍵交換は準備時の1回だけで、データ転送は共通鍵暗号のみで処理する",
+  "120Gb/sのソフトウェアルーター上で最大93.5Gb/sの匿名転送を示した",
+  "SCIONなどの次世代ネットワーク構造を前提にしており、今のインターネットにそのまま載るわけではない",
+  "特定の相手に絞った通信量の分析による攻撃は対象外だと著者が明言している"
+ ],
+ "why_you": "Torの性能面の弱点を、暗号の工夫とネットワーク層での設計で乗り越えようとする研究です。セキュリティとネットワークの両方に関心がある読者には、匿名性と速度のトレードオフを考える具体的な材料になります。",
+ "discussion": "コメントは少数ですが、技術の中身より普及や運用のほうに関心が集まっています。あるコメントは、匿名ネットワークの提案はこれまで数多くあり、それぞれに一長一短があると指摘しました。文献集を紹介したうえで、結局は利用者が一定数集まらないと広まらないと述べています。別のコメントは、インターネットが普及し始めた頃にこの発想があったらと惜しんでいます。一方で、完全な匿名ネットワークはすぐ悪用されると懸念する声もあります。その人は、実名とは切り離したハンドルで参加する仮名制にして評判を積み上げ、不正に対処できるようにすべきだと提案しました。検閲の心配は、関心ごとに分かれた複数のネットワークで分散させればよいという意見です。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">HORNET：状態はパケットが運ぶ</text><rect x=\"330\" y=\"125\" width=\"540\" height=\"64\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"167\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">ヘッダに各ノードの状態</text><rect x=\"50\" y=\"230\" width=\"200\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"150\" y=\"295\" font-size=\"30\" text-anchor=\"middle\">送信者</text><rect x=\"350\" y=\"230\" width=\"200\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"450\" y=\"295\" font-size=\"30\" text-anchor=\"middle\">ノード1</text><rect x=\"650\" y=\"230\" width=\"200\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"750\" y=\"295\" font-size=\"30\" text-anchor=\"middle\">ノード2</text><rect x=\"950\" y=\"230\" width=\"200\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"3\"/><text x=\"1050\" y=\"295\" font-size=\"30\" text-anchor=\"middle\">宛先</text><line x1=\"252\" y1=\"285\" x2=\"346\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"552\" y1=\"285\" x2=\"646\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"852\" y1=\"285\" x2=\"946\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"405\" font-size=\"30\" text-anchor=\"middle\" fill=\"#2f6b12\">中継ノードは接続ごとの状態を持たない</text><rect x=\"80\" y=\"470\" width=\"500\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"330\" y=\"522\" font-size=\"30\" text-anchor=\"middle\" font-weight=\"bold\">準備（最初に1回）</text><text x=\"330\" y=\"570\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">公開鍵で鍵交換</text><rect x=\"620\" y=\"470\" width=\"500\" height=\"130\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"870\" y=\"522\" font-size=\"30\" text-anchor=\"middle\" font-weight=\"bold\">データ転送</text><text x=\"870\" y=\"570\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">共通鍵暗号だけで高速</text></g></svg>",
+ "diagram_caption": "状態をヘッダに載せ、中継は共通鍵暗号だけで処理する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/1507.05724",
+  "title": "HORNET: High-speed Onion Routing at the Network Layer",
+  "publisher": "arXiv",
+  "minutes": 65,
+  "captions": null
+ }
+}

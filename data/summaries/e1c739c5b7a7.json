@@ -1,0 +1,26 @@
+{
+ "id": "e1c739c5b7a7",
+ "url": "https://github.com/CyberTofue/Superintelligence-1",
+ "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51062125",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-26T22:15:06Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Superintelligence 1 は、パラメータ数（モデルの規模を表す重みの数）が約7290万という非常に小さな言語モデルです。GitHub で公開されました。作者は、200億トークン（文章を細かく区切った単位）だけで学習したのに、GPT-3 175B や LLaMA-1 13B など何百倍も大きいモデルを数学や理科の推論で上回るとしています。たとえば小学校レベルの算数文章題を集めた GSM8K では、1回の回答で18.95%、8回答えさせて多数決を取ると23.58%でした。競技数学の MATH-500 では1回の回答で4.00%です。\n\n構成は、層を深く幅を細くした Transformer（現在の言語モデルの基本構造）です。そこに、層をまたいで情報を足し合わせるやり方を学習で決める仕組みや、近くの文だけを見る注意と全体を見る注意を組み合わせる工夫など、多くの最新手法を入れています。学習は4段階に分かれます。事前学習、SFT（手本の回答をまねさせる微調整）、正解を報酬にした強化学習、そして仕上げの調整と2回目の強化学習です。システムプロンプトで考える量を「なし・低・中・高」から選べます。学習コード、vLLM 用のプラグイン、llama.cpp 用の量子化（軽量化）した重みも公開されています。\n\nただし、比べている相手は主に2023年前後の古いモデルです。同じくらいの規模の最近のモデルとの比較は本文にほとんどありません。結果をどう受け止めるかには注意が要ると思われます。",
+ "points": [
+  "7290万パラメータの小型モデルが、はるかに大きい旧世代モデルを推論で上回ると作者は主張している",
+  "GSM8Kは1回の回答で18.95%、多数決では23.58%。MATH-500は1回の回答で4.00%",
+  "事前学習・SFT・強化学習・仕上げと2回目の強化学習の4段階で学習している",
+  "考える量をシステムプロンプトで4段階から選べる",
+  "比較相手の多くは古いモデルで、最近の同規模モデルとの比較は少ない"
+ ],
+ "why_you": "一致したトピックはありません。ただ、小さなモデルを推論特化で鍛えるという、最近の小型LLM研究の流れを知る例として読めます。",
+ "discussion": "反応は懐疑的なものが中心でした。まず「Superintelligence」という名前が大げさすぎるという声が目立ちます。比べている相手が Gemma 1 や Qwen1.5 といった古いモデルばかりだという指摘や、ベンチマーク問題を丸暗記しているだけではないか（過学習）という疑いも多く出ました。「200億トークン」は事前学習の分だけで、そのあとの学習段階は数えていないという批判もあります。実際に動かした人からは、内容が支離滅裂で生成も遅いという報告がありました。一方で、個人の開発者がゼロから学習させたこと自体を評価する声もあります。知識は外部から引き、推論だけを担う小さな「推論コア」の発想につながるとして、前向きに見る意見もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='90' text-anchor='middle' font-size='40' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>7290万パラメータモデルの学習の流れ</text><rect x='40' y='220' width='250' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='165' y='285' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>事前学習</text><text x='165' y='330' text-anchor='middle' font-size='28' fill='#2f6b12' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>200億トークン</text><rect x='330' y='220' width='250' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='455' y='285' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>教師あり微調整</text><text x='455' y='330' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>手本をまねる</text><rect x='620' y='220' width='250' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='745' y='285' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>強化学習</text><text x='745' y='330' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>正解で報酬</text><rect x='910' y='220' width='250' height='150' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='1035' y='285' text-anchor='middle' font-size='30' fill='#17211b' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>仕上げ調整</text><text x='1035' y='330' text-anchor='middle' font-size='28' fill='#5d6962' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>強化学習2回目</text><line x1='292' y1='295' x2='326' y2='295' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='582' y1='295' x2='616' y2='295' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='872' y1='295' x2='906' y2='295' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='250' y='470' width='700' height='100' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='532' text-anchor='middle' font-size='30' fill='#c4501a' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif'>「200億」は事前学習分のみとの指摘</text></svg>",
+ "diagram_caption": "4段階の学習と、トークン数の数え方への指摘",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
