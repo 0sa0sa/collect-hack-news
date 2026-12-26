@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 778">
+<rect width="1280" height="778" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">独立実装との照合: 3,718 / 3,718 件が一致</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">バーの長さ = 照合した件数。濃い部分 = 一致、薄い部分 = 食い違い（今回はなし）</text>
+<line x1="470.0" y1="130" x2="470.0" y2="718" stroke="#e5e5e5"/>
+<text x="470.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="602.0" y1="130" x2="602.0" y2="718" stroke="#e5e5e5"/>
+<text x="602.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="734.0" y1="130" x2="734.0" y2="718" stroke="#e5e5e5"/>
+<text x="734.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="866.0" y1="130" x2="866.0" y2="718" stroke="#e5e5e5"/>
+<text x="866.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="998.0" y1="130" x2="998.0" y2="718" stroke="#e5e5e5"/>
+<text x="998.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<line x1="1130.0" y1="130" x2="1130.0" y2="718" stroke="#e5e5e5"/>
+<text x="1130.0" y="744.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<text x="456.0" y="159.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">公開テストベクタ（IEEE 802.11・RFC）</text>
+<rect x="470" y="144" width="23.8" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="144" width="23.8" height="22" rx="4" fill="#257de0"><title>公開テストベクタ（IEEE 802.11・RFC）: 18 / 18</title></rect>
+<text x="503.8" y="161.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">18 / 18</text>
+<text x="456.0" y="193.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">PMK（PBKDF2）</text>
+<rect x="470" y="178" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="178" width="264.0" height="22" rx="4" fill="#257de0"><title>PMK（PBKDF2）: 200 / 200</title></rect>
+<text x="744.0" y="195.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="227.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">PRF（HMAC-SHA1）</text>
+<rect x="470" y="212" width="660.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="212" width="660.0" height="22" rx="4" fill="#257de0"><title>PRF（HMAC-SHA1）: 500 / 500</title></rect>
+<text x="1140.0" y="229.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">500 / 500</text>
+<text x="456.0" y="261.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">KDF（HMAC-SHA256）</text>
+<rect x="470" y="246" width="660.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="246" width="660.0" height="22" rx="4" fill="#257de0"><title>KDF（HMAC-SHA256）: 500 / 500</title></rect>
+<text x="1140.0" y="263.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">500 / 500</text>
+<text x="456.0" y="295.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">PTK（4-way handshake の鍵）</text>
+<rect x="470" y="280" width="660.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="280" width="660.0" height="22" rx="4" fill="#257de0"><title>PTK（4-way handshake の鍵）: 500 / 500</title></rect>
+<text x="1140.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">500 / 500</text>
+<text x="456.0" y="329.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">AES-CMAC</text>
+<rect x="470" y="314" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="314" width="264.0" height="22" rx="4" fill="#257de0"><title>AES-CMAC: 200 / 200</title></rect>
+<text x="744.0" y="331.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">AES Key Unwrap</text>
+<rect x="470" y="348" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="348" width="264.0" height="22" rx="4" fill="#257de0"><title>AES Key Unwrap: 200 / 200</title></rect>
+<text x="744.0" y="365.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="397.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">1 ビット改ざんした鍵を拒否</text>
+<rect x="470" y="382" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="382" width="264.0" height="22" rx="4" fill="#257de0"><title>1 ビット改ざんした鍵を拒否: 200 / 200</title></rect>
+<text x="744.0" y="399.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="431.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: PWE（hunting and pecking）</text>
+<rect x="470" y="416" width="132.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="416" width="132.0" height="22" rx="4" fill="#257de0"><title>SAE: PWE（hunting and pecking）: 100 / 100</title></rect>
+<text x="612.0" y="433.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">100 / 100</text>
+<text x="456.0" y="465.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: PT（hash to element）</text>
+<rect x="470" y="450" width="132.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="450" width="132.0" height="22" rx="4" fill="#257de0"><title>SAE: PT（hash to element）: 100 / 100</title></rect>
+<text x="612.0" y="467.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">100 / 100</text>
+<text x="456.0" y="499.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: PWE（hash to element）</text>
+<rect x="470" y="484" width="132.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="484" width="132.0" height="22" rx="4" fill="#257de0"><title>SAE: PWE（hash to element）: 100 / 100</title></rect>
+<text x="612.0" y="501.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">100 / 100</text>
+<text x="456.0" y="533.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: コミット（scalar・element）</text>
+<rect x="470" y="518" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="518" width="264.0" height="22" rx="4" fill="#257de0"><title>SAE: コミット（scalar・element）: 200 / 200</title></rect>
+<text x="744.0" y="535.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="567.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: KCK</text>
+<rect x="470" y="552" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="552" width="264.0" height="22" rx="4" fill="#257de0"><title>SAE: KCK: 200 / 200</title></rect>
+<text x="744.0" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="601.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: PMK</text>
+<rect x="470" y="586" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="586" width="264.0" height="22" rx="4" fill="#257de0"><title>SAE: PMK: 200 / 200</title></rect>
+<text x="744.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="635.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: PMKID</text>
+<rect x="470" y="620" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="620" width="264.0" height="22" rx="4" fill="#257de0"><title>SAE: PMKID: 200 / 200</title></rect>
+<text x="744.0" y="637.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="669.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: 確認値</text>
+<rect x="470" y="654" width="264.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="654" width="264.0" height="22" rx="4" fill="#257de0"><title>SAE: 確認値: 200 / 200</title></rect>
+<text x="744.0" y="671.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">200 / 200</text>
+<text x="456.0" y="703.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">SAE: 相手の確認値を検証できる</text>
+<rect x="470" y="688" width="132.0" height="22" rx="4" fill="#257de0" fill-opacity="0.25"/>
+<rect x="470" y="688" width="132.0" height="22" rx="4" fill="#257de0"><title>SAE: 相手の確認値を検証できる: 100 / 100</title></rect>
+<text x="612.0" y="705.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">100 / 100</text>
+</svg>

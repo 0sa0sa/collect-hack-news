@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">PMK を 1 回導出する時間（PBKDF2-SHA1、4096 回）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">点 = 1 巡（20 回）の中央値、線 = 3 巡 60 回の最小〜最大。短いほど速い</text>
+<line x1="330.0" y1="170" x2="330.0" y2="560" stroke="#e5e5e5"/>
+<text x="330.0" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0.0 ms</text>
+<line x1="542.5" y1="170" x2="542.5" y2="560" stroke="#e5e5e5"/>
+<text x="542.5" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0.4 ms</text>
+<line x1="755.0" y1="170" x2="755.0" y2="560" stroke="#e5e5e5"/>
+<text x="755.0" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0.8 ms</text>
+<line x1="967.5" y1="170" x2="967.5" y2="560" stroke="#e5e5e5"/>
+<text x="967.5" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">1.2 ms</text>
+<line x1="1180.0" y1="170" x2="1180.0" y2="560" stroke="#e5e5e5"/>
+<text x="1180.0" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">1.6 ms</text>
+<text x="50.0" y="240.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">vibe-supplicant（Go 標準の crypto/pbkdf2）</text>
+<line x1="695.6" y1="280" x2="735.4" y2="280" stroke="#257de0" stroke-width="2"/>
+<circle cx="712.4" cy="280" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>0.720 ms</title></circle>
+<circle cx="710.0" cy="280" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>0.715 ms</title></circle>
+<circle cx="721.0" cy="280" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>0.736 ms</title></circle>
+<text x="695.6" y="320.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">3 巡の中央値 0.720 ms（最小 0.688〜最大 0.763）</text>
+<text x="50.0" y="420.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">OpenSSL 3.0.13（Python hashlib 経由）</text>
+<line x1="837.2" y1="460" x2="1114.8" y2="460" stroke="#f47230" stroke-width="2"/>
+<circle cx="874.0" cy="460" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>1.024 ms</title></circle>
+<circle cx="843.0" cy="460" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>0.966 ms</title></circle>
+<circle cx="854.0" cy="460" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>0.986 ms</title></circle>
+<text x="837.2" y="500.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">3 巡の中央値 0.986 ms（最小 0.955〜最大 1.477）</text>
+<text x="50.0" y="660.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">OpenSSL 側は Python から呼ぶので、その呼び出しの手間も含む。2 CPU のコンテナ、arm64。</text>
+</svg>
