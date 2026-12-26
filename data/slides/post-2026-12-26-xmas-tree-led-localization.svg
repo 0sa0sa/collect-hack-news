@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">ツリーのLED位置、計算の誤差を測る</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="bold">カメラをピンホールとして解くと誤差は10分の1に</text>
+
+<rect x="48" y="196" width="390" height="296" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="240" font-size="28" font-weight="bold" fill="#c4501a">Before：正射影</text>
+<polygon points="110,410 190,410 150,280" fill="#e3eeda" stroke="#5d6962" stroke-width="2"/>
+<line x1="150" y1="305" x2="350" y2="305" stroke="#c4501a" stroke-width="3"/>
+<line x1="138" y1="345" x2="350" y2="345" stroke="#c4501a" stroke-width="3"/>
+<line x1="168" y1="385" x2="350" y2="385" stroke="#c4501a" stroke-width="3"/>
+<rect x="350" y="285" width="18" height="120" fill="#d8ded9" stroke="#5d6962" stroke-width="2"/>
+<circle cx="150" cy="305" r="7" fill="#c4501a"/>
+<circle cx="138" cy="345" r="7" fill="#c4501a"/>
+<circle cx="168" cy="385" r="7" fill="#c4501a"/>
+<text x="72" y="464" font-size="26" fill="#17211b">光を平行線とみなす</text>
+
+<rect x="470" y="196" width="390" height="296" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="494" y="240" font-size="28" font-weight="bold" fill="#2f6b12">After：ピンホール</text>
+<polygon points="532,410 612,410 572,280" fill="#e3eeda" stroke="#5d6962" stroke-width="2"/>
+<line x1="572" y1="305" x2="790" y2="345" stroke="#2f6b12" stroke-width="3"/>
+<line x1="560" y1="345" x2="790" y2="345" stroke="#2f6b12" stroke-width="3"/>
+<line x1="590" y1="385" x2="790" y2="345" stroke="#2f6b12" stroke-width="3"/>
+<rect x="792" y="320" width="40" height="50" rx="6" fill="#d8ded9" stroke="#5d6962" stroke-width="2"/>
+<circle cx="792" cy="345" r="6" fill="#17211b"/>
+<circle cx="572" cy="305" r="7" fill="#2f6b12"/>
+<circle cx="560" cy="345" r="7" fill="#2f6b12"/>
+<circle cx="590" cy="385" r="7" fill="#2f6b12"/>
+<text x="494" y="464" font-size="26" fill="#17211b">光はレンズの1点を通る</text>
+
+<rect x="892" y="196" width="340" height="296" rx="12" fill="#e3eeda"/>
+<text x="1062" y="240" font-size="26" fill="#5d6962" text-anchor="middle">誤差の中央値</text>
+<text x="1062" y="314" font-size="56" font-weight="bold" fill="#c4501a" text-anchor="middle">0.81%</text>
+<path d="M1062 330 L1062 362 M1048 350 L1062 366 L1076 350" stroke="#5d6962" stroke-width="4" fill="none"/>
+<text x="1062" y="444" font-size="88" font-weight="bold" fill="#2f6b12" text-anchor="middle">0.08%</text>
+<text x="1062" y="478" font-size="26" fill="#5d6962" text-anchor="middle">8方向・高さ比</text>
+
+<line x1="48" y1="516" x2="1232" y2="516" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="551" r="8" fill="#2f6b12"/>
+<text x="84" y="560" font-size="28" fill="#17211b">LED1000個の3D位置を合成データで検算</text>
+<circle cx="62" cy="597" r="8" fill="#2f6b12"/>
+<text x="84" y="606" font-size="28" fill="#17211b">10倍遠くから撮ればクラブの計算も0.14%</text>
+<circle cx="62" cy="643" r="8" fill="#c4501a"/>
+<text x="84" y="652" font-size="28" fill="#17211b">2方向だけでは両方式とも7〜9%ずれる</text>
+</g>
+</svg>

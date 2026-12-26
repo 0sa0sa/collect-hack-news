@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">Rust 1.101 の trim-paths</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="bold">設定1行でディレクトリ名が消え、3か所のハッシュが一致</text>
+<text x="48" y="230" font-size="26" fill="#5d6962">同じコードを3つのフォルダでビルドし、指紋(sha256)を比較</text>
+
+<rect x="48" y="252" width="210" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="153" y="296" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">Before</text>
+<text x="153" y="336" font-size="26" fill="#17211b" text-anchor="middle">設定なし</text>
+<rect x="282" y="272" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="342" y="316" font-size="26" fill="#17211b" text-anchor="middle">alice</text>
+<rect x="414" y="272" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="474" y="316" font-size="26" fill="#17211b" text-anchor="middle">bob</text>
+<rect x="546" y="272" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="606" y="316" font-size="26" fill="#17211b" text-anchor="middle">carol</text>
+<line x1="676" y1="307" x2="722" y2="307" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="732" y="252" width="128" height="110" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="796" y="298" font-size="26" fill="#c4501a" text-anchor="middle">sha256</text>
+<text x="796" y="336" font-size="26" font-weight="bold" fill="#c4501a" text-anchor="middle">バラバラ</text>
+
+<rect x="48" y="382" width="210" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="153" y="426" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">After</text>
+<text x="153" y="466" font-size="26" fill="#17211b" text-anchor="middle">trim-paths</text>
+<rect x="282" y="402" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="342" y="446" font-size="26" fill="#17211b" text-anchor="middle">alice</text>
+<rect x="414" y="402" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="474" y="446" font-size="26" fill="#17211b" text-anchor="middle">bob</text>
+<rect x="546" y="402" width="120" height="70" rx="8" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="606" y="446" font-size="26" fill="#17211b" text-anchor="middle">carol</text>
+<line x1="676" y1="437" x2="722" y2="437" stroke="#5d6962" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="732" y="382" width="128" height="110" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="796" y="428" font-size="26" fill="#2f6b12" text-anchor="middle">sha256</text>
+<text x="796" y="466" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">一致</text>
+
+<rect x="892" y="252" width="340" height="240" rx="12" fill="#e3eeda"/>
+<text x="962" y="392" font-size="110" font-weight="bold" fill="#c4501a" text-anchor="middle">6</text>
+<text x="1062" y="386" font-size="64" fill="#5d6962" text-anchor="middle">→</text>
+<text x="1162" y="392" font-size="110" font-weight="bold" fill="#2f6b12" text-anchor="middle">0</text>
+<text x="1062" y="440" font-size="26" fill="#17211b" text-anchor="middle">バイナリに残るパス</text>
+<text x="1062" y="474" font-size="26" fill="#5d6962" text-anchor="middle">デバッグ情報ありの本数</text>
+
+<line x1="48" y1="526" x2="1232" y2="526" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="550" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="567" font-size="28" fill="#17211b">trim-pathsはパスを決まった形に置換</text>
+<rect x="48" y="592" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="609" font-size="28" fill="#17211b">付けなければ1.101でも変わらない</text>
+<rect x="48" y="634" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="651" font-size="28" fill="#17211b">ビルド時間の差は見えなかった</text>
+</g>
+</svg>
