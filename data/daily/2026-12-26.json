@@ -2,6 +2,39 @@
  "date": "2026-12-26",
  "items": [
   {
+   "source": "x",
+   "id": "5ad0b958f585",
+   "title": "AI エージェントにも使われる前提で運用 CLI を設計する - カミナシ エンジニアブログ",
+   "url": "https://kaminashi-developer.hatenablog.jp/entry/2026/12/25/cli-design-for-ai-agents",
+   "discussion_url": "https://kaminashi-developer.hatenablog.jp/entry/2026/12/25/cli-design-for-ai-agents",
+   "points": 0,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 3.2,
+   "topics": [
+    "AIエージェント・LLM開発",
+    "設計・アーキテクチャ",
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "01848334a154",
+   "title": "なぜ今形式検証なのか",
+   "url": "https://zenn.dev/ncdc/articles/dcec80b0c067b0",
+   "discussion_url": "https://zenn.dev/ncdc/articles/dcec80b0c067b0",
+   "points": 64,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 2.502,
+   "topics": [
+    "テスト・品質・仕様",
+    "形式検証・型で守る"
+   ]
+  },
+  {
    "source": "hn",
    "id": "51051388",
    "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
@@ -40,13 +73,13 @@
    "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
    "url": "https://news.ycombinator.com/item?id=51050528",
    "discussion_url": "https://news.ycombinator.com/item?id=51050528",
-   "points": 227,
-   "comments": 159,
+   "points": 244,
+   "comments": 164,
    "created_at": "2026-12-25T15:34:21Z",
    "tags": [
     "ask"
    ],
-   "fit": 1.937,
+   "fit": 1.942,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -57,14 +90,29 @@
    "title": "The Grug Brained AI-Developer: An LLM appendix",
    "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
    "discussion_url": "https://lobste.rs/s/uxh33q/grug_brained_ai_developer_llm_appendix",
-   "points": 24,
-   "comments": 8,
+   "points": 29,
+   "comments": 9,
    "created_at": "2026-12-25T15:10:08.055000Z",
    "tags": [
     "ai",
     "programming"
    ],
-   "fit": 1.909,
+   "fit": 1.933,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "51053188",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "discussion_url": "https://news.ycombinator.com/item?id=51053188",
+   "points": 168,
+   "comments": 106,
+   "created_at": "2026-12-25T19:58:31Z",
+   "tags": [],
+   "fit": 1.913,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -75,9 +123,9 @@
    "title": "「要件定義して作り込む」をやめたら、AI Agentの導入が速くなった話｜nok",
    "url": "https://note.com/nok_layerx/n/nb2493ecc84e7",
    "discussion_url": "https://note.com/nok_layerx/n/nb2493ecc84e7",
-   "points": 247,
+   "points": 248,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
    "fit": 1.899,
    "topics": [
@@ -100,34 +148,49 @@
    ]
   },
   {
-   "source": "hn",
-   "id": "51053188",
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-   "discussion_url": "https://news.ycombinator.com/item?id=51053188",
-   "points": 99,
-   "comments": 74,
-   "created_at": "2026-12-25T19:58:31Z",
-   "tags": [],
-   "fit": 1.87,
-   "topics": [
-    "AIエージェント・LLM開発"
-   ]
-  },
-  {
    "source": "lobsters",
    "id": "5ndm0d",
    "title": "AI agents look a lot like malware",
    "url": "https://www.youtube.com/watch?v=YgsgyhA4LpU",
    "discussion_url": "https://lobste.rs/s/5ndm0d/ai_agents_look_lot_like_malware",
-   "points": 12,
+   "points": 13,
    "comments": 2,
    "created_at": "2026-12-24T22:23:47.621000Z",
    "tags": [
     "privacy",
     "video"
    ],
-   "fit": 1.826,
+   "fit": 1.836,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "1172196e06a8",
+   "title": "GitHub - Chisiki1/multi-agent-orchestrator: A thin, deterministic kernel for long-running multi-model work units — frozen contracts, an issue ledger for verification findings, per-unit budgets and stops, and resumable per-unit checkpoints.",
+   "url": "https://github.com/Chisiki1/multi-agent-orchestrator",
+   "discussion_url": "https://github.com/Chisiki1/multi-agent-orchestrator",
+   "points": 53,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.789,
+   "topics": [
+    "AIエージェント・LLM開発"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "51051727",
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51051727",
+   "points": 35,
+   "comments": 1,
+   "created_at": "2026-12-25T17:35:19Z",
+   "tags": [],
+   "fit": 1.788,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -140,24 +203,9 @@
    "discussion_url": "https://techbookfest.org/product/udXanDSrrRgj4pKiXsCF1L",
    "points": 49,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
    "fit": 1.783,
-   "topics": [
-    "AIエージェント・LLM開発"
-   ]
-  },
-  {
-   "source": "hn",
-   "id": "51051727",
-   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51051727",
-   "points": 31,
-   "comments": 1,
-   "created_at": "2026-12-25T17:35:19Z",
-   "tags": [],
-   "fit": 1.779,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -168,11 +216,26 @@
    "title": "E2E テストのカバレッジ指標に「ページ網羅率」と「RPC(API) 網羅率」を導入する",
    "url": "https://zenn.dev/knowledgework/articles/e2e-coverage",
    "discussion_url": "https://zenn.dev/knowledgework/articles/e2e-coverage",
-   "points": 216,
+   "points": 363,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
-   "fit": 1.689,
+   "fit": 1.727,
+   "topics": [
+    "テスト・品質・仕様"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "2677e8764137",
+   "title": "AI駆動開発でエンジニアは仕様・実装・テストを垂直統合する：品質とスピードを両立させる開発体制",
+   "url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+   "discussion_url": "https://zenn.dev/sompojapan_dx/articles/c09a4b996cc856",
+   "points": 261,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.703,
    "topics": [
     "テスト・品質・仕様"
    ]
@@ -183,11 +246,26 @@
    "title": "自律型ペンテストツール「ARTEX」を魔改造してCyberGymベンチ89%を出してみた - Qiita",
    "url": "https://qiita.com/grandchildrice/items/a739d1023d442a01e18f",
    "discussion_url": "https://qiita.com/grandchildrice/items/a739d1023d442a01e18f",
-   "points": 196,
+   "points": 202,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
-   "fit": 1.682,
+   "fit": 1.685,
+   "topics": [
+    "テスト・品質・仕様"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "e83376d3785a",
+   "title": "階層化自動テストで開発に機動力を",
+   "url": "https://speakerdeck.com/ickx/jie-ceng-hua-zi-dong-tesutodekai-fa-niji-dong-li-wo",
+   "discussion_url": "https://speakerdeck.com/ickx/jie-ceng-hua-zi-dong-tesutodekai-fa-niji-dong-li-wo",
+   "points": 163,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.669,
    "topics": [
     "テスト・品質・仕様"
    ]
@@ -209,6 +287,21 @@
   },
   {
    "source": "x",
+   "id": "4219ba422aae",
+   "title": "デザインからみたソフトウェアテストの話",
+   "url": "https://softmedia.sakura.ne.jp/blog/2026-12-01-%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E3%81%BF%E3%81%9F%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%A9%B1/",
+   "discussion_url": "https://softmedia.sakura.ne.jp/blog/2026-12-01-%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E3%81%BF%E3%81%9F%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%A9%B1/",
+   "points": 80,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.618,
+   "topics": [
+    "テスト・品質・仕様"
+   ]
+  },
+  {
+   "source": "x",
    "id": "8f6976261628",
    "title": "Playwright の E2E テストの整備を通して気づいた、ハーネスエンジニアリングの大切さ - OPTiM TECH BLOG",
    "url": "https://tech-blog.optim.co.jp/entry/2026/12/23/100000",
@@ -223,19 +316,34 @@
    ]
   },
   {
+   "source": "x",
+   "id": "492111885319",
+   "title": "ポーリング処理廃止によるイベント駆動アーキテクチャへの移行 ― DBコスト30%削減の実現 | CyberAgent Developers Blog",
+   "url": "https://developers.cyberagent.co.jp/blog/archives/60762/",
+   "discussion_url": "https://developers.cyberagent.co.jp/blog/archives/60762/",
+   "points": 447,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.542,
+   "topics": [
+    "設計・アーキテクチャ"
+   ]
+  },
+  {
    "source": "lobsters",
    "id": "7vpva4",
    "title": "New \"Tokamak\" Visual Style Shown For KDE Plasma",
    "url": "https://www.phoronix.com/news/KDE-Tokamak-Design-Style",
    "discussion_url": "https://lobste.rs/s/7vpva4/new_tokamak_visual_style_shown_for_kde",
-   "points": 25,
-   "comments": 15,
+   "points": 29,
+   "comments": 16,
    "created_at": "2026-12-25T02:30:13.193000Z",
    "tags": [
     "design",
     "linux"
    ],
-   "fit": 1.514,
+   "fit": 1.533,
    "topics": [
     "設計・アーキテクチャ"
    ]
@@ -246,13 +354,28 @@
    "title": "GitHub - react/compiler: Rust port of the React Compiler on top of Oxc",
    "url": "https://github.com/react/compiler",
    "discussion_url": "https://github.com/react/compiler",
-   "points": 4183,
+   "points": 4195,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
    "fit": 1.5,
    "topics": [
     "フロントエンド・UI"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "51050196",
+   "title": "Found a backdoor on my NixOS laptop",
+   "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+   "discussion_url": "https://news.ycombinator.com/item?id=51050196",
+   "points": 505,
+   "comments": 390,
+   "created_at": "2026-12-25T14:59:10Z",
+   "tags": [],
+   "fit": 1.5,
+   "topics": [
+    "セキュリティ・ネットワーク"
    ]
   },
   {
@@ -261,7 +384,7 @@
    "title": "backdoor in upstream anacron since Dec 2025",
    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
    "discussion_url": "https://lobste.rs/s/4fbd1w/backdoor_upstream_anacron_since_dec_2025",
-   "points": 162,
+   "points": 164,
    "comments": 34,
    "created_at": "2026-12-24T20:11:52.458000Z",
    "tags": [
@@ -273,18 +396,18 @@
    ]
   },
   {
-   "source": "hn",
-   "id": "51050196",
-   "title": "Found a backdoor on my NixOS laptop",
-   "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
-   "discussion_url": "https://news.ycombinator.com/item?id=51050196",
-   "points": 476,
-   "comments": 367,
-   "created_at": "2026-12-25T14:59:10Z",
+   "source": "x",
+   "id": "88250b1c5bf0",
+   "title": "GoとRedisで作るリアルタイム差分配信基盤 - enechain Tech Blog",
+   "url": "https://techblog.enechain.com/entry/realtime-delivery-server-design",
+   "discussion_url": "https://techblog.enechain.com/entry/realtime-delivery-server-design",
+   "points": 198,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
-   "fit": 1.496,
+   "fit": 1.483,
    "topics": [
-    "セキュリティ・ネットワーク"
+    "設計・アーキテクチャ"
    ]
   },
   {
@@ -293,11 +416,11 @@
    "title": "A proposal for a new KDE design system",
    "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
    "discussion_url": "https://news.ycombinator.com/item?id=51046184",
-   "points": 65,
-   "comments": 32,
+   "points": 89,
+   "comments": 52,
    "created_at": "2026-12-25T04:38:21Z",
    "tags": [],
-   "fit": 1.437,
+   "fit": 1.462,
    "topics": [
     "設計・アーキテクチャ"
    ]
@@ -308,11 +431,11 @@
    "title": "Zerotier Data Security Incident",
    "url": "https://status.zerotier.com/posts/details/PEAUZTB",
    "discussion_url": "https://news.ycombinator.com/item?id=51045551",
-   "points": 190,
-   "comments": 72,
+   "points": 191,
+   "comments": 75,
    "created_at": "2026-12-25T02:49:27Z",
    "tags": [],
-   "fit": 1.422,
+   "fit": 1.423,
    "topics": [
     "セキュリティ・ネットワーク"
    ]
@@ -323,9 +446,9 @@
    "title": "インフラエンジニアのためのCloudflare入門 - ネットワールド らぼ",
    "url": "https://blogs.networld.co.jp/entry/2026/12/22/162514",
    "discussion_url": "https://blogs.networld.co.jp/entry/2026/12/22/162514",
-   "points": 380,
+   "points": 379,
    "comments": 1,
-   "created_at": "2026-12-24T22:07:13Z",
+   "created_at": "2026-12-25T22:06:27Z",
    "tags": [],
    "fit": 1.23,
    "topics": [
@@ -351,6 +474,21 @@
   },
   {
    "source": "x",
+   "id": "b05565a918c8",
+   "title": "Leanで「自分がQuineであること」を証明するQuineを書く - エムスリーテックブログ",
+   "url": "https://www.m3tech.blog/entry/lean-quine",
+   "discussion_url": "https://www.m3tech.blog/entry/lean-quine",
+   "points": 7,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.05,
+   "topics": [
+    "形式検証・型で守る"
+   ]
+  },
+  {
+   "source": "x",
    "id": "ec0ec1fbc411",
    "title": "普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす",
    "url": "https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user",
@@ -362,6 +500,36 @@
    "fit": 1.049,
    "topics": [
     "開発者ツール・ローカル実行"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "0ccea118dda8",
+   "title": "インデックスとは何？MySQL(InnoDB)とPostgreSQLのインデックスの違いとは？調べてみました",
+   "url": "https://zenn.dev/calloc134/articles/4f96b0fe093489",
+   "discussion_url": "https://zenn.dev/calloc134/articles/4f96b0fe093489",
+   "points": 27,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.041,
+   "topics": [
+    "インフラ・クラウド"
+   ]
+  },
+  {
+   "source": "x",
+   "id": "f607f925bca6",
+   "title": "2027年版：デセプション技術ベンダー11選——ハニーポット・デコイツールの比較",
+   "url": "https://security-community.jp/blog/deception-technology-vendors",
+   "discussion_url": "https://security-community.jp/blog/deception-technology-vendors",
+   "points": 0,
+   "comments": 1,
+   "created_at": "2026-12-25T22:06:27Z",
+   "tags": [],
+   "fit": 1.0,
+   "topics": [
+    "セキュリティ・ネットワーク"
    ]
   },
   {
@@ -385,13 +553,13 @@
    "title": "Show HN: Rejigged - New Designs from Technic sets you already own",
    "url": "https://rejigged.app/",
    "discussion_url": "https://news.ycombinator.com/item?id=51051252",
-   "points": 57,
-   "comments": 16,
+   "points": 62,
+   "comments": 17,
    "created_at": "2026-12-25T16:49:28Z",
    "tags": [
     "show"
    ],
-   "fit": 0.927,
+   "fit": 0.933,
    "topics": [
     "開発者ツール・ローカル実行"
    ]
@@ -402,13 +570,13 @@
    "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
    "url": "https://github.com/italianconcerto/roguelm",
    "discussion_url": "https://news.ycombinator.com/item?id=51051890",
-   "points": 52,
-   "comments": 6,
+   "points": 61,
+   "comments": 7,
    "created_at": "2026-12-25T17:48:18Z",
    "tags": [
     "show"
    ],
-   "fit": 0.919,
+   "fit": 0.932,
    "topics": [
     "開発者ツール・ローカル実行"
    ]
@@ -419,13 +587,13 @@
    "title": "Show HN: Zr – Ruby compiler written in Ruby",
    "url": "https://github.com/ryanseys/zr",
    "discussion_url": "https://news.ycombinator.com/item?id=51054032",
-   "points": 9,
+   "points": 14,
    "comments": 1,
    "created_at": "2026-12-25T21:17:37Z",
    "tags": [
     "show"
    ],
-   "fit": 0.785,
+   "fit": 0.818,
    "topics": [
     "開発者ツール・ローカル実行"
    ]
@@ -436,8 +604,8 @@
    "title": "Opus had silently removed full protein sequences from our mutation SFT data",
    "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
    "discussion_url": "https://news.ycombinator.com/item?id=51046440",
-   "points": 1406,
-   "comments": 439,
+   "points": 1416,
+   "comments": 449,
    "created_at": "2026-12-25T05:34:38Z",
    "tags": [],
    "fit": 0.5,
@@ -449,22 +617,9 @@
    "title": "Opus disagreed with my decisions changed my project and lied about it",
    "url": "https://twitter.com/ky__zo/status/2136193907243286847",
    "discussion_url": "https://news.ycombinator.com/item?id=51048937",
-   "points": 794,
-   "comments": 362,
+   "points": 811,
+   "comments": 365,
    "created_at": "2026-12-25T12:45:18Z",
-   "tags": [],
-   "fit": 0.5,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51049398",
-   "title": "The Grug Brained Developer (2022)",
-   "url": "https://grugbrain.dev/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51049398",
-   "points": 542,
-   "comments": 180,
-   "created_at": "2026-12-25T13:35:44Z",
    "tags": [],
    "fit": 0.5,
    "topics": []
@@ -475,9 +630,22 @@
    "title": "Freenet 1.0",
    "url": "https://freenet.org/about/news/freenet-1-0/",
    "discussion_url": "https://news.ycombinator.com/item?id=51052051",
-   "points": 532,
-   "comments": 170,
+   "points": 645,
+   "comments": 206,
    "created_at": "2026-12-25T18:01:56Z",
+   "tags": [],
+   "fit": 0.5,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51049398",
+   "title": "The Grug Brained Developer (2022)",
+   "url": "https://grugbrain.dev/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51049398",
+   "points": 561,
+   "comments": 185,
+   "created_at": "2026-12-25T13:35:44Z",
    "tags": [],
    "fit": 0.5,
    "topics": []
@@ -488,7 +656,7 @@
    "title": "Happy Holidays to you and all of your folks",
    "url": "https://lobste.rs/s/rnxsrv/happy_holidays_you_all_your_folks",
    "discussion_url": "https://lobste.rs/s/rnxsrv/happy_holidays_you_all_your_folks",
-   "points": 195,
+   "points": 201,
    "comments": 14,
    "created_at": "2026-12-24T15:44:49.332000Z",
    "tags": [
@@ -504,7 +672,7 @@
    "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
    "discussion_url": "https://lobste.rs/s/s0q0jc/futhark_1_0_released",
    "points": 86,
-   "comments": 14,
+   "comments": 15,
    "created_at": "2026-12-24T11:49:05.130000Z",
    "tags": [
     "programming",
@@ -535,7 +703,7 @@
    "title": "I Got an E-Ink Keychain Thing",
    "url": "https://abhi.now/blog/an-eink-keychain-thing/",
    "discussion_url": "https://lobste.rs/s/tb7z1m/i_got_e_ink_keychain_thing",
-   "points": 55,
+   "points": 58,
    "comments": 5,
    "created_at": "2026-12-24T22:47:48.600000Z",
    "tags": [
@@ -582,11 +750,11 @@
    "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile",
    "url": "https://yle.fi/a/74-20264001",
    "discussion_url": "https://news.ycombinator.com/item?id=51048515",
-   "points": 340,
-   "comments": 505,
+   "points": 345,
+   "comments": 529,
    "created_at": "2026-12-25T11:44:04Z",
    "tags": [],
-   "fit": 0.469,
+   "fit": 0.47,
    "topics": []
   },
   {
@@ -595,13 +763,26 @@
    "title": "IRC docs and links",
    "url": "https://ircdocs.horse/",
    "discussion_url": "https://lobste.rs/s/zkkjzg/irc_docs_links",
-   "points": 36,
+   "points": 38,
    "comments": 5,
    "created_at": "2026-12-25T05:03:31.052000Z",
    "tags": [
     "networking"
    ],
-   "fit": 0.459,
+   "fit": 0.466,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51050669",
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51050669",
+   "points": 272,
+   "comments": 106,
+   "created_at": "2026-12-25T15:49:54Z",
+   "tags": [],
+   "fit": 0.451,
    "topics": []
   },
   {
@@ -611,7 +792,7 @@
    "url": "https://nithinbekal.com/posts/ruby-4-1/",
    "discussion_url": "https://news.ycombinator.com/item?id=51045612",
    "points": 271,
-   "comments": 138,
+   "comments": 140,
    "created_at": "2026-12-25T02:58:54Z",
    "tags": [],
    "fit": 0.451,
@@ -623,24 +804,11 @@
    "title": "Coinbase Hack – $80M+ Stolen",
    "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
    "discussion_url": "https://news.ycombinator.com/item?id=51049880",
-   "points": 264,
-   "comments": 82,
+   "points": 269,
+   "comments": 88,
    "created_at": "2026-12-25T14:24:43Z",
    "tags": [],
-   "fit": 0.449,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51050669",
-   "title": "Inference Cooperative",
-   "url": "https://docs.inference.coop/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51050669",
-   "points": 250,
-   "comments": 94,
-   "created_at": "2026-12-25T15:49:54Z",
-   "tags": [],
-   "fit": 0.444,
+   "fit": 0.45,
    "topics": []
   },
   {
@@ -649,11 +817,11 @@
    "title": "Anacron was backdoored, what now",
    "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
    "discussion_url": "https://news.ycombinator.com/item?id=51045657",
-   "points": 248,
-   "comments": 159,
+   "points": 253,
+   "comments": 164,
    "created_at": "2026-12-25T03:05:17Z",
    "tags": [],
-   "fit": 0.444,
+   "fit": 0.445,
    "topics": []
   },
   {
@@ -663,7 +831,7 @@
    "url": "https://japan.kfc.co.jp/news_release/8208",
    "discussion_url": "https://news.ycombinator.com/item?id=51048325",
    "points": 232,
-   "comments": 152,
+   "comments": 157,
    "created_at": "2026-12-25T11:12:12Z",
    "tags": [],
    "fit": 0.438,
@@ -675,11 +843,11 @@
    "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
    "url": "https://news.ycombinator.com/item?id=51048950",
    "discussion_url": "https://news.ycombinator.com/item?id=51048950",
-   "points": 163,
-   "comments": 65,
+   "points": 165,
+   "comments": 68,
    "created_at": "2026-12-25T12:47:03Z",
    "tags": [],
-   "fit": 0.41,
+   "fit": 0.411,
    "topics": []
   },
   {
@@ -688,11 +856,11 @@
    "title": "Windows 3.1 source code from OS/2 leaked",
    "url": "https://archive.org/details/ibm-os2-v2.x-windows-3.1-source-code",
    "discussion_url": "https://news.ycombinator.com/item?id=51046210",
-   "points": 156,
-   "comments": 52,
+   "points": 159,
+   "comments": 53,
    "created_at": "2026-12-25T04:43:34Z",
    "tags": [],
-   "fit": 0.407,
+   "fit": 0.408,
    "topics": []
   },
   {
@@ -701,11 +869,24 @@
    "title": "France suspends online fine payments after ANSSI confirms compromise",
    "url": "https://hol.org/blog/france-antai-amendes-fine-payment-suspended",
    "discussion_url": "https://news.ycombinator.com/item?id=51048999",
-   "points": 146,
-   "comments": 51,
+   "points": 150,
+   "comments": 53,
    "created_at": "2026-12-25T12:52:34Z",
    "tags": [],
-   "fit": 0.401,
+   "fit": 0.404,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51052794",
+   "title": "Jev 1.16",
+   "url": "https://typesafe.ai/blog/jev-1-16",
+   "discussion_url": "https://news.ycombinator.com/item?id=51052794",
+   "points": 139,
+   "comments": 77,
+   "created_at": "2026-12-25T19:15:02Z",
+   "tags": [],
+   "fit": 0.397,
    "topics": []
   },
   {
@@ -727,26 +908,26 @@
    "title": "Ask HN: Christmas HN Edition?",
    "url": "https://news.ycombinator.com/item?id=51050983",
    "discussion_url": "https://news.ycombinator.com/item?id=51050983",
-   "points": 129,
-   "comments": 52,
+   "points": 135,
+   "comments": 54,
    "created_at": "2026-12-25T16:21:43Z",
    "tags": [
     "ask"
    ],
-   "fit": 0.391,
+   "fit": 0.395,
    "topics": []
   },
   {
    "source": "hn",
-   "id": "51052794",
-   "title": "Jev 1.16",
-   "url": "https://typesafe.ai/blog/jev-1-16",
-   "discussion_url": "https://news.ycombinator.com/item?id=51052794",
-   "points": 118,
-   "comments": 64,
-   "created_at": "2026-12-25T19:15:02Z",
+   "id": "51049698",
+   "title": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
+   "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+   "discussion_url": "https://news.ycombinator.com/item?id=51049698",
+   "points": 120,
+   "comments": 43,
+   "created_at": "2026-12-25T14:05:26Z",
    "tags": [],
-   "fit": 0.384,
+   "fit": 0.386,
    "topics": []
   },
   {
@@ -755,11 +936,24 @@
    "title": "Evenlab, a new color space",
    "url": "https://meetevenlab.vercel.app/",
    "discussion_url": "https://news.ycombinator.com/item?id=51046539",
-   "points": 115,
+   "points": 116,
    "comments": 42,
    "created_at": "2026-12-25T05:54:30Z",
    "tags": [],
-   "fit": 0.382,
+   "fit": 0.383,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51052301",
+   "title": "Challenging projects every programmer should try (2019)",
+   "url": "https://austinhenley.com/blog/challengingprojects.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=51052301",
+   "points": 112,
+   "comments": 56,
+   "created_at": "2026-12-25T18:26:27Z",
+   "tags": [],
+   "fit": 0.38,
    "topics": []
   },
   {
@@ -777,28 +971,87 @@
   },
   {
    "source": "hn",
-   "id": "51049698",
-   "title": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
-   "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
-   "discussion_url": "https://news.ycombinator.com/item?id=51049698",
-   "points": 111,
-   "comments": 39,
-   "created_at": "2026-12-25T14:05:26Z",
+   "id": "51047663",
+   "title": "C-Portify: USB-B to USB-C conversion kit",
+   "url": "https://github.com/1c3d1v3r/C-Portify",
+   "discussion_url": "https://news.ycombinator.com/item?id=51047663",
+   "points": 110,
+   "comments": 20,
+   "created_at": "2026-12-25T09:12:35Z",
    "tags": [],
-   "fit": 0.38,
+   "fit": 0.379,
    "topics": []
   },
   {
    "source": "hn",
-   "id": "51052301",
-   "title": "Challenging projects every programmer should try (2019)",
-   "url": "https://austinhenley.com/blog/challengingprojects.html",
-   "discussion_url": "https://news.ycombinator.com/item?id=51052301",
-   "points": 96,
-   "comments": 43,
-   "created_at": "2026-12-25T18:26:27Z",
+   "id": "51054158",
+   "title": "End of an Era",
+   "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+   "discussion_url": "https://news.ycombinator.com/item?id=51054158",
+   "points": 107,
+   "comments": 76,
+   "created_at": "2026-12-25T21:29:57Z",
    "tags": [],
-   "fit": 0.368,
+   "fit": 0.377,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51053147",
+   "title": "Ask HN: What fiction books have you been reading in 2026?",
+   "url": "https://news.ycombinator.com/item?id=51053147",
+   "discussion_url": "https://news.ycombinator.com/item?id=51053147",
+   "points": 103,
+   "comments": 229,
+   "created_at": "2026-12-25T19:53:20Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.374,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "rov17e",
+   "title": "Scheme Index (R7RS large + SRFIs)",
+   "url": "https://scheme-index.aartaka.me/r7rs_all.html",
+   "discussion_url": "https://lobste.rs/s/rov17e/scheme_index_r7rs_large_srfis",
+   "points": 18,
+   "comments": 2,
+   "created_at": "2026-12-25T03:20:52.380000Z",
+   "tags": [
+    "api",
+    "lisp"
+   ],
+   "fit": 0.374,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51050386",
+   "title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+   "url": "https://news.ycombinator.com/item?id=51050386",
+   "discussion_url": "https://news.ycombinator.com/item?id=51050386",
+   "points": 102,
+   "comments": 79,
+   "created_at": "2026-12-25T15:19:36Z",
+   "tags": [
+    "ask"
+   ],
+   "fit": 0.373,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51052363",
+   "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+   "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51052363",
+   "points": 101,
+   "comments": 3,
+   "created_at": "2026-12-25T18:32:19Z",
+   "tags": [],
+   "fit": 0.372,
    "topics": []
   },
   {
@@ -818,44 +1071,57 @@
   },
   {
    "source": "hn",
-   "id": "51047663",
-   "title": "C-Portify: USB-B to USB-C conversion kit",
-   "url": "https://github.com/1c3d1v3r/C-Portify",
-   "discussion_url": "https://news.ycombinator.com/item?id=51047663",
-   "points": 88,
-   "comments": 15,
-   "created_at": "2026-12-25T09:12:35Z",
-   "tags": [],
-   "fit": 0.361,
-   "topics": []
-  },
-  {
-   "source": "lobsters",
-   "id": "rov17e",
-   "title": "Scheme Index (R7RS large + SRFIs)",
-   "url": "https://scheme-index.aartaka.me/r7rs_all.html",
-   "discussion_url": "https://lobste.rs/s/rov17e/scheme_index_r7rs_large_srfis",
-   "points": 16,
-   "comments": 2,
-   "created_at": "2026-12-25T03:20:52.380000Z",
-   "tags": [
-    "api",
-    "lisp"
-   ],
-   "fit": 0.36,
-   "topics": []
-  },
-  {
-   "source": "hn",
    "id": "51053113",
    "title": "Hy4.1 Flash",
    "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
    "discussion_url": "https://news.ycombinator.com/item?id=51053113",
-   "points": 81,
-   "comments": 9,
+   "points": 95,
+   "comments": 10,
    "created_at": "2026-12-25T19:50:33Z",
    "tags": [],
-   "fit": 0.354,
+   "fit": 0.367,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51053511",
+   "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+   "url": "https://github.com/daedlock/hyperbox",
+   "discussion_url": "https://news.ycombinator.com/item?id=51053511",
+   "points": 91,
+   "comments": 37,
+   "created_at": "2026-12-25T20:26:59Z",
+   "tags": [],
+   "fit": 0.364,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51049767",
+   "title": "Post-Millennium Problem 1",
+   "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51049767",
+   "points": 90,
+   "comments": 31,
+   "created_at": "2026-12-25T14:11:51Z",
+   "tags": [],
+   "fit": 0.363,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "bbzmrx",
+   "title": "My vibe-coded Go WiFi supplicant gets me online",
+   "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/",
+   "discussion_url": "https://lobste.rs/s/bbzmrx/my_vibe_coded_go_wifi_supplicant_gets_me",
+   "points": 16,
+   "comments": 5,
+   "created_at": "2026-12-25T08:41:55.519000Z",
+   "tags": [
+    "go",
+    "networking"
+   ],
+   "fit": 0.36,
    "topics": []
   },
   {
@@ -890,54 +1156,15 @@
   },
   {
    "source": "hn",
-   "id": "51052363",
-   "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
-   "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51052363",
-   "points": 73,
-   "comments": 0,
-   "created_at": "2026-12-25T18:32:19Z",
-   "tags": [],
-   "fit": 0.346,
-   "topics": []
-  },
-  {
-   "source": "hn",
    "id": "51053272",
    "title": "I Built a Ruby Compiler",
    "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
    "discussion_url": "https://news.ycombinator.com/item?id=51053272",
-   "points": 66,
-   "comments": 45,
+   "points": 79,
+   "comments": 51,
    "created_at": "2026-12-25T20:05:39Z",
    "tags": [],
-   "fit": 0.338,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51049767",
-   "title": "Post-Millennium Problem 1",
-   "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51049767",
-   "points": 66,
-   "comments": 14,
-   "created_at": "2026-12-25T14:11:51Z",
-   "tags": [],
-   "fit": 0.338,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51053511",
-   "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
-   "url": "https://github.com/daedlock/hyperbox",
-   "discussion_url": "https://news.ycombinator.com/item?id=51053511",
-   "points": 66,
-   "comments": 16,
-   "created_at": "2026-12-25T20:26:59Z",
-   "tags": [],
-   "fit": 0.338,
+   "fit": 0.352,
    "topics": []
   },
   {
@@ -957,6 +1184,19 @@
   },
   {
    "source": "hn",
+   "id": "51051998",
+   "title": "World's largest telescope dome perform its first half-turn",
+   "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
+   "discussion_url": "https://news.ycombinator.com/item?id=51051998",
+   "points": 61,
+   "comments": 13,
+   "created_at": "2026-12-25T17:57:49Z",
+   "tags": [],
+   "fit": 0.332,
+   "topics": []
+  },
+  {
+   "source": "hn",
    "id": "51053961",
    "title": "/visualize (open-source skill to visualize anything)",
    "url": "https://aaryan1524.github.io/Visualize/",
@@ -969,60 +1209,16 @@
    "topics": []
   },
   {
-   "source": "lobsters",
-   "id": "bbzmrx",
-   "title": "My vibe-coded Go WiFi supplicant gets me online",
-   "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/",
-   "discussion_url": "https://lobste.rs/s/bbzmrx/my_vibe_coded_go_wifi_supplicant_gets_me",
-   "points": 11,
-   "comments": 5,
-   "created_at": "2026-12-25T08:41:55.519000Z",
-   "tags": [
-    "go",
-    "networking"
-   ],
-   "fit": 0.316,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51053147",
-   "title": "Ask HN: What fiction books have you been reading in 2026?",
-   "url": "https://news.ycombinator.com/item?id=51053147",
-   "discussion_url": "https://news.ycombinator.com/item?id=51053147",
-   "points": 41,
-   "comments": 85,
-   "created_at": "2026-12-25T19:53:20Z",
-   "tags": [
-    "ask"
-   ],
-   "fit": 0.301,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51051998",
-   "title": "World's largest telescope dome perform its first half-turn",
-   "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
-   "discussion_url": "https://news.ycombinator.com/item?id=51051998",
-   "points": 37,
-   "comments": 3,
-   "created_at": "2026-12-25T17:57:49Z",
-   "tags": [],
-   "fit": 0.293,
-   "topics": []
-  },
-  {
    "source": "hn",
    "id": "51048642",
    "title": "The Teletext Museum",
    "url": "https://teletext.mb21.co.uk/",
    "discussion_url": "https://news.ycombinator.com/item?id=51048642",
-   "points": 34,
-   "comments": 11,
+   "points": 46,
+   "comments": 12,
    "created_at": "2026-12-25T12:03:11Z",
    "tags": [],
-   "fit": 0.286,
+   "fit": 0.31,
    "topics": []
   },
   {
@@ -1031,11 +1227,11 @@
    "title": "What makes a quantum programming language?",
    "url": "https://abhamra.com/blog/what-makes-a-quantum-pl/",
    "discussion_url": "https://news.ycombinator.com/item?id=51052017",
-   "points": 33,
-   "comments": 6,
+   "points": 39,
+   "comments": 9,
    "created_at": "2026-12-25T17:59:16Z",
    "tags": [],
-   "fit": 0.284,
+   "fit": 0.297,
    "topics": []
   },
   {
@@ -1044,43 +1240,14 @@
    "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage",
    "url": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
    "discussion_url": "https://lobste.rs/s/smlvwl/microsoft_bring_native_nvme_driver",
-   "points": 8,
-   "comments": 0,
+   "points": 9,
+   "comments": 1,
    "created_at": "2026-12-25T15:02:41.977000Z",
    "tags": [
     "hardware",
     "windows"
    ],
-   "fit": 0.279,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51052555",
-   "title": "Why does England have green belts?",
-   "url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51052555",
-   "points": 26,
-   "comments": 10,
-   "created_at": "2026-12-25T18:49:05Z",
-   "tags": [],
-   "fit": 0.265,
-   "topics": []
-  },
-  {
-   "source": "lobsters",
-   "id": "fny2xq",
-   "title": "What are you doing this weekend?",
-   "url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
-   "discussion_url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
-   "points": 7,
-   "comments": 9,
-   "created_at": "2026-12-25T16:41:37.992000Z",
-   "tags": [
-    "ask",
-    "programming"
-   ],
-   "fit": 0.264,
+   "fit": 0.293,
    "topics": []
   },
   {
@@ -1089,27 +1256,14 @@
    "title": "Distrobox 2.0.0 released (rewritten in Go)",
    "url": "https://www.phoronix.com/news/Distrobox-2.0-Released",
    "discussion_url": "https://lobste.rs/s/ybywia/distrobox_2_0_0_released_rewritten_go",
-   "points": 7,
+   "points": 9,
    "comments": 1,
    "created_at": "2026-12-25T12:41:56.281000Z",
    "tags": [
     "linux",
     "release"
    ],
-   "fit": 0.264,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51051835",
-   "title": "Leonard Bernstein – What is a Melody? [video]",
-   "url": "https://www.youtube.com/watch?v=rytQgMhjh5I",
-   "discussion_url": "https://news.ycombinator.com/item?id=51051835",
-   "points": 24,
-   "comments": 4,
-   "created_at": "2026-12-25T17:44:51Z",
-   "tags": [],
-   "fit": 0.259,
+   "fit": 0.293,
    "topics": []
   },
   {
@@ -1118,11 +1272,50 @@
    "title": "A V.92 software modem that connects to real modems, plus the BBS",
    "url": "https://github.com/D-Modem",
    "discussion_url": "https://news.ycombinator.com/item?id=51048204",
-   "points": 23,
-   "comments": 7,
+   "points": 35,
+   "comments": 9,
    "created_at": "2026-12-25T10:52:14Z",
    "tags": [],
-   "fit": 0.256,
+   "fit": 0.288,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51052555",
+   "title": "Why does England have green belts?",
+   "url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51052555",
+   "points": 34,
+   "comments": 29,
+   "created_at": "2026-12-25T18:49:05Z",
+   "tags": [],
+   "fit": 0.286,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51051835",
+   "title": "Leonard Bernstein – What is a Melody? [video]",
+   "url": "https://www.youtube.com/watch?v=rytQgMhjh5I",
+   "discussion_url": "https://news.ycombinator.com/item?id=51051835",
+   "points": 34,
+   "comments": 5,
+   "created_at": "2026-12-25T17:44:51Z",
+   "tags": [],
+   "fit": 0.286,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51054657",
+   "title": "150 Years of the Telephone",
+   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+   "discussion_url": "https://news.ycombinator.com/item?id=51054657",
+   "points": 33,
+   "comments": 6,
+   "created_at": "2026-12-25T22:34:07Z",
+   "tags": [],
+   "fit": 0.284,
    "topics": []
   },
   {
@@ -1131,11 +1324,42 @@
    "title": "Recreation of the EIM-1 wedding alignment incident",
    "url": "https://heartofthelake.art/",
    "discussion_url": "https://news.ycombinator.com/item?id=51053701",
-   "points": 18,
-   "comments": 16,
+   "points": 32,
+   "comments": 29,
    "created_at": "2026-12-25T20:44:57Z",
    "tags": [],
-   "fit": 0.237,
+   "fit": 0.281,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "fny2xq",
+   "title": "What are you doing this weekend?",
+   "url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
+   "discussion_url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
+   "points": 8,
+   "comments": 10,
+   "created_at": "2026-12-25T16:41:37.992000Z",
+   "tags": [
+    "ask",
+    "programming"
+   ],
+   "fit": 0.279,
+   "topics": []
+  },
+  {
+   "source": "lobsters",
+   "id": "oyfp7p",
+   "title": "I built a live commentator for my kids' table hockey game",
+   "url": "https://simedw.com/2026/12/23/tinyrink-ice-hockey/",
+   "discussion_url": "https://lobste.rs/s/oyfp7p/i_built_live_commentator_for_my_kids_table",
+   "points": 4,
+   "comments": 0,
+   "created_at": "2026-12-25T11:55:38.455000Z",
+   "tags": [
+    "mobile"
+   ],
+   "fit": 0.205,
    "topics": []
   },
   {
@@ -1153,32 +1377,6 @@
     "video"
    ],
    "fit": 0.176,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51054158",
-   "title": "End of an Era",
-   "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
-   "discussion_url": "https://news.ycombinator.com/item?id=51054158",
-   "points": 6,
-   "comments": 0,
-   "created_at": "2026-12-25T21:29:57Z",
-   "tags": [],
-   "fit": 0.157,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51054657",
-   "title": "IEEE Commemorates 150 Years of the Telephone",
-   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
-   "discussion_url": "https://news.ycombinator.com/item?id=51054657",
-   "points": 3,
-   "comments": 0,
-   "created_at": "2026-12-25T22:34:07Z",
-   "tags": [],
-   "fit": 0.111,
    "topics": []
   }
  ]
