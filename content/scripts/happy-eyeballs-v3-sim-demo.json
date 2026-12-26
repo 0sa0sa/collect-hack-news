@@ -1,0 +1,147 @@
+{
+  "title": "Happy Eyeballs v3 を仮想の時計で動かす：実行の解説",
+  "scenes": [
+    {
+      "id": "before-pin-check",
+      "kind": "demo",
+      "heading": "前半：依存の固定を確認",
+      "lines": [
+        "前半は、逐次のやり方と自作の v2 を走らせるのだ。",
+        "最初のコマンドで、ライブラリのコミットとチェックサム38個を確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-build-check",
+      "kind": "demo",
+      "heading": "ビルドと手計算の検算",
+      "lines": [
+        "次はネットワークなしでビルドするのだ。約5.6秒で終わったのだ。",
+        "検算コマンドは、手で計算した値と一致するかを確かめるのだ。",
+        "最後の行の all checks passed が合格の印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-blackhole-table",
+      "kind": "demo",
+      "heading": "黒穴でのv2と11場面",
+      "lines": [
+        "IPv6 が黒穴のとき、v2 は20ミリ秒で IPv6 を試し始めるのだ。",
+        "270ミリ秒で IPv4 を始めて、320ミリ秒でつながるのだ。",
+        "表を見ると、逐次は同じ場面で10070ミリ秒もかかるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-mc-bench",
+      "kind": "demo",
+      "heading": "1万回の試行と実時間",
+      "lines": [
+        "1万回の試行では、v2 の中央値は112.3ミリ秒なのだ。",
+        "逐次は p99 が10177.6ミリ秒と、遅い側が長く伸びるのだ。",
+        "呼び出し1回の実時間は、v2 で104.9から124.8ナノ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-pin-check",
+      "kind": "demo",
+      "heading": "後半：v3 ライブラリ",
+      "lines": [
+        "後半は、Mozilla の v3 ライブラリを同じ模擬ネットワークで動かすのだ。",
+        "まず前半と同じように、コミットとチェックサムを確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-build-control",
+      "kind": "demo",
+      "heading": "ビルドと対照の検算",
+      "lines": [
+        "オフラインでビルドしたら、次は検算なのだ。",
+        "最初の出力が HTTPS、AAAA、A の問い合わせになっているか見るのだ。",
+        "対照の v3-ctl は、11場面すべてで v2 と一致したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-traces",
+      "kind": "demo",
+      "heading": "黒穴とUDP遮断のv3",
+      "lines": [
+        "黒穴のときは、v3 も320ミリ秒で IPv4 につながるのだ。",
+        "UDP が塞がれていると、QUIC を2回試すので570ミリ秒かかるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-table-mc",
+      "kind": "demo",
+      "heading": "11場面と1万回の結果",
+      "lines": [
+        "表では、h3 の広告があると70ミリ秒から45ミリ秒に速くなるのだ。",
+        "ヒントがあると350から70に。HTTPS の答えが遅いと120に遅くなるのだ。",
+        "1万回では中央値が107.5に縮み、p99 は703.6ミリ秒に悪化したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-sweep-bench",
+      "kind": "demo",
+      "heading": "間隔を変える・実時間",
+      "lines": [
+        "間隔を250から50ミリ秒に縮めると、p99 は452.9ミリ秒になるのだ。",
+        "そのかわり、1接続あたりの試行は1.649回に増えるのだ。",
+        "v3 の呼び出しは1回170.2から243.6ナノ秒で、往復に比べれば無視できるのだ。",
+        "v2 との違いは、HTTPS レコードから来ると分かったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

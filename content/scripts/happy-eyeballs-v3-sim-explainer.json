@@ -1,0 +1,218 @@
+{
+ "title": "Happy Eyeballs v3 を仮想の時計で動かす",
+ "scenes": [
+  {
+   "id": "title",
+   "kind": "title",
+   "heading": "v3 を仮想の時計で試す",
+   "lines": [
+    "モジラの新しい接続アルゴリズム、ハッピーアイボールズ v3 を試したのだ。",
+    "本物のネットワークは使わず、仮想の時計の上で動かして比べたのだ。"
+   ],
+   "svg": null,
+   "clip": null,
+   "figure": null
+  },
+  {
+   "id": "dns-records",
+   "kind": "diagram",
+   "heading": "DNS と 3 つのレコード",
+   "lines": [
+    "ネットの住所には、古い IPv4 と新しい IPv6 の 2 種類があるのだ。",
+    "名前から住所を調べるのが DNS。IPv4 と IPv6 は別々に問い合わせる。",
+    "新しい HTTPS レコードは、HTTP/3 対応などを接続前に教えてくれるのだ。",
+    "HTTP/3 は 1 往復で始められるけど、UDP が塞がれた回線では通らないのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>DNS で名前から住所を調べる</text><rect x='80' y='300' width='300' height='120' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='230' y='372' font-size='32' text-anchor='middle'>example.com</text><line x1='380' y1='340' x2='570' y2='222' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><line x1='380' y1='360' x2='570' y2='360' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><line x1='380' y1='380' x2='570' y2='498' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><rect x='580' y='165' width='620' height='110' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='610' y='213' font-size='30' font-weight='bold'>A レコード</text><text x='610' y='255' font-size='26' fill='#64748b'>IPv4 の住所 192.0.2.1</text><rect x='580' y='305' width='620' height='110' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='610' y='353' font-size='30' font-weight='bold'>AAAA レコード</text><text x='610' y='395' font-size='26' fill='#64748b'>IPv6 の住所 2001:db8::1</text><rect x='580' y='445' width='620' height='110' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='610' y='493' font-size='30' font-weight='bold' fill='#2563eb'>HTTPS レコード（新しい）</text><text x='610' y='535' font-size='26' fill='#64748b'>HTTP/3 対応・ECH・住所のヒント</text><text x='80' y='640' font-size='28' fill='#2563eb'>接続する前に、サイトの対応を教えてくれる</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "DNS の A・AAAA・HTTPS レコードが教えること",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "happy-eyeballs",
+   "kind": "diagram",
+   "heading": "時間差で試す仕組み",
+   "lines": [
+    "ハッピーアイボールズは、IPv6 と IPv4 を時間差で試す手法なのだ。",
+    "黒穴とは、パケットが黙って捨てられ、エラーも返らない状態のこと。",
+    "1 つずつ試すと 10 秒待つけど、v2 は 250 ミリ秒で次を始めるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>Happy Eyeballs: 時間差で試す</text><text x='80' y='262' font-size='30' font-weight='bold'>IPv6</text><rect x='245' y='220' width='855' height='60' fill='#fef2f2' stroke='#dc2626' stroke-width='3' stroke-dasharray='12 8'/><text x='275' y='260' font-size='28' fill='#dc2626'>黒穴: 返事が来ない</text><text x='526' y='312' font-size='26' fill='#64748b' text-anchor='middle'>250 ms 待って次へ</text><line x1='245' y1='325' x2='800' y2='325' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><text x='80' y='382' font-size='30' font-weight='bold'>IPv4</text><rect x='807' y='340' width='113' height='64' fill='#2563eb'/><text x='940' y='382' font-size='28' fill='#2563eb'>320 ms で接続</text><line x1='200' y1='460' x2='1110' y2='460' stroke='#64748b' stroke-width='2'/><text x='245' y='500' font-size='26' fill='#64748b' text-anchor='middle'>20</text><text x='807' y='500' font-size='26' fill='#64748b' text-anchor='middle'>270</text><text x='920' y='500' font-size='26' fill='#64748b' text-anchor='middle'>320</text><text x='1125' y='468' font-size='26' fill='#64748b'>ms</text><rect x='80' y='550' width='1120' height='100' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='612' font-size='30' fill='#dc2626' text-anchor='middle'>1 つずつ試すと: 10 秒待って 10,070 ms</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "IPv6 が黒穴でも、250 ms 後に IPv4 で接続する",
+    "after_heading": "はじめに読む前提"
+   }
+  },
+  {
+   "id": "sans-io",
+   "kind": "diagram",
+   "heading": "状態機械と仮想の時計",
+   "lines": [
+    "ライブラリはコンパイル言語のラストで書かれ、通信もタイマーもしない。",
+    "問い合わせて、接続して、という指示を返すだけなのだ。",
+    "答えと現在の時刻は、呼び出し側が渡す。これをサンズアイオーと呼ぶ。",
+    "仮想の時計を進めれば、一瞬で毎回同じ結果を再現できるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>状態機械と仮想の時計</text><rect x='80' y='200' width='420' height='260' rx='16' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='290' y='270' font-size='32' font-weight='bold' text-anchor='middle'>ライブラリ</text><text x='290' y='340' font-size='26' text-anchor='middle'>通信もタイマーも</text><text x='290' y='380' font-size='26' text-anchor='middle'>自分ではしない</text><rect x='780' y='200' width='420' height='260' rx='16' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='990' y='270' font-size='32' font-weight='bold' text-anchor='middle'>シミュレータ</text><text x='990' y='340' font-size='26' text-anchor='middle'>模擬の DNS と接続</text><text x='990' y='380' font-size='26' text-anchor='middle'>仮想の時計を進める</text><text x='640' y='258' font-size='26' fill='#2563eb' text-anchor='middle'>指示（出力）</text><line x1='500' y1='280' x2='772' y2='280' stroke='#2563eb' stroke-width='4' marker-end='url(#a)'/><line x1='780' y1='390' x2='508' y2='390' stroke='#0f172a' stroke-width='4' marker-end='url(#a)'/><text x='644' y='432' font-size='26' text-anchor='middle'>答えと時刻（入力）</text><rect x='80' y='530' width='1120' height='110' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='598' font-size='30' text-anchor='middle'>何秒かかる場面も一瞬で、毎回同じ結果</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "ライブラリは指示を返し、答えと時刻は外から渡す",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "three-algos",
+   "kind": "diagram",
+   "heading": "比べた 3 つのやり方",
+   "lines": [
+    "比べたのは 3 つのやり方。逐次は両方の答えを待ち、1 つずつ試す。",
+    "v2 は今の標準の手順を自作したもの。v3 はモジラのライブラリなのだ。",
+    "対照として、HTTPS の答えを無意味にした v3 も走らせた。",
+    "これが v2 と一致しなければ、自作の側がおかしいと分かるのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>比べた 3 つのやり方</text><rect x='80' y='150' width='1120' height='80' fill='#0f172a'/><text x='100' y='202' font-size='28' font-weight='bold' fill='#ffffff'>やり方</text><text x='340' y='202' font-size='28' font-weight='bold' fill='#ffffff'>DNS の待ち方</text><text x='780' y='202' font-size='28' font-weight='bold' fill='#ffffff'>接続の試し方</text><rect x='80' y='230' width='1120' height='100' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='100' y='290' font-size='30' font-weight='bold'>逐次</text><text x='340' y='290' font-size='26'>A と AAAA を両方待つ</text><text x='780' y='290' font-size='26'>1 つずつ、10 秒待つ</text><rect x='80' y='330' width='1120' height='100' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='100' y='390' font-size='30' font-weight='bold'>v2（自作）</text><text x='340' y='390' font-size='26'>AAAA を最大 50 ms 待つ</text><text x='780' y='390' font-size='26'>250 ms ずらして並べる</text><rect x='80' y='430' width='1120' height='100' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='100' y='490' font-size='30' font-weight='bold' fill='#2563eb'>v3</text><text x='340' y='490' font-size='26'>HTTPS レコードも聞く</text><text x='780' y='490' font-size='26'>QUIC と ECH も試す</text><line x1='320' y1='150' x2='320' y2='530' stroke='#cbd5e1' stroke-width='2'/><line x1='760' y1='150' x2='760' y2='530' stroke='#cbd5e1' stroke-width='2'/><text x='80' y='610' font-size='26' fill='#64748b'>対照 v3-ctl: HTTPS を無意味にすると v2 と一致するはず</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "比べた 3 つのやり方と対照 v3-ctl",
+    "after_heading": "何を試したか"
+   }
+  },
+  {
+   "id": "sim-model",
+   "kind": "diagram",
+   "heading": "模擬ネットワーク",
+   "lines": [
+    "模擬のネットワークでは、DNS の答えに 20 ミリ秒かかると決めたのだ。",
+    "1 往復は 25 ミリ秒。ふつうの HTTPS は 2 往復で、DNS と合わせて 70 ミリ秒。",
+    "HTTP/3 の QUIC は 1 往復で済むので、45 ミリ秒になるのだ。",
+    "1 万回の試行では、資料の数字に合わせて遅延をばらつかせたのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>1 回の接続にかかる仮想時間</text><text x='80' y='272' font-size='30' font-weight='bold'>TCP+TLS</text><rect x='320' y='220' width='200' height='80' fill='#cbd5e1'/><text x='420' y='272' font-size='26' text-anchor='middle'>DNS 20</text><rect x='520' y='220' width='500' height='80' fill='#93c5fd'/><text x='770' y='272' font-size='26' text-anchor='middle'>2 往復 50</text><text x='1040' y='272' font-size='30' font-weight='bold'>70 ms</text><text x='80' y='432' font-size='30' font-weight='bold'>QUIC</text><rect x='320' y='380' width='200' height='80' fill='#cbd5e1'/><text x='420' y='432' font-size='26' text-anchor='middle'>DNS 20</text><rect x='520' y='380' width='250' height='80' fill='#2563eb'/><text x='645' y='432' font-size='26' fill='#ffffff' text-anchor='middle'>1 往復 25</text><text x='790' y='432' font-size='30' font-weight='bold' fill='#2563eb'>45 ms</text><text x='80' y='560' font-size='28' fill='#64748b'>1 往復（RTT）は 25 ms、エラーも 1 往復で返る</text><text x='80' y='620' font-size='26' fill='#64748b'>1 万回の試行は資料の数字に合わせてばらつかせた</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "模擬ネットワークでの TCP+TLS と QUIC の時間",
+    "after_heading": "模擬ネットワークの決めごと"
+   }
+  },
+  {
+   "id": "demo-before",
+   "kind": "demo",
+   "heading": "v2 の検算と記録",
+   "lines": [
+    "手計算の値と全部一致したので、計測に進めるのだ。",
+    "黒穴の記録では、270 ミリ秒に IPv4 を始め、320 ミリ秒でつながる。",
+    "表を見ると、逐次は黒穴で 1万70 ミリ秒もかかっているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-3",
+    "to": "before-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "scenario-diff",
+   "kind": "diagram",
+   "heading": "11 の場面の結果",
+   "lines": [
+    "11 の場面のうち 6 つでは、v2 と v3 は同じ時間だったのだ。",
+    "速くなったのは HTTP/3 の広告で 45 ミリ秒に、ヒントで 70 ミリ秒に。",
+    "遅くなったのは、HTTPS の答えが遅いときと、ECH のやり直しなのだ。",
+    "UDP が塞がれていると、70 から 570 ミリ秒まで遅くなったのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>v2 との差（違いが出た 5 場面）</text><text x='620' y='148' font-size='26' fill='#2563eb' text-anchor='end'>← 速い</text><text x='660' y='148' font-size='26' fill='#dc2626'>遅い →</text><text x='80' y='205' font-size='28'>h3 の広告</text><rect x='620' y='170' width='20' height='50' fill='#2563eb'/><text x='1060' y='205' font-size='28' fill='#2563eb'>70→45</text><text x='80' y='295' font-size='28'>IP のヒント</text><rect x='416' y='260' width='224' height='50' fill='#2563eb'/><text x='1060' y='295' font-size='28' fill='#2563eb'>350→70</text><text x='80' y='385' font-size='28'>HTTPS が遅い</text><rect x='640' y='350' width='40' height='50' fill='#dc2626'/><text x='1060' y='385' font-size='28' fill='#dc2626'>70→120</text><text x='80' y='475' font-size='28'>ECH やり直し</text><rect x='640' y='440' width='40' height='50' fill='#dc2626'/><text x='1060' y='475' font-size='28' fill='#dc2626'>70→120</text><text x='80' y='565' font-size='28'>UDP が遮断</text><rect x='640' y='530' width='400' height='50' fill='#dc2626'/><text x='1060' y='565' font-size='28' fill='#dc2626'>70→570</text><line x1='640' y1='160' x2='640' y2='590' stroke='#0f172a' stroke-width='2'/><text x='80' y='660' font-size='26' fill='#64748b'>単位 ms。残り 6 場面は v2 と同じ時間</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "v3 と v2 で時間が違った 5 つの場面",
+    "after_heading": "11 の場面"
+   }
+  },
+  {
+   "id": "demo-after",
+   "kind": "demo",
+   "heading": "v3 の記録",
+   "lines": [
+    "対照の v3-ctl は、11 の場面すべてで v2 と一致したのだ。",
+    "UDP が塞がれた記録では、IPv6 と IPv4 の QUIC を順に試している。",
+    "520 ミリ秒にやっと TCP を始めて、570 ミリ秒でつながったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "monte-carlo",
+   "kind": "diagram",
+   "heading": "1 万回の試行",
+   "lines": [
+    "1 万回の試行では、中央値が 112.3 から 107.5 ミリ秒になった。",
+    "100 回に 1 回の遅い場合は、614.1 から 703.6 ミリ秒に悪くなったのだ。",
+    "1000 回に 1 回の場合は、1416.2 から 1156.6 ミリ秒に良くなった。",
+    "HTTP/3 を切った v3 は 121.4 ミリ秒。待つ損と QUIC の得の差し引きなのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>1 万回の試行: v2 と v3（ms）</text><rect x='860' y='112' width='30' height='30' fill='#94a3b8'/><text x='900' y='137' font-size='26'>v2</text><rect x='980' y='112' width='30' height='30' fill='#2563eb'/><text x='1020' y='137' font-size='26'>v3</text><rect x='185' y='549' width='110' height='31' fill='#94a3b8'/><rect x='305' y='550' width='110' height='30' fill='#2563eb'/><text x='240' y='537' font-size='26' text-anchor='middle'>112.3</text><text x='360' y='538' font-size='26' text-anchor='middle'>107.5</text><rect x='525' y='408' width='110' height='172' fill='#94a3b8'/><rect x='645' y='383' width='110' height='197' fill='#2563eb'/><text x='580' y='396' font-size='26' text-anchor='middle'>614.1</text><text x='700' y='371' font-size='26' text-anchor='middle'>703.6</text><rect x='865' y='184' width='110' height='396' fill='#94a3b8'/><rect x='985' y='256' width='110' height='324' fill='#2563eb'/><text x='920' y='172' font-size='26' text-anchor='middle'>1416.2</text><text x='1040' y='244' font-size='26' text-anchor='middle'>1156.6</text><line x1='150' y1='580' x2='1150' y2='580' stroke='#64748b' stroke-width='2'/><text x='300' y='625' font-size='30' text-anchor='middle'>中央値</text><text x='640' y='625' font-size='30' text-anchor='middle'>p99</text><text x='980' y='625' font-size='30' text-anchor='middle'>p99.9</text><text x='300' y='670' font-size='26' fill='#2563eb' text-anchor='middle'>v3 が速い</text><text x='640' y='670' font-size='26' fill='#dc2626' text-anchor='middle'>v3 が遅い</text><text x='980' y='670' font-size='26' fill='#2563eb' text-anchor='middle'>v3 が速い</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "1 万回の試行での中央値・p99・p99.9",
+    "after_heading": "1 万回の試行"
+   }
+  },
+  {
+   "id": "demo-mc-sweep",
+   "kind": "demo",
+   "heading": "試行と間隔の表",
+   "lines": [
+    "右から 2 列目を見ると、34.5% の試行で QUIC が勝っているのだ。",
+    "v3-ctl の行は、v2 と全部の列で同じ数字になっている。",
+    "次は、接続試行の間隔を 50 から 500 ミリ秒まで変えた表なのだ。",
+    "最後の計測では、1 回の呼び出しは 170.2 から 243.6 ナノ秒だったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-7",
+    "to": "after-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "delay-sweep",
+   "kind": "diagram",
+   "heading": "間隔を変えると",
+   "lines": [
+    "資料は、待ち時間をこれから調整する予定だと書いていたのだ。",
+    "そこで、接続試行の間隔だけを変えてみたのだ。",
+    "50 ミリ秒にすると、遅い側は 452.9 ミリ秒まで速くなる。",
+    "でも試行は 1 接続あたり 1.649 回に増える。速さと通信量の交換なのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>間隔を縮めると速いが、試行が増える</text><line x1='200' y1='580' x2='1150' y2='580' stroke='#64748b' stroke-width='2'/><line x1='200' y1='580' x2='200' y2='150' stroke='#64748b' stroke-width='2'/><text x='215' y='170' font-size='26' fill='#64748b'>p99（ms）</text><polyline points='245,421.5 340,408.6 435,391.1 530,361.2 625,333.7 720,308.2 910,244.4 1100,185.9' fill='none' stroke='#2563eb' stroke-width='4'/><circle cx='245' cy='421.5' r='12' fill='#2563eb'/><circle cx='340' cy='408.6' r='7' fill='#2563eb'/><circle cx='435' cy='391.1' r='7' fill='#2563eb'/><circle cx='530' cy='361.2' r='7' fill='#2563eb'/><circle cx='625' cy='333.7' r='12' fill='#2563eb'/><circle cx='720' cy='308.2' r='7' fill='#2563eb'/><circle cx='910' cy='244.4' r='7' fill='#2563eb'/><circle cx='1100' cy='185.9' r='12' fill='#2563eb'/><text x='245' y='470' font-size='26' font-weight='bold' text-anchor='middle'>452.9</text><text x='245' y='505' font-size='26' text-anchor='middle'>試行 1.649 回</text><text x='625' y='300' font-size='26' font-weight='bold' fill='#2563eb' text-anchor='middle'>既定</text><text x='625' y='385' font-size='26' font-weight='bold' text-anchor='middle'>703.6</text><text x='625' y='420' font-size='26' text-anchor='middle'>試行 1.202 回</text><text x='1100' y='160' font-size='26' font-weight='bold' text-anchor='middle'>1125.9</text><text x='1190' y='255' font-size='26' text-anchor='end'>試行 1.116 回</text><text x='245' y='615' font-size='26' fill='#64748b' text-anchor='middle'>50</text><text x='625' y='615' font-size='26' fill='#64748b' text-anchor='middle'>250</text><text x='1100' y='615' font-size='26' fill='#64748b' text-anchor='middle'>500</text><text x='1150' y='655' font-size='26' fill='#64748b' text-anchor='end'>接続試行の間隔（ms）</text><text x='80' y='698' font-size='26' fill='#64748b'>中央値はほぼ動かない（100 ms 以上で 107.5）</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "接続試行の間隔と p99・試行数の関係",
+    "after_heading": "接続試行の間隔を変えると"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "diagram",
+   "heading": "まとめ",
+   "lines": [
+    "まとめなのだ。黒穴や DNS の不調には、v2 と v3 は同じように強い。",
+    "違いは HTTPS レコードから来て、速くも遅くもなるのだ。",
+    "ただしこれはモデルで、ファイアフォックスの実測ではない。",
+    "故障の割合は仮定で、QUIC の失敗を覚える仕組みも試していないのだ。"
+   ],
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>分かったことと限界</text><rect x='80' y='150' width='540' height='80' fill='#2563eb'/><text x='110' y='203' font-size='30' font-weight='bold' fill='#ffffff'>分かったこと</text><rect x='80' y='230' width='540' height='380' fill='#eff6ff'/><text x='110' y='310' font-size='26'>黒穴と DNS の不調は v2 と同じ</text><text x='110' y='400' font-size='26'>差は HTTPS レコードから来る</text><text x='110' y='490' font-size='26'>間隔は速さと試行数の交換</text><rect x='660' y='150' width='540' height='80' fill='#64748b'/><text x='690' y='203' font-size='30' font-weight='bold' fill='#ffffff'>限界</text><rect x='660' y='230' width='540' height='380' fill='#f8fafc'/><text x='690' y='310' font-size='26'>実測ではなくモデル</text><text x='690' y='400' font-size='26'>故障の割合は仮定</text><text x='690' y='490' font-size='26'>QUIC 失敗の記憶は試していない</text><text x='80' y='670' font-size='26' fill='#64748b'>どちらに転ぶかは UDP 遮断と HTTPS 普及しだい</text></g></svg>",
+   "clip": null,
+   "figure": {
+    "caption": "この実験で分かったことと、示さないこと",
+    "after_heading": "まとめ"
+   }
+  }
+ ]
+}
