@@ -1,0 +1,8 @@
+# Extends the default rules. Allowlisted paths hold only published test vectors
+# (RFC/IEEE example keys), never real secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "RFC 4493 / IEEE 802.11 published test vectors"
+paths = ['''^experiments/go-wifi-supplicant-vectors/ref/vectors\.json$''']
