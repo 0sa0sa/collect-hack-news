@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">記事の数 d1 の前後 41 個の double と、その cbrt</text>
+<text x="60.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">横軸は d1 から何個隣か、縦軸は出力（glibc の cbrt(d1) からの差、出力の ulp 単位）。黒線は MPFR で求めた本当の値</text>
+<line x1="120" x2="880" y1="640.0" y2="640.0" stroke="#e5e5e5"/>
+<text x="108.0" y="647.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-6</text>
+<line x1="120" x2="880" y1="599.2" y2="599.2" stroke="#e5e5e5"/>
+<text x="108.0" y="606.2" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-5</text>
+<line x1="120" x2="880" y1="558.3" y2="558.3" stroke="#e5e5e5"/>
+<text x="108.0" y="565.3" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-4</text>
+<line x1="120" x2="880" y1="517.5" y2="517.5" stroke="#e5e5e5"/>
+<text x="108.0" y="524.5" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-3</text>
+<line x1="120" x2="880" y1="476.7" y2="476.7" stroke="#e5e5e5"/>
+<text x="108.0" y="483.7" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-2</text>
+<line x1="120" x2="880" y1="435.8" y2="435.8" stroke="#e5e5e5"/>
+<text x="108.0" y="442.8" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">-1</text>
+<line x1="120" x2="880" y1="395.0" y2="395.0" stroke="#e5e5e5"/>
+<text x="108.0" y="402.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="120" x2="880" y1="354.2" y2="354.2" stroke="#e5e5e5"/>
+<text x="108.0" y="361.2" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+1</text>
+<line x1="120" x2="880" y1="313.3" y2="313.3" stroke="#e5e5e5"/>
+<text x="108.0" y="320.3" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+2</text>
+<line x1="120" x2="880" y1="272.5" y2="272.5" stroke="#e5e5e5"/>
+<text x="108.0" y="279.5" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+3</text>
+<line x1="120" x2="880" y1="231.7" y2="231.7" stroke="#e5e5e5"/>
+<text x="108.0" y="238.7" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+4</text>
+<line x1="120" x2="880" y1="190.8" y2="190.8" stroke="#e5e5e5"/>
+<text x="108.0" y="197.8" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+5</text>
+<line x1="120" x2="880" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="108.0" y="157.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">+6</text>
+<text x="120.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">-20</text>
+<text x="215.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">-15</text>
+<text x="310.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">-10</text>
+<text x="405.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">-5</text>
+<text x="500.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">d1</text>
+<text x="595.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">+5</text>
+<text x="690.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">+10</text>
+<text x="785.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">+15</text>
+<text x="880.0" y="670.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">+20</text>
+<text x="500.0" y="702.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">d1 から数えた隣の double（0 が d1、+1 が記事の d2）</text>
+<text x="108.0" y="128.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="end" font-weight="400">ulp</text>
+<path d="M120.0,602.5 L139.0,593.4 L158.0,584.3 L177.0,575.1 L196.0,566.0 L215.0,556.8 L234.0,547.7 L253.0,538.6 L272.0,529.4 L291.0,520.3 L310.0,511.2 L329.0,502.0 L348.0,492.9 L367.0,483.7 L386.0,474.6 L405.0,465.5 L424.0,456.3 L443.0,447.2 L462.0,438.1 L481.0,428.9 L500.0,419.8 L519.0,410.6 L538.0,401.5 L557.0,392.4 L576.0,383.2 L595.0,374.1 L614.0,365.0 L633.0,355.8 L652.0,346.7 L671.0,337.5 L690.0,328.4 L709.0,319.3 L728.0,310.1 L747.0,301.0 L766.0,291.9 L785.0,282.7 L804.0,273.6 L823.0,264.4 L842.0,255.3 L861.0,246.2 L880.0,237.0" fill="none" stroke="#191919" stroke-width="2"/>
+<path d="M120.0,599.2 L139.0,599.2 L139.0,599.2 L158.0,599.2 L158.0,599.2 L177.0,599.2 L177.0,558.3 L196.0,558.3 L196.0,558.3 L215.0,558.3 L215.0,558.3 L234.0,558.3 L234.0,558.3 L253.0,558.3 L253.0,558.3 L272.0,558.3 L272.0,517.5 L291.0,517.5 L291.0,517.5 L310.0,517.5 L310.0,517.5 L329.0,517.5 L329.0,517.5 L348.0,517.5 L348.0,476.7 L367.0,476.7 L367.0,476.7 L386.0,476.7 L386.0,476.7 L405.0,476.7 L405.0,476.7 L424.0,476.7 L424.0,476.7 L443.0,476.7 L443.0,435.8 L462.0,435.8 L462.0,435.8 L481.0,435.8 L481.0,435.8 L500.0,435.8 L500.0,435.8 L519.0,435.8 L519.0,395.0 L538.0,395.0 L538.0,395.0 L557.0,395.0 L557.0,395.0 L576.0,395.0 L576.0,395.0 L595.0,395.0 L595.0,354.2 L614.0,354.2 L614.0,354.2 L633.0,354.2 L633.0,354.2 L652.0,354.2 L652.0,354.2 L671.0,354.2 L671.0,354.2 L690.0,354.2 L690.0,313.3 L709.0,313.3 L709.0,313.3 L728.0,313.3 L728.0,313.3 L747.0,313.3 L747.0,313.3 L766.0,313.3 L766.0,272.5 L785.0,272.5 L785.0,272.5 L804.0,272.5 L804.0,272.5 L823.0,272.5 L823.0,272.5 L842.0,272.5 L842.0,272.5 L861.0,272.5 L861.0,231.7 L880.0,231.7 L880.0,231.7" fill="none" stroke="#257de0" stroke-width="3" opacity="0.85"/>
+<circle cx="120.0" cy="599.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-20: -5 ulp</title></circle>
+<circle cx="139.0" cy="599.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-19: -5 ulp</title></circle>
+<circle cx="158.0" cy="599.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-18: -5 ulp</title></circle>
+<circle cx="177.0" cy="558.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-17: -4 ulp</title></circle>
+<circle cx="196.0" cy="558.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-16: -4 ulp</title></circle>
+<circle cx="215.0" cy="558.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-15: -4 ulp</title></circle>
+<circle cx="234.0" cy="558.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-14: -4 ulp</title></circle>
+<circle cx="253.0" cy="558.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-13: -4 ulp</title></circle>
+<circle cx="272.0" cy="517.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-12: -3 ulp</title></circle>
+<circle cx="291.0" cy="517.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-11: -3 ulp</title></circle>
+<circle cx="310.0" cy="517.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-10: -3 ulp</title></circle>
+<circle cx="329.0" cy="517.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-9: -3 ulp</title></circle>
+<circle cx="348.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-8: -2 ulp</title></circle>
+<circle cx="367.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-7: -2 ulp</title></circle>
+<circle cx="386.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-6: -2 ulp</title></circle>
+<circle cx="405.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-5: -2 ulp</title></circle>
+<circle cx="424.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-4: -2 ulp</title></circle>
+<circle cx="443.0" cy="435.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-3: -1 ulp</title></circle>
+<circle cx="462.0" cy="435.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-2: -1 ulp</title></circle>
+<circle cx="481.0" cy="435.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=-1: -1 ulp</title></circle>
+<circle cx="500.0" cy="435.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=0: -1 ulp</title></circle>
+<circle cx="519.0" cy="395.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=1: +0 ulp</title></circle>
+<circle cx="538.0" cy="395.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=2: +0 ulp</title></circle>
+<circle cx="557.0" cy="395.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=3: +0 ulp</title></circle>
+<circle cx="576.0" cy="395.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=4: +0 ulp</title></circle>
+<circle cx="595.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=5: +1 ulp</title></circle>
+<circle cx="614.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=6: +1 ulp</title></circle>
+<circle cx="633.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=7: +1 ulp</title></circle>
+<circle cx="652.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=8: +1 ulp</title></circle>
+<circle cx="671.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=9: +1 ulp</title></circle>
+<circle cx="690.0" cy="313.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=10: +2 ulp</title></circle>
+<circle cx="709.0" cy="313.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=11: +2 ulp</title></circle>
+<circle cx="728.0" cy="313.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=12: +2 ulp</title></circle>
+<circle cx="747.0" cy="313.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=13: +2 ulp</title></circle>
+<circle cx="766.0" cy="272.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=14: +3 ulp</title></circle>
+<circle cx="785.0" cy="272.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=15: +3 ulp</title></circle>
+<circle cx="804.0" cy="272.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=16: +3 ulp</title></circle>
+<circle cx="823.0" cy="272.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=17: +3 ulp</title></circle>
+<circle cx="842.0" cy="272.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=18: +3 ulp</title></circle>
+<circle cx="861.0" cy="231.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=19: +4 ulp</title></circle>
+<circle cx="880.0" cy="231.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORE-MATH i=20: +4 ulp</title></circle>
+<path d="M120.0,599.2 L139.0,599.2 L139.0,599.2 L158.0,599.2 L158.0,558.3 L177.0,558.3 L177.0,558.3 L196.0,558.3 L196.0,558.3 L215.0,558.3 L215.0,558.3 L234.0,558.3 L234.0,558.3 L253.0,558.3 L253.0,558.3 L272.0,558.3 L272.0,558.3 L291.0,558.3 L291.0,476.7 L310.0,476.7 L310.0,558.3 L329.0,558.3 L329.0,476.7 L348.0,476.7 L348.0,476.7 L367.0,476.7 L367.0,476.7 L386.0,476.7 L386.0,476.7 L405.0,476.7 L405.0,476.7 L424.0,476.7 L424.0,476.7 L443.0,476.7 L443.0,435.8 L462.0,435.8 L462.0,435.8 L481.0,435.8 L481.0,435.8 L500.0,435.8 L500.0,395.0 L519.0,395.0 L519.0,435.8 L538.0,435.8 L538.0,395.0 L557.0,395.0 L557.0,354.2 L576.0,354.2 L576.0,354.2 L595.0,354.2 L595.0,354.2 L614.0,354.2 L614.0,354.2 L633.0,354.2 L633.0,354.2 L652.0,354.2 L652.0,354.2 L671.0,354.2 L671.0,354.2 L690.0,354.2 L690.0,354.2 L709.0,354.2 L709.0,272.5 L728.0,272.5 L728.0,272.5 L747.0,272.5 L747.0,272.5 L766.0,272.5 L766.0,272.5 L785.0,272.5 L785.0,272.5 L804.0,272.5 L804.0,272.5 L823.0,272.5 L823.0,272.5 L842.0,272.5 L842.0,190.8 L861.0,190.8 L861.0,272.5 L880.0,272.5 L880.0,190.8" fill="none" stroke="#f47230" stroke-width="3" opacity="0.85"/>
+<circle cx="120.0" cy="599.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-20: -5 ulp</title></circle>
+<circle cx="139.0" cy="599.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-19: -5 ulp</title></circle>
+<circle cx="158.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-18: -4 ulp</title></circle>
+<circle cx="177.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-17: -4 ulp</title></circle>
+<circle cx="196.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-16: -4 ulp</title></circle>
+<circle cx="215.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-15: -4 ulp</title></circle>
+<circle cx="234.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-14: -4 ulp</title></circle>
+<circle cx="253.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-13: -4 ulp</title></circle>
+<circle cx="272.0" cy="558.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-12: -4 ulp</title></circle>
+<circle cx="291.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-11: -2 ulp</title></circle>
+<circle cx="310.0" cy="558.3" r="7" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-10: -4 ulp</title></circle>
+<circle cx="329.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-9: -2 ulp</title></circle>
+<circle cx="348.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-8: -2 ulp</title></circle>
+<circle cx="367.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-7: -2 ulp</title></circle>
+<circle cx="386.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-6: -2 ulp</title></circle>
+<circle cx="405.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-5: -2 ulp</title></circle>
+<circle cx="424.0" cy="476.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-4: -2 ulp</title></circle>
+<circle cx="443.0" cy="435.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-3: -1 ulp</title></circle>
+<circle cx="462.0" cy="435.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-2: -1 ulp</title></circle>
+<circle cx="481.0" cy="435.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=-1: -1 ulp</title></circle>
+<circle cx="500.0" cy="395.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=0: +0 ulp</title></circle>
+<circle cx="519.0" cy="435.8" r="7" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=1: -1 ulp</title></circle>
+<circle cx="538.0" cy="395.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=2: +0 ulp</title></circle>
+<circle cx="557.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=3: +1 ulp</title></circle>
+<circle cx="576.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=4: +1 ulp</title></circle>
+<circle cx="595.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=5: +1 ulp</title></circle>
+<circle cx="614.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=6: +1 ulp</title></circle>
+<circle cx="633.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=7: +1 ulp</title></circle>
+<circle cx="652.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=8: +1 ulp</title></circle>
+<circle cx="671.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=9: +1 ulp</title></circle>
+<circle cx="690.0" cy="354.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=10: +1 ulp</title></circle>
+<circle cx="709.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=11: +3 ulp</title></circle>
+<circle cx="728.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=12: +3 ulp</title></circle>
+<circle cx="747.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=13: +3 ulp</title></circle>
+<circle cx="766.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=14: +3 ulp</title></circle>
+<circle cx="785.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=15: +3 ulp</title></circle>
+<circle cx="804.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=16: +3 ulp</title></circle>
+<circle cx="823.0" cy="272.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=17: +3 ulp</title></circle>
+<circle cx="842.0" cy="190.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=18: +5 ulp</title></circle>
+<circle cx="861.0" cy="272.5" r="7" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=19: +3 ulp</title></circle>
+<circle cx="880.0" cy="190.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>glibc 2.39 i=20: +5 ulp</title></circle>
+<line x1="920" x2="950" y1="200" y2="200" stroke="#f47230" stroke-width="3"/>
+<text x="960.0" y="207.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">glibc 2.39  下がった回数 3</text>
+<line x1="920" x2="950" y1="245" y2="245" stroke="#257de0" stroke-width="3"/>
+<text x="960.0" y="252.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">CORE-MATH  下がった回数 0</text>
+<line x1="920" x2="950" y1="290" y2="290" stroke="#191919" stroke-width="2"/>
+<text x="960.0" y="297.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">本当の値（MPFR）</text>
+<text x="920.0" y="350.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">大きい点 = 1 つ左より</text>
+<text x="920.0" y="374.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">出力が下がった所</text>
+</svg>
