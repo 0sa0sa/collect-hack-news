@@ -1,0 +1,119 @@
+# One synthetic repository (1000 commits, 240 files), one Python HTTP server on loopback
+# that serves it two ways, and a delay proxy for RTT 20 ms. Git 2.43.0 from the image;
+# nothing is downloaded, so there is no [fetch] phase. Every step runs with --network none.
+# before: smart HTTP via `git http-backend` (what a forge or Gitea runs).
+# after:  dumb HTTP, the repository as plain static files (what the article does with Caddy).
+# `uv run digest term static-git-dumb-http`
+title = "Git リポジトリを静的ファイルで配る: dumb HTTP と smart HTTP の clone を測る"
+
+[[side]]
+name = "before"
+title = "smart HTTP（git http-backend がサーバー側でパックを作る）"
+show = ["lab/lab.py#L245-L270"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "合成リポジトリ（1000 コミット）とサーバーをループバックに立てる"
+  cmd = "python3 lab/lab.py up"
+  expect = "repo-loose.git   loose objects  7168"
+
+  [[side.step]]
+  title = "smart HTTP で clone（RTT 0 ms、10 回）"
+  cmd = "python3 lab/lab.py clone --mode smart --variant packed --rtt 0 --reps 10 --out results/before/clone-packed-rtt0.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "smart HTTP で clone（RTT 20 ms、10 回）"
+  cmd = "python3 lab/lab.py clone --mode smart --variant packed --rtt 20 --reps 10 --out results/before/clone-packed-rtt20.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "対照: オブジェクトがばらばらのリポジトリを smart で clone（10 回）"
+  cmd = "python3 lab/lab.py clone --mode smart --variant loose --rtt 0 --reps 10 --out results/before/clone-loose-rtt0.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "5 コミット push された後の fetch（RTT 0 ms / 20 ms、各 10 回）"
+  cmd = "python3 lab/lab.py incr --mode smart --policy push --rtt 0 --reps 10 --out results/before/incr-push-rtt0.json && python3 lab/lab.py incr --mode smart --policy push --rtt 20 --reps 10 --out results/before/incr-push-rtt20.json"
+  expect = "all 11 fetches verified: client at NEW head, 1005 commits"
+
+  [[side.step]]
+  title = "サーバーを止めて片付ける"
+  cmd = "python3 lab/lab.py down"
+  expect = "lab removed"
+
+[[side]]
+name = "after"
+title = "dumb HTTP（.git をただの静的ファイルとして配る）"
+show = ["lab/lab.py#L504-L509"]
+artifacts = ["results/after/*.json", "results/summary.json"]
+
+  [[side.step]]
+  title = "同じリポジトリとサーバーを立て直す"
+  cmd = "python3 lab/lab.py up"
+  expect = "repo-loose.git   loose objects  7168"
+
+  [[side.step]]
+  title = "info/refs と objects/info/packs が無いと dumb clone は失敗する"
+  cmd = "python3 lab/lab.py nofiles"
+  expect = "clone failed as expected"
+
+  [[side.step]]
+  title = "1 パックにまとめたリポジトリを dumb で clone（RTT 0 ms、10 回）"
+  cmd = "python3 lab/lab.py clone --mode dumb --variant packed --rtt 0 --reps 10 --out results/after/clone-packed-rtt0.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "1 パックのまま dumb で clone（RTT 20 ms、10 回）"
+  cmd = "python3 lab/lab.py clone --mode dumb --variant packed --rtt 20 --reps 10 --out results/after/clone-packed-rtt20.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "オブジェクトがばらばら（7168 ファイル）のまま dumb で clone（RTT 0 ms、10 回）"
+  cmd = "python3 lab/lab.py clone --mode dumb --variant loose --rtt 0 --reps 10 --out results/after/clone-loose-rtt0.json"
+  expect = "all 11 clones verified"
+
+  [[side.step]]
+  title = "ばらばらのまま dumb で clone（RTT 20 ms、3 回）"
+  cmd = "python3 lab/lab.py clone --mode dumb --variant loose --rtt 20 --reps 3 --warmup 0 --out results/after/clone-loose-rtt20.json"
+  expect = "all 3 clones verified"
+
+  [[side.step]]
+  title = "push しただけ（update-server-info なし）だと fetch は古いまま"
+  cmd = "python3 lab/lab.py incr --mode dumb --policy push --rtt 0 --reps 10 --out results/after/incr-push-rtt0.json"
+  expect = "client at OLD head"
+
+  [[side.step]]
+  title = "update-server-info だけ: 新しいオブジェクトを 1 個ずつ取る（各 10 回）"
+  cmd = "python3 lab/lab.py incr --mode dumb --policy update-server-info --rtt 0 --reps 10 --out results/after/incr-update-server-info-rtt0.json && python3 lab/lab.py incr --mode dumb --policy update-server-info --rtt 20 --reps 10 --out results/after/incr-update-server-info-rtt20.json"
+  expect = "all 11 fetches verified: client at NEW head, 1005 commits"
+
+  [[side.step]]
+  title = "repack -d: 新しい分だけ小さなパックに（各 10 回）"
+  cmd = "python3 lab/lab.py incr --mode dumb --policy repack-incr --rtt 0 --reps 10 --out results/after/incr-repack-incr-rtt0.json && python3 lab/lab.py incr --mode dumb --policy repack-incr --rtt 20 --reps 10 --out results/after/incr-repack-incr-rtt20.json"
+  expect = "all 11 fetches verified: client at NEW head, 1005 commits"
+
+  [[side.step]]
+  title = "repack -a -d: 全部を 1 パックに作り直す（各 10 回）"
+  cmd = "python3 lab/lab.py incr --mode dumb --policy repack-all --rtt 0 --reps 10 --out results/after/incr-repack-all-rtt0.json && python3 lab/lab.py incr --mode dumb --policy repack-all --rtt 20 --reps 10 --out results/after/incr-repack-all-rtt20.json"
+  expect = "all 11 fetches verified: client at NEW head, 1005 commits"
+
+  [[side.step]]
+  title = "clone --depth 1 は dumb では使えない"
+  cmd = "python3 lab/lab.py shallow --out results/after/shallow.json"
+  expect = "shallow: dumb refuses, smart sends 1 commit"
+
+  [[side.step]]
+  title = "アップロードする静的ファイルの数と大きさ"
+  cmd = "python3 lab/lab.py publish --out results/after/publish.json"
+  expect = "publish sizes written"
+
+  [[side.step]]
+  title = "Before と並べて数字をまとめる"
+  cmd = "python3 lab/compare.py /work/out/results/before results/after results/summary.json"
+  expect = "summary written"
+
+  [[side.step]]
+  title = "サーバーを止めて片付ける"
+  cmd = "python3 lab/lab.py down"
+  expect = "lab removed"
