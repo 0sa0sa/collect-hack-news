@@ -1,0 +1,299 @@
+{
+ "day": "2026-12-27",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v2",
+ "items": [
+  {
+   "id": "b5020f87e630",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+   "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+   "verdict": "skip",
+   "reason": "OpenAI の社内実験の報告をめぐる論争を伝える記事です。内部モデル EIM-1 は公開されておらず、動かせるものがありません。",
+   "safety": "動かす対象がないため、セキュリティ上の確認は要りません。"
+  },
+  {
+   "id": "f43f64893a4c",
+   "url": "https://github.com/bazelbuild/bazel/issues/32824",
+   "title": "Project Skymetal: Incrementally Porting Bazel from Java to Rust",
+   "verdict": "skip",
+   "reason": "Rust への移植計画を示した issue です。主張の中心である Rust 版の試作は公開されておらず、Before/After を手元で比べられません。",
+   "safety": "公式リポジトリの話なので出所に問題はありません。ただ、取得して動かせる成果物がまだありません。"
+  },
+  {
+   "id": "b2b080e5b4a8",
+   "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+   "title": "Global Blackboard service outage due to security incident",
+   "verdict": "skip",
+   "reason": "第三者のサービスでセキュリティインシデントが起きたことを伝える障害告知で、動かすものがありません。",
+   "safety": "手口も公開されていません。調べようとすると第三者のシステムを対象にすることになるため、対象外です。"
+  },
+  {
+   "id": "45327510ed7a",
+   "url": "https://status.gem.com",
+   "title": "We are investigating a security incident affecting the Gem platform",
+   "verdict": "skip",
+   "reason": "Gem のセキュリティインシデントの告知で、動かす対象がありません。",
+   "safety": "第三者のシステムの事案で、手元では再現できません。触れるべきでもありません。"
+  },
+  {
+   "id": "6d9ab5267e14",
+   "url": "https://arxiv.org/abs/1507.05724",
+   "title": "HORNET: High-Speed Onion Routing at the Network Layer (2016)",
+   "verdict": "skip",
+   "reason": "2016 年の論文で、公式の実装は公開されていません。論文の主張は SCION と 120Gb/s のソフトウェアルーターが前提なので、サンドボックスでは確かめられません。",
+   "safety": "匿名通信の技術ですが、手元で閉じて扱えば問題はありません。見送るのは動かせないためです。"
+  },
+  {
+   "id": "d61defb0c279",
+   "url": "https://www.tomshardware.com/pc-components/storage/media-maker-maxell-cheers-47-percent-boom-in-cd-and-dvd-sales-iconic-blank-media-maker-is-also-on-the-lookout-for-good-news-about-cassettes-blu-rays-and-flash-drives",
+   "title": "Media maker Maxell cheers 47% boom in CD and DVD sales",
+   "verdict": "skip",
+   "reason": "中古メディアの売上を伝えるニュースで、動かすものがありません。",
+   "safety": "動かす対象がないため、確認は要りません。"
+  },
+  {
+   "id": "86829dd9a9f9",
+   "url": "https://github.com/RavenscarAI/WholeChip",
+   "title": "Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes",
+   "verdict": "skip",
+   "reason": "Apple Silicon の GPU（Metal 4.1）と M6 の Neural Engine が前提です。CPU だけの Linux コンテナでは動きません。",
+   "safety": "非公開 API を使うツールです。実機が要るため、そもそも対象外です。"
+  },
+  {
+   "id": "1834577136e1",
+   "url": "https://news.ycombinator.com/item?id=51061881",
+   "title": "Tell HN: Everyone is building something and no one is using anything",
+   "verdict": "skip",
+   "reason": "意見を述べる投稿で、動かす対象がありません。",
+   "safety": "動かす対象がないため、確認は要りません。"
+  },
+  {
+   "id": "cf53333a6b8b",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "verdict": "skip",
+   "reason": "分析の対象は 300 億パラメータ級のモデルと 48GB の Mac です。目安の 2GB を大きく超え、メモリ 4GB の CPU 環境では再現できません。",
+   "safety": "公開モデルの評価なので危険はありません。見送るのは資源が足りないためです。"
+  },
+  {
+   "id": "511bd40e5f84",
+   "url": "https://abhi.now/blog/an-eink-keychain-thing/",
+   "title": "I Got an E-Ink Keychain Thing",
+   "verdict": "skip",
+   "reason": "NFC の電子ペーパータグという実機が要ります。自作アプリのコードや通信手順も公開されていません。",
+   "safety": "入手先は筆者も怪しいと認めるサイトです。実機とスマホが要るため、対象外です。"
+  },
+  {
+   "id": "555ea56c7f83",
+   "url": "https://alexwlchan.net/2026/static-git/",
+   "title": "Publishing Git repos with a static site generator",
+   "verdict": "run",
+   "reason": "筆者の生成器は未公開ですが、着想元の Stagit と Caddy で、主張の中心は確かめられます。中心は、静的 HTML 化したリポジトリを dumb HTTP で clone できることです。",
+   "safety": "手元のコンテナ内で Caddy を立て、ループバックだけで clone します。外部に通信しません。Stagit は公式の配布元からタグを固定して取得し、ソースからビルドします。",
+   "slug": "static-git-dumb-http",
+   "kind": "cli",
+   "experiment": "同じ合成リポジトリ（数千コミット・数千ファイル）を 2 通りで clone して比べます。(A) Caddy が .git を静的ファイルとして配る dumb HTTP、(B) git http-backend による smart HTTP です。あわせて、Stagit で全履歴を HTML 化する時間と出力サイズを測ります。push のたびに作り直す場合と、変更分だけ作り直す場合も比べます。",
+   "metrics": [
+    "dumb と smart それぞれの clone にかかる実時間（秒、5 回の中央値）",
+    "clone 中に転送したバイト数とリクエスト数（Caddy のアクセスログから、5 回）",
+    "Stagit で HTML を生成する時間（全体生成と増分生成、秒、5 回）",
+    "生成した HTML の合計サイズとファイル数"
+   ],
+   "fetch": [
+    "git://git.codemadness.org/stagit（リリースタグを固定し、ソースからビルド）",
+    "libgit2-dev（Debian パッケージ）",
+    "Caddy 公式リリースのバイナリ（バージョンを固定し、チェックサムを確認）",
+    "git（Debian パッケージ）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "423c833c362c",
+   "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/",
+   "title": "My vibe-coded Go WiFi supplicant gets me online",
+   "verdict": "run",
+   "reason": "mac80211_hwsim による無線の検証は、カーネルモジュールが要るため、このサンドボックスではできません。代わりに、公開されたソースのテストと鍵導出の部分を、IEEE 802.11 のテストベクタと wpa_supplicant 系の実装で照らし合わせる範囲で確かめられそうです。",
+   "safety": "特権コンテナやカーネルモジュールは使いません。テストベクタで鍵導出を確かめるだけで、実際の無線接続や第三者のネットワークには触れません。ソースは公開リポジトリからコミットを固定して取得します。",
+   "slug": "go-wifi-supplicant-vectors",
+   "kind": "library",
+   "experiment": "vibe-supplicant の鍵導出関数を、IEEE 802.11 附属書 J のテストベクタで確かめます。対象は PMK（PBKDF2）、PTK、SAE を含みます。wpa_passphrase や hostapd のテストの結果とも突き合わせます。リポジトリの go test を -race 付きで回し、合格率とカバレッジを測ります。hwsim が要るテストは除いたことを記録します。",
+   "metrics": [
+    "テストベクタとの一致数 / 全ベクタ数",
+    "PMK を 1 回導出する時間（vibe-supplicant と wpa_passphrase、ミリ秒、20 回の中央値）",
+    "go test の合格・失敗・スキップの件数（3 回）",
+    "ステートメントカバレッジ（%）"
+   ],
+   "fetch": [
+    "vibe-supplicant の公開リポジトリ（記事にリンクされた gokrazy / stapelberg の GitHub、コミットを固定）",
+    "go mod download",
+    "wpasupplicant と hostapd（Debian パッケージ）",
+    "golang 公式リリース（チェックサムを確認）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "ccca4a618075",
+   "url": "https://namios.dev/#",
+   "title": "Simpler, Faster, Alternative to Nix",
+   "verdict": "run",
+   "reason": "取得元からパッケージを入れる部分はオフラインでは測れません。ただ、ドットファイルの配置、世代管理と undo、プロジェクト環境のロックは、ネットワークなしで動きそうです。chezmoi や GNU stow と比べられます。",
+   "safety": "インストールスクリプトは使わず、公開ソースからコミットを固定してビルドします。計測は --network none で行い、自動更新や外部取得があれば失敗として記録します。アルファ版のため、使い捨てのコンテナの中だけで扱います。",
+   "slug": "nami-declarative-dotfiles",
+   "kind": "cli",
+   "experiment": "同じ合成ドットファイル群（50 ファイル程度）と環境変数の定義を、nami、chezmoi、GNU stow で適用します。適用・変更・元に戻すまでを比べます。nami では世代を 10 回積み、undo で元の状態とバイト単位で一致するかを確かめます。",
+   "metrics": [
+    "初回適用と再適用にかかる時間（秒、5 回の中央値）",
+    "undo 後に元の状態と一致したファイル数 / 全ファイル数（10 世代）",
+    "設定ファイルの行数（同じ構成を書くのに要した量）",
+    "--network none で失敗したコマンドの数"
+   ],
+   "fetch": [
+    "nami の公式ソースリポジトリ（namios.dev からたどる。コミットを固定し、cargo build で作る）",
+    "cargo fetch による依存",
+    "chezmoi 公式リリース（チェックサムを確認）",
+    "stow（Debian パッケージ）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "62f0555d7b3e",
+   "url": "https://news.ycombinator.com/item?id=51063238",
+   "title": "Ask HN: What is with the whole stop reading code posts?",
+   "verdict": "skip",
+   "reason": "意見を問いかける投稿で、動かす対象がありません。",
+   "safety": "動かす対象がないため、確認は要りません。"
+  },
+  {
+   "id": "d53769808f9a",
+   "url": "https://freenet.org/about/news/freenet-1-0/",
+   "title": "Freenet 1.0",
+   "verdict": "run",
+   "reason": "freenet-core はオープンソースです。公開ネットワークにはつながず、コンテナ内のループバックで複数ノード（または開発用の local モード）を立てます。その上でコントラクトの put/get や、複製が広がる様子を測れる見込みがあります。",
+   "safety": "公開 P2P ネットワークへの接続は --network none で物理的に防ぎます。自動更新も同じ設定で止まります。ソースは公式 GitHub からタグ v1.0 系に固定してビルドします。",
+   "slug": "freenet-local-cluster",
+   "kind": "cli",
+   "experiment": "1 つのコンテナ内に 1 ノードと 3 ノードの局所ネットワークを立て、同じサンプルのコントラクトを配置します。put/get の遅延と、データを受け取る側のノードを増やしたときの応答を比べます。1 ノード構成と複数ノード構成で、記事の「需要に応じて伸びる」という主張を小さな規模で確かめます。",
+   "metrics": [
+    "put と get それぞれの遅延（ミリ秒、各 50 回の中央値と p95）",
+    "更新が全ノードに届くまでの時間（ミリ秒、20 回）",
+    "ノード 1 台あたりの RSS（MB）とディスク使用量",
+    "取得側を 1 から 10 に増やしたときの get スループット（回/秒）"
+   ],
+   "fetch": [
+    "https://github.com/freenet/freenet-core（1.0 のタグを固定し、ソースからビルド）",
+    "cargo fetch による依存",
+    "Rust 公式ツールチェイン（rustup ではなく、チェックサム付きの固定版）"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "e1c739c5b7a7",
+   "url": "https://github.com/CyberTofue/Superintelligence-1",
+   "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+   "verdict": "run",
+   "reason": "7290 万パラメータのモデルなので、CPU とメモリ 4GB で動きます。llama.cpp 用の量子化済み重みもあり、GSM8K の主張値を手元で実測し、同規模のモデルと比べられます。",
+   "safety": "作者の素性は分からないため、重みは GGUF か safetensors に限ります。pickle 形式は読み込みません。学習コードや vLLM 用プラグインも実行しません。llama.cpp は公式リポジトリからタグを固定してビルドし、推論は --network none で行います。",
+   "slug": "tiny-reasoning-lm-gsm8k",
+   "kind": "library",
+   "experiment": "GSM8K のテスト 1319 問（時間が足りなければ固定シードで選んだ 300 問）を使います。Superintelligence 1 の 1 回回答と 8 回多数決の正答率を、主張値（18.95% と 23.58%）と比べます。同規模の公開モデル SmolLM2-135M-Instruct の GGUF とも、同じプロンプト・同じ機械で比べます。考える量を「なし」と「高」に切り替えて、正答率と生成トークン数の差も測ります。",
+   "metrics": [
+    "GSM8K の正答率（%、1 回回答と 8 回多数決、選んだ問題すべて）",
+    "主張値との差（ポイント）",
+    "1 問あたりの生成トークン数と速度（トークン/秒、CPU）",
+    "考える量「なし」と「高」での正答率の差"
+   ],
+   "fetch": [
+    "https://github.com/CyberTofue/Superintelligence-1（コミットを固定。GGUF 重みのみを取得し、SHA256 を記録）",
+    "https://github.com/ggml-org/llama.cpp（タグを固定し、ソースからビルド）",
+    "openai/gsm8k のテスト分割（Hugging Face、リビジョンを固定）",
+    "HuggingFaceTB/SmolLM2-135M-Instruct の GGUF（リビジョンを固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "0f70a332169c",
+   "url": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
+   "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage",
+   "verdict": "skip",
+   "reason": "Windows のストレージドライバの話です。Windows の実機と NVMe SSD が要るため、Linux のコンテナでは確かめられません。",
+   "safety": "動かす対象をサンドボックスに入れられないため、対象外です。"
+  },
+  {
+   "id": "4c43cc7f64d5",
+   "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+   "title": "Ruby 4.1.0 Released",
+   "verdict": "run",
+   "reason": "Ruby 4.0 と 4.1.0 を公式 tarball からビルドすれば、同じ機械で比べられます。対象は ZJIT と YJIT の速度、メモリ、Ractor GC の並列性、互換性の変更点です。",
+   "safety": "公式の配布元から tarball を取得し、発表にある SHA256 で確かめてからソースでビルドします。ベンチマークも公式の ruby-bench をコミット固定で使い、--network none で実行します。",
+   "slug": "ruby-4-1-zjit-ractor",
+   "kind": "cli",
+   "experiment": "ruby-bench から、マイクロベンチ数本と実アプリ寄りのベンチ数本を選びます。それぞれを 4.0 の YJIT、4.1 の YJIT、4.1 の ZJIT で走らせ、発表の「30/49 で速い・実アプリ寄りは約 3% 遅い」と照らします。Ractor の GC を多く使う合成負荷を、利用できるコア数まで並列にして、4.0 と 4.1、fork 方式と比べます。Regexp の凍結、Symbol#to_s、_id2ref の削除も、小さなスクリプトで挙動を確かめます。",
+   "metrics": [
+    "各ベンチの実行時間（秒、5 回の中央値）と、YJIT に対する ZJIT の比",
+    "ピーク RSS（MB、4.0 と 4.1、3 回）",
+    "Ractor 並列負荷のスループット（並列数 1/2/4、4.0・4.1・fork 方式、3 回）",
+    "互換性の変更を確かめるテストのうち、発表どおりに動いた数"
+   ],
+   "fetch": [
+    "https://cache.ruby-lang.org/pub/ruby/4.0/ の 4.0 最新パッチ版 tarball（SHA256 を確認）",
+    "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz（SHA256 を確認）",
+    "https://github.com/ruby/ruby-bench（コミットを固定）",
+    "rustc（YJIT/ZJIT のビルド用。Debian パッケージ、または固定版の公式リリース）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "4a5d5e71f932",
+   "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+   "title": "The bitter lesson of biology: Compute doesn’t always win",
+   "verdict": "skip",
+   "reason": "生物学と AI について意見を述べるエッセイで、動かす対象がありません。",
+   "safety": "動かす対象がないため、確認は要りません。"
+  },
+  {
+   "id": "aa18fd230240",
+   "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+   "title": "Glibc cbrt is not monotonic",
+   "verdict": "run",
+   "reason": "glibc の cbrt が単調性を破る現象は、短い C/C++ のコードで再現できます。正しく丸める CORE-MATH の実装と同じ入力で比べられます。",
+   "safety": "数値計算だけで、外部への通信はありません。glibc はディストリビューションのパッケージを使い、CORE-MATH は INRIA の公式リポジトリからコミットを固定して取得し、ソースからビルドします。",
+   "slug": "glibc-cbrt-monotonic",
+   "kind": "library",
+   "experiment": "倍精度の隣り合う値の組を数億組、範囲を区切って系統的に走査します。glibc の cbrt で大小関係が逆転する組を数え、CORE-MATH の cr_cbrt では 0 件になることを確かめます。高精度の参照値（MPFR）との誤差を ULP で測り、正しく丸められているかを比べます。単精度の cbrtf も全 2^32 個の入力で、手元の glibc の版で単調かどうかを調べます。",
+   "metrics": [
+    "単調性が破れた組の数（glibc と CORE-MATH、同じ走査範囲）",
+    "MPFR を参照とした最大誤差と、正しく丸められなかった割合（ULP と %）",
+    "1 回の呼び出しにかかる時間（ナノ秒、1e8 回の平均を 5 回）",
+    "cbrtf の全入力での逆転件数"
+   ],
+   "fetch": [
+    "https://gitlab.inria.fr/core-math/core-math（コミットを固定）",
+    "libmpfr-dev, libgmp-dev, build-essential（Debian パッケージ。glibc の版を記録）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "f48c434afef5",
+   "url": "https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00",
+   "title": "Happy Eyeballs v3 in Firefox",
+   "verdict": "run",
+   "reason": "アルゴリズム本体は、入出力と時間を外から与える決定的な Rust ライブラリとして公開されています。DNS の遅延や IPv6 の不調などのシナリオを合成して、接続確立までの時間を比べられます。",
+   "safety": "状態機械に仮想の時間とイベントを与えるだけなので、実ネットワークにも第三者にも通信しません。クレートは公式の Mozilla リポジトリか crates.io から版を固定して取得し、Cargo.lock のチェックサムで確かめます。",
+   "slug": "happy-eyeballs-v3-sim",
+   "kind": "algorithm",
+   "experiment": "シナリオ表を作ります。項目は、A/AAAA/HTTPS レコードの応答遅延、IPv6 だけが黒穴になる場合、片方の DNS が失敗する場合などです。各シナリオで v3 ライブラリが接続を確立するまでの仮想時間を、2 つのやり方と比べます。比べる相手は、逐次に試すやり方と、v2 相当（RFC 8305 の固定 250ms 遅延）を手で実装したものです。資料にあるテレメトリの分布（中央値 73ms、p99 1.7 秒）を模した遅延分布でも、多数回まわします。",
+   "metrics": [
+    "シナリオごとの接続確立までの仮想時間（ミリ秒、v3・v2 相当・逐次）",
+    "遅延分布を模した 1 万回試行での中央値・p99・p99.9（ミリ秒）",
+    "1 接続あたりに試した接続の数（無駄な試行の量）",
+    "状態機械 1 ステップの処理時間（ナノ秒、criterion で計測）"
+   ],
+   "fetch": [
+    "Mozilla の happy-eyeballs Rust クレート（資料からたどる公式 GitHub か crates.io、版を固定）",
+    "cargo fetch による依存（Cargo.lock でチェックサムを確認）",
+    "Rust 公式ツールチェイン（固定版）"
+   ],
+   "effort": "medium"
+  }
+ ]
+}
