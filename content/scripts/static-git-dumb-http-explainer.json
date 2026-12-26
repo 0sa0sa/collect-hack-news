@@ -1,0 +1,219 @@
+{
+  "title": "Git を静的ファイルで配る: ダムHTTPとスマートHTTPのクローン比較",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "Git を静的ファイルで配る",
+      "lines": [
+        "Git のリポジトリを、ただのファイルとして配るとどうなるか試したのだ。",
+        "ダムHTTPと、いつものスマートHTTPで、クローンの速さを比べるのだ。",
+        "更新したあとの取り込みも、ちゃんと測ったのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "prereq-objects",
+      "kind": "diagram",
+      "heading": "オブジェクトとパック",
+      "lines": [
+        "Git は履歴を、オブジェクトという小さな部品の集まりで保存するのだ。",
+        "1 個を 1 ファイルで置くのが、ばらばら、つまりルースの形なのだ。",
+        "たくさんをまとめ、差分で縮めて 1 つにしたのがパックなのだ。",
+        "今回のリポジトリは 1000 コミット、オブジェクトは 7168 個なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m1' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>Git のオブジェクトの置き方</text><rect x='60' y='140' width='500' height='440' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='310' y='195' font-family='Noto Sans CJK JP, sans-serif' font-size='32' text-anchor='middle' fill='#0f172a'>loose（ばらばら）</text><rect x='110' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='180' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='250' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='320' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='390' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='460' y='230' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='110' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='180' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='250' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='320' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='390' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='460' y='300' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='110' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='180' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='250' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='320' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='390' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='460' y='370' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='110' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='180' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='250' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='320' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='390' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><rect x='460' y='440' width='50' height='50' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='310' y='545' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>1 個 = 1 ファイル</text><line x1='575' y1='360' x2='700' y2='360' stroke='#64748b' stroke-width='4' marker-end='url(#m1)'/><text x='637' y='335' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>repack</text><rect x='720' y='140' width='500' height='440' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='970' y='195' font-family='Noto Sans CJK JP, sans-serif' font-size='32' text-anchor='middle' fill='#0f172a'>パック</text><rect x='780' y='230' width='300' height='230' rx='8' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='930' y='355' font-family='Noto Sans CJK JP, sans-serif' font-size='32' text-anchor='middle' fill='#2563eb'>.pack</text><rect x='1100' y='230' width='90' height='110' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='1145' y='295' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#2563eb'>.idx</text><text x='970' y='545' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>まとめて差分で保存</text><text x='640' y='660' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#64748b'>今回: 1000 コミット・7168 オブジェクト</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "オブジェクトの置き方は、1 個 1 ファイルのばらばらと、まとめたパックの 2 通り",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prereq-http",
+      "kind": "diagram",
+      "heading": "HTTP の 2 つの方式",
+      "lines": [
+        "スマート方式では、サーバーで Git が動いて、必要な分だけ送るのだ。",
+        "ダム方式は、サーバーがファイルを返すだけ。Git は要らないのだ。",
+        "どれを取るかはクライアントが考え、ファイルを 1 つずつ取りにいくのだ。",
+        "そのため、ブランチとパックの一覧という案内用のファイルが要るのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>HTTP で配る 2 つの方式</text><text x='60' y='255' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#2563eb'>smart</text><rect x='200' y='180' width='220' height='120' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='310' y='250' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>クライアント</text><line x1='430' y1='220' x2='625' y2='220' stroke='#64748b' stroke-width='3' marker-end='url(#m2)'/><text x='530' y='205' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>欲しい物</text><line x1='630' y1='265' x2='435' y2='265' stroke='#64748b' stroke-width='3' marker-end='url(#m2)'/><text x='530' y='305' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>パック 1 個</text><rect x='640' y='170' width='360' height='140' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='820' y='230' font-family='Noto Sans CJK JP, sans-serif' font-size='30' text-anchor='middle' fill='#0f172a'>サーバー + Git</text><text x='820' y='275' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>git http-backend</text><text x='1030' y='250' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>GitHub など</text><text x='60' y='495' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#0f172a'>dumb</text><rect x='200' y='420' width='220' height='120' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='310' y='490' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>クライアント</text><line x1='430' y1='460' x2='625' y2='460' stroke='#64748b' stroke-width='3' marker-end='url(#m2)'/><text x='530' y='445' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>GET を何度も</text><line x1='630' y1='505' x2='435' y2='505' stroke='#64748b' stroke-width='3' marker-end='url(#m2)'/><text x='530' y='545' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>ファイル</text><rect x='640' y='410' width='360' height='140' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='820' y='470' font-family='Noto Sans CJK JP, sans-serif' font-size='30' text-anchor='middle' fill='#0f172a'>Web サーバー</text><text x='820' y='515' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>ファイルを返すだけ</text><text x='610' y='622' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#dc2626'>案内用の 2 ファイル</text><rect x='640' y='585' width='170' height='55' rx='6' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><text x='725' y='622' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>info/refs</text><rect x='830' y='585' width='300' height='55' rx='6' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><text x='980' y='622' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>objects/info/packs</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "smart はサーバーの Git がパックを作り、dumb はファイルを返すだけ",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "why",
+      "kind": "diagram",
+      "heading": "なぜ試したか",
+      "lines": [
+        "元の記事の筆者は、自分のコードを静的サイトで公開しているのだ。",
+        "ドットギットのフォルダも上げれば、読者はそのままクローンできるのだ。",
+        "でも、速さや必要なファイルは書かれていなかったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>なぜ試したか</text><rect x='60' y='180' width='330' height='150' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='225' y='245' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>自作の生成器で</text><text x='225' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>HTML を作る</text><line x1='395' y1='255' x2='468' y2='255' stroke='#64748b' stroke-width='3' marker-end='url(#m3)'/><rect x='475' y='180' width='330' height='150' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='245' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>.git も</text><text x='640' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>一緒に上げる</text><line x1='810' y1='255' x2='883' y2='255' stroke='#64748b' stroke-width='3' marker-end='url(#m3)'/><rect x='890' y='180' width='330' height='150' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1055' y='245' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#2563eb'>dumb HTTP で</text><text x='1055' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#2563eb'>clone できる</text><text x='640' y='385' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>元記事: 静的サイトで自分のコードを公開</text><rect x='160' y='430' width='960' height='190' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='500' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>記事に書かれていないこと</text><text x='640' y='570' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>clone の速さ ・ 必要なファイル ・ 更新</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "元記事の公開方法と、記事に書かれていなかった点",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "setup",
+      "kind": "diagram",
+      "heading": "実験の組み立て",
+      "lines": [
+        "同じ中身の合成リポジトリを、3 つの置き方で用意したのだ。",
+        "1 つの Python のサーバーが、ダムとスマートの両方で配るのだ。",
+        "RTT は往復の待ち時間。0 ミリ秒と 20 ミリ秒で測ったのだ。",
+        "時間、リクエスト数、受け取ったバイト数を数えたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m4' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>実験の組み立て</text><rect x='60' y='150' width='300' height='100' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='210' y='192' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='#0f172a'>repo-packed</text><text x='210' y='230' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>1 パック</text><rect x='60' y='280' width='300' height='100' rx='10' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='210' y='322' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='#0f172a'>repo-loose</text><text x='210' y='360' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>ばらばら 7168 個</text><rect x='60' y='410' width='300' height='100' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='210' y='452' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='#0f172a'>repo-noinfo</text><text x='210' y='490' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>案内ファイルなし</text><text x='210' y='560' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>同じ 1000 コミット</text><line x1='362' y1='200' x2='425' y2='200' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><line x1='362' y1='330' x2='425' y2='330' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><line x1='362' y1='460' x2='425' y2='460' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><rect x='430' y='150' width='380' height='360' rx='12' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='620' y='195' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' text-anchor='middle' fill='#0f172a'>Python サーバー 1 つ</text><rect x='455' y='225' width='330' height='115' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='620' y='270' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' text-anchor='middle' fill='#2563eb'>dumb</text><text x='620' y='315' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>静的ファイルを返す</text><rect x='455' y='365' width='330' height='115' rx='8' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='620' y='410' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' text-anchor='middle' fill='#64748b'>smart</text><text x='620' y='455' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>http-backend に渡す</text><rect x='980' y='250' width='240' height='130' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1100' y='305' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>git clone</text><text x='1100' y='350' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>git fetch</text><line x1='812' y1='300' x2='975' y2='300' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><text x='895' y='285' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>RTT 0 ms</text><rect x='870' y='450' width='350' height='100' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1045' y='492' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>遅延プロキシ</text><text x='1045' y='530' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>RTT 20 ms</text><line x1='812' y1='470' x2='865' y2='490' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><line x1='1045' y1='448' x2='1045' y2='386' stroke='#64748b' stroke-width='3' marker-end='url(#m4)'/><text x='640' y='640' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>時間・リクエスト数・バイト数を測る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "3 つの置き方を、1 つのサーバーで dumb と smart の両方で配る",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "info-files",
+      "kind": "diagram",
+      "heading": "案内用ファイルの役割",
+      "lines": [
+        "案内用のファイルを消すと、最初の取得で 404 が返るのだ。",
+        "そのまま、リポジトリが見つからないと言って止まってしまうのだ。",
+        "中身は、ブランチ名とハッシュ、パックの名前が書いてあるだけなのだ。",
+        "この 2 つは、アップデート・サーバー・インフォで作るのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m5' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>案内用ファイルがないと</text><rect x='60' y='140' width='540' height='440' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='330' y='195' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>案内ファイルなし</text><rect x='130' y='230' width='400' height='80' rx='8' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='330' y='280' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>GET info/refs</text><line x1='330' y1='312' x2='330' y2='345' stroke='#64748b' stroke-width='3' marker-end='url(#m5)'/><rect x='130' y='350' width='400' height='80' rx='8' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='330' y='400' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>404 が返る</text><line x1='330' y1='432' x2='330' y2='465' stroke='#64748b' stroke-width='3' marker-end='url(#m5)'/><rect x='130' y='470' width='400' height='80' rx='8' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='330' y='520' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#dc2626'>not found で停止</text><rect x='680' y='140' width='540' height='440' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='950' y='195' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>案内ファイルあり</text><rect x='750' y='230' width='400' height='80' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='950' y='280' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>info/refs: ブランチ名</text><line x1='950' y1='312' x2='950' y2='345' stroke='#64748b' stroke-width='3' marker-end='url(#m5)'/><rect x='750' y='350' width='400' height='80' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='950' y='400' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#0f172a'>packs: パックの名前</text><line x1='950' y1='432' x2='950' y2='465' stroke='#64748b' stroke-width='3' marker-end='url(#m5)'/><rect x='750' y='470' width='400' height='80' rx='8' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='950' y='520' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#2563eb'>clone 成功</text><text x='640' y='650' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>2 つとも git update-server-info が作る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "info/refs と objects/info/packs が無いと dumb の clone は止まる",
+        "after_heading": "サーバー側の Before / After"
+      }
+    },
+    {
+      "id": "demo-smart",
+      "kind": "demo",
+      "heading": "スマート方式の clone",
+      "lines": [
+        "まずスマート方式で、1 パックのリポジトリをクローンしているのだ。",
+        "リクエストは 3 回で、中央値は 0.065 秒なのだ。",
+        "RTT 20 ミリ秒でも、0.141 秒で終わるのだ。",
+        "ばらばらのリポジトリでも 3 回のまま。サーバーが 0.34 秒働くのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "clone-results",
+      "kind": "diagram",
+      "heading": "clone の結果",
+      "lines": [
+        "1 パックなら、ダム方式は 8 リクエストで 0.079 秒なのだ。",
+        "スマートの 0.065 秒と、大差ないのだ。",
+        "増えた約 200 キロバイトは、パックの索引ファイルの分なのだ。",
+        "RTT 20 ミリ秒では、0.283 秒対 0.141 秒で約 2 倍になったのだ。",
+        "ばらばらだと 7170 リクエスト。RTT 20 ミリ秒で 49.3 秒もかかったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>clone の時間（中央値）</text><text x='60' y='165' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>RTT 0 ms</text><line x1='380' y1='180' x2='380' y2='620' stroke='#64748b' stroke-width='2'/><text x='360' y='222' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>smart</text><rect x='380' y='190' width='163' height='44' fill='#64748b'/><text x='555' y='222' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.065 秒</text><text x='360' y='282' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>dumb 1 パック</text><rect x='380' y='250' width='180' height='44' fill='#2563eb'/><text x='572' y='282' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.079 秒</text><text x='360' y='342' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>dumb ばらばら</text><rect x='380' y='310' width='428' height='44' fill='#dc2626'/><text x='820' y='342' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>1.386 秒</text><text x='60' y='420' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>RTT 20 ms</text><text x='360' y='472' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>smart</text><rect x='380' y='440' width='230' height='44' fill='#64748b'/><text x='622' y='472' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.141 秒</text><text x='360' y='532' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>dumb 1 パック</text><rect x='380' y='500' width='290' height='44' fill='#2563eb'/><text x='682' y='532' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>0.283 秒</text><text x='360' y='592' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#0f172a'>dumb ばらばら</text><rect x='380' y='560' width='739' height='44' fill='#dc2626'/><text x='1105' y='592' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='end' fill='#ffffff'>49.3 秒</text><text x='60' y='675' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>横軸は対数目盛。ばらばらは 7170 リクエスト</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "clone 時間の中央値。ばらばらの dumb は RTT 20 ms で 49.3 秒",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "demo-dumb",
+      "kind": "demo",
+      "heading": "ダム方式の clone",
+      "lines": [
+        "ここからダム方式。1 パックだと、8 リクエストで終わっているのだ。",
+        "ばらばらの回は、オブジェクトを 7168 回、1 個ずつ取っているのだ。",
+        "RTT 20 ミリ秒の回は 1 回 49 秒近くかかるので、早送りしているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "fetch-after-push",
+      "kind": "diagram",
+      "heading": "push のあとの fetch",
+      "lines": [
+        "5 コミットをプッシュしたあと、フェッチで何を受け取るか比べたのだ。",
+        "何もしないと、案内用ファイルが古いままで、黙って何も取らないのだ。",
+        "リパック・マイナスディーなら、8 リクエスト、約 23 キロバイトで済むのだ。",
+        "全部を作り直すと、5 コミットのために 1036 キロバイトも取り直すのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>push のあとの fetch</text><rect x='60' y='130' width='1160' height='60' fill='#f1f5f9'/><text x='80' y='170' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>後処理</text><text x='560' y='170' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>リクエスト</text><text x='780' y='170' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>受け取る量</text><text x='960' y='170' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>結果</text><rect x='60' y='200' width='1160' height='72' fill='#f8fafc'/><text x='80' y='247' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>smart（何もしない）</text><text x='560' y='247' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>3</text><text x='780' y='247' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>20.2 kB</text><text x='960' y='247' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>新しい分だけ</text><text x='80' y='327' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>dumb: push のみ</text><text x='560' y='327' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>2</text><text x='780' y='327' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>0.5 kB</text><text x='960' y='327' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#dc2626'>古いまま</text><rect x='60' y='360' width='1160' height='72' fill='#f8fafc'/><text x='80' y='407' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>dumb: update-server-info</text><text x='560' y='407' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>39</text><text x='780' y='407' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>31.5 kB</text><text x='960' y='407' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>1 個ずつ</text><text x='80' y='487' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>dumb: repack -d</text><text x='560' y='487' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>8</text><text x='780' y='487' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>23.2 kB</text><text x='960' y='487' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>小さなパック</text><rect x='60' y='520' width='1160' height='72' fill='#f8fafc'/><text x='80' y='567' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>dumb: repack -a -d</text><text x='560' y='567' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>8</text><text x='780' y='567' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>1036.2 kB</text><text x='960' y='567' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#dc2626'>全部取り直し</text><text x='60' y='650' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>サーバーに 5 コミットを push したあと</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "5 コミット push 後の fetch。後処理で受け取る量が大きく変わる",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "demo-fetch",
+      "kind": "demo",
+      "heading": "fetch と浅い clone",
+      "lines": [
+        "プッシュだけの回は、出力にオールド・ヘッドと出ているのだ。",
+        "アップデート・サーバー・インフォだけだと、39 リクエストで 1 個ずつ取るのだ。",
+        "最後のデプス 1 の浅いクローンは、ダム方式だとエラーで止まるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-12"
+      },
+      "figure": null
+    },
+    {
+      "id": "measure-limits",
+      "kind": "diagram",
+      "heading": "数字が示すこと",
+      "lines": [
+        "これは Python のサーバーで測った数字で、Caddy の速さそのものではないのだ。",
+        "リポジトリは、小さなテキストばかりの 1 種類だけなのだ。",
+        "本物の運用ではばらばらが溜まると自動でまとまるので、最悪の場合なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='140' width='560' height='480' rx='12' fill='#f8fafc' stroke='#2563eb' stroke-width='2'/><rect x='60' y='140' width='560' height='70' rx='12' fill='#2563eb'/><text x='340' y='187' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>示すこと</text><circle cx='95' cy='281' r='7' fill='#2563eb'/><text x='115' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>1 パックなら smart に近い</text><circle cx='95' cy='381' r='7' fill='#2563eb'/><text x='115' y='390' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>ばらばらは数に比例して遅い</text><circle cx='95' cy='481' r='7' fill='#2563eb'/><text x='115' y='490' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>後処理で fetch が変わる</text><rect x='660' y='140' width='560' height='480' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><rect x='660' y='140' width='560' height='70' rx='12' fill='#64748b'/><text x='940' y='187' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='#ffffff'>示さないこと</text><circle cx='695' cy='281' r='7' fill='#64748b'/><text x='715' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Caddy や nginx の速さ</text><circle cx='695' cy='381' r='7' fill='#64748b'/><text x='715' y='390' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>大きな・バイナリのリポジトリ</text><circle cx='695' cy='481' r='7' fill='#64748b'/><text x='715' y='490' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>帯域制限やパケット損失</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "この計測から言えることと、言えないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "ダム方式は、本当にファイルを置くだけでクローンできたのだ。",
+        "ただし、案内用ファイルと、パックへのまとめが大事なのだ。",
+        "プッシュのあと、リパック・マイナスディーしてから上げるのがよさそうなのだ。",
+        "浅いクローンは使えないことも、覚えておくといいのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='m9' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>まとめ</text><text x='80' y='150' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>push 後のおすすめ手順</text><rect x='80' y='175' width='320' height='110' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='240' y='240' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>push を受ける</text><line x1='402' y1='230' x2='475' y2='230' stroke='#64748b' stroke-width='3' marker-end='url(#m9)'/><rect x='480' y='175' width='320' height='110' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='240' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#2563eb'>git repack -d</text><line x1='802' y1='230' x2='875' y2='230' stroke='#64748b' stroke-width='3' marker-end='url(#m9)'/><rect x='880' y='175' width='320' height='110' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1040' y='240' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>アップロード</text><rect x='80' y='360' width='340' height='220' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='250' y='450' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>案内ファイル</text><text x='250' y='500' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>info/refs が必須</text><rect x='470' y='360' width='340' height='220' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='640' y='450' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>ばらばらは</text><text x='640' y='500' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>RTT で何十秒</text><rect x='860' y='360' width='340' height='220' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><text x='1030' y='450' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#0f172a'>浅い clone は</text><text x='1030' y='500' font-family='Noto Sans CJK JP, sans-serif' font-size='28' text-anchor='middle' fill='#dc2626'>dumb で不可</text><text x='640' y='650' font-family='Noto Sans CJK JP, sans-serif' font-size='26' text-anchor='middle' fill='#64748b'>1 パックなら smart に近い量で配れる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "push のあとは repack -d してから上げる。浅い clone は不可",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

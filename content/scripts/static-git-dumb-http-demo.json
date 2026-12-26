@@ -1,0 +1,257 @@
+{
+  "title": "Git を静的ファイルで配る: dumb HTTP と smart HTTP の clone を録画で見る",
+  "scenes": [
+    {
+      "id": "setup-before",
+      "kind": "demo",
+      "heading": "準備: サーバーを立てる",
+      "lines": [
+        "まずはスマート方式、つまり普通のやり方から見ていくのだ。",
+        "最初のコマンドで、1000コミットの合成リポジトリとサーバーを立てるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "smart-clone-rtt0",
+      "kind": "demo",
+      "heading": "スマート方式・遅延なし",
+      "lines": [
+        "次はスマート方式でクローンを10回。遅延はゼロなのだ。",
+        "中央値0.065秒、リクエストは3回、受け取りは0.83メガバイトなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "smart-clone-rtt20",
+      "kind": "demo",
+      "heading": "スマート方式・遅延20ms",
+      "lines": [
+        "今度は往復20ミリ秒の遅延をはさんでクローンするのだ。",
+        "0.141秒に伸びたけど、リクエストは3回のままなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "smart-clone-loose",
+      "kind": "demo",
+      "heading": "対照: ばらばらをスマートで",
+      "lines": [
+        "対照として、オブジェクトがばらばらのリポジトリも試すのだ。",
+        "送る量は0.83メガで同じ。サーバーが0.34秒働いて0.414秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "smart-fetch",
+      "kind": "demo",
+      "heading": "スマート方式のフェッチ",
+      "lines": [
+        "次は、サーバーに5コミットをプッシュしたあとのフェッチなのだ。",
+        "スマート方式は何もしなくても、3リクエストで20.2キロバイトだけ届くのだ。",
+        "最後の行の「NEW head」が、新しい先頭まで取れた印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "switch-to-dumb",
+      "kind": "demo",
+      "heading": "ダム方式に切り替え",
+      "lines": [
+        "サーバーを止めて、ビフォーの数字がまとめて表示されるのだ。",
+        "ここからアフター、静的ファイルとして配るダム方式なのだ。",
+        "同じリポジトリとサーバーを立て直すのだ。先頭のハッシュも同じなのだ。",
+        "サーバーはGitのプログラムを通さず、ファイルを返すだけになるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "nofiles-and-packed",
+      "kind": "demo",
+      "heading": "案内ファイルと1パック",
+      "lines": [
+        "まず案内用の2ファイルを消したリポジトリをクローンするのだ。",
+        "最初の案内ファイルが404になり、「not found」で止まったのだ。",
+        "1パック版なら、遅延ゼロで0.079秒。スマートと大差ないのだ。",
+        "リクエストは8回で、そのうち3回は404。量は1.03メガなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-packed-rtt20",
+      "kind": "demo",
+      "heading": "1パック・遅延20ms",
+      "lines": [
+        "遅延20ミリ秒だと0.283秒。スマートの約2倍なのだ。",
+        "案内、パック一覧、索引と順番に取りにいくから往復が増えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-loose-rtt0",
+      "kind": "demo",
+      "heading": "ばらばら・遅延なし",
+      "lines": [
+        "次はオブジェクトがばらばらの7168ファイルのままクローンするのだ。",
+        "リクエストは7170回、5.80メガで、中央値1.386秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-loose-rtt20",
+      "kind": "demo",
+      "heading": "ばらばら・遅延20ms",
+      "lines": [
+        "これを遅延20ミリ秒で3回。長い待ちは早送りしているのだ。",
+        "中央値49.348秒。スマートの約350倍もかかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-fetch-stale",
+      "kind": "demo",
+      "heading": "プッシュだけだと古いまま",
+      "lines": [
+        "ここからダム方式のフェッチ。まずプッシュしただけの場合なのだ。",
+        "エラーなしで2リクエスト。でも「OLD head」、古いままなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-fetch-usi",
+      "kind": "demo",
+      "heading": "案内ファイルだけ更新",
+      "lines": [
+        "次はプッシュのあと、update-server-info を走らせるのだ。",
+        "出力の「loose object x37」の行を見てほしいのだ。",
+        "新しい37個を1個ずつ取るので、39リクエスト・31.5キロなのだ。",
+        "遅延20ミリ秒では0.389秒かかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-fetch-repack-incr",
+      "kind": "demo",
+      "heading": "新しい分だけパックに",
+      "lines": [
+        "今度は repack -d で、新しい分だけを小さなパックにするのだ。",
+        "8リクエスト・23.2キロバイトで、いちばん軽いのだ。",
+        "スマートの20.2キロに近い量なのだ。遅延20ミリ秒で0.239秒。",
+        "ただし、パックはプッシュのたびに1つずつ増えるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "after-10"
+      },
+      "figure": null
+    },
+    {
+      "id": "dumb-fetch-repack-all",
+      "kind": "demo",
+      "heading": "全部を作り直すと",
+      "lines": [
+        "repack -a -d は、全部を1パックに作り直すやり方なのだ。",
+        "リクエストは8回でも、受け取りは1036.2キロバイトなのだ。",
+        "パックの名前が変わるので、クローン1回分を丸ごと取り直すのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-10",
+        "to": "after-11"
+      },
+      "figure": null
+    },
+    {
+      "id": "shallow-and-publish",
+      "kind": "demo",
+      "heading": "浅いクローンと上げる量",
+      "lines": [
+        "浅いクローンは、ダム方式だと終了コード128で止まったのだ。",
+        "スマートは最新1コミット分の284.9キロだけ送ったのだ。",
+        "上げるファイルは1パックなら26個、ばらばらなら7190個なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-11",
+        "to": "after-13"
+      },
+      "figure": null
+    },
+    {
+      "id": "summary-table",
+      "kind": "demo",
+      "heading": "数字を並べて片付け",
+      "lines": [
+        "最後にビフォーとアフターの数字を一つの表に並べるのだ。",
+        "1パックなら近いけど、ばらばらだと桁違い、と一目で分かるのだ。",
+        "サーバーを止めて片付けたら、録画はおしまいなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-13",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
