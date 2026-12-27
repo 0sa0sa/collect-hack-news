@@ -1,0 +1,26 @@
+{
+ "id": "a8a0c34dd282",
+ "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+ "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51059526",
+ "picked_on": "2026-12-26",
+ "fetched_at": "2026-12-27T00:31:50Z",
+ "status": "ok",
+ "reading_minutes": 23,
+ "summary": "Tessera（旧称 ESP Screens）は、ESP32（安価な Wi-Fi 付きマイコン）を積んだ小型タッチ画面を、Home Assistant（オープンソースのスマートホーム基盤）の操作パネルにするためのプロジェクトです。作者は、スマホは手元になく壁掛けタブレットは高い、という不満から作ったと説明しています。ファームウェアは ESPHome（設定から ESP32 用ファームウェアを作る仕組み）と LVGL（組み込み機器向けの GUI ライブラリ）で書かれています。\n\nHome Assistant の中で動く Tessera Screen Manager というアプリが、初回は USB で画面に書き込み、以降は OTA（無線でのファームウェア更新）で更新します。画面に何を並べるかもこのアプリから送ります。編集はタイルを選んでドラッグし、保存して送るだけです。YAML（設定ファイルの書式）や MQTT（機器間の通信方式）を自分で書く必要はないとしています。タイルの種類は照明、空調、メディア、カメラ映像、家のエネルギーの流れ、人の居場所の地図、警報装置のキーパッドなどです。2.8 インチから 10.1 インチまで画面の大きさに合わせてマス目が変わります。\n\n対応ボードは多いものの、その多くはまだ「experimental（試験的）」扱いです。表示は英語・ドイツ語・オランダ語など複数の言語に対応しています。ライセンスは 0.4.38 までが MIT で、その後は AGPL v3（改変して公開・提供するならソースの公開を求めるライセンス）に変わりました。作者は本業があって時間が足りず、開発を続けるための支援を求めています。",
+ "points": [
+  "ESP32 の安価なタッチ画面を Home Assistant の部屋ごとの操作パネルにする",
+  "HA 内のアプリが書き込み・無線更新・画面のレイアウト送信をまとめて受け持つ",
+  "ドラッグして保存するだけで画面が変わり、YAML や MQTT を書く必要はない",
+  "照明・空調・カメラ・エネルギー・地図などのタイルを画面の大きさに合わせて並べる",
+  "対応ボードは多いが多くは試験的で、ライセンスは MIT から AGPL v3 に変わった"
+ ],
+ "why_you": "Home Assistant の画面を手元のサーバーで作ってビルドし、USB や無線で書き込むまでを 1 つのアプリで済ませる、ローカルで完結する道具です。開発者ツールやローカル実行に関心のある読者に向いています。",
+ "discussion": "仕上がりの良さを褒める声が多く、実際に 4 インチ画面や CYD で使っている人の好意的な報告もあります。いちばん大きな論点は、専用画面にどれだけ意味があるかです。安い Kindle Fire や古い iPad・iPhone を単一アプリモードで使えば十分という意見がいくつかありました。そもそも画面が要らないよう自動化するのが理想だという意見もあります。ほかには、ESPHome と LVGL を AI に手伝わせて自分で組めるので何が加わるのか分からないという声、古いタブレットや電子書籍端末で独自の画面を作った話、似た名前の e-ink 向けプロジェクト（Tesserae）と紛らわしいという指摘がありました。壁に埋め込むときの PoE 給電のような設置面の助言や、他の選択肢の紹介も多く出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Tessera の仕組み</text><defs><marker id=\"a\" markerWidth=\"12\" markerHeight=\"12\" refX=\"10\" refY=\"6\" orient=\"auto\"><path d=\"M0,0 L12,6 L0,12 z\" fill=\"#2f6b12\"/></marker></defs><rect x=\"60\" y=\"170\" width=\"400\" height=\"340\" rx=\"20\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">Home Assistant</text><rect x=\"100\" y=\"270\" width=\"320\" height=\"200\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"260\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Tessera アプリ</text><text x=\"260\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">タイル編集</text><text x=\"260\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ESPHome でビルド</text><rect x=\"760\" y=\"170\" width=\"380\" height=\"340\" rx=\"20\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"950\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">ESP32 タッチ画面</text><rect x=\"800\" y=\"270\" width=\"300\" height=\"200\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"950\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">LVGL の画面</text><text x=\"950\" y=\"400\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">部屋ごとに設置</text><line x1=\"470\" y1=\"250\" x2=\"745\" y2=\"250\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"610\" y=\"235\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">初回 USB 書込</text><line x1=\"470\" y1=\"340\" x2=\"745\" y2=\"340\" stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"610\" y=\"325\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Wi-Fi で更新</text><line x1=\"745\" y1=\"440\" x2=\"470\" y2=\"440\" stroke=\"#c4501a\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"610\" y=\"425\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">タップで操作</text><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">YAML・MQTT を書かずに保存して送るだけ</text></svg>",
+ "diagram_caption": "HA 内のアプリが画面への書き込み・更新・レイアウト送信を担う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

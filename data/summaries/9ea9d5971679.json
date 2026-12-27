@@ -1,0 +1,33 @@
+{
+ "id": "9ea9d5971679",
+ "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+ "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51063954",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T00:33:32Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "Proxmox VE（仮想マシンとコンテナをまとめて管理するサーバー基盤）に、深刻な脆弱性 CVE-2026-157312 が見つかった。コンテナのコンソールを開く権限しか持たないアカウントでも、ホスト上で root としてコマンドを実行できる。原因は spiceterm だ。これは SPICE 方式のコンソールで端末の画面を描くプログラムで、ホスト上で root 権限のまま動いている。spiceterm は、クライアントが送ってくる画面サイズを検査しない。しかも端末のセル数（幅×行数）を 32 ビット整数で計算している。そのため巨大なサイズを送ると桁あふれ（整数オーバーフロー）が起き、ごく小さいバッファしか確保されない。それでも端末は巨大な寸法を前提に動くので、攻撃者が自分のコンテナから出力した文字がバッファの外へ書き込まれる。\n\n発見者が公開したアドバイザリによると、Proxmox VE 9.3 のホスト 2 台で、root としてのコマンド実行に成功した。ただし攻撃コードは公開していない。攻撃の条件は 3 つある。VM.Console 権限を持つこと、コンテナ内でシェルを使えること、ポート 8006（API）と 3128（SPICE プロキシ）に接続できることだ。同時に修正された脆弱性は全部で 5 件ある。そのうち vncterm に組み込まれた LibVNCServer の欠陥は、ポート 8006 だけで、コンテナに入らなくても root を取れるとされる。問題のコードは 2013 年から残っていた。\n\nProxmox は 12 月 22 日に spiceterm 3.4.3 と vncterm 1.9.3 を出して修正した。記事を書いた StepSecurity は、修正前後のソースをビルドしてメモリ破壊を再現し、修正で止まることを確かめた。ただしコード実行までは試していない。記事によると、サポートが終わった VE 8 向けの修正版は見つからなかった。勧めている対策は、パッケージの更新、開いたままのコンソールを閉じること、コンソール権限の見直し、ポート 3128 の遮断などだ。",
+ "points": [
+  "コンテナのコンソール権限だけで、ホストの root としてコマンドを実行できる",
+  "spiceterm が画面サイズを検査せず、32 ビットの掛け算が桁あふれする",
+  "確保されるバッファはごく小さく、攻撃者の出力した文字がその外へ書き込まれる",
+  "同時に直った LibVNCServer の欠陥は、ポート 8006 だけで root を取れる",
+  "spiceterm 3.4.3 と vncterm 1.9.3 で修正済み。VE 8 向けの修正版は見つかっていない"
+ ],
+ "why_you": "仮想化基盤の権限設計と、どのポートを外に開くかが、ホスト全体の乗っ取りに直結した事例です。セキュリティやネットワークに関心がある人には、見直すべき点が具体的に分かります。",
+ "discussion": "目立つのは、コンテナをもともと強い隔離手段とは考えない意見だ。安全を重視するなら VM の中でコンテナを動かすべきだ、という声が多い。一方で、これはコンテナからの脱出ではなく、ホストにログインできてコンソール権限を持つ利用者が前提だと指摘するコメントもある。その人は、多くの環境では問題にならないと見ている。spiceterm がなぜ root で動くのかという疑問や、ベンダーの記事ではなく発見者の原文を載せるべきだという指摘もあった。ほかにも、Incus や microVM、gVisor など別の選択肢を推す声、LXC を本番で見たことがないという声、Proxmox 自体の必要性を疑う声があり、話題は広がっている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>spiceterm の整数オーバーフロー</text><rect x='60' y='130' width='480' height='170' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='300' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>巨大な画面サイズを送信</text><text x='300' y='255' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>コンテナのコンソールから</text><rect x='660' y='130' width='480' height='170' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='900' y='205' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>幅×行数が32ビットで桁あふれ</text><text x='900' y='255' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>確保は2,304セルだけ</text><rect x='660' y='380' width='480' height='170' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='900' y='455' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>端末は巨大な寸法のまま</text><text x='900' y='505' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>範囲チェックをすり抜ける</text><rect x='60' y='380' width='480' height='170' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='300' y='455' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>バッファ外へ書き込み</text><text x='300' y='505' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>ホストで root 実行</text><line x1='545' y1='215' x2='650' y2='215' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='900' y1='305' x2='900' y2='370' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='655' y1='465' x2='550' y2='465' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='625' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>修正: サイズを最大 2560×1440 に制限</text></svg>",
+ "diagram_caption": "画面サイズの検査漏れからホストの root 実行に至る流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/",
+  "title": "Proxmox VE <= 9.3: hypervisor takeover from a container or VM console",
+  "publisher": "John Jean",
+  "minutes": 20,
+  "captions": null
+ }
+}

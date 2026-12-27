@@ -1,0 +1,26 @@
+{
+ "id": "03ff2f44c743",
+ "url": "https://wcandillon.dev/",
+ "title": "William Candillon · Hello, React Native Developers",
+ "source": "x",
+ "discussion_url": "https://wcandillon.dev/",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T00:32:25Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "React Native Skia（Google 製の 2D 描画エンジン Skia を React Native で使えるようにしたライブラリ）と React Native WebGPU（GPU を直接扱う新しい Web 標準 API を React Native に持ち込むライブラリ）のメンテナーが、新しい 2D 描画ライブラリ「Redraw」を紹介するページです。Redraw は WebGPU の上に作られていて、Web とネイティブアプリの両方で動きます。いまは技術プレビューの段階で、作者を購読して支援している人だけが使えます。\n\n主な機能は 3 つです。1 つ目は可変ストロークで、線の太さと色を TypeScript の関数で書き、GPU 上でコンパイルして実行します。この関数はパス（ベクター図形の輪郭線）の形を入力として受け取るので、形に合わせて線を変えられます。2 つ目はパスに沿った色付けで、カーブに沿って変わるグラデーションや、距離に応じて変わる色相などが描けます。3 つ目はベクターフェザリング（輪郭をやわらかくぼかす処理）です。ラスタライズ（図形をピクセルの画像に変換すること）や後処理を使わず、図形からの距離をもとに、1 つのシェーダー（GPU で動く描画プログラム）の中でぼかしを合成します。\n\n作者は YouTube シリーズ「Can it be done in React Native?」で、React Native の貧弱な描画機能の限界に挑んできました。その流れで共同開発者とともに Skia を導入し、続いて WebGPU にも対応させています。これまでは Web の機能を React Native で再現してきましたが、Redraw では Web の描画 API に欠けている機能を新しく作る方向に踏み出した、と作者は説明しています。性能や対応環境の詳しい数値は本文にはありません。このページには支援を呼びかける告知という性格もあります。",
+ "points": [
+  "Redraw は WebGPU の上に作られた 2D 描画ライブラリで、Web とネイティブの両方で動く",
+  "線の太さや色を TypeScript 関数で書くと、GPU 上で実行される",
+  "関数はパスの形を受け取るので、カーブや距離に合わせて色や太さを変えられる",
+  "ベクターフェザリングは、ラスタライズも後処理も使わずに 1 つのシェーダーで計算する",
+  "いまは技術プレビューで、作者の購読者だけに公開されている"
+ ],
+ "why_you": "フロントエンドや UI で、Web の Canvas や SVG では難しかった可変幅の線、パスに沿ったグラデーション、ぼかしを GPU で直接描く新しい選択肢として関係します。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Redraw の仕組み</text><rect x=\"60\" y=\"140\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">TypeScript 関数</text><text x=\"210\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">太さ・色を記述</text><line x1=\"370\" y1=\"215\" x2=\"440\" y2=\"215\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"440,200 470,215 440,230\" fill=\"#2f6b12\"/><rect x=\"480\" y=\"140\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"630\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">GPU で実行</text><text x=\"630\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">パスの形が入力</text><line x1=\"790\" y1=\"215\" x2=\"860\" y2=\"215\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"860,200 890,215 860,230\" fill=\"#2f6b12\"/><rect x=\"900\" y=\"120\" width=\"250\" height=\"190\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1025\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">可変ストローク</text><text x=\"1025\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">パスに沿う色</text><text x=\"1025\" y=\"275\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">フェザリング</text><rect x=\"60\" y=\"380\" width=\"1090\" height=\"100\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"605\" y=\"442\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#ffffff\">Redraw（2D 描画ライブラリ）</text><rect x=\"60\" y=\"500\" width=\"1090\" height=\"80\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"605\" y=\"552\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">WebGPU</text><rect x=\"60\" y=\"600\" width=\"530\" height=\"60\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"325\" y=\"641\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Web</text><rect x=\"620\" y=\"600\" width=\"530\" height=\"60\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"885\" y=\"641\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ネイティブ</text></svg>",
+ "diagram_caption": "TypeScript 関数を GPU で動かし、Web とネイティブで新しい 2D 描画を実現",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

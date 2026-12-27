@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Proxmox VEでホストroot奪取の穴</text>
+<text x="64" y="162" font-size="30" font-weight="700" fill="#2f6b12">コンソール権限だけでホストのroot実行。今すぐ更新を</text>
+<line x1="64" y1="192" x2="1216" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="244" font-size="26" fill="#5d6962">原因: root権限で動く spiceterm（コンソール画面を描くプログラム）</text>
+
+<rect x="64" y="272" width="252" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="190" y="328" font-size="26" text-anchor="middle" fill="#17211b">①巨大な</text>
+<text x="190" y="368" font-size="26" text-anchor="middle" fill="#17211b">画面サイズを送る</text>
+<text x="190" y="408" font-size="26" text-anchor="middle" fill="#5d6962">（検査なし）</text>
+
+<line x1="320" y1="360" x2="358" y2="360" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="364" y="272" width="252" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="490" y="328" font-size="26" text-anchor="middle" fill="#17211b">②幅×行数の</text>
+<text x="490" y="368" font-size="26" text-anchor="middle" fill="#17211b">32ビット計算が</text>
+<text x="490" y="408" font-size="26" text-anchor="middle" fill="#17211b">桁あふれ</text>
+
+<line x1="620" y1="360" x2="658" y2="360" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="664" y="272" width="252" height="176" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="790" y="328" font-size="26" text-anchor="middle" fill="#17211b">③ごく小さい</text>
+<text x="790" y="368" font-size="26" text-anchor="middle" fill="#17211b">バッファしか</text>
+<text x="790" y="408" font-size="26" text-anchor="middle" fill="#17211b">確保されない</text>
+
+<line x1="920" y1="360" x2="958" y2="360" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="964" y="272" width="252" height="176" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1090" y="328" font-size="26" text-anchor="middle" fill="#c4501a">④文字が外へ</text>
+<text x="1090" y="368" font-size="26" text-anchor="middle" fill="#c4501a">書き込まれる</text>
+<text x="1090" y="408" font-size="26" font-weight="700" text-anchor="middle" fill="#c4501a">→root実行</text>
+
+<circle cx="80" cy="520" r="8" fill="#2f6b12"/>
+<text x="102" y="530" font-size="28" fill="#17211b">spiceterm 3.4.3 で修正済み</text>
+<circle cx="80" cy="580" r="8" fill="#2f6b12"/>
+<text x="102" y="590" font-size="28" fill="#17211b">VE 8向けの修正版は見つからず</text>
+<circle cx="80" cy="640" r="8" fill="#c4501a"/>
+<text x="102" y="650" font-size="28" fill="#17211b">ポート8006だけでrootを取れる穴も</text>
+
+<rect x="840" y="480" width="376" height="192" rx="14" fill="#e3eeda"/>
+<text x="1028" y="584" font-size="80" font-weight="700" text-anchor="middle" fill="#2f6b12">2013年</text>
+<text x="1028" y="638" font-size="26" text-anchor="middle" fill="#5d6962">から残っていたコード</text>
+</g>
+</svg>
