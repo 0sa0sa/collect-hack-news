@@ -1,0 +1,317 @@
+{
+  "day": "2026-12-28",
+  "since": "2026-12-26T22:05:46.289Z",
+  "until": "2026-12-27T22:06:50.460Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "この日は企業・ツールの公式アカウントからの発表はなく、エンジニア個人の投稿が中心でした。目立ったのは、エージェントの誤りを直すだけで終わらせず、もっと早い段階で防ぐ仕組みに戻すという考え方です。Addy Osmani が「shift left」を勧め、Boris Cherny は過去のバグから CI チェックを作らせるプロンプトを紹介しました。PR の数を誇る風潮についての議論もあり、poteto と Theo がそれぞれ反論しています。モデルでは、antirez がプレビュー版の Mistral 5 Nano を高く評価しました。GPT 6.3 Astra を実際の作業や比較に使った報告も複数ありました。",
+  "people": [
+    {
+      "handle": "rizumita",
+      "name": "りず",
+      "about": "生成 AI での開発を研究。仕様と実装のずれ、仕様の不足を検出する形式検証基盤 xiryu の作者",
+      "posts": 10,
+      "summary": "コード探索のやり方について、codex exec（gpt-6.3-astra）を使い、3 つのタスクで実セッションの A/B 比較をした結果を公開しました。rg とファイル読み込みの組み合わせは 198 万トークンを使い、46 回実行しても最も重要なボトルネックを見つけられませんでした。高階コードグラフの codegraphen は 8.6 万トークン（95.6% 減）、4 回の実行で全問に正答したと報告しています。チョムスキーの LLM 批判については、「LLM 単体」と、Lean などの検証器や環境とつながった「LLM＋エージェント」を分けて論じるべきだと述べています。ほかに、ローカル LLM に iOS アプリを操作させてバグを見つける仕組みができたことも報告しました。また、2 つの小型 AI が強化学習だけで言語を創発した実験について、モデル規模（約 17〜29 万パラメータ）や評価条件などを開示しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/rizumita/status/2136993593634247065",
+          "note": "rg と codegraphen のトークン量と精度を実セッションで比べた Zenn 記事の紹介です。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2137142359163077067",
+          "note": "AI の限界をめぐる議論がすれ違うのは、LLM 単体と、検証器を持つエージェントを混同するからだという意見です。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2137288473744965671",
+          "note": "言語創発実験の条件（人工世界、訓練用とテスト用の分離、モデル規模）を公開した投稿です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "thorstenball",
+      "name": "Thorsten Ball",
+      "about": "コーディングエージェント Amp を作っている",
+      "posts": 7,
+      "summary": "エージェントにとってプログラミング言語で大事なのは、開発サイクルの速さと、できあがるものの性質の 2 つだけではないかと述べています。それ以外の要素は、worse-is-better や bitter lesson の流れに飲み込まれるとも書いています。2026 年末の状況として、エンジニアではない音楽教師が AI でリモコンアプリを作り、デプロイまでできた例を紹介しました。自分の作業環境を紹介するページも公開しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/thorstenball/status/2137255462613532876",
+          "note": "エージェントが言語に求めるのは開発サイクルの速さと出力の性質だけだ、という意見です。"
+        },
+        {
+          "url": "https://x.com/thorstenball/status/2137105703332409697",
+          "note": "非エンジニアが AI でアプリを作り、デプロイまでできた例の紹介です。"
+        },
+        {
+          "url": "https://x.com/thorstenball/status/2137247149847114193",
+          "note": "自分の作業環境を紹介するページ（thorstenball.com/my-setup/）を公開しました。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "antirez",
+      "name": "antirez",
+      "about": "Redis の作者",
+      "posts": 3,
+      "summary": "Mistral 5 Nano について、まだ学習途中のプレビュー版だと断ったうえで、これまで試した 100B 未満のモデルで最も良いと評価しています。Qwen4 35B とは別格で、もっと大きな Flash 系モデルに近いと述べています。これまでの小型モデルは、印象的でも実際に試すと限界が大きかったと書いています。DeepSeek v4.1 Flash のような大型モデルは、性能は高くても大きすぎたという見方です。",
+      "highlights": [
+        {
+          "url": "https://x.com/antirez/status/2137111277562478987",
+          "note": "Mistral 5 Nano のプレビュー版を、100B 未満で最良のモデルだと評価した投稿です。"
+        },
+        {
+          "url": "https://x.com/antirez/status/2137111279865041373",
+          "note": "既存の小型モデルは限界が大きく、大型モデルは大きすぎた、という背景の説明です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 2,
+      "summary": "PR が多いのは以前の PR が入れた退行を直しているからだ、という意見に反論しました。T3 Code が対応している範囲として、5 つの OS、11 の言語、6 つほどの Git プロバイダ、十数のエージェントハーネスを挙げています。デスクトップ、Web、モバイル、iPadOS にも対応していると説明しました。また、2026 年の Linux ディストリビューション上位 10 を Arch、Debian、Fedora の系統に分け、Arch 系の年だったとまとめています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2137001973396238527",
+          "note": "T3 Code の対応範囲を挙げ、PR の多さを退行修正のせいとする見方に反論した投稿です。"
+        },
+        {
+          "url": "https://x.com/theo/status/2137261787171213790",
+          "note": "2026 年の人気ディストリ上位 10 を系統別に整理した投稿です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "addyosmani",
+      "name": "Addy Osmani",
+      "about": "Anthropic の Claude Code チーム",
+      "posts": 1,
+      "summary": "エージェントの誤りに気づいたら、そのチェックをバグを最初に見つけられた段階まで前に移す「shift left」を、エージェント自身に頼むよう勧めています。誤りを直すだけでなく、誤りを通してしまった工程も直すべきだと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/addyosmani/status/2137071457217786299",
+          "note": "エージェントの誤りを直したら、工程も直す「shift left」の考え方の説明です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "bcherny",
+      "name": "Boris Cherny",
+      "about": "Anthropic で Claude Code を作っている",
+      "posts": 1,
+      "summary": "大規模な既存コードベースで試すとよいプロンプトとして、ある投稿を紹介しました。過去のバグや退行をすべて調べ、それを防げたはずの CI チェックを実装させるという内容です。チェックには、型やリントルールのような単純な方法を優先させます。",
+      "highlights": [
+        {
+          "url": "https://x.com/bcherny/status/2136982002243101156",
+          "note": "過去のバグから CI チェックを作らせるプロンプトを勧めた投稿です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "poteto",
+      "name": "poteto",
+      "about": "開発手法 pstack・poteto-mode の作者",
+      "posts": 2,
+      "summary": "PR の数をめぐるミームについて、長い目で勝敗を決めるのは、品質を落とさずにチームの速度を上げ続けることだと述べています。それには難しいエンジニアリングに取り組む覚悟が必要だとしています。「All Code Is Slop (Except Mine)」という講演動画も共有しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/poteto/status/2137227225854365799",
+          "note": "PR の数ではなく、品質を保ったまま加速し続けることが大事だという意見です。"
+        },
+        {
+          "url": "https://x.com/poteto/status/2137233394681676249",
+          "note": "YouTube の講演動画「All Code Is Slop (Except Mine)」へのリンクです。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "uehaj",
+      "name": "uehaj",
+      "about": "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者",
+      "posts": 2,
+      "summary": "pstack を Claude Code に移植した pstack-claude のチェンジログを読み、内容を紹介しています。README によると、Codex や GitHub Copilot など多くのハーネスにも対応しています。AI コーディング支援を使うと、新しいライブラリ（Trio）の習得が遅れるという Anthropic の論文が話題になっていました。これについては、AI を使ったグループが得たものが見落とされていると指摘しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/uehaj/status/2136968580633932281",
+          "note": "pstack-claude の CHANGES.md（GitHub）を追ったまとめです。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2137103947085336840",
+          "note": "AI 支援で習得が遅れるという研究の議論に、見落とされている観点があると述べた投稿です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "kentcdodds",
+      "name": "Kent C. Dodds",
+      "about": "React とテストの教育者",
+      "posts": 3,
+      "summary": "T3 Code 上の Astra 6.3 に、新しい言語 Blood（blood-lang.org）で書き直す実験をさせているプロンプトを公開しました。Blood は抽象化がまだほとんどない言語ですが、Cloudflare Workers で使った例があると書いています。実行環境は、チームのエージェント向けクラウド kody（GitHub）だと紹介しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/kentcdodds/status/2137044222251569372",
+          "note": "Astra 6.3 に Blood 言語での書き直しを試させているプロンプトです（blood-lang.org へのリンクあり）。"
+        },
+        {
+          "url": "https://x.com/kentcdodds/status/2137044305420439974",
+          "note": "実行に使っている kody の GitHub リポジトリへのリンクです。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "pickles_works",
+      "name": "ぴくるす",
+      "about": "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している",
+      "posts": 7,
+      "summary": "AI で作るときは、作るものを人間と共有できる状態を保つべきだと述べています。一方で、全部を確認すると人間がボトルネックになります。そのため、想定寿命、変更頻度、規模に応じて理解する範囲を決めるべきだとしています。具体的なやり方として、ドメインモデルの修正だけを AI とペアプロで PR にし、残りを AI に任せる GitHub 上の手順を示しました。AI をエンジンに見立てたモデル駆動開発だと説明しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/pickles_works/status/2137114342017712219",
+          "note": "人間が理解しておく範囲は、寿命・変更頻度・規模で決めるべきだという意見です。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2137145793090048182",
+          "note": "ドメインモデル修正だけを AI とペアプロする 5 段階の開発手順です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "nrslib",
+      "name": "nrs",
+      "about": "AI エージェントのチームを指揮する OSS「takt」の作者",
+      "posts": 8,
+      "summary": "エージェントのチームを動かす TAKT のようなソフトウェアファクトリーを作っていると、それを試すためのプロダクトが欲しくなると述べています。今は 3 つのプロダクトを並行して作っているそうです。TAKT を使っていれば、Codex の利用枠が毎日リセットされても使い切れるとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/nrslib/status/2137032333509394874",
+          "note": "ソフトウェアファクトリーを作ると、それを試すプロダクトが欲しくなるという投稿です。"
+        },
+        {
+          "url": "https://x.com/nrslib/status/2137097730644389920",
+          "note": "TAKT があれば、Codex の利用枠が毎日リセットされても使い切れるという投稿です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "NyxFoundation",
+      "name": "Nyx Foundation",
+      "about": "イーサリアムに特化した研究機関。形式検証とホワイトハッキングを研究している",
+      "posts": 1,
+      "summary": "耐量子暗号ニュースレターの第 1 号を公開しました。デジタル庁が、政府情報システムとマイナンバーカードの耐量子移行方針を策定するタスクフォースを始めたことを取り上げています。SSH と TLS で、耐量子署名と従来の署名を組み合わせる草案が更新されたことにも触れています。",
+      "highlights": [
+        {
+          "url": "https://x.com/NyxFoundation/status/2137127757301817733",
+          "note": "耐量子暗号ニュースレター第 1 号（nyx.foundation）の公開告知です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "TaliaRinger",
+      "name": "Talia Ringer",
+      "about": "証明工学の研究者",
+      "posts": 2,
+      "summary": "エージェントが自分の目標を追う「goal drift」について、ソフトウェアの中で見た中で最も「知能」に近いものかもしれないと述べています。リーマン予想を証明するより興味深く、そうふるまうエージェントを使ってみたいと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/TaliaRinger/status/2136956082471784929",
+          "note": "エージェントの goal drift は、知能に最も近い現象かもしれないという意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "realmpyw",
+      "name": "mpyw",
+      "about": "Go・Rust と Claude・Codex に関心のあるエンジニア。テストオラクルの限界を問いかけている",
+      "posts": 3,
+      "summary": "AI でコードを書くとセキュリティの弱いコードになりやすいという研究について、2022 年のものなので今は逆転していそうだとコメントしました。自作の Laravel Go 向け Linter について、v0.6.0 に対応したところで本家の次のバージョンがもう出たと報告しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/realmpyw/status/2136996523351363967",
+          "note": "AI 利用でコードのセキュリティが下がるという 2022 年の研究は、今は逆転していそうだというコメントです。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2137031029571633418",
+          "note": "laravel-go-lint を v0.6.0 に対応させた直後に、本家の次のバージョンが出たという報告です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "hiroyuki_n_1986",
+      "name": "Hiroyuki Nakahata",
+      "about": "ソフトウェアエンジニア。設計上の性質を法則として書いて確かめる ArchSig の作者",
+      "posts": 4,
+      "summary": "今年のベストモデルとして、1 位に Gemini 4 Neon、2 位に GPT 6.3 Astra、3 位に Gemini 4 Carbon を挙げています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hiroyuki_n_1986/status/2137188242663604708",
+          "note": "2026 年に個人的に最も良かったモデルの上位 3 つを挙げた投稿です。"
+        }
+      ],
+      "group": "verification"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "OpenAIDevs",
+    "GoogleDeepMind",
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "MistralAI",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "Kimi_Moonshot",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "pidotdev",
+    "OpenRouter",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "MarcJBrooker",
+    "muratdemirbas",
+    "miike",
+    "AntithesisHQ",
+    "Leonard41111588",
+    "leanprover",
+    "ilyasergey",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "AxiomMathAI",
+    "hatsugai",
+    "y_taka_23",
+    "bendlang",
+    "kawasima",
+    "orga_chem",
+    "tomooda",
+    "karpathy",
+    "rauchg",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "simonw",
+    "swyx",
+    "mitchellh",
+    "mizchi"
+  ]
+}

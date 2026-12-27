@@ -1,0 +1,26 @@
+{
+ "id": "d7ddf41fd9f3",
+ "url": "http://chunkofcoal.com/posts/gpu-json/",
+ "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51075712",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:14:47Z",
+ "status": "ok",
+ "reading_minutes": 13,
+ "summary": "GPU（大量のスレッドで同じ処理を並列に実行する演算装置）でJSONを解析するアルゴリズムを紹介する連載の第1回です。名前はGPU企業の経営者の名前をもじったものと思われます。筆者はRust製ライブラリ pleasant を開発しています。Rustのイテレータに似た書き方で、GPU上の並列処理を組み立てられるライブラリです。解析は6段階で進みます。文字列の内外の判定、トークン（文字列・数値・括弧など最小の意味単位）の境界の検出、ネストの深さの計算、親の括弧の特定、テープ（トークンの平たい配列）の組み立て、文法の検証です。今回はこのうち最初の段階を扱います。\n\n同じカンマでも、文字列の中にあるか外にあるかで意味が変わります。引用符を数えるだけの方法では、エスケープされた引用符で判定が崩れます。そこで「外・内・エスケープ直後」の3状態をもつ有限状態機械（入力に応じて状態が移る仕組み）を使います。各バイトについて、3つの入力状態それぞれからどの状態に移るかを表にしておきます。この表どうしの合成は結合則を満たし、何もしない恒等の表もあります。そのため、表はモノイド（結合的な演算と単位元をもつ集合）になります。\n\nモノイドなら、プレフィックススキャン（先頭から順に累積した結果を各位置で求める処理）を Brent–Kung 法で並列に計算できます。全体の仕事量は O(n)、並列の段数は O(log n) です。最後に「外」から始めた場合の結果を読み出せば、各バイトの状態が分かります。この手法はJSONに限らず、どんな決定性有限状態機械にも使えると筆者は述べています。simdjson との性能比較は今後の連載で示す予定とのことで、本記事には測定結果は載っていません。",
+ "points": [
+  "JSON解析を6段階の並列処理に分け、第1回では文字列の内外判定を扱う",
+  "引用符を数えるだけの方法は、エスケープされた引用符で誤判定する",
+  "各バイトを「3状態→次の状態」の遷移表に変え、全状態を先回りして計算する",
+  "遷移表の合成は結合的なモノイドなので、プレフィックススキャンで並列化できる",
+  "simdjson との比較ベンチマークは未公開で、今後の記事で示す予定"
+ ],
+ "why_you": "一致したトピックはありません。ただ、逐次処理に見える問題を代数的な構造で並列化する考え方は、GPU計算や性能改善に関心がある人なら応用が利くと思われます。",
+ "discussion": "多くのコメントは、名前のもじりを面白がっています。技術面でいちばん多い指摘は、GPUへのデータ転送の遅延が大きいため、小さなJSONではCPUより遅くなるという点です。どの大きさから有利になるのかや、転送時間を含めたベンチマークを求める声が目立ちます。SIMD（1命令で複数データを処理するCPU機能）による解析と比べてどれくらい速いのかを問う人もいます。既存の事例として、GPUのデータフレームライブラリにあるJSONリーダーや、別の高速文字列ライブラリのGPU実装の数値（転送時間は含まない）も紹介されました。一方で、プレフィックススキャンとモノイドの説明が分かりやすいと評価する声があります。文章がAIで整えたように感じるという批判もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='72' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>文字列の内外を並列に判定する</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30'><rect x='60' y='120' width='760' height='95' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='90' y='178' fill='#17211b'>1. 各バイトを読む（map）</text><rect x='60' y='255' width='760' height='95' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='90' y='313' fill='#17211b'>2. 3状態の遷移表に変換（map）</text><rect x='60' y='390' width='760' height='95' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='90' y='448' fill='#2f6b12'>3. 遷移表を合成（prefix scan）</text><rect x='60' y='525' width='760' height='95' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='2'/><text x='90' y='583' fill='#17211b'>4. 外側から適用し状態を得る</text></g><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'><rect x='860' y='255' width='290' height='95' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='1005' y='312' text-anchor='middle'>外/内/エスケープ</text><rect x='860' y='390' width='290' height='95' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='1005' y='447' text-anchor='middle'>結合則で並列化</text><rect x='860' y='525' width='290' height='95' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='1005' y='582' text-anchor='middle'>段数 O(log n)</text></g><g stroke='#5d6962' stroke-width='3' marker-end='url(#a)'><line x1='440' y1='217' x2='440' y2='248'/><line x1='440' y1='352' x2='440' y2='383'/><line x1='440' y1='487' x2='440' y2='518'/></g></svg>",
+ "diagram_caption": "遷移表をモノイドとして合成し状態を並列に求める流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

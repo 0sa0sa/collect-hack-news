@@ -1,0 +1,26 @@
+{
+ "id": "02c38fd5448e",
+ "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+ "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51073598",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:15:30Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "Epochは、Nvidiaの主力AIチップを作るのに、世界のEUV（極端紫外線リソグラフィ。最先端の半導体に回路を焼き付ける露光技術）の生産能力のどれだけが使われたかを推計した。割合は2023年に0.6〜1.2%だった。2025年は4.1〜6.6%、2026年は推計で5.8〜8.9%、2027年上半期は予測で6.3〜11.0%に達するとしている。露光回数（ウエハーが露光装置を1回通ること）は2023年の約73万回から2025年に約740万回、2026年に約1260万回へ増えたと見積もる。2025年から2026年にかけて、Nvidia向けの露光は約72%増えた。一方で世界全体の能力の伸びは24〜25%にとどまる。\n\n特に目立つのはメモリの比重が高まったことだ。チップの横に積み重ねて載せるHBM（高帯域メモリ）が露光全体に占める割合は、2023年の約2%から2026年には約58%に上がった。H100世代のHBM3はEUVをほとんど使わない工程で作られていた。これに対し、新しい世代のHBMはEUVの層を複数含み、1チップに載るメモリの量も増えている。どこのメモリを使うかでも結果は大きく変わる。MicronはEUVを使わずDUV（一世代前の露光技術）だけで作るため、B300はMicron製なら0.63回、Samsung製なら2.21回と差がつく。1チップあたりの露光回数は、H100の約0.3回からRubinでは2.64回に増える見込み。\n\nただし、歩留まり（不良なくできる割合）やメモリの調達比率といった前提はほとんど公表されておらず、多くを間接的な根拠に頼っている。2026年の数字の半分以上は、2027年の販売予測をもとにしている。CPUやネットワーク用チップ、他社のAIチップは対象外。分母は世界中のすべてのEUV装置なので、実際にNvidia向けに使える装置（TSMC、SK hynix、Samsung）の中で見れば割合はもっと高いと著者は注記している。",
+ "points": [
+  "NvidiaのAIチップがEUV能力に占める割合は2023年の約1%から2026年に推計6〜9%へ",
+  "2025→2026年の露光は約72%増、世界のEUV能力の伸びは24〜25%にとどまる",
+  "HBMメモリの露光比率は約2%から58%へ上がり、メモリの調達先で大きく変わる",
+  "Micron製HBMはEUVを使わないため、調達比率しだいで合計が数%単位で動く",
+  "歩留まりは非公表で前提に推定が多く、2026年分の半分超は2027年の販売予測に依存する"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AIブームが半導体製造の最も詰まりやすい工程にどこまで負荷をかけているかを数字で見られる記事で、AIハードウェアの供給制約に関心がある人には参考になります。",
+ "discussion": "もっと大きな割合だと思っていたという驚きの声が多く、まだ余裕があると受け止める人もいます。残りの約9割は誰が何に使っているのかという疑問も出ました。地政学の話題も目立ちます。EUV装置を作れるのがオランダの1社だけという脆さを指摘する声や、中国・HuaweiがDUVでどこまで追いつけるかに注目する声がありました。大企業の独占やメモリ価格の高騰に不満を述べる人もいます。一方で、最先端の製造工程が全体としてどう使われているかを描くには分け方がよくない、と分析の切り口を批判する意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">NvidiaのAIチップが使うEUV能力の割合</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><rect x=\"50\" y=\"150\" width=\"240\" height=\"180\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"170\" y=\"210\" font-size=\"30\" fill=\"#5d6962\">2023年</text><text x=\"170\" y=\"280\" font-size=\"38\" fill=\"#17211b\">0.6〜1.2%</text><rect x=\"335\" y=\"150\" width=\"240\" height=\"180\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"455\" y=\"210\" font-size=\"30\" fill=\"#5d6962\">2025年</text><text x=\"455\" y=\"280\" font-size=\"38\" fill=\"#17211b\">4.1〜6.6%</text><rect x=\"620\" y=\"150\" width=\"240\" height=\"180\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"740\" y=\"210\" font-size=\"30\" fill=\"#5d6962\">2026年（推計）</text><text x=\"740\" y=\"280\" font-size=\"38\" fill=\"#2f6b12\">5.8〜8.9%</text><rect x=\"905\" y=\"150\" width=\"240\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" stroke-dasharray=\"10 6\"/><text x=\"1025\" y=\"210\" font-size=\"28\" fill=\"#5d6962\">2027上期（予測）</text><text x=\"1025\" y=\"280\" font-size=\"38\" fill=\"#2f6b12\">6.3〜11.0%</text><line x1=\"292\" y1=\"240\" x2=\"330\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"577\" y1=\"240\" x2=\"615\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"862\" y1=\"240\" x2=\"900\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"420\" font-size=\"30\" fill=\"#17211b\">2025年→2026年の伸び</text><rect x=\"130\" y=\"460\" width=\"420\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"340\" y=\"528\" font-size=\"32\" fill=\"#c4501a\">Nvidia向け露光 +72%</text><rect x=\"650\" y=\"460\" width=\"420\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"860\" y=\"528\" font-size=\"32\" fill=\"#5d6962\">世界の能力 +24〜25%</text><text x=\"600\" y=\"630\" font-size=\"28\" fill=\"#5d6962\">露光に占めるメモリ比率 約2%→58%</text></g></svg>",
+ "diagram_caption": "NvidiaのEUV使用割合の推移と、需要と供給の伸びの差",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

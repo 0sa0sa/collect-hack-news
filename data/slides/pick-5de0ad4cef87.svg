@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">Gemini に暗号解読の防止策</text>
+<text x="64" y="162" font-size="30" font-weight="700" fill="#2f6b12">暗号を破る使い方は止め、防御や教育には使える</text>
+<line x1="64" y1="192" x2="1216" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="300" width="170" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="149" y="352" font-size="26" fill="#17211b" text-anchor="middle">Gemini</text>
+<text x="149" y="390" font-size="26" fill="#17211b" text-anchor="middle">への依頼</text>
+
+<line x1="236" y1="360" x2="272" y2="360" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="276" y="300" width="180" height="120" rx="12" fill="#17211b"/>
+<text x="366" y="352" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">専用の</text>
+<text x="366" y="390" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">安全策</text>
+
+<line x1="458" y1="340" x2="500" y2="292" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="458" y1="380" x2="500" y2="458" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="506" y="218" width="320" height="150" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="530" y="258" font-size="28" font-weight="700" fill="#c4501a">止める</text>
+<text x="530" y="300" font-size="26" fill="#17211b">暗号を破る</text>
+<text x="530" y="342" font-size="26" fill="#17211b">安全性の前提を弱める</text>
+
+<rect x="506" y="398" width="320" height="150" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="530" y="438" font-size="28" font-weight="700" fill="#2f6b12">手伝う</text>
+<text x="530" y="480" font-size="26" fill="#17211b">耐量子暗号への移植</text>
+<text x="530" y="522" font-size="26" fill="#17211b">教育・レビュー・証明</text>
+
+<rect x="868" y="218" width="348" height="100" rx="12" fill="#e3eeda"/>
+<text x="890" y="260" font-size="26" fill="#17211b">AI で暗号解読が</text>
+<text x="890" y="298" font-size="26" fill="#17211b">急速に進んだ</text>
+
+<rect x="868" y="333" width="348" height="100" rx="12" fill="#e3eeda"/>
+<text x="890" y="375" font-size="26" fill="#17211b">米政府が耐量子</text>
+<text x="890" y="413" font-size="26" fill="#17211b">暗号への移行を勧告</text>
+
+<rect x="868" y="448" width="348" height="100" rx="12" fill="#e3eeda"/>
+<text x="890" y="490" font-size="26" fill="#17211b">不要な拒否も</text>
+<text x="890" y="528" font-size="26" fill="#17211b">起こりうると認める</text>
+
+<line x1="64" y1="590" x2="1216" y2="590" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="642" font-size="26" fill="#5d6962">耐量子暗号 = 量子コンピュータでも破られにくい暗号</text>
+</g>
+</svg>

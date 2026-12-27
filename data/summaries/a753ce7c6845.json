@@ -1,0 +1,26 @@
+{
+ "id": "a753ce7c6845",
+ "url": "https://osaidefense.org/",
+ "title": "OSAI Defense",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51070257",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:17:33Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "OSAI Defense は、オープンソースの AI モデル（誰でもダウンロードして使ったり改良したりできる AI）を守ることを掲げる団体のサイトです。トップページは、遠くの事業者に握られた AI は利用者を監視し、嘘をつき、作業を妨げかねず、それを防げるのはオープンソースだけだ、と主張しています。理由として三つの点を挙げています。AI は電気やインターネットのような基盤になりつつあること、少数の企業が支配すれば値段もルールもその企業が決めること、そしてオープンなモデルなら誰でも参加できる状態が保たれることです。\n\nサイトには議論用のフォーラムがあります。中身は「オープンソース AI 権利章典」の草案に意見を募るスレッド、執筆の方針、ミーム用の画像掲示板などです。ほかに、自分の機材でモデルを動かす方法、競争と市場、法律と政策、安全とセキュリティといったテーマ別のウィキもあります。さらに、米国の連邦議会と州で出ている AI 法案を公式記録から追う一覧（12月14日に公式情報と照合したとしています）や、郵便番号から地元の議員を探して「AI をオープンに保て」と伝えられる機能も用意されています。\n\nただし本文から分かるのはサイトの構成と主張だけです。どんな人や組織が運営しているのか、具体的な活動の成果はどうかといった点は書かれていません。",
+ "points": [
+  "オープンソース AI を守るよう訴える団体のサイト",
+  "AI は社会の基盤になりつつあり、少数企業の支配は危険だと主張している",
+  "フォーラム、テーマ別ウィキ、AI 法案の一覧を用意している",
+  "郵便番号から地元の議員を探して意見を届ける機能がある",
+  "運営している人や組織、活動の実績は本文からは分からない"
+ ],
+ "why_you": "一致したトピックはありません。ただ、オープンなモデルを規制する動きや AI 市場の独占に関心がある人には、米国の政策議論の様子を知る材料になります。",
+ "discussion": "反応は割れています。サイトがほとんど空で、ファインチューニング（既存モデルを特定の用途向けに追加学習させること）のページにも中身がないと指摘する声があります。AI で作ったような見た目が嫌で、すぐ閉じたくなったという人もいます。考え方の面では、モデルの重みもコードも表現の一種なので、政府にはそもそも規制する権限がないという意見が出ています。そのため「すべきかどうか」を論じる進め方はおかしい、というわけです。一方で、AI は利用者の情報を使ってこそ役に立つので、大事なのはデータを自分で持つことだ、とする見方もあります。賛成する側には、商用モデルは提供企業の都合で動いているので、AI は常に利用者に従うべきだと強く主張するコメントがあります。関連する過去の投稿として、オープンモデルの本人確認に反対する呼びかけも紹介されています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">AI を誰が握るか</text><rect x=\"80\" y=\"150\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"310\" y=\"210\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\" text-anchor=\"middle\">少数企業が支配</text><text x=\"310\" y=\"300\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">価格を企業が決める</text><text x=\"310\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ルールも企業が決める</text><text x=\"310\" y=\"440\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">監視・妨害の懸念</text><rect x=\"660\" y=\"150\" width=\"460\" height=\"420\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"890\" y=\"210\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">オープンなモデル</text><text x=\"890\" y=\"300\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">誰でもダウンロード</text><text x=\"890\" y=\"370\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">自由に改良できる</text><text x=\"890\" y=\"440\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">参入の扉が開く</text><text x=\"600\" y=\"375\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#5d6962\" text-anchor=\"middle\">vs</text><text x=\"600\" y=\"630\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">サイトの主張：AI は電気のような基盤になる</text></svg>",
+ "diagram_caption": "OSAI Defense が示す「少数企業の支配」と「オープンなモデル」の対比",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

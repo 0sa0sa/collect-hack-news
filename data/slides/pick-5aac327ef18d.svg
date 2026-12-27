@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="bold" fill="#17211b">花の模様で任意の形を埋める</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12">点を散らし領域を分け、重ならない花と葉で自動で埋める</text>
+
+<rect x="64" y="208" width="240" height="228" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<rect x="368" y="208" width="240" height="228" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<rect x="672" y="208" width="240" height="228" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<rect x="976" y="208" width="240" height="228" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+
+<line x1="310" y1="300" x2="362" y2="300" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="614" y1="300" x2="666" y2="300" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="918" y1="300" x2="970" y2="300" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<g fill="#2f6b12">
+<circle cx="110" cy="240" r="6"/><circle cx="160" cy="262" r="6"/><circle cx="215" cy="238" r="6"/><circle cx="260" cy="268" r="6"/>
+<circle cx="125" cy="298" r="6"/><circle cx="190" cy="310" r="6"/><circle cx="245" cy="315" r="6"/>
+</g>
+
+<rect x="398" y="228" width="180" height="96" fill="#ffffff" stroke="#5d6962" stroke-width="2"/>
+<polyline points="398,270 440,262 470,228" fill="none" stroke="#5d6962" stroke-width="2"/>
+<polyline points="440,262 455,324" fill="none" stroke="#5d6962" stroke-width="2"/>
+<polyline points="470,228 500,275 455,324" fill="none" stroke="#5d6962" stroke-width="2"/>
+<polyline points="500,275 540,252 578,262" fill="none" stroke="#5d6962" stroke-width="2"/>
+<polyline points="540,252 530,228" fill="none" stroke="#5d6962" stroke-width="2"/>
+<polyline points="500,275 525,324" fill="none" stroke="#5d6962" stroke-width="2"/>
+
+<rect x="702" y="228" width="180" height="96" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<polyline points="702,270 744,262 774,228 M744,262 759,324 M774,228 804,275 759,324 M804,275 844,252 882,262 M844,252 834,228 M804,275 829,324" fill="none" stroke="#d8ded9" stroke-width="2"/>
+<path d="M712,268 C730,264 740,264 746,258 C760,246 768,236 776,236 C790,248 796,266 806,272 C820,264 832,256 846,254 C860,256 868,260 876,262" fill="none" stroke="#2f6b12" stroke-width="5" stroke-linecap="round"/>
+
+<g fill="#2f6b12">
+<ellipse cx="1040" cy="300" rx="22" ry="10" transform="rotate(-30 1040 300)"/>
+<ellipse cx="1150" cy="246" rx="20" ry="9" transform="rotate(25 1150 246)"/>
+</g>
+<g fill="#c4501a">
+<circle cx="1030" cy="236" r="10"/><circle cx="1050" cy="236" r="10"/><circle cx="1040" cy="252" r="10"/><circle cx="1040" cy="222" r="10"/>
+<circle cx="1140" cy="296" r="9"/><circle cx="1158" cy="296" r="9"/><circle cx="1149" cy="310" r="9"/><circle cx="1149" cy="282" r="9"/>
+</g>
+<circle cx="1040" cy="237" r="7" fill="#ffffff"/>
+<circle cx="1149" cy="296" r="6" fill="#ffffff"/>
+<circle cx="1095" cy="270" r="7" fill="#2f6b12"/>
+
+<g text-anchor="middle">
+<text x="184" y="370" font-size="28" font-weight="bold" fill="#17211b">点を散らす</text>
+<text x="184" y="412" font-size="26" fill="#5d6962">近すぎない配置</text>
+<text x="488" y="370" font-size="28" font-weight="bold" fill="#17211b">領域を分ける</text>
+<text x="488" y="412" font-size="26" fill="#5d6962">近い点ごとの区画</text>
+<text x="792" y="370" font-size="28" font-weight="bold" fill="#17211b">輪郭に蔓</text>
+<text x="792" y="412" font-size="26" fill="#5d6962">花を横切らない</text>
+<text x="1096" y="370" font-size="28" font-weight="bold" fill="#17211b">花や葉を置く</text>
+<text x="1096" y="412" font-size="26" fill="#5d6962">向きは経験則</text>
+</g>
+
+<circle cx="78" cy="510" r="8" fill="#2f6b12"/>
+<text x="100" y="520" font-size="28" fill="#17211b">重ならず偏りなく、どんな形にも</text>
+<circle cx="78" cy="574" r="8" fill="#2f6b12"/>
+<text x="100" y="584" font-size="28" fill="#17211b">蔓は区画の輪郭に沿わせて引く</text>
+<circle cx="78" cy="638" r="8" fill="#2f6b12"/>
+<text x="100" y="648" font-size="28" fill="#17211b">点を区画の重心へ寄せ間隔を均す</text>
+
+<rect x="776" y="474" width="440" height="198" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="996" y="526" font-size="30" font-weight="bold" fill="#2f6b12" text-anchor="middle">応用例</text>
+<text x="996" y="584" font-size="28" fill="#17211b" text-anchor="middle">花で飾った書体</text>
+<text x="996" y="638" font-size="28" fill="#17211b" text-anchor="middle">動画の全フレーム</text>
+</g>
+</svg>

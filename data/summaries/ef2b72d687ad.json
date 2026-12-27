@@ -1,0 +1,33 @@
+{
+ "id": "ef2b72d687ad",
+ "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+ "title": "\"I Built a Camera Lens That Works Like the Human Eye\" [video]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51023882",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:18:50Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "動画の投稿者は、人間の目と同じように「レンズの形を変えて」ピントを合わせるカメラレンズを自作しました。ふつうのカメラレンズは、ガラスやプラスチックのレンズ（光を曲げて像を結ぶ部品）を前後に動かしてピントを合わせます。人間の目は違います。屈折の大部分は角膜（目の表面の透明な膜）が担い、遠くと近くの切り替えは水晶体（目の中の弾力のあるレンズ）が受け持ちます。動画に出てくる検眼医の説明では、毛様体筋（水晶体を囲む筋肉）が緩んでいるときは、チン小帯（水晶体と筋肉をつなぐ細い繊維）に引っ張られて水晶体が平たくなり、遠くに合います。筋肉が働くと引っ張りが緩んで水晶体が丸くなり、近くに合います。\n\n形を変えてピントを合わせるレンズには、すでに液体レンズがあります。ただし民生品のカメラ向けにはほぼ出回っておらず、動画ではスマートフォン1機種に使われた例と、産業・医療用の例が紹介されています。試作機材が高価だったため、投稿者は自分で作ることにしました。レンズは光学用途のシリコーンゴムで作りました。型はスポンサーの卓上CNC（コンピューター制御の切削機）でアクリルを削り、研磨して仕上げています。気泡を防ぐため、シリコーンは層ごとに刷毛で塗り重ねました。\n\nピント合わせの仕組みは、レンズの絞り羽根の構造をヒントにしています。フォーカスリングを回すと、放射状のレールに沿って8本のつまみアームが動き、シリコーンのレンズを四方から引き伸ばしたり緩めたりします。完成までに数か月かかり、材料費は200ドルほどだったそうです。写った画像は、1800年代の単玉レンズのような、ぼんやりして欠点の多い描写でした。投稿者はそれもひとつの味だとして、改良版（第2版）を作る構想も話しています。なお、この動画はCNCメーカーの提供を受けています。",
+ "points": [
+  "人間の目は、筋肉で水晶体の形を変えてピントを合わせ、レンズは前後に動かさない",
+  "投稿者はシリコーンゴムで伸び縮みするレンズを作り、型は卓上CNCで削って研磨した",
+  "フォーカスリングを回すと8本のアームがレンズを放射状に引き伸ばす",
+  "絞り羽根の仕組みを応用し、回す動きを放射状に広がる動きに変えた",
+  "画像は古いレンズのような柔らかい描写で、素材の濁りなど改善の余地が残る"
+ ],
+ "why_you": "一致したトピックはありません。光学の仕組みと、CNCを使った工作の両方に興味がある人に向いた題材です。",
+ "discussion": "コメントは多くありません。目立つのは、同じ発想の製品がすでにあるという指摘です。あるコメントは、ポリマーでレンズの形を変える、可動部のないオートフォーカスレンズを販売している企業を挙げています。消費電力が低く応答が速いことや、VRヘッドセットに採用されていることにも触れています。別のコメントは、液体を使った可変レンズの製品を紹介し、顕微鏡のオートフォーカスに使われている例を書いています。ほかに、このレンズは目の一部をまねたものにすぎず、実際の視覚は脳による後処理に大きく頼っている、と補足するコメントもありました。そのコメントは角膜のようなレンズだとしていますが、動画では、ピントの切り替えを担うのは水晶体だと説明されています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ピントの合わせ方の違い</text><rect x=\"40\" y=\"120\" width=\"350\" height=\"500\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"215\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">通常のカメラレンズ</text><ellipse cx=\"170\" cy=\"340\" rx=\"22\" ry=\"80\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"310\" y=\"270\" width=\"16\" height=\"140\" fill=\"#5d6962\"/><path d=\"M200 340 L280 340\" stroke=\"#2f6b12\" stroke-width=\"6\"/><path d=\"M280 340 L262 328 L262 352 Z\" fill=\"#2f6b12\"/><path d=\"M140 340 L100 340\" stroke=\"#2f6b12\" stroke-width=\"6\"/><path d=\"M100 340 L118 328 L118 352 Z\" fill=\"#2f6b12\"/><text x=\"215\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">レンズを前後に動かす</text><rect x=\"425\" y=\"120\" width=\"350\" height=\"500\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">人間の目</text><ellipse cx=\"520\" cy=\"320\" rx=\"14\" ry=\"70\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"4\"/><ellipse cx=\"680\" cy=\"320\" rx=\"38\" ry=\"60\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"520\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">平たい</text><text x=\"680\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">丸い</text><text x=\"600\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">筋肉で水晶体の</text><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">形を変える</text><rect x=\"810\" y=\"120\" width=\"350\" height=\"500\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"985\" y=\"175\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">今回の自作レンズ</text><circle cx=\"985\" cy=\"330\" r=\"55\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><g stroke=\"#c4501a\" stroke-width=\"6\"><path d=\"M985 270 L985 225\"/><path d=\"M985 390 L985 435\"/><path d=\"M925 330 L880 330\"/><path d=\"M1045 330 L1090 330\"/><path d=\"M943 288 L911 256\"/><path d=\"M1027 288 L1059 256\"/><path d=\"M943 372 L911 404\"/><path d=\"M1027 372 L1059 404\"/></g><text x=\"985\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">リングを回すと8本の</text><text x=\"985\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">腕がゴムを引き伸ばす</text></svg>",
+ "diagram_caption": "レンズを動かすか、レンズの形を変えるかの比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "video",
+  "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+  "title": "I Built a Camera Lens That Works Like the Human Eye",
+  "publisher": "snappiness",
+  "minutes": 15,
+  "captions": "manual"
+ }
+}

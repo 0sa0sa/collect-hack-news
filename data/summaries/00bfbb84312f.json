@@ -1,0 +1,26 @@
+{
+ "id": "00bfbb84312f",
+ "url": "https://tinyapps.org/",
+ "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51073734",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:15:31Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルによると、Tinyapps.org は 1.44MB 未満の小さな Windows・Mac 向けソフトを集めたカタログサイトです。1.44MB は 3.5 インチのフロッピーディスク（昔の持ち運び用の記録媒体）1 枚の容量だ、と説明するコメントがあります。\n\nコメントによると、このサイトは昔からあり、9 年ほど前にも Hacker News で話題になっています。主に Windows 向けで、作りのよい小さなソフトを集めているようです。運営者が長くサイトを続けていることを評価する声や、自分のオープンソースのソフトが載っていて嬉しいという作者らしい声もありました。\n\n議論は、今のソフトが大きくなりすぎていることへの不満と、小ささを保つ工夫に集まりました。あるコメントは、テレメトリ（利用状況を開発元へ送る機能）や広告、多すぎる依存ライブラリを外せば多くのソフトは大きく縮むと書いています。一方で、ライブラリを実行ファイルに組み込む静的リンクか、外部のものを使う動的リンクかで見かけの大きさが変わるので、単純には比べられないという指摘もあります。",
+ "points": [
+  "本文は取得できず、内容はコメントから分かる範囲に限られる",
+  "1.44MB 未満の小さな Windows・Mac 向けソフトを集めたカタログサイト",
+  "1.44MB は 3.5 インチのフロッピーディスク 1 枚の容量",
+  "ソフトの肥大化に対し、小さく作る工夫に関心が集まった",
+  "静的リンクか動的リンクかでサイズの比較が変わるとの指摘があった"
+ ],
+ "why_you": "一致した興味トピックはありません。ソフトの肥大化や、小さく作る設計に関心がある人には参考になる話題です。",
+ "discussion": "多くのコメントはサイトを好意的に受け止め、ダイヤルアップ回線でソフトをダウンロードした頃やシェアウェアの時代を懐かしんでいました。昔の 3D ソフトもフロッピー 1 枚に収まっていた、という思い出話もあります。技術的な論点は二つです。一つは、テレメトリや広告、依存ライブラリなど余計なものを削れば小さくできるという意見です。もう一つは、静的リンクか動的リンクか、古い OS 標準の GUI 部品に頼っているかでサイズの比較が変わるという指摘です。また、実際に使っているソフトはあるのか、古いソフトにセキュリティ上の危険はないのか、と問う冷めた声もありました。AI が生成する肥大化したアプリが増える中で価値が増した、と評価する声もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">ソフトを小さく保つ観点（コメントより）</text><rect x=\"80\" y=\"170\" width=\"440\" height=\"380\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"300\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">基準: 1.44MB 未満</text><text x=\"300\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">フロッピー 1 枚分</text><text x=\"300\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">機能を絞る</text><text x=\"300\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">余計な依存を減らす</text><rect x=\"680\" y=\"170\" width=\"440\" height=\"380\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"900\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">比較の注意点</text><text x=\"900\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">静的か動的リンクか</text><text x=\"900\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">OS 標準部品に依存</text><text x=\"900\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ランタイムの大きさ</text><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">見かけのサイズだけでは単純に比べられない</text></svg>",
+ "diagram_caption": "小ささの基準と、サイズを比べるときの注意点",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

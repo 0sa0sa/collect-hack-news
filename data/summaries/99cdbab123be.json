@@ -1,0 +1,26 @@
+{
+ "id": "99cdbab123be",
+ "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+ "title": "Asahi Linux Progress Linux 7.4",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51072336",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:14:41Z",
+ "status": "ok",
+ "reading_minutes": 12,
+ "summary": "Asahi Linux（Apple シリコン搭載の Mac で Linux を動かすプロジェクト）が、Linux 7.4 のリリースに合わせて進捗報告を出した。本家カーネルへの取り込み（アップストリーム）では、M5 系の初期 DeviceTree（ハードウェア構成を記述するデータ）と、M3 系の CPU 動作点情報が投稿された。仮想化については、Apple のチップが Arm 標準の割り込みコントローラーや性能監視ユニットを使っていないにもかかわらず、対応していると応答するため、仮想マシンが正しく動かない。この問題をチップの不具合（エラッタ）として回避する仕組みが M1・M2 向けにはすでにあり、それを M3 系にも広げるパッチが提出された。\n\n音声では、スピーカーで 96kHz の再生を有効にしたところ、M1 MacBook Air と 13 インチ M1 MacBook Pro で speakersafetyd（スピーカーを保護するデーモン）がクラッシュするようになった。原因は TAS2770 アンプのドライバーにあった。I2S（音声データを送るシリアル通信）のクロックが反転している環境で、送信側のクロックエッジを設定しておらず、送信と受信が同じエッジで起きていた。この修正は 7.4 に入った。映像では、デコード後の画像の拡大縮小や色空間の変換を担う MSR というハードウェアブロックのドライバーが書かれた。VAAPI（動画のハードウェア処理を呼び出す API）から使えるため、GPU の負担と消費電力を減らせる。\n\nトラックパッドでは、ファームウェアが報告する接触の種類（親指・指先・手のひら）と状態をドライバーで使うようにし、手のひらによる誤操作を大きく減らした。Taptic Engine（振動でクリック感を作る装置）のドライバーも作られ、libinput 側が対応すれば、クリックの強さの調整や Force Touch に相当する操作が使えるようになる見込みだ。",
+ "points": [
+  "M5 系の初期 DeviceTree と M3 系の CPU 動作点情報を本家カーネルに投稿した",
+  "Apple チップが仕様に対応していると誤って応答する問題を回避し、M3 でも仮想マシンを使えるようにした",
+  "TAS2770 の送信クロックエッジが未設定だったことによる 96kHz 再生時のクラッシュを修正した",
+  "MSR ブロックのドライバーで、動画の拡大縮小や色変換を GPU 以外で処理できるようにした",
+  "トラックパッドの手のひら判定を改善し、Taptic Engine のドライバーも作った"
+ ],
+ "why_you": "一致したトピックはないが、Mac で Linux を使いたい人や、ハードウェアのリバースエンジニアリングに関心がある人には具体例が多い記事だ。",
+ "discussion": "多くのコメントは、ハードウェアの仕組みまで詳しく解説する報告の書き方を高く評価している。とくにトラックパッドの説明への反響が大きく、Apple がこの方式を発明したのかを尋ねる声もあった。仮想化の話題では、実際には対応していない機能を「対応している」と応答するハードウェア側への不満が出た一方、M3 でネスト仮想化（仮想マシンの中でさらに仮想マシンを動かすこと）に困っていた人からは歓迎された。不満や要望としては、標準が Fedora と Wayland であること、macOS を消して使えないこと、アンインストールが面倒なことが挙がった。ほかに Touch ID への対応、ベンチマークの公開、OpenGL 対応のその後を知りたいという声もある。また、別のプロジェクトや Snapdragon 搭載ノートとの比較も話題になった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>TAS2770 のクロックエッジ不具合</text><text x='60' y='180' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>修正前</text><rect x='60' y='200' width='300' height='100' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='210' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>受信だけ設定</text><line x1='365' y1='250' x2='445' y2='250' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='450' y='200' width='300' height='100' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='600' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>送受信が同じエッジ</text><line x1='755' y1='250' x2='835' y2='250' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='840' y='200' width='300' height='100' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='990' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>96kHzで値が破損</text><text x='60' y='400' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>修正後（Linux 7.4）</text><rect x='60' y='420' width='300' height='100' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='210' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>送信エッジも設定</text><line x1='365' y1='470' x2='445' y2='470' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='450' y='420' width='300' height='100' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='600' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>送受信が別のエッジ</text><line x1='755' y1='470' x2='835' y2='470' stroke='#5d6962' stroke-width='3' marker-end='url(#a)'/><rect x='840' y='420' width='300' height='100' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='990' y='480' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>保護デーモン安定</text><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>BCLK が反転した環境（M1 Air／13インチ M1 Pro）</text></svg>",
+ "diagram_caption": "送信エッジの設定漏れが96kHz再生でクラッシュを起こした",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

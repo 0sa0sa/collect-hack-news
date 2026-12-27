@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="bold" fill="#17211b">忘れられたJava実行回路 Jazelle</text>
+<text x="64" y="172" font-size="30" fill="#2f6b12">Javaの命令をCPUが直接実行し、未対応分はソフトに任せる設計</text>
+<line x1="64" y1="204" x2="1216" y2="204" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="290" width="200" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="164" y="342" font-size="26" fill="#17211b" text-anchor="middle">Javaの</text>
+<text x="164" y="380" font-size="26" fill="#17211b" text-anchor="middle">中間命令</text>
+<line x1="268" y1="350" x2="340" y2="350" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<text x="304" y="334" font-size="26" fill="#5d6962" text-anchor="middle">BXJ</text>
+<rect x="344" y="290" width="220" height="120" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="454" y="342" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">Jazelle</text>
+<text x="454" y="380" font-size="26" fill="#17211b" text-anchor="middle">(CPU拡張)</text>
+<line x1="568" y1="335" x2="640" y2="280" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="568" y1="365" x2="640" y2="420" stroke="#5d6962" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="644" y="230" width="230" height="96" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="759" y="268" font-size="26" fill="#17211b" text-anchor="middle">対応する命令</text>
+<text x="759" y="306" font-size="26" font-weight="bold" fill="#2f6b12" text-anchor="middle">→ 直接実行</text>
+<rect x="644" y="374" width="230" height="96" rx="12" fill="#ffffff" stroke="#5d6962" stroke-width="3"/>
+<text x="759" y="412" font-size="26" fill="#17211b" text-anchor="middle">未対応の命令</text>
+<text x="759" y="450" font-size="26" font-weight="bold" fill="#5d6962" text-anchor="middle">→ ソフト処理</text>
+<rect x="920" y="230" width="296" height="240" rx="12" fill="#e3eeda"/>
+<text x="1068" y="280" font-size="26" fill="#17211b" text-anchor="middle">現代のJITは約</text>
+<text x="1068" y="384" font-size="92" font-weight="bold" fill="#2f6b12" text-anchor="middle">2.1倍</text>
+<text x="1068" y="440" font-size="26" fill="#17211b" text-anchor="middle">Jazelleより速い</text>
+<line x1="64" y1="496" x2="1216" y2="496" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="520" width="18" height="18" fill="#2f6b12"/>
+<text x="100" y="539" font-size="28" fill="#17211b">Raspberry Pi 1でRust製JVMを試作</text>
+<rect x="64" y="574" width="18" height="18" fill="#2f6b12"/>
+<text x="100" y="593" font-size="28" fill="#17211b">文書にないレジスタc4を総当たりで発見</text>
+<rect x="64" y="628" width="18" height="18" fill="#2f6b12"/>
+<text x="100" y="647" font-size="28" fill="#17211b">隠れたフィールド・定数の読み書き命令</text>
+</g>
+</svg>

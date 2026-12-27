@@ -1,0 +1,26 @@
+{
+ "id": "c186449eef5a",
+ "url": "https://sylvestre.dev/blog/human-mouse-movement",
+ "title": "I spent 4 days trying to fake a human mouse",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51035710",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:15:06Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "筆者はあるサイトの自動操作で、不思議な現象に出会った。同じブラウザで、自分の手でクリックすると通るのに、コードにクリックさせるとブロックされる。原因を突き止めるため、4日かけて調べた。最初に疑ったのはマウスの軌跡である。直線から始め、ベジェ曲線（制御点に引き寄せられて曲がる滑らかな曲線）で弧を描かせた。次に最小躍度モデル（体は急な変化の少ない動きを選ぶという1985年の研究に基づく加減速の式）を使い、Fittsの法則（距離と目標の大きさから動作時間を見積もる法則）で所要時間を決めた。そのうえで、素早い一次動作に遅い修正動作を重ねる関数を作った。実際の人の記録2,350件と比べると、速度のピーク位置はおおむね合った。ただし、ばらつきは人よりずっと狭かった。人の録画を再利用するライブラリ cursory はもっと人に近い。それでも、公開されている録画と照合すると、61%で元の記録を特定できたという。\n\nそれでもブロックは続いた。そこで、ページが受け取るイベントを丸ごと記録してみると、問題は軌跡の外にあった。Playwright（ブラウザ自動操作ツール）のクリックは、押してから離すまでがほぼ0msで、位置はボタンの中心ぴったりだった。iframe（ページ内に埋め込まれた別のページ）には、境界を越えずに瞬間移動していた。古い版では、押下時の pressure が0になる問題もあった。さらに、本物のマウスは画面の描画より高い頻度で位置を送り、Chromeがそれを1つのイベントにまとめる。自動操作ではこのまとめが常に1件しか入らない。\n\nブラウザ側の挙動を直すと、ブロックされなくなった。筆者は、目に見える軌跡にばかり時間を使ったのが誤りだったと振り返っている。ただし、どの項目が決め手だったかは本文からは分からない。",
+ "points": [
+  "同じブラウザでも、人が押すと通り、コードが押すと弾かれたことが調査の出発点だった。",
+  "最小躍度モデルに修正動作を重ねると、人らしい二山の速度曲線がひとりでに現れた。",
+  "録画を再利用する cursory も、公開データとの照合で61%は元の記録を特定できた。",
+  "押下時間0ms、中心ぴったりのクリック、iframeへの瞬間移動が軌跡より目立つ手がかりだった。",
+  "自動操作ではまとめられる位置が常に1件で、マウスの周波数が画面と一致してしまう。"
+ ],
+ "why_you": "一致した興味トピックはありません。ブラウザの自動化やボット検知が、ページ上のイベントのどこを見ているかをコード付きで具体的に知りたい人に向いた記事です。",
+ "discussion": "反応は大きくいくつかに分かれた。一つは、検知と偽装のいたちごっこに人の時間を使うことへの疑問だ。カードの買い占めなど悪用を心配する声もあった。次に、先行例を挙げる人が多い。オンラインゲームのボット作者が何十年も取り組んできた問題だという指摘や、同種のライブラリの紹介があった。一方で、記事への不満もある。結局どの項目でブロックされていたのかが書かれていない、検知側のスクリプトを先に読めばよかったのでは、というものだ。文章がAIで書かれたように感じるという批判もあった。ほかには、人の操作記録でモデルを学習させる案やGANを使う案、キーボードでマウスを操作していると確認画面が増えるという体験談が出た。エージェント同士がやり取りする時代になれば、人かどうかを見分ける重要性は下がるという見方もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>サイトが見ていたのは軌跡だけではない</text><rect x='60' y='130' width='500' height='390' rx='16' fill='#e3eeda'/><text x='310' y='190' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>4日の大半を注いだ所</text><text x='100' y='270' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・軌跡の形（弧）</text><text x='100' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・加速と減速</text><text x='100' y='410' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・修正動作の山</text><text x='100' y='480' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>それでもブロック</text><rect x='640' y='130' width='500' height='390' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='890' y='190' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a'>見落としていた所</text><text x='680' y='270' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・押下時間ほぼ0ms</text><text x='680' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・ボタン中心ぴったり</text><text x='680' y='410' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・iframeへ瞬間移動</text><text x='680' y='480' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・1イベントに位置1つ</text><line x1='600' y1='530' x2='600' y2='565' stroke='#5d6962' stroke-width='4'/><polygon points='588,560 612,560 600,578' fill='#5d6962'/><rect x='300' y='585' width='600' height='70' rx='12' fill='#2f6b12'/><text x='600' y='631' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#ffffff'>ブラウザ側を直して解除</text></svg>",
+ "diagram_caption": "軌跡を磨いても、クリックやイベントの癖で見抜かれる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

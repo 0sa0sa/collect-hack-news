@@ -1,0 +1,26 @@
+{
+ "id": "d4d15e2061c8",
+ "url": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+ "title": "Full Birch and Swinnerton-Dyer Conjecture",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51072320",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:10:07Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "OpenAIは、楕円曲線（y²=x³+ax+b の形で表される曲線）についての有名な未解決問題、バーチ・スウィナートン＝ダイアー予想（BSD予想）の「強い形」を、有理数体ℚ上のすべての楕円曲線について証明したとするプレプリント（査読前の論文）を、GitHubのリポジトリで公開した。強い形とは、曲線に付随するL関数（曲線の性質を記録した複素関数）が中心点 s=1 で示す振る舞いの「先頭係数」が、曲線の算術的な量で表せるという公式のことである。なお、これはOpenAI自身の主張で、本文からは第三者による検証の状況は分からない。\n\n本文では、方法が具体例で説明されている。導手（曲線の複雑さを表す数）389でランク（有理点の多さを表す数）2の曲線Eと、ランク0とランク1のツイスト（Eを少し変形した仲間の曲線）F₀、F₁を考え、L(E)L(F₀)/L(F₁)² という商を作る。すると s=1 での零点が打ち消し合う。この商の中心での値と、二つのツイストの係数が分かれば、Eの2階微分の値 L''(E,1)/2 が求まる。\n\n商そのものは、より大きな整数での厳密な値から決める。中心での値は、E×F₀ と F₁² の「算術的な体積」の比として計算する。二つのツイストの係数は、虚数乗法（特別な対称性）をもつ曲線と比べることで得る。リポジトリには、LaTeXのソースとPDFを作り直す手順も含まれている。",
+ "points": [
+  "OpenAIが、ℚ上のすべての楕円曲線で強いBSD予想が成り立つとするプレプリントを公開した",
+  "ランクの違うツイストを組み合わせ、L関数の中心での零点を打ち消し合わせる",
+  "中心での値は、二つの積の曲線の算術的な体積の比として計算する",
+  "ツイストの係数は、虚数乗法をもつ曲線と比べることで求める",
+  "査読前の論文で、本文からは第三者による検証の状況は分からない"
+ ],
+ "why_you": "AI企業が数学の大きな未解決問題の証明を出したと主張しており、LLMの能力がどこまで来たかを考える材料になる。コメントでは、暗号の分野への影響を気にする声も出ている。",
+ "discussion": "多くのコメントは、ミレニアム懸賞問題が次々と解かれていく流れに驚いている。「ヘラクレスの12の功業のようだ」とたとえ、最後に残るのはP≠NP問題かと冗談を言う人もいる。あるコメントは、前回の論文群のときにAIに予測させた結果を紹介し、今回の完全なBSD予想の証明はその予測どおりだったと述べて、次はホッジ予想やラングランズ対応だろうと見ている。LLMがミレニアム問題を解いたのに反応が薄いことに驚く声や、「コラッツ予想を解くまでは信じない」という皮肉もある。暗号の脆弱性探しにもっと力が向かないのかと疑問を出すコメントもあった。証明の中身を検証したり批判したりする議論は、トップレベルのコメントには見当たらない。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">ツイストで零点を打ち消す</text><rect x=\"60\" y=\"130\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"187\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">E（ランク2）</text><rect x=\"60\" y=\"250\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"307\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">F₀（ランク0）</text><rect x=\"60\" y=\"370\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"427\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">F₁（ランク1）</text><path d=\"M360 175 L470 280 M360 295 L470 295 M360 415 L470 310\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><rect x=\"470\" y=\"235\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"620\" y=\"285\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">L(E)L(F₀)/L(F₁)²</text><text x=\"620\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">零点が消える</text><rect x=\"470\" y=\"430\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"620\" y=\"472\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">中心値＝</text><text x=\"620\" y=\"510\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">算術的体積の比</text><rect x=\"470\" y=\"560\" width=\"300\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"620\" y=\"615\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">係数は虚数乗法から</text><path d=\"M770 295 L860 295\" stroke=\"#2f6b12\" stroke-width=\"5\" fill=\"none\"/><path d=\"M860 280 L885 295 L860 310 Z\" fill=\"#2f6b12\"/><path d=\"M770 480 L885 330 M770 605 L885 340\" stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"/><rect x=\"890\" y=\"240\" width=\"260\" height=\"110\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1020\" y=\"285\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">L''(E,1)/2</text><text x=\"1020\" y=\"325\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">が求まる</text></svg>",
+ "diagram_caption": "ランクの違う曲線を組み合わせ、Eの先頭係数を求める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

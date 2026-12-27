@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">Linuxデスクトップをマルチプレクサに</text>
+<text x="64" y="168" font-size="30" fill="#2f6b12" font-weight="700">GUIアプリも端末も1つの無限の作業空間に並べて線でつなぐ</text>
+<line x1="64" y1="198" x2="1216" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="222" width="1152" height="282" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="88" y="262" font-size="26" fill="#5d6962">1つの無限の作業空間（例：画面内で不具合を直す流れ）</text>
+<rect x="88" y="290" width="230" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="203" y="336" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">ブラウザ</text>
+<text x="203" y="380" font-size="26" fill="#5d6962" text-anchor="middle">不具合を発見</text>
+<line x1="324" y1="347" x2="372" y2="347" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="379" y="290" width="230" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="494" y="336" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">スクショ</text>
+<text x="494" y="380" font-size="26" fill="#5d6962" text-anchor="middle">画像で渡す</text>
+<line x1="615" y1="347" x2="663" y2="347" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="670" y="290" width="230" height="114" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="785" y="336" font-size="28" font-weight="700" fill="#2f6b12" text-anchor="middle">AIエージェント</text>
+<text x="785" y="380" font-size="26" fill="#5d6962" text-anchor="middle">コードを修正</text>
+<line x1="906" y1="347" x2="954" y2="347" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="961" y="290" width="230" height="114" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1076" y="336" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">開発サーバー</text>
+<text x="1076" y="380" font-size="26" fill="#5d6962" text-anchor="middle">修正を確認</text>
+<text x="88" y="466" font-size="26" fill="#17211b">コンポーネント＝Ratatui製の専用区画。線でつないで連携</text>
+<rect x="64" y="536" width="357" height="128" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="536" width="10" height="128" fill="#2f6b12"/>
+<text x="96" y="588" font-size="28" fill="#17211b">GUIアプリも</text>
+<text x="96" y="632" font-size="28" fill="#17211b">端末と同じ空間に</text>
+<rect x="461" y="536" width="357" height="128" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="461" y="536" width="10" height="128" fill="#2f6b12"/>
+<text x="493" y="588" font-size="28" fill="#17211b">Ratatui製部品で</text>
+<text x="493" y="632" font-size="28" fill="#17211b">区画どうしを接続</text>
+<rect x="858" y="536" width="357" height="128" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="858" y="536" width="10" height="128" fill="#c4501a"/>
+<text x="890" y="588" font-size="28" fill="#17211b">オープンソース</text>
+<text x="890" y="632" font-size="28" font-weight="700" fill="#c4501a">まだ開発初期</text>
+</g>
+</svg>

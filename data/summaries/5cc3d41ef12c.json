@@ -1,0 +1,26 @@
+{
+ "id": "5cc3d41ef12c",
+ "url": "https://github.com/ghassan-gaidi/parrot",
+ "title": "Parrot – Find tests that pass without testing anything",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51070233",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:11:09Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Parrot は、テストが「通った」だけで本当に何かを確かめているのかを調べる、Rust 製のコマンドラインツールです。対象は TypeScript/JavaScript（Vitest か Jest）、Python（pytest）、Rust（cargo test）で、Git の差分（変更された部分）に含まれるテストと本番コードだけを読みます。設定ファイルがなくても使い始められます。\n\n仕組みは二段構えです。まず静的な監査（コードを実行せずに読んで調べること）で、中身のある検証がないテスト、モック（本物の代わりに置く偽の部品）しか確かめていないテスト、常に成り立つ比較、スキップされたテスト、今回の変更で削られたり弱められたりしたテストを見つけます。次にミューテーションテスト（コードをわざと少し壊して、テストがそれに気づくかを見る手法）を行います。比較・条件・戻り値・四則演算などを書き換えてもテストが通れば「生き残った変異」として報告し、その振る舞いがテストで守られていない証拠とみなします。偶然の成功を除くため、生き残りは一度再実行して確かめるとしています。\n\n結果は端末表示のほか、JSON・SARIF・HTML などで出せ、GitHub Actions での利用や、Claude Code などのコーディングエージェントから呼ぶための MCP サーバーも用意されています。ただし 1.2.0 以前では、テストがファイルに書き込む場合にミューテーション実行がリポジトリ内のファイルを変えてしまうおそれがあると README 自身が注意しており、修正版が出るまでは静的チェックだけで使うよう勧めています。",
+ "points": [
+  "Git 差分に含まれるテストと変更コードだけを対象にテストの質を調べる",
+  "検証のないテストやモックだけのテスト、弱められたテストを静的に検出する",
+  "コードをわざと壊しても通るテストを、守られていない箇所として報告する",
+  "CI 向けの出力形式やエージェント連携用の MCP サーバーを備える",
+  "1.2.0 以前はミューテーション実行でファイルが変わる恐れがあると注意書きがある"
+ ],
+ "why_you": "テストが本当に仕様を守っているかを機械的に確かめる道具で、テストの品質や仕様の担保に関心がある読者に直接関係します。AI エージェントにテストを書かせる場面での検証にも使える点が特徴です。",
+ "discussion": "反応は懐疑的なものが目立ちます。役に立たないテストは見れば簡単に分かるのではないか、普通に推論させた結果より優れる例を見たいという声があります。ミューテーションテスト自体は評価しつつ、増分実行にも対応した既存の Stryker と比べて何が利点なのかを問うコメントもありました。さらに、プロジェクトが作られて数時間しか経っておらず投稿者のアカウントも新しいこと、称賛する書き込みが AI で作られたアカウントによるものに見えることを指摘し、信頼性を疑う意見が複数あります。一方で、ミューテーションテストを初めて知り、エージェントのテスト駆動開発がきちんと機能しているかを確かめる道具として使いたいという好意的な声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"75\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Parrot の二段階チェック</text><rect x=\"60\" y=\"270\" width=\"260\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"190\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Git の差分</text><rect x=\"440\" y=\"150\" width=\"340\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">静的な監査</text><text x=\"610\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">検証のないテスト</text><rect x=\"440\" y=\"380\" width=\"340\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">わざと壊す</text><text x=\"610\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">* を / に等</text><rect x=\"900\" y=\"380\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1025\" y=\"435\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">それでも通る</text><text x=\"1025\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">＝守られていない</text><rect x=\"900\" y=\"150\" width=\"250\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1025\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">警告として</text><text x=\"1025\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">報告</text><line x1=\"320\" y1=\"310\" x2=\"435\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"320\" y1=\"350\" x2=\"435\" y2=\"430\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"215\" x2=\"895\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"445\" x2=\"895\" y2=\"445\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"600\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">変更部分のテストだけを調べる</text></svg>",
+ "diagram_caption": "差分のテストを静的監査と意図的な破壊で確かめる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

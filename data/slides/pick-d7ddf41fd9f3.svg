@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="bold">GPUでJSONを並列に解析する</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12" font-weight="bold">文字列の内外判定は、遷移表のモノイド化で並列スキャンできる</text>
+<rect x="48" y="192" width="1184" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="72" y="234" font-size="26" fill="#c4501a" font-weight="bold">Before</text>
+<text x="190" y="234" font-size="26">引用符の数だけで判定 → エスケープされた引用符で誤判定</text>
+<text x="48" y="296" font-size="26" fill="#2f6b12" font-weight="bold">After</text>
+<rect x="48" y="310" width="220" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="158" y="355" font-size="28" font-weight="bold" text-anchor="middle">各バイト</text>
+<text x="158" y="398" font-size="26" fill="#5d6962" text-anchor="middle">入力の1文字</text>
+<line x1="272" y1="365" x2="306" y2="365" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="312" y="310" width="330" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="477" y="355" font-size="28" font-weight="bold" text-anchor="middle">3状態の遷移表</text>
+<text x="477" y="398" font-size="26" fill="#5d6962" text-anchor="middle">外・内・エスケープ直後</text>
+<line x1="646" y1="365" x2="680" y2="365" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="686" y="310" width="260" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="816" y="355" font-size="28" font-weight="bold" text-anchor="middle">並列スキャン</text>
+<text x="816" y="398" font-size="26" fill="#5d6962" text-anchor="middle">先頭から累積</text>
+<line x1="950" y1="365" x2="984" y2="365" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="990" y="310" width="242" height="110" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1111" y="355" font-size="28" font-weight="bold" text-anchor="middle">各バイトの状態</text>
+<text x="1111" y="398" font-size="26" fill="#5d6962" text-anchor="middle">「外」から読む</text>
+<text x="664" y="460" font-size="26" fill="#2f6b12" text-anchor="middle">表の合成は結合的＝モノイド</text>
+<line x1="48" y1="484" x2="1232" y2="484" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="532" r="7" fill="#2f6b12"/>
+<text x="84" y="542" font-size="28">引用符を数えるだけでは誤判定する</text>
+<circle cx="62" cy="590" r="7" fill="#2f6b12"/>
+<text x="84" y="600" font-size="28">各バイトを3状態の遷移表に変える</text>
+<circle cx="62" cy="648" r="7" fill="#2f6b12"/>
+<text x="84" y="658" font-size="28">6段階の解析のうち第1段階の話</text>
+<rect x="820" y="500" width="412" height="172" rx="12" fill="#e3eeda"/>
+<text x="1026" y="590" font-size="72" font-weight="bold" fill="#2f6b12" text-anchor="middle">O(log n)</text>
+<text x="1026" y="645" font-size="26" fill="#5d6962" text-anchor="middle">並列の段数（仕事量はO(n)）</text>
+</g>
+</svg>

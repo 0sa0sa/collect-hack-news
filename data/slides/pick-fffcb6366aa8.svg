@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="96" y="112" font-size="52" font-weight="700">SHA-512 段数削減版に新たな衝突攻撃</text>
+<text x="96" y="168" font-size="30" fill="#2f6b12" font-weight="700">38段の衝突が実際に計算できる規模に。完全版の80段は無事</text>
+<text x="470" y="258" font-size="26" fill="#5d6962" text-anchor="end">2024年 28段</text>
+<text x="622" y="258" font-size="26" fill="#c4501a" text-anchor="start" font-weight="700">今回 38段</text>
+<text x="1184" y="258" font-size="26" fill="#5d6962" text-anchor="end">完全版 80段</text>
+<rect x="96" y="276" width="517" height="72" fill="#c4501a"/>
+<rect x="613" y="276" width="571" height="72" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<line x1="477" y1="270" x2="477" y2="354" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="290" y="322" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="700">衝突を実際に計算できる</text>
+<text x="898" y="322" font-size="26" fill="#2f6b12" text-anchor="middle" font-weight="700">残り42段の安全余裕</text>
+<text x="96" y="398" font-size="26" fill="#5d6962">段＝ハッシュ内部の処理を繰り返す回数。本物のSHA-512は80段</text>
+<rect x="96" y="436" width="480" height="236" fill="#e3eeda"/>
+<text x="128" y="486" font-size="26" fill="#5d6962">38段の衝突を見つける計算量</text>
+<text x="128" y="578" font-size="44" fill="#c4501a">2<tspan font-size="28" dy="-22">99</tspan><tspan font-size="40" dy="22" fill="#5d6962"> → </tspan><tspan font-size="64" fill="#2f6b12" font-weight="700">2</tspan><tspan font-size="36" dy="-30" fill="#2f6b12" font-weight="700">53.58</tspan></text>
+<text x="128" y="640" font-size="26">約7GiBのメモリで実行可能</text>
+<rect x="636" y="482" width="14" height="14" fill="#2f6b12"/>
+<text x="666" y="500" font-size="28">完全版80段は破られていない</text>
+<rect x="636" y="552" width="14" height="14" fill="#2f6b12"/>
+<text x="666" y="570" font-size="28">39段はまだ非現実的な計算量</text>
+<rect x="636" y="622" width="14" height="14" fill="#2f6b12"/>
+<text x="666" y="640" font-size="28">方式を差し替えられる設計を</text>
+</g>
+</svg>

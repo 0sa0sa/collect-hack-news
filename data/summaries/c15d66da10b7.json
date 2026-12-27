@@ -1,0 +1,26 @@
+{
+ "id": "c15d66da10b7",
+ "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+ "title": "ARMing Java: digging into an obscure hardware JVM",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/vbndef/arming_java_digging_into_obscure",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:13:14Z",
+ "status": "ok",
+ "reading_minutes": 36,
+ "summary": "2000年前後の携帯電話は、メモリが数百KB程度しかありませんでした。そこで Java を速く動かすために、ARM は Jazelle（Java バイトコード＝Java の中間命令を CPU が直接実行する拡張機能）を作りました。筆者はこの忘れられた機能を、身近に手に入る Raspberry Pi 1 Model B+ の CPU で調べています。BXJ 命令で Java の命令列に飛び込むと、ハードウェアが対応する命令はそのまま実行されます。対応しない命令は、JVM 側が用意した処理（ハンドラ）の表へジャンプします。筆者は Rust で小さな JVM を組み、naked 関数（中身がアセンブリだけの関数）を使ってハンドラを普通の Rust 関数として書けるようにしました。単純なループで比べると、現代の OpenJDK 17 の JIT は Jazelle の約2.1倍速く、インタプリタは約8.5倍遅かったと報告しています。\n\n後半では、文書にない設定レジスタ c4 を見つけた経緯を書いています。書き込みが失敗しない点に気づき、値を総当たりで書き込んで挙動の変化を探しました。命令の長さはページ境界を使う手法で、スタックの増減は実行結果から測りました。その結果、隠れた命令群が見つかりました。オブジェクトのフィールドの読み書き（4バイトと8バイト）、定数プール（クラスが持つ定数表）からの読み込み、static フィールドの読み書きです。いずれも c4 に決まった値を書くと有効になります。Android が独自の Dalvik や事前コンパイルを採用したことが、Jazelle が普及しなかった大きな理由の一つだと筆者はみています。本文は途中で切れており、結論部分は分かりません。",
+ "points": [
+  "Jazelle は Java バイトコードの多くを ARM CPU 上で直接実行し、残りはソフトの処理に任せる仕組み",
+  "筆者は Raspberry Pi 1 B+ を使い、Rust で Jazelle 対応の小さな JVM を作った",
+  "単純なループでは、現代の JIT が約2.1倍速く、インタプリタは約8.5倍遅かった",
+  "文書にないレジスタ c4 を見つけ、総当たりの試験で隠れた命令群を特定した",
+  "隠れた命令はフィールド、定数プール、static 変数を読み書きする命令だった"
+ ],
+ "why_you": "ハードウェアの加速機能を、未対応時にソフトへ任せる「透過的な仕組み」として設計した事例です。複数の JVM に対応できる設定方式も含めて、アーキテクチャ設計の題材として読めます。",
+ "discussion": "コメントは2件で、どちらも好意的です。1件は、Jazelle は当時から目立たない存在だったが想像以上に奇妙だと驚いています。この機械で動く現代的な JVM を書きたくなったとも述べています。もう1件は、どの命令をハードウェアで実行するかがコアごとに違い、しかも有料でないと文書が手に入らなかったことが敬遠の理由だったと振り返っています。廃れた理由として、次の2点を挙げています。JIT は最適化されていないバイトコードを好んだため、javac がバイトコード段階の最適化をほぼやめたこと。そして、スタック型の命令セットは命令レベルの並列性を見つけにくく、直接実行に向かないこと。レジスタ型の Dalvik 向けに同じ仕組みを作ったらどうなるか見てみたい、という意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"70\" font-size=\"40\" text-anchor=\"middle\">Jazelle の実行の流れ</text><rect x=\"60\" y=\"260\" width=\"280\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"200\" y=\"312\" font-size=\"30\" text-anchor=\"middle\">Java</text><text x=\"200\" y=\"352\" font-size=\"30\" text-anchor=\"middle\">バイトコード</text><rect x=\"460\" y=\"260\" width=\"280\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"312\" font-size=\"30\" text-anchor=\"middle\">BXJ で</text><text x=\"600\" y=\"352\" font-size=\"30\" text-anchor=\"middle\">Jazelle へ</text><line x1=\"340\" y1=\"320\" x2=\"455\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"860\" y=\"130\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1010\" y=\"182\" font-size=\"30\" text-anchor=\"middle\">対応する命令</text><text x=\"1010\" y=\"222\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">CPU が直接実行</text><rect x=\"860\" y=\"390\" width=\"300\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"1010\" y=\"442\" font-size=\"30\" text-anchor=\"middle\">未対応の命令</text><text x=\"1010\" y=\"482\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">ハンドラ表へ</text><line x1=\"740\" y1=\"300\" x2=\"855\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"740\" y1=\"340\" x2=\"855\" y2=\"440\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"300\" y=\"520\" width=\"420\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"510\" y=\"567\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">未文書のレジスタ c4</text><text x=\"510\" y=\"607\" font-size=\"28\" text-anchor=\"middle\">隠れた命令を有効化</text><line x1=\"720\" y1=\"560\" x2=\"920\" y2=\"255\" stroke=\"#c4501a\" stroke-width=\"3\" stroke-dasharray=\"10 8\" marker-end=\"url(#a)\"/></g></svg>",
+ "diagram_caption": "対応命令は CPU が直接実行し、c4 で隠れた命令が有効になる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

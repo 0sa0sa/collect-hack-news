@@ -1,0 +1,26 @@
+{
+ "id": "cf0690106304",
+ "url": "https://ratspace.io/",
+ "title": "Rethinking the Linux desktop as a terminal multiplexer",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51047491",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:12:00Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Ratspace は、Linux のデスクトップをターミナルマルチプレクサ（1 つの画面で複数の端末を分割・切り替えて使う道具、tmux などが代表例）の発想で作り直そうとするオープンソースのプロジェクトです。公式サイトによると、グラフィカルなアプリをマルチプレクサの中で直接動かせ、端末とアプリを果てしなく広がる 1 つの作業空間に好きなように並べられるとしています。\n\nもう一つの柱が「コンポーネント」です。これは Ratatui（Rust で端末向けの画面を作るためのライブラリ）で作った専用のペイン（画面の区画）で、端末、GUI アプリ、ほかのコンポーネントと線でつなげます。サイトの例では、ブラウザで見つけた不具合のスクリーンショットをコーディングエージェント（コードを自動で書き換える AI）に渡し、同じ画面の中で修正が反映されるまでを見られる流れを紹介しています。デモには開発サーバー、Firefox、差分表示、Codex を並べた画面が出てきます。\n\nプロジェクト自身もまだ初期段階で開発中だと述べ、開発へのスポンサーを募っています。具体的な対応環境や仕組みの詳細は、本文からは分かりません。",
+ "points": [
+  "Linux デスクトップをターミナルマルチプレクサとして作り直す試み",
+  "GUI アプリを端末と同じ無限の作業空間に並べて使える",
+  "Ratatui 製のコンポーネントで端末やアプリ同士を接続できる",
+  "ブラウザの画面を AI エージェントに渡して修正する例を示している",
+  "完全なオープンソースで、まだ開発初期の段階"
+ ],
+ "why_you": "端末中心でローカルの開発環境を組む人向けの新しい開発者ツールで、AI エージェントとブラウザや端末を 1 画面で連携させる使い方を提案している点が興味トピックに合います。",
+ "discussion": "反応は懐疑的なものが目立ちます。昔の ManaGeR や Blit 端末、awesome などのタイル型ウィンドウマネージャ、Emacs の exwm、zellij と何が違うのかという指摘が多く、似た製品はすでに数多くあるという声もありました。専用の SDK でコンポーネントを作る必要がある点を普及の壁と見る意見や、端末から起動したアプリとの接続を自動で作ってほしいという提案も出ています。説明が図だけで分かりにくく動画を見せてほしい、ドキュメントが AI の書いた文章のようで読みにくいという不満もありました。一方で、見た目がよさそうで試したいという好意的な声もあります。エージェントとのやり取りは 1 つのアプリにまとまりつつあり、マルチプレクサという形自体が行き止まりかもしれないという見方も出ていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">1 つの空間で端末とアプリをつなぐ</text><rect x=\"60\" y=\"130\" width=\"1080\" height=\"500\" fill=\"#e3eeda\" rx=\"16\"/><text x=\"90\" y=\"175\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">無限の作業空間</text><rect x=\"110\" y=\"240\" width=\"280\" height=\"120\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" rx=\"10\"/><text x=\"250\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">端末</text><rect x=\"460\" y=\"240\" width=\"280\" height=\"120\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" rx=\"10\"/><text x=\"600\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">ブラウザ</text><rect x=\"810\" y=\"240\" width=\"280\" height=\"120\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" rx=\"10\"/><text x=\"950\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">AI エージェント</text><rect x=\"400\" y=\"450\" width=\"400\" height=\"120\" fill=\"#2f6b12\" rx=\"10\"/><text x=\"600\" y=\"520\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\">コンポーネント</text><line x1=\"390\" y1=\"300\" x2=\"455\" y2=\"300\" stroke=\"#17211b\" stroke-width=\"4\"/><line x1=\"740\" y1=\"300\" x2=\"805\" y2=\"300\" stroke=\"#17211b\" stroke-width=\"4\"/><line x1=\"250\" y1=\"360\" x2=\"470\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"600\" y1=\"360\" x2=\"600\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"950\" y1=\"360\" x2=\"730\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\"/></svg>",
+ "diagram_caption": "端末・アプリ・AI をコンポーネントで接続",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

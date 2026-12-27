@@ -1,0 +1,26 @@
+{
+ "id": "6f356673147e",
+ "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+ "title": "Dav1d 1.6.0 Concorde",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51071146",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:16:08Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "dav1d（VideoLANコミュニティが開発するAV1形式の動画デコーダー。VLC、FFmpeg、各種ブラウザ、多くのスマートフォンで使われている）の新版1.6.0「Concorde」が公開された。前の版1.5.5はアセンブリ（CPU命令を直接書く最適化）が中心だったが、今回は主にC言語のコード、とりわけスレッド処理の改善が中心で、137件のコミットのうち100件以上を一人の開発者が書いている。\n\n最大の変更はスケジューラ（スレッドに仕事を割り振る仕組み）の作り直し。旧版では、スレッドがタスクを取るたびに別のスレッドを起こしていた。起こされた側はロック（排他制御）を取ってキューを確認するが、たいてい仕事はなく、また眠るだけだった。新版は大部分をロックフリー（ロックを使わない並行処理）にし、仕事があるときだけスレッドを起こす。64スレッドではコンテキストスイッチ（CPUが実行中のスレッドを切り替える処理）が20分の1になり、1080p動画のデコードは32スレッドで約12%、64スレッドで約40%速くなった。以前は12スレッドを超えるとほとんど伸びず、32を超えると遅くなっていた。\n\nほかに、ほぼ逐次でしか進められない第1段階（エントロピー復号）からループフィルタ用マスクの作成を第2段階（画素の再構成）へ移し、ボトルネックを軽くした。ブロック情報の詰め方も改め、1080pでピークメモリが6〜17%減っている。x86とARM64ではアセンブリの最適化も入り、安価なスマホに多いCortex-A53/A55のような小型コアで10ビット動画が速くなった。境界外アクセスなどの不具合修正も多数入り、コマンドラインには8年目にして--helpが付いた。開発の中心は後継のdav2dに移っているが、dav1dも長く保守を続けるとしている。",
+ "points": [
+  "スケジューラをほぼロックフリーに作り直し、仕事があるときだけスレッドを起こすようにした",
+  "64スレッドでコンテキストスイッチは20分の1、デコードは約40%速くなった",
+  "4〜8スレッドの環境でも2〜3%速くなる",
+  "ループフィルタのマスク作成を逐次処理の第1段階から第2段階へ移した",
+  "ブロック情報を詰めて保存し、1080pでピークメモリを6〜17%減らした"
+ ],
+ "why_you": "一致したトピックはないが、多数のスレッドが同じロックを奪い合う問題とその解き方は、動画に限らず並行処理を扱う人には参考になる。",
+ "discussion": "コメントは全体に好意的で、細かく詰めた最適化を称える声が多い。データベースのPostgreSQLにも「起こしたスレッドが何もせず眠り直す」同じ問題があり、同様の修正をしたという指摘があり、この問題に名前はあるのか、他のプロジェクトにも応用できるのではという話も出た。一方で「AV1はハードウェアでデコードされるのにスレッド数は関係あるのか」「モニタが表示できない速度は要らない」と実用上の意味を疑う声もある。ほかに、理論上の最高速度にどこまで近いのかという疑問、AV2への対応予定を尋ねる質問、配信サービスにもっとAV1を使ってほしいという要望、コーデックの圧縮効率そのものへの愛着を語る投稿があった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">スレッドの起こし方の変更</text><rect x=\"60\" y=\"120\" width=\"500\" height=\"480\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"310\" y=\"175\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#5d6962\" text-anchor=\"middle\">1.5.5</text><rect x=\"110\" y=\"210\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#f3f3f3\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"260\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">タスクを取るたび</text><text x=\"310\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">↓ 別のスレッドを起こす</text><rect x=\"110\" y=\"360\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#f3f3f3\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ロックを取って確認</text><text x=\"310\" y=\"480\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">↓</text><rect x=\"110\" y=\"500\" width=\"400\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"310\" y=\"546\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">仕事なし・また眠る</text><rect x=\"640\" y=\"120\" width=\"500\" height=\"480\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"175\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\" text-anchor=\"middle\">1.6.0</text><rect x=\"690\" y=\"210\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"890\" y=\"260\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">仕事があるときだけ</text><text x=\"890\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">↓ スレッドを起こす</text><rect x=\"690\" y=\"360\" width=\"400\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"890\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ロックフリーで取得</text><text x=\"890\" y=\"480\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">↓</text><rect x=\"690\" y=\"500\" width=\"400\" height=\"70\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"890\" y=\"546\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">64スレッドで約40%速く</text><text x=\"600\" y=\"640\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">コンテキストスイッチは20分の1（64スレッド）</text></svg>",
+ "diagram_caption": "無駄な起こし合いをやめたスケジューラの変更",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

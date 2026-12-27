@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="100" font-size="52" font-weight="bold">BINDの設定変更でDNSSECが壊れた話</text>
+<text x="48" y="155" font-size="30" fill="#2f6b12" font-weight="bold">既定値への置き換えで鍵が変わり、検証が失敗した</text>
+<line x1="48" y1="185" x2="1232" y2="185" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="48" y="232" font-size="26" fill="#5d6962">Before：auto-dnssec maintain;（10年以上の旧設定）</text>
+<rect x="48" y="248" width="230" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="163" y="296" font-size="26" text-anchor="middle">サーバーの鍵 A</text>
+<text x="314" y="300" font-size="40" text-anchor="middle" fill="#2f6b12" font-weight="bold">=</text>
+<rect x="350" y="248" width="250" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="475" y="296" font-size="26" text-anchor="middle">レジストラの鍵 A</text>
+<line x1="612" y1="286" x2="650" y2="286" stroke="#5d6962" stroke-width="4"/>
+<polygon points="650,274 668,286 650,298" fill="#5d6962"/>
+<rect x="676" y="248" width="214" height="76" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="783" y="296" font-size="26" text-anchor="middle" fill="#2f6b12" font-weight="bold">検証 OK</text>
+
+<text x="48" y="374" font-size="26" fill="#c4501a">After：dnssec-policy default; → 鍵を自動で新しく</text>
+<rect x="48" y="390" width="230" height="76" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="163" y="438" font-size="26" text-anchor="middle" fill="#c4501a">サーバーの鍵 B</text>
+<text x="314" y="442" font-size="40" text-anchor="middle" fill="#c4501a" font-weight="bold">≠</text>
+<rect x="350" y="390" width="250" height="76" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="475" y="438" font-size="26" text-anchor="middle">レジストラの鍵 A</text>
+<line x1="612" y1="428" x2="650" y2="428" stroke="#c4501a" stroke-width="4"/>
+<polygon points="650,416 668,428 650,440" fill="#c4501a"/>
+<rect x="676" y="390" width="214" height="76" rx="10" fill="#c4501a"/>
+<text x="783" y="438" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="bold">検証失敗→停止</text>
+
+<rect x="940" y="220" width="292" height="246" rx="12" fill="#e3eeda"/>
+<text x="1086" y="320" font-size="60" text-anchor="middle" fill="#2f6b12" font-weight="bold">10年以上</text>
+<text x="1086" y="380" font-size="26" text-anchor="middle">旧設定で問題なく</text>
+<text x="1086" y="418" font-size="26" text-anchor="middle">署名を続けていた</text>
+
+<text x="48" y="516" font-size="26" fill="#5d6962">DNSSEC：DNSの応答に電子署名を付ける仕組み　レジストラ：ドメイン登録業者</text>
+
+<rect x="48" y="556" width="376" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="236" y="615" font-size="26" text-anchor="middle">既定値は自動通知が前提</text>
+<rect x="452" y="556" width="376" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="615" font-size="26" text-anchor="middle">警告から移行ガイドへ</text>
+<rect x="856" y="556" width="376" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1044" y="615" font-size="26" text-anchor="middle">従来の動作を残す道を</text>
+</g>
+</svg>

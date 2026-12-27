@@ -1,0 +1,26 @@
+{
+ "id": "fcee03f8427c",
+ "url": "https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/",
+ "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51035138",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:17:16Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "FreeBSD のセキュリティ担当やリリース責任者を務め、暗号化オンラインバックアップ Tarsnap を個人で運営する Colin Percival へのメールインタビューです。2026年10月に彼が書いたエッセイ「The Duty of a Scholar」をきっかけに行われました。2005年、彼は博士課程を半年中断して、Intel のハイパースレッディング（1つの CPU コアで2つの処理を同時に走らせる技術）に対するキャッシュのサイドチャネル攻撃（処理時間などの副次的な情報から秘密を盗む手法）の協調開示（ベンダーと時期を調整して脆弱性を公表すること）を取りまとめました。当時は義務感ではなく「ただ正しいことだった」と振り返っています。\n\n研究者の責任には段階があると彼は言います。軽い問題ならメール1通で十分です。深刻な問題や担当がはっきりしない問題では、正しい相手に伝わったかを確かめます。影響が広い問題では、利用者が自分で対処できるよう公表することもあります。ただし責任には必ず終わりがあり、「You can't force people to fix things.」と述べています。協調開示についてはむしろ悪化したとみており、仲介役のコンサルが増えて情報が早く漏れる例が出ていると指摘しています。\n\nTarsnap が小さいのは、小さいことを好むからではありません。機能を増やすと、コードが増えてバグが入りやすくなるうえ、攻撃者にできることも増えるため、守りを考え切れなくなるからだと説明しています。オープンソースとの付き合い方では、企業は早い段階からコミュニティと話すべきだと助言しています。また AI の助けで攻撃までの時間が縮んでいるので、パッチをいかに早く配れるかが以前より重要になったと語っています。",
+ "points": [
+  "2005年、博士課程を半年中断して Intel のハイパースレッディングの脆弱性開示を調整した",
+  "研究者の責任は問題の重さで変わるが必ず終わりがあり、修正を強制はできない",
+  "協調開示は形式化したが仲介業者が増え、早期の漏洩が起きるなどむしろ悪化したとみる",
+  "Tarsnap を大きくしないのは、機能追加のたびに攻撃者にできることが増えるからだという",
+  "AI で攻撃が速くなり、パッチを素早く配れることの重要性が増したと指摘する"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、脆弱性開示や小規模 SaaS の設計思想、オープンソースとの付き合い方に関心がある人には参考になる内容です。",
+ "discussion": "AI で脆弱性が見つかりやすくなり、放置してきた技術的負債と向き合わざるを得なくなった、という意見が目立ちます。これを機に修正や依存関係の更新が進み、メモリ安全でない言語（C++ など）から離れる流れが強まるという楽観的な見方もありました。一方で、セキュリティコンサルは脆弱性を実際に見つけている当事者であり「仲介業者」と呼ぶのは不当だ、という反論が出ています。scrypt（大量のメモリを要求して総当たり攻撃を高くつかせる鍵導出方式）を考案した功績を評価する声や、過去の C のバグや態度を批判する声もあり、人物への評価は分かれています。記事の地の文に LLM 的な言い回しがあって気になる、という指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">脆弱性を見つけた研究者の責任</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><rect x=\"60\" y=\"170\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"237\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">軽い問題</text><rect x=\"440\" y=\"170\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"222\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">深刻・担当が</text><text x=\"600\" y=\"258\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">あいまい</text><rect x=\"820\" y=\"170\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"980\" y=\"237\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">影響が広い</text><line x1=\"220\" y1=\"285\" x2=\"220\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"600\" y1=\"285\" x2=\"600\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"980\" y1=\"285\" x2=\"980\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"60\" y=\"340\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"407\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">メール1通</text><rect x=\"440\" y=\"340\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"392\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">正しい相手に</text><text x=\"600\" y=\"428\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">伝わったか確認</text><rect x=\"820\" y=\"340\" width=\"320\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"392\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">利用者のために</text><text x=\"980\" y=\"428\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">公表する</text><rect x=\"60\" y=\"520\" width=\"1080\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"582\" font-size=\"32\" fill=\"#c4501a\" text-anchor=\"middle\">どの場合も責任には終わりがある：修正は強制できない</text></g></svg>",
+ "diagram_caption": "問題の重さに応じた研究者の責任とその終わり",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

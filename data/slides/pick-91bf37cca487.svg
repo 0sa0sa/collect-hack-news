@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="112" font-size="52" font-weight="700">宇宙でSSDを自己回復させる技術</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">Kioxiaが軌道上の放射線エラーに対応するSSD回復技術を開発</text>
+<rect x="64" y="210" width="300" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="214" y="270" font-size="30" font-weight="700" text-anchor="middle" fill="#c4501a">書き込みで劣化</text>
+<text x="214" y="316" font-size="26" text-anchor="middle" fill="#5d6962">フラッシュメモリ</text>
+<line x1="380" y1="280" x2="472" y2="280" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="490" y="210" width="300" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="270" font-size="30" font-weight="700" text-anchor="middle">高温の期間</text>
+<text x="640" y="316" font-size="26" text-anchor="middle" fill="#5d6962">熱アニーリング</text>
+<line x1="806" y1="280" x2="898" y2="280" stroke="#2f6b12" stroke-width="5" marker-end="url(#ah)"/>
+<rect x="916" y="210" width="300" height="140" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1066" y="270" font-size="30" font-weight="700" text-anchor="middle" fill="#2f6b12">特性が回復</text>
+<text x="1066" y="316" font-size="26" text-anchor="middle" fill="#5d6962">劣化を戻す</text>
+<text x="64" y="398" font-size="26" fill="#5d6962">熱アニーリング＝加熱して素子の劣化を回復させる現象</text>
+<text x="64" y="442" font-size="26" fill="#c4501a" font-weight="700">課題：当時の手法は回復処理で保存データも消えた</text>
+<line x1="64" y1="476" x2="1216" y2="476" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="80" cy="532" r="8" fill="#2f6b12"/>
+<text x="104" y="542" font-size="28">本文未取得、タイトルとコメントのみ</text>
+<circle cx="80" cy="588" r="8" fill="#2f6b12"/>
+<text x="104" y="598" font-size="28">約14年前の熱アニーリングに近い</text>
+<circle cx="80" cy="644" r="8" fill="#2f6b12"/>
+<text x="104" y="654" font-size="28">新しいのは加熱回復の部分との見方</text>
+<rect x="880" y="496" width="336" height="176" rx="12" fill="#e3eeda"/>
+<text x="1048" y="540" font-size="26" text-anchor="middle" fill="#5d6962">熱アニーリング報告</text>
+<text x="1048" y="618" font-size="64" font-weight="700" text-anchor="middle" fill="#2f6b12">約14年前</text>
+<text x="1048" y="658" font-size="26" text-anchor="middle" fill="#5d6962">コメントより</text>
+</g>
+</svg>

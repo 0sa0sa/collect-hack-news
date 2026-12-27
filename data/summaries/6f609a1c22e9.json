@@ -1,0 +1,26 @@
+{
+ "id": "6f609a1c22e9",
+ "url": "https://abhinavomprakash.com/posts/cmu-15445-intro-to-database-systems-project-2/",
+ "title": "Self-study - CMU Intro to Database Systems Project 2 BPlusTree",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/sis64k/self_study_cmu_intro_database_systems",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:12:36Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "筆者は2026年8月半ばから「データベース中心の生活」を始め、カーネギーメロン大学（CMU）の講義「Intro to Database Systems」の課題を独学で進めている。この記事は全4回のうちの2回目で、B+木（データベースの索引によく使われる、葉に値を順に並べた平衡木）を実装する課題を扱う。10月10日から12月10日まで2か月かかり、筆者はこれまでで最も難しい開発だったと振り返る。実装したのは挿入、削除、トゥームストーン（削除済みを示す印）、ラッチ・クラビング（親から子へロックを掴み替えながら木を降りる並行制御）、索引イテレータの5つ。\n\n設計では、葉と内部ノードの両方に左隣を指す prev_page_id を持たせた。逆向きの走査や併合が楽になると考えたためだが、ノードを1つ足すたびに自分・新ノード・右隣の3つを更新しなければならなくなった。最後にリーダーボード用のテストだけがセグフォルトしたのは、この更新を1か所忘れていたのが原因だった。トゥームストーンはキーではなく位置の番号で記録する仕様なので、分割や併合でキーが動くたびに番号を直す必要があり、全体が複雑になったという。\n\n並行制御のうち、筆者が最も苦労したのは削除時の楽観的な降下だった。読み取りロックを手放してから書き込みロックを取るまでの間に、別のスレッドがノードを変えることがある。そのため書き込みロックを取った後で、変更してよいかの確認をやり直す必要がある。筆者はこのことに後から気付いた。デバッグのコツとして、キーに100や200を使って位置の番号と見分けること、可視化ツールを早くから使うことを挙げている。コードは自分で手書きし、LLMはデバッグの手伝いと、ブラウザで木を表示するツール作りに使った。",
+ "points": [
+  "CMUのデータベース講義の課題を独学で進めるシリーズの第2回で、B+木の実装を扱う",
+  "左隣へのポインタを足したことで、分割のたびに3ノードの更新が必要になり、不具合の原因になった",
+  "トゥームストーンを位置番号で持つ仕様のため、分割や併合のたびに番号の付け直しが必要だった",
+  "ロックを読み取りから書き込みへ取り直した後は、変更してよいかの確認をやり直す必要がある",
+  "コードは手書きで、LLMはデバッグとブラウザ用の木の可視化ツール作りに使った"
+ ],
+ "why_you": "B+木と、ロックを使った並行制御はデータベースの中核なので、インフラの土台にある仕組みを実装する側から理解する助けになります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker><marker id='b' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#c4501a'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>葉を分割すると3つのノードを更新</text><rect x='80' y='250' width='280' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='220' y='328' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>元のノード</text><rect x='460' y='250' width='280' height='130' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3' stroke-dasharray='10 6'/><text x='600' y='328' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>新しいノード</text><rect x='840' y='250' width='280' height='130' rx='12' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='980' y='328' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>右隣のノード</text><line x1='360' y1='280' x2='452' y2='280' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><line x1='740' y1='280' x2='832' y2='280' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><line x1='460' y1='350' x2='368' y2='350' stroke='#c4501a' stroke-width='4' marker-end='url(#b)'/><line x1='840' y1='350' x2='748' y2='350' stroke='#c4501a' stroke-width='4' marker-end='url(#b)'/><text x='600' y='470' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>緑: 次へのポインタ</text><text x='600' y='520' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>橙: 追加した前へのポインタ</text><text x='600' y='600' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>右隣の前ポインタの更新漏れでクラッシュ</text></svg>",
+ "diagram_caption": "前へのポインタを足すと、分割で更新すべき箇所が増える",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

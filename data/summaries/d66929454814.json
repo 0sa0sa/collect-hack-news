@@ -1,0 +1,26 @@
+{
+ "id": "d66929454814",
+ "url": "https://stryker-mutator.io/docs/",
+ "title": "Stryker – What is mutation testing?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51071138",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:10:10Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "この記事は、テスト自動化ツール Stryker の公式ドキュメントにある「ミューテーションテスト（変異テスト）」の入門ページです。ミューテーションテストとは、本番コードにわざと小さなバグ（変異体、ミュータント）を自動で入れ、そのたびに既存のユニットテストを走らせる手法です。テストが失敗すれば変異体は「撃退（killed）」、通ってしまえば「生存（survived）」と判定されます。撃退できた割合が高いほど、テストがバグを見つける力が高いと考えます。\n\nページでは、コードカバレッジ（テストがコードのどこを実行したかの割合）との違いも説明しています。カバレッジでは、アサーション（結果の検証）のないテストでも数字が上がります。そのため、テストが本当に誤りを見つけられるかまでは分かりません。例として、18 歳以上かを判定する `user.age >= 18` が挙がっています。Stryker はこれを `> 18`、`< 18`、常に `true`、常に `false` などに書き換えます。常に `true` にした変異体が生き残れば、18 歳未満を確かめるテストが足りないと分かる、という流れです。\n\nStryker は同じ設計思想で 3 つのプラットフォームに対応しているとしています。書き換えるのはソースコードだけなので誤検知が出ない、とも説明しています。結果は、どこをどう変えたかを示すテキストレポートなど、いくつかの形式で出せます。",
+ "points": [
+  "コードに自動で小さなバグを入れ、テストがそれを検出できるかを調べる手法",
+  "テストが失敗すれば変異体は撃退、通れば生存で、撃退率が高いほど良い",
+  "カバレッジでは分からない「検証の甘いテスト」を見つけられる",
+  "age >= 18 の例では、常に true の変異体が生き残り、テスト不足を示す",
+  "Stryker は 3 つのプラットフォームに対応し、ソースだけを書き換える"
+ ],
+ "why_you": "テストの品質そのものを測る手法なので、「テスト・品質・仕様」に関心がある読者にとって、カバレッジの次に考えたい指標の入門になります。",
+ "discussion": "評価は分かれています。肯定的な意見では、AI が書いたテストが本当に役立つかを確かめる手段として、いまこそ有用だという声が目立ちます。AI を使った開発の流れに取り入れてうまくいったという報告や、新しく書いたテストが失敗しうるかを手で一度確かめる使い方を勧める声もあります。形式検証（仕様を数学的に証明する手法）の抜けを見つけるのにも使えるという指摘がありました。否定的な意見では、多くのプロジェクトには過剰だという声、実行に時間がかかりすぎるという悩み、テストが実装の細部に縛られて保守しにくくなるという懸念が出ています。ほかに、Java 向けの同種ツール pitest の紹介や、E2E テストや結合テストにも使えないかという関心も寄せられていました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">ミューテーションテストの流れ</text><rect x=\"60\" y=\"140\" width=\"300\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"210\" y=\"205\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">元のコード</text><text x=\"210\" y=\"255\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">age &gt;= 18</text><rect x=\"450\" y=\"140\" width=\"300\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"205\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">変異体を作る</text><text x=\"600\" y=\"255\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">age &gt; 18 など</text><rect x=\"840\" y=\"140\" width=\"300\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"990\" y=\"205\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\">テストを実行</text><text x=\"990\" y=\"255\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">変異体ごとに</text><line x1=\"360\" y1=\"215\" x2=\"442\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"750\" y1=\"215\" x2=\"832\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"960\" y1=\"290\" x2=\"660\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><line x1=\"1000\" y1=\"290\" x2=\"1000\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ah)\"/><rect x=\"430\" y=\"400\" width=\"360\" height=\"160\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"610\" y=\"465\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2f6b12\">テストが失敗</text><text x=\"610\" y=\"515\" font-size=\"28\" text-anchor=\"middle\">撃退＝テストが有効</text><rect x=\"830\" y=\"400\" width=\"330\" height=\"160\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"995\" y=\"465\" font-size=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c4501a\">テストが成功</text><text x=\"995\" y=\"515\" font-size=\"28\" text-anchor=\"middle\">生存＝テスト不足かも</text><text x=\"600\" y=\"630\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">生き残りが多いほどテストに穴</text></g></svg>",
+ "diagram_caption": "わざとバグを入れ、テストが見抜けるかを確かめる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

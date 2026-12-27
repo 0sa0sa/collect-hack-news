@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="bold">ESP32で作る丸型車載メーター</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12">OBDの車両データと自前描画のオフライン地図を丸い画面に表示</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="215" width="400" height="110" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="260" font-size="28" font-weight="bold">OBDアダプター</text>
+<text x="72" y="302" font-size="26" fill="#5d6962">車の診断端子から読む</text>
+
+<rect x="48" y="345" width="400" height="110" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="390" font-size="28" font-weight="bold">Androidアプリ</text>
+<text x="72" y="432" font-size="26" fill="#5d6962">現在地と次の曲がり角</text>
+
+<rect x="48" y="475" width="400" height="110" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="520" font-size="28" font-weight="bold">SDカード</text>
+<text x="72" y="562" font-size="26" fill="#5d6962">オフライン地図データ</text>
+
+<line x1="452" y1="270" x2="528" y2="328" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="452" y1="400" x2="502" y2="400" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="452" y1="530" x2="528" y2="472" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<circle cx="640" cy="400" r="130" fill="#17211b"/>
+<circle cx="640" cy="400" r="118" fill="none" stroke="#2f6b12" stroke-width="6"/>
+<text x="640" y="362" font-size="26" fill="#e3eeda" text-anchor="middle">ESP32-S3</text>
+<text x="640" y="412" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">丸型画面</text>
+<text x="640" y="456" font-size="26" fill="#e3eeda" text-anchor="middle">16種の表示</text>
+
+<rect x="810" y="215" width="422" height="170" rx="14" fill="#e3eeda"/>
+<text x="840" y="310" font-size="80" font-weight="bold" fill="#2f6b12">227MB</text>
+<text x="840" y="358" font-size="26" fill="#5d6962">北カリフォルニア全体の地図</text>
+
+<circle cx="826" cy="432" r="8" fill="#2f6b12"/>
+<text x="846" y="442" font-size="26">Bluetooth LEで車の値を読む</text>
+<circle cx="826" cy="492" r="8" fill="#2f6b12"/>
+<text x="846" y="502" font-size="26">ネットなしで地図を描画</text>
+<circle cx="826" cy="552" r="8" fill="#c4501a"/>
+<text x="846" y="562" font-size="26" fill="#c4501a">Bluetoothにペアリングなし</text>
+
+<text x="48" y="652" font-size="26" fill="#5d6962">速度・回転数・温度・燃料などを表示／PCのシミュレーターで実機なしでも試せる</text>
+</g>
+</svg>

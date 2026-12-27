@@ -1,0 +1,26 @@
+{
+ "id": "a9eadf613886",
+ "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+ "title": "New stool test detects 90% of colorectal cancer cases",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51076855",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:17:47Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "ジュネーブ大学の研究チームが、便（大便）のサンプルに含まれる腸内細菌を手がかりに大腸がんを見つける方法を発表した。大学の発表をもとにした記事で、論文は Cell Host & Microbe に載っている。大腸がんは世界のがん死因の2位で、早く見つかれば治療の効果が高い。しかし大腸内視鏡検査（肛門からカメラを入れて腸の中を直接見る検査）は費用がかかり、体への負担も大きい。そのため受診をためらう人が多いことが課題とされている。\n\n研究の要は「亜種」という単位で細菌を分けたことにある。種で分けると機能の違いが見えず、株で分けると人ごとの差が大きすぎる。そこで中間の亜種に着目し、機械学習（大量のデータからパターンを見つける AI の手法）でヒト腸内細菌の亜種カタログを初めて網羅的に作った。これを既存の臨床データと組み合わせてモデルを学習させたところ、便の細菌情報だけでがんの症例の90%を検出できた。研究者は、内視鏡の94%に近く、既存の非侵襲的（体を傷つけない）検査より優れているとしている。\n\nただし記事は、がんでない人を誤って陽性と判定する割合（特異度）を示していない。研究チームは内視鏡を置き換えるのではなく、最初のふるい分けに使うことを想定している。今後はジュネーブ大学病院と臨床試験を行い、どの病期や病変を検出できるかを確かめる予定だ。",
+ "points": [
+  "便の腸内細菌を「亜種」単位で分析し、大腸がんの兆候を見つける手法",
+  "機械学習でヒト腸内細菌の亜種カタログを初めて網羅的に作った",
+  "がん症例の90%を検出したとしているが、記事に特異度の記載はない",
+  "内視鏡の代わりではなく、精密検査が必要な人を選ぶ一次検査として想定",
+  "ジュネーブ大学病院と臨床試験を準備し、検出できる病期や病変を確かめる"
+ ],
+ "why_you": "一致した興味トピックはないが、機械学習を医療診断に使う例として、性能指標の読み方を考える材料になる。",
+ "discussion": "批判的な意見が大半を占めた。多くのコメントは、検出率（感度）だけでは意味がなく、偽陽性率や特異度も示すべきだと指摘した。ある投稿者は公開リポジトリから自分で計算し直し、感度90%のときの特異度は約33%で、がんでない人の3人に2人が陽性になると報告している。既存の便検査 Cologuard のほうが数値で上回るという声もあった。また、内視鏡はがんになる前のポリープをその場で取り除けるが、便検査はがんになってから見つけるものだという違いも繰り返し挙げられ、「内視鏡を受けるべき」という意見が多かった。一方で、政府が50歳から便検査キットを郵送する制度を評価し、受診のハードルを下げる効果を肯定する声もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">便の細菌から大腸がんを見つける流れ</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"40\" y=\"170\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"160\" y=\"248\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">便サンプル</text><rect x=\"330\" y=\"170\" width=\"260\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"460\" y=\"228\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">細菌を</text><text x=\"460\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">亜種で分類</text><rect x=\"640\" y=\"170\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"760\" y=\"248\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">機械学習</text><rect x=\"930\" y=\"170\" width=\"230\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"1045\" y=\"228\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">がん症例の</text><text x=\"1045\" y=\"268\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">90%を検出</text><line x1=\"282\" y1=\"235\" x2=\"326\" y2=\"235\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"592\" y1=\"235\" x2=\"636\" y2=\"235\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"882\" y1=\"235\" x2=\"926\" y2=\"235\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"40\" y=\"380\" width=\"540\" height=\"220\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">想定される使い方</text><text x=\"310\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">便検査でふるい分け</text><text x=\"310\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">陽性なら内視鏡で確認</text><rect x=\"620\" y=\"380\" width=\"540\" height=\"220\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"440\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">記事にない情報</text><text x=\"890\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">特異度（偽陽性の率）</text><text x=\"890\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">臨床試験はこれから</text></svg>",
+ "diagram_caption": "亜種単位の細菌分析と機械学習による一次検査の構想",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

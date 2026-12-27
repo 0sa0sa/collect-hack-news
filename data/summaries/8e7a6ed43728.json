@@ -1,0 +1,26 @@
+{
+ "id": "8e7a6ed43728",
+ "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html",
+ "title": "My blog does not have DNSSEC any more (or, a case study in how not to handle configuration changes)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/oirdib/my_blog_does_not_have_dnssec_any_more_case",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:17:10Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Rust の開発者としても知られるブログ筆者が、自分のドメインの DNSSEC（DNS の応答に電子署名を付け、改ざんを検出できるようにする仕組み）をやむなく無効にした経緯を書いた記事です。筆者は 10 年以上、ネームサーバーソフト BIND で `auto-dnssec maintain;` という設定を使い、作った鍵をレジストラ（ドメインの登録業者）に登録したまま、問題なく署名を続けてきました。\n\nところが BIND でこの設定項目が廃止され、OS を更新したときに使えなくなりました。ドキュメントには `dnssec-policy` に移るようにとしか書かれておらず、筆者は例にならって `dnssec-policy default;` に置き換えました。しかしこの既定ポリシーは新しい鍵を自動で作り、古い鍵を使わなくなります。サーバーの鍵とレジストラに登録した鍵が食い違ったため、ドメインの DNSSEC 検証が失敗するようになりました。古い鍵で署名を続ける方法がすぐには見つからず、筆者はレジストラに頼んで DNSSEC を止めました。\n\n筆者は、新しい既定値は鍵の更新を親ゾーン（上位のドメイン）へ自動で伝える仕組みがあってはじめて成り立つもので、小さな運用では多くの場合その前提が成り立たないと指摘します。そのうえで、機能を廃止するときは移行ガイドを用意して廃止の警告から直接案内すること、既存の利用者が今までどおり動かし続けられる簡単な方法を残すこと、危険な既定値には目立つ警告を出すことを開発者に求めています。",
+ "points": [
+  "BIND が auto-dnssec を廃止し、筆者は dnssec-policy default へ置き換えた",
+  "既定ポリシーが鍵を勝手に新しくし、レジストラに登録した鍵と合わなくなった",
+  "その結果 DNSSEC の検証が失敗し、筆者はレジストラ経由で DNSSEC を無効にした",
+  "新しい既定値は、鍵を親ゾーンへ自動で伝える仕組みがあることを前提にしている",
+  "筆者は、移行ガイドと既存の動作を保つ方法、目立つ警告を用意するよう求めている"
+ ],
+ "why_you": "一致したトピックはありませんが、サーバー運用で設定項目が廃止されたときに起きる落とし穴の具体例として、ソフトウェアを運用する人にも開発する人にも参考になります。",
+ "discussion": "コメントは 2 件だけです。1 件は、自分も dnssec-policy への移行で、それまでと同じ動作を保つのにとても苦労したと同意し、移行について書いた別の記事を紹介しています。もう 1 件は、3 年間も廃止の警告が出ていた点に触れ、問題なく動いているあいだは、ソフトが利用者にわざわざ設定を変えさせるのは難しいことを示す話だと見ています。筆者だけを責める内容ではなく、廃止の警告だけでは利用者は動かないという、運用でよくある問題として受け止められています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">設定の置き換えで DNSSEC が壊れた流れ</text><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"140\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">auto-dnssec</text><text x=\"220\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">古い鍵で署名</text><rect x=\"440\" y=\"140\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">dnssec-policy</text><text x=\"600\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">default に変更</text><rect x=\"820\" y=\"140\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"980\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">新しい鍵を</text><text x=\"980\" y=\"250\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">自動で作成</text><line x1=\"382\" y1=\"215\" x2=\"434\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"762\" y1=\"215\" x2=\"814\" y2=\"215\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"120\" y=\"400\" width=\"420\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"330\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">レジストラ側は</text><text x=\"330\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">古い鍵のまま</text><rect x=\"660\" y=\"400\" width=\"420\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"870\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">鍵が食い違い</text><text x=\"870\" y=\"510\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">検証が失敗</text><line x1=\"980\" y1=\"292\" x2=\"900\" y2=\"394\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"542\" y1=\"475\" x2=\"654\" y2=\"475\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">結果: 筆者は DNSSEC を無効にした</text></svg>",
+ "diagram_caption": "既定ポリシーが鍵を新しくし、登録済みの鍵と合わなくなった",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

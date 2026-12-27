@@ -1,0 +1,26 @@
+{
+ "id": "8e11256921df",
+ "url": "https://github.com/zhengnanli/round-gauge",
+ "title": "Show HN: An ESP32 Car Gauge",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51069573",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:12:11Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Round Gauge は、車の送風口の横に付ける丸い小型画面のメーターを自作するためのオープンソースプロジェクトです。Waveshare 製の ESP32-S3 ボード（Wi-Fi・Bluetooth 内蔵の小型マイコン）を使います。466×466 ピクセルの丸い AMOLED 画面に、16 種類の表示画面（フェイス）を切り替えて出せます。表示できるのは速度、エンジン回転数、ブースト圧、ギア、各部の温度、燃料などです。データは Bluetooth LE（省電力型の Bluetooth）で接続した OBD アダプター（車の診断端子から情報を読む機器）から取ります。ほかに、ボードの加速度センサーを使った G メーターや、タイヤ空気圧の警告（Ford 車のみ）もあります。\n\nもう一つの目玉はオフライン地図です。OpenStreetMap のデータを PMTiles（地図タイルを 1 ファイルにまとめる公開形式）に変換して SD カードに入れると、ボードが自分で道路を描画します。北カリフォルニア全体で 227 MB です。ボードには衛星測位の受信機がないため、現在地は Android アプリから送ります。アプリは Google マップの通知を読み、次に曲がる方向・距離・到着時刻も伝えます。カードに入っていない地域の道路は、アプリが OpenFreeMap から取得して送ります。\n\n作者は 2025 年型 Ford Mustang EcoBoost 向けに作ったと説明しています。速度や温度などの標準的な値はほかの車でも動くはずですが、タイヤ空気圧と変速機の温度は Ford 専用の要求を使っています。PC 上で同じ画面を動かすシミュレーターとテスト用ツールも付いています。なお README は、ゲージの Bluetooth サービスにペアリングがないことを明記しています。",
+ "points": [
+  "ESP32-S3 の丸型 AMOLED ボードで、16 種類の車載メーター画面を切り替えて表示する",
+  "車のデータは Bluetooth LE 接続の OBD アダプター（ELM327 互換）から読む",
+  "SD カードの PMTiles 形式の OpenStreetMap データで、ネット接続なしに地図を描く",
+  "現在地と次の曲がり角は、Google マップの通知を読む Android アプリが送る",
+  "Ford 車向けの作りで、ゲージ側の Bluetooth にはペアリングがないと明記されている"
+ ],
+ "why_you": "ESP-IDF でのビルド、PC 上のシミュレーター、偽の OBD アダプターを使ったテストなど、実機なしでもローカルで開発・検証できる工夫が多く、開発者ツールやローカル実行に関心のある読者に参考になります。",
+ "discussion": "評価は割れています。批判で多かったのは「実車で試していない」という点です。ある時点で「まだ車でテストしていない」という注記があったらしく、作るだけなら簡単になった今は実機で試してから公開すべきだ、本当に難しい不具合は車に付けてから出てくる、という声が出ました。その後「当然動く」という更新報告もあります。セキュリティ面では、ペアリングなしで誰でも接続できる点を挙げ、データを覗かれたり、接続し続けられてバッテリーを消耗させられたりする危険を指摘する意見がありました。技術面では、GPU のない環境で地図を回転させる難しさが話題になりました。似たプロジェクトの紹介や、ESP32 を使わずスマホアプリで作ればよいという代案、バイクでも使えるかという質問も寄せられています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">Round Gauge のデータの流れ</text><rect x=\"60\" y=\"140\" width=\"360\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"240\" y=\"190\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">OBD アダプター</text><text x=\"240\" y=\"230\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">速度・回転数など</text><rect x=\"60\" y=\"300\" width=\"360\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"240\" y=\"350\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">Android アプリ</text><text x=\"240\" y=\"390\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">現在地・次の曲がり角</text><rect x=\"60\" y=\"460\" width=\"360\" height=\"110\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"240\" y=\"510\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">microSD カード</text><text x=\"240\" y=\"550\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">PMTiles 地図</text><line x1=\"430\" y1=\"195\" x2=\"760\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"560\" y=\"220\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">BLE</text><line x1=\"430\" y1=\"355\" x2=\"750\" y2=\"355\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"560\" y=\"340\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">BLE</text><line x1=\"430\" y1=\"515\" x2=\"760\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"540\" y=\"510\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">読み込み</text><circle cx=\"930\" cy=\"355\" r=\"165\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"8\"/><text x=\"930\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\" text-anchor=\"middle\">ESP32-S3</text><text x=\"930\" y=\"380\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">丸型画面</text><text x=\"930\" y=\"420\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">16 の表示画面</text><text x=\"930\" y=\"610\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">BLE はペアリングなし</text></svg>",
+ "diagram_caption": "3 つの情報源から丸型メーターへデータが集まる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

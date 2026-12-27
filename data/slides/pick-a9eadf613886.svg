@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="108" font-size="52" font-weight="700">便の腸内細菌で大腸がんを見つける</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">便の細菌を「亜種」で分析し、がん症例の90%を検出</text>
+
+<rect x="48" y="212" width="230" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="163" y="282" font-size="28" font-weight="700" text-anchor="middle">便サンプル</text>
+<text x="163" y="326" font-size="26" fill="#5d6962" text-anchor="middle">体を傷つけない</text>
+
+<line x1="284" y1="292" x2="331" y2="292" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="339" y="212" width="230" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="454" y="282" font-size="28" font-weight="700" text-anchor="middle">亜種で分類</text>
+<text x="454" y="326" font-size="26" fill="#5d6962" text-anchor="middle">種と株の中間</text>
+
+<line x1="575" y1="292" x2="622" y2="292" stroke="#2f6b12" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="630" y="212" width="230" height="160" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="745" y="282" font-size="28" font-weight="700" text-anchor="middle">AIで一次判定</text>
+<text x="745" y="326" font-size="26" fill="#5d6962" text-anchor="middle">陽性なら内視鏡</text>
+
+<rect x="920" y="212" width="312" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1076" y="300" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">90%</text>
+<text x="1076" y="350" font-size="26" fill="#5d6962" text-anchor="middle">がん症例の検出率</text>
+<text x="1076" y="404" font-size="26" fill="#5d6962" text-anchor="middle">内視鏡は94%</text>
+
+<line x1="48" y1="436" x2="1232" y2="436" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="66" cy="491" r="10" fill="#2f6b12"/>
+<text x="92" y="501" font-size="28">亜種カタログをAIで初めて網羅的に作成</text>
+<circle cx="66" cy="561" r="10" fill="#c4501a"/>
+<text x="92" y="571" font-size="28" fill="#c4501a">誤陽性の割合（特異度）は記事に記載なし</text>
+<circle cx="66" cy="631" r="10" fill="#2f6b12"/>
+<text x="92" y="641" font-size="28">内視鏡の代わりでなく一次ふるい分け用</text>
+</g>
+</svg>

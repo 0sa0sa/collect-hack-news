@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">Luaを実行するフォント Moonotype</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">文字の置換ルールだけで、JavaScriptなしにLuaを実行する</text>
+<rect x="48" y="216" width="300" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="198" y="288" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">1行のLuaコード</text>
+<text x="198" y="334" font-size="26" fill="#5d6962" text-anchor="middle">利用者が書く</text>
+<line x1="356" y1="296" x2="430" y2="296" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="440" y="216" width="400" height="160" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="640" y="288" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">フォントの置換ルール</text>
+<text x="640" y="334" font-size="26" fill="#5d6962" text-anchor="middle">文字の形を差し替える規則</text>
+<line x1="848" y1="296" x2="922" y2="296" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="932" y="216" width="300" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1082" y="288" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">実行結果を描画</text>
+<text x="1082" y="334" font-size="26" fill="#5d6962" text-anchor="middle">コードの下に表示</text>
+<text x="640" y="424" font-size="26" fill="#5d6962" text-anchor="middle">ブラウザが文字を並べる処理の中で実行される</text>
+<line x1="48" y1="456" x2="1232" y2="456" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="62" cy="511" r="7" fill="#2f6b12"/>
+<text x="84" y="521" font-size="28" fill="#17211b">迷路やスネークゲームが動く</text>
+<circle cx="62" cy="576" r="7" fill="#2f6b12"/>
+<text x="84" y="586" font-size="28" fill="#17211b">入力ごとに最初から再実行</text>
+<circle cx="62" cy="641" r="7" fill="#c4501a"/>
+<text x="84" y="651" font-size="28" fill="#17211b">1行・数値10桁までの制約</text>
+<rect x="780" y="478" width="452" height="194" rx="14" fill="#e3eeda"/>
+<text x="1006" y="598" font-size="120" font-weight="700" fill="#2f6b12" text-anchor="middle">0</text>
+<text x="1006" y="648" font-size="26" fill="#17211b" text-anchor="middle">紹介ページのJavaScript</text>
+</g>
+</svg>

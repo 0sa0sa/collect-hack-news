@@ -1,0 +1,26 @@
+{
+ "id": "38739d81d695",
+ "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+ "title": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/cpcpn4/shardstow_offline_neural_ebook_vault",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:13:52Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "ShardStowは、Rustで書かれたオフラインの電子書籍保管庫です。数GBの蔵書を安価なUSBメモリに詰め込み、LinuxやAndroidのスマートフォン（USB-C OTG接続）から検索・閲覧・書き出しができます。圧縮には、著者が独自に学習させた約4,090万パラメータの言語モデルと算術符号（予測された確率に応じて少ないビット数で記録する方式）を使います。読み出し側は浮動小数点もmmap（ファイルをメモリに直接対応させる仕組み）もGPUも使わず、整数演算だけで動きます。\n\n著者の5,676冊（正規化後3.41GB）は約627MBに収まりました。辞書付きzstd -19の約1,155MBより45.7%小さいとしています。ただし、モデルは同じ蔵書の約16%で学習されています。学習に使っていない20冊で測っても1文字あたり約1.41ビットだった、と著者は書いています。復元した章はすべて、GPU、x86、ARMのどれで処理してもSHA-256（データの指紋のようなハッシュ値）で元と完全に一致することを確認したそうです。\n\n記事の後半は、開発中に効いた4つの発見です。量子化（重みを8ビット整数などに丸めること）の誤差の原因は重みではなく確率表の上限にありました。デスクトップの速度は計算性能ではなくキャッシュとメモリ帯域が決めており、複数の章をまとめて復号すると約2倍速くなりました。読み取り専用のAndroid環境でも、データベースへの小さな書き込みをメモリ上で吸収してコピーせずに開けるようにしました。発熱で遅くなったコアを他のコアが待ち続ける問題は、待機方式を変えて解消しました。それでも復号はzstdよりずっと遅く、小説1冊にPCで十数秒、スマホで1.5〜3分かかります。",
+ "points": [
+  "独自の小型言語モデルと算術符号で、5,676冊を約627MBのUSB保管庫に収めた",
+  "辞書付きzstd -19より45.7%小さいが、評価データの一部は学習に使われている",
+  "整数演算だけで復号し、GPU・x86・ARMのどれでもSHA-256で完全一致を確認",
+  "速度を決めていたのはメモリ帯域で、章をまとめて復号すると約2倍速くなった",
+  "復号はzstdより桁違いに遅く、スマホでは小説1冊に1.5〜3分かかる"
+ ],
+ "why_you": "機械学習モデルを圧縮器として実用化した例です。量子化の誤差の調べ方や、CPUとスマホでの推論の高速化など、MLを実機で動かすときの勘所が具体的に書かれています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='75' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>ShardStow の流れと圧縮結果</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='40' y='150' width='200' height='130' rx='12' fill='#e3eeda'/><text x='140' y='208'>電子書籍</text><text x='140' y='248'>5,676冊</text><rect x='270' y='150' width='200' height='130' rx='12' fill='#e3eeda'/><text x='370' y='208'>Markdown</text><text x='370' y='248'>に正規化</text><rect x='500' y='150' width='200' height='130' rx='12' fill='#2f6b12'/><text x='600' y='208' fill='#ffffff'>整数モデル</text><text x='600' y='248' fill='#ffffff'>で符号化</text><rect x='730' y='150' width='200' height='130' rx='12' fill='#e3eeda'/><text x='830' y='208'>USBの</text><text x='830' y='248'>保管庫</text><rect x='960' y='150' width='200' height='130' rx='12' fill='#e3eeda'/><text x='1060' y='208'>スマホ・PC</text><text x='1060' y='248'>で復元</text></g><g stroke='#5d6962' stroke-width='4' fill='none'><path d='M242 215 L266 215'/><path d='M472 215 L496 215'/><path d='M702 215 L726 215'/><path d='M932 215 L956 215'/></g><text x='600' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>全章がSHA-256でビット単位一致</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'><text x='60' y='450'>辞書付きzstd</text><rect x='330' y='415' width='700' height='50' fill='#5d6962'/><text x='1045' y='450'>1,155MB</text><text x='60' y='560'>ShardStow</text><rect x='330' y='525' width='380' height='50' fill='#2f6b12'/><text x='725' y='560'>627MB</text></g><text x='600' y='640' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>ただし復号はずっと遅い</text></svg>",
+ "diagram_caption": "神経圧縮の流れと、zstdとの保管庫サイズの比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

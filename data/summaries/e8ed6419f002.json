@@ -1,0 +1,26 @@
+{
+ "id": "e8ed6419f002",
+ "url": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/",
+ "title": "Rust’s LLM policy doesn’t work",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/e7py4w/rust_s_llm_policy_doesn_t_work",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:10:58Z",
+ "status": "ok",
+ "reading_minutes": 17,
+ "summary": "Rustプロジェクトに関わる筆者が、Rustで導入されたLLM（大規模言語モデル）利用方針は実態をほとんど変えていないと論じる記事。筆者はまず、Rustは型やボローチェッカー（メモリ安全性を検査する仕組み）のおかげで、正しく見えるコードが実際に正しい可能性の高い言語だとする。そのためLLMによる総当たり的なコーディングと相性がよいと位置づける。そのうえで、規則は書く人・取り締まる人・解釈する人の三者で実質的に形づくられるという見方を示す。この見方から、方針は既にあった暗黙のルールを明文化したにすぎないと指摘する。\n\n具体的には、頼まれていないLLM製の変更は閉じられ、知り合いのレビュアーと事前に話がついていれば通る。これは方針以前からの慣行がそのまま書かれただけだという。レビュー担当の多くはLLMの影響を嫌う一方、方針作りにはレビューをしないLLM好きの人が多く関わったとも述べる。AGENTS.md（AIエージェント向けの指示ファイル）で方針を知らせる工夫は一部効いた。ただしそれは方針の中身とは別の効果だとしている。\n\nさらに、議論を引き受けたLLM方針チームは多忙な人ばかりで動きが遅く、結果として議論全体が止まったと批判する（チームが未開催だと書いた点は後に訂正されている）。テストの一部しか通らないバイブコーディング製コンパイラへの期待も、正しさの検査を捨てるもので意味がないと退ける。結論として筆者は、方針よりも貢献者への資金提供を増やし、議論できる人を増やすことが近道だと訴える。",
+ "points": [
+  "方針は既存の慣行を明文化しただけで、LLM製変更をめぐる現実はほぼ変わっていないと筆者は主張する。",
+  "規則は書く人・取り締まる人・解釈する人の三者で形づくられ、解釈役の調停者が軽視されているという。",
+  "方針作りにはレビューをしないLLM好きの人が多く、レビュー担当の負担が反映されにくい構図がある。",
+  "LLM方針チームは多忙な人で構成され、議論を委ねた結果かえって議論全体が止まったと批判する。",
+  "近道は方針よりも資金提供で、議論やレビューに時間を割ける人を増やすことだとする。"
+ ],
+ "why_you": "LLMを使ったコード貢献をOSSがどう受け止め、どうルール化しているかの生々しい事例です。AIエージェントによる開発がコミュニティ運営に与える影響を考える材料になります。",
+ "discussion": "あるコメントは、LLMを個人的には嫌いつつも、休暇中にClaudeでファイル監視ツールをRustで書き直したと報告した。モデル検査やプロパティベーステストまで揃え、元より正確になったとして、LLMが実際に機能すると認めている。別のコメントは、スロップ（低品質な自動生成物）のPRを閉じてよいと感じさせることこそ明文化された方針の主な目的だと反論し、ラベル一つで閉じる運用を紹介した。「LLMが書いたように見えてはならない」という見た目基準の方針を勧める声もあった。また別のブログ記事を引き、Rustはレビューと合意を重んじる運営ゆえにエージェントの速度に乗れず、いずれ向き合わざるを得ないとする意見も出た。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='80' font-size='40' text-anchor='middle'>方針は現実を書き写しただけ</text><rect x='80' y='140' width='440' height='360' rx='16' fill='#e3eeda'/><text x='300' y='205' font-size='34' text-anchor='middle' fill='#2f6b12'>方針の前</text><text x='300' y='300' font-size='28' text-anchor='middle'>頼まれない変更は却下</text><text x='300' y='390' font-size='28' text-anchor='middle'>事前合意があれば通る</text><rect x='680' y='140' width='440' height='360' rx='16' fill='#e3eeda'/><text x='900' y='205' font-size='34' text-anchor='middle' fill='#2f6b12'>方針の後</text><text x='900' y='300' font-size='28' text-anchor='middle'>頼まれない変更は却下</text><text x='900' y='390' font-size='28' text-anchor='middle'>事前合意があれば通る</text><line x1='530' y1='330' x2='668' y2='330' stroke='#2f6b12' stroke-width='4' marker-end='url(#a)'/><text x='600' y='305' font-size='28' text-anchor='middle' fill='#5d6962'>ほぼ同じ</text><text x='600' y='590' font-size='32' text-anchor='middle' fill='#c4501a'>足りないのは審査する人と資金</text></g></svg>",
+ "diagram_caption": "方針の前後で実態はほぼ変わらない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

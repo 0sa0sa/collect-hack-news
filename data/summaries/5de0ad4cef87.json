@@ -1,0 +1,26 @@
+{
+ "id": "5de0ad4cef87",
+ "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+ "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51074534",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-27T22:13:24Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Google DeepMind は、Gemini で広く使われている暗号方式を破れないようにする専用の安全策を導入すると発表した。同社によると、暗号解読（暗号方式への攻撃を研究する分野）が最近進んだ結果、一部の暗号は AI や量子コンピュータを使う攻撃者に対して、想定していたほど安全ではないと分かってきた。特に AI の活用がこのリスクを急速に高めているという。12月2日には米国の NSA（国家安全保障局）などが、耐量子暗号（量子コンピュータでも破られにくいとされる暗号）への移行を急ぐよう勧告した。同社は、ほかの7社とともにこの移行を支援すると表明している。\n\n同社は、防御側の専門家や米政府と協議したうえで利用禁止ポリシーを更新するとしている。広く使われる暗号の安全性を下げる目的でモデルを使うことは禁止だと、よりはっきり書き込む。最新モデル（現時点では Carbon と Neon）には、次のような使い方を防ぐ仕組みを順次展開している。暗号を破ること、暗号が頼っている「計算が難しい」という前提を弱めること、暗号に影響する形で計算量クラス（問題の解きにくさによる分類）どうしの差を縮めることだ。\n\n一方で同社は、防御のためのセキュリティ作業、教育、科学への影響は最小限にとどめたとしている。耐量子暗号へのコードの移植、セキュリティレビュー、教科書レベルの暗号の学習、数学の証明の生成や検証は、これまでどおり手伝うという。また、二重用途（防御にも攻撃にも使える）の分野では安全策が不要な拒否を起こすことがあると認め、誤検知を減らす改良を続けるとしている。",
+ "points": [
+  "Gemini の最新モデルに、広く使われる暗号の解読を防ぐ専用の安全策が入り始めた",
+  "背景には AI による暗号解読の進展と、米政府機関による耐量子暗号への移行の勧告がある",
+  "暗号を支える「計算が難しい」という前提を弱めることや、計算量クラスの差を縮める使い方も対象",
+  "耐量子暗号への移行、セキュリティレビュー、教育、証明の支援は引き続き使えるとされる",
+  "同社は不要な拒否が起こりうると認め、誤検知を減らす改良を続けるとしている"
+ ],
+ "why_you": "LLM を開発や研究に使う人にとって、主要モデルの利用制限が数学や暗号の分野にまで広がってきたことを示す例です。安全策の誤検知が普段の作業に響くおそれがある点も関係します。",
+ "discussion": "コメントの大半は批判的だ。「隠すことで守る安全は本当の安全ではない」「弱点は早く公開して直すべきだ」という意見が目立つ。米政府が関わったことから、NSA の影響や90年代の暗号戦争の再来を指摘する声や、今使われている暗号に実は弱点があって隠したいのではと推測する声もある。計算量クラスに関する文言は範囲が広すぎて、速いアルゴリズムを探すこと全般の禁止になりかねないという懸念や、FPGA の回路設計のような無関係な作業まで止められるという不満も出ている。Anthropic や OpenAI に続く流れだと受け止め、制限のないモデルは一部の権力者だけが使えるものになると心配する人もいる。少数ながら、数学が急速に進んでいる今は、暗号解読を短期間制限するのは理にかなうという擁護もある。ほかに、安全策はゼロが最適なのかと問う声や、Gemini は誤検知が少ないとする声もあった。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Gemini の暗号解読セーフガード</text><rect x='60' y='140' width='500' height='420' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='310' y='200' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a'>制限される使い方</text><text x='100' y='290' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・広く使われる暗号を破る</text><text x='100' y='370' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・困難性の前提を弱める</text><text x='100' y='450' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・計算量クラスの差を縮める</text><rect x='640' y='140' width='500' height='420' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='890' y='200' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>引き続き使える</text><text x='680' y='280' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・耐量子暗号への移植</text><text x='680' y='350' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・セキュリティレビュー</text><text x='680' y='420' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・暗号の教科書的な学習</text><text x='680' y='490' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>・数学の証明の生成と検証</text><text x='600' y='630' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>不要な拒否を減らす改良を継続</text></svg>",
+ "diagram_caption": "新しい安全策で制限される使い方と、引き続き使える用途",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

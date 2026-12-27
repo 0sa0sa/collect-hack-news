@@ -1,0 +1,26 @@
+{
+ "id": "5236235f8deb",
+ "url": "https://twitter.com/gandamu_ml/status/2136341459129565560",
+ "title": "Neural nets, fluids and splats on a 1988 console [video]",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51063422",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:11:35Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめたものです。タイトルによれば、1988年のゲーム機の上でニューラルネット、流体表現、スプラット（点の集まりを重ねて描く描画手法と思われる）を動かした様子を紹介する動画の投稿です。どの機種か、どのような手順で実装したかは本文からは分かりません。\n\nコメントでは、作者が公開した解説ページのリンクと、実際の動画を指す別の投稿のリンクが共有されています。解説を読んだというコメントによると、この作品は特にIK（逆運動学。手先の位置から関節の角度を逆算する手法）、布の動きを計算するクロスシミュレーション、光の屈折の表現に力を入れているようです。\n\nどれも、昔は高価な専用ソフトや強力な計算機がないと扱えなかった技術です。それを非常に古いハードウェアで動かしたことが関心を集めていると思われます。ただし、性能や実装の工夫の詳しい中身は、コメントからは分かりません。",
+ "points": [
+  "本文は取得できず、内容はタイトルとコメントから分かる範囲に限られる",
+  "1988年のゲーム機でニューラルネット・流体・スプラットを動かす動画の投稿",
+  "解説ページによると、逆運動学・布のシミュレーション・屈折の表現に力を入れている",
+  "昔は高価なソフトが必要だった技術を古い機械で動かした点が注目されている",
+  "コメント欄で解説ページと実際の動画へのリンクが共有された"
+ ],
+ "why_you": "ニューラルネットや描画手法（スプラット）といったML・CV寄りの技術を、極端に限られた計算資源で動かす試みです。軽量な実装に関心がある人の参考になりそうです。",
+ "discussion": "コメントは少ないものの、どれも好意的です。あるコメントは、1990年代初めに高価な3Dソフトで逆運動学や布の表現が「秘伝の技術」に見えた思い出を語っています。そして、それを古い機械で再現した点を面白がっています。別のコメントは、元の投稿に動画への直接リンクがないことを指摘して、リンクを補っています。最初の動画の見た目や見せ方を評価しつつ、どの程度人の手で演出したのかを知りたいという声もあります。批判的な意見は見られません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">現代の技術を古いゲーム機で動かす</text><rect x=\"60\" y=\"170\" width=\"240\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"225\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ニューラルネット</text><rect x=\"60\" y=\"290\" width=\"240\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">流体の表現</text><rect x=\"60\" y=\"410\" width=\"240\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"180\" y=\"465\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">スプラット描画</text><rect x=\"340\" y=\"530\" width=\"240\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"460\" y=\"585\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">逆運動学・布・屈折</text><line x1=\"310\" y1=\"215\" x2=\"760\" y2=\"330\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"310\" y1=\"335\" x2=\"760\" y2=\"345\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"310\" y1=\"455\" x2=\"760\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"590\" y1=\"575\" x2=\"760\" y2=\"380\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"770\" y=\"260\" width=\"370\" height=\"170\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"5\"/><text x=\"955\" y=\"335\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">1988年の</text><text x=\"955\" y=\"385\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">ゲーム機</text></svg>",
+ "diagram_caption": "タイトルとコメントに出てくる技術と、それを動かした古いゲーム機",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">人間のマウスを4日かけて偽装</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="bold">原因は軌跡ではなく、クリックなどイベントの細部だった</text>
+
+<rect x="48" y="206" width="420" height="104" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="258" y="250" font-size="30" fill="#17211b" text-anchor="middle" font-weight="bold">軌跡を人らしく磨く</text>
+<text x="258" y="290" font-size="26" fill="#5d6962" text-anchor="middle">曲線・加減速の式</text>
+<line x1="480" y1="258" x2="560" y2="258" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="570" y="206" width="340" height="104" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="740" y="269" font-size="30" fill="#c4501a" text-anchor="middle" font-weight="bold">まだブロック</text>
+
+<rect x="48" y="336" width="420" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="258" y="380" font-size="30" fill="#17211b" text-anchor="middle" font-weight="bold">ページのイベントを記録</text>
+<text x="258" y="420" font-size="26" fill="#5d6962" text-anchor="middle">押す長さ・位置・頻度</text>
+<line x1="480" y1="388" x2="560" y2="388" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="570" y="336" width="340" height="104" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="740" y="399" font-size="30" fill="#17211b" text-anchor="middle" font-weight="bold">ブラウザ挙動を修正</text>
+<line x1="920" y1="388" x2="1000" y2="388" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="1010" y="336" width="222" height="104" rx="12" fill="#2f6b12"/>
+<text x="1121" y="399" font-size="32" fill="#ffffff" text-anchor="middle" font-weight="bold">通過</text>
+
+<line x1="48" y1="466" x2="1232" y2="466" stroke="#d8ded9" stroke-width="2"/>
+
+<circle cx="62" cy="514" r="7" fill="#2f6b12"/>
+<text x="84" y="524" font-size="28" fill="#17211b">人の手は通り、コードのクリックは弾かれた</text>
+<circle cx="62" cy="578" r="7" fill="#2f6b12"/>
+<text x="84" y="588" font-size="28" fill="#17211b">曲線や加減速を磨いても解決しなかった</text>
+<circle cx="62" cy="642" r="7" fill="#2f6b12"/>
+<text x="84" y="652" font-size="28" fill="#17211b">押す長さ・位置・頻度を直したら通過した</text>
+
+<rect x="780" y="484" width="452" height="188" rx="12" fill="#e3eeda"/>
+<text x="1006" y="524" font-size="26" fill="#5d6962" text-anchor="middle">自動クリックの</text>
+<text x="1006" y="612" font-size="84" fill="#c4501a" text-anchor="middle" font-weight="bold">ほぼ0ms</text>
+<text x="1006" y="654" font-size="26" fill="#5d6962" text-anchor="middle">押してから離すまで</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "5aac327ef18d",
+ "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+ "title": "Filling Arbitrary Shapes with Non-Overlapping Procedural Floral Patterns",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/siyepb/filling_arbitrary_shapes_with_non",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-27T22:12:40Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "MITメディアラボのプロジェクトページで、任意の形の領域を、重なり合わない手続き的（プログラムで自動生成する）な花や葉の装飾模様で埋めるアルゴリズムが紹介されています。作者は装飾芸術に共通する特徴として、要素が偏りなく散らばること、要素同士がほとんど重ならないこと、どんな形の領域にも当てはめられることの3つを挙げ、これらをプログラムで満たすことを目標にしています。\n\n手順はおおむね次のとおりです。まずポアソンディスクサンプリング（点同士が近づきすぎないように散らす方法）で「錨」となる点を置き、ボロノイ図（各点に最も近い領域で平面を分割した図）を作ります。蔓が葉や花を横切らないよう、蔓はセルの中ではなく輪郭に沿わせます。輪郭の頂点は間隔が不揃いなので、頂点を新たな点としてもう一度ボロノイ図を作り、ロイド緩和（点を領域の重心へ寄せて間隔を均す処理）で整えます。そのうえで、急な曲がりを避ける深さ優先探索で蔓の経路（全域森）を作り、スプラインで滑らかにします。各セルには花・葉・つぼみ・落ちた花びらのいずれかを割り当て、向きは面積や曲がり角度などの経験則で決めます。花を大きくしたい場合は、点に「重み」を付けてセルを大きくします。\n\n応用として、既存のフォントを花で飾った書体に変換する例（OTFのCOLRテーブルで色付け）や、白黒動画「Bad Apple」の全フレームに適用したストレステストも示されています。実装には作者自身が作ったクリエイティブコーディング用言語Ditherが使われ、ソースコードも公開されています。",
+ "points": [
+  "任意の形の領域を、重ならない花と葉の模様で自動的に埋めるアルゴリズム。",
+  "点の配置にポアソンディスクサンプリング、領域の分割にボロノイ図を使う。",
+  "蔓はセルの輪郭に沿わせ、頂点の間隔を二重のボロノイとロイド緩和で均す。",
+  "各セルを花・葉・つぼみ・花びらに割り当て、向きは経験則で決める。",
+  "フォントを花の装飾書体に変換する例や、動画への適用例も示されている。"
+ ],
+ "why_you": "一致した興味トピックはありませんが、計算幾何を絵作りに使う具体例として、生成アートやフォント技術に関心のある人には参考になると思われます。",
+ "discussion": "コメントはおおむね好意的で、技法の面白さや仕上がりの美しさをほめる声が中心です。ある人は、こうした手法は機械的な題材の絵に使われることが多く、植物に使ったのは新鮮だと述べています。応用のアイデアもいくつか出ていて、繰り返しが目立たない地形やテクスチャの生成に使えないか、3Dプリントする道具の持ち手の模様に使いたい、といった声があります。動画については、フレーム間で模様が安定している点を評価しつつ、Bad Appleの例は速すぎるので、もっとゆっくりした動画のほうが向いているという指摘もありました。反対意見は見当たりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">花模様で形を埋める手順</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"170\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"210\" y=\"228\">1. 点を均等に配置</text><text x=\"210\" y=\"268\" fill=\"#5d6962\">ポアソンディスク</text><rect x=\"450\" y=\"170\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"600\" y=\"228\">2. ボロノイ分割</text><text x=\"600\" y=\"268\" fill=\"#5d6962\">要素ごとの領域</text><rect x=\"840\" y=\"170\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"990\" y=\"228\">3. 頂点を均す</text><text x=\"990\" y=\"268\" fill=\"#5d6962\">ロイド緩和</text><rect x=\"840\" y=\"430\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"990\" y=\"488\">4. 輪郭に蔓を通す</text><text x=\"990\" y=\"528\" fill=\"#5d6962\">探索＋スプライン</text><rect x=\"450\" y=\"430\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"600\" y=\"488\">5. セルに役割</text><text x=\"600\" y=\"528\" fill=\"#5d6962\">花・葉・つぼみ等</text><rect x=\"60\" y=\"430\" width=\"300\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"210\" y=\"488\" fill=\"#2f6b12\">6. 描画</text><text x=\"210\" y=\"528\" fill=\"#2f6b12\">重ならない模様</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#a)\"><line x1=\"365\" y1=\"235\" x2=\"442\" y2=\"235\"/><line x1=\"755\" y1=\"235\" x2=\"832\" y2=\"235\"/><line x1=\"990\" y1=\"305\" x2=\"990\" y2=\"422\"/><line x1=\"835\" y1=\"495\" x2=\"758\" y2=\"495\"/><line x1=\"445\" y1=\"495\" x2=\"368\" y2=\"495\"/></g></svg>",
+ "diagram_caption": "点の配置から模様の描画までの6段階",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
