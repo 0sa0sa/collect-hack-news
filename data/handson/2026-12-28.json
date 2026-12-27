@@ -1,0 +1,339 @@
+{
+ "day": "2026-12-28",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v2",
+ "items": [
+  {
+   "id": "5de0ad4cef87",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+   "verdict": "skip",
+   "reason": "Gemini の安全策の発表です。確かめるには Gemini の API を呼ぶ必要があり、アカウントと API キーが要るのでサンドボックスでは動かせません。",
+   "safety": "外部の有料 API に拒否されるかを試す実験になり、手元だけでは完結しません。暗号を破る方向の問いを投げる実験でもあるため、見送ります。"
+  },
+  {
+   "id": "c15d66da10b7",
+   "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+   "title": "ARMing Java: digging into an obscure hardware JVM",
+   "verdict": "skip",
+   "reason": "Jazelle は Raspberry Pi 1 などの ARM11 の実機でしか動きません。QEMU はこの命令をきちんと再現しないので、Docker の中では主張を確かめられません。",
+   "safety": "安全面の問題はありません。特定のハードウェアが要るので見送ります。"
+  },
+  {
+   "id": "38739d81d695",
+   "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+   "title": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
+   "verdict": "run",
+   "reason": "整数演算だけで動くニューラル圧縮が、辞書付き zstd -19 よりどれだけ小さくなるか、どれだけ遅いかを、公開されている部分で確かめられそうです。リポジトリやモデルが公開されているかは、書く担当が出典で確認します。",
+   "safety": "作者個人のツールなので、配布バイナリは使わずソースからビルドします。復号は --network none で動かし、入力は著作権の切れた公開テキストだけにします。",
+   "slug": "shardstow-neural-vs-zstd",
+   "kind": "cli",
+   "experiment": "Project Gutenberg の著作権切れの小説 20〜50 冊を入力にします。ShardStow（ソースからビルド、コミット固定）と、辞書付き zstd -19 で圧縮して比べます。学習に使われていないはずの本で 1 文字あたりのビット数を出し、記事の約 1.41 bpc と比べます。復元したものが SHA-256 で元と一致するか、章をまとめて復号すると約 2 倍速くなるかも確かめます。",
+   "metrics": [
+    "圧縮率: 全体のバイト数と 1 文字あたりのビット数（bpc）を ShardStow と zstd -19 で比べる（決定的なので 1 回）",
+    "1 冊あたりの復号時間（秒）: 章を 1 つずつ復号した場合と、まとめて復号した場合を 5 回ずつ測り、中央値を取る",
+    "復元の正しさ: 全章の SHA-256 が元と一致した割合（%）",
+    "復号中のメモリの最大使用量（MB）: /usr/bin/time -v で 3 回測る"
+   ],
+   "fetch": [
+    "ShardStow の公式リポジトリ（記事からリンクされたもの、コミット固定）",
+    "Rust ツールチェーン（rust:1.x の公式イメージ）と cargo fetch で取る依存",
+    "公開されているモデルの重み（2 GB 未満であること、sha256 を確認）",
+    "zstd（Debian のパッケージ）",
+    "Project Gutenberg のテキスト 20〜50 冊（sha256 を記録）"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "576bb5c577db",
+   "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+   "title": "Pulling Up the Ladder, Locking Down the Future",
+   "verdict": "skip",
+   "reason": "AI 企業の方針を批判する意見記事で、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "555ea56c7f83",
+   "url": "https://alexwlchan.net/2026/static-git/",
+   "title": "Publishing Git repos with a static site generator",
+   "verdict": "run",
+   "reason": "筆者の生成ツールはまだ公開されていません。ただ、記事の中心にある「静的なファイル配信だけで dumb protocol の clone ができる」点と、着想元の Stagit による HTML 化は、手元で確かめられます。",
+   "safety": "Caddy、git、stagit を公式の出所から取り、版を固定します。サーバーもクライアントもコンテナの中で完結させ、外部には通信しません。",
+   "slug": "static-git-dumb-http",
+   "kind": "cli",
+   "experiment": "同じ合成リポジトリ（コミット 1,000〜5,000 件）をコンテナ内で配ります。Caddy で .git を静的に配る dumb HTTP と、git http-backend による smart HTTP の 2 つから clone して比べます。dumb のほうは git update-server-info をフックで動かす構成にします。あわせて、stagit で同じリポジトリを HTML にしたときの生成時間と出力の大きさを測ります。",
+   "metrics": [
+    "clone にかかる時間（秒）: dumb と smart をそれぞれ 5 回測り、中央値を取る",
+    "clone 中の HTTP リクエスト数と転送したバイト数: Caddy のアクセスログから数える（各 3 回）",
+    "stagit でサイトを作り直す時間（秒）と出力の大きさ（MB）: 3 回",
+    "push してからサイトの更新が終わるまでの時間（秒）: 5 回"
+   ],
+   "fetch": [
+    "Caddy の公式リリース（版を固定、checksum を確認）",
+    "git（Debian のパッケージ）",
+    "stagit（git://git.codemadness.org/stagit、タグを固定してソースからビルド）、libgit2-dev"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "37e1ca69f117",
+   "url": "https://moonotype.jross.dev/",
+   "title": "Moonotype, a font that runs Lua",
+   "verdict": "run",
+   "reason": "フォントのシェーピングだけで Lua を実行するという主張は、ブラウザと HarfBuzz で手元で再現して測れます。",
+   "safety": "動くのはフォントの置換ルールだけで、任意のコードは実行されません。フォントファイルは公式サイトかリポジトリから取って sha256 を記録し、計測は --network none で行います。",
+   "slug": "moonotype-lua-font",
+   "kind": "web-ui",
+   "experiment": "Moonotype のフォントを手元の HTML に読み込み、FizzBuzz、バブルソート、再帰関数などの 1 行プログラムを Playwright の Chromium で描かせて録画します。HarfBuzz の hb-shape でも同じプログラムを処理させ、燃料（行末の空白）の量やプログラムの長さと処理時間・グリフ数の関係を測ります。燃料が足りないときに out of fuel になる境界、数値 10 桁・配列 24 要素という記事の制約も確かめます。",
+   "metrics": [
+    "1 行を処理する時間（ミリ秒）: プログラム 5 種類それぞれで hb-shape を 10 回測り、中央値を取る",
+    "必要な燃料: 正しい結果が出るのに要る行末の空白の最小数（各プログラムで二分探索）",
+    "ブラウザの描画時間（ミリ秒）: Playwright で入力してから描画が終わるまで、5 回",
+    "記事の制約（10 桁、24 要素）どおりに動いたかの一致率（%）"
+   ],
+   "fetch": [
+    "Moonotype のフォントファイル（moonotype.jross.dev または公式リポジトリから、sha256 を記録）",
+    "harfbuzz の CLI ツール（Debian の libharfbuzz-bin）",
+    "Playwright（npm、版を固定）と Chromium"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "7535a2731ac3",
+   "url": "https://www.nippon.com/en/articles/-/58275",
+   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+   "verdict": "skip",
+   "reason": "「今年の新語」の選定を伝えるニュースで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "aa18fd230240",
+   "url": "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic",
+   "title": "Glibc cbrt is not monotonic",
+   "verdict": "run",
+   "reason": "glibc の cbrt で大小関係が逆転する現象は、短いコードで手元で再現できます。正しく丸める CORE-MATH の実装と比べて、数字で確かめられます。",
+   "safety": "数学関数を手元で計算するだけで、外部への通信もありません。glibc は Debian のパッケージを、CORE-MATH は INRIA の公式リポジトリをコミット固定で使います。",
+   "slug": "glibc-cbrt-monotonic",
+   "kind": "algorithm",
+   "experiment": "隣り合う倍精度浮動小数点数の組を大量に作ります（ランダムな区間と、記事の再現値の近く）。glibc の cbrt と CORE-MATH の cbrt で、大小関係が逆転するかを調べます。MPFR で正しく丸めた値を基準にして、誤差の最大値（ULP）と処理速度も比べます。",
+   "metrics": [
+    "単調性が崩れた組の数: 隣り合う値の組 10^8 個あたり（glibc と CORE-MATH、シードを変えて 3 回）",
+    "MPFR の値と比べた誤差の最大値と、正しく丸められなかった割合（ULP、%）",
+    "処理速度（ns/呼び出し）: 10^7 回の呼び出しを 5 回測り、中央値を取る"
+   ],
+   "fetch": [
+    "Debian の gcc、libc6-dev（glibc の版を記録）、libmpfr-dev",
+    "CORE-MATH の公式リポジトリ（https://gitlab.inria.fr/core-math/core-math、コミット固定）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "99cdbab123be",
+   "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+   "title": "Asahi Linux Progress Linux 7.4",
+   "verdict": "skip",
+   "reason": "改善はどれも Apple シリコンの Mac という実機に依存していて、Docker の中では確かめられません。",
+   "safety": "安全面の問題はありません。特定のハードウェアが要るので見送ります。"
+  },
+  {
+   "id": "d7ddf41fd9f3",
+   "url": "http://chunkofcoal.com/posts/gpu-json/",
+   "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+   "verdict": "run",
+   "reason": "GPU はありませんが、3 状態の遷移表をモノイドとして扱うプレフィックススキャンは、CPU で実装しても正しさと並列化の効き方を確かめられます。引用符を数えるだけの方法がどこで間違えるかも比べられます。",
+   "safety": "自分で書くアルゴリズムと合成した JSON だけを使い、外部には通信しません。pleasant を使う場合は公式リポジトリをコミット固定で取ります。",
+   "slug": "json-string-mask-scan",
+   "kind": "algorithm",
+   "experiment": "エスケープされた引用符を含む合成 JSON（1〜100 MB）を入力にします。文字列の内外の判定を 3 通りで計算して比べます。(1) 1 バイトずつ順に状態を進める方法、(2) 引用符を数えるだけの方法、(3) 遷移表の合成による Brent–Kung のプレフィックススキャン（Rust と rayon で CPU 並列）。結果が一致するかと、スレッド数ごとの速さを測ります。",
+   "metrics": [
+    "判定の誤り率（%）: 順に進める方法を正解として、引用符を数える方法とスキャンの誤りを、入力 10 種類で数える",
+    "処理速度（GB/s）: 1・2・4 スレッドで各 5 回測り、中央値を取る",
+    "スキャンの段数と仕事量: 実測した合成の回数が O(n)、段数が O(log n) に合っているかを確かめる"
+   ],
+   "fetch": [
+    "Rust の公式イメージ（版を固定）と crates.io の rayon（版を固定）",
+    "pleasant の公式リポジトリ（任意、コミット固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "c186449eef5a",
+   "url": "https://sylvestre.dev/blog/human-mouse-movement",
+   "title": "I spent 4 days trying to fake a human mouse",
+   "verdict": "skip",
+   "reason": "ボット検出をすり抜けるために人のマウス操作を偽装する記事で、第三者のサイトに対する自動操作が前提になっています。",
+   "safety": "検出の回避と第三者のシステムへの自動操作に当たるので、条件を緩めずに見送ります。"
+  },
+  {
+   "id": "133519964fc9",
+   "url": "https://news.ycombinator.com/item?id=51073273",
+   "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+   "verdict": "skip",
+   "reason": "掲示板の質問スレッドで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "02c38fd5448e",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "verdict": "skip",
+   "reason": "公表されていない前提に頼った業界の推計で、手元で動かして計測できるものがありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "f31515ee24ce",
+   "url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+   "title": "He was one of the world’s most wanted men, so he bought a west African country",
+   "verdict": "skip",
+   "reason": "麻薬密売についての調査報道で、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "6f356673147e",
+   "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+   "title": "Dav1d 1.6.0 Concorde",
+   "verdict": "run",
+   "reason": "dav1d の旧版と 1.6.0 を同じ AV1 動画で比べれば、少ないスレッドでの速度向上（記事では 2〜3%）、コンテキストスイッチの減少、ピークメモリの削減を確かめられます。",
+   "safety": "VideoLAN の公式リポジトリから版を固定してソースからビルドします。デコードは --network none で動かし、入力は自分で作った動画だけにします。",
+   "slug": "dav1d-1-6-scheduler",
+   "kind": "cli",
+   "experiment": "ffmpeg と SVT-AV1 で作った 1080p の合成 AV1 動画（10 ビット版も用意）を、dav1d 1.5.x と 1.6.0 の CLI でデコードします。スレッド数を 1・2・4・（使えれば 8）と変えて比べます。記事の 32〜64 スレッドの数字は、CPU コアが足りないので対象外とします。",
+   "metrics": [
+    "デコード速度（fps）: 版ごと・スレッド数ごとに 5 回測り、中央値を取る",
+    "コンテキストスイッチの回数: /usr/bin/time -v の自発的・非自発的切り替えの数を 3 回測る",
+    "ピークメモリ（MB）: 最大 RSS を 3 回測る",
+    "出力の一致: 両版のデコード結果の MD5 が同じかどうか（--muxer md5）"
+   ],
+   "fetch": [
+    "dav1d のソース https://code.videolan.org/videolan/dav1d のタグ 1.5.x（最新のパッチ版）と 1.6.0",
+    "meson、ninja、nasm（Debian のパッケージ）",
+    "ffmpeg と libsvtav1 のエンコーダー（Debian のパッケージ）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "89906ac073d6",
+   "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+   "title": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+   "verdict": "skip",
+   "reason": "犯罪対策についてのメタレビューの紹介で、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "238d85a9f2f0",
+   "url": "https://hiddenpalace.org/News/Merry_Christmas_2026!_NEVER_SEEN",
+   "title": "News/Merry Christmas 2026! NEVER SEEN",
+   "verdict": "skip",
+   "reason": "流出したとみられる商用ゲームのソースコードの公開で、取得元が公式ではありません。",
+   "safety": "権利者の許諾がない資料を取得してビルドすることになり、公式の出所に限るという条件を満たさないので見送ります。"
+  },
+  {
+   "id": "7e3110aaa71e",
+   "url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+   "title": "Model_Citizens: 40th Chaos Communication Congress",
+   "verdict": "skip",
+   "reason": "カンファレンスの案内ページで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "565fe50657c1",
+   "url": "https://dither-lang.netlify.app/",
+   "title": "Dither is a programming language for creative coding",
+   "verdict": "run",
+   "reason": "新しい言語 Dither で、インタプリタ実行とコンパイル実行のどちらを選ぶかによる速度の差を、同じプログラムで測れそうです。GPU とシェーダーの部分は対象外にします。",
+   "safety": "公式サイトからリンクされた公式リポジトリをコミット固定で取り、ソースからビルドします。計測は --network none で行います。",
+   "slug": "dither-interp-vs-compiled",
+   "kind": "cli",
+   "experiment": "フラクタルや粒子シミュレーションのような CPU だけで計算するプログラムを Dither で書き、インタプリタ実行とコンパイル実行で比べます。比較用に、同じ処理の C 版と Processing 風の JS 版も用意します。画面に出す部分はオフスクリーンへの出力かブラウザ版にして、Playwright で録画します。",
+   "metrics": [
+    "実行時間（秒）: インタプリタとコンパイル（それに C）を、3 種類のプログラムで各 5 回測り、中央値を取る",
+    "起動して最初のフレームが出るまでの時間（ミリ秒）: 5 回",
+    "コンパイルにかかる時間（秒）と生成物の大きさ（KB）: 3 回"
+   ],
+   "fetch": [
+    "Dither の公式リポジトリ（公式サイトからリンクされたもの、コミット固定）",
+    "ビルドに要る gcc、make などのツールチェーン（Debian のパッケージ）",
+    "Playwright（npm、版を固定）と Chromium（ブラウザ版を使う場合）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "8e7a6ed43728",
+   "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html",
+   "title": "My blog does not have DNSSEC any more (or, a case study in how not to handle configuration changes)",
+   "verdict": "run",
+   "reason": "auto-dnssec から dnssec-policy default に移ると鍵が作り直され、親ゾーンの DS と合わなくなって検証が失敗する、という流れは、コンテナの中に親ゾーン・子ゾーン・検証リゾルバを立てれば再現できます。既存の鍵を引き継ぐ設定と比べられます。",
+   "safety": "BIND と Unbound はディストリビューションのパッケージか ISC の公式リリースを版固定で使います。DNS は内部のネットワークか --network none の中だけで完結させ、外部の DNS には問い合わせません。",
+   "slug": "bind-dnssec-policy-migration",
+   "kind": "cli",
+   "experiment": "独自のルートと親ゾーンを置き、子ゾーンを旧来の auto-dnssec maintain で署名して DS を登録した状態を作ります。そこから、(a) dnssec-policy default に置き換える場合と、(b) 既存の鍵を引き継ぐカスタムポリシーにする場合を比べます。Unbound と delv での検証結果、鍵 ID の変化、失敗が起きるまでの時間を測ります。",
+   "metrics": [
+    "検証結果: 移行の前後で Unbound が secure・bogus のどちらを返したか（各 3 回）",
+    "移行後に新しい鍵が作られた数と、DS と一致する鍵が残っているか（鍵 ID を比べる）",
+    "検証が失敗し始めるまでの時間（分）: TTL と時間の設定を縮めた条件で 3 回",
+    "named が出した警告・エラーの件数: ログから数える"
+   ],
+   "fetch": [
+    "bind9 と bind9-dnsutils（auto-dnssec が使える旧版と、廃止された新版。Debian のパッケージか ISC の公式リリースのソースを版固定）",
+    "unbound（Debian のパッケージ）"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "fcee03f8427c",
+   "url": "https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/",
+   "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+   "verdict": "skip",
+   "reason": "インタビュー記事で、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "a753ce7c6845",
+   "url": "https://osaidefense.org/",
+   "title": "OSAI Defense",
+   "verdict": "skip",
+   "reason": "政策を訴える団体のサイトで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "a9eadf613886",
+   "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+   "title": "New stool test detects 90% of colorectal cancer cases",
+   "verdict": "skip",
+   "reason": "医学研究のニュースです。コードもデータも手元で使える形で示されていません。",
+   "safety": "臨床データという個人情報に近いデータが絡むので、どのみち扱いません。"
+  },
+  {
+   "id": "59ef77199a48",
+   "url": "https://sic.pm/about/purpose/",
+   "title": "[sic] is by humans, for humans and about humans - statement of purpose",
+   "verdict": "skip",
+   "reason": "コミュニティの方針を述べた文書で、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "74f6055f2020",
+   "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+   "title": "US bill would require identity checks to download certain AI models",
+   "verdict": "skip",
+   "reason": "法案についてのニュースで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "6bde5f439553",
+   "url": "https://conflagrate.software",
+   "title": "conflagrate.software",
+   "verdict": "skip",
+   "reason": "宣言文（マニフェスト）のサイトで、動かす対象がありません。",
+   "safety": "動かすものがないので、安全面の確認点もありません。"
+  },
+  {
+   "id": "ef2b72d687ad",
+   "url": "https://www.youtube.com/watch?v=C0heNYbhG3s",
+   "title": "\"I Built a Camera Lens That Works Like the Human Eye\" [video]",
+   "verdict": "skip",
+   "reason": "物理的なレンズを自作する動画で、CNC やシリコーンといった実物が要るので、ソフトウェアのサンドボックスでは動かせません。",
+   "safety": "安全面の問題はありません。物理的な作業が必要なので見送ります。"
+  }
+ ]
+}
