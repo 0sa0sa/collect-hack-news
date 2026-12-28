@@ -3,12 +3,28 @@
  "items": [
   {
    "source": "hn",
+   "id": "51093486",
+   "title": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
+   "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+   "discussion_url": "https://news.ycombinator.com/item?id=51093486",
+   "points": 10,
+   "comments": 1,
+   "created_at": "2026-12-28T20:15:36Z",
+   "tags": [],
+   "fit": 2.293,
+   "topics": [
+    "AIエージェント・LLM開発",
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
+   "source": "hn",
    "id": "51080837",
    "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
    "url": "https://twitter.com/addyosmani/status/2137276318526148657",
    "discussion_url": "https://news.ycombinator.com/item?id=51080837",
-   "points": 2723,
-   "comments": 729,
+   "points": 2749,
+   "comments": 735,
    "created_at": "2026-12-28T02:32:15Z",
    "tags": [],
    "fit": 2.0,
@@ -22,8 +38,8 @@
    "title": "Anthropic is stealing researchers' work and banning their accounts?",
    "url": "https://twitter.com/centendwiz/status/2137249654743941211",
    "discussion_url": "https://news.ycombinator.com/item?id=51086611",
-   "points": 1629,
-   "comments": 499,
+   "points": 1655,
+   "comments": 504,
    "created_at": "2026-12-28T12:36:17Z",
    "tags": [],
    "fit": 2.0,
@@ -37,8 +53,8 @@
    "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
    "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
    "discussion_url": "https://news.ycombinator.com/item?id=51079241",
-   "points": 580,
-   "comments": 417,
+   "points": 581,
+   "comments": 419,
    "created_at": "2026-12-27T23:05:55Z",
    "tags": [],
    "fit": 2.0,
@@ -52,11 +68,11 @@
    "title": "Time to DeClaude",
    "url": "https://de-claude.net/",
    "discussion_url": "https://news.ycombinator.com/item?id=51093837",
-   "points": 455,
-   "comments": 84,
+   "points": 571,
+   "comments": 107,
    "created_at": "2026-12-28T20:36:07Z",
    "tags": [],
-   "fit": 1.992,
+   "fit": 2.0,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -67,7 +83,7 @@
    "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
    "url": "https://news.ycombinator.com/item?id=51080871",
    "discussion_url": "https://news.ycombinator.com/item?id=51080871",
-   "points": 334,
+   "points": 335,
    "comments": 106,
    "created_at": "2026-12-28T02:37:09Z",
    "tags": [],
@@ -82,11 +98,11 @@
    "title": "Check if Claude's trojan ran on your device",
    "url": "https://github.com/LayoutXML/Umber-Finch-check",
    "discussion_url": "https://news.ycombinator.com/item?id=51093851",
-   "points": 270,
-   "comments": 83,
+   "points": 321,
+   "comments": 106,
    "created_at": "2026-12-28T20:36:56Z",
    "tags": [],
-   "fit": 1.951,
+   "fit": 1.964,
    "topics": [
     "AIエージェント・LLM開発"
    ]
@@ -97,7 +113,7 @@
    "title": "FastAPI now supports MCP (powered by FastMCP)",
    "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
    "discussion_url": "https://news.ycombinator.com/item?id=51086720",
-   "points": 171,
+   "points": 172,
    "comments": 44,
    "created_at": "2026-12-28T12:43:26Z",
    "tags": [],
@@ -149,6 +165,21 @@
    "fit": 1.8,
    "topics": [
     "テスト・品質・仕様"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "51093899",
+   "title": "Fraude – Anthropic Wall of Shame",
+   "url": "https://edison-land.github.io/fraude/?lang=en",
+   "discussion_url": "https://news.ycombinator.com/item?id=51093899",
+   "points": 32,
+   "comments": 0,
+   "created_at": "2026-12-28T20:39:57Z",
+   "tags": [],
+   "fit": 1.781,
+   "topics": [
+    "AIエージェント・LLM開発"
    ]
   },
   {
@@ -227,6 +258,24 @@
    ]
   },
   {
+   "source": "hn",
+   "id": "51093827",
+   "title": "Show HN: Learn to crew and skipper a yacht - theory and 3D simulated exercises",
+   "url": "https://yacht-simulator.up.railway.app",
+   "discussion_url": "https://news.ycombinator.com/item?id=51093827",
+   "points": 27,
+   "comments": 5,
+   "created_at": "2026-12-28T20:35:37Z",
+   "tags": [
+    "show"
+   ],
+   "fit": 1.568,
+   "topics": [
+    "3D・Webグラフィックス",
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
    "source": "x",
    "id": "492111885319",
    "title": "ポーリング処理廃止によるイベント駆動アーキテクチャへの移行 ― DBコスト30%削減の実現 | CyberAgent Developers Blog",
@@ -257,24 +306,6 @@
    "fit": 1.566,
    "topics": [
     "設計・アーキテクチャ"
-   ]
-  },
-  {
-   "source": "hn",
-   "id": "51093827",
-   "title": "Show HN: Learn to crew and skipper a yacht - theory and 3D simulated exercises",
-   "url": "https://yacht-simulator.up.railway.app",
-   "discussion_url": "https://news.ycombinator.com/item?id=51093827",
-   "points": 22,
-   "comments": 4,
-   "created_at": "2026-12-28T20:35:37Z",
-   "tags": [
-    "show"
-   ],
-   "fit": 1.552,
-   "topics": [
-    "3D・Webグラフィックス",
-    "開発者ツール・ローカル実行"
    ]
   },
   {
@@ -313,11 +344,11 @@
    "title": "Major breach of Ansible's official registry",
    "url": "https://lava.security/blog/ansible-galaxy-compromise",
    "discussion_url": "https://news.ycombinator.com/item?id=51090466",
-   "points": 340,
-   "comments": 79,
+   "points": 359,
+   "comments": 81,
    "created_at": "2026-12-28T17:00:54Z",
    "tags": [],
-   "fit": 1.469,
+   "fit": 1.473,
    "topics": [
     "セキュリティ・ネットワーク"
    ]
@@ -328,11 +359,11 @@
    "title": "Insecure RSA Keys in China's Passport-Issuing Certificates",
    "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
    "discussion_url": "https://news.ycombinator.com/item?id=51085553",
-   "points": 169,
-   "comments": 22,
+   "points": 170,
+   "comments": 23,
    "created_at": "2026-12-28T11:07:42Z",
    "tags": [],
-   "fit": 1.413,
+   "fit": 1.414,
    "topics": [
     "セキュリティ・ネットワーク"
    ]
@@ -343,11 +374,11 @@
    "title": "Mistral AI discloses breach, asks users to rotate credentials",
    "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
    "discussion_url": "https://news.ycombinator.com/item?id=51091536",
-   "points": 124,
+   "points": 130,
    "comments": 22,
    "created_at": "2026-12-28T18:06:20Z",
    "tags": [],
-   "fit": 1.388,
+   "fit": 1.392,
    "topics": [
     "セキュリティ・ネットワーク"
    ]
@@ -403,11 +434,11 @@
    "title": "Claymation with Three.js",
    "url": "https://github.com/fournarin/claymation",
    "discussion_url": "https://news.ycombinator.com/item?id=51090336",
-   "points": 483,
-   "comments": 85,
+   "points": 496,
+   "comments": 88,
    "created_at": "2026-12-28T16:52:49Z",
    "tags": [],
-   "fit": 1.197,
+   "fit": 1.199,
    "topics": [
     "3D・Webグラフィックス"
    ]
@@ -465,30 +496,13 @@
    "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
    "url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/",
    "discussion_url": "https://news.ycombinator.com/item?id=51086990",
-   "points": 252,
-   "comments": 51,
+   "points": 255,
+   "comments": 53,
    "created_at": "2026-12-28T13:07:00Z",
    "tags": [],
-   "fit": 1.045,
+   "fit": 1.046,
    "topics": [
     "開発者ツール・ローカル実行"
-   ]
-  },
-  {
-   "source": "lobsters",
-   "id": "lr4qz1",
-   "title": "SQLite with synchronous=NORMAL, without losing data",
-   "url": "https://obeli.sk/blog/group-fsync/",
-   "discussion_url": "https://lobste.rs/s/lr4qz1/sqlite_with_synchronous_normal_without",
-   "points": 2,
-   "comments": 1,
-   "created_at": "2026-12-28T19:31:29.660000Z",
-   "tags": [
-    "databases"
-   ],
-   "fit": 0.94,
-   "topics": [
-    "インフラ・クラウド"
    ]
   },
   {
@@ -509,13 +523,47 @@
    ]
   },
   {
+   "source": "lobsters",
+   "id": "lr4qz1",
+   "title": "SQLite with synchronous=NORMAL, without losing data",
+   "url": "https://obeli.sk/blog/group-fsync/",
+   "discussion_url": "https://lobste.rs/s/lr4qz1/sqlite_with_synchronous_normal_without",
+   "points": 1,
+   "comments": 2,
+   "created_at": "2026-12-28T19:31:29.660000Z",
+   "tags": [
+    "databases"
+   ],
+   "fit": 0.888,
+   "topics": [
+    "インフラ・クラウド"
+   ]
+  },
+  {
+   "source": "hn",
+   "id": "51095001",
+   "title": "Show HN: Domegle – A decentralized, open-source Omegle alternative",
+   "url": "https://news.ycombinator.com/item?id=51095001",
+   "discussion_url": "https://news.ycombinator.com/item?id=51095001",
+   "points": 6,
+   "comments": 2,
+   "created_at": "2026-12-28T21:52:42Z",
+   "tags": [
+    "show"
+   ],
+   "fit": 0.757,
+   "topics": [
+    "開発者ツール・ローカル実行"
+   ]
+  },
+  {
    "source": "hn",
    "id": "51083345",
    "title": "I'm Exhausted",
    "url": "https://news.ycombinator.com/item?id=51083345",
    "discussion_url": "https://news.ycombinator.com/item?id=51083345",
-   "points": 1973,
-   "comments": 820,
+   "points": 1977,
+   "comments": 823,
    "created_at": "2026-12-28T07:38:47Z",
    "tags": [],
    "fit": 0.5,
@@ -527,7 +575,7 @@
    "title": "U.S. has launched military strike on Cuba",
    "url": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
    "discussion_url": "https://news.ycombinator.com/item?id=51084326",
-   "points": 885,
+   "points": 886,
    "comments": 36,
    "created_at": "2026-12-28T09:09:05Z",
    "tags": [],
@@ -540,7 +588,7 @@
    "title": "Writing Leads to Thinking",
    "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
    "discussion_url": "https://news.ycombinator.com/item?id=51081074",
-   "points": 786,
+   "points": 789,
    "comments": 186,
    "created_at": "2026-12-28T02:59:06Z",
    "tags": [],
@@ -553,8 +601,8 @@
    "title": "US launches airstrikes on Cuba",
    "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
    "discussion_url": "https://news.ycombinator.com/item?id=51083354",
-   "points": 741,
-   "comments": 1784,
+   "points": 764,
+   "comments": 1817,
    "created_at": "2026-12-28T07:39:31Z",
    "tags": [],
    "fit": 0.5,
@@ -567,7 +615,7 @@
    "url": "https://axxzywastaken.github.io/aurora-feed/",
    "discussion_url": "https://news.ycombinator.com/item?id=51080048",
    "points": 735,
-   "comments": 360,
+   "comments": 361,
    "created_at": "2026-12-28T00:56:44Z",
    "tags": [],
    "fit": 0.5,
@@ -613,7 +661,7 @@
    "url": "https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/",
    "discussion_url": "https://lobste.rs/s/ztcmo5/goodbye_world_funeral_for_coding",
    "points": 52,
-   "comments": 50,
+   "comments": 51,
    "created_at": "2026-12-27T13:49:48.789000Z",
    "tags": [
     "culture",
@@ -628,7 +676,7 @@
    "title": "30 years on Linux, and where I'm going from there",
    "url": "https://chronicles.mad-scientist.club/tales/xxx/",
    "discussion_url": "https://lobste.rs/s/fuaovk/30_years_on_linux_where_i_m_going_from_there",
-   "points": 51,
+   "points": 52,
    "comments": 19,
    "created_at": "2026-12-28T05:02:39.349000Z",
    "tags": [
@@ -644,11 +692,11 @@
    "title": "OpenSSH 10.7",
    "url": "https://www.openssh.org/releasenotes.html",
    "discussion_url": "https://news.ycombinator.com/item?id=51087429",
-   "points": 463,
+   "points": 467,
    "comments": 120,
    "created_at": "2026-12-28T13:41:43Z",
    "tags": [],
-   "fit": 0.494,
+   "fit": 0.495,
    "topics": []
   },
   {
@@ -657,8 +705,8 @@
    "title": "I Give Up on Games",
    "url": "https://ivysly.com/blog/i-give-up-on-games",
    "discussion_url": "https://news.ycombinator.com/item?id=51085372",
-   "points": 440,
-   "comments": 420,
+   "points": 441,
+   "comments": 424,
    "created_at": "2026-12-28T10:49:57Z",
    "tags": [],
    "fit": 0.49,
@@ -670,9 +718,22 @@
    "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
    "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
    "discussion_url": "https://news.ycombinator.com/item?id=51085572",
-   "points": 371,
-   "comments": 116,
+   "points": 372,
+   "comments": 119,
    "created_at": "2026-12-28T11:09:37Z",
+   "tags": [],
+   "fit": 0.476,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51093501",
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51093501",
+   "points": 371,
+   "comments": 164,
+   "created_at": "2026-12-28T20:16:25Z",
    "tags": [],
    "fit": 0.476,
    "topics": []
@@ -683,24 +744,11 @@
    "title": "SomebodyGPT – Humans Replace AI",
    "url": "https://somebodygpt.com/",
    "discussion_url": "https://news.ycombinator.com/item?id=51086663",
-   "points": 367,
-   "comments": 174,
+   "points": 368,
+   "comments": 175,
    "created_at": "2026-12-28T12:39:41Z",
    "tags": [],
    "fit": 0.475,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51093501",
-   "title": "Linux man-pages are no longer maintained due to lack of funding",
-   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51093501",
-   "points": 328,
-   "comments": 149,
-   "created_at": "2026-12-28T20:16:25Z",
-   "tags": [],
-   "fit": 0.466,
    "topics": []
   },
   {
@@ -709,14 +757,14 @@
    "title": "Game of Trees moves into OpenBSD base, port removed",
    "url": "https://www.undeadly.org/cgi?action=article;sid=20261227194742",
    "discussion_url": "https://lobste.rs/s/v5nvh5/game_trees_moves_into_openbsd_base_port",
-   "points": 38,
+   "points": 39,
    "comments": 7,
    "created_at": "2026-12-28T10:19:54.775000Z",
    "tags": [
     "openbsd",
     "vcs"
    ],
-   "fit": 0.466,
+   "fit": 0.469,
    "topics": []
   },
   {
@@ -725,14 +773,14 @@
    "title": "Dither Programming Language",
    "url": "https://dither-lang.netlify.app/",
    "discussion_url": "https://lobste.rs/s/8skmvv/dither_programming_language",
-   "points": 37,
+   "points": 38,
    "comments": 2,
    "created_at": "2026-12-27T21:14:02.320000Z",
    "tags": [
     "art",
     "plt"
    ],
-   "fit": 0.463,
+   "fit": 0.466,
    "topics": []
   },
   {
@@ -741,13 +789,13 @@
    "title": "conflagrate.software",
    "url": "https://conflagrate.software",
    "discussion_url": "https://lobste.rs/s/v3eafa/conflagrate_software",
-   "points": 36,
+   "points": 37,
    "comments": 25,
    "created_at": "2026-12-27T10:43:16.492000Z",
    "tags": [
     "culture"
    ],
-   "fit": 0.459,
+   "fit": 0.463,
    "topics": []
   },
   {
@@ -773,7 +821,7 @@
    "url": "https://www.wargamer.com/magic-the-gathering/dnd-unions-landslide-victory",
    "discussion_url": "https://news.ycombinator.com/item?id=51089303",
    "points": 262,
-   "comments": 105,
+   "comments": 107,
    "created_at": "2026-12-28T15:43:25Z",
    "tags": [],
    "fit": 0.448,
@@ -801,13 +849,26 @@
    "title": "Ask HN: What are you building in your Christmas holidays?",
    "url": "https://news.ycombinator.com/item?id=51080177",
    "discussion_url": "https://news.ycombinator.com/item?id=51080177",
-   "points": 248,
-   "comments": 643,
+   "points": 249,
+   "comments": 645,
    "created_at": "2026-12-28T01:14:56Z",
    "tags": [
     "ask"
    ],
    "fit": 0.444,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51090253",
+   "title": "Geoffrey Hinton wants open weights banned",
+   "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+   "discussion_url": "https://news.ycombinator.com/item?id=51090253",
+   "points": 245,
+   "comments": 331,
+   "created_at": "2026-12-28T16:47:41Z",
+   "tags": [],
+   "fit": 0.443,
    "topics": []
   },
   {
@@ -825,19 +886,6 @@
   },
   {
    "source": "hn",
-   "id": "51090253",
-   "title": "Geoffrey Hinton wants open weights banned",
-   "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
-   "discussion_url": "https://news.ycombinator.com/item?id=51090253",
-   "points": 237,
-   "comments": 320,
-   "created_at": "2026-12-28T16:47:41Z",
-   "tags": [],
-   "fit": 0.44,
-   "topics": []
-  },
-  {
-   "source": "hn",
    "id": "51081476",
    "title": "University of Arizona Systems Down After Cybersecurity Incident",
    "url": "https://it.arizona.edu/incident",
@@ -845,6 +893,19 @@
    "points": 226,
    "comments": 26,
    "created_at": "2026-12-28T03:45:35Z",
+   "tags": [],
+   "fit": 0.436,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51092820",
+   "title": "Tell HN: I am still not convinced",
+   "url": "https://news.ycombinator.com/item?id=51092820",
+   "discussion_url": "https://news.ycombinator.com/item?id=51092820",
+   "points": 226,
+   "comments": 186,
+   "created_at": "2026-12-28T19:28:44Z",
    "tags": [],
    "fit": 0.436,
    "topics": []
@@ -864,28 +925,28 @@
   },
   {
    "source": "hn",
-   "id": "51092820",
-   "title": "Tell HN: I am still not convinced",
-   "url": "https://news.ycombinator.com/item?id=51092820",
-   "discussion_url": "https://news.ycombinator.com/item?id=51092820",
-   "points": 215,
-   "comments": 183,
-   "created_at": "2026-12-28T19:28:44Z",
+   "id": "51084462",
+   "title": "NetHack 5.0.1",
+   "url": "https://www.nethack.org/common/index.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=51084462",
+   "points": 214,
+   "comments": 63,
+   "created_at": "2026-12-28T09:21:31Z",
    "tags": [],
    "fit": 0.432,
    "topics": []
   },
   {
    "source": "hn",
-   "id": "51084462",
-   "title": "NetHack 5.0.1",
-   "url": "https://www.nethack.org/common/index.html",
-   "discussion_url": "https://news.ycombinator.com/item?id=51084462",
-   "points": 213,
-   "comments": 62,
-   "created_at": "2026-12-28T09:21:31Z",
+   "id": "51036649",
+   "title": "A new A.I. find in a 1968 photo from space: The flash of a nuclear test",
+   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=51036649",
+   "points": 211,
+   "comments": 82,
+   "created_at": "2026-12-24T12:23:51Z",
    "tags": [],
-   "fit": 0.432,
+   "fit": 0.431,
    "topics": []
   },
   {
@@ -901,19 +962,6 @@
     "cryptography"
    ],
    "fit": 0.428,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51036649",
-   "title": "A new A.I. find in a 1968 photo from space: The flash of a nuclear test",
-   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html",
-   "discussion_url": "https://news.ycombinator.com/item?id=51036649",
-   "points": 200,
-   "comments": 79,
-   "created_at": "2026-12-24T12:23:51Z",
-   "tags": [],
-   "fit": 0.427,
    "topics": []
   },
   {
@@ -935,6 +983,19 @@
   },
   {
    "source": "hn",
+   "id": "51089265",
+   "title": "QBasically",
+   "url": "https://www.qbasically.com/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51089265",
+   "points": 189,
+   "comments": 81,
+   "created_at": "2026-12-28T15:40:59Z",
+   "tags": [],
+   "fit": 0.422,
+   "topics": []
+  },
+  {
+   "source": "hn",
    "id": "51084032",
    "title": "Joining Thinking Machines",
    "url": "https://www.andyrdt.com/posts/joining-thinking-machines",
@@ -948,13 +1009,13 @@
   },
   {
    "source": "hn",
-   "id": "51089265",
-   "title": "QBasically",
-   "url": "https://www.qbasically.com/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51089265",
+   "id": "51092981",
+   "title": "What will enter the public domain in 2027?",
+   "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51092981",
    "points": 184,
-   "comments": 80,
-   "created_at": "2026-12-28T15:40:59Z",
+   "comments": 50,
+   "created_at": "2026-12-28T19:39:32Z",
    "tags": [],
    "fit": 0.42,
    "topics": []
@@ -966,7 +1027,7 @@
    "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
    "discussion_url": "https://news.ycombinator.com/item?id=51079804",
    "points": 180,
-   "comments": 144,
+   "comments": 146,
    "created_at": "2026-12-28T00:19:36Z",
    "tags": [],
    "fit": 0.418,
@@ -978,24 +1039,11 @@
    "title": "Playing chess with Astra and Fable",
    "url": "https://alexandershov.github.io/playing-chess-with-astra-and-fable/",
    "discussion_url": "https://news.ycombinator.com/item?id=51083908",
-   "points": 172,
-   "comments": 83,
+   "points": 173,
+   "comments": 84,
    "created_at": "2026-12-28T08:31:20Z",
    "tags": [],
-   "fit": 0.414,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51092981",
-   "title": "What will enter the public domain in 2027?",
-   "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
-   "discussion_url": "https://news.ycombinator.com/item?id=51092981",
-   "points": 169,
-   "comments": 44,
-   "created_at": "2026-12-28T19:39:32Z",
-   "tags": [],
-   "fit": 0.413,
+   "fit": 0.415,
    "topics": []
   },
   {
@@ -1004,13 +1052,13 @@
    "title": "40c3 lobste.rs meetup",
    "url": "https://events.ccc.de/congress/2026/hub/en/event/lobsters-meetup/",
    "discussion_url": "https://lobste.rs/s/m9biid/40c3_lobste_rs_meetup",
-   "points": 24,
+   "points": 25,
    "comments": 0,
    "created_at": "2026-12-28T15:55:34.990000Z",
    "tags": [
     "event"
    ],
-   "fit": 0.409,
+   "fit": 0.414,
    "topics": []
   },
   {
@@ -1040,32 +1088,32 @@
    "topics": []
   },
   {
+   "source": "hn",
+   "id": "51093131",
+   "title": "The Mind of a DeepSeek Engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+   "discussion_url": "https://news.ycombinator.com/item?id=51093131",
+   "points": 133,
+   "comments": 54,
+   "created_at": "2026-12-28T19:51:59Z",
+   "tags": [],
+   "fit": 0.394,
+   "topics": []
+  },
+  {
    "source": "lobsters",
    "id": "fltubv",
    "title": "Why you can't just run a newer OS on your phone (or: Device trees considered harmful)",
    "url": "https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/",
    "discussion_url": "https://lobste.rs/s/fltubv/why_you_can_t_just_run_newer_os_on_your_phone",
-   "points": 19,
+   "points": 20,
    "comments": 2,
    "created_at": "2026-12-28T17:51:01.660000Z",
    "tags": [
     "hardware",
     "osdev"
    ],
-   "fit": 0.381,
-   "topics": []
-  },
-  {
-   "source": "hn",
-   "id": "51093131",
-   "title": "The Mind of a DeepSeek Engineer",
-   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
-   "discussion_url": "https://news.ycombinator.com/item?id=51093131",
-   "points": 104,
-   "comments": 34,
-   "created_at": "2026-12-28T19:51:59Z",
-   "tags": [],
-   "fit": 0.374,
+   "fit": 0.387,
    "topics": []
   },
   {
@@ -1091,13 +1139,26 @@
    "url": "https://jbkempf.com/blog/2026/multimedia-patents-mpeg-1-2-4/",
    "discussion_url": "https://lobste.rs/s/0cdj7u/multimedia_patents_mpeg_1_mpeg_2_mpeg_4",
    "points": 17,
-   "comments": 1,
+   "comments": 2,
    "created_at": "2026-12-27T18:10:59.371000Z",
    "tags": [
     "historical",
     "law"
    ],
    "fit": 0.368,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51065739",
+   "title": "Biology won't fall to AI the way math did",
+   "url": "https://bartkolendowski.com/writing/biology-is-not-math.html",
+   "discussion_url": "https://news.ycombinator.com/item?id=51065739",
+   "points": 71,
+   "comments": 131,
+   "created_at": "2026-12-26T19:49:28Z",
+   "tags": [],
+   "fit": 0.344,
    "topics": []
   },
   {
@@ -1118,28 +1179,15 @@
   },
   {
    "source": "hn",
-   "id": "51065739",
-   "title": "Biology won't fall to AI the way math did",
-   "url": "https://bartkolendowski.com/writing/biology-is-not-math.html",
-   "discussion_url": "https://news.ycombinator.com/item?id=51065739",
-   "points": 64,
-   "comments": 125,
-   "created_at": "2026-12-26T19:49:28Z",
-   "tags": [],
-   "fit": 0.336,
-   "topics": []
-  },
-  {
-   "source": "hn",
    "id": "51092939",
    "title": "Mosquito biting preferences at a large music festival",
    "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014875",
    "discussion_url": "https://news.ycombinator.com/item?id=51092939",
-   "points": 52,
-   "comments": 30,
+   "points": 65,
+   "comments": 32,
    "created_at": "2026-12-28T19:36:56Z",
    "tags": [],
-   "fit": 0.319,
+   "fit": 0.337,
    "topics": []
   },
   {
@@ -1148,11 +1196,11 @@
    "title": "Regulators Blamed Brain Injuries Related to Six Flags' Roller Coaster on Riders",
    "url": "https://lamaterial.com/p/x2-six-flags-investigation",
    "discussion_url": "https://news.ycombinator.com/item?id=51093891",
-   "points": 52,
-   "comments": 5,
+   "points": 59,
+   "comments": 8,
    "created_at": "2026-12-28T20:39:24Z",
    "tags": [],
-   "fit": 0.319,
+   "fit": 0.329,
    "topics": []
   },
   {
@@ -1161,11 +1209,11 @@
    "title": "Old cRPGs on a Cheap Plastic Handheld",
    "url": "https://max.engineer/miyoo-flip-crpgs",
    "discussion_url": "https://news.ycombinator.com/item?id=51093092",
-   "points": 49,
-   "comments": 18,
+   "points": 54,
+   "comments": 21,
    "created_at": "2026-12-28T19:48:43Z",
    "tags": [],
-   "fit": 0.315,
+   "fit": 0.322,
    "topics": []
   },
   {
@@ -1174,11 +1222,11 @@
    "title": "File descriptors with strings attached",
    "url": "https://lwn.net/SubscriberLink/1114754/3bfddc26bdba67ac/",
    "discussion_url": "https://news.ycombinator.com/item?id=51090522",
-   "points": 49,
+   "points": 50,
    "comments": 11,
    "created_at": "2026-12-28T17:03:47Z",
    "tags": [],
-   "fit": 0.315,
+   "fit": 0.316,
    "topics": []
   },
   {
@@ -1187,11 +1235,11 @@
    "title": "Tell HN: Read more \"noob\" stories and comments",
    "url": "https://news.ycombinator.com/item?id=51093184",
    "discussion_url": "https://news.ycombinator.com/item?id=51093184",
-   "points": 40,
+   "points": 42,
    "comments": 17,
    "created_at": "2026-12-28T19:55:10Z",
    "tags": [],
-   "fit": 0.299,
+   "fit": 0.303,
    "topics": []
   },
   {
@@ -1241,15 +1289,28 @@
   },
   {
    "source": "hn",
+   "id": "51067323",
+   "title": "Mars Cannot Be Observed",
+   "url": "https://erwinflaming.ca/mars",
+   "discussion_url": "https://news.ycombinator.com/item?id=51067323",
+   "points": 30,
+   "comments": 4,
+   "created_at": "2026-12-26T22:05:23Z",
+   "tags": [],
+   "fit": 0.276,
+   "topics": []
+  },
+  {
+   "source": "hn",
    "id": "51093845",
    "title": "Beyond the Git bottleneck: scaling Git on any server",
    "url": "https://www.source.dev/journal/beyond-the-git-bottleneck",
    "discussion_url": "https://news.ycombinator.com/item?id=51093845",
-   "points": 25,
-   "comments": 4,
+   "points": 27,
+   "comments": 6,
    "created_at": "2026-12-28T20:36:38Z",
    "tags": [],
-   "fit": 0.262,
+   "fit": 0.268,
    "topics": []
   },
   {
@@ -1258,11 +1319,11 @@
    "title": "Our Father as Lorem Ipsum? Lord's Prayer Translations in the Nineteenth Century [pdf]",
    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A824CAC54BD2904B43F9510D456E7D05/S0165115326101089a.pdf/div-class-title-our-father-as-lorem-ipsum-lord-s-prayer-translations-in-the-nineteenth-century-between-linguistics-missiology-typography-and-pastime-div.pdf",
    "discussion_url": "https://news.ycombinator.com/item?id=51061716",
-   "points": 12,
+   "points": 13,
    "comments": 1,
    "created_at": "2026-12-26T14:57:17Z",
    "tags": [],
-   "fit": 0.206,
+   "fit": 0.212,
    "topics": []
   },
   {
@@ -1271,11 +1332,24 @@
    "title": "Caldera – Abstract Strategy Game",
    "url": "https://github.com/TheImmortalPython/caldera-game",
    "discussion_url": "https://news.ycombinator.com/item?id=51094404",
-   "points": 6,
-   "comments": 0,
+   "points": 9,
+   "comments": 1,
    "created_at": "2026-12-28T21:13:19Z",
    "tags": [],
-   "fit": 0.157,
+   "fit": 0.185,
+   "topics": []
+  },
+  {
+   "source": "hn",
+   "id": "51094853",
+   "title": "Hollywood Might Be Doomed",
+   "url": "https://moritz.so/thoughts/hollywood-might-be-doomed/",
+   "discussion_url": "https://news.ycombinator.com/item?id=51094853",
+   "points": 7,
+   "comments": 6,
+   "created_at": "2026-12-28T21:43:25Z",
+   "tags": [],
+   "fit": 0.167,
    "topics": []
   },
   {
