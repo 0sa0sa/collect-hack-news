@@ -1,0 +1,233 @@
+{
+  "title": "dav1d 1.6.0 の新スケジューラを 1〜8 スレッドで測る",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "新スケジューラを測る",
+      "lines": [
+        "動画デコーダーのダヴワンディー、新しい版の1.6.0を試したのだ。",
+        "スレッドへの仕事の配り方が、作り直されたのだ。",
+        "前の版の1.5.5と、1〜8スレッドで速さを比べるのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "prereq-decoder",
+      "kind": "diagram",
+      "heading": "動画を縮めて戻す",
+      "lines": [
+        "動画はそのままだと大きすぎるので、圧縮して配るのだ。",
+        "圧縮するのがエンコーダー、元に戻すのがデコーダーなのだ。",
+        "AV1は使用料のかからない圧縮方式で、広く使われているのだ。",
+        "ダヴワンディーはC言語製なので、まずgccでビルドするのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#64748b\"/></marker></defs><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">動画を縮めて、戻す</text><rect x=\"60\" y=\"180\" width=\"220\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"170\" y=\"245\" font-size=\"28\" text-anchor=\"middle\">元の画像</text><rect x=\"340\" y=\"180\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"460\" y=\"245\" font-size=\"28\" text-anchor=\"middle\">エンコーダー</text><rect x=\"640\" y=\"180\" width=\"240\" height=\"110\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"760\" y=\"245\" font-size=\"28\" text-anchor=\"middle\">AV1 ファイル</text><rect x=\"940\" y=\"180\" width=\"280\" height=\"110\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"1080\" y=\"245\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2563eb\">デコーダー dav1d</text><line x1=\"282\" y1=\"235\" x2=\"336\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"582\" y1=\"235\" x2=\"636\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"882\" y1=\"235\" x2=\"936\" y2=\"235\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"460\" y=\"335\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">圧縮する</text><text x=\"760\" y=\"335\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">保存・配信</text><text x=\"1080\" y=\"335\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">見るときに戻す</text><text x=\"60\" y=\"430\" font-size=\"30\" fill=\"#2563eb\">dav1d は C 言語製 → 先にビルド</text><rect x=\"60\" y=\"470\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"190\" y=\"530\" font-size=\"28\" text-anchor=\"middle\">ソースコード</text><rect x=\"440\" y=\"470\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"590\" y=\"530\" font-size=\"28\" text-anchor=\"middle\">gcc でビルド</text><rect x=\"860\" y=\"470\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"1010\" y=\"530\" font-size=\"28\" text-anchor=\"middle\">実行ファイル</text><line x1=\"322\" y1=\"520\" x2=\"436\" y2=\"520\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"742\" y1=\"520\" x2=\"856\" y2=\"520\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"590\" y=\"615\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">段取りは meson と ninja</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "エンコーダーで圧縮し、デコーダーで戻す。dav1d は C なので先にビルドする",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prereq-threads",
+      "kind": "diagram",
+      "heading": "仕事を配るスケジューラ",
+      "lines": [
+        "スレッドは、1つのプログラムの中で同時に動ける流れなのだ。",
+        "1枚のデコードを小さなタスクに分けて、スレッドが取っていくのだ。",
+        "誰にいつ渡すかを決める部分が、スケジューラなのだ。",
+        "一覧はロックで守るけど、待つ間スレッドは何もできないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#64748b\"/></marker></defs><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">仕事を配る係＝スケジューラ</text><text x=\"60\" y=\"160\" font-size=\"28\">タスクの一覧</text><rect x=\"80\" y=\"180\" width=\"220\" height=\"50\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"190\" y=\"215\" font-size=\"26\" text-anchor=\"middle\">タスク</text><rect x=\"80\" y=\"245\" width=\"220\" height=\"50\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"190\" y=\"280\" font-size=\"26\" text-anchor=\"middle\">タスク</text><rect x=\"80\" y=\"310\" width=\"220\" height=\"50\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"190\" y=\"345\" font-size=\"26\" text-anchor=\"middle\">タスク</text><rect x=\"80\" y=\"375\" width=\"220\" height=\"50\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"190\" y=\"410\" font-size=\"26\" text-anchor=\"middle\">タスク</text><line x1=\"305\" y1=\"300\" x2=\"436\" y2=\"300\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"440\" y=\"230\" width=\"300\" height=\"140\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"590\" y=\"290\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">スケジューラ</text><text x=\"590\" y=\"335\" font-size=\"26\" text-anchor=\"middle\" fill=\"#64748b\">誰にいつ渡すか</text><rect x=\"880\" y=\"150\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"1040\" y=\"200\" font-size=\"28\" text-anchor=\"middle\">スレッド 1</text><rect x=\"880\" y=\"260\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"1040\" y=\"310\" font-size=\"28\" text-anchor=\"middle\">スレッド 2</text><rect x=\"880\" y=\"370\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"1040\" y=\"420\" font-size=\"28\" text-anchor=\"middle\">スレッド 3</text><line x1=\"742\" y1=\"300\" x2=\"876\" y2=\"190\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"742\" y1=\"300\" x2=\"876\" y2=\"300\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"742\" y1=\"300\" x2=\"876\" y2=\"410\" stroke=\"#64748b\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"60\" y=\"480\" width=\"560\" height=\"190\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"90\" y=\"535\" font-size=\"30\" font-weight=\"bold\" fill=\"#dc2626\">ロック</text><text x=\"90\" y=\"585\" font-size=\"26\">一度に 1 スレッドだけの扉</text><text x=\"90\" y=\"630\" font-size=\"26\">待つ間は何もできない</text><rect x=\"660\" y=\"480\" width=\"560\" height=\"190\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"690\" y=\"535\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">ロックフリー</text><text x=\"690\" y=\"585\" font-size=\"26\">不可分な命令で書き換える</text><text x=\"690\" y=\"630\" font-size=\"26\">扉なしで安全に触れる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "タスクをスレッドに配るのがスケジューラ。一覧はロックかロックフリーで守る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prereq-ctxsw-quota",
+      "kind": "diagram",
+      "heading": "切り替えとCPUの枠",
+      "lines": [
+        "OSがCPU上のスレッドを入れ替えるのが、コンテキストスイッチなのだ。",
+        "入れ替えのたびに、少し時間を損するのだ。",
+        "この実験のCPUは2コア分の枠なので、4と8スレッドは詰め込み状態なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">切り替えと CPU の枠</text><text x=\"60\" y=\"160\" font-size=\"30\" font-weight=\"bold\">コンテキストスイッチ</text><rect x=\"60\" y=\"185\" width=\"185\" height=\"70\" fill=\"#2563eb\"/><text x=\"152\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド A</text><rect x=\"255\" y=\"185\" width=\"185\" height=\"70\" fill=\"#94a3b8\"/><text x=\"347\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド B</text><rect x=\"450\" y=\"185\" width=\"185\" height=\"70\" fill=\"#2563eb\"/><text x=\"542\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド A</text><rect x=\"645\" y=\"185\" width=\"185\" height=\"70\" fill=\"#94a3b8\"/><text x=\"737\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド B</text><rect x=\"840\" y=\"185\" width=\"185\" height=\"70\" fill=\"#2563eb\"/><text x=\"932\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド A</text><rect x=\"1035\" y=\"185\" width=\"185\" height=\"70\" fill=\"#94a3b8\"/><text x=\"1127\" y=\"230\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">スレッド B</text><line x1=\"250\" y1=\"175\" x2=\"250\" y2=\"265\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"445\" y1=\"175\" x2=\"445\" y2=\"265\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"640\" y1=\"175\" x2=\"640\" y2=\"265\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"835\" y1=\"175\" x2=\"835\" y2=\"265\" stroke=\"#dc2626\" stroke-width=\"4\"/><line x1=\"1030\" y1=\"175\" x2=\"1030\" y2=\"265\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"60\" y=\"305\" font-size=\"26\" fill=\"#dc2626\">入れ替えのたびに小さな損</text><text x=\"60\" y=\"390\" font-size=\"30\" font-weight=\"bold\">この実験の CPU 枠＝2 コア分</text><text x=\"60\" y=\"465\" font-size=\"26\">1 スレッド</text><text x=\"60\" y=\"525\" font-size=\"26\">2 スレッド</text><text x=\"60\" y=\"585\" font-size=\"26\">4 スレッド</text><text x=\"60\" y=\"645\" font-size=\"26\">8 スレッド</text><rect x=\"260\" y=\"432\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"260\" y=\"492\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"316\" y=\"492\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"260\" y=\"552\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"316\" y=\"552\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"372\" y=\"552\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"428\" y=\"552\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"260\" y=\"612\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"316\" y=\"612\" width=\"44\" height=\"44\" fill=\"#2563eb\"/><rect x=\"372\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"428\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"484\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"540\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"596\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"652\" y=\"612\" width=\"44\" height=\"44\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"366\" y1=\"420\" x2=\"366\" y2=\"668\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"366\" y=\"700\" font-size=\"26\" text-anchor=\"middle\">枠</text><text x=\"820\" y=\"540\" font-size=\"30\" fill=\"#dc2626\">4・8 は詰め込み状態</text><text x=\"820\" y=\"590\" font-size=\"26\" fill=\"#64748b\">CPU を待つ時間が長い</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "スレッドの入れ替えには小さな損がある。CPU 枠は 2 コア分で 4・8 は詰め込み",
+        "after_heading": "環境（サンドボックス）"
+      }
+    },
+    {
+      "id": "what-tried",
+      "kind": "diagram",
+      "heading": "発表の数字と、この実験",
+      "lines": [
+        "発表では、64スレッドで約40パーセント速くなったそうなのだ。",
+        "でも4〜8スレッドでは、2〜3パーセントと控えめなのだ。",
+        "少ないスレッドでも本当に速いのか、確かめたいのだ。",
+        "速さ、切り替え回数、メモリ、出力が同じかを測ったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">発表の数字と、この実験</text><text x=\"60\" y=\"150\" font-size=\"26\" fill=\"#64748b\">発表（コアの多いマシン）</text><text x=\"60\" y=\"210\" font-size=\"28\">64 スレッド</text><rect x=\"300\" y=\"175\" width=\"600\" height=\"50\" fill=\"#94a3b8\"/><text x=\"915\" y=\"210\" font-size=\"28\" font-weight=\"bold\">+40 %</text><text x=\"60\" y=\"290\" font-size=\"28\">32 スレッド</text><rect x=\"300\" y=\"255\" width=\"180\" height=\"50\" fill=\"#94a3b8\"/><text x=\"495\" y=\"290\" font-size=\"28\" font-weight=\"bold\">+12 %</text><text x=\"60\" y=\"370\" font-size=\"28\">4〜8 スレッド</text><rect x=\"300\" y=\"335\" width=\"38\" height=\"50\" fill=\"#94a3b8\"/><text x=\"353\" y=\"370\" font-size=\"28\" font-weight=\"bold\">+2〜3 %</text><rect x=\"60\" y=\"440\" width=\"1160\" height=\"230\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"100\" y=\"505\" font-size=\"32\" font-weight=\"bold\" fill=\"#2563eb\">この実験：1・2・4・8 スレッド</text><text x=\"100\" y=\"560\" font-size=\"28\">速さ・切り替え回数・メモリ・出力の一致</text><text x=\"100\" y=\"620\" font-size=\"26\" fill=\"#dc2626\">32〜64 スレッドは試せない（2 コア枠）</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "発表の大きな伸びは 64 スレッドの話。ここでは 1〜8 スレッドを測る",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "wake-rule",
+      "kind": "diagram",
+      "heading": "スレッドを起こす条件",
+      "lines": [
+        "1.5.5は、タスクを取るたびに別のスレッドを必ず1本起こすのだ。",
+        "起こされた方はたいてい仕事がなく、すぐまた眠るのだ。",
+        "1.6.0は、仕事が残っていて誰も起こされていないときだけ起こすのだ。",
+        "待っているタスクも、ロックフリーのスタックに置くようになったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">スレッドを起こす条件</text><rect x=\"60\" y=\"130\" width=\"560\" height=\"80\" fill=\"#64748b\"/><text x=\"340\" y=\"183\" font-size=\"34\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"660\" y=\"130\" width=\"560\" height=\"80\" fill=\"#2563eb\"/><text x=\"940\" y=\"183\" font-size=\"34\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">1.6.0</text><rect x=\"60\" y=\"210\" width=\"560\" height=\"320\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"660\" y=\"210\" width=\"560\" height=\"320\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"340\" y=\"280\" font-size=\"30\" text-anchor=\"middle\">タスクを取るたびに</text><text x=\"340\" y=\"335\" font-size=\"30\" text-anchor=\"middle\">必ず 1 本起こす</text><text x=\"340\" y=\"420\" font-size=\"28\" text-anchor=\"middle\" fill=\"#dc2626\">起こされても仕事なし</text><text x=\"340\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#dc2626\">→ すぐまた眠る</text><text x=\"940\" y=\"280\" font-size=\"30\" text-anchor=\"middle\">仕事が残っていて</text><text x=\"940\" y=\"335\" font-size=\"30\" text-anchor=\"middle\">誰も起こされていない</text><text x=\"940\" y=\"390\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">ときだけ起こす</text><text x=\"940\" y=\"470\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2563eb\">無駄な目覚めが減る</text><text x=\"60\" y=\"595\" font-size=\"28\" fill=\"#64748b\">待ちタスクの置き場も変更</text><text x=\"60\" y=\"645\" font-size=\"28\">一覧 → ロックフリーのスタック</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1.5.5 は毎回起こす。1.6.0 は仕事があり誰も起こされていないときだけ",
+        "after_heading": "ソースの Before / After: スレッドを起こす条件"
+      }
+    },
+    {
+      "id": "fair-method",
+      "kind": "diagram",
+      "heading": "公平に比べる工夫",
+      "lines": [
+        "同じ版でも、測る時間帯で速さが最大19パーセントも揺れたのだ。",
+        "だから2つの版を1回ずつ交互に、15回ずつ測ったのだ。",
+        "対照として、1.5.5とそのコピーも同じように比べたのだ。",
+        "出力は、エンコーダーの再構成画像の要約値と照らし合わせたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">公平に比べる工夫</text><text x=\"60\" y=\"160\" font-size=\"30\" font-weight=\"bold\">① 交互に 15 回ずつ測る</text><rect x=\"60\" y=\"180\" width=\"110\" height=\"60\" fill=\"#2563eb\"/><text x=\"115\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.6.0</text><rect x=\"180\" y=\"180\" width=\"110\" height=\"60\" fill=\"#94a3b8\"/><text x=\"235\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"300\" y=\"180\" width=\"110\" height=\"60\" fill=\"#94a3b8\"/><text x=\"355\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"420\" y=\"180\" width=\"110\" height=\"60\" fill=\"#2563eb\"/><text x=\"475\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.6.0</text><rect x=\"540\" y=\"180\" width=\"110\" height=\"60\" fill=\"#2563eb\"/><text x=\"595\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.6.0</text><rect x=\"660\" y=\"180\" width=\"110\" height=\"60\" fill=\"#94a3b8\"/><text x=\"715\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"780\" y=\"180\" width=\"110\" height=\"60\" fill=\"#94a3b8\"/><text x=\"835\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"900\" y=\"180\" width=\"110\" height=\"60\" fill=\"#2563eb\"/><text x=\"955\" y=\"220\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.6.0</text><text x=\"60\" y=\"280\" font-size=\"26\" fill=\"#64748b\">時間帯の揺れ（最大 19 %）を避ける</text><text x=\"60\" y=\"350\" font-size=\"30\" font-weight=\"bold\">② 対照：1.5.5 とそのコピー</text><rect x=\"60\" y=\"370\" width=\"150\" height=\"55\" fill=\"#94a3b8\"/><text x=\"135\" y=\"407\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><rect x=\"220\" y=\"370\" width=\"150\" height=\"55\" fill=\"#64748b\"/><text x=\"295\" y=\"407\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">コピー</text><rect x=\"380\" y=\"370\" width=\"150\" height=\"55\" fill=\"#64748b\"/><text x=\"455\" y=\"407\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">コピー</text><rect x=\"540\" y=\"370\" width=\"150\" height=\"55\" fill=\"#94a3b8\"/><text x=\"615\" y=\"407\" font-size=\"26\" text-anchor=\"middle\" fill=\"#ffffff\">1.5.5</text><text x=\"740\" y=\"407\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">差は −2.0〜+0.9 %</text><text x=\"60\" y=\"490\" font-size=\"30\" font-weight=\"bold\">③ 検算：出力の md5</text><rect x=\"60\" y=\"515\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"210\" y=\"565\" font-size=\"28\" text-anchor=\"middle\">デコード結果</text><text x=\"410\" y=\"568\" font-size=\"40\" text-anchor=\"middle\">＝</text><rect x=\"460\" y=\"515\" width=\"420\" height=\"80\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"670\" y=\"565\" font-size=\"28\" text-anchor=\"middle\">エンコーダーの再構成画像</text><text x=\"920\" y=\"568\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">16 通りすべて一致</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "交互に測り、同じもの同士の対照を置き、出力は再構成画像の md5 と照合",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "demo-control",
+      "kind": "demo",
+      "heading": "対照: 同じもの同士",
+      "lines": [
+        "1.5.5と、中身が同じコピーを交互に測っているところなのだ。",
+        "どのスレッド数でも、2つの速さはほぼ同じに並ぶのだ。",
+        "この方法なら、何も変えなければ差は出ないと分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-check",
+      "kind": "demo",
+      "heading": "検算: 出力は同じ",
+      "lines": [
+        "両方の版で、1〜8スレッドのデコード結果を確かめているのだ。",
+        "どの行も240枚すべてデコードでき、要約値が再構成画像と一致したのだ。",
+        "最後のサニティ・オーケーが、全部合格の合図なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "speed-result",
+      "kind": "diagram",
+      "heading": "デコード速度",
+      "lines": [
+        "8ビットの動画で、1秒に何枚デコードできたかの比較なのだ。",
+        "1.6.0は1スレッドで3.5パーセント、2スレッドで4.8パーセント速いのだ。",
+        "8スレッドでは毎秒471.8枚から539.4枚へ、14.3パーセント速いのだ。",
+        "1.5.5は8スレッドで4スレッドより遅くなるけど、1.6.0は落ちないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"80\" font-size=\"40\" font-weight=\"bold\">デコード速度（8 ビット）</text><rect x=\"860\" y=\"98\" width=\"28\" height=\"28\" fill=\"#94a3b8\"/><text x=\"900\" y=\"122\" font-size=\"26\">1.5.5</text><rect x=\"1020\" y=\"98\" width=\"28\" height=\"28\" fill=\"#2563eb\"/><text x=\"1060\" y=\"122\" font-size=\"26\">1.6.0</text><text x=\"60\" y=\"150\" font-size=\"26\" fill=\"#64748b\">1 秒にデコードできた枚数（中央値）</text><line x1=\"160\" y1=\"600\" x2=\"1180\" y2=\"600\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"200\" y=\"376\" width=\"80\" height=\"224\" fill=\"#94a3b8\"/><text x=\"240\" y=\"366\" font-size=\"26\" text-anchor=\"middle\">306</text><rect x=\"300\" y=\"368\" width=\"80\" height=\"232\" fill=\"#2563eb\"/><text x=\"340\" y=\"358\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">316</text><rect x=\"450\" y=\"248\" width=\"80\" height=\"352\" fill=\"#94a3b8\"/><text x=\"490\" y=\"238\" font-size=\"26\" text-anchor=\"middle\">481</text><rect x=\"550\" y=\"231\" width=\"80\" height=\"369\" fill=\"#2563eb\"/><text x=\"590\" y=\"221\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">504</text><rect x=\"700\" y=\"248\" width=\"80\" height=\"352\" fill=\"#94a3b8\"/><text x=\"740\" y=\"238\" font-size=\"26\" text-anchor=\"middle\">480</text><rect x=\"800\" y=\"219\" width=\"80\" height=\"381\" fill=\"#2563eb\"/><text x=\"840\" y=\"209\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">519</text><rect x=\"950\" y=\"254\" width=\"80\" height=\"346\" fill=\"#94a3b8\"/><text x=\"990\" y=\"244\" font-size=\"26\" text-anchor=\"middle\">472</text><rect x=\"1050\" y=\"205\" width=\"80\" height=\"395\" fill=\"#2563eb\"/><text x=\"1090\" y=\"195\" font-size=\"26\" text-anchor=\"middle\" fill=\"#2563eb\">539</text><text x=\"290\" y=\"640\" font-size=\"26\" text-anchor=\"middle\">1 スレッド</text><text x=\"540\" y=\"640\" font-size=\"26\" text-anchor=\"middle\">2 スレッド</text><text x=\"790\" y=\"640\" font-size=\"26\" text-anchor=\"middle\">4 スレッド</text><text x=\"1040\" y=\"640\" font-size=\"26\" text-anchor=\"middle\">8 スレッド</text><text x=\"290\" y=\"685\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">+3.5 %</text><text x=\"540\" y=\"685\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">+4.8 %</text><text x=\"790\" y=\"685\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">+8.2 %</text><text x=\"1040\" y=\"685\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">+14.3 %</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "8 ビットの fps 中央値。1.6.0 は 8 スレッドで +14.3 % 速く、落ち込まない",
+        "after_heading": "結果の Before / After: 速度"
+      }
+    },
+    {
+      "id": "demo-pair",
+      "kind": "demo",
+      "heading": "交互に測る8ビット",
+      "lines": [
+        "1.6.0と1.5.5を、1回ずつ交互にデコードしているのだ。",
+        "スレッドが増えるほど、1.6.0の切り替え回数の少なさが目立つのだ。",
+        "8スレッドでは、2万1千回あまりが4千6百回ほどになったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "ctxsw-memory",
+      "kind": "diagram",
+      "heading": "切り替え回数とメモリ",
+      "lines": [
+        "8スレッドの切り替え回数は、1.5.5の約5分の1になったのだ。",
+        "起こしてはすぐ眠る無駄が、減ったということなのだ。",
+        "ピークメモリも、8ビットで13〜14パーセント、10ビットで7〜8パーセント減ったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">切り替え回数とメモリ（8 スレッド）</text><text x=\"60\" y=\"160\" font-size=\"28\">コンテキストスイッチ（8 ビット）</text><text x=\"60\" y=\"245\" font-size=\"28\">1.5.5</text><rect x=\"170\" y=\"200\" width=\"420\" height=\"70\" fill=\"#94a3b8\"/><text x=\"190\" y=\"245\" font-size=\"28\" fill=\"#ffffff\">21,128 回</text><text x=\"60\" y=\"345\" font-size=\"28\">1.6.0</text><rect x=\"170\" y=\"300\" width=\"92\" height=\"70\" fill=\"#2563eb\"/><text x=\"280\" y=\"345\" font-size=\"28\" fill=\"#2563eb\">4,618 回</text><text x=\"170\" y=\"450\" font-size=\"44\" font-weight=\"bold\" fill=\"#2563eb\">約 5 分の 1</text><line x1=\"650\" y1=\"130\" x2=\"650\" y2=\"500\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"700\" y=\"160\" font-size=\"28\">ピークメモリ</text><text x=\"700\" y=\"240\" font-size=\"28\">8 ビット</text><text x=\"880\" y=\"240\" font-size=\"30\">73 → 63 MB</text><text x=\"880\" y=\"285\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">−13〜14 %</text><text x=\"700\" y=\"380\" font-size=\"28\">10 ビット</text><text x=\"880\" y=\"380\" font-size=\"30\">127 → 117 MB</text><text x=\"880\" y=\"425\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">−7〜8 %</text><text x=\"60\" y=\"590\" font-size=\"26\" fill=\"#64748b\">1 スレッドでは、どちらもほぼ同じ</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "8 スレッドの切り替えは約 5 分の 1。ピークメモリも 2 スレッド以上で減った",
+        "after_heading": "結果の Before / After: コンテキストスイッチとメモリ"
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "4と8スレッドの差は、本物のコアが増えたときの伸びではないのだ。",
+        "余分なスレッドを渡したとき、どれだけ損をするかの差なのだ。",
+        "1スレッドの速さはスケジューラ以外の変更で、切り分けていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">数字が示すこと・示さないこと</text><rect x=\"60\" y=\"130\" width=\"560\" height=\"540\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"90\" y=\"190\" font-size=\"32\" font-weight=\"bold\" fill=\"#2563eb\">示すこと</text><text x=\"90\" y=\"270\" font-size=\"28\">✓ 少ないスレッドでも速い</text><text x=\"90\" y=\"350\" font-size=\"28\">✓ 余分なスレッドの損が小さい</text><text x=\"90\" y=\"430\" font-size=\"28\">✓ 出力は 1 ビットも同じ</text><text x=\"90\" y=\"620\" font-size=\"26\" fill=\"#64748b\">条件：2 コア枠・自作動画</text><rect x=\"660\" y=\"130\" width=\"560\" height=\"540\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"690\" y=\"190\" font-size=\"32\" font-weight=\"bold\" fill=\"#dc2626\">示さないこと</text><text x=\"690\" y=\"270\" font-size=\"28\">× 32〜64 スレッドの伸び</text><text x=\"690\" y=\"350\" font-size=\"28\">× 本物の 4・8 コアの速さ</text><text x=\"690\" y=\"430\" font-size=\"28\">× 実写・4K・x86 での結果</text><text x=\"690\" y=\"510\" font-size=\"28\">× 1 スレッドが速い理由</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "4・8 スレッドの差は詰め込み時の損の差。大きなスレッド数は未確認",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "1.6.0は、スレッドを起こすのを必要なときだけにしたのだ。",
+        "2コアの枠でも、8スレッドで13〜16パーセント速かったのだ。",
+        "切り替えは約5分の1、メモリも減り、出力は1ビットも変わらないのだ。",
+        "大きなスレッド数での効果は、この環境では確かめられないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family=\"Noto Sans CJK JP, sans-serif\" fill=\"#0f172a\"><text x=\"60\" y=\"90\" font-size=\"40\" font-weight=\"bold\">まとめ</text><rect x=\"60\" y=\"150\" width=\"360\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"240\" y=\"260\" font-size=\"48\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">+13〜16 %</text><text x=\"240\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">8 スレッドの速さ</text><rect x=\"460\" y=\"150\" width=\"360\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"640\" y=\"260\" font-size=\"48\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">約 1/5</text><text x=\"640\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">8 スレッドの切り替え</text><rect x=\"860\" y=\"150\" width=\"360\" height=\"260\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"1040\" y=\"260\" font-size=\"48\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">md5 一致</text><text x=\"1040\" y=\"330\" font-size=\"28\" text-anchor=\"middle\">出力は同じ</text><rect x=\"60\" y=\"470\" width=\"1160\" height=\"190\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"90\" y=\"530\" font-size=\"30\" font-weight=\"bold\" fill=\"#dc2626\">限界</text><text x=\"90\" y=\"585\" font-size=\"28\">2 コア分の枠・自作動画だけ</text><text x=\"90\" y=\"630\" font-size=\"28\">32〜64 スレッドは未確認</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "速く、切り替えが減り、出力は同じ。ただし 2 コア枠と自作動画での結果",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

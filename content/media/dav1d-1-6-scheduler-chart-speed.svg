@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760">
+<rect width="1280" height="760" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">デコード速度（fps、高いほど速い）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">下の太字 = 1.6.0 の 1.5.5 に対する中央値の差。4・8 スレッドは 2 コア分の枠に詰め込んだ状態</text>
+<text x="40.0" y="152.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">8 ビット 1080p（240 フレーム）</text>
+<line x1="110" y1="600.0" x2="620" y2="600.0" stroke="#e5e5e5"/>
+<text x="100.0" y="606.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="110" y1="514.0" x2="620" y2="514.0" stroke="#e5e5e5"/>
+<text x="100.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">200</text>
+<line x1="110" y1="428.0" x2="620" y2="428.0" stroke="#e5e5e5"/>
+<text x="100.0" y="434.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">400</text>
+<line x1="110" y1="342.0" x2="620" y2="342.0" stroke="#e5e5e5"/>
+<text x="100.0" y="348.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">600</text>
+<line x1="110" y1="256.0" x2="620" y2="256.0" stroke="#e5e5e5"/>
+<text x="100.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">800</text>
+<line x1="110" y1="170.0" x2="620" y2="170.0" stroke="#e5e5e5"/>
+<text x="100.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1000</text>
+<rect x="134.7" y="468.6" width="39.2" height="131.4" rx="3" fill="#257de0"/>
+<line x1="154.3" y1="477.4" x2="154.3" y2="467.0" stroke="#191919" stroke-width="1.5"/>
+<text x="154.3" y="459.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">306</text>
+<rect x="179.9" y="463.9" width="39.2" height="136.1" rx="3" fill="#f47230"/>
+<line x1="199.5" y1="473.3" x2="199.5" y2="462.3" stroke="#191919" stroke-width="1.5"/>
+<text x="199.5" y="454.3" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">316</text>
+<text x="176.9" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">1 スレッド</text>
+<text x="176.9" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+3.5%</text>
+<rect x="257.2" y="393.3" width="39.2" height="206.7" rx="3" fill="#257de0"/>
+<line x1="276.8" y1="432.8" x2="276.8" y2="386.8" stroke="#191919" stroke-width="1.5"/>
+<text x="276.8" y="378.8" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">481</text>
+<rect x="302.4" y="383.4" width="39.2" height="216.6" rx="3" fill="#f47230"/>
+<line x1="322.0" y1="409.7" x2="322.0" y2="379.2" stroke="#191919" stroke-width="1.5"/>
+<text x="322.0" y="371.2" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">504</text>
+<text x="299.4" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">2 スレッド</text>
+<text x="299.4" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+4.8%</text>
+<rect x="379.7" y="393.6" width="39.2" height="206.4" rx="3" fill="#257de0"/>
+<line x1="399.3" y1="409.8" x2="399.3" y2="384.4" stroke="#191919" stroke-width="1.5"/>
+<text x="399.3" y="376.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">480</text>
+<rect x="424.9" y="376.8" width="39.2" height="223.2" rx="3" fill="#f47230"/>
+<line x1="444.5" y1="385.9" x2="444.5" y2="367.2" stroke="#191919" stroke-width="1.5"/>
+<text x="444.5" y="359.2" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">519</text>
+<text x="421.9" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">4 スレッド</text>
+<text x="421.9" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+8.2%</text>
+<rect x="502.2" y="397.1" width="39.2" height="202.9" rx="3" fill="#257de0"/>
+<line x1="521.8" y1="412.8" x2="521.8" y2="392.1" stroke="#191919" stroke-width="1.5"/>
+<text x="521.8" y="384.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">472</text>
+<rect x="547.4" y="368.1" width="39.2" height="231.9" rx="3" fill="#f47230"/>
+<line x1="567.0" y1="380.7" x2="567.0" y2="362.0" stroke="#191919" stroke-width="1.5"/>
+<text x="567.0" y="354.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">539</text>
+<text x="544.4" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">8 スレッド</text>
+<text x="544.4" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+14.3%</text>
+<text x="660.0" y="152.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">10 ビット 1080p（240 フレーム）</text>
+<line x1="730" y1="600.0" x2="1240" y2="600.0" stroke="#e5e5e5"/>
+<text x="720.0" y="606.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="730" y1="514.0" x2="1240" y2="514.0" stroke="#e5e5e5"/>
+<text x="720.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="730" y1="428.0" x2="1240" y2="428.0" stroke="#e5e5e5"/>
+<text x="720.0" y="434.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">200</text>
+<line x1="730" y1="342.0" x2="1240" y2="342.0" stroke="#e5e5e5"/>
+<text x="720.0" y="348.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">300</text>
+<line x1="730" y1="256.0" x2="1240" y2="256.0" stroke="#e5e5e5"/>
+<text x="720.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">400</text>
+<line x1="730" y1="170.0" x2="1240" y2="170.0" stroke="#e5e5e5"/>
+<text x="720.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">500</text>
+<rect x="754.7" y="393.4" width="39.2" height="206.6" rx="3" fill="#257de0"/>
+<line x1="774.3" y1="402.6" x2="774.3" y2="390.4" stroke="#191919" stroke-width="1.5"/>
+<text x="774.3" y="382.4" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">240</text>
+<rect x="799.9" y="384.1" width="39.2" height="215.9" rx="3" fill="#f47230"/>
+<line x1="819.5" y1="401.4" x2="819.5" y2="381.9" stroke="#191919" stroke-width="1.5"/>
+<text x="819.5" y="373.9" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">251</text>
+<text x="796.9" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">1 スレッド</text>
+<text x="796.9" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+4.5%</text>
+<rect x="877.2" y="279.0" width="39.2" height="321.0" rx="3" fill="#257de0"/>
+<line x1="896.8" y1="294.7" x2="896.8" y2="274.5" stroke="#191919" stroke-width="1.5"/>
+<text x="896.8" y="266.5" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">373</text>
+<rect x="922.4" y="259.3" width="39.2" height="340.7" rx="3" fill="#f47230"/>
+<line x1="942.0" y1="282.3" x2="942.0" y2="254.1" stroke="#191919" stroke-width="1.5"/>
+<text x="942.0" y="246.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">396</text>
+<text x="919.4" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">2 スレッド</text>
+<text x="919.4" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+6.1%</text>
+<rect x="999.7" y="265.3" width="39.2" height="334.7" rx="3" fill="#257de0"/>
+<line x1="1019.3" y1="297.2" x2="1019.3" y2="251.1" stroke="#191919" stroke-width="1.5"/>
+<text x="1019.3" y="243.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">389</text>
+<rect x="1044.9" y="235.1" width="39.2" height="364.9" rx="3" fill="#f47230"/>
+<line x1="1064.5" y1="260.9" x2="1064.5" y2="229.5" stroke="#191919" stroke-width="1.5"/>
+<text x="1064.5" y="221.5" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">424</text>
+<text x="1041.9" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">4 スレッド</text>
+<text x="1041.9" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+9.0%</text>
+<rect x="1122.2" y="280.3" width="39.2" height="319.7" rx="3" fill="#257de0"/>
+<line x1="1141.8" y1="302.1" x2="1141.8" y2="268.0" stroke="#191919" stroke-width="1.5"/>
+<text x="1141.8" y="260.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">372</text>
+<rect x="1167.4" y="234.5" width="39.2" height="365.5" rx="3" fill="#f47230"/>
+<line x1="1187.0" y1="248.7" x2="1187.0" y2="222.2" stroke="#191919" stroke-width="1.5"/>
+<text x="1187.0" y="214.2" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">425</text>
+<text x="1164.4" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="400">8 スレッド</text>
+<text x="1164.4" y="650.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">+14.3%</text>
+<rect x="60" y="708" width="18" height="18" rx="4" fill="#257de0"/>
+<text x="86.0" y="724.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">dav1d 1.5.5</text>
+<rect x="230" y="708" width="18" height="18" rx="4" fill="#f47230"/>
+<text x="256.0" y="724.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">dav1d 1.6.0</text>
+<text x="420.0" y="724.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">棒 = 中央値、線 = 最小〜最大（15 回、交互に実行）。CPU 割り当ては 2 コア分</text>
+</svg>

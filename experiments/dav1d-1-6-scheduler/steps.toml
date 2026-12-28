@@ -1,0 +1,81 @@
+# dav1d 1.5.5 vs 1.6.0 "Concorde" (new mostly lock-free thread scheduler), on our own synthetic clips.
+# Everything is built from source inside the sandbox; the steps run with --network none.
+# The sandbox gives the container a 2-CPU quota (docker --cpus 2): 4 and 8 threads are oversubscribed,
+# and the article's 32-64 thread numbers are out of reach here.
+# `uv run digest term dav1d-1-6-scheduler`.
+title = "dav1d 1.6.0: 新しいスレッドスケジューラを 1〜8 スレッドで測る"
+
+[fetch]  # the only phase with network: two dav1d tags, SVT-AV1, hash-pinned build tools (see fetch.sh)
+cmd = ["bash fetch.sh /work/cache/d"]
+
+[[side]]
+name = "before"
+title = "dav1d 1.5.5（これまでのスケジューラ）"
+show = ["gen/synth.c#L40-L55", "bench.py#L24-L37"]
+artifacts = ["results/*1.5.5*"]
+
+  [[side.step]]
+  title = "合成 1080p 動画を作り、SVT-AV1 で AV1 に符号化する（8 ビットと 10 ビット）"
+  cmd = "bash build-svt.sh && bash make-clips.sh 240"
+  expect = "synth-1080p-10bit.ivf: 240 frames"
+
+  [[side.step]]
+  title = "dav1d 1.5.5 をソースからビルドする"
+  cmd = "bash build-dav1d.sh 1.5.5"
+  expect = "built: 1.5.5-0-g6c7bee6"
+
+  [[side.step]]
+  title = "1.5.5 には --help がまだない"
+  cmd = "source env.sh && $D155 --help 2>&1 | head -n 2"
+  expect = "unrecognized option"
+
+  [[side.step]]
+  title = "検算: 1〜8 スレッドのデコード結果が、エンコーダー自身の再構成画像と一致するか"
+  cmd = "source env.sh && python3 check.py 240 results/check-1.5.5.json 1.5.5=$D155"
+  expect = "SANITY-OK"
+
+  [[side.step]]
+  title = "対照 8 ビット: 1.5.5 と、そのコピー（中身は同じ）を交互に 15 回ずつ測る"
+  cmd = "source env.sh && cp $D155 /tmp/dav1d-copy && cmp $D155 /tmp/dav1d-copy && python3 bench.py $CLIPS/synth-1080p-8bit.ivf 240 15 results/bench-aa-1.5.5-8bit.json 1.5.5=$D155 copy=/tmp/dav1d-copy"
+  expect = "wrote bench-aa-1.5.5-8bit.json"
+
+  [[side.step]]
+  title = "対照 10 ビット: 同じく 1.5.5 同士"
+  cmd = "source env.sh && python3 bench.py $CLIPS/synth-1080p-10bit.ivf 240 15 results/bench-aa-1.5.5-10bit.json 1.5.5=$D155 copy=/tmp/dav1d-copy"
+  expect = "wrote bench-aa-1.5.5-10bit.json"
+
+[[side]]
+name = "after"
+title = "dav1d 1.6.0（ほぼロックフリーのスケジューラ）"
+show = ["build-dav1d.sh#L9-L13"]
+artifacts = ["results/check-both.json", "results/bench-pair-*.json", "results/summary.json"]
+
+  [[side.step]]
+  title = "dav1d 1.6.0 を同じ設定でビルドする"
+  cmd = "bash build-dav1d.sh 1.6.0"
+  expect = "built: 1.6.0-0-gfea5342"
+
+  [[side.step]]
+  title = "1.6.0 では --help が使える（8 年目で初）"
+  cmd = "source env.sh && $D160 --help 2>&1 | head -n 6"
+  expect = "Supported options"
+
+  [[side.step]]
+  title = "検算: 両方の版・全スレッド数で、出力の md5 が再構成画像と同じか"
+  cmd = "source env.sh && python3 check.py 240 results/check-both.json 1.5.5=$D155 1.6.0=$D160"
+  expect = "SANITY-OK"
+
+  [[side.step]]
+  title = "8 ビット: 1.6.0 と 1.5.5 を 1 回ずつ交互に 15 回ずつ測る"
+  cmd = "source env.sh && python3 bench.py $CLIPS/synth-1080p-8bit.ivf 240 15 results/bench-pair-8bit.json 1.6.0=$D160 1.5.5=$D155"
+  expect = "wrote bench-pair-8bit.json"
+
+  [[side.step]]
+  title = "10 ビット: 同じく交互に測る"
+  cmd = "source env.sh && python3 bench.py $CLIPS/synth-1080p-10bit.ivf 240 15 results/bench-pair-10bit.json 1.6.0=$D160 1.5.5=$D155"
+  expect = "wrote bench-pair-10bit.json"
+
+  [[side.step]]
+  title = "まとめ: 速度比、コンテキストスイッチ、ピークメモリ、対照（1.5.5 同士の差）"
+  cmd = "python3 summarize.py results /tmp/ws-before/results results/summary.json"
+  expect = "SUMMARY written"
