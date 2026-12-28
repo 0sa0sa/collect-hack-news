@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">Brent–Kung スキャンの仕事量と段数（実際に動いた合成を数えた）</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">左: 合成の回数 ÷ 要素数（2 に張り付く = O(n)）。右: 段数と log₂n（傾き 2 の直線 = O(log n)）</text>
+<line x1="120" x2="560" y1="600.0" y2="600.0" stroke="#e5e5e5"/>
+<text x="108" y="606.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="120" x2="560" y1="456.66666666666663" y2="456.66666666666663" stroke="#e5e5e5"/>
+<text x="108" y="462.66666666666663" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<line x1="120" x2="560" y1="313.3333333333333" y2="313.3333333333333" stroke="#e5e5e5"/>
+<text x="108" y="319.3333333333333" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">2</text>
+<line x1="120" x2="560" y1="170.0" y2="170.0" stroke="#e5e5e5"/>
+<text x="108" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">3</text>
+<circle cx="143.6" cy="315.6" r="7" fill="#00b894"><title>n=1000: 1984 combines (1.984 n)</title></circle>
+<circle cx="144.4" cy="315.0" r="7" fill="#00b894"><title>n=1024: 2036 combines (1.988 n)</title></circle>
+<circle cx="291.1" cy="313.4" r="7" fill="#00b894"><title>n=65536: 131054 combines (2.000 n)</title></circle>
+<circle cx="387.2" cy="313.3" r="7" fill="#00b894"><title>n=1000000: 1999973 combines (2.000 n)</title></circle>
+<circle cx="388.9" cy="313.3" r="7" fill="#00b894"><title>n=1048576: 2097130 combines (2.000 n)</title></circle>
+<circle cx="486.7" cy="313.3" r="7" fill="#00b894"><title>n=16777216: 33554406 combines (2.000 n)</title></circle>
+<circle cx="549.6" cy="313.3" r="7" fill="#00b894"><title>n=100000000: 199999961 combines (2.000 n)</title></circle>
+<text x="120.0" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^9</text>
+<text x="217.77777777777777" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^13</text>
+<text x="315.55555555555554" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^17</text>
+<text x="413.3333333333333" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^21</text>
+<text x="511.1111111111111" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^25</text>
+<text x="340.0" y="658" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">要素数 n（対数目盛）</text>
+<text x="120" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">合成の回数 / n</text>
+<line x1="720" x2="1180" y1="600.0" y2="600.0" stroke="#e5e5e5"/>
+<text x="708" y="606.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="720" x2="1180" y1="538.5714285714286" y2="538.5714285714286" stroke="#e5e5e5"/>
+<text x="708" y="544.5714285714286" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">8</text>
+<line x1="720" x2="1180" y1="477.1428571428571" y2="477.1428571428571" stroke="#e5e5e5"/>
+<text x="708" y="483.1428571428571" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">16</text>
+<line x1="720" x2="1180" y1="415.7142857142857" y2="415.7142857142857" stroke="#e5e5e5"/>
+<text x="708" y="421.7142857142857" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">24</text>
+<line x1="720" x2="1180" y1="354.2857142857143" y2="354.2857142857143" stroke="#e5e5e5"/>
+<text x="708" y="360.2857142857143" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">32</text>
+<line x1="720" x2="1180" y1="292.85714285714283" y2="292.85714285714283" stroke="#e5e5e5"/>
+<text x="708" y="298.85714285714283" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="720" x2="1180" y1="231.42857142857144" y2="231.42857142857144" stroke="#e5e5e5"/>
+<text x="708" y="237.42857142857144" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">48</text>
+<line x1="720" x2="1180" y1="170.0" y2="170.0" stroke="#e5e5e5"/>
+<text x="708" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">56</text>
+<line x1="720.0" y1="469.4642857142857" x2="1180.0" y2="193.03571428571428" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="1174.0" y="181.03571428571428" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="end" font-weight="400">2·log₂n − 1</text>
+<circle cx="744.7" cy="461.8" r="7" fill="#00b894"><title>n=1000: 18 rounds</title></circle>
+<circle cx="745.6" cy="454.1" r="7" fill="#00b894"><title>n=1024: 19 rounds</title></circle>
+<circle cx="898.9" cy="362.0" r="7" fill="#00b894"><title>n=65536: 31 rounds</title></circle>
+<circle cx="999.4" cy="308.2" r="7" fill="#00b894"><title>n=1000000: 38 rounds</title></circle>
+<circle cx="1001.1" cy="300.5" r="7" fill="#00b894"><title>n=1048576: 39 rounds</title></circle>
+<circle cx="1103.3" cy="239.1" r="7" fill="#00b894"><title>n=16777216: 47 rounds</title></circle>
+<circle cx="1169.1" cy="208.4" r="7" fill="#00b894"><title>n=100000000: 51 rounds</title></circle>
+<line x1="1169.1" y1="217.4" x2="1169.1" y2="347.6" stroke="#666666" stroke-width="1"/>
+<text x="1169.1497438436386" y="369.6428571428571" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">1 億要素で 51 段</text>
+<text x="720.0" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^9</text>
+<text x="822.2222222222222" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^13</text>
+<text x="924.4444444444445" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^17</text>
+<text x="1026.6666666666667" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^21</text>
+<text x="1128.888888888889" y="628" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2^25</text>
+<text x="950.0" y="658" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">要素数 n（対数目盛）</text>
+<text x="720" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">段数（並列に回すラウンドの数）</text>
+</svg>

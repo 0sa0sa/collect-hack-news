@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60" y="62" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">引用符を数える方法が「文字列の中か外か」を間違えたバイトの割合</text>
+<text x="60" y="98" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">各 10 MB の合成 JSON 10 種類。正解は 1 バイトずつの状態機械。2 つのスキャンは全入力で誤り 0 バイト</text>
+<line x1="430.0" x2="430.0" y1="140" y2="630" stroke="#e5e5e5"/>
+<text x="430.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="602.5" x2="602.5" y1="140" y2="630" stroke="#e5e5e5"/>
+<text x="602.5" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<line x1="775.0" x2="775.0" y1="140" y2="630" stroke="#e5e5e5"/>
+<text x="775.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="947.5" x2="947.5" y1="140" y2="630" stroke="#e5e5e5"/>
+<text x="947.5" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">75%</text>
+<line x1="1120.0" x2="1120.0" y1="140" y2="630" stroke="#e5e5e5"/>
+<text x="1120.0" y="656" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="60" y="177" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">plain</text>
+<text x="410" y="177" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 0 個</text>
+<rect x="430" y="157" width="0.0" height="26" fill="#f47230"><title>plain: 0 bytes (0.00%)</title></rect>
+<text x="440.0" y="177" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">0.00%</text>
+<text x="60" y="225" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">noquote-1pct</text>
+<text x="410" y="225" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 0 個</text>
+<rect x="430" y="205" width="0.0" height="26" fill="#f47230"><title>noquote-1pct: 0 bytes (0.00%)</title></rect>
+<text x="440.0" y="225" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">0.00%</text>
+<text x="60" y="273" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">noquote-10pct</text>
+<text x="410" y="273" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 0 個</text>
+<rect x="430" y="253" width="0.0" height="26" fill="#f47230"><title>noquote-10pct: 0 bytes (0.00%)</title></rect>
+<text x="440.0" y="273" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">0.00%</text>
+<text x="60" y="321" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-2e-6</text>
+<text x="410" y="321" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 3 個</text>
+<rect x="430" y="301" width="453.0" height="26" fill="#f47230"><title>all-2e-6: 6565773 bytes (65.66%)</title></rect>
+<text x="893.0332999999999" y="321" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">65.66%</text>
+<text x="60" y="369" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-1e-5</text>
+<text x="410" y="369" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 7 個</text>
+<rect x="430" y="349" width="373.2" height="26" fill="#f47230"><title>all-1e-5: 5408361 bytes (54.08%)</title></rect>
+<text x="813.17408" y="369" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">54.08%</text>
+<text x="60" y="417" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-1e-4</text>
+<text x="410" y="417" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 88 個</text>
+<rect x="430" y="397" width="373.2" height="26" fill="#f47230"><title>all-1e-4: 5408268 bytes (54.08%)</title></rect>
+<text x="813.16994" y="417" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">54.08%</text>
+<text x="60" y="465" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-1e-3</text>
+<text x="410" y="465" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 876 個</text>
+<rect x="430" y="445" width="367.9" height="26" fill="#f47230"><title>all-1e-3: 5331351 bytes (53.31%)</title></rect>
+<text x="807.85832" y="465" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">53.31%</text>
+<text x="60" y="513" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-1pct</text>
+<text x="410" y="513" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 9,136 個</text>
+<rect x="430" y="493" width="345.8" height="26" fill="#f47230"><title>all-1pct: 5012193 bytes (50.12%)</title></rect>
+<text x="785.8369700000001" y="513" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">50.12%</text>
+<text x="60" y="561" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-5pct</text>
+<text x="410" y="561" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 44,328 個</text>
+<rect x="430" y="541" width="344.6" height="26" fill="#f47230"><title>all-5pct: 4993807 bytes (49.94%)</title></rect>
+<text x="784.56737" y="561" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">49.94%</text>
+<text x="60" y="609" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="400">all-20pct</text>
+<text x="410" y="609" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">エスケープした引用符 157,006 個</text>
+<rect x="430" y="589" width="346.5" height="26" fill="#f47230"><title>all-20pct: 5021040 bytes (50.21%)</title></rect>
+<text x="786.45107" y="609" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">50.21%</text>
+</svg>

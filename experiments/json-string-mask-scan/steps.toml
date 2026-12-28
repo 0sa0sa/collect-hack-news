@@ -1,0 +1,93 @@
+# Which bytes of a JSON document are inside a string? (JSON Huang, chunkofcoal.com/posts/gpu-json/)
+# before: the byte-by-byte state machine (correct, sequential) and quote counting (parallel, wrong on \").
+# after: each byte becomes a transition table; a Brent–Kung scan composes them (Rust + rayon on CPU, no GPU),
+#        plus a blocked variant (scan over 256 KiB block summaries).
+# Synthetic JSON only, made in the sandbox; the only crate is rayon =1.12.0 (Cargo.lock committed).
+# `uv run digest term json-string-mask-scan`
+title = "JSON の「文字列の中か外か」を並列に求める: 状態機械・引用符の数・遷移表のスキャン"
+
+[fetch]  # the only phase with network: rayon and its 5 dependencies from crates.io into .cache/term/
+cmd = ["cd crate && cargo fetch --locked"]
+
+[[side]]
+name = "before"
+title = "1 バイトずつ進める状態機械と、引用符を数えるだけの方法"
+dir = "crate"
+show = ["crate/src/lib.rs#L86-L121"]
+artifacts = ["before/results/*.json"]
+
+  [[side.step]]
+  title = "道具と CPU の割り当てを確かめる"
+  cmd = "rustc --version && uname -m && nproc && echo \"cpu.max: $(cat /sys/fs/cgroup/cpu.max)\""
+  expect = "rustc"
+
+  [[side.step]]
+  title = "Rust をコンパイルする（依存は rayon だけ）"
+  cmd = "cargo build --release --offline --locked"
+
+  [[side.step]]
+  title = "記事の例 [\"6\\\"\", 28] を通す"
+  cmd = "target/release/jmask example"
+  expect = "PASS"
+
+  [[side.step]]
+  title = "合成 JSON を 10 種類（各 10 MB）作る"
+  cmd = "target/release/jmask generate /tmp/jdata"
+  expect = "all-20pct"
+
+  [[side.step]]
+  title = "Python の json で読めるか、文字列の数が合うか"
+  cmd = "python3 -I ../check.py /tmp/jdata"
+  expect = "string counts match the generator"
+
+  [[side.step]]
+  title = "状態機械を正解にして、引用符を数える方法を採点する"
+  cmd = "mkdir -p ../before/results && target/release/jmask verify /tmp/jdata naive ../before/results/verify.json"
+  expect = "state machine = generator = Python"
+
+  [[side.step]]
+  title = "1・10・100 MB を 1・2・4 スレッドで 11 回ずつ測る"
+  cmd = "target/release/jmask bench fsm,naive 1,2,4 1,10,100 11 ../before/results/speed.json"
+  expect = "naive"
+
+[[side]]
+name = "after"
+title = "遷移表を合成する Brent–Kung スキャン（rayon で CPU 並列）"
+dir = "crate"
+show = ["crate/src/lib.rs#L22-L28", "crate/src/lib.rs#L132-L186"]
+artifacts = ["after/results/*.json"]
+
+  [[side.step]]
+  title = "道具と CPU の割り当てを確かめる"
+  cmd = "rustc --version && uname -m && nproc && echo \"cpu.max: $(cat /sys/fs/cgroup/cpu.max)\""
+  expect = "rustc"
+
+  [[side.step]]
+  title = "Rust をコンパイルして単体テストを通す"
+  cmd = "cargo test --release --offline --locked -q 2>&1 | grep 'test result' && cargo build --release --offline --locked"
+  expect = "4 passed"
+
+  [[side.step]]
+  title = "記事の例 [\"6\\\"\", 28] を通す"
+  cmd = "target/release/jmask example"
+  expect = "PASS"
+
+  [[side.step]]
+  title = "合成の回数と段数を数える（1..8 の和で 11 回・5 段か）"
+  cmd = "mkdir -p ../after/results && target/release/jmask workdepth ../after/results/workdepth.json"
+  expect = "PASS"
+
+  [[side.step]]
+  title = "Before と同じ合成 JSON を 10 種類作り、Python で確かめる"
+  cmd = "target/release/jmask generate /tmp/jdata > /dev/null && python3 -I ../check.py /tmp/jdata"
+  expect = "string counts match the generator"
+
+  [[side.step]]
+  title = "状態機械を正解にして、3 つの方法を採点する"
+  cmd = "target/release/jmask verify /tmp/jdata naive,bk,blocked ../after/results/verify.json"
+  expect = "mismatched bytes (blocked): 0 of"
+
+  [[side.step]]
+  title = "1・10・100 MB を 1・2・4 スレッドで 11 回ずつ測る（copy は帯域の対照）"
+  cmd = "target/release/jmask bench fsm,bk,blocked,copy 1,2,4 1,10,100 11 ../after/results/speed.json"
+  expect = "blocked"

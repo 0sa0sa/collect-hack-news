@@ -1,0 +1,177 @@
+{
+  "title": "JSONの文字列の中か外かを並列に求める：ターミナル実演",
+  "scenes": [
+    {
+      "id": "before-setup",
+      "kind": "demo",
+      "heading": "Before：道具の確認",
+      "lines": [
+        "まずはBeforeの録画なのだ。1バイトずつ進める方法と、引用符を数える方法を試すのだ。",
+        "最初のコマンドの出力で、最後の行の数字はCPU 2個分の上限を表しているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-build",
+      "kind": "demo",
+      "heading": "Before：ビルド",
+      "lines": [
+        "カーゴ・ビルドで、ラストのコードを機械語のプログラムに変換しているのだ。",
+        "依存はレーヨンだけで、ネットワークなしでも約2.4秒で終わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-example",
+      "kind": "demo",
+      "heading": "記事の例と入力作り",
+      "lines": [
+        "記事の例を通すと、状態機械とスキャンは記事と同じ並びになったのだ。",
+        "引用符を数える方法だけ、カンマから先を全部「中」と間違えているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-verify",
+      "kind": "demo",
+      "heading": "引用符を数える方法の採点",
+      "lines": [
+        "次にパイソンで、10種類の合成JSONが正しく読めて、文字列の数が合うか確かめるのだ。",
+        "採点表の右の列を見てほしいのだ。エスケープした引用符が0個の3種類は、誤りが0なのだ。",
+        "でも3個あるだけで65.66％を間違え、ほかもほぼ半分が間違いなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-bench",
+      "kind": "demo",
+      "heading": "Before：速さの計測",
+      "lines": [
+        "速さの表では、状態機械は1スレッドで毎秒約0.66ギガバイトなのだ。",
+        "引用符を数える方法は100メガで2.2から7.25と速いけれど、答えは正しくないのだ。",
+        "ここまでがBeforeのまとめ画面なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "After：道具の確認",
+      "lines": [
+        "ここからAfterなのだ。遷移表を合成するブレント・クン方式のスキャンを試すのだ。",
+        "最初の確認はBeforeと同じで、CPU 2個分の上限も変わっていないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-test",
+      "kind": "demo",
+      "heading": "単体テストとビルド",
+      "lines": [
+        "カーゴ・テストで単体テストを動かし、テスト結果の行を抜き出しているのだ。",
+        "4つのテストが全部通ってから、本番用にビルドしているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-workdepth",
+      "kind": "demo",
+      "heading": "例と合成の回数",
+      "lines": [
+        "記事の例はAfterでも同じく一致したのだ。",
+        "1から8の和は記事どおり11回の足し算と5段で計算できたのだ。",
+        "表を見ると、合成の回数は要素数のほぼ2倍、1億要素でも51段なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-verify",
+      "kind": "demo",
+      "heading": "3つの方法を採点",
+      "lines": [
+        "Beforeと同じ入力を作り直して、パイソンでもう一度確かめているのだ。",
+        "採点表の右の2列が、2つのスキャンの結果なのだ。",
+        "10種類すべてで誤りは0。1億バイトのすべてが状態機械と一致したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bench",
+      "kind": "demo",
+      "heading": "After：速さの計測",
+      "lines": [
+        "速さを測るのだ。コピーは帯域の目安で、100メガでも毎秒51から101ギガバイト出ているのだ。",
+        "1スレッドでは、仕事が約2倍になるぶん、スキャンは状態機械より遅いのだ。",
+        "100メガ・2スレッドで、ブレント・クンは0.855。状態機械の1.30倍になったのだ。",
+        "4スレッドの行では、止められた回数が増えているのが分かるのだ。",
+        "CPU 2個分の上限に当たって、100メガでは2スレッドとほぼ同じ速さなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "Afterのまとめ",
+      "lines": [
+        "スキャンは正しく、仕事量と段数も記事のとおりだったのだ。",
+        "ただ、CPU 2個分だと速くなる幅は小さかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

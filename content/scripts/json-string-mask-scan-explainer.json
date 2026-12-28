@@ -1,0 +1,241 @@
+{
+  "title": "JSON の「文字列の中か外か」を並列に求める：遷移表のスキャンを CPU で確かめた",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "JSON の中か外かを並列に",
+      "lines": [
+        "ジェイソンの各バイトが文字列の中か外かを、並列に求める方法を試したのだ。",
+        "GPU 向けの記事のやり方を、CPU で書いて確かめたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-json-string",
+      "kind": "diagram",
+      "heading": "JSONと文字列",
+      "lines": [
+        "ジェイソンは、データを文字で書き表す形式なのだ。",
+        "引用符で囲んだ部分が文字列で、外の記号が構造を表すのだ。",
+        "文字列の中のカンマは、ただの文字で区切りではないのだ。",
+        "引用符の前にバックスラッシュを付けると、閉じない引用符になるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>JSON：文字列の中か外か</text><rect x='780' y='128' width='28' height='28' fill='#dbeafe' stroke='#2563eb'/><text x='820' y='152' font-size='26'>文字列の中</text><rect x='990' y='128' width='28' height='28' fill='#f1f5f9' stroke='#64748b'/><text x='1030' y='152' font-size='26'>外（構造）</text><rect x='164' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='190' y='268' font-size='36' text-anchor='middle'>{</text><rect x='220' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='246' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='276' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='302' y='268' font-size='36' text-anchor='middle'>k</text><rect x='332' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='358' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='388' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='414' y='268' font-size='36' text-anchor='middle'>:</text><rect x='444' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='470' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='500' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='526' y='268' font-size='36' text-anchor='middle'>a</text><rect x='556' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='582' y='268' font-size='36' text-anchor='middle'>,</text><rect x='612' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='638' y='268' font-size='36' text-anchor='middle'>b</text><rect x='668' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='694' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='724' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='750' y='268' font-size='36' text-anchor='middle'>,</text><rect x='780' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='806' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='836' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='862' y='268' font-size='36' text-anchor='middle'>n</text><rect x='892' y='220' width='52' height='72' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='918' y='268' font-size='36' text-anchor='middle'>\"</text><rect x='948' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='974' y='268' font-size='36' text-anchor='middle'>:</text><rect x='1004' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='1030' y='268' font-size='36' text-anchor='middle'>1</text><rect x='1060' y='220' width='52' height='72' rx='6' fill='#f1f5f9' stroke='#64748b'/><text x='1086' y='268' font-size='36' text-anchor='middle'>}</text><line x1='582' y1='296' x2='582' y2='350' stroke='#2563eb' stroke-width='3'/><text x='582' y='385' font-size='28' text-anchor='middle' fill='#2563eb'>中の , はただの文字</text><line x1='750' y1='296' x2='750' y2='420' stroke='#0f172a' stroke-width='3'/><text x='750' y='455' font-size='28' text-anchor='middle' font-weight='bold'>外の , だけが区切り</text><rect x='240' y='520' width='800' height='120' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='568' font-size='30' text-anchor='middle' fill='#dc2626'>\"a\\\"b\" の \\\" は文字列を閉じない</text><text x='640' y='612' font-size='26' text-anchor='middle' fill='#64748b'>引用符の数だけでは決まらない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "文字列の中のカンマはただの文字。エスケープした引用符は閉じない",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "state-machine",
+      "kind": "diagram",
+      "heading": "状態機械",
+      "lines": [
+        "状態は、外、中、エスケープ直後の3つだけなのだ。",
+        "1バイト読むごとに、表を引いて次の状態へ進むのだ。",
+        "先頭から順に進めれば、必ず正しく決まるのだ。",
+        "でも前の答えがないと次に進めないので、並列にできないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#334155'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>状態機械：3 つの状態</text><text x='80' y='140' font-size='26' fill='#64748b'>1 バイト読むたびに次の状態へ進む</text><circle cx='260' cy='380' r='70' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='260' y='392' font-size='34' font-weight='bold' text-anchor='middle'>OUT</text><circle cx='640' cy='380' r='70' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='640' y='392' font-size='34' font-weight='bold' text-anchor='middle'>IN</text><circle cx='1020' cy='380' r='70' fill='#e0e7ff' stroke='#2563eb' stroke-width='3'/><text x='1020' y='392' font-size='34' font-weight='bold' text-anchor='middle'>ESC</text><text x='260' y='490' font-size='26' text-anchor='middle' fill='#64748b'>外</text><text x='640' y='490' font-size='26' text-anchor='middle' fill='#64748b'>中</text><text x='1020' y='490' font-size='26' text-anchor='middle' fill='#64748b'>直前が \\</text><path d='M330,350 Q450,260 570,350' fill='none' stroke='#334155' stroke-width='3' marker-end='url(#ar)'/><text x='450' y='290' font-size='36' font-weight='bold' text-anchor='middle' fill='#2563eb'>\"</text><path d='M570,410 Q450,500 330,410' fill='none' stroke='#334155' stroke-width='3' marker-end='url(#ar)'/><text x='450' y='505' font-size='36' font-weight='bold' text-anchor='middle' fill='#2563eb'>\"</text><path d='M710,350 Q830,260 950,350' fill='none' stroke='#334155' stroke-width='3' marker-end='url(#ar)'/><text x='830' y='290' font-size='36' font-weight='bold' text-anchor='middle' fill='#2563eb'>\\</text><path d='M950,410 Q830,500 710,410' fill='none' stroke='#334155' stroke-width='3' marker-end='url(#ar)'/><text x='830' y='505' font-size='28' text-anchor='middle' fill='#2563eb'>何でも</text><text x='640' y='580' font-size='26' text-anchor='middle' fill='#64748b'>ほかの文字では OUT と IN はそのまま</text><text x='640' y='648' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>前の答えがないと次に進めない → 並列にできない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "OUT・IN・ESC の 3 状態。1 バイトずつしか進めない",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prefix-scan",
+      "kind": "diagram",
+      "heading": "スキャンとブレント・クン",
+      "lines": [
+        "先頭からの累積を、全部の位置で求めるのがスキャンなのだ。",
+        "結合法則があれば、離れた場所を別々に計算して後で合わせられるのだ。",
+        "ブレント・クンという手順なら、1億要素でも50段ほどで終わるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#334155'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>累積の計算（スキャン）</text><text x='80' y='180' font-size='26' fill='#64748b'>入力</text><rect x='80' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='110' y='236' font-size='30' text-anchor='middle'>1</text><rect x='150' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='180' y='236' font-size='30' text-anchor='middle'>2</text><rect x='220' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='250' y='236' font-size='30' text-anchor='middle'>3</text><rect x='290' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='320' y='236' font-size='30' text-anchor='middle'>4</text><rect x='360' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='390' y='236' font-size='30' text-anchor='middle'>5</text><rect x='430' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='460' y='236' font-size='30' text-anchor='middle'>6</text><rect x='500' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='530' y='236' font-size='30' text-anchor='middle'>7</text><rect x='570' y='195' width='60' height='60' rx='6' fill='#ffffff' stroke='#64748b'/><text x='600' y='236' font-size='30' text-anchor='middle'>8</text><line x1='355' y1='275' x2='355' y2='420' stroke='#334155' stroke-width='3' marker-end='url(#ar)'/><text x='380' y='355' font-size='26'>先頭から順にまとめる</text><text x='80' y='425' font-size='26' fill='#64748b'>累積</text><rect x='80' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='110' y='481' font-size='28' text-anchor='middle'>1</text><rect x='150' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='180' y='481' font-size='28' text-anchor='middle'>3</text><rect x='220' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='250' y='481' font-size='28' text-anchor='middle'>6</text><rect x='290' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='320' y='481' font-size='28' text-anchor='middle'>10</text><rect x='360' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='390' y='481' font-size='28' text-anchor='middle'>15</text><rect x='430' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='460' y='481' font-size='28' text-anchor='middle'>21</text><rect x='500' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='530' y='481' font-size='28' text-anchor='middle'>28</text><rect x='570' y='440' width='60' height='60' rx='6' fill='#dbeafe' stroke='#2563eb'/><text x='600' y='481' font-size='28' text-anchor='middle'>36</text><rect x='700' y='170' width='520' height='130' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='730' y='220' font-size='30' font-weight='bold'>結合法則</text><text x='880' y='220' font-size='26' fill='#64748b'>(a+b)+c ＝ a+(b+c)</text><text x='730' y='268' font-size='26'>離れた所を別々にまとめてよい</text><rect x='700' y='340' width='520' height='180' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='730' y='390' font-size='30' font-weight='bold' fill='#2563eb'>ブレント・クン</text><text x='730' y='440' font-size='26'>仕事 約 2n・段数 約 2 log₂n</text><text x='730' y='485' font-size='26'>1〜8 の和：11 回・5 段</text><text x='640' y='620' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>1 億要素でも約 50 段 → GPU 向き</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "naive-breaks",
+      "kind": "diagram",
+      "heading": "数えるだけでは壊れる",
+      "lines": [
+        "素朴な方法は、引用符の数が奇数なら中、とするやり方なのだ。",
+        "記事の例では、エスケープした引用符も閉じると数えてしまうのだ。",
+        "その結果、カンマから後ろが全部逆になるのだ。",
+        "状態機械なら、記事の答えと同じ並びになるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>記事の例 [\"6\\\"\", 28]</text><text x='250' y='198' font-size='28' text-anchor='end'>バイト</text><text x='250' y='328' font-size='28' text-anchor='end'>正解</text><text x='250' y='458' font-size='28' text-anchor='end'>数える方法</text><rect x='280' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='316' y='198' font-size='34' text-anchor='middle'>[</text><rect x='360' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='396' y='198' font-size='34' text-anchor='middle'>\"</text><rect x='440' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='476' y='198' font-size='34' text-anchor='middle'>6</text><rect x='520' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='556' y='198' font-size='34' text-anchor='middle'>\\</text><rect x='600' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='636' y='198' font-size='34' text-anchor='middle'>\"</text><rect x='680' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='716' y='198' font-size='34' text-anchor='middle'>\"</text><rect x='760' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='796' y='198' font-size='34' text-anchor='middle'>,</text><rect x='840' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><rect x='920' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='956' y='198' font-size='34' text-anchor='middle'>2</text><rect x='1000' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='1036' y='198' font-size='34' text-anchor='middle'>8</text><rect x='1080' y='150' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='1116' y='198' font-size='34' text-anchor='middle'>]</text><rect x='280' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='316' y='328' font-size='34' text-anchor='middle'>0</text><rect x='360' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='396' y='328' font-size='34' text-anchor='middle'>0</text><rect x='440' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='476' y='328' font-size='34' text-anchor='middle'>1</text><rect x='520' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='556' y='328' font-size='34' text-anchor='middle'>1</text><rect x='600' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='636' y='328' font-size='34' text-anchor='middle'>2</text><rect x='680' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='716' y='328' font-size='34' text-anchor='middle'>1</text><rect x='760' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='796' y='328' font-size='34' text-anchor='middle'>0</text><rect x='840' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='876' y='328' font-size='34' text-anchor='middle'>0</text><rect x='920' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='956' y='328' font-size='34' text-anchor='middle'>0</text><rect x='1000' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='1036' y='328' font-size='34' text-anchor='middle'>0</text><rect x='1080' y='280' width='72' height='72' rx='6' fill='#eff6ff' stroke='#2563eb'/><text x='1116' y='328' font-size='34' text-anchor='middle'>0</text><rect x='280' y='410' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='316' y='458' font-size='34' text-anchor='middle'>0</text><rect x='360' y='410' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='396' y='458' font-size='34' text-anchor='middle'>0</text><rect x='440' y='410' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='476' y='458' font-size='34' text-anchor='middle'>1</text><rect x='520' y='410' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='556' y='458' font-size='34' text-anchor='middle'>1</text><rect x='600' y='410' width='72' height='72' rx='6' fill='#f8fafc' stroke='#64748b'/><text x='636' y='458' font-size='34' text-anchor='middle'>1</text><rect x='680' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='716' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>0</text><rect x='760' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='796' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>1</text><rect x='840' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='876' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>1</text><rect x='920' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='956' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>1</text><rect x='1000' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='1036' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>1</text><rect x='1080' y='410' width='72' height='72' rx='6' fill='#fee2e2' stroke='#dc2626'/><text x='1116' y='458' font-size='34' text-anchor='middle' fill='#dc2626'>1</text><text x='640' y='560' font-size='26' text-anchor='middle' fill='#64748b'>0＝外　1＝中　2＝エスケープ直後</text><text x='640' y='630' font-size='28' font-weight='bold' text-anchor='middle' fill='#dc2626'>\\\" の \" を閉じると数え、カンマから後ろが逆になる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "記事の例で、引用符を数える方法はカンマ以降を逆に判定する",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "methods",
+      "kind": "diagram",
+      "heading": "比べた5つの方法",
+      "lines": [
+        "状態機械を正解にして、ほかの方法と比べたのだ。",
+        "本命はブレント・クンで、CPU 向けのブロック分けも作ったのだ。",
+        "コピーは、メモリが運べる速さの目安なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='80' font-size='40' font-weight='bold'>比べた 5 つの方法</text><rect x='60' y='120' width='1160' height='60' fill='#e2e8f0'/><text x='90' y='160' font-size='28' font-weight='bold'>方法</text><text x='380' y='160' font-size='28' font-weight='bold'>やり方</text><text x='900' y='160' font-size='28' font-weight='bold'>並列</text><text x='1030' y='160' font-size='28' font-weight='bold'>役割</text><rect x='60' y='180' width='1160' height='80' fill='#f8fafc'/><text x='90' y='230' font-size='28'>状態機械</text><text x='380' y='230' font-size='28'>1 バイトずつ進める</text><text x='915' y='230' font-size='28' fill='#dc2626'>×</text><text x='1030' y='230' font-size='28'>正解</text><text x='90' y='310' font-size='28'>引用符を数える</text><text x='380' y='310' font-size='28'>引用符の個数の偶奇</text><text x='915' y='310' font-size='28'>○</text><text x='1030' y='310' font-size='28'>比較</text><rect x='60' y='340' width='1160' height='80' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='90' y='390' font-size='28' font-weight='bold' fill='#2563eb'>ブレント・クン</text><text x='380' y='390' font-size='28'>全バイトの表をスキャン</text><text x='915' y='390' font-size='28'>○</text><text x='1030' y='390' font-size='28' fill='#2563eb'>本命</text><text x='90' y='470' font-size='28'>ブロック分け</text><text x='380' y='470' font-size='28'>256 KiB ごとにまとめる</text><text x='915' y='470' font-size='28'>○</text><text x='1030' y='470' font-size='28'>CPU 向け</text><rect x='60' y='500' width='1160' height='80' fill='#f8fafc'/><text x='90' y='550' font-size='28'>コピー</text><text x='380' y='550' font-size='28'>写すだけ</text><text x='915' y='550' font-size='28'>○</text><text x='1030' y='550' font-size='28'>帯域の目安</text><text x='640' y='650' font-size='26' text-anchor='middle' fill='#64748b'>1・10・100 MB × 1・2・4 スレッド、各 11 回の中央値</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "transition-table",
+      "kind": "diagram",
+      "heading": "1バイトを遷移表に",
+      "lines": [
+        "記事の工夫は、各バイトを遷移表に置き換えることなのだ。",
+        "外、中、エスケープ直後から、それぞれどこへ移るかの3つ組なのだ。",
+        "組み合わせは27通りしかないので、1バイトに収まるのだ。",
+        "表の合成は結合法則を満たすから、スキャンにかけられるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>各バイトを「遷移表」に置き換える</text><rect x='70' y='150' width='340' height='300' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='240' y='210' font-size='40' font-weight='bold' text-anchor='middle' fill='#2563eb'>\"</text><text x='240' y='280' font-size='30' text-anchor='middle'>OUT → IN</text><text x='240' y='340' font-size='30' text-anchor='middle'>IN → OUT</text><text x='240' y='400' font-size='30' text-anchor='middle'>ESC → IN</text><rect x='470' y='150' width='340' height='300' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='640' y='210' font-size='40' font-weight='bold' text-anchor='middle' fill='#2563eb'>\\</text><text x='640' y='280' font-size='30' text-anchor='middle'>OUT → OUT</text><text x='640' y='340' font-size='30' text-anchor='middle'>IN → ESC</text><text x='640' y='400' font-size='30' text-anchor='middle'>ESC → IN</text><rect x='870' y='150' width='340' height='300' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='1040' y='210' font-size='34' font-weight='bold' text-anchor='middle' fill='#64748b'>それ以外</text><text x='1040' y='280' font-size='30' text-anchor='middle'>OUT → OUT</text><text x='1040' y='340' font-size='30' text-anchor='middle'>IN → IN</text><text x='1040' y='400' font-size='30' text-anchor='middle'>ESC → IN</text><rect x='70' y='490' width='1140' height='80' rx='12' fill='#eff6ff'/><text x='640' y='542' font-size='30' text-anchor='middle'>移り先の組は 3×3×3＝27 通り → 1 バイトに収まる</text><text x='640' y='640' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>表どうしの合成も表 → スキャンにかけられる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "引用符・バックスラッシュ・それ以外の 3 種類の遷移表",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-example",
+      "kind": "demo",
+      "heading": "記事の例を通す",
+      "lines": [
+        "記事の例を流すと、状態機械と2つのスキャンが記事と一致したのだ。",
+        "数える方法だけ、ディファーズと出て違っているのだ。",
+        "次に合成ジェイソンを10種類作り、パイソンで読めるか確かめたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-naive-score",
+      "kind": "demo",
+      "heading": "数える方法の採点",
+      "lines": [
+        "エスケープした引用符がない3種類では、誤りは0なのだ。",
+        "10メガバイトに3個あるだけで、65.66パーセントを間違えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-scan-score",
+      "kind": "demo",
+      "heading": "スキャンは全部一致",
+      "lines": [
+        "アフター側では、3つの方法を同じ入力で採点したのだ。",
+        "2つのスキャンは、1億バイトすべてで食い違いが0なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "work-depth",
+      "kind": "diagram",
+      "heading": "合成の回数と段数",
+      "lines": [
+        "1から8の和は、記事どおり11回の足し算と5段だったのだ。",
+        "合成の回数は要素数の2.000倍で、記事の説明どおりなのだ。",
+        "段数は1億要素で51段、並列の段はとても少ないのだ。",
+        "ただし状態機械より、仕事はおよそ2倍に増えるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>仕事量と段数を数えた</text><rect x='60' y='150' width='520' height='380' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='90' y='210' font-size='30' font-weight='bold'>合成の回数</text><text x='90' y='300' font-size='64' font-weight='bold' fill='#2563eb'>2.000 × n</text><text x='90' y='350' font-size='26'>1 億バイトで 199,999,961 回</text><text x='90' y='440' font-size='28' font-weight='bold'>1〜8 の和</text><text x='90' y='485' font-size='26'>11 回・5 段（記事どおり）</text><text x='660' y='180' font-size='30' font-weight='bold'>段数（要素数ごと）</text><text x='800' y='250' font-size='26' text-anchor='end'>1,024</text><rect x='820' y='220' width='133' height='40' fill='#93c5fd'/><text x='965' y='250' font-size='26'>19</text><text x='800' y='320' font-size='26' text-anchor='end'>65,536</text><rect x='820' y='290' width='217' height='40' fill='#93c5fd'/><text x='1049' y='320' font-size='26'>31</text><text x='800' y='390' font-size='26' text-anchor='end'>100 万</text><rect x='820' y='360' width='266' height='40' fill='#60a5fa'/><text x='1098' y='390' font-size='26'>38</text><text x='800' y='460' font-size='26' text-anchor='end'>約 1,678 万</text><rect x='820' y='430' width='329' height='40' fill='#3b82f6'/><text x='1161' y='460' font-size='26'>47</text><text x='800' y='530' font-size='26' text-anchor='end'>1 億</text><rect x='820' y='500' width='357' height='40' fill='#2563eb'/><text x='1189' y='530' font-size='26' font-weight='bold'>51</text><text x='640' y='645' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>代わりに仕事は状態機械の約 2 倍</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "合成は要素数の 2.000 倍、段数は 1 億要素で 51 段",
+        "after_heading": "合成の回数と段数"
+      }
+    },
+    {
+      "id": "demo-speed",
+      "kind": "demo",
+      "heading": "速さを測る",
+      "lines": [
+        "最後に、1と10と100メガバイトを、スレッド数を変えて測るのだ。",
+        "1行が1つの条件で、数字は11回の中央値なのだ。",
+        "右端のスロットルドは、CPU の割り当てで止められた回数なのだ。",
+        "コピーは毎秒50ギガバイトを超えて、ずっと速いのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "speed-result",
+      "kind": "diagram",
+      "heading": "100MBでの速さ",
+      "lines": [
+        "1スレッドだと、ブレント・クンは状態機械の0.71倍なのだ。",
+        "仕事が約2倍になるぶん、そのまま遅くなったのだ。",
+        "2スレッドでは0.855対0.659で、1.30倍になったのだ。",
+        "ブロック分けは0.97倍で、ほぼ同じだったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='80' font-size='40' font-weight='bold'>速さの比較</text><text x='80' y='125' font-size='26' fill='#64748b'>100 MB・中央値（GB/s）</text><text x='1200' y='170' font-size='26' text-anchor='end' fill='#64748b'>数える方法 2.2〜7.3（誤りあり）</text><text x='1200' y='210' font-size='26' text-anchor='end' fill='#64748b'>コピー 51〜101（帯域の目安）</text><line x1='100' y1='600' x2='1180' y2='600' stroke='#0f172a' stroke-width='2'/><rect x='140' y='336' width='120' height='264' fill='#64748b'/><text x='200' y='324' font-size='28' text-anchor='middle'>0.659</text><rect x='340' y='414' width='120' height='186' fill='#93c5fd'/><text x='400' y='402' font-size='28' text-anchor='middle'>0.465</text><rect x='540' y='258' width='120' height='342' fill='#2563eb'/><text x='600' y='246' font-size='28' text-anchor='middle'>0.855</text><text x='600' y='206' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>1.30 倍</text><rect x='740' y='466' width='120' height='134' fill='#cbd5e1'/><text x='800' y='454' font-size='28' text-anchor='middle'>0.334</text><rect x='940' y='344' width='120' height='256' fill='#94a3b8'/><text x='1000' y='382' font-size='28' text-anchor='middle' fill='#ffffff'>0.640</text><line x1='100' y1='336' x2='1180' y2='336' stroke='#0f172a' stroke-width='2' stroke-dasharray='8 6'/><text x='1180' y='326' font-size='26' text-anchor='end'>状態機械</text><text x='200' y='640' font-size='26' text-anchor='middle'>状態機械</text><text x='200' y='676' font-size='26' text-anchor='middle' fill='#64748b'>1 スレッド</text><text x='400' y='640' font-size='26' text-anchor='middle'>BK</text><text x='400' y='676' font-size='26' text-anchor='middle' fill='#64748b'>1 スレッド</text><text x='600' y='640' font-size='26' text-anchor='middle'>BK</text><text x='600' y='676' font-size='26' text-anchor='middle' fill='#64748b'>2 スレッド</text><text x='800' y='640' font-size='26' text-anchor='middle'>ブロック</text><text x='800' y='676' font-size='26' text-anchor='middle' fill='#64748b'>1 スレッド</text><text x='1000' y='640' font-size='26' text-anchor='middle'>ブロック</text><text x='1000' y='676' font-size='26' text-anchor='middle' fill='#64748b'>2 スレッド</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "100 MB の速さ。BK は 2 スレッドで状態機械の 1.30 倍",
+        "after_heading": "速さ"
+      }
+    },
+    {
+      "id": "cpu-quota",
+      "kind": "diagram",
+      "heading": "CPU2個分は時間の上限",
+      "lines": [
+        "CPU 2個分の制限は、100ミリ秒ごとに使える時間の上限なのだ。",
+        "10メガバイトは区切りの中で終わり、4スレッドで1.441まで伸びたのだ。",
+        "100メガバイトは上限に当たって止められ、0.895にとどまったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='80' font-size='40' font-weight='bold'>「CPU 2 個分」は時間の上限</text><text x='80' y='130' font-size='26' fill='#64748b'>100 ミリ秒ごとに CPU 時間 200 ミリ秒まで</text><line x1='200' y1='170' x2='200' y2='520' stroke='#cbd5e1' stroke-width='2' stroke-dasharray='6 6'/><line x1='500' y1='170' x2='500' y2='520' stroke='#cbd5e1' stroke-width='2' stroke-dasharray='6 6'/><line x1='800' y1='170' x2='800' y2='520' stroke='#cbd5e1' stroke-width='2' stroke-dasharray='6 6'/><line x1='1100' y1='170' x2='1100' y2='520' stroke='#cbd5e1' stroke-width='2' stroke-dasharray='6 6'/><text x='60' y='255' font-size='30' font-weight='bold'>10 MB</text><rect x='200' y='200' width='30' height='18' fill='#2563eb'/><rect x='200' y='224' width='30' height='18' fill='#2563eb'/><rect x='200' y='248' width='30' height='18' fill='#2563eb'/><rect x='200' y='272' width='30' height='18' fill='#2563eb'/><text x='260' y='255' font-size='26'>数ミリ秒で終わる → 4 コアで同時に動く</text><text x='60' y='445' font-size='30' font-weight='bold'>100 MB</text><rect x='200' y='390' width='150' height='18' fill='#2563eb'/><rect x='200' y='414' width='150' height='18' fill='#2563eb'/><rect x='200' y='438' width='150' height='18' fill='#2563eb'/><rect x='200' y='462' width='150' height='18' fill='#2563eb'/><rect x='350' y='390' width='150' height='90' fill='#fee2e2'/><text x='425' y='445' font-size='26' text-anchor='middle' fill='#dc2626'>停止</text><rect x='500' y='390' width='150' height='18' fill='#2563eb'/><rect x='500' y='414' width='150' height='18' fill='#2563eb'/><rect x='500' y='438' width='150' height='18' fill='#2563eb'/><rect x='500' y='462' width='150' height='18' fill='#2563eb'/><rect x='650' y='390' width='150' height='90' fill='#fee2e2'/><text x='725' y='445' font-size='26' text-anchor='middle' fill='#dc2626'>停止</text><rect x='800' y='390' width='150' height='18' fill='#2563eb'/><rect x='800' y='414' width='150' height='18' fill='#2563eb'/><rect x='800' y='438' width='150' height='18' fill='#2563eb'/><rect x='800' y='462' width='150' height='18' fill='#2563eb'/><rect x='950' y='390' width='150' height='90' fill='#fee2e2'/><text x='1025' y='445' font-size='26' text-anchor='middle' fill='#dc2626'>停止</text><line x1='200' y1='540' x2='1100' y2='540' stroke='#0f172a' stroke-width='2'/><text x='200' y='578' font-size='26' text-anchor='middle'>0</text><text x='500' y='578' font-size='26' text-anchor='middle'>100</text><text x='800' y='578' font-size='26' text-anchor='middle'>200</text><text x='1100' y='578' font-size='26' text-anchor='middle'>300 ms</text><text x='640' y='650' font-size='28' text-anchor='middle'>4 スレッド：10 MB で 1.441、100 MB で 0.895 GB/s</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "短い処理は 4 コアで動けるが、長い処理は上限で止められる",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "学びと限界",
+      "lines": [
+        "遷移表のスキャンは、CPU でも全バイト正しく動いたのだ。",
+        "引用符を数えるだけだと、約半分を間違えるのだ。",
+        "並列にする代わりに仕事が増えるので、2コア分では差は小さいのだ。",
+        "GPU や、もっと多いコアでの速さは、まだ確かめていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>まとめ：学びと限界</text><rect x='60' y='130' width='560' height='480' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='90' y='190' font-size='32' font-weight='bold' fill='#2563eb'>分かったこと</text><text x='90' y='270' font-size='28'>・スキャンは全バイト一致</text><text x='90' y='350' font-size='28'>・数える方法は約半分を誤る</text><text x='90' y='430' font-size='28'>・合成 2.000n・1 億で 51 段</text><text x='90' y='510' font-size='28'>・2 スレッドで 1.30 倍</text><rect x='660' y='130' width='560' height='480' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='690' y='190' font-size='32' font-weight='bold' fill='#64748b'>確かめていないこと</text><text x='690' y='270' font-size='28'>・GPU での速さ</text><text x='690' y='350' font-size='28'>・2 コア分を超える伸び</text><text x='690' y='430' font-size='28'>・simdjson との比較</text><text x='690' y='510' font-size='28'>・実際の JSON・x86</text><text x='640' y='670' font-size='26' text-anchor='middle' fill='#64748b'>並列にすると仕事は約 2 倍に増える</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "分かったことと、まだ確かめていないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
