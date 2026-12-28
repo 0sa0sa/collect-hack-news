@@ -1,0 +1,26 @@
+{
+ "id": "1bd95ccbe204",
+ "url": "https://obeli.sk/blog/group-fsync/",
+ "title": "SQLite with synchronous=NORMAL, without losing data",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/lr4qz1/sqlite_with_synchronous_normal_without",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:18:04Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Obelisk は、決まった手順どおりに動くワークフローを、途中で止まっても続きから再開できるように実行するランタイムで、各ステップを SQLite に記録している。サーバーで SQLite を使うときは普通 synchronous=FULL にして、コミットのたびに fsync（書き込みを確実にディスクへ反映させる命令）を待つ。ところがワークフローは細かいコミットを大量に重ねるので、CPU ではなくディスクの待ち時間が速度を決めていた。NORMAL にすると、WAL モード（変更をまず追記用のログに書く方式）ではこの待ちがなくなる。その代わり、停電が起きると「成功」と返した書き込みが消えることがある。\n\n作者が注目したのは、ワークフローが決定的（同じ入力なら必ず同じ結果になる）であることだ。最新のイベントが消えても、再実行すれば同じものがそのまま書き直される。乱数もシードが固定されているので同じ値になる。作り直せないのは、外部が見た状態と外部から受け取った状態だけである。そのため、ディスクへの反映が必要なのは次の時点に限られる。アクティビティ（外部に作用する処理）を実行する前、書き込みをした API や webhook が応答する前、ステータス照会が結果を返す前だ。\n\n0.43 では fsync の既定値を「group」にした。SQLite は NORMAL で動かし、外部に見せる直前に Obelisk が自分で fsync を呼ぶ。1 回の fsync はそれより前のすべてのコミットを保証するので、その時点で待っている全員がその 1 回を共有できる。誰も待っていないコミットも、およそ 1 秒以内に同期される。作者のノート PC（ZFS で fsync 1 回あたり約 2.4ms）では、500 並列のファンアウトが従来のまとめ書き込みに比べてさらに 4 倍以上速くなったという。fsync が約 0.1ms と速い Fly.io の VM では、改善は約 1.3〜1.4 倍だった。なお、ログ・トレース・メトリクスは保護の対象外としている。",
+ "points": [
+  "コミットごとに fsync を待つ FULL 設定では、ディスクの待ち時間がワークフローの速度を決めていた",
+  "決定的なワークフローは再実行すれば失ったイベントを同じ内容で書き直せるので、即時の同期は要らない",
+  "外部が見た・外部から受け取った状態だけは、外に見せる前にディスクへ反映させる",
+  "1 回の fsync で、それまでのコミットをすべてまとめて保証し、待っていた全員が同時に進める",
+  "作者の環境では 500 並列の処理が 4 倍以上速くなった。ただし fsync が速い環境では効果が小さい"
+ ],
+ "why_you": "サーバーで SQLite を使うときの耐久性と速度のバランスを、fsync を打つタイミングを工夫して改善した話です。データベースを運用する人や、オブジェクトストレージへの複製（Litestream）を考えている人には参考になります。",
+ "discussion": "渡されたコメントは 1 件だけで、技術的な中身には触れていません。そのコメントは、この記事を人間が書いたものではないと見て、そうした記事を投稿しないよう求めています。なぜ AI が書いたと判断したのかは書かれていません。fsync をまとめる手法が妥当か、決定的な再実行を前提にしてよいか、ベンチマークは信頼できるか、といった論点での賛否は、渡された範囲では見られません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"78\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">外に見せる直前だけ fsync</text><rect x=\"60\" y=\"130\" width=\"500\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"196\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">再実行で作り直せる</text><rect x=\"640\" y=\"130\" width=\"500\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"196\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">外部が見た・与えた</text><line x1=\"310\" y1=\"240\" x2=\"310\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"890\" y1=\"240\" x2=\"890\" y2=\"285\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"60\" y=\"295\" width=\"500\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"310\" y=\"361\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">待たずにコミット</text><rect x=\"640\" y=\"295\" width=\"500\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"361\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">公開前に fsync を待つ</text><line x1=\"310\" y1=\"405\" x2=\"500\" y2=\"465\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"890\" y1=\"405\" x2=\"700\" y2=\"465\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><rect x=\"60\" y=\"475\" width=\"1080\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">1回の fsync で全コミットを保証</text><text x=\"600\" y=\"585\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">待っていた全員が同時に進む</text></svg>",
+ "diagram_caption": "外部が見る状態だけ fsync を待ち、1 回を共有する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

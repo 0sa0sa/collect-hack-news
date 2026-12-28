@@ -1,0 +1,26 @@
+{
+ "id": "a7b12f956e97",
+ "url": "https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/",
+ "title": "\"Goodbye, World!\" A funeral for coding",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/ztcmo5/goodbye_world_funeral_for_coding",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:19:10Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "テムズ川の雨に濡れた岸辺で、プログラマーたちが「コーディングの葬儀」を開いた様子を、参加者の一人がつづった随筆です。参加者はそれぞれ思い出のある印刷したソースコードを手にしています。初めて本から書き写した BASIC や、自作のテストハーネス（プログラムを自動で試すための仕組み）などです。合唱が響き、ローズマリーやセージが焚かれるなか、一人ずつ弔辞を読みました。紙は米紙だったので、川に流すとすぐに溶けて消えました。会はパブでの通夜（故人をしのぶ集まり）で締めくくられています。\n\n筆者はまず、プログラマーの世界には儀式がほとんどないと指摘します。建物が完成すれば職人の祝いの儀式があるのに、ソフトウェアのリリースにはそうした区切りがなく、すぐにバグ報告が届きます。かつてガス灯の点灯夫の仕事が急になくなったように、自分たちの仕事だけが例外だと考える理由はないとも述べています。ただし、弔ったのはコーディングそのものではないといいます。対象は「かつて思い描いた未来」と「かつての自分たち」です。コーディングは木工や家庭料理のように、これからも残ると見ています。\n\n結びでは、スタンドアップ（毎日の短い進捗共有会議）やレトロスペクティブ（振り返り会）も一種の儀式だと述べます。そのうえで、プロジェクトの失敗やサービス終了、自分の技能の価値が下がることなど、何かが終わったときには区切りをつける場を持とうと呼びかけています。なお本文には、文章を人間らしく見せるための冗談めいた一文も混じっています。",
+ "points": [
+  "テムズ川の岸で、印刷したコードを川に流す「コーディングの葬儀」が開かれた",
+  "弔ったのはコーディング自体より「かつて思い描いた未来」と昔の自分だという",
+  "ソフトウェア開発にはリリースなどの区切りを祝う儀式が乏しいと指摘している",
+  "コーディングは木工や家庭料理のように、これからも残ると筆者は見ている",
+  "失敗やサービス終了など、終わりに区切りをつける場を持とうと呼びかけている"
+ ],
+ "why_you": "一致した興味トピックはありません。AI によるコード生成が広がるなかで、プログラマーが職業の変化をどう受け止めているかを知る読み物として読めます。",
+ "discussion": "コメントは批判的なものが目立ちます。「芝居がかっている」「気取っている」「タイトルが不快」といった声に加え、仕事を失う人の苦境を軽く扱っているという強い反発もあります。一方で、コーディングはまだ死んでいないという意見も多く見られます。いまも楽しく手で書いている、子どもと LLM を使わずに Arduino で LED を点滅させて楽しんだ、といった体験談です。歴史に例える人もいます。手編みや銀塩写真のように、手書きのコードは趣味や表現として残るという見方があります。また、1954 年の FORTRAN の報告書がすでに「コーディングの消滅」を予告していたことを挙げ、言葉の意味が移り変わってきただけだと論じるコメントもあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">「コーディングの葬儀」の流れ</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"200\" width=\"240\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"180\" y=\"262\">コードを手に</text><text x=\"180\" y=\"302\">集まる</text><rect x=\"340\" y=\"200\" width=\"240\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"460\" y=\"262\">弔辞と</text><text x=\"460\" y=\"302\">告白</text><rect x=\"620\" y=\"200\" width=\"240\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"740\" y=\"262\">紙を川へ</text><text x=\"740\" y=\"302\">流す</text><rect x=\"900\" y=\"200\" width=\"240\" height=\"140\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"1020\" y=\"262\">パブで</text><text x=\"1020\" y=\"302\">通夜</text></g><line x1=\"302\" y1=\"270\" x2=\"336\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"582\" y1=\"270\" x2=\"616\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"862\" y1=\"270\" x2=\"896\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"200\" y=\"430\" width=\"800\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"600\" y=\"492\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">弔うのは「思い描いた未来」</text><text x=\"600\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">葬儀は生きている人のため</text></svg>",
+ "diagram_caption": "儀式の流れと、筆者が込めた意味",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

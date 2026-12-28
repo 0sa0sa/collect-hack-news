@@ -1,0 +1,26 @@
+{
+ "id": "cfd7b976cd05",
+ "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+ "title": "Insecure RSA Keys in China's Passport-Issuing Certificates",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51085553",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:16:43Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "パスポートのICチップには、発行国が電子署名したデータが入っています。その署名に使う証明書の一覧は、国際民間航空機関（ICAO）が公開しています。筆者はこの一覧を調べ、中国のパスポート発行用証明書の RSA 鍵（素数の積を使う公開鍵暗号の鍵）に 2 種類の弱点を見つけました。どちらの弱点でも、秘密鍵を簡単に復元できます。\n\n1 つ目は、20 枚の証明書で鍵を作る 2 つの素数が近すぎたことです。この場合、フェルマー法（合成数の平方根の近くを探して素因数を見つける方法）で鍵を分解できます。筆者は 2022 年にも、プリンターで同じ種類の欠陥を見つけています。2 つ目は、38 枚の証明書で、別々の鍵が同じ素数を共有していたことです。共有された素数は、最大公約数（GCD）を計算するだけで取り出せます。どの製品がこれらの鍵を作ったのかは分からない、と筆者は書いています。北朝鮮の上位認証局の鍵には ROCA（2017 年に Infineon 製チップで見つかった鍵生成の欠陥）があることも指摘しています。ただし、この鍵は大きいので簡単には破れません。\n\n筆者は 2026 年 10 月に ICAO と CNCERT に報告しました。ICAO は 12 月に、該当する証明書を失効リスト（CRL）に加えたと回答し、公表を控えるよう求めました。筆者はこれを断っています。さらに、証明書に書かれた CRL の URL が 404 を返す、という別の不備も見つけました。弱い鍵を検出するツール badkeys は、今回の欠陥をすべて検出できます。",
+ "points": [
+  "中国のパスポート発行用証明書のうち 20 枚は、フェルマー法で秘密鍵を復元できる",
+  "別の 38 枚は鍵どうしで素数を共有しており、GCD 計算で秘密鍵が分かる",
+  "北朝鮮の上位認証局の鍵には ROCA の欠陥があるが、鍵が大きく破るのは難しい",
+  "ICAO は該当証明書を失効させたうえで非公表を求めたが、筆者は断った",
+  "証明書に埋め込まれた失効リストの URL が誤っていて 404 になる"
+ ],
+ "why_you": "国家規模の PKI（公開鍵基盤）で、鍵生成の古典的な欠陥がそのまま残っていた事例です。暗号の実装と運用の弱さを具体的に知ることができます。",
+ "discussion": "論点は主に 3 つに分かれています。1 つ目は情報公開の姿勢です。ホスト名は合っていてパスが違うだけなのに、なぜ URL を直さずに非公表を求めたのか、と疑問を持つ人がいます。他国が自分で正規のパスポートを発行するためではないか、という冗談めいた深読みもありました。2 つ目は実際の影響です。この鍵で偽の電子パスポートに署名できるのか、それを防ぐ別の仕組みがあるのか、と尋ねる人がいます。3 つ目は ICAO の PKI の質です。CRL の欄に URL ではなくファイル名だけが入っていたり、CRL がそもそも無かったりした例を挙げ、昔から混乱していたと話す人がいます。このほか、フェルマー法で破れる鍵と素数を共有する鍵が重ならなければ、壊れた鍵生成器が 2 種類あったことになり、より深刻だという指摘もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">パスポート発行用 RSA 鍵の弱点</text><rect x=\"60\" y=\"150\" width=\"500\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">フェルマー法</text><text x=\"310\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">2 つの素数が近すぎる</text><text x=\"310\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">平方根の近くを探す</text><text x=\"310\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">中国 20 枚</text><rect x=\"640\" y=\"150\" width=\"500\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"890\" y=\"215\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">素数の共有</text><text x=\"890\" y=\"285\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">別の鍵と同じ素数</text><text x=\"890\" y=\"340\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">GCD 計算で取り出す</text><text x=\"890\" y=\"410\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">中国 38 枚</text><line x1=\"310\" y1=\"450\" x2=\"560\" y2=\"540\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"890\" y1=\"450\" x2=\"640\" y2=\"540\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"360\" y=\"540\" width=\"480\" height=\"90\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"598\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">秘密鍵を復元できる</text></svg>",
+ "diagram_caption": "2 種類の欠陥で中国の発行用鍵が破れる",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

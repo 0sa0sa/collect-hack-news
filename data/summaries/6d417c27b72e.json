@@ -1,0 +1,26 @@
+{
+ "id": "6d417c27b72e",
+ "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+ "title": "Linux man-pages are no longer maintained due to lack of funding",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51093501",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:20:40Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Linux の man-pages（コマンドやシステムコール、ライブラリ関数の使い方を説明する標準のマニュアル）を保守してきたメンテナが、資金が足りないため作業を止めると、メーリングリストで告知しました。期間は「一時的に、ただし無期限に」とされています。これまでの 2 年間は、複数のスポンサー企業との契約で報酬を受けて保守していました。\n\n本人の説明では、契約額は最初から本人の提案の下限に近い水準で、後で増やすという前提でした。ところが金額はそのまま据え置かれ、インフレも考えると実質的には目減りしています。さらにスポンサーが 5 社から 3 社に減り、合計額は妥当な水準を大きく下回りました。契約の更新には毎年数か月かかり、続くかどうかもその都度分かりません。もう一つ関わっている shadow というプロジェクトでは、Google のオープンソース向けセキュリティ改善プログラムから報酬を得ていました。しかしこのプロジェクトが対象外とされ、その支援も止まったようです。\n\nメンテナは、Sovereign Tech Agency（公共の資金でオープンソース基盤を支援する組織）などへの支援の依頼には今のところ返事がないと書いています。Linux Foundation もスポンサーとのやり取りは手伝ったものの、自らはスポンサーになっていません。投稿はこれまでの支援者への感謝で締めくくられ、man-pages や shadow の将来に関心のある企業に改めて支援を呼びかけています。",
+ "points": [
+  "Linux man-pages の保守担当者が、資金不足のため作業を無期限に止めると告知した",
+  "スポンサーは 5 社から 3 社に減り、契約額も上がらず実質的に目減りした",
+  "契約更新に毎年数か月かかり、続くかどうかも分からない状態だった",
+  "shadow プロジェクトへの Google の支援も、対象外とされて止まったようだ",
+  "公的な支援組織や Linux Foundation からの資金は得られておらず、企業に支援を呼びかけている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、多くの人が毎日頼っている Linux の基本的なドキュメントが、少数の企業の資金に支えられていたという、オープンソースの持続性の問題を示す事例です。",
+ "discussion": "コメントは大きく二つに分かれました。一つは「AI ならソースコードから安く man ページを作ったり更新したりできる」という意見です。もう一つは、AI が書いた文書は API の事実を並べるのは得意でも、手順のつながりや選択肢のトレードオフ（どちらを選ぶと何を得て何を失うか）は説明できない、そもそも誰がそれを確認するのか、という反論です。AI に巨額の資金が流れる一方で、その学習元にもなった文書が支えられないことを嘆く声や、寄付が大きな財団に偏っていると批判する声もありました。ほかに、Linux の man ページは簡潔すぎて分かりにくい、FreeBSD のほうが優れている、作業を細かく分ければボランティアが手伝える、といった意見も出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">資金が細り、保守が止まるまで</text><rect x=\"60\" y=\"170\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"230\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">スポンサー契約</text><text x=\"220\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">5社 → 3社</text><rect x=\"60\" y=\"370\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"220\" y=\"430\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Google の支援</text><text x=\"220\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">対象外で停止</text><rect x=\"440\" y=\"270\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">額は据え置き</text><text x=\"600\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">更新も不確実</text><rect x=\"820\" y=\"270\" width=\"320\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"980\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">保守を無期限停止</text><text x=\"980\" y=\"380\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">man-pages・shadow</text><line x1=\"380\" y1=\"245\" x2=\"432\" y2=\"315\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"380\" y1=\"445\" x2=\"432\" y2=\"375\" stroke=\"#2f6b12\" stroke-width=\"4\"/><line x1=\"760\" y1=\"345\" x2=\"808\" y2=\"345\" stroke=\"#2f6b12\" stroke-width=\"4\"/><polygon points=\"808,333 822,345 808,357\" fill=\"#2f6b12\"/><rect x=\"300\" y=\"560\" width=\"600\" height=\"70\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"606\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">企業に新たな支援を呼びかけ</text></svg>",
+ "diagram_caption": "スポンサー減少と支援停止で保守が止まった流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

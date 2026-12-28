@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">米国がキューバに軍事攻撃</text>
+<text x="48" y="160" font-size="30" font-weight="700" fill="#2f6b12">本文は読めず、分かるのはタイトルとコメント3件だけ</text>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<rect x="48" y="200" width="320" height="72" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="208" y="246" font-size="26" fill="#c4501a" text-anchor="middle" font-weight="700">記事本文：取得できず</text>
+<rect x="48" y="288" width="320" height="72" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="334" font-size="26" fill="#17211b" text-anchor="middle">タイトル（速報記事）</text>
+<rect x="48" y="376" width="320" height="72" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="422" font-size="26" fill="#17211b" text-anchor="middle">コメント3件</text>
+<line x1="372" y1="324" x2="452" y2="358" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="372" y1="412" x2="452" y2="378" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="464" y="324" width="270" height="88" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="599" y="378" font-size="28" fill="#2f6b12" text-anchor="middle" font-weight="700">このまとめ</text>
+<rect x="784" y="200" width="448" height="248" rx="14" fill="#e3eeda"/>
+<text x="1008" y="246" font-size="26" fill="#17211b" text-anchor="middle">議論の中心は別スレッド</text>
+<text x="1008" y="362" text-anchor="middle" fill="#2f6b12" font-weight="700"><tspan font-size="40">約</tspan><tspan font-size="110">270</tspan><tspan font-size="40">件</tspan></text>
+<text x="1008" y="418" font-size="26" fill="#5d6962" text-anchor="middle">先行スレッドのコメント数</text>
+<line x1="48" y1="476" x2="1232" y2="476" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="64" cy="524" r="8" fill="#2f6b12"/>
+<text x="88" y="534" font-size="28" fill="#17211b">米国の大手紙による速報形式の記事</text>
+<circle cx="64" cy="582" r="8" fill="#2f6b12"/>
+<text x="88" y="592" font-size="28" fill="#17211b">有料記事のアーカイブへのリンクあり</text>
+<circle cx="64" cy="640" r="8" fill="#c4501a"/>
+<text x="88" y="650" font-size="28" fill="#17211b">祝う人がいるとの声、裏付けはなし</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">Claudeアプリの隠しチェックを調べる</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12">記録とログを読むだけで、チェックの進み具合を4段階で判定</text>
+<line x1="48" y1="194" x2="1232" y2="194" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="248" font-size="26" fill="#5d6962">読むもの：記録ファイル3種＋ログの「worker forked」の行</text>
+<rect x="48" y="276" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="173" y="347" font-size="30" text-anchor="middle" fill="#17211b">痕跡なし</text>
+<rect x="359" y="276" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="484" y="347" font-size="30" text-anchor="middle" fill="#17211b">開始</text>
+<rect x="670" y="276" width="250" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="347" font-size="30" text-anchor="middle" fill="#17211b">起動</text>
+<rect x="981" y="276" width="251" height="120" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1106" y="332" font-size="28" text-anchor="middle" fill="#c4501a">サーバーが</text>
+<text x="1106" y="370" font-size="28" text-anchor="middle" fill="#c4501a">報告を受理</text>
+<g fill="#5d6962" stroke="#5d6962" stroke-width="4">
+<line x1="306" y1="336" x2="336" y2="336"/><polygon points="336,326 352,336 336,346" stroke="none"/>
+<line x1="617" y1="336" x2="647" y2="336"/><polygon points="647,326 663,336 647,346" stroke="none"/>
+<line x1="928" y1="336" x2="958" y2="336"/><polygon points="958,326 974,336 958,346" stroke="none"/>
+</g>
+<text x="48" y="446" font-size="26" fill="#5d6962">根拠：macOS版 20.3155.1 のコードを読んだ結果（実行は未確認）</text>
+<rect x="48" y="520" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="538" font-size="28" fill="#17211b">問題のモジュールは削除済み</text>
+<rect x="48" y="580" width="16" height="16" fill="#2f6b12"/>
+<text x="80" y="598" font-size="28" fill="#17211b">ファイルを読むだけ・通信なし</text>
+<rect x="48" y="640" width="16" height="16" fill="#c4501a"/>
+<text x="80" y="658" font-size="28" fill="#c4501a">痕跡なし≠動かなかった証明</text>
+<rect x="760" y="488" width="472" height="184" rx="12" fill="#e3eeda"/>
+<text x="996" y="600" font-size="96" font-weight="bold" text-anchor="middle" fill="#2f6b12">4段階</text>
+<text x="996" y="648" font-size="28" text-anchor="middle" fill="#17211b">チェックの進み具合</text>
+</g>
+</svg>

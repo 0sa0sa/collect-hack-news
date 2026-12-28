@@ -1,0 +1,26 @@
+{
+ "id": "98bfcb00beb0",
+ "url": "https://www.undeadly.org/cgi?action=article;sid=20261227194742",
+ "title": "Game of Trees moves into OpenBSD base, port removed",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/v5nvh5/game_trees_moves_into_openbsd_base_port",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:20:38Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "記事の本文は取得できなかったため、ここではタイトルと議論のコメントから分かることだけを書きます。タイトルによると、Game of Trees（got と略される、バージョン管理のためのツール）が OpenBSD の base（OS 本体と一緒に開発・配布される中核部分）に取り込まれました。それに伴い、これまで ports（OS 本体とは別に追加ソフトを導入するための仕組み）で提供されていた devel/got は削除されたようです。\n\nコメントからは、この取り込みを歓迎する人が多いことが分かります。関わった開発者たちへのねぎらいがあり、got が OpenBSD の開発者にとって「一級市民」、つまり標準の道具として扱われることへの期待が語られています。次のリリースとみられる 8.1 を楽しみにする声もあります。\n\n一方で、port とパッケージの削除が早すぎるのではという疑問も出ています。全員がすぐ最新の OpenBSD に移れるわけではない、という指摘です。取り込みがいつ、どのリリースから有効になるのか、移行期間をどう扱うのかといった具体的な中身は、本文からは分かりません。",
+ "points": [
+  "本文は取得できず、タイトルとコメントから分かる範囲の要約である",
+  "タイトルによると、Game of Trees が OpenBSD の base に入った",
+  "あわせて ports の devel/got は削除されたとタイトルにある",
+  "コメントでは歓迎の声が多く、標準の開発ツールになることへの期待がある",
+  "port の削除が早すぎて、すぐ更新できない利用者が困るという懸念も出た"
+ ],
+ "why_you": "一致したトピックはありませんが、OS が外部ツールを本体に取り込むときの判断と、その影響を受ける利用者側の事情を知れる話題です。",
+ "discussion": "コメントは少なく、大半は肯定的です。取り込みに関わった開発者たちをねぎらい、got が OpenBSD 開発者の標準ツールとして扱われることを期待する声や、次のリリース 8.1 を楽しみにする短い声があります。一方で、devel/got の port とパッケージをこれほど早く削除する理由が分からない、という疑問も出ています。全員が最新の OpenBSD にすぐ移れるわけではない、という指摘です。論点は「本体に入ったことは歓迎」と「古いリリースの利用者への移行の配慮」の二つに分かれています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">got の提供場所が変わる</text><rect x=\"90\" y=\"200\" width=\"400\" height=\"260\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/><text x=\"290\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\">これまで: ports</text><text x=\"290\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">devel/got</text><text x=\"290\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">削除</text><line x1=\"510\" y1=\"330\" x2=\"680\" y2=\"330\" stroke=\"#2f6b12\" stroke-width=\"6\"/><polygon points=\"680,310 715,330 680,350\" fill=\"#2f6b12\"/><rect x=\"730\" y=\"200\" width=\"400\" height=\"260\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"930\" y=\"280\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">これから: base</text><text x=\"930\" y=\"350\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">OS 本体に同梱</text><text x=\"930\" y=\"415\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">標準の道具に</text><text x=\"600\" y=\"570\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">懸念: 古い版の利用者</text></svg>",
+ "diagram_caption": "got が ports から OS 本体へ移り、port は削除",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

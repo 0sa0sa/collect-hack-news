@@ -1,0 +1,33 @@
+{
+ "id": "7b4604a00566",
+ "url": "https://arxiv.org/abs/2612.32252",
+ "title": "Researchers use RH lean formalization to leap frog Qwens's math abilities",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080492",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:13:33Z",
+ "status": "ok",
+ "reading_minutes": null,
+ "summary": "上海交通大学などの研究者による論文で、HNの投稿はこの論文そのものを指している。論文によれば、2026年11月にClaudeと共に開発されたリーマン予想の証明が公開された。証明はLean（数学の証明をコンピュータで厳密に検査する言語）で書かれ、ライブラリは1700万行を超える。著者らは、このライブラリの証明を途中まで再生してその時点のゴールと使える事実を取り出し、学習用の問題に作り替えた。問題は5種類ある。証明全体を書かせるもの、途中から続けさせるもの、補題（途中で使う小さな定理）の候補をヒントとして渡すもの、中間の補題を自分で考えさせるもの、誤った証明を直させるものだ。\n\n4つの教師モデルが解答を出し、Leanで元の定理に照らして通ったものだけを残した。こうして4,139個の定理から8,058件の解答例を集めたデータセット「Riemann-8K」ができた。これで3つのオープンウェイトモデル（重みが公開されたモデル）を微調整（追加学習）し、4つの公開ベンチマークで測った。モデルとベンチマークの組み合わせ12通りのすべてで、学習後の1回の試行が学習前の4回の試行より成功率が高かった。Qwen3.8-27BはminiF2Fでpass@4（4回のうち1回でも通る割合）が39.34%から70.49%に上がった。伸びの4分の3以上は、元のモデルが4回とも解けなかった定理によるという。\n\nHNのタイトルは「数学能力を飛躍させた」としている。しかし論文が測ったのはLeanで書かれた定理の証明を書く力で、数学の力全般について主張しているわけではない。限界として、論文自身はプロジェクト内の他のファイルに依存しないファイルだけから問題を作った点を挙げている。",
+ "points": [
+  "リーマン予想のLean形式化ライブラリから、証明途中の文脈を取り出して学習問題を作った",
+  "教師4モデルの解答をLeanで検証し、通ったものだけで8,058件のRiemann-8Kを作った",
+  "微調整後の1回の試行が、学習前の4回の試行を12通りすべてで上回った",
+  "伸びの4分の3以上は、元のモデルが4回とも解けなかった定理から来ている",
+  "測ったのはLeanで証明を書く力で、数学の力全般ではない"
+ ],
+ "why_you": "Leanが証明の正しさを機械的に検査するので、正しいと保証された解答だけを学習データに使える。形式検証がAIの学習データの品質を担保する道具になっている例だ。",
+ "discussion": "大きな論点は、今回のようにデータとして使われるなら、最先端の研究所はもう自社モデルが作ったLean証明を公開しなくなるのでは、という懸念で、複数の人が書いている。その一方で、データセットと手法を公開したことを科学への姿勢として高く評価する声もある。懐疑的な意見も多い。強いモデルの出力で小さなモデルを鍛える普通の蒸留にすぎない、ベンチマークは形式的な問題を形式的に解くものなのでタイトルは誇張だ、という指摘だ。Mathlibや他の論文で学習するのと何が違うのか、合成データで学習するとモデル崩壊（性能が劣化していく現象）が起きないか、という疑問も出た。公開された証明は行き詰まった試行を除いた完成品なので学習の材料として物足りない、という見方もあった。逆に、27Bのモデルが難関だったminiF2Fで70%に届いたことに驚く声もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>証明ライブラリから検証済み学習データへ</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b' text-anchor='middle'><rect x='50' y='140' width='340' height='120' rx='12' fill='#e3eeda'/><text x='220' y='190' font-size='30'>RH形式化ライブラリ</text><text x='220' y='232' font-size='28' fill='#5d6962'>Lean 1700万行超</text><rect x='430' y='140' width='340' height='120' rx='12' fill='#e3eeda'/><text x='600' y='190' font-size='30'>途中まで再生し出題</text><text x='600' y='232' font-size='28' fill='#5d6962'>5種類の問題</text><rect x='810' y='140' width='340' height='120' rx='12' fill='#e3eeda'/><text x='980' y='190' font-size='30'>教師4モデルが解答</text><text x='980' y='232' font-size='28' fill='#5d6962'>推論＋形式証明</text><rect x='810' y='380' width='340' height='120' rx='12' fill='#e3eeda'/><text x='980' y='430' font-size='30'>Leanで元の定理を検証</text><text x='980' y='472' font-size='28' fill='#5d6962'>通過のみ残す</text><rect x='430' y='380' width='340' height='120' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='600' y='430' font-size='30' fill='#2f6b12'>Riemann-8K</text><text x='600' y='472' font-size='28' fill='#5d6962'>8,058件の解答例</text><rect x='50' y='380' width='340' height='120' rx='12' fill='#e3eeda'/><text x='220' y='430' font-size='30'>公開モデルを微調整</text><text x='220' y='472' font-size='28' fill='#5d6962'>3モデル</text><text x='600' y='605' font-size='32' fill='#2f6b12'>Qwen3.8-27B miniF2F pass@4：39.34% → 70.49%</text></g><g stroke='#5d6962' stroke-width='4' marker-end='url(#a)'><line x1='392' y1='200' x2='426' y2='200'/><line x1='772' y1='200' x2='806' y2='200'/><line x1='980' y1='262' x2='980' y2='376'/><line x1='808' y1='440' x2='774' y2='440'/><line x1='428' y1='440' x2='394' y2='440'/></g></svg>",
+ "diagram_caption": "証明ライブラリを検証済みの学習データに変える流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "paper",
+  "url": "https://arxiv.org/abs/2612.32252",
+  "title": "Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data",
+  "publisher": "arXiv",
+  "minutes": 38,
+  "captions": null
+ }
+}

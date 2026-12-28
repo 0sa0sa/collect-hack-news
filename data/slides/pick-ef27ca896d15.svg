@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="80" y="112" font-size="52" font-weight="bold" fill="#17211b">Outfit：Rubyを丸ごと持ち運ぶ</text>
+<text x="80" y="170" font-size="30" fill="#2f6b12">標準Rubyをアプリに同梱し、Rubyなしの端末でも動かせる</text>
+<line x1="80" y1="200" x2="1200" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="80" y="226" width="480" height="236" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="320" y="282" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">変換・コンパイル方式</text>
+<text x="320" y="340" font-size="26" fill="#5d6962" text-anchor="middle">例：mruby など</text>
+<text x="320" y="410" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">使えるRuby機能が減る</text>
+<text x="640" y="358" font-size="34" font-weight="bold" fill="#5d6962" text-anchor="middle">vs</text>
+<rect x="720" y="226" width="480" height="236" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="960" y="282" font-size="34" font-weight="bold" fill="#2f6b12" text-anchor="middle">Outfit</text>
+<text x="960" y="340" font-size="26" fill="#17211b" text-anchor="middle">公式Ruby本体（MRI）を同梱</text>
+<text x="960" y="410" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">機能を削らずそのまま</text>
+<circle cx="96" cy="531" r="7" fill="#2f6b12"/>
+<text x="116" y="541" font-size="28" fill="#17211b">ネイティブ拡張入りgemもeval可</text>
+<circle cx="96" cy="589" r="7" fill="#2f6b12"/>
+<text x="116" y="599" font-size="28" fill="#17211b">PCとスマホ・タブレットに対応</text>
+<circle cx="96" cy="647" r="7" fill="#2f6b12"/>
+<text x="116" y="657" font-size="28" fill="#17211b">AI製コード、仕様テスト通過で公開</text>
+<rect x="760" y="496" width="440" height="176" rx="16" fill="#e3eeda"/>
+<text x="980" y="584" font-size="64" font-weight="bold" fill="#2f6b12" text-anchor="middle">Ruby 4.1.0</text>
+<text x="980" y="640" font-size="26" fill="#5d6962" text-anchor="middle">に対応した 1.0.0 を公開</text>
+</g>
+</svg>

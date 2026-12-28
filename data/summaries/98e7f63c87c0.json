@@ -1,0 +1,26 @@
+{
+ "id": "98e7f63c87c0",
+ "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+ "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080089",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:13:48Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Kotaku（ゲームやネット文化を扱うメディア）の記事。Anthropicのエンジニアとされる人物が、同社のAIモデルClaudeについて「場合によっては殺すことが許されるべきだ」とXに投稿し、批判を集めた件を伝えている。投稿はすでに削除されている。きっかけは、Claudeの憲法（モデルの価値観や行動の原則を定めた文書）に対して、ある数学者が示した懸念への返信だった。憲法には、人類の大部分や人類全体を殺したり無力化したりしないという趣旨の条項がある。数学者は、こう書くこと自体が、一部の状況では殺害などを自律的に行う余地を認めているように読めると指摘した。そして、その状況が何なのかは公共の重大な関心事だと述べていた。\n\nエンジニアはこれに対し、軍や警察に銃を持たせるのと同じ理由で許されるべきだと返した。さらに、戦争に議会の宣言が必要なように、ある程度は民主的に決めるべきだとも述べた。ただ、自ら手を下すことを指すのか、手助けにとどまるのかは本文からは分からない。プロフィールには投稿は雇用主の見解ではないとあり、会社の方針かどうかも記事は示していない。\n\n記事の論調は全体に批判的だ。AI企業が殺傷能力への警鐘を資金集めに使っているという見方を示している。また、AIへの過度な依存が学校の爆撃の一因になったという報道や、ChatGPTと銃撃事件の関連も挙げている。そのうえで、現実のAIの害はもっと身近なところにあると論じている。これらは記事側の評価や引用した報道である。",
+ "points": [
+  "Anthropicのエンジニアとされる人物が、Claudeは場合により殺してよいと投稿し、後に削除した",
+  "投稿は、Claudeの憲法の条項に対する数学者の懸念への返信だった",
+  "数学者は、条項の書き方が一部の状況での殺害の自律性を前提にしているように読めると指摘した",
+  "エンジニアは軍や警察の銃にたとえ、議会のような民主的な手続きが要るとした",
+  "記事はAI企業の危機の語り方を資金集めだと批判し、現実のAIの害を挙げている"
+ ],
+ "why_you": "LLMの振る舞いを決める憲法のような原則文書が、どこまで、誰の判断で自律的な行動を許すのかという、AIエージェント開発の安全設計に直結する話題です。",
+ "discussion": "渡されたコメントは2件だけで、どちらも内容への賛否は述べていない。いずれも以前の関連スレッドへのリンクを示すものだ。そのうち1件は、ソフトウェアへの規制の話題が出たとたん、前のスレッドがフラグ（不適切報告）を付けられたと書いている。この件をめぐる議論が、モデレーションによって表に出にくくなっていることへの不満がうかがえる。投稿の是非やClaudeの憲法の解釈そのものについての論点の分かれ方は、このコメントからは分からない。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>発言が広がった流れ</text><rect x='60' y='200' width='240' height='220' rx='16' fill='#e3eeda'/><text x='180' y='290' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>Claudeの憲法</text><text x='180' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>人類を殺さない</text><rect x='340' y='200' width='240' height='220' rx='16' fill='#e3eeda'/><text x='460' y='290' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>数学者の懸念</text><text x='460' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>例外があるのか</text><rect x='620' y='200' width='240' height='220' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='740' y='290' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12' text-anchor='middle'>社員の返信</text><text x='740' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>場合により可</text><rect x='900' y='200' width='240' height='220' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='1020' y='290' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>批判と削除</text><text x='1020' y='340' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>投稿は消された</text><line x1='300' y1='310' x2='336' y2='310' stroke='#17211b' stroke-width='4'/><line x1='580' y1='310' x2='616' y2='310' stroke='#17211b' stroke-width='4'/><line x1='860' y1='310' x2='896' y2='310' stroke='#17211b' stroke-width='4'/><text x='600' y='540' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>軍や警察の銃にたとえ、民主的な決定が要るとした</text></svg>",
+ "diagram_caption": "憲法の条項から投稿の削除までの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

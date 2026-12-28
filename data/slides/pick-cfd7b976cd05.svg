@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="bold" fill="#17211b">中国パスポート証明書のRSA鍵が脆弱</text>
+<text x="64" y="160" font-size="30" font-weight="bold" fill="#2f6b12">2種類の鍵生成の欠陥で、秘密鍵を簡単に復元できる</text>
+<line x1="64" y1="190" x2="1216" y2="190" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="232" y="212" width="400" height="62" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="432" y="253" font-size="26" fill="#17211b" text-anchor="middle">RSA鍵＝2つの素数の積</text>
+
+<line x1="380" y1="274" x2="250" y2="306" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="484" y1="274" x2="614" y2="306" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="64" y="310" width="356" height="160" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="242" y="352" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">素数が近すぎる</text>
+<text x="242" y="398" font-size="26" fill="#17211b" text-anchor="middle">フェルマー法で分解</text>
+<text x="242" y="448" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">20枚</text>
+
+<rect x="444" y="310" width="356" height="160" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="622" y="352" font-size="28" font-weight="bold" fill="#c4501a" text-anchor="middle">別の鍵と素数を共有</text>
+<text x="622" y="398" font-size="26" fill="#17211b" text-anchor="middle">GCD計算で取り出す</text>
+<text x="622" y="448" font-size="32" font-weight="bold" fill="#17211b" text-anchor="middle">38枚</text>
+
+<line x1="242" y1="470" x2="360" y2="506" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="622" y1="470" x2="504" y2="506" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="232" y="510" width="400" height="70" rx="10" fill="#c4501a"/>
+<text x="432" y="556" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">秘密鍵が分かる</text>
+
+<line x1="832" y1="212" x2="832" y2="580" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="864" y="296" font-size="84" font-weight="bold" fill="#2f6b12">38枚</text>
+<text x="864" y="342" font-size="26" fill="#5d6962">素数を共有した証明書</text>
+
+<rect x="864" y="400" width="14" height="14" fill="#2f6b12"/>
+<text x="892" y="416" font-size="26" fill="#17211b">ICAOの公開一覧で発見</text>
+<rect x="864" y="464" width="14" height="14" fill="#2f6b12"/>
+<text x="892" y="480" font-size="26" fill="#17211b">失効後の非公表要請を拒否</text>
+<rect x="864" y="528" width="14" height="14" fill="#2f6b12"/>
+<text x="892" y="544" font-size="26" fill="#17211b">失効リストURLが404</text>
+
+<line x1="64" y1="610" x2="1216" y2="610" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="656" font-size="26" fill="#5d6962">フェルマー法＝平方根の近くで素因数を探す　GCD＝最大公約数</text>
+</g>
+</svg>

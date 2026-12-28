@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="100" font-size="52" font-weight="bold">Chord：AIエージェントの共同作業場</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="bold">手持ちのエージェントを並行で動かし、計画〜マージまでチームで回す</text>
+
+<rect x="48" y="205" width="320" height="215" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="208" y="250" font-size="32" font-weight="bold" text-anchor="middle">① 計画</text>
+<text x="208" y="305" font-size="26" text-anchor="middle">共有ドキュメント</text>
+<text x="208" y="345" font-size="26" text-anchor="middle">人とAIで同時編集</text>
+<text x="208" y="385" font-size="26" text-anchor="middle">行ごとにコメント</text>
+
+<line x1="372" y1="312" x2="412" y2="312" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="418" y="205" width="460" height="215" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="648" y="250" font-size="32" font-weight="bold" text-anchor="middle">② 実装：レーン</text>
+<rect x="430" y="270" width="212" height="138" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="536" y="310" font-size="26" text-anchor="middle" font-weight="bold">エージェント</text>
+<text x="536" y="348" font-size="26" text-anchor="middle">別フォルダ</text>
+<text x="536" y="386" font-size="26" text-anchor="middle">別ブランチ</text>
+<rect x="654" y="270" width="212" height="138" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/>
+<text x="760" y="310" font-size="26" text-anchor="middle" font-weight="bold">エージェント</text>
+<text x="760" y="348" font-size="26" text-anchor="middle">別フォルダ</text>
+<text x="760" y="386" font-size="26" text-anchor="middle">別ブランチ</text>
+
+<line x1="882" y1="312" x2="922" y2="312" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="928" y="205" width="304" height="215" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1080" y="250" font-size="32" font-weight="bold" text-anchor="middle">③ レビュー</text>
+<text x="1080" y="305" font-size="26" text-anchor="middle">差分・テスト</text>
+<text x="1080" y="345" font-size="26" text-anchor="middle">PRを並べて確認</text>
+<text x="1080" y="385" font-size="26" text-anchor="middle">そのままマージ</text>
+
+<text x="640" y="460" font-size="26" fill="#5d6962" text-anchor="middle">コードとエージェントは自分のマシンで動く（同期は作業項目・文書だけ）</text>
+
+<rect x="64" y="512" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="530" font-size="28">レーンごとに別フォルダで衝突なし</text>
+<rect x="64" y="564" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="582" font-size="28">計画文書はエージェントも共同編集</text>
+<rect x="64" y="616" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="634" font-size="28">差分・テスト・PRを見てアプリ内でマージ</text>
+
+<rect x="740" y="490" width="492" height="182" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="986" y="588" text-anchor="middle" fill="#2f6b12" font-weight="bold"><tspan font-size="100">5</tspan><tspan font-size="44">人まで無料</tspan></text>
+<text x="986" y="644" font-size="26" text-anchor="middle" fill="#5d6962">有料プランは席数だけが違う</text>
+</g>
+</svg>

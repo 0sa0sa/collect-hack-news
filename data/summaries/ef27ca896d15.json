@@ -1,0 +1,26 @@
+{
+ "id": "ef27ca896d15",
+ "url": "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/",
+ "title": "Show HN: Outfit – Portable Ruby for Computers and Smartphones",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51055323",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:18:06Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "Ruby で書いたソフトを、Ruby を入れていない人にも配りたい。この記事は、そのための新しいプロジェクト Outfit の公開を作者自身が告げるものです。Outfit は、標準の Ruby 処理系である MRI（CRuby とも呼ばれる、C で書かれた公式実装）を、アプリと一緒に同梱して配れる形でビルドしたものです。mruby や DragonRuby のようにコードを変換・コンパイルする方式は、使える Ruby の機能が減ります。Outfit はそれとは違い、実行時に解釈する完全な Ruby をそのまま持ち運べるのが特徴だと作者は説明しています。Ruby 4.1.0 で動く gem（Ruby のライブラリ）は、ネイティブ拡張（C などで書かれた部品）を含むものでも使えます。eval やモンキーパッチ（既存クラスを後から書き換えること）も使えます。\n\n1.0.0 の対象は、Ruby 4.1.0 と開発版の日次ビルドです。対応環境は、ARM64 と x86_64 の Linux と Windows、Apple Silicon の macOS、さらに iPhone・iPad・Android です。ライセンスの扱いで 2 種類のビルドがあります。標準版には必要な著作権表示が含まれます。オプトイン版（希望者だけが選ぶ版）は大きな整数の計算が速くなる代わりに、守る義務が増えます。そのため、一部のアプリストアでは使えない可能性があるとしています。\n\nOutfit は AI の助けで作った小さなパッチを Ruby に当てています。ruby/spec（Ruby の仕様テスト集）をすべての環境で通ったときだけ、GitHub 上の自動処理でリリースされます。作者はコードを AI エージェントに「依頼した（requested）」と明かしており、ほとんどレビューせずに作ってもらったという意味です。12 日間続く発表シリーズの 1 日目だとも書いています。",
+ "points": [
+  "Outfit は標準 Ruby（MRI）をアプリに同梱して配れるようにしたビルド",
+  "機能を削らずに、ネイティブ拡張を含む gem や eval もそのまま使える",
+  "Linux・Windows・macOS に加え、iPhone・iPad・Android にも対応する",
+  "ライセンス義務の軽い標準版と、速いが義務の重いオプトイン版がある",
+  "コードは作者が AI に依頼して作ったもので、リリースは仕様テスト通過後に自動で出る"
+ ],
+ "why_you": "Ruby アプリを、利用者の手元に Ruby の環境がなくても動かせるようにする配布の仕組みです。開発者ツールやローカル実行に関心のある読者に直接関係します。",
+ "discussion": "反応は、技術そのものへの関心と、AI でほぼ作られたことへの疑問に分かれました。技術面では、以前からある Traveling-Ruby を思い出すという声や、MacRuby を懐かしむ声が出ています。ネイティブへのコンパイルなら必ず機能が減る、という作者の前提に異を唱える人もいました。独自の VM（仮想マシン）で動くのかなど、仕組みがドキュメントから分かりにくいという質問もありました。AI 面では、人の手をあまりかけずに作ったプロジェクトが長く保守されるのか心配だという声があります。AI に生成させたのに「すべての差分は自分のもの」とする作者の言い方には納得できない、という強い批判も出ました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Outfit：Ruby ごとアプリを配る</text><rect x=\"80\" y=\"200\" width=\"360\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"265\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Ruby アプリ＋gem</text><rect x=\"80\" y=\"360\" width=\"360\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"260\" y=\"412\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Outfit の Ruby</text><text x=\"260\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">完全な MRI</text><text x=\"260\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">＋</text><line x1=\"470\" y1=\"335\" x2=\"640\" y2=\"335\" stroke=\"#2f6b12\" stroke-width=\"5\"/><polygon points=\"640,320 670,335 640,350\" fill=\"#2f6b12\"/><text x=\"555\" y=\"310\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">同梱</text><rect x=\"700\" y=\"170\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"910\" y=\"227\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">Linux / Windows</text><rect x=\"700\" y=\"290\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"910\" y=\"347\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">macOS</text><rect x=\"700\" y=\"410\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"910\" y=\"467\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">iPhone / Android</text><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">利用者は Ruby のインストール不要</text></svg>",
+ "diagram_caption": "アプリに完全な Ruby を同梱し、各 OS へ配る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

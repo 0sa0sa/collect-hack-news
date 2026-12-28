@@ -1,0 +1,26 @@
+{
+ "id": "4731e1c38d88",
+ "url": "https://somebodygpt.com/",
+ "title": "SomebodyGPT – Humans Replace AI",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51086663",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:20:15Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "SomebodyGPT は、ChatGPT のような対話型AIの見た目をしながら、実際には見知らぬ人間が答えるウェブサービスです。サイトは自らを「遅くて気分屋で、間違いも多い」いちばん人間らしいAIと冗談めかして紹介し、日本語の「偽物」にかけて nisemono AI とも呼んでいます。利用者は普通のAIに聞くように質問し、自分も「シフト」に入ってAIの代わりに答える側に回れます。\n\n仕組みは単純です。その時シフトに入っている人に質問が届き、その人は120秒以内に文章か手描きの絵で答えます。質問するとクレジット（サイト内の通貨のようなポイント）が減り、答えると増えます。最初は25クレジットです。登録もメールアドレスも不要で、ランダムな名前が割り当てられ、別の端末に移るためのコードが発行されます。\n\n質問は他のAIに聞くような内容なら何でもよいとされますが、実名や連絡先を聞くこと、会う約束、差別的・性的な内容は禁止です。本文はこの説明だけで、運営者の意図（風刺なのか、実用を狙うのか）やデータの扱いについては本文からは分かりません。",
+ "points": [
+  "見た目はチャットAIだが、実際には見知らぬ人間が質問に答えるサービス。",
+  "当番の回答者は120秒以内に文章か絵で答える。",
+  "質問でクレジットを使い、回答で稼ぐ仕組みで、最初は25クレジット。",
+  "登録やメールは不要で、ランダムな名前と端末移行用のコードが発行される。",
+  "個人情報や会う約束、差別的・性的な内容の質問は禁止されている。"
+ ],
+ "why_you": "一致したトピックはありませんが、AIと人間の役割を逆にした遊びとして、AIらしさとは何かを考える材料になる記事です。",
+ "discussion": "多くの人が「楽しい」「答える側の方が面白い」と好意的です。一方で、回答がふざけていて役に立たない、不適切な回答が返ってきたという不満も出ています。Yahoo! Answers や Mechanical Turk、SMS 検索サービスなど、人間が答える過去のサービスや、似た先行サイトを思い出すという声も多くあります。疑いの目もあり、AIの学習データ集めではないか、回答者がChatGPTに丸投げしても見抜けないのでは、という指摘があります。機能の要望としては、会話の履歴をすべて表示すること、同じ相手と話し続けられること、得意分野で質問を振り分けること、人間かAIかを当てるモードなどが挙がりました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"42\" text-anchor=\"middle\">AIのふりをして人間が答える仕組み</text><rect x=\"80\" y=\"220\" width=\"280\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"295\" font-size=\"32\" text-anchor=\"middle\">質問する人</text><text x=\"220\" y=\"340\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">クレジット消費</text><rect x=\"460\" y=\"220\" width=\"280\" height=\"160\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"600\" y=\"295\" font-size=\"32\" text-anchor=\"middle\">「AI」の画面</text><text x=\"600\" y=\"340\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">中身は人間</text><rect x=\"840\" y=\"220\" width=\"280\" height=\"160\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"295\" font-size=\"32\" text-anchor=\"middle\">当番の人</text><text x=\"980\" y=\"340\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\">クレジット獲得</text><line x1=\"360\" y1=\"270\" x2=\"455\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"740\" y1=\"270\" x2=\"835\" y2=\"270\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"840\" y1=\"340\" x2=\"745\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"460\" y1=\"340\" x2=\"365\" y2=\"340\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"980\" y=\"450\" font-size=\"30\" text-anchor=\"middle\">120秒以内に回答</text><text x=\"980\" y=\"495\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">文章か絵で</text><text x=\"220\" y=\"450\" font-size=\"30\" text-anchor=\"middle\">最初は25クレジット</text><text x=\"600\" y=\"600\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">登録不要・ランダムな名前</text></g></svg>",
+ "diagram_caption": "質問でクレジットを使い、人間が答えて稼ぐ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

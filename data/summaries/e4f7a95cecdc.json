@@ -1,0 +1,26 @@
+{
+ "id": "e4f7a95cecdc",
+ "url": "https://chronicles.mad-scientist.club/tales/xxx/",
+ "title": "30 years on Linux, and where I'm going from there",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/fuaovk/30_years_on_linux_where_i_m_going_from_there",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:19:25Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "筆者は1996年に初めてLinuxを入れてから30年間、SuSE Linux（1996〜98年）、Debian（1998〜2023年）、NixOS（システム全体の設定をファイルに宣言的に書き、そこから再現できるLinuxディストリビューション）を使い続けてきた。ただ、この節目の記事は祝うためのものではないという。若い頃の楽観を失い、信頼を裏切られたことを悼む記事だと書いている。そのうえで、2026年をLinuxを日常的に使う最後の年にすると宣言する。Linuxだけでなく、FLOSS（自由・オープンソースソフトウェア）全体から離れるつもりだ。離れる理由は本文ではくわしく語られていない。ただ、「スロップ」（AIが生成した低品質なもの）のない人間の未来を望むという書き方から、AIへの反発が大きな理由だと思われる。\n\n短期の計画では、構成が単純な公開側のサーバー2台をNixOSからNetBSDへ移す。NetBSDを選んだのは、BSD系の中でAIに対して最も厳しい方針を持っているからだという。宣言的な設定は手放したくないので、自宅のラボとデスクトップは当面NixOSに残す。母親のPCも26.11のまま慎重に保つ。宣言的に管理できるBSDは、非公式で実験段階のNixBSD（FreeBSDベース）くらいしかない。そこで筆者は、独自のパッケージマネージャーと宣言的なOSを自分で作るとしている。いつ使えるようになるかは未定だという。\n\n10年後には、NetBSDか別のシステムを土台にした自作のディストリビューションを使っていたいという。別のシステムとは、カーネルとユーザーランド（カーネル以外の基本ツール群）が別々に作られているもので、候補にRedoxOSを挙げている。このディストリビューションには、FLOSSではないが「倫理的」なライセンスのコード（例: Filthy Human Handsライセンス）も入れる。意図的に「ポストOSS」とする方針だ。",
+ "points": [
+  "筆者はLinux歴30年で、SuSE、Debian、NixOSと使ってきた",
+  "2026年をLinuxを日常的に使う最後の年にし、FLOSSからも離れると宣言した",
+  "まず公開側のサーバー2台を、AIに厳しい方針を持つNetBSDへ移す",
+  "宣言的に管理できるBSDがないため、パッケージマネージャーとOSを自作する計画だ",
+  "10年後は「倫理的ライセンス」も含むポストOSSの自作ディストリを目指す"
+ ],
+ "why_you": "一致した興味トピックはない。OSの乗り換え、ソフトウェアのライセンス、AIへの反発が開発者の選択にどう響くかに関心があれば参考になる。",
+ "discussion": "コメントでは戸惑いや懐疑が目立つ。NetBSDもFLOSSなのにFLOSSから離れると言うのは筋が通らない、挙げられたライセンスは意味をなさないのでは、という指摘がある。移行の理由が読み取れず途中で読むのをやめた、という声もある。宣言的な設定が本当に必要なのか、裏では結局手続き的な処理が動いているのでは、という疑問も出た。BSDはハードウェアの対応が弱く、Linux以外の新しいOSは苦労するだろうという現実的な心配もある。一方で、FLOSSを批判的に見直す動きや宣言的なOSが増えることを歓迎する意見もあった。また、普通のブラウザで見たのにAIスクレイパー対策のでたらめな文章を表示された、問い合わせ先もない、という報告もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Linuxを離れるまでの計画</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"40\" y=\"190\" width=\"250\" height=\"180\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"165\" y=\"240\" fill=\"#5d6962\">これまで</text><text x=\"165\" y=\"295\" fill=\"#17211b\">Linux歴30年</text><text x=\"165\" y=\"340\" fill=\"#17211b\">現在はNixOS</text><rect x=\"330\" y=\"190\" width=\"250\" height=\"180\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"455\" y=\"240\" fill=\"#2f6b12\">短期</text><text x=\"455\" y=\"295\" fill=\"#17211b\">公開サーバーを</text><text x=\"455\" y=\"340\" fill=\"#17211b\">NetBSDへ</text><rect x=\"620\" y=\"190\" width=\"250\" height=\"180\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"745\" y=\"240\" fill=\"#2f6b12\">中期（時期未定）</text><text x=\"745\" y=\"295\" fill=\"#17211b\">宣言的な</text><text x=\"745\" y=\"340\" fill=\"#17211b\">OSを自作</text><rect x=\"910\" y=\"190\" width=\"250\" height=\"180\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"240\" fill=\"#2f6b12\">10年後</text><text x=\"1035\" y=\"295\" fill=\"#17211b\">ポストOSSの</text><text x=\"1035\" y=\"340\" fill=\"#17211b\">自作ディストリ</text></g><line x1=\"292\" y1=\"280\" x2=\"326\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"582\" y1=\"280\" x2=\"616\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"872\" y1=\"280\" x2=\"906\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"250\" y=\"460\" width=\"700\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"600\" y=\"515\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">当面はNixOSのまま</text><text x=\"600\" y=\"565\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">自宅ラボ・デスクトップ・母のPC</text></svg>",
+ "diagram_caption": "筆者がLinuxとFLOSSから段階的に離れる計画",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

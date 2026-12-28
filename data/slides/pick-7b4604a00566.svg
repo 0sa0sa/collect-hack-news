@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="104" font-size="52" font-weight="700" fill="#17211b">Leanの証明でAIを鍛える</text>
+<text x="64" y="160" font-size="30" fill="#2f6b12" font-weight="700">検証済みの証明で微調整すると、1回の試行が学習前の4回を上回った</text>
+<g stroke="#d8ded9" stroke-width="2">
+<rect x="64" y="200" width="250" height="124" rx="12" fill="#e3eeda"/>
+<rect x="364" y="200" width="250" height="124" rx="12" fill="#e3eeda"/>
+<rect x="664" y="200" width="250" height="124" rx="12" fill="#e3eeda"/>
+<rect x="964" y="200" width="252" height="124" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+</g>
+<g font-size="26" fill="#17211b" text-anchor="middle">
+<text x="189" y="252">リーマン予想の</text>
+<text x="189" y="292">Lean証明</text>
+<text x="489" y="252">証明の途中から</text>
+<text x="489" y="292">問題を作る</text>
+<text x="789" y="252">教師4モデルの解答</text>
+<text x="789" y="292">合格分だけ残す</text>
+<text x="1090" y="252" fill="#2f6b12" font-weight="700">8,058件で</text>
+<text x="1090" y="292" fill="#2f6b12" font-weight="700">3モデルを微調整</text>
+</g>
+<g stroke="#5d6962" stroke-width="4" fill="#5d6962">
+<line x1="320" y1="262" x2="348" y2="262"/><polygon points="358,262 346,254 346,270" stroke="none"/>
+<line x1="620" y1="262" x2="648" y2="262"/><polygon points="658,262 646,254 646,270" stroke="none"/>
+<line x1="920" y1="262" x2="948" y2="262"/><polygon points="958,262 946,254 946,270" stroke="none"/>
+</g>
+<text x="64" y="372" font-size="26" fill="#5d6962">Lean＝数学の証明をコンピュータで厳密に検査する言語</text>
+<g font-size="28" fill="#17211b">
+<rect x="64" y="448" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="466">12通りすべてで1回が4回に勝った</text>
+<rect x="64" y="528" width="16" height="16" fill="#2f6b12"/>
+<text x="96" y="546">伸びの3/4超は元が全く解けない定理</text>
+<rect x="64" y="608" width="16" height="16" fill="#c4501a"/>
+<text x="96" y="626">測ったのはLeanで証明を書く力</text>
+</g>
+<rect x="760" y="416" width="456" height="256" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="788" y="460" font-size="26" font-weight="700" fill="#17211b">miniF2F（27Bモデル）</text>
+<text x="788" y="498" font-size="26" fill="#5d6962">pass@4＝4回中1回でも通る割合</text>
+<text x="788" y="560" font-size="34" fill="#c4501a" font-weight="700">39.34% から</text>
+<text x="788" y="648" font-size="84" fill="#2f6b12" font-weight="700">70.49%</text>
+</g>
+</svg>

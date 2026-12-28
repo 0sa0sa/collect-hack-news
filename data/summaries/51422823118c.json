@@ -1,0 +1,26 @@
+{
+ "id": "51422823118c",
+ "url": "https://de-claude.net/",
+ "title": "Time to DeClaude",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51093837",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:15:53Z",
+ "status": "ok",
+ "reading_minutes": 18,
+ "summary": "DeClaude は、Claude の契約をやめて作業を別のツールに移そうと呼びかけるコミュニティのサイトです。きっかけは、Anthropic が 12 月 18 日に出した発表です。次の Opus から、大規模言語モデルの事前学習（モデルを一から作る最初の学習段階）の研究を手伝う依頼を、全ユーザーについて既定で断るとしました。対象は学習データ、トークナイザー（文章をモデルが扱う単位に切り分ける仕組み）、モデル構造、最適化手法、規模を大きくしたときの性質で、モデルの大きさは問いません。断られた依頼は、アプリでは古いモデルに自動で回されます。API（プログラムから使う窓口）では、古いモデルに回すかどうかを開発者が選びます。一方、同社の社内研究用モデルはこの制限を受けません。この差が「誰が次の世代のモデルを作れるのか」という議論の中心になっています。\n\nサイトには、制限への反発、研究者や企業トップの発言、解約の報告、代わりのツールの話題が日付つきで集められています。別の問題として、不正利用の取り締まりで正当なアカウントまで止められた件も扱っています。実用的な助言も載っています。どのモデルが答えたかを記録する、同じ課題で他のツールを試す、データを書き出す、支払った窓口で解約する、停止されたら異議を申し立てる、といった内容です。そのうえで、停止理由の説明、人による速やかな審査、社内と社外で研究ルールが違う理由の公開を Anthropic に求めています。解約の数は自己申告で、全体の顧客の減り方は推定できないとサイト自身が書いています。",
+ "points": [
+  "Anthropic は次期 Opus で、事前学習研究への協力を全ユーザーについて既定で断ると発表した",
+  "アプリでは古いモデルに自動で回され、API では回すかどうかを開発者が選ぶ",
+  "社内研究用モデルは制限を受けず、競争や力の集中を心配する声が出ている",
+  "サイトはニュースの集約に加えて、乗り換えの試し方や解約・データ書き出しの手順を載せている",
+  "アカウント停止は別の問題として扱い、停止理由の説明と人による審査を求めている"
+ ],
+ "why_you": "LLM 開発やコーディングエージェントを使う人にとって、提供元の方針変更で作業が止まる危険と、複数のモデルやツールを使い分けて備える必要が具体的に分かる記事です。",
+ "discussion": "いちばん多いのは、サイト自体への批判です。文字が多すぎる、デザインがありがちだ、LLM で一気に作ったように見える、という指摘が相次ぎ、Claude で作ったのではという皮肉もありました。主張には賛成でも、伝え方が逆効果だという声があります。乗り換えるなら一人でやめればよく、運動にする必要はないという見方もあります。どこか一社だけに頼っていたのが問題で、複数の提供元を使い分け、特定企業専用のツールに乗り換えるのは避けるべきだという助言もありました。反対に、危険の大きい道具なので Anthropic が慎重なのは正しいという擁護や、自分の作業では違いを感じないという報告もあります。代わりのツールの宣伝や、反発が組織的に見えるという声も混じっています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">DeClaude が生まれた流れ</text><rect x=\"40\" y=\"140\" width=\"320\" height=\"120\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"200\" y=\"192\" font-size=\"28\" text-anchor=\"middle\">Anthropic</text><text x=\"200\" y=\"232\" font-size=\"28\" text-anchor=\"middle\">12/18 の発表</text><rect x=\"40\" y=\"300\" width=\"320\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"200\" y=\"360\" font-size=\"28\" text-anchor=\"middle\">次期 Opus で</text><text x=\"200\" y=\"402\" font-size=\"28\" text-anchor=\"middle\" fill=\"#2f6b12\" font-weight=\"bold\">事前学習研究を遮断</text><line x1=\"200\" y1=\"260\" x2=\"200\" y2=\"294\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"420\" y=\"140\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"190\" font-size=\"28\" text-anchor=\"middle\">アプリ: 旧モデルへ</text><rect x=\"420\" y=\"250\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"300\" font-size=\"28\" text-anchor=\"middle\">API: 切替は任意</text><rect x=\"420\" y=\"360\" width=\"360\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"410\" font-size=\"28\" text-anchor=\"middle\" fill=\"#c4501a\">社内モデルは対象外</text><line x1=\"360\" y1=\"370\" x2=\"414\" y2=\"290\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"140\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"1000\" y=\"190\" font-size=\"30\" text-anchor=\"middle\" fill=\"#ffffff\" font-weight=\"bold\">#DeClaude</text><rect x=\"840\" y=\"250\" width=\"320\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"290\" font-size=\"28\" text-anchor=\"middle\">ニュースを集約</text><rect x=\"840\" y=\"330\" width=\"320\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"370\" font-size=\"28\" text-anchor=\"middle\">乗り換えの点検</text><rect x=\"840\" y=\"410\" width=\"320\" height=\"60\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"1000\" y=\"450\" font-size=\"28\" text-anchor=\"middle\">説明と審査を要求</text><line x1=\"780\" y1=\"300\" x2=\"834\" y2=\"190\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"40\" y=\"530\" width=\"1120\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\" stroke-dasharray=\"10 8\"/><text x=\"600\" y=\"587\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">別の問題: 正当なアカウントも停止</text></g></svg>",
+ "diagram_caption": "研究制限の発表から DeClaude の呼びかけまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

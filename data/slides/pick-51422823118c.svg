@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="700" fill="#17211b">DeClaude：Claude離れの呼びかけ</text>
+<text x="48" y="162" font-size="30" font-weight="700" fill="#2f6b12">1社依存は危険。複数のモデルとツールを使い分けて備える</text>
+<rect x="48" y="250" width="330" height="110" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="213" y="296" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">事前学習の研究依頼</text>
+<text x="213" y="336" font-size="26" fill="#5d6962" text-anchor="middle">モデルを一から作る段階</text>
+<line x1="382" y1="305" x2="432" y2="305" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="438" y="250" width="300" height="110" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="588" y="296" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">次期 Opus</text>
+<text x="588" y="338" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">既定で断る</text>
+<line x1="742" y1="290" x2="792" y2="258" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<line x1="742" y1="320" x2="792" y2="360" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="798" y="210" width="434" height="90" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1015" y="265" font-size="26" fill="#17211b" text-anchor="middle">アプリ：古いモデルへ自動</text>
+<rect x="798" y="320" width="434" height="90" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="1015" y="375" font-size="26" fill="#17211b" text-anchor="middle">API：回すかは開発者が選ぶ</text>
+<rect x="438" y="430" width="794" height="60" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="835" y="470" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">例外：社内研究用モデルは制限なし</text>
+<line x1="48" y1="515" x2="1232" y2="515" stroke="#d8ded9" stroke-width="2"/>
+<text x="188" y="610" font-size="76" font-weight="700" fill="#2f6b12" text-anchor="middle">12/18</text>
+<text x="188" y="656" font-size="26" fill="#5d6962" text-anchor="middle">制限の発表日</text>
+<line x1="348" y1="540" x2="348" y2="668" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="392" cy="561" r="8" fill="#2f6b12"/>
+<text x="414" y="571" font-size="28" fill="#17211b">次期Opusは事前学習研究を既定で断る</text>
+<circle cx="392" cy="611" r="8" fill="#2f6b12"/>
+<text x="414" y="621" font-size="28" fill="#17211b">社内研究用モデルとの差が議論の中心</text>
+<circle cx="392" cy="661" r="8" fill="#2f6b12"/>
+<text x="414" y="671" font-size="28" fill="#17211b">記録・他ツール試用・データ書き出し</text>
+</g>
+</svg>

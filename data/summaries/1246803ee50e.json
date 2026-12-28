@@ -1,0 +1,26 @@
+{
+ "id": "1246803ee50e",
+ "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+ "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080837",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:12:45Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。タイトルによると、Anthropic のエンジニアが、Claude Desktop（Anthropic のデスクトップ版 AI アプリ）にトロイの木馬に当たるものを入れたと認めた、という話題です。ただし、この呼び方には異論が出ています。\n\nあるコメントの説明では、アプリには暗号化されたバイナリが同梱されていて、利用者の PC には復号鍵がありませんでした。サーバー側で機能が有効にされると鍵が送られてきて、その後に収集した情報も暗号化して Anthropic に送り返す仕組みだったといいます。そのため、通信を監視しても何を送っているのか確かめられません。別のコメントは、テレメトリー（利用状況を開発元に送る仕組み）を止める設定がないとも指摘しています。\n\n一方で、集めていたのは端末を識別する情報（フィンガープリント）だけで、トロイの木馬とは呼べないという意見もあります。記事タイトルが煽りすぎだという声も複数ありました。エンジニア本人の発言の正確な中身や会社の公式な説明は、本文が読めないため分かりません。",
+ "points": [
+  "本文は取得できず、内容はすべてコメントからの推定である",
+  "暗号化された同梱物の復号鍵が、サーバー側の判断で後から送られる仕組みだったとされる",
+  "送り返す報告も暗号化され、利用者は何が送られたのか確認できなかったという",
+  "集めていたのは端末識別の情報だけで、トロイの木馬とは呼べないという反論もある",
+  "オープンソースの AI ツールへの乗り換えや、VM での隔離を勧める声が多い"
+ ],
+ "why_you": "AI エージェントや LLM 開発ツールは手元のソースコードやシェルに広くアクセスします。そうしたツールを配布元がどこまで遠隔で制御できるのか、どう信頼するのかという、ツール選びに直結する問題です。",
+ "discussion": "大半のコメントは Anthropic に強く批判的です。「信頼を急速に失った」「中身を確かめられないクローズドソースのツールは使うべきでない」といった声が目立ちます。ゲームのチート対策ソフトや、過去に起きた Sony のルートキット騒動になぞらえる人もいました。EU の GDPR などに照らすと法的なリスクがあるという指摘も出ています。一方で、これは端末のフィンガープリント収集でトロイの木馬ではない、タイトルが誇張だという冷静な反論も複数ありました。対策としては、VM や専用マシンで動かす、通信を監視する、オープンソースのツールに移る、といった意見が挙がっています。Anthropic に批判的な投稿が早く沈む、という不満を書いた人もいました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2f6b12'/></marker></defs><text x='600' y='90' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b' text-anchor='middle'>コメントが説明する仕組み</text><rect x='60' y='170' width='380' height='370' rx='16' fill='#e3eeda'/><text x='250' y='230' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b' text-anchor='middle'>利用者のPC</text><rect x='90' y='280' width='320' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='250' y='345' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>暗号化された同梱物</text><text x='250' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a' text-anchor='middle'>手元に復号鍵なし</text><rect x='760' y='170' width='380' height='370' rx='16' fill='#e3eeda'/><text x='950' y='230' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b' text-anchor='middle'>Anthropicのサーバー</text><rect x='790' y='280' width='320' height='110' rx='12' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='950' y='345' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'>有効化を判断</text><text x='950' y='470' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962' text-anchor='middle'>サーバー側で切替</text><line x1='750' y1='330' x2='452' y2='330' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><text x='600' y='308' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12' text-anchor='middle'>① 復号鍵を送る</text><line x1='450' y1='450' x2='748' y2='450' stroke='#2f6b12' stroke-width='4' marker-end='url(#ah)'/><text x='600' y='428' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12' text-anchor='middle'>② 暗号化した報告</text><text x='600' y='615' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a' text-anchor='middle'>通信を見ても中身は読めない</text></svg>",
+ "diagram_caption": "コメントが説明する、遠隔で有効化される暗号化された仕組み",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

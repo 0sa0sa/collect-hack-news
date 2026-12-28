@@ -1,0 +1,26 @@
+{
+ "id": "69b0e0a11ba7",
+ "url": "https://github.com/fournarin/claymation",
+ "title": "Claymation with Three.js",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51090336",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:17:31Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "claymationは、three.js（ブラウザでJavaScriptから3D表示を行うライブラリ）向けの粘土細工風アニメーションの道具一式です。あわせて、コーディングエージェント（指示を受けてコードを書くAI）にその使い方を教える「スキル」も入ったオープンソースプロジェクトです。作りたい場面を文章で頼むと、エージェントが形を作り、照明を当て、動きを付けます。そのうえで1秒12ポーズの動画に書き出します。形はすべてコードで作り、既製の3Dモデルや動画生成AIは使わないとしています。ブラウザ上で自分の描いた絵を動かせる遊び場もあり、インストール不要でスマートフォンでも動くそうです。\n\n粘土らしさは段階を踏んで作ります。まず、なめらかな形にこぶや指の押し跡を加え、継ぎ目を溶け合わせます。次に、ろうのような表面、紙の背景を照らす暖かいライト、手のひらほどの小ささに見せるマクロレンズ風の効果を重ねます。ポーズが変わるたびに表面がわずかに揺らぎ、人が触ったような感じを出します。同じシーンファイルはWebページ上でもその場で再生できます。読み込みはthree.jsを含めて約210KBです。\n\n作者は動画AIと比べた利点として、1行の編集で一部だけを変えられること、最初と最後のポーズが一致してきれいにループすること、ページ上で動作に反応できることを挙げています。一方で、群衆や実在の顔、街を飛び回るカメラには動画モデルの方が向くと認めています。画面なしで動画を書き出せるのはthree.js 0.162までで、手や人の顔は難しいとも書かれています。テストでは1場面に3〜21分かかったそうです。",
+ "points": [
+  "文章で場面を頼むと、エージェントが粘土風の3D場面を作って動画にする",
+  "形はすべてコードで作り、既製の3Dモデルや動画生成AIは使わない",
+  "ブラウザ上で描いた絵を動かせる遊び場があり、スマホでも使える",
+  "同じシーンをWebページに埋め込み、約210KBの読み込みでその場で再生できる",
+  "画面なしの書き出しはthree.js 0.162が条件で、手や人の顔は苦手"
+ ],
+ "why_you": "three.jsで作った3D表現をWebページに組み込む具体例です。粘土の質感の出し方や、ページ上でのライブ再生の仕組みは、3D・Webグラフィックスへの関心に直接つながります。",
+ "discussion": "好意的な声が多く見られました。ストップモーションへの愛着を語る人や、描画画面の使い心地を絶賛する人がいて、5歳の子どもが大喜びしたという報告もありました。一方で、動きが完璧すぎて手作業らしいコマごとのばらつきが足りず、少し不気味だという指摘もあります。AIに作らせるとクレイアニメの意味が失われる、魂がないという批判もいくつか出ました。昔、自宅で実際にコマ撮りした思い出と比べて、すぐ飽きられる目新しさにすぎないと見る人もいます。ほかに、動画モデルで粘土風の映像を直接作る場合と比べて何が利点なのかという質問や、Webエディタでは塊のような形しか作れず限られているという意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">claymation で動画ができるまで</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"140\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"210\">文章で場面を依頼</text><rect x=\"450\" y=\"140\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"210\">エージェント</text><rect x=\"840\" y=\"140\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"210\">形をコードで作る</text><rect x=\"60\" y=\"380\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"450\">押し跡・ろうの質感</text><rect x=\"450\" y=\"380\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"450\">照明とマクロレンズ</text><rect x=\"840\" y=\"380\" width=\"300\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"990\" y=\"430\" fill=\"#2f6b12\">1秒12ポーズ</text><text x=\"990\" y=\"474\" fill=\"#2f6b12\">動画 / Webページ</text><text x=\"600\" y=\"600\" fill=\"#c4501a\">既製モデル・動画AIは使わない</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#ah)\"><line x1=\"360\" y1=\"200\" x2=\"442\" y2=\"200\"/><line x1=\"750\" y1=\"200\" x2=\"832\" y2=\"200\"/><path d=\"M990,260 L990,320 L210,320 L210,372\"/><line x1=\"360\" y1=\"440\" x2=\"442\" y2=\"440\"/><line x1=\"750\" y1=\"440\" x2=\"832\" y2=\"440\"/></g></svg>",
+ "diagram_caption": "文章の依頼から粘土風の動画ができるまでの流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

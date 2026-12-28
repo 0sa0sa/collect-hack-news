@@ -1,0 +1,26 @@
+{
+ "id": "902400c54bb2",
+ "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+ "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51085572",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:20:13Z",
+ "status": "ok",
+ "reading_minutes": 10,
+ "summary": "英オックスフォード大学などのチームが2025年に学術誌Natureで発表した研究を中心に、ミツバチの栄養に関する一連の研究を紹介する記事です。ミツバチはステロール（細胞膜やホルモンに関わる脂質の一種）を自分で作れないため、花粉から取り込む必要があります。花粉が足りない時期には、養蜂家がタンパク質の粉や糖、油でできた代替飼料を与えます。ところが、この飼料には必要なステロールの組み合わせが欠けていました。チームはハチの組織を詳しく分析し、主要な6種類のステロールを特定しました。さらにCRISPR-Cas9（狙ったDNAを書き換える技術）で酵母Yarrowia lipolyticaを改変してそれらを作らせ、粉末にして飼料に混ぜました。微生物に特定の物質を作らせるこの方法を精密発酵と呼びます。\n\n外の花粉を集められない温室で3か月間与えたところ、改変酵母を含む飼料の群は、対照の群に比べて幼虫を蛹（成虫になる手前の段階）まで育てた数が最大15倍になりました。ステロールが足りない飼料の群は、90日目までに育児が止まりました。見出しの「コロニーが15倍」は、正確には蛹まで育った数を比べたものです。\n\n2026年には、米ワシントン州立大学とベルギーのAPIX Biosciencesが、関連する飼料を商業養蜂の現場で試しました。翌年3月の生存率は85%で、従来の飼料の約71%を上回り、死亡率はおよそ半分になったと報告しています。ただし共著者のうち2人は同社の役員で株主です。また、同社が販売する製品にオックスフォードの酵母が使われているかは公表されていません。このほか、野生のハチ56種を調べた研究では、種によってステロールの構成が異なることも分かりました。",
+ "points": [
+  "ミツバチは必要なステロールを作れず、花粉から取る必要がある",
+  "市販の代替飼料には必要なステロールの組み合わせが欠けていた",
+  "改変した酵母で6種のステロールを作らせ、飼料に混ぜた",
+  "温室試験で、蛹まで育った数が対照群の最大15倍になった",
+  "商業現場の試験では越冬中の死亡率がほぼ半減したが、共著者に利害関係がある"
+ ],
+ "why_you": "一致した興味トピックはありません。遺伝子編集した微生物で希少な物質を作る合成生物学を、生態系や農業の課題に応用した例として読めます。",
+ "discussion": "ダジャレや軽い冗談が目立ち、栄養を補えば一気に元気になる物語への憧れを語る人もいました。真面目な論点はいくつかに分かれます。家畜の栄養研究としては昔からある基本的な話ではないか、という冷めた見方があります。農薬でハチを弱らせておいて化学物質で治すのか、という批判もあります。人工飼料より、これらのステロールを含む植物を単一作物の畑の近くに植えて多様性を保つべきだという意見も出ました。さらに北米ではミツバチは家畜で外来種であり、在来の野生のハチを守るべきだという指摘が複数あります。野生のハチにも役立つのかを問う声や、花粉のステロールのデータを庭づくりに使えないかという声もありました。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>飼料のステロールで育児が変わる</text><rect x='60' y='150' width='440' height='150' rx='16' fill='#f3f5f2' stroke='#5d6962' stroke-width='3'/><text x='280' y='215' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>従来の代替飼料</text><text x='280' y='262' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ステロールが不足</text><line x1='510' y1='225' x2='690' y2='225' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='700' y='150' width='440' height='150' rx='16' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='920' y='238' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#c4501a'>90日で育児が停止</text><rect x='60' y='370' width='440' height='150' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='280' y='435' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#17211b'>改変酵母入り飼料</text><text x='280' y='482' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>6種のステロールを補う</text><line x1='510' y1='445' x2='690' y2='445' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='700' y='370' width='440' height='150' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='920' y='435' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>蛹まで育つ数</text><text x='920' y='485' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='36' fill='#2f6b12'>最大15倍</text><text x='600' y='610' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>温室で外の花粉を遮断し3か月比較</text></svg>",
+ "diagram_caption": "ステロールを補った飼料と従来の飼料の温室での比較",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

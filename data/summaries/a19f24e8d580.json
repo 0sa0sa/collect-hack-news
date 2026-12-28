@@ -1,0 +1,26 @@
+{
+ "id": "a19f24e8d580",
+ "url": "https://cargo-portable.netlify.app/",
+ "title": "cargo-portable: Cross-compile portable Rust binaries without Docker, gcc, or preinstalled cross-compiler sysroot",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/pcfvnq/cargo_portable_cross_compile_portable",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:14:57Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "cargo-portable は、Rust のプログラムを別の OS や CPU 向けにビルドする（クロスコンパイルする）ためのツールです。Docker、gcc、事前に用意するクロスコンパイラ用 sysroot（ビルド先の環境のライブラリやヘッダをまとめたもの）のどれも要らない、としています。C を含まない純粋な Rust のターゲットなら rustup だけで足ります。足りないターゲットは、公開されているものなら自動で入れてくれるそうです。今回の記事は公式ドキュメントの目次にあたるページです。チュートリアル、手順ガイド、リファレンス、設計の説明に分かれています。\n\nこのツールが目指すのは、古い環境でも動く「持ち運べる」バイナリです。例えばチュートリアルでは、glibc（Linux で標準的に使われる C ライブラリ）の版を 2.17 に固定して Linux ARM64 向けにビルドします。できたバイナリが条件を満たしているかは audit コマンドで確かめます。BSD や macOS でも、対象にする最低バージョンを固定できます。仕組みの説明によると、本物の実行環境ではなくリンク用のスタブ（関数の名前と形だけを持つ代用品）から sysroot を生成して使います。これでビルドするマシンの環境から切り離しているようです。\n\nガイドが扱う範囲は広く、次のような内容があります。C/C++ の依存ライブラリのビルド、macOS 向けの universal2 バイナリ、Windows MSVC 向け（Microsoft の SDK はその都度取得）、Android と iOS 向けのライブラリ、QEMU や Wine を使ったテスト、GitHub Actions との連携、オフラインでのビルドです。目次のページなので、実際にどれだけ速いか、どこまで互換性があるかは本文からは分かりません。",
+ "points": [
+  "Docker や gcc、事前に用意した sysroot なしで Rust をクロスコンパイルできるとしている",
+  "純粋な Rust のターゲットは rustup だけで足り、足りないターゲットは自動で入る",
+  "glibc や macOS など、対象 OS の最低バージョンを固定してビルドできる",
+  "audit コマンドで、できたバイナリが移植性の条件を満たすか検査できる",
+  "C/C++ の依存、Windows MSVC、Android/iOS、CI 連携のガイドもそろっている"
+ ],
+ "why_you": "インフラ・クラウドの現場では、いろいろな CPU や OS 向けにバイナリを配ることがよくあります。コンテナに頼らずにビルドと検証をまとめて行える点が、この話題につながります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>Docker なしのクロスビルド</text><rect x='60' y='260' width='260' height='120' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='190' y='330' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>Rust のソース</text><line x1='320' y1='320' x2='410' y2='320' stroke='#5d6962' stroke-width='4'/><polygon points='410,308 430,320 410,332' fill='#5d6962'/><rect x='430' y='180' width='340' height='280' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='4'/><text x='600' y='240' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='32' fill='#2f6b12'>cargo-portable</text><rect x='460' y='270' width='280' height='70' rx='8' fill='#e3eeda'/><text x='600' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>スタブの sysroot</text><rect x='460' y='360' width='280' height='70' rx='8' fill='#e3eeda'/><text x='600' y='405' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>OS 版の固定</text><line x1='770' y1='320' x2='860' y2='320' stroke='#5d6962' stroke-width='4'/><polygon points='860,308 880,320 860,332' fill='#5d6962'/><rect x='880' y='160' width='260' height='80' rx='10' fill='#e3eeda'/><text x='1010' y='212' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Linux ARM64</text><rect x='880' y='280' width='260' height='80' rx='10' fill='#e3eeda'/><text x='1010' y='332' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>macOS</text><rect x='880' y='400' width='260' height='80' rx='10' fill='#e3eeda'/><text x='1010' y='452' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>Windows</text><rect x='430' y='530' width='710' height='80' rx='10' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='785' y='582' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#c4501a'>audit で移植性を検査</text></svg>",
+ "diagram_caption": "スタブの sysroot と版の固定で各 OS 向けにビルドする",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

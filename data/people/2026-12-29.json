@@ -1,0 +1,334 @@
+{
+  "day": "2026-12-29",
+  "since": "2026-12-27T22:06:50.460Z",
+  "until": "2026-12-28T22:09:29.657Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "企業側では、OpenAI Developers が Codex Cloud で iPhone・iPad アプリを作りながらライブプレビューできる機能を公開しました。Moonshot AI は Kimi K3.2 Flash を API で提供し始めました。エンジニア側では、エージェントでテストスイートを書き直した報告（Thorsten Ball）や、AI Gateway の Auto Routing（Guillermo Rauch）、T3 Code の運用の話（Theo）など、エージェントを実際の開発に使う話題が目立ちました。新言語 Blood（Synergy に改名）の学習サイトや、LLM が Isabelle の証明の規模を大きく見積もりすぎた話など、言語と検証の話題も出ています。",
+  "people": [
+    {
+      "handle": "OpenAIDevs",
+      "name": "OpenAI Developers",
+      "about": "Codex と OpenAI Platform の開発者向け公式",
+      "posts": 2,
+      "summary": "Codex Cloud で iPhone アプリを作り、プレビューできるようになったと発表しました。作りたい iOS アプリを説明すると、チャットの隣にライブプレビューが表示され、それを操作しながら直していけます。デスクトップからもモバイルからも使え、Xcode の準備は要りません。プレビューは iPhone と iPad のアプリに対応し、ChatGPT Plus・Pro・Business プランで使えます。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+          "note": "Codex Cloud で iOS アプリを説明から作り、ライブプレビューを見ながら直せるようになったという発表です。"
+        },
+        {
+          "url": "https://x.com/OpenAIDevs/status/2137619269257191865",
+          "note": "iPhone と iPad に対応し、Plus・Pro・Business プランでクラウド環境を選べば使えるという案内です。リンク先は ChatGPT Learn の Codex Cloud の解説です。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "Kimi_Moonshot",
+      "name": "Kimi",
+      "about": "Moonshot AI のモデル Kimi",
+      "posts": 1,
+      "summary": "Kimi K3.2 Flash を Kimi API で公開しました。速さと低コストを特長とし、コーディング・推論・エージェント的なワークフローが用途です。コンテキストは 100 万トークンで、画像と動画をそのまま入力できます。料金は 100 万トークンあたり入力 0.30 ドル、キャッシュ済み入力 0.006 ドル、出力 1.20 ドルです。",
+      "highlights": [
+        {
+          "url": "https://x.com/Kimi_Moonshot/status/2137580165806903682",
+          "note": "Kimi K3.2 Flash の API 提供開始と、100 万トークンのコンテキスト、料金を伝えています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 15,
+      "summary": "T3 Connect に障害が起き、復旧したと報告しました。その後、サービスの状態を実際に確認するステータスページ status.t3.codes を用意しています。ユーザー数が 100 万人を超えたことも発表しました。Windows で出ていた警告は、Microsoft 側の対応で解消したそうです。Apple の審査が遅いため、iOS と Android の現行ビルドには修正を OTA で配信したと述べています。Android では、iOS をそのまま移植したようなアプリではなく、Android らしい動きを目指しているそうです。T3 の Bots/Captains/Squads 機能を自分で使い、GitHub の issue や PR に取り組ませる試みも始めています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2137385439040610399",
+          "note": "T3 Connect の状態を実際に確認するステータスページ status.t3.codes を公開し、今後の障害情報はここに載せると述べています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2137620532417728811",
+          "note": "Apple の審査が長引く中、T3 Code の iOS・Android 版に修正を OTA で配信したと報告しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2137628619807863103",
+          "note": "T3 Bots/Captains/Squads 機能を自分で使い、寄せられた issue や PR に取り組ませると呼びかけています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "thorstenball",
+      "name": "Thorsten Ball",
+      "about": "コーディングエージェント Amp を作っている",
+      "posts": 3,
+      "summary": "テストスイートを全部書き直すべきかを論じたブログ記事をエージェントに渡し、サブエージェントでファイルごとに書き直させたと報告しました。現時点で、テストコード 609,968 行のうち 258,484 行（42%）が消えたそうです。使ったプロンプトも公開しています。遅いテストを探し、何を確かめているかを記録してから削除し、サブエージェントに実装し直させるという内容です。",
+      "highlights": [
+        {
+          "url": "https://x.com/thorstenball/status/2137508590424625307",
+          "note": "エージェントにテストスイートを書き直させ、テストコードが 42% 減ったという経過報告です。"
+        },
+        {
+          "url": "https://x.com/thorstenball/status/2137508799955210451",
+          "note": "使ったプロンプトの全文です。リンク先は fin.ai のテストスイート書き直しの記事です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 3,
+      "summary": "Vercel の AI Gateway で Auto Routing が使えるようになったという告知を、「実際に機能する」自動ルーティングとして紹介しました。告知によると、リクエストごとに Light・Standard・Advanced・Frontier の 4 段階で評価し、その段階で最上位のモデルに振り分けます。選ぶ基準は性能と、キャッシュを考慮した価格です。プロンプトキャッシュを温かいまま保つそうです。Vercel の 2027 年の製品ラインナップにも期待してほしいと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2137596984689316162",
+          "note": "AI Gateway の Auto Routing を紹介しています。引用元は Vercel の changelog です。"
+        },
+        {
+          "url": "https://x.com/rauchg/status/2137429404385182045",
+          "note": "Vercel の 2027 年の製品ラインナップに、待たれていたものと意外なものがあると予告しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "uehaj",
+      "name": "uehaj",
+      "about": "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者",
+      "posts": 5,
+      "summary": "プログラミング言語 Blood を試しながら、学習サイト「Blood ノート」を公開しました。家計簿を集計するチュートリアルから始まり、所有権と借用、エフェクト、篩型、Rust との違いまで扱います。ブラウザで操作できる図も付いています。Blood が Synergy に名称を変えたことも伝えています。Hacker News の AI 関連記事の差分ダイジェストも投稿しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/uehaj/status/2137407771935211744",
+          "note": "Blood の学習サイト「Blood ノート」の公開告知です。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2137660169786110000",
+          "note": "Blood が Synergy に名称を変えたことを伝えています。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2137340134462984449",
+          "note": "HN AI ダイジェストの差分レポートです。ラップトップで動くオープンモデルは最先端から約 11 か月遅れで追いつく、という話題を挙げています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "orga_chem",
+      "name": "Kuniwak",
+      "about": "プロジェクト管理と検証を数理的に支援したい。「形式手法ガチでやってみた」を書いている",
+      "posts": 2,
+      "summary": "Isabelle を長く jEdit で使ってきたので、VSCodium で vim のキーバインドを使えるようにしても、手が jEdit の操作をしてしまうと書いています。Opus 5.6 が Isabelle の証明を「約 700 行」と報告したことも紹介しました。前に「1 万行超」と言っていたのは過大だったと、モデル自身が訂正したそうです。LLM が証明の規模を誤って見積もることへの不満を示しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/orga_chem/status/2137388286545215901",
+          "note": "Opus 5.6 が Isabelle の証明の規模を大きく見積もりすぎ、後から訂正したことを紹介しています。"
+        },
+        {
+          "url": "https://x.com/orga_chem/status/2137332951428035030",
+          "note": "Isabelle の編集環境を jEdit から VSCodium に移しても、手癖が残ると述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "pickles_works",
+      "name": "ぴくるす",
+      "about": "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している",
+      "posts": 30,
+      "summary": "Souther 向けの IntelliJ プラグインを作り終え、今は Orca 向けのプラグインと orca-lsp を作っていると書いています。Orca には LSP 連携がないため、汎用の LSP に対応したエディターも一緒に作っているそうです。個人開発の JVM アプリのドメイン層を、全部 Souther に置き換えたいとも述べています。Java については、AI に全部任せるなら不要でも、人間と AI が協業するなら今も良い選択肢だという意見です。LLM の意識をめぐる議論では、人間に意識があることを外から判定する方法はあるのか、と問いかけています。",
+      "highlights": [
+        {
+          "url": "https://x.com/pickles_works/status/2137498151947006102",
+          "note": "Souther 向けのプラグインと、汎用 LSP に対応したエディターを作っていると報告しています。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2137371298133430429",
+          "note": "人間と AI が協業するなら、Java は今も良い選択肢だという意見です。"
+        },
+        {
+          "url": "https://x.com/pickles_works/status/2137376834887266747",
+          "note": "LLM にはなく人間にはある意識を、外から判定する方法は確立されているのかと問いかけています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "rizumita",
+      "name": "りず",
+      "about": "生成 AI での開発を研究。仕様と実装のずれ、仕様の不足を検出する形式検証基盤 xiryu の作者",
+      "posts": 3,
+      "summary": "研究している「言語を創発する AI」を、2D のマルチドローン空間で動かし、いろいろ学習させる計画だと書いています。うまくいけば 3D に進むそうです。この AI は複数の個体で言語を作り、速くやり取りして課題をこなすのが得意だと説明しています。xiryu で設計負債を事前に評価できるかを論じた Zenn 記事も紹介しました。新言語 Blood については、人間の読みやすさを考えている時点で通過点かもしれない、と述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rizumita/status/2137426381579723043",
+          "note": "設計負債を事前に評価できるかを論じた Zenn 記事（xiryu 関連）の紹介です。"
+        },
+        {
+          "url": "https://x.com/rizumita/status/2137396231060275295",
+          "note": "言語を創発する AI を、2D のマルチドローン空間で学習させる計画を述べています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "poteto",
+      "name": "poteto",
+      "about": "開発手法 pstack・poteto-mode の作者",
+      "posts": 1,
+      "summary": "新しいプロジェクトで、3 つのスキルを気に入って使っていると紹介しました。判断の拠り所になる原則をまとめる /design-principles、プロジェクト全体とサブシステムの成功の測り方を決める /project-goals、新しい要望やアイデアを調べる /empirical-research の 3 つです。",
+      "highlights": [
+        {
+          "url": "https://x.com/poteto/status/2137630422595231887",
+          "note": "新しいプロジェクトで使っている 3 つのスキルを紹介しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "nrslib",
+      "name": "nrs",
+      "about": "AI エージェントのチームを指揮する OSS「takt」の作者",
+      "posts": 3,
+      "summary": "TAKT v0.83.0 を公開しました。UI のチャットで音声入力が使えるようになり、文字起こしの結果を確かめて直してから送信できます。AI サービスを販売できる Dotloft には、月額プランの機能を加えたそうです。",
+      "highlights": [
+        {
+          "url": "https://x.com/nrslib/status/2137342441292448046",
+          "note": "TAKT v0.83.0 で、チャットに音声入力が加わったというリリース告知です。"
+        },
+        {
+          "url": "https://x.com/nrslib/status/2137351051057746145",
+          "note": "Dotloft に月額プランの機能を加えたという報告です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "swyx",
+      "name": "swyx",
+      "about": "AI エンジニアリングのニュースレターとポッドキャスト",
+      "posts": 2,
+      "summary": "Hacker News の障害をきっかけに、その構成を紹介しました。HN は 1 台のマシンで動く構成をこの 10 年変えておらず、人間とエージェントから 1 日 7,000 万回のアクセスを受けているそうです。マシンの構成は Xeon E5-2637 v4 と FreeBSD で、SSD をミラーリングしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/swyx/status/2137315027711643712",
+          "note": "HN が 1 台構成のまま 1 日 7,000 万アクセスをさばいていることと、そのハードウェア構成を紹介しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "tomooda",
+      "name": "tomooda",
+      "about": "形式仕様（VDM）の実践者。ViennaTalk の作者",
+      "posts": 12,
+      "summary": "企画・設計の段階で妥当性や実現できるかを確かめないことが、多くのプロジェクトの失敗の原因だと述べています。そのうえで、エージェント型の AI 開発は、ソフトウェアを作れる人と作れない人の差をはっきりさせるだろうと見ています。技術は、解決すべき問題と、役立つ技術と、使おうとする技術者がそろえば広がる、という考えも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/tomooda/status/2137310619028304054",
+          "note": "企画段階で妥当性を確かめないことの問題と、エージェント型 AI 開発が作り手の差を広げるという見方を述べています。"
+        },
+        {
+          "url": "https://x.com/tomooda/status/2137323290586911167",
+          "note": "技術は問題・技術・技術者の 3 つがそろえば広がり、そろわなければ途絶えるという意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "antirez",
+      "name": "antirez",
+      "about": "Redis の作者",
+      "posts": 1,
+      "summary": "LLM の推論を最適化したところ、パープレキシティも top1 の一致も変わらず、数値の上では問題がないように見えたと書いています。それでも何かがおかしいことを、続きを省いた書き方で示しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/antirez/status/2137533816856326159",
+          "note": "数値の指標が変わらない推論の最適化でも、問題が出ることがあると示しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "mizchi",
+      "name": "mizchi",
+      "about": "フロントエンドのパフォーマンスに強いエンジニア。MoonBit や AI での開発を発信",
+      "posts": 1,
+      "summary": "依存型を持つ言語を作るのがとても楽しいと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mizchi/status/2137568530082271501",
+          "note": "依存型の言語を作っている感想です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "AxiomMathAI",
+      "name": "Axiom",
+      "about": "Lean で形式化した数学とコードの AI の会社",
+      "posts": 1,
+      "summary": "ある番組に Axiom が出演し、2026 年の数学向け AI の進展を話すと告知しました。",
+      "highlights": [
+        {
+          "url": "https://x.com/AxiomMathAI/status/2137660751703921118",
+          "note": "数学向け AI の進展を話す番組出演の告知です。"
+        }
+      ],
+      "group": "verification"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "GoogleDeepMind",
+    "GeminiApp",
+    "googleaidevs",
+    "deepseek_ai",
+    "MistralAI",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "pidotdev",
+    "OpenRouter",
+    "GitHubCopilot",
+    "hillelogram",
+    "danluu",
+    "MarcJBrooker",
+    "muratdemirbas",
+    "miike",
+    "AntithesisHQ",
+    "Leonard41111588",
+    "leanprover",
+    "ilyasergey",
+    "TaliaRinger",
+    "RanjitJhala",
+    "galois",
+    "HarmonicMath",
+    "hatsugai",
+    "y_taka_23",
+    "NyxFoundation",
+    "bendlang",
+    "kawasima",
+    "hiroyuki_n_1986",
+    "karpathy",
+    "bcherny",
+    "addyosmani",
+    "Rich_Harris",
+    "shadcn",
+    "jarredsumner",
+    "simonw",
+    "mitchellh",
+    "kentcdodds",
+    "realmpyw"
+  ]
+}

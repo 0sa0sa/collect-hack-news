@@ -1,0 +1,26 @@
+{
+ "id": "bc123062c60a",
+ "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+ "title": "Windows 3.1 source code leaked",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/yjn8p0/windows_3_1_source_code_leaked",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:19:02Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "2026年のクリスマスごろ、Windows 3.1のソースコードだとする資料がarchive.org（Webや資料を保存・公開する非営利のアーカイブ）に投稿されました。中身は、IBMのOS/2 2.x（IBMが開発したパソコン用OS）に組み込まれていたWindows 3.1のソースを収めたCDを、そのまま吸い出したものとされています。添えられた説明は一行だけです。\n\nOS/2は、もともとIBMとMicrosoftが共同で開発していました。両社は途中で決別し、IBMはOS/2の開発を続け、MicrosoftはのちのWindows NTになるOSの開発に進みました。この共同開発のなごりで、OS/2 2.x以降にはWindows 3.xとMS-DOSが丸ごと入っていました。これらはVDM（OS/2の中に仮想のDOS環境を作る仕組み）の上で動き、複数を同時に動かすこともできました。流出したソースにはOS本体に加えて、いくつかの付属アプリも含まれているようです。\n\n記事の筆者は、MicrosoftがWindows 3.xや9xをいずれオープンソースにすることを期待していたと書いています。そのうえで、今回のソースから、OS/2に縛られない形で今のハードウェアに合わせたWindows 3.xを作る動きが出てほしいとしています。ただしこの流出は正式な公開ではなく、ライセンス上の扱いは本文からは分かりません。",
+ "points": [
+  "OS/2 2.xに組み込まれていたWindows 3.1のソースCDの中身がarchive.orgに投稿された",
+  "OS/2はIBMとMicrosoftの共同開発から始まり、決別後はIBMが開発を続けた",
+  "OS/2はWindows 3.xやDOSを内部で複数同時に動かすことができた",
+  "流出物にはOS本体のほかに付属アプリのソースも含まれているようだ",
+  "正式な公開ではなく流出であり、権利面の扱いは本文からは分からない"
+ ],
+ "why_you": "一致した興味トピックはありません。古いOSの歴史や、ソースコードの流出と権利の問題に関心がある読者向けの話題です。",
+ "discussion": "コメント欄では主に、背景の事情の補足と、権利面の推測が出ています。あるコメントは、Microsoftが昔のMS-DOSなどは公開したのにWindows 3.1を公開しないのは、他社からライセンスを受けた部品が入っていて、公開する権利を持っていないからではないかと推測しています。別のコメントは、正確にはWindowsそのものではなくWinOS2（OS/2に内蔵されたWindows互換部分）だと指摘しています。このコメントによると、IBMは共同開発の取り決めでソースを使う権利を持っていました。OS/3.0以降は、すでに入っているWindowsに手を加えて動かす安い版も選べたそうです。このほか、アーカイブからはいずれ削除されるだろうと見て、別の入手方法を尋ねる声もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"75\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">OS/2版Windows 3.1の流出まで</text><rect x=\"50\" y=\"265\" width=\"310\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"205\" y=\"325\" font-size=\"30\" text-anchor=\"middle\">IBMとMS</text><text x=\"205\" y=\"368\" font-size=\"30\" text-anchor=\"middle\">OS/2を共同開発</text><rect x=\"440\" y=\"140\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"610\" y=\"212\" font-size=\"30\" text-anchor=\"middle\">IBM: OS/2を継続</text><rect x=\"440\" y=\"415\" width=\"340\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"610\" y=\"487\" font-size=\"30\" text-anchor=\"middle\" fill=\"#5d6962\">MS: Windows NTへ</text><rect x=\"860\" y=\"130\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1010\" y=\"190\" font-size=\"30\" text-anchor=\"middle\">OS/2 2.x</text><text x=\"1010\" y=\"235\" font-size=\"30\" text-anchor=\"middle\">Win 3.1を内蔵</text><rect x=\"860\" y=\"405\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1010\" y=\"465\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">ソースのCDが</text><text x=\"1010\" y=\"510\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">archive.orgへ</text><line x1=\"360\" y1=\"310\" x2=\"435\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"360\" y1=\"360\" x2=\"435\" y2=\"455\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"780\" y1=\"200\" x2=\"855\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"1010\" y1=\"270\" x2=\"1010\" y2=\"400\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><text x=\"600\" y=\"625\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">流出したのはOS/2に内蔵された版</text></g></svg>",
+ "diagram_caption": "共同開発の名残でOS/2に入ったWindows 3.1のソースが流出",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

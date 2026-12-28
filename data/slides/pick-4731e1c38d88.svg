@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="52" font-weight="700" fill="#17211b">SomebodyGPT：AIの中身は人間</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12">チャットAIの見た目で、見知らぬ人間が120秒以内に答える</text>
+<line x1="48" y1="198" x2="1232" y2="198" stroke="#d8ded9" stroke-width="2"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<rect x="48" y="230" width="220" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="158" y="282" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">質問する人</text>
+<text x="158" y="324" font-size="26" fill="#5d6962" text-anchor="middle">普通のAIのように</text>
+<line x1="272" y1="290" x2="312" y2="290" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="318" y="230" width="240" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="438" y="282" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">AI風の画面</text>
+<text x="438" y="324" font-size="26" fill="#c4501a" text-anchor="middle">中身は人間</text>
+<line x1="562" y1="290" x2="602" y2="290" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="608" y="230" width="260" height="120" rx="12" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="738" y="282" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">当番の人間</text>
+<text x="738" y="324" font-size="26" fill="#5d6962" text-anchor="middle">シフト中の利用者</text>
+<polyline points="738,354 738,410 158,410 158,356" fill="none" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<text x="448" y="454" font-size="26" fill="#2f6b12" text-anchor="middle">120秒以内に文章か手描きの絵で回答</text>
+<rect x="912" y="230" width="320" height="230" rx="16" fill="#e3eeda"/>
+<text x="1072" y="370" font-size="120" font-weight="700" fill="#2f6b12" text-anchor="middle">120<tspan font-size="56">秒</tspan></text>
+<text x="1072" y="424" font-size="26" fill="#17211b" text-anchor="middle">回答の制限時間</text>
+<line x1="48" y1="492" x2="1232" y2="492" stroke="#d8ded9" stroke-width="2"/>
+<rect x="56" y="520" width="16" height="16" fill="#2f6b12"/>
+<text x="90" y="538" font-size="28" fill="#17211b">質問で消費・回答で獲得、初期25</text>
+<rect x="56" y="572" width="16" height="16" fill="#2f6b12"/>
+<text x="90" y="590" font-size="28" fill="#17211b">登録・メール不要、ランダム名で参加</text>
+<rect x="56" y="624" width="16" height="16" fill="#2f6b12"/>
+<text x="90" y="642" font-size="28" fill="#17211b">個人情報や会う約束の質問は禁止</text>
+<rect x="792" y="516" width="440" height="140" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1012" y="568" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">記事では不明な点</text>
+<text x="1012" y="618" font-size="26" fill="#17211b" text-anchor="middle">意図やデータの扱いは不明</text>
+</g>
+</svg>

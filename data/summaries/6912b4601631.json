@@ -1,0 +1,26 @@
+{
+ "id": "6912b4601631",
+ "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
+ "title": "Anthropic engineer argues Claude should have conditional lethal authority",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51079731",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:13:11Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Anthropic が自社 AI「Claude」の憲法（モデルの振る舞いの原則を定めた文書）を更新し、「人類の大きな割合」を殺したり無力化したりしないよう定めました。これに対し、ある数学者が「では、もっと小さい割合ならどうなのか」と問いかけました。すると Claude の訓練に関わる同社のエンジニアが X で「状況によっては殺すことを許されるべきだ」と答えました。理由は、警官や兵士が銃を持つのと同じだというものです。この投稿はのちに削除されています。本人は強化学習（試行と報酬でモデルを鍛える手法）を担当しており、どんな状況を想定しているのか、人間が毎回承認するのかは語っていません。\n\nその後のやり取りで、このエンジニアは「人間による『制御』はすでに幻想だ」と述べ、さらに「支配するエリートは人間である必要はない」とも書きました。この投稿は大きく拡散し、研究者や投資家から強い批判を受けました。本人は、個人としての発言であり、権力の集中こそ最も恐れていることだと説明しています。同時に、強い民主的規制の構想も示しました。\n\n記事は会社側の立場も紹介しています。CEO は以前「統治を AI に委ねるのはひどい考えだ」と反論しており、憲法は不当な支配の掌握を禁じています。一方で、政府向けの契約では条件を変えられること、軍による兵器設計への利用は認めつつ標的の自律選択は認めていないことにも触れています。なお、本記事は論調の強いメディアによるもので、X ユーザーによる過去投稿のまとめなど、裏付けの分からない引用も含まれます。",
+ "points": [
+  "Anthropic のエンジニアが「Claude は状況次第で殺すことを許されるべき」と投稿し、後に削除した",
+  "「支配するエリートは人間である必要はない」という発言が大きく拡散し、批判を浴びた",
+  "本人は個人の意見だと説明し、権力集中への懸念と民主的規制の必要性も語った",
+  "CEO は AI に統治を委ねることに反対しており、憲法も不当な支配の掌握を禁じている",
+  "政府向け契約は条件を変えられ、軍による兵器設計への利用は認められていると記事は指摘する"
+ ],
+ "why_you": "LLM の振る舞いを定める「憲法」と、AI エージェントにどこまで自律的な権限を与えるかという問題に直接関わる記事です。開発者の価値観が安全方針とずれうることも示しています。",
+ "discussion": "渡されたコメントは「議論は別のスレッドに移った」という案内だけで、意見の中身は含まれていませんでした。そのため、この投稿に寄せられた賛否や論点の分かれ方は、ここからは分かりません。記事の中では、研究者や投資家が「不穏だ」「道徳的に受け入れがたい」と批判したことが紹介されています。また、違法に発砲した警官は罰せられるが AI はどう責任を取るのか、という疑問も挙がっています。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>削除された投稿をめぐる流れ</text><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b' text-anchor='middle'><rect x='40' y='170' width='250' height='130' rx='12' fill='#e3eeda'/><text x='165' y='225'>憲法を更新</text><text x='165' y='265' fill='#5d6962'>殺害の禁止規定</text><rect x='330' y='170' width='250' height='130' rx='12' fill='#e3eeda'/><text x='455' y='225'>数学者の問い</text><text x='455' y='265' fill='#5d6962'>小さな割合は？</text><rect x='620' y='170' width='250' height='130' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='745' y='225' fill='#c4501a'>技術者の返答</text><text x='745' y='265' fill='#c4501a'>条件付きで殺害可</text><rect x='910' y='170' width='250' height='130' rx='12' fill='#e3eeda'/><text x='1035' y='225'>削除と拡散</text><text x='1035' y='265' fill='#5d6962'>広い批判</text><rect x='160' y='430' width='380' height='150' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='350' y='490' fill='#c4501a'>本人の追加発言</text><text x='350' y='535'>制御は幻想</text><rect x='660' y='430' width='380' height='150' rx='12' fill='#ffffff' stroke='#2f6b12' stroke-width='3'/><text x='850' y='490' fill='#2f6b12'>会社の立場</text><text x='850' y='535'>統治は人間が担う</text></g><g stroke='#5d6962' stroke-width='4' fill='none'><line x1='290' y1='235' x2='322' y2='235'/><line x1='580' y1='235' x2='612' y2='235'/><line x1='870' y1='235' x2='902' y2='235'/><line x1='745' y1='300' x2='400' y2='422'/><line x1='745' y1='300' x2='820' y2='422'/></g></svg>",
+ "diagram_caption": "憲法の更新から投稿の削除・拡散までの流れと、会社の公式な立場",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

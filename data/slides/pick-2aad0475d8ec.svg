@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">電波の重なりで計算する「空中計算」</text>
+<text x="48" y="156" font-size="30" fill="#2f6b12">干渉を避けず、電波が空中で足し合わさる性質で集計する</text>
+<line x1="48" y1="180" x2="1232" y2="180" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="212" font-size="26" fill="#5d6962">TBMA（値ごとに周波数を分ける方式）</text>
+<rect x="48" y="228" width="160" height="52" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="128" y="263" font-size="26" fill="#17211b" text-anchor="middle">値1の端末</text>
+<rect x="48" y="290" width="160" height="52" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="128" y="325" font-size="26" fill="#17211b" text-anchor="middle">値1の端末</text>
+<rect x="48" y="352" width="160" height="52" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="128" y="387" font-size="26" fill="#17211b" text-anchor="middle">値2の端末</text>
+<line x1="214" y1="254" x2="294" y2="300" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="214" y1="316" x2="294" y2="316" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="214" y1="378" x2="294" y2="332" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="304" y="228" width="220" height="176" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="414" y="280" font-size="26" fill="#17211b" text-anchor="middle">値ごとの</text>
+<text x="414" y="322" font-size="26" fill="#17211b" text-anchor="middle">周波数で</text>
+<text x="414" y="364" font-size="26" fill="#17211b" text-anchor="middle">一斉に送信</text>
+<line x1="530" y1="316" x2="592" y2="316" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="600" y="228" width="280" height="176" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="740" y="268" font-size="26" fill="#17211b" text-anchor="middle">受信側：台数の分布</text>
+<text x="620" y="318" font-size="26" fill="#17211b">値1</text>
+<rect x="690" y="294" width="100" height="30" fill="#2f6b12"/>
+<text x="800" y="318" font-size="26" fill="#17211b">2台</text>
+<text x="620" y="372" font-size="26" fill="#17211b">値2</text>
+<rect x="690" y="348" width="50" height="30" fill="#2f6b12"/>
+<text x="750" y="372" font-size="26" fill="#17211b">1台</text>
+<text x="48" y="452" font-size="26" fill="#2f6b12" font-weight="700">1回の送信で、値ごとの端末数が分かる</text>
+<rect x="920" y="200" width="312" height="264" rx="12" fill="#e3eeda"/>
+<text x="1076" y="246" font-size="26" fill="#5d6962" text-anchor="middle">画像認識の精度</text>
+<text x="1076" y="350" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">95%</text>
+<text x="1076" y="398" font-size="26" fill="#17211b" text-anchor="middle">市販無線機5台で</text>
+<text x="1076" y="436" font-size="26" fill="#17211b" text-anchor="middle">元データは送らず</text>
+<rect x="48" y="496" width="376" height="160" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="496" width="10" height="160" fill="#2f6b12"/>
+<text x="80" y="566" font-size="26" fill="#17211b">重なりを干渉でなく</text>
+<text x="80" y="610" font-size="26" fill="#17211b">計算に使う</text>
+<rect x="452" y="496" width="376" height="160" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="452" y="496" width="10" height="160" fill="#2f6b12"/>
+<text x="484" y="566" font-size="26" fill="#17211b">端末を特定せず集計</text>
+<text x="484" y="610" font-size="26" fill="#17211b">プライバシーに有利</text>
+<rect x="856" y="496" width="376" height="160" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<rect x="856" y="496" width="10" height="160" fill="#c4501a"/>
+<text x="888" y="566" font-size="26" fill="#17211b">課題は精密な同期と移動</text>
+<text x="888" y="610" font-size="26" fill="#c4501a">まだ実験室の段階</text>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="bold" fill="#17211b">40C3 ライブ配信ページ</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12">大会の講演を、ネットで生でも録画でも見られる</text>
+<line x1="64" y1="192" x2="1216" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="238" font-size="26" fill="#5d6962">メインホール（講演会場）× 5</text>
+<g fill="#ffffff" stroke="#2f6b12" stroke-width="3">
+<rect x="64" y="256" width="200" height="70" rx="10"/>
+<rect x="302" y="256" width="200" height="70" rx="10"/>
+<rect x="540" y="256" width="200" height="70" rx="10"/>
+<rect x="778" y="256" width="200" height="70" rx="10"/>
+<rect x="1016" y="256" width="200" height="70" rx="10"/>
+</g>
+<g font-size="28" fill="#17211b" text-anchor="middle">
+<text x="164" y="301">access</text>
+<text x="402" y="301">modify</text>
+<text x="640" y="301">fork</text>
+<text x="878" y="301">inspect</text>
+<text x="1116" y="301">distribute</text>
+</g>
+<g stroke="#5d6962" stroke-width="3">
+<line x1="164" y1="328" x2="164" y2="356"/>
+<line x1="402" y1="328" x2="402" y2="356"/>
+<line x1="640" y1="328" x2="640" y2="356"/>
+<line x1="878" y1="328" x2="878" y2="356"/>
+<line x1="1116" y1="328" x2="1116" y2="356"/>
+</g>
+<g fill="#5d6962">
+<polygon points="156,354 172,354 164,366"/>
+<polygon points="394,354 410,354 402,366"/>
+<polygon points="632,354 648,354 640,366"/>
+<polygon points="870,354 886,354 878,366"/>
+<polygon points="1108,354 1124,354 1116,366"/>
+</g>
+<rect x="64" y="370" width="1152" height="66" rx="10" fill="#e3eeda"/>
+<text x="640" y="414" font-size="28" fill="#17211b" text-anchor="middle">各ホールに「いま配信中」と「次の講演」が並ぶ</text>
+<rect x="64" y="470" width="420" height="200" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="274" y="590" font-size="110" font-weight="bold" fill="#2f6b12" text-anchor="middle">281</text>
+<text x="274" y="642" font-size="26" fill="#17211b" text-anchor="middle">本の VPN アプリを監査する講演</text>
+<g fill="#2f6b12">
+<circle cx="552" cy="510" r="9"/>
+<circle cx="552" cy="580" r="9"/>
+<circle cx="552" cy="650" r="9"/>
+</g>
+<g font-size="30" fill="#17211b">
+<text x="576" y="521">5 ホールの講演をライブ配信</text>
+<text x="576" y="591">ラウンジや分散化の会場も配信</text>
+<text x="576" y="661">Recordings・ReLive で後から視聴</text>
+</g>
+</g>
+</svg>

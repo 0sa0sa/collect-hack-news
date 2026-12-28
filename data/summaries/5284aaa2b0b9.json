@@ -1,0 +1,26 @@
+{
+ "id": "5284aaa2b0b9",
+ "url": "https://news.ycombinator.com/item?id=51080177",
+ "title": "Ask HN: What are you building in your Christmas holidays?",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080177",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:21:10Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事は本文を取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。Hacker News（米国の技術者向け掲示板）で「クリスマス休暇に何を作っているか」を尋ねたスレッドで、多くの人が休み中の個人プロジェクトを紹介しています。\n\n一番多いのは、ブラウザで遊べる小さなゲームやシミュレーションです。猫の群れをレーザーポインターで誘導するもの、雲の中を飛ぶゲーム、子どもと一緒に作ったゲームなどが並びます。次に多いのが AI エージェント（指示を受けて自律的に作業する AI）まわりの道具です。複数のエージェントを「チームの仲間」として扱う環境、特定の AI サービスに縛られない作業の土台、コードレビュー用の道具などが紹介されています。ほかには、オランダ語や韓国語の学習アプリ、RSS（ブログの更新を配信する形式）の記事を音声で聞くアプリ、公共交通の情報アプリがあります。\n\nハードウェアや自宅の設備の話も目立ちます。NAS（ネットワークにつなぐ記憶装置）の導入、自宅の無線 LAN の作り直し、中古部品で組むサーバー、中古スイッチの機能を引き出す改造などです。プログラムを書く話だけでなく、工具収納を子どもの自転車置き場に作り替えた人もいます。家族と過ごすことや読書を挙げる人もいました。",
+ "points": [
+  "本文は取得できず、内容はすべてコメントから分かることに限られる",
+  "ブラウザで動く小さなゲームやシミュレーションの紹介が特に多い",
+  "AI エージェントを使い分けたり管理したりする道具を作る人が目立つ",
+  "語学学習、RSS、公共交通など、日常で使うアプリを自作する例もある",
+  "NAS、無線 LAN、自作サーバーなど、自宅設備の整備も多く挙がっている"
+ ],
+ "why_you": "一致した興味トピックはありません。個人開発で今どんなものが作られているかを幅広く知る材料にはなります。",
+ "discussion": "スレッドは、それぞれが自分のプロジェクトを紹介し、感想を求める形で進んでいます。目立つのは AI を使った開発の広がりです。ほとんどの実装を AI に任せたと書く人、契約中の AI サービスを使い切るつもりで作業している人、AI 開発ツールを別のツールに乗り換えている人がいます。一方で、作業をエージェントに任せられると思うと自分でやる気が出ない、という声もあります。AI 需要のせいで一般向けストレージの値段が上がったという不満も出ていました。子どもと一緒に作る、家族と過ごすなど、技術以外のことを大事にする書き込みもいくつか見られます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">休暇中の個人プロジェクトの傾向</text><rect x=\"440\" y=\"280\" width=\"320\" height=\"110\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"600\" y=\"348\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">休暇の個人開発</text><rect x=\"80\" y=\"140\" width=\"340\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"250\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">ブラウザゲーム</text><rect x=\"780\" y=\"140\" width=\"340\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"950\" y=\"200\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">AIエージェント道具</text><rect x=\"80\" y=\"440\" width=\"340\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"250\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">学習・生活アプリ</text><rect x=\"780\" y=\"440\" width=\"340\" height=\"100\" rx=\"14\" fill=\"#e3eeda\"/><text x=\"950\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">自宅設備・ハード</text><line x1=\"420\" y1=\"215\" x2=\"470\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"780\" y1=\"215\" x2=\"730\" y2=\"280\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"420\" y1=\"465\" x2=\"470\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"780\" y1=\"465\" x2=\"730\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"4\"/><text x=\"600\" y=\"620\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">コメントから分類</text></svg>",
+ "diagram_caption": "コメントに挙がった個人プロジェクトの主な4分類",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

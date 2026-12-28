@@ -1,0 +1,26 @@
+{
+ "id": "54c5c9eac1ba",
+ "url": "https://news.ycombinator.com/item?id=51080871",
+ "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080871",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:12:33Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事は本文を取得できなかったため、以下はタイトルと議論のコメントから分かることだけをまとめたものです。タイトルは、Claude に「殺傷の権限（kill authority）」を与えることに関わる投稿を、Anthropic が Hacker News（HN、技術系のニュース共有サイト）で目立たないようにしようとしている、と主張しています。ただし、記事が何を根拠にしているかは本文からは分かりません。\n\nコメントによると、発端は Anthropic の社員を名乗る人物の投稿です。その投稿はすでに削除されたとされ、画像が X（旧 Twitter）上で出回り、それをブログ記事が引用した、という伝わり方だったようです。関連する HN の投稿は相次いで「フラグ」（利用者が不適切と判断した投稿に付ける印で、一定数集まると表示順位が下がる）を付けられ、トップページから見えにくくなりました。投稿者は、これを Anthropic が組織的に行ったと見ています。\n\n一方で、フラグを付けたのが Anthropic だという証拠は、コメント欄では示されていません。HN には議論が荒れやすい投稿を自動で検知して順位を下げる仕組みがあり、誤判定ならモデレーター（管理者）が解除する、という説明も出ています。この投稿自体もフラグを付けられ、トップページから消えたようです。",
+ "points": [
+  "本文は取得できず、要約はタイトルと議論のコメントだけに基づく。",
+  "Claude の殺傷権限をめぐる投稿が HN で埋もれた、とタイトルは主張している。",
+  "発端は、社員を名乗る人物の削除済み投稿の画像が又聞きで広まったものとされる。",
+  "Anthropic がフラグを付けたという証拠は、コメント欄では示されていない。",
+  "荒れた投稿を自動で検知する仕組みや、一般利用者のフラグで説明できるとの声も多い。"
+ ],
+ "why_you": "AIエージェントや LLM の開発元が自社の評判をどう扱っているか、また AI の使い道をめぐる倫理的な議論が開発者コミュニティでどう受け止められているかを知る手がかりになります。",
+ "discussion": "コメントは大きく二つに分かれます。一つは Anthropic への不信を表す側で、社内で世論工作をしているはずだと疑ったり、社員に内部告発や退職を勧めたりしています。同社の行動指針が「人類の大部分」を害することだけを禁じている点を皮肉る声もありました。もう一つは懐疑的な側で、こちらが多数に見えます。根拠は削除済み投稿の画像の又聞きにすぎず、タイトルは裏付けのない陰謀論だ、という意見です。自分も Anthropic とは無関係にフラグを付けた、AI の話題や荒れる投稿に疲れていた、と明かす人も複数いました。ほかには、元の投稿が特定の技術者を名指しして攻撃していたことがフラグの理由だという指摘、フラグを付けられた投稿も「active」ページや RSS で読めるという助言、無料で何度でもフラグを付けられる仕組み自体が悪用を招くという意見もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">投稿が埋もれた理由をめぐる見方</text><rect x=\"420\" y=\"130\" width=\"360\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"192\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">関連投稿にフラグ</text><line x1=\"520\" y1=\"230\" x2=\"260\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"680\" y1=\"230\" x2=\"940\" y2=\"360\" stroke=\"#5d6962\" stroke-width=\"3\"/><rect x=\"60\" y=\"360\" width=\"420\" height=\"220\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"270\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">投稿者の主張</text><text x=\"270\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Anthropic が</text><text x=\"270\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">組織的に隠した</text><rect x=\"720\" y=\"360\" width=\"420\" height=\"220\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"930\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">多くのコメント</text><text x=\"930\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">荒れ検知や</text><text x=\"930\" y=\"525\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">一般利用者のフラグ</text><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">組織的な関与の証拠は示されていない</text></svg>",
+ "diagram_caption": "投稿にフラグが付いた理由をめぐる二つの見方",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

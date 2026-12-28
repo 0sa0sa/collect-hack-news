@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="640" y="110" text-anchor="middle" font-size="52" font-weight="bold" fill="#17211b">マリオの2KB RAMでAIを動かす</text>
+<text x="640" y="170" text-anchor="middle" font-size="30" fill="#2f6b12">コントローラ入力だけで命令を書き込み、極小のニューラルネットが動いた</text>
+<rect x="48" y="220" width="254" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="175" y="288" text-anchor="middle" font-size="30" font-weight="bold" fill="#17211b">コントローラ</text>
+<text x="175" y="338" text-anchor="middle" font-size="26" fill="#5d6962">ボタン入力だけ</text>
+<rect x="358" y="220" width="254" height="160" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="485" y="288" text-anchor="middle" font-size="30" font-weight="bold" fill="#c4501a">1-2のバグ</text>
+<text x="485" y="338" text-anchor="middle" font-size="26" fill="#5d6962">任意コード実行</text>
+<rect x="668" y="220" width="254" height="160" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="795" y="288" text-anchor="middle" font-size="30" font-weight="bold" fill="#17211b">RAMに命令</text>
+<text x="795" y="338" text-anchor="middle" font-size="26" fill="#5d6962">CPU命令を書く</text>
+<rect x="978" y="220" width="254" height="160" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1105" y="288" text-anchor="middle" font-size="30" font-weight="bold" fill="#2f6b12">ネットが動く</text>
+<text x="1105" y="338" text-anchor="middle" font-size="26" fill="#17211b">1-1を自力クリア</text>
+<line x1="308" y1="300" x2="338" y2="300" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="336,288 352,300 336,312" fill="#2f6b12"/>
+<line x1="618" y1="300" x2="648" y2="300" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="646,288 662,300 646,312" fill="#2f6b12"/>
+<line x1="928" y1="300" x2="958" y2="300" stroke="#2f6b12" stroke-width="5"/>
+<polygon points="956,288 972,300 956,312" fill="#2f6b12"/>
+<rect x="48" y="430" width="400" height="242" rx="14" fill="#e3eeda"/>
+<text x="248" y="482" text-anchor="middle" font-size="26" fill="#5d6962">モデルが使ったRAM</text>
+<text x="248" y="590" text-anchor="middle" font-size="100" font-weight="bold" fill="#2f6b12">1,797</text>
+<text x="248" y="644" text-anchor="middle" font-size="26" fill="#17211b">全2,048バイト中</text>
+<line x1="488" y1="430" x2="488" y2="672" stroke="#d8ded9" stroke-width="3"/>
+<circle cx="536" cy="480" r="10" fill="#2f6b12"/>
+<text x="564" y="491" font-size="30" fill="#17211b">入力だけでRAMに命令を書けるバグ</text>
+<circle cx="536" cy="555" r="10" fill="#2f6b12"/>
+<text x="564" y="566" font-size="30" fill="#17211b">重みを4ビット化し284バイトに</text>
+<circle cx="536" cy="630" r="10" fill="#2f6b12"/>
+<text x="564" y="641" font-size="30" fill="#17211b">極小Transformerも動いた</text>
+</g>
+</svg>

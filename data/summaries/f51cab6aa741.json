@@ -1,0 +1,26 @@
+{
+ "id": "f51cab6aa741",
+ "url": "https://axxzywastaken.github.io/aurora-feed/",
+ "title": "M4 Max on Linux: up to 2.8× the battery life",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51080048",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T22:15:00Z",
+ "status": "ok",
+ "reading_minutes": 21,
+ "summary": "16インチ MacBook Pro（Apple M4 Max）1台で Linux を動かし、電池まわりの修正18件と、GPU ドライバ・デスクトップ側の改良を入れる前と後で消費電力を比べた報告です。場面によって消費電力は32〜64%下がったとしています。たとえば何もしない待機は3.49 Wから2.38 W、ウィンドウでの1080p動画再生は8.83 Wから3.16 W、120 fps の連続スクロールは15.50 Wから5.71 Wになりました。待機時は、同じ明るさの macOS（4.78 W）の半分ほどだったと書かれています。ただし画面の明るさは1000段階中30とかなり暗くしていました。また「何時間もつか」は実際に電池を使い切って測ったものではありません。12秒間の電力の測定値を、容量99.6 Whの電池で割って出した数字です。\n\n省電力の効果は4つの層から来ているそうです。1つ目は画面の層で、画面が止まっているときは表示用のハードウェアが同じ画像を毎秒24回くり返し表示し、GPU（画像処理用のプロセッサ）を眠らせたままにします。ウィンドウでの動画は GPU で合成せず、表示ハードウェアが拡大縮小して直接映します。この結果、GPU が起こされる回数は毎秒242回から0.6回に減りました。2つ目は使っていない部品で、SSD への接続や SD カードリーダー、チップの未使用ブロックを止めています。3つ目は GPU とウィンドウマネージャー（デスクトップを描くソフト）で、Hyprland のぼかし処理のバグで1フレームを9回描いていたのを1回に直し、それだけで1.0 W減ったとしています。4つ目は CPU で、細かい裏方の処理を効率コアに回し、高性能コアを眠らせておくようにしました。\n\n3D 性能のベンチマーク（glmark2）の点数は変わっておらず、性能は落ちていないと主張しています。変更の多くは公開プロジェクトへのプルリクエストとして出されています。",
+ "points": [
+  "M4 Max の MacBook Pro で Linux の消費電力を場面によって32〜64%減らしたという報告",
+  "待機時は2.38 Wで、同じ明るさの macOS（4.78 W）の約半分だったとしている",
+  "画面はかなり暗い設定で、電池が何時間もつかは12秒間の電力測定から計算した値",
+  "ウィンドウ動画を表示ハードウェアが直接映すようにし、GPU が起こされる回数はほぼゼロになった",
+  "Hyprland のぼかしのバグで9回だった描画を1回に直し、それだけで1.0 W減ったとしている"
+ ],
+ "why_you": "一致した興味トピックはありません。OS の作りやドライバの細かい調整で、同じハードウェアでも電池のもちが大きく変わる実例として読めます。",
+ "discussion": "数字の信頼性を疑う声が目立ちます。複数の人が、実際に電池を使い切ったのではなく12秒の測定から計算した点や、画面がとても暗い条件だった点を指摘しています。ほかのレビューの測定と比べて、macOS より待機電力が低いという主張は怪しいという意見もありました。あるコメントは、画面の明るさが上がると倍率は小さくなるが、減った電力の量（W）はそのまま効くと計算して説明しています。ページの文章が AI の書いたような誇張ぎみの調子だという批判も多く出ました。その一方で、Mac のハードウェアで Linux が使えることへの期待や、Apple のソフトウェアの最適化不足を嘆く声もあります。ほかには、使ったディストリビューション、M1 や M4 Pro で使えるか、ほかの人が再現できたかを尋ねる質問がありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"40\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">改善前と改善後の消費電力</text><rect x=\"760\" y=\"44\" width=\"30\" height=\"30\" fill=\"#5d6962\"/><text x=\"800\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">改善前</text><rect x=\"930\" y=\"44\" width=\"30\" height=\"30\" fill=\"#2f6b12\"/><text x=\"970\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">改善後</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\"><text x=\"40\" y=\"182\">待機（無操作）</text><rect x=\"360\" y=\"130\" width=\"139.6\" height=\"36\" fill=\"#5d6962\"/><text x=\"512\" y=\"159\">3.49 W</text><rect x=\"360\" y=\"174\" width=\"95.2\" height=\"36\" fill=\"#2f6b12\"/><text x=\"468\" y=\"203\" fill=\"#2f6b12\">2.38 W</text><text x=\"40\" y=\"287\">軽いデスクトップ</text><rect x=\"360\" y=\"235\" width=\"220\" height=\"36\" fill=\"#5d6962\"/><text x=\"592\" y=\"264\">5.50 W</text><rect x=\"360\" y=\"279\" width=\"121.6\" height=\"36\" fill=\"#2f6b12\"/><text x=\"494\" y=\"308\" fill=\"#2f6b12\">3.04 W</text><text x=\"40\" y=\"392\">ウィンドウ動画</text><rect x=\"360\" y=\"340\" width=\"353.2\" height=\"36\" fill=\"#5d6962\"/><text x=\"726\" y=\"369\">8.83 W</text><rect x=\"360\" y=\"384\" width=\"126.4\" height=\"36\" fill=\"#2f6b12\"/><text x=\"499\" y=\"413\" fill=\"#2f6b12\">3.16 W</text><text x=\"40\" y=\"497\">ブラウザ動画</text><rect x=\"360\" y=\"445\" width=\"340\" height=\"36\" fill=\"#5d6962\"/><text x=\"712\" y=\"474\">8.50 W</text><rect x=\"360\" y=\"489\" width=\"142.4\" height=\"36\" fill=\"#2f6b12\"/><text x=\"515\" y=\"518\" fill=\"#2f6b12\">3.56 W</text><text x=\"40\" y=\"602\">連続スクロール</text><rect x=\"360\" y=\"550\" width=\"620\" height=\"36\" fill=\"#5d6962\"/><text x=\"992\" y=\"579\">15.50 W</text><rect x=\"360\" y=\"594\" width=\"228.4\" height=\"36\" fill=\"#2f6b12\"/><text x=\"601\" y=\"623\" fill=\"#2f6b12\">5.71 W</text></g></svg>",
+ "diagram_caption": "5つの場面での消費電力（W）。短いほど省電力",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

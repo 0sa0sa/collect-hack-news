@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Windows 3.1のソースが流出</text>
+<text x="64" y="166" font-size="30" fill="#2f6b12" font-weight="700">OS/2内蔵のWindows 3.1ソースがarchive.orgに投稿された</text>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<rect x="56" y="240" width="292" height="200" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="202" y="320" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">共同開発</text>
+<text x="202" y="370" font-size="26" fill="#5d6962" text-anchor="middle">IBM＋Microsoft</text>
+<line x1="352" y1="350" x2="432" y2="350" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<text x="392" y="326" font-size="26" fill="#5d6962" text-anchor="middle">決別</text>
+<rect x="440" y="214" width="436" height="252" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="3"/>
+<text x="658" y="256" font-size="28" font-weight="700" fill="#17211b" text-anchor="middle">IBMのOS/2 2.x</text>
+<rect x="462" y="280" width="206" height="72" rx="10" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="565" y="326" font-size="26" fill="#2f6b12" font-weight="700" text-anchor="middle">Windows 3.1</text>
+<rect x="684" y="280" width="170" height="72" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="769" y="326" font-size="26" fill="#17211b" text-anchor="middle">MS-DOS</text>
+<text x="658" y="404" font-size="26" fill="#17211b" text-anchor="middle">VDM＝中に作る仮想DOS環境</text>
+<text x="658" y="442" font-size="26" fill="#5d6962" text-anchor="middle">複数を同時に動かせた</text>
+<line x1="880" y1="350" x2="944" y2="350" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="952" y="240" width="272" height="200" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1088" y="308" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">ソースCDを</text>
+<text x="1088" y="350" font-size="28" font-weight="700" fill="#c4501a" text-anchor="middle">吸い出し</text>
+<text x="1088" y="400" font-size="26" fill="#17211b" text-anchor="middle">archive.orgへ</text>
+<line x1="56" y1="496" x2="1224" y2="496" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="76" cy="536" r="8" fill="#2f6b12"/>
+<text x="100" y="546" font-size="28" fill="#17211b">OS本体と付属アプリのソースも含む模様</text>
+<circle cx="76" cy="591" r="8" fill="#2f6b12"/>
+<text x="100" y="601" font-size="28" fill="#17211b">OS/2は中でWindowsとDOSを動かせた</text>
+<circle cx="76" cy="646" r="8" fill="#c4501a"/>
+<text x="100" y="656" font-size="28" fill="#17211b">正式な公開ではなく流出、権利面は不明</text>
+</g>
+</svg>

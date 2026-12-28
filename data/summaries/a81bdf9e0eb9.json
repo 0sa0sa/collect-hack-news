@@ -1,0 +1,26 @@
+{
+ "id": "a81bdf9e0eb9",
+ "url": "https://github.com/LayoutXML/Umber-Finch-check",
+ "title": "Check if Claude's trojan ran on your device",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51093851",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:15:52Z",
+ "status": "ok",
+ "reading_minutes": 4,
+ "summary": "Claude Desktop（Anthropic のデスクトップ版アプリ）の中から、2026年12月に「Umber Finch」という暗号化されたモジュールが見つかった。本文によると、サインイン後に Anthropic のサーバーが鍵を送るとこのモジュールの暗号が解かれ、使っているパソコンの情報を集められる作りだった。Anthropic のエンジニアは、アカウントの大量作成や転売を見つけるために一部のアカウントで試したものだと説明したとされる。チャットの中身は読んでおらず、すでに無効にしたとも述べた。モジュールはバージョン 20.3155.2 で削除された。\n\nこのリポジトリは、そのチェックが自分の端末で動いたかを調べる Python スクリプトである。アプリのデータフォルダに残る3種類の記録ファイルと、ログに書かれる「worker forked」の行を探す。その結果から、チェックの進み具合を「痕跡なし」「開始」「起動」「サーバーが報告を受理」の4段階で判定する。スクリプトはファイルを読むだけで、ネットワークは使わないという。判定の根拠は、作者が公式の macOS 版 20.3155.1 を入手し、アプリは動かさずに Claude にコードを読ませて得た結果である。\n\n作者は限界も書いている。ログは古いものから消えることがあるため、何も見つからなくても動かなかった証明にはならない。試したのは作者自身の Mac だけで、結果は痕跡なしだった。Windows・Linux と 19.39161.x 系は確かめておらず、報告に何が含まれていたかも分からない。",
+ "points": [
+  "Claude Desktop で暗号化されたモジュールが見つかった。Anthropic は不正対策の試験だと説明し、削除した",
+  "スクリプトは記録ファイルとログの行から、チェックがどの段階まで進んだかを判定する",
+  "ファイルを読むだけでネットワークは使わない。Python 3.9 以上で動く",
+  "判定の根拠は 20.3155.1 のコードを読んだ結果で、アプリが実際に動く様子は確かめていない",
+  "痕跡がなくても動かなかった証明にはならない。Windows と Linux では試していない"
+ ],
+ "why_you": "AI エージェントや LLM 開発で Claude のアプリを使う人にとって、手元の LLM クライアントが端末上で何をしうるかを自分で確かめる具体的な手段になる。",
+ "discussion": "反応は割れている。スパイウェアやトロイの木馬だと強く批判し、GDPR（EU の個人データ保護規則）に反するのでは、EU から罰金が科されるのでは、という声がある。一方で、ふつうのテレメトリー（利用状況の自動送信）やゲームの不正対策と何が違うのか、「トロイの木馬」という表題は言い過ぎだ、という反論も目立つ。また、Anthropic は信用しないと言いながら見知らぬ人のスクリプトをそのまま実行するのは皮肉だ、マルウェアの入り口になりうる、という指摘が複数ある。ほかにも、Claude Code などにほぼすべての権限を渡している今の使い方のほうが危ういという意見や、README に作者のゲームの宣伝が載っていることへの違和感が出ている。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='6' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#5d6962'/></marker></defs><text x='600' y='70' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>残る痕跡でわかる進み具合</text><line x1='40' y1='125' x2='40' y2='535' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28'><rect x='70' y='115' width='300' height='85' rx='10' fill='#e3eeda'/><text x='220' y='168' text-anchor='middle' fill='#17211b'>痕跡なし</text><line x1='370' y1='157' x2='440' y2='157' stroke='#5d6962' stroke-width='3'/><rect x='440' y='115' width='700' height='85' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='470' y='168' fill='#17211b'>記録もログ行も見つからない</text><rect x='70' y='230' width='300' height='85' rx='10' fill='#e3eeda'/><text x='220' y='283' text-anchor='middle' fill='#17211b'>開始</text><line x1='370' y1='272' x2='440' y2='272' stroke='#5d6962' stroke-width='3'/><rect x='440' y='230' width='700' height='85' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='470' y='283' fill='#17211b'>umber-finch.json</text><rect x='70' y='345' width='300' height='85' rx='10' fill='#e3eeda'/><text x='220' y='398' text-anchor='middle' fill='#17211b'>起動</text><line x1='370' y1='387' x2='440' y2='387' stroke='#5d6962' stroke-width='3'/><rect x='440' y='345' width='700' height='85' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='470' y='398' fill='#17211b'>ログの worker forked</text><rect x='70' y='460' width='300' height='85' rx='10' fill='#2f6b12'/><text x='220' y='513' text-anchor='middle' fill='#ffffff'>報告を受理</text><line x1='370' y1='502' x2='440' y2='502' stroke='#5d6962' stroke-width='3'/><rect x='440' y='460' width='700' height='85' rx='10' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='470' y='513' fill='#17211b'>umber-finch-3.json</text><text x='600' y='620' text-anchor='middle' fill='#c4501a'>痕跡なし＝未実行の証明ではない</text></g></svg>",
+ "diagram_caption": "残る痕跡から、チェックがどの段階まで進んだかを判定する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

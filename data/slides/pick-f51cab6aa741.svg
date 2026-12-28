@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="112" font-size="50" font-weight="bold" fill="#17211b">M4 MaxのLinuxで消費電力を最大64%減</text>
+<text x="48" y="172" font-size="30" fill="#2f6b12">4つの層の省電力化で、性能を保ったまま電力を削減</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+<rect x="340" y="214" width="26" height="26" fill="#c4501a"/>
+<text x="376" y="237" font-size="26" fill="#5d6962">修正前</text>
+<rect x="480" y="214" width="26" height="26" fill="#2f6b12"/>
+<text x="516" y="237" font-size="26" fill="#5d6962">修正後（消費電力 W）</text>
+<text x="48" y="290" font-size="26" fill="#17211b">待機</text>
+<rect x="340" y="256" width="94" height="28" fill="#c4501a"/>
+<text x="446" y="279" font-size="26" fill="#c4501a">3.49 W</text>
+<rect x="340" y="288" width="64" height="28" fill="#2f6b12"/>
+<text x="416" y="311" font-size="26" fill="#2f6b12">2.38 W</text>
+<text x="48" y="378" font-size="26" fill="#17211b">ウィンドウ動画</text>
+<rect x="340" y="344" width="238" height="28" fill="#c4501a"/>
+<text x="590" y="367" font-size="26" fill="#c4501a">8.83 W</text>
+<rect x="340" y="376" width="85" height="28" fill="#2f6b12"/>
+<text x="437" y="399" font-size="26" fill="#2f6b12">3.16 W</text>
+<text x="48" y="466" font-size="26" fill="#17211b">120fps スクロール</text>
+<rect x="340" y="432" width="419" height="28" fill="#c4501a"/>
+<text x="771" y="455" font-size="26" fill="#c4501a">15.50 W</text>
+<rect x="340" y="464" width="154" height="28" fill="#2f6b12"/>
+<text x="506" y="487" font-size="26" fill="#2f6b12">5.71 W</text>
+<text x="48" y="530" font-size="26" fill="#5d6962">待機は同じ明るさの macOS（4.78 W）の約半分</text>
+<rect x="920" y="226" width="312" height="270" rx="12" fill="#e3eeda"/>
+<text x="1076" y="282" font-size="28" fill="#17211b" text-anchor="middle">消費電力の削減</text>
+<text x="1076" y="400" font-size="100" font-weight="bold" fill="#2f6b12" text-anchor="middle">−64%</text>
+<text x="1076" y="462" font-size="26" fill="#5d6962" text-anchor="middle">場面により32〜64%</text>
+<rect x="48" y="556" width="376" height="112" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="68" y="602" font-size="26" fill="#17211b">GPU（画像処理）の起床</text>
+<text x="68" y="644" font-size="26" font-weight="bold" fill="#2f6b12">毎秒242回→0.6回</text>
+<rect x="452" y="556" width="376" height="112" rx="10" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="472" y="602" font-size="26" fill="#17211b">ぼかしのバグ修正</text>
+<text x="472" y="644" font-size="26" font-weight="bold" fill="#2f6b12">それだけで1.0 W減</text>
+<rect x="856" y="556" width="376" height="112" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="876" y="602" font-size="26" fill="#c4501a">注意：画面はかなり暗い</text>
+<text x="876" y="644" font-size="26" fill="#17211b">時間は12秒測定から推計</text>
+</g>
+</svg>

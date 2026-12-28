@@ -1,0 +1,26 @@
+{
+ "id": "5b1cd0f64184",
+ "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+ "title": "Mistral AI discloses breach, asks users to rotate credentials",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51091536",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:17:16Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "パリのAI企業 Mistral AI は、同社のサービス Vibe で使われるサンドボックス（コードを他から隔離して動かす一時的な実行環境）に、身元不明の第三者が不正にアクセスしたと公表しました。対象は2026年11月3日と4日に作られ、攻撃の時点で動いていたサンドボックスの一部です。それより前や後に作られたものには届いていないと同社は説明しています。同社は12月24日から影響を受けた顧客にメールで知らせ、サンドボックスに置いていた可能性のある秘密情報や認証情報（APIキーやパスワードなど）を無効にするか、新しいものに替えるよう求めています。\n\n同社によると、各サンドボックスに何が入っていて、何が実際に持ち出されたかは特定できていません。使い方によっては、GitHub のソースコード、Vibe にアップロードしたファイル、セッションの内容や履歴が含まれうるとしています。11月4日より後に Vibe に渡した情報は影響を受けていないそうです。広報担当者は、Vibe Code と Vibe Work が使うサンドボックスは基盤の「ごく一部」で、侵入は数時間で封じ込め、盗まれた認証情報を失効させ、該当する環境を廃棄したと述べています。影響を受けた顧客の数や攻撃者は明らかにしていません。\n\n記事によると、Mistral が侵入被害を公表したのは今年2回目です。5月には、ソフトウェアのサプライチェーン攻撃（ソフトが利用者に届くまでの経路を狙う攻撃）によって SDK パッケージの一部が汚染されたことを認めていました。",
+ "points": [
+  "2026年11月3〜4日に作られ攻撃時に動いていた Vibe サンドボックスの一部に不正アクセスがあった",
+  "Mistral は12月24日から該当する顧客に通知し、認証情報の失効や更新を求めている",
+  "ソースコード、アップロードしたファイル、セッション履歴が漏れた可能性があるが、どこまで漏れたかは特定できていない",
+  "同社は数時間で封じ込め、該当する環境を廃棄したとしているが、影響を受けた顧客の数は明かしていない",
+  "同社が侵入被害を公表したのは今年2回目で、5月にはサプライチェーン攻撃で SDK が汚染されていた"
+ ],
+ "why_you": "AI のコーディング環境やサンドボックスに秘密情報を置くことの危うさを示す実際の事例です。セキュリティの運用を考えるうえで参考になります。",
+ "discussion": "論点はいくつかに分かれました。あるコメントは、サンドボックスがあると安心しすぎて、APIキーやパスワードを中に置いたり、外部への通信を自由にしたりしがちだと指摘しました。そのうえで、秘密情報を外から注入する仕組みや、外向き通信を原則禁止にする設定を提供側が用意するべきだと述べています。一方で、見出しが大げさだという批判もありました。実際は限られた期間の、少数の利用者に関わる侵入だという見方です。逆に、同社はドイツなどで安全性を前面に出した広告を打ち、規制の厳しい業界の顧客を重視してきただけに、評判への打撃は大きいという意見もありました。ほかに、他の AI 企業との比較や、AGI に近いと言われる企業でも普通に侵入されることへの皮肉も見られました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Vibe サンドボックス侵入の流れ</text><rect x=\"60\" y=\"170\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"220\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">11月3〜4日</text><text x=\"220\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">サンドボックスに侵入</text><rect x=\"440\" y=\"170\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">数時間で封じ込め</text><text x=\"600\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">環境を廃棄</text><rect x=\"820\" y=\"170\" width=\"320\" height=\"180\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">12月24日</text><text x=\"980\" y=\"295\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">顧客へ通知</text><line x1=\"385\" y1=\"260\" x2=\"432\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><line x1=\"765\" y1=\"260\" x2=\"812\" y2=\"260\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><rect x=\"60\" y=\"420\" width=\"1080\" height=\"200\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"480\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">漏れた可能性があるもの</text><text x=\"600\" y=\"535\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">ソースコード ・ ファイル ・ セッション履歴</text><text x=\"600\" y=\"590\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">→ 認証情報の失効・更新を</text></svg>",
+ "diagram_caption": "侵入から顧客への通知までと、漏れた可能性がある情報",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

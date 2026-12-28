@@ -1,0 +1,26 @@
+{
+ "id": "71abd427774e",
+ "url": "https://www.openssh.org/releasenotes.html",
+ "title": "OpenSSH 10.7",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51087429",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-28T22:19:48Z",
+ "status": "ok",
+ "reading_minutes": 366,
+ "summary": "OpenSSH（暗号化された遠隔ログインの仕組み SSH の代表的な実装）のバージョン 10.7 が 2026 年 12 月 28 日に公開された。リリースノートによると、10.6 からの約 2.5 か月の変更量は 2025 年の 1 年分を上回る。その多くは、AI モデルが見つけた、または AI を使って見つけた脆弱性報告と、Anthropic の OSS スキャナーによるものだという。開発チームは、人による検証や修正案が付いた報告を特に歓迎するとしている。AI が見つけたバグを別の研究者が独自に見つける例があり、報告しない攻撃者も同じバグに気づけると考えられる。そのため当面は、修正を次の予定リリースまでためずに、リリースの回数を増やす方針だ。\n\nもう一つの柱は耐量子暗号（量子コンピューターでも破られにくい暗号）への移行である。鍵生成の既定を Ed25519 から NIST P-384 の ECDSA に変えた。耐量子署名 ML-DSA-87 と P-384 を組み合わせた複合署名にも対応し、署名の優先順位では耐量子のハイブリッド方式を先にした。今後は古い鍵交換方式を順に既定で無効にしていく。SSH の圧縮機能も、関連する脆弱性を確実には直せないとして、削除に向かうと予告している。\n\nセキュリティ修正のうち比較的重要とされたのは 3 件だ。1 本の接続を複数のセッションで共有する多重化の特殊モードで起きる、クライアント側の解放済みメモリの使用。Kerberos 認証でのチケットのすり替え。DNSSEC 用ライブラリ LDNS の設定ミスによるホストのなりすまし。残りは影響が限られるとしている。コマンドラインで指定するホスト名に * などのワイルドカード文字を使えなくするなど、互換性に関わる変更も多い。",
+ "points": [
+  "10.6からの約2.5か月で、2025年の1年分を超える変更が入った",
+  "大量の報告はAIによるものやAnthropicのOSSスキャナーによるものが中心",
+  "AIが見つけたバグは攻撃者も見つけうるとして、当面リリースを頻繁にする",
+  "鍵生成の既定がEd25519からECDSA P-384に変わり、耐量子の複合署名に対応した",
+  "圧縮機能や古い鍵交換方式は、今後のリリースで無効化・削除される予定"
+ ],
+ "why_you": "一致した興味トピックはありません。それでも SSH を使う人には、鍵生成の既定の変更や今後無効になる機能が手元の環境やスクリプトに直接響く内容です。",
+ "discussion": "変更量の多さについては、短い期間でこれだけ変えると新しいバグが入るのではと心配する声があります。一方で、OpenBSD 系のプロジェクトは長年技術的負債を返してきたので、AI による報告が増えても深刻な問題は少ないと評価する声もあります。Ed25519 を既定から外した理由がはっきりしない、ECDSA に戻るとナンス（署名ごとの使い捨ての値）の使い回しが心配だ、Ed448 や SLH-DSA が入らない、といった暗号方式の選び方への疑問も出ています。実務面では、ディストリビューションや NAS に新版が届くまで時間がかかり、リリースを増やしても利用者に早く届くとは限らないという指摘が目立ちます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">OpenSSH 10.7 の二つの柱</text><rect x=\"80\" y=\"140\" width=\"480\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"320\" y=\"207\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">AIによる大量の報告</text><rect x=\"640\" y=\"140\" width=\"480\" height=\"110\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"207\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">古典暗号への不安</text><line x1=\"320\" y1=\"250\" x2=\"320\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"305,315 335,315 320,340\" fill=\"#5d6962\"/><line x1=\"880\" y1=\"250\" x2=\"880\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"865,315 895,315 880,340\" fill=\"#5d6962\"/><rect x=\"80\" y=\"350\" width=\"480\" height=\"260\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"320\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">過去最多のバグ修正</text><text x=\"320\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">リリースを頻繁に</text><text x=\"320\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">重要な脆弱性は3件</text><rect x=\"640\" y=\"350\" width=\"480\" height=\"260\" rx=\"14\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"880\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">耐量子署名を優先</text><text x=\"880\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">既定鍵をP-384に</text><text x=\"880\" y=\"560\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">古い方式と圧縮を廃止へ</text></svg>",
+ "diagram_caption": "AIによる大量の報告と耐量子暗号への移行が、今回の版の中心",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

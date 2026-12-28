@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">SQLite を NORMAL で速く、失わず</text>
+<text x="48" y="168" font-size="30" fill="#2f6b12">外に見せる直前だけ fsync をまとめれば、速さと安全を両立</text>
+<line x1="48" y1="200" x2="1232" y2="200" stroke="#d8ded9" stroke-width="2"/>
+
+<text x="48" y="252" font-size="26" font-weight="bold" fill="#c4501a">Before（FULL）コミットごとに待つ</text>
+<g font-size="26" text-anchor="middle">
+<rect x="48" y="268" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="86" y="306" fill="#17211b">書込</text>
+<rect x="132" y="268" width="76" height="58" rx="6" fill="#ffffff" stroke="#c4501a" stroke-width="2"/><text x="170" y="306" fill="#c4501a">待ち</text>
+<rect x="228" y="268" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="266" y="306" fill="#17211b">書込</text>
+<rect x="312" y="268" width="76" height="58" rx="6" fill="#ffffff" stroke="#c4501a" stroke-width="2"/><text x="350" y="306" fill="#c4501a">待ち</text>
+<rect x="408" y="268" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="446" y="306" fill="#17211b">書込</text>
+<rect x="492" y="268" width="76" height="58" rx="6" fill="#ffffff" stroke="#c4501a" stroke-width="2"/><text x="530" y="306" fill="#c4501a">待ち</text>
+<text x="610" y="306" fill="#5d6962">…</text>
+</g>
+
+<text x="48" y="377" font-size="26" font-weight="bold" fill="#2f6b12">After（group）外に見せる前に 1 回</text>
+<g font-size="26" text-anchor="middle">
+<rect x="48" y="393" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="86" y="431" fill="#17211b">書込</text>
+<rect x="132" y="393" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="170" y="431" fill="#17211b">書込</text>
+<rect x="216" y="393" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="254" y="431" fill="#17211b">書込</text>
+<rect x="300" y="393" width="76" height="58" rx="6" fill="#e3eeda" stroke="#d8ded9"/><text x="338" y="431" fill="#17211b">書込</text>
+<line x1="382" y1="422" x2="418" y2="422" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="426" y="393" width="160" height="58" rx="6" fill="#2f6b12"/><text x="506" y="431" fill="#ffffff">fsync 1回</text>
+<line x1="592" y1="422" x2="628" y2="422" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="636" y="393" width="164" height="58" rx="6" fill="#ffffff" stroke="#2f6b12" stroke-width="2"/><text x="718" y="431" fill="#17211b">外部へ応答</text>
+</g>
+<text x="48" y="500" font-size="26" fill="#5d6962">fsync＝書き込みを確実にディスクへ反映する命令</text>
+
+<rect x="860" y="228" width="372" height="290" rx="12" fill="#e3eeda"/>
+<text x="1046" y="282" font-size="26" fill="#5d6962" text-anchor="middle">500 並列の処理が</text>
+<text x="1046" y="396" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">4倍以上</text>
+<text x="1046" y="446" font-size="26" fill="#17211b" text-anchor="middle">速くなった</text>
+<text x="1046" y="490" font-size="26" fill="#5d6962" text-anchor="middle">作者のノート PC</text>
+
+<g font-size="26">
+<rect x="48" y="548" width="376" height="124" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="600" fill="#2f6b12" font-weight="bold">決定的なので</text>
+<text x="72" y="644" fill="#17211b">再実行で書き直せる</text>
+<rect x="452" y="548" width="376" height="124" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="476" y="600" fill="#2f6b12" font-weight="bold">外に見せる前だけ</text>
+<text x="476" y="644" fill="#17211b">ディスクへ同期</text>
+<rect x="856" y="548" width="376" height="124" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="880" y="600" fill="#2f6b12" font-weight="bold">fsync 1 回で</text>
+<text x="880" y="644" fill="#17211b">待つ全員が進む</text>
+</g>
+</g>
+</svg>
