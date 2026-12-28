@@ -1,0 +1,137 @@
+{
+  "title": "Lua を実行するフォントを本物の Lua と比べる: ターミナル録画の解説",
+  "scenes": [
+    {
+      "id": "build-real-lua",
+      "kind": "demo",
+      "heading": "本物の Lua を作る",
+      "lines": [
+        "まずは比べる相手、本物の Lua 5.4.9 を用意するのだ。",
+        "公式ソースのハッシュを確かめてから、ネットなしでビルドするのだ。",
+        "最後の行に Lua 5.4.9 と出れば、ビルド成功なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "run-real-lua",
+      "kind": "demo",
+      "heading": "本物で 20 本を実行",
+      "lines": [
+        "README の 7 本と、ループの回数を変えた 13 本を動かすのだ。",
+        "表の右端が出力で、7 本とも期待どおりの答えだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "prepare-font",
+      "kind": "demo",
+      "heading": "フォント側の準備",
+      "lines": [
+        "ここからはフォント側。同じプログラムをフォントに打ち込むのだ。",
+        "まず、版を固定した部品をネットなしで入れているのだ。",
+        "続く 2 行は、フォントの ttf と woff2 のハッシュなのだ。",
+        "最後の行で、HarfBuzz 15.0.0 を使うと確かめられたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "match-seven",
+      "kind": "demo",
+      "heading": "7 本とも一致",
+      "lines": [
+        "7 本をフォントで整形し、描かれた文字を読み戻して比べるのだ。",
+        "各行の same as Lua は、本物と同じ答えという意味なのだ。",
+        "次は、上限を 1 つずつ変えた HarfBuzz を 3 通りビルドするのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "fuel-search",
+      "kind": "demo",
+      "heading": "燃料を二分探索",
+      "lines": [
+        "燃料、つまり答えが出る最短の行の長さを二分探索するのだ。",
+        "真ん中の 4 列が、4 つの整形器それぞれの最短の長さなのだ。",
+        "fast-1000 の行は、標準で 141 文字、演算上限 256 倍で 44 文字。",
+        "グリフ数の上限を広げても 141 のまま。燃料は演算回数の上限なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "check-limits",
+      "kind": "demo",
+      "heading": "README の制約",
+      "lines": [
+        "次は、README に書かれた制約を 1 つずつ確かめるのだ。",
+        "10 桁は出て、11 桁は number too big。書かれたとおりなのだ。",
+        "配列も 25 個目で、書かれたとおりのエラーが出たのだ。",
+        "17 件中 16 件が README どおり。違ったのは末尾呼び出しだけなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "chromium-run",
+      "kind": "demo",
+      "heading": "Chromium で照合",
+      "lines": [
+        "最後は Chromium 145 で 20 本を描き、ピクセルで比べるのだ。",
+        "drawn の列が right なら、本物と同じ答えが描けた印なのだ。",
+        "fib の行だけは out of fuel。8,000 文字でも出なかったのだ。",
+        "fast-1000 は 70 文字で足りて、HarfBuzz 15 の約半分なのだ。",
+        "fresh page が different の行は、最初の描画だけ答えが違うのだ。",
+        "どれも 14,362 少ない値で、2 回目以降は正しかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "wrap-up",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "HarfBuzz 15 では、7 本とも本物と同じ答えだったのだ。",
+        "でも Chromium 145 では、描かれる答えが変わる場面があったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

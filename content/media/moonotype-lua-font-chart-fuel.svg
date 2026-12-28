@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="56.0" font-family="Noto Sans CJK JP, sans-serif" font-size="31" fill="#191919" text-anchor="start" font-weight="700">答えが出る最短の行の長さ（プログラム + 行末の空白）</text>
+<text x="50.0" y="90.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">1 から N まで足すループ。HarfBuzz 15.0.0 と Chromium 145 で二分探索。演算の上限を 256 倍にした HarfBuzz は空白なしで足りる</text>
+<text x="140.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">速い段（fast tier、名前 1 つ）</text>
+<line x1="140" y1="620.0" x2="470" y2="620.0" stroke="#e5e5e5"/>
+<text x="130.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="140" y1="470.0" x2="470" y2="470.0" stroke="#e5e5e5"/>
+<text x="130.0" y="476.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="140" y1="320.0" x2="470" y2="320.0" stroke="#e5e5e5"/>
+<text x="130.0" y="326.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1,000</text>
+<line x1="140" y1="170.0" x2="470" y2="170.0" stroke="#e5e5e5"/>
+<text x="130.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10,000</text>
+<text x="140.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="250.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="360.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1,000</text>
+<text x="470.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10,000</text>
+<text x="305.0" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">ループの回数 N</text>
+<text x="130.0" y="162.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字</text>
+<path d="M140.0,526.5 L250.0,525.0 L302.5,525.0 L360.0,447.6 L412.5,367.9 L436.9,333.0 L470.0,286.6" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="140.0" cy="526.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.0" cy="525.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="302.5" cy="525.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="447.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="412.5" cy="367.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="436.9" cy="333.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.0" cy="286.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M140.0,526.5 L250.0,525.0 L302.5,525.0 L360.0,493.2 L412.5,413.5 L436.9,378.4 L470.0,331.7" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<circle cx="140.0" cy="526.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.0" cy="525.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="302.5" cy="525.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="493.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="412.5" cy="413.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="436.9" cy="378.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.0" cy="331.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M140.0,526.5 L250.0,525.0 L302.5,525.0 L360.0,523.5 L412.5,523.5 L436.9,523.5 L470.0,522.0" fill="none" stroke="#00b894" stroke-width="2.5"/>
+<circle cx="140.0" cy="526.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250.0" cy="525.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="302.5" cy="525.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.0" cy="523.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="412.5" cy="523.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="436.9" cy="523.5" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.0" cy="522.0" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="480.0" y="279.6" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="498.0" y="291.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">HarfBuzz 15 1,669</text>
+<rect x="480.0" y="324.7" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="498.0" y="336.7" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Chromium 145 836</text>
+<rect x="480.0" y="515.0" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="498.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">演算上限 256 倍 45</text>
+<text x="730.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="start" font-weight="700">機械（machine、名前 8 つ）</text>
+<line x1="730" y1="620.0" x2="1060" y2="620.0" stroke="#e5e5e5"/>
+<text x="720.0" y="626.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="730" y1="470.0" x2="1060" y2="470.0" stroke="#e5e5e5"/>
+<text x="720.0" y="476.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="730" y1="320.0" x2="1060" y2="320.0" stroke="#e5e5e5"/>
+<text x="720.0" y="326.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1,000</text>
+<line x1="730" y1="170.0" x2="1060" y2="170.0" stroke="#e5e5e5"/>
+<text x="720.0" y="176.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10,000</text>
+<text x="730.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="840.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="950.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1,000</text>
+<text x="1060.0" y="646.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10,000</text>
+<text x="895.0" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">ループの回数 N</text>
+<text x="720.0" y="162.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">文字</text>
+<path d="M730.0,468.7 L782.5,468.7 L840.0,468.1 L892.5,404.1 L950.0,317.9 L1002.5,239.5" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<circle cx="730.0" cy="468.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="782.5" cy="468.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="840.0" cy="468.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="892.5" cy="404.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="950.0" cy="317.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1002.5" cy="239.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M730.0,468.7 L782.5,468.7 L840.0,468.1 L892.5,452.9 L950.0,367.1 L1002.5,289.1" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<circle cx="730.0" cy="468.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="782.5" cy="468.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="840.0" cy="468.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="892.5" cy="452.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="950.0" cy="367.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1002.5" cy="289.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<path d="M730.0,468.7 L782.5,468.7 L840.0,468.1 L892.5,468.1 L950.0,467.4 L1002.5,467.4" fill="none" stroke="#00b894" stroke-width="2.5"/>
+<circle cx="730.0" cy="468.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="782.5" cy="468.7" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="840.0" cy="468.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="892.5" cy="468.1" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="950.0" cy="467.4" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1002.5" cy="467.4" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="1012.5" y="232.5" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="1030.5" y="244.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">HarfBuzz 15 3,439</text>
+<rect x="1012.5" y="282.1" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="1030.5" y="294.1" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">Chromium 145 1,608</text>
+<rect x="1012.5" y="460.4" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="1030.5" y="472.4" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="700">演算上限 256 倍 104</text>
+<text x="50.0" y="704.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">縦軸・横軸とも対数。速い段の N = 10、100、300 と機械の N ≤ 100 は空白なし（プログラムの長さそのまま）で答えが出る</text>
+</svg>

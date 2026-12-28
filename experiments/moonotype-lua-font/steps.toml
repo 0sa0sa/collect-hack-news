@@ -1,0 +1,61 @@
+# Moonotype (https://moonotype.jross.dev/, https://github.com/Cherry/moonotype v1.7.0): a font whose OpenType GSUB
+# rules run one line of Lua while the text is shaped. Before: the same one-line programs in real Lua 5.4.9.
+# After: typed into the font and shaped by HarfBuzz 15.0.0 (uharfbuzz wheel and 3 builds of the C library that differ
+# in one limit each) and by Playwright's Chromium 145. Same container (2 CPUs, 2 GB), every step --network none.
+# `uv run digest term moonotype-lua-font`
+title = "Lua を実行するフォントは、本物の Lua と同じ答えを返すか"
+
+[fetch]  # the only phase with network: the font from the author's GitHub release, Lua and HarfBuzz sources, wheels; all SHA-256 pinned
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "本物の Lua 5.4.9 で 1 行プログラムを実行"
+show = ["lab/programs.py#L10-L19"]
+artifacts = ["results/before/*"]
+
+  [[side.step]]
+  title = "lua.org の公式ソースを検証してビルド（オフライン）"
+  cmd = "sha256sum /work/cache/src/lua-5.4.9.tar.gz && tar -xzf /work/cache/src/lua-5.4.9.tar.gz -C /tmp && make -s -C /tmp/lua-5.4.9 posix >/dev/null 2>&1; /tmp/lua-5.4.9/src/lua -v"
+  expect = "Lua 5.4.9"
+
+  [[side.step]]
+  title = "README の 7 本と、ループの回数を変えた 13 本を実行（7 本は答えを照合）"
+  cmd = "python3 lab/lua_run.py /tmp/lua-5.4.9/src/lua --reps 10 --out results/before/lua.json"
+  expect = "7 programs as expected: 7/7, sweep sums wrong: 0"
+
+[[side]]
+name = "after"
+title = "同じプログラムをフォントに打ち込み、HarfBuzz と Chromium で整形"
+show = ["lab/mt.py#L90-L106"]
+artifacts = ["results/after/*.json", "results/after/png/*.png", "results/after/video/*.webm"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、フォントのハッシュと版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r requirements.txt 2>&1 | grep -v -e notice -e WARNING -e PATH; sha256sum /work/cache/font/moonotype.ttf /work/cache/font/moonotype.woff2; python3 -c 'import uharfbuzz as hb; print(\"uharfbuzz\", hb.__version__, \"HarfBuzz\", hb.version_string())'"
+  expect = "uharfbuzz 0.57.0 HarfBuzz 15.0.0"
+
+  [[side.step]]
+  title = "7 本をフォントで実行し、描かれた出力を Lua の出力と 1 行ずつ照合"
+  cmd = "python3 lab/match.py /work/out/results/before/lua.json --out results/after/match.json"
+  expect = "7/7 programs print exactly what Lua prints"
+
+  [[side.step]]
+  title = "HarfBuzz 15.0.0 をソースから 3 通りにビルド（上限を 1 つずつ変える）"
+  cmd = "bash lab/build-hb.sh"
+  expect = "built 3 shapers"
+
+  [[side.step]]
+  title = "燃料: 答えが出る最短の行の長さを 4 つの整形器で二分探索し、整形時間を測る"
+  cmd = "python3 lab/fuel.py /work/out/results/before/lua.json --reps 10 --out results/after/fuel.json"
+  expect = "wheel and stock agree on 20/20"
+
+  [[side.step]]
+  title = "README の制約（10 桁・24 要素・再帰の深さ・2 万ステップ）を確かめる"
+  cmd = "python3 lab/limits.py /work/out/results/before/lua.json --out results/after/limits.json"
+  expect = "cases do what the README says"
+
+  [[side.step]]
+  title = "Chromium 145 で同じ 20 本を描き、ピクセルで照合・燃料・描画時間を測る"
+  cmd = "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright python3 lab/browser.py /work/out/results/before/lua.json results/after/fuel.json --reps 5 --out results/after/browser.json --shots results/after/png --video results/after/video"
+  expect = "Chromium 145 draws Lua's answer for"

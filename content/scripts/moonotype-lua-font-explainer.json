@@ -1,0 +1,259 @@
+{
+  "title": "Lua を実行するフォントは本物の Lua と同じ答えを返すか",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "Luaを動かすフォント",
+      "lines": [
+        "フォントだけでルアのプログラムを動かす、ムーノタイプを試したのだ。",
+        "本物のルアと同じ答えが描かれるか、2つの整形エンジンで比べたのだ。",
+        "必要な燃料や時間、リードミーの制約も一つずつ測ったのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-shaping",
+      "kind": "diagram",
+      "heading": "シェーピングとは",
+      "lines": [
+        "打った文字を表示する形の並びに変える処理を、シェーピングと呼ぶのだ。",
+        "規則はフォントの中のジーサブ表にあり、1まとまりをルックアップと呼ぶのだ。",
+        "ルックアップをたくさん並べると、小さな計算機のように動かせるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>シェーピングとは</text><rect x='60' y='200' width='300' height='180' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='210' y='270' font-size='28' text-anchor='middle'>打った文字</text><text x='210' y='335' font-size='36' text-anchor='middle' fill='#2563eb'>f と i</text><line x1='370' y1='290' x2='450' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='460' y='200' width='360' height='180' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='640' y='270' font-size='30' text-anchor='middle'>GSUB 表</text><text x='640' y='335' font-size='28' text-anchor='middle' fill='#2563eb'>ルックアップで置換</text><line x1='830' y1='290' x2='910' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='920' y='200' width='300' height='180' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1070' y='270' font-size='28' text-anchor='middle'>表示するグリフ</text><text x='1070' y='335' font-size='36' text-anchor='middle' fill='#2563eb'>合字 fi</text><rect x='60' y='460' width='1160' height='180' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='640' y='530' font-size='30' text-anchor='middle'>ルックアップを何千も並べると</text><text x='640' y='595' font-size='34' text-anchor='middle' fill='#2563eb' font-weight='bold'>1 行の文字が小さな計算機になる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "シェーピングは GSUB の規則で文字をグリフに置き換える",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "what-is-fuel",
+      "kind": "diagram",
+      "heading": "燃料とは何か",
+      "lines": [
+        "ハーフバズはブラウザなどが使う整形ライブラリで、1行の操作回数に上限があるのだ。",
+        "上限は1文字につき4096回で、最低でも65536回なのだ。",
+        "行末に見えない空白を足すと上限が上がる。これが燃料なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>燃料 = 演算回数の上限</text><rect x='60' y='170' width='540' height='100' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='330' y='232' font-size='28' text-anchor='middle'>プログラム（見える文字）</text><rect x='600' y='170' width='620' height='100' fill='#f1f5f9' stroke='#64748b' stroke-width='2' stroke-dasharray='10 8'/><text x='910' y='232' font-size='28' text-anchor='middle' fill='#64748b'>行末の空白（見えない）</text><text x='640' y='340' font-size='32' text-anchor='middle' fill='#2563eb' font-weight='bold'>1 文字ごとに上限 +4,096 回</text><rect x='60' y='400' width='340' height='220' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='230' y='470' font-size='28' text-anchor='middle'>上限の最低</text><text x='230' y='560' font-size='44' text-anchor='middle' font-weight='bold'>65,536 回</text><rect x='470' y='400' width='340' height='220' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='470' font-size='28' text-anchor='middle'>1 文字あたり</text><text x='640' y='560' font-size='44' text-anchor='middle' font-weight='bold'>4,096 回</text><rect x='880' y='400' width='340' height='220' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='1050' y='470' font-size='28' text-anchor='middle'>上限を超えると</text><text x='1050' y='560' font-size='44' text-anchor='middle' font-weight='bold' fill='#dc2626'>燃料切れ</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "行末の空白 1 文字ごとに演算回数の上限が 4,096 回上がる",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "lua-vs-font",
+      "kind": "diagram",
+      "heading": "同じ1行を2通りで",
+      "lines": [
+        "ルアは小さなスクリプト言語で、ルアというプログラムが読みながら実行するのだ。",
+        "ビフォーは公式ソースからビルドしたルア5.4.9で、20本を実行したのだ。",
+        "アフターは同じ20本をフォントに入れ、ハーフバズとクロミウムで描いたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0L10,5L0,10z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>同じ 1 行を 2 通りで動かす</text><rect x='60' y='160' width='180' height='170' rx='12' fill='#0f172a'/><text x='150' y='255' font-size='30' text-anchor='middle' fill='#ffffff'>Before</text><rect x='280' y='160' width='250' height='170' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='405' y='255' font-size='28' text-anchor='middle'>1 行の Lua</text><line x1='535' y1='245' x2='582' y2='245' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='590' y='160' width='330' height='170' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='755' y='255' font-size='28' text-anchor='middle'>Lua 5.4.9 が実行</text><line x1='925' y1='245' x2='972' y2='245' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='980' y='160' width='240' height='170' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='1100' y='255' font-size='28' text-anchor='middle'>答えの文字列</text><line x1='1100' y1='375' x2='1100' y2='340' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><line x1='1100' y1='375' x2='1100' y2='410' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><text x='1120' y='385' font-size='26' fill='#2563eb'>比べる</text><rect x='60' y='420' width='180' height='170' rx='12' fill='#2563eb'/><text x='150' y='515' font-size='30' text-anchor='middle' fill='#ffffff'>After</text><rect x='280' y='420' width='250' height='170' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='405' y='515' font-size='28' text-anchor='middle'>1 行の Lua</text><line x1='535' y1='505' x2='582' y2='505' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='590' y='420' width='330' height='170' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='755' y='490' font-size='28' text-anchor='middle'>フォントで整形</text><text x='755' y='545' font-size='26' text-anchor='middle' fill='#64748b'>HarfBuzz・Chromium</text><line x1='925' y1='505' x2='972' y2='505' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='980' y='420' width='240' height='170' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1100' y='515' font-size='28' text-anchor='middle'>描かれた答え</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before は本物の Lua、After はフォントで同じ 1 行を動かす",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "how-to-read",
+      "kind": "diagram",
+      "heading": "答えの読み取り方",
+      "lines": [
+        "フォントにはグリフ名がないので、画面を見るのと同じやり方で読んだのだ。",
+        "ハーフバズでは、グリフの位置と色の番号から文字を組み立てたのだ。",
+        "クロミウムは文字を返さないので、出力の帯を撮ってピクセルで比べたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>描かれた答えをどう読むか</text><rect x='60' y='130' width='560' height='540' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='195' font-size='32' text-anchor='middle' font-weight='bold' fill='#2563eb'>HarfBuzz の場合</text><rect x='100' y='230' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='340' y='282' font-size='28' text-anchor='middle'>グリフの位置を受け取る</text><rect x='100' y='330' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='340' y='382' font-size='28' text-anchor='middle'>縦 1,320 単位で 1 行</text><rect x='100' y='430' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='340' y='482' font-size='28' text-anchor='middle'>横 600 単位で 1 文字</text><rect x='100' y='530' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='340' y='582' font-size='28' text-anchor='middle'>色 2 は出力、3 はエラー</text><rect x='660' y='130' width='560' height='540' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='940' y='195' font-size='32' text-anchor='middle' font-weight='bold'>Chromium の場合</text><rect x='700' y='230' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='940' y='282' font-size='28' text-anchor='middle'>描いた文字は返らない</text><rect x='700' y='330' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='940' y='382' font-size='28' text-anchor='middle'>出力の帯を撮影する</text><rect x='700' y='430' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='940' y='482' font-size='28' text-anchor='middle'>見本の帯とピクセル比較</text><rect x='700' y='530' width='480' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1'/><text x='940' y='582' font-size='28' text-anchor='middle'>見本は HarfBuzz で検証</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "HarfBuzz は位置と色で、Chromium はピクセルで答えを読む",
+        "after_heading": "仕組みの Before / After"
+      }
+    },
+    {
+      "id": "demo-real-lua",
+      "kind": "demo",
+      "heading": "本物のLuaを実行",
+      "lines": [
+        "まず本物のルアを、公式ソースのハッシュを確かめてからビルドしているのだ。",
+        "次の手順で、リードミーの7本と回数を変えたループを実行するのだ。",
+        "最後の行は、7本中7本が期待した答えだったという意味なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-1",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-font-match",
+      "kind": "demo",
+      "heading": "フォントで照合",
+      "lines": [
+        "フォントのハッシュと、ハーフバズが15.0.0であることを確かめているのだ。",
+        "次は7本をフォントにかけて、描かれた答えをルアの出力と照合するのだ。",
+        "各行に「same as Lua」と出て、7本とも同じ答えだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "match-result",
+      "kind": "diagram",
+      "heading": "7本の一致",
+      "lines": [
+        "ハーフバズ15では、7本とも本物のルアと1文字も違わなかったのだ。",
+        "クロミウム145では、20本中19本が一致したのだ。",
+        "でもフィボナッチ数の1本は、行を8000文字にしても燃料切れのままだったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>README の 7 本は一致したか</text><rect x='60' y='120' width='1160' height='60' fill='#0f172a'/><text x='100' y='160' font-size='28' fill='#ffffff'>プログラム</text><text x='695' y='160' font-size='28' fill='#ffffff' text-anchor='middle'>HarfBuzz 15</text><text x='1035' y='160' font-size='28' fill='#ffffff' text-anchor='middle'>Chromium 145</text><rect x='60' y='180' width='1160' height='62' fill='#f8fafc'/><rect x='60' y='304' width='1160' height='62' fill='#fef2f2'/><rect x='60' y='428' width='1160' height='62' fill='#f8fafc'/><rect x='60' y='552' width='1160' height='62' fill='#f8fafc'/><text x='100' y='222' font-size='28'>1〜5 の 2 乗</text><text x='100' y='284' font-size='28'>FizzBuzz</text><text x='100' y='346' font-size='28'>フィボナッチ数</text><text x='100' y='408' font-size='28'>20 以下の素数</text><text x='100' y='470' font-size='28'>10 の階乗</text><text x='100' y='532' font-size='28'>バブルソート</text><text x='100' y='594' font-size='28'>コラッツ</text><g font-size='28' text-anchor='middle' fill='#2563eb'><text x='695' y='222'>○ 一致</text><text x='695' y='284'>○ 一致</text><text x='695' y='346'>○ 一致</text><text x='695' y='408'>○ 一致</text><text x='695' y='470'>○ 一致</text><text x='695' y='532'>○ 一致</text><text x='695' y='594'>○ 一致</text><text x='1035' y='222'>○ 一致</text><text x='1035' y='284'>○ 一致</text><text x='1035' y='346' fill='#dc2626' font-weight='bold'>× 燃料切れ</text><text x='1035' y='408'>○ 一致</text><text x='1035' y='470'>○ 一致</text><text x='1035' y='532'>○ 一致</text><text x='1035' y='594'>○ 一致</text></g><text x='640' y='670' font-size='28' text-anchor='middle' fill='#dc2626'>8,000 文字の行でも答えが出ない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "README の 7 本の一致。Chromium 145 ではフィボナッチ数だけ出ない",
+        "after_heading": "Chromium 145 では FizzBuzz は出るが、フィボナッチ数は出ない"
+      }
+    },
+    {
+      "id": "fuel-identity",
+      "kind": "diagram",
+      "heading": "燃料の正体",
+      "lines": [
+        "1から1000まで足すループには、ハーフバズ15で141文字の行が要ったのだ。",
+        "クロミウム145では、その約半分の70文字で足りたのだ。",
+        "演算上限を256倍にすると空白なしで足り、グリフ数上限は無関係だったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>1〜1,000 の和に要る行の長さ</text><text x='60' y='125' font-size='26' fill='#64748b'>答えが出る最短の行（文字）</text><text x='60' y='216' font-size='28'>HarfBuzz 15</text><rect x='460' y='170' width='705' height='70' fill='#64748b'/><text x='1180' y='216' font-size='30' font-weight='bold'>141</text><text x='60' y='336' font-size='28'>Chromium 145</text><rect x='460' y='290' width='350' height='70' fill='#64748b'/><text x='825' y='336' font-size='30' font-weight='bold'>70</text><text x='60' y='456' font-size='28' fill='#2563eb'>演算上限 256 倍</text><rect x='460' y='410' width='220' height='70' fill='#2563eb'/><text x='695' y='456' font-size='30' font-weight='bold' fill='#2563eb'>44</text><text x='60' y='576' font-size='28'>グリフ数上限 256 倍</text><rect x='460' y='530' width='705' height='70' fill='#64748b'/><text x='1180' y='576' font-size='30' font-weight='bold'>141</text><line x1='680' y1='150' x2='680' y2='625' stroke='#dc2626' stroke-width='3' stroke-dasharray='10 8'/><text x='680' y='665' font-size='26' text-anchor='middle' fill='#dc2626'>プログラムだけなら 44 文字</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1〜1,000 の和に要る行の長さ。演算上限だけが効く",
+        "after_heading": "燃料の正体は HarfBuzz の演算回数の上限"
+      }
+    },
+    {
+      "id": "demo-fuel-search",
+      "kind": "demo",
+      "heading": "燃料の二分探索",
+      "lines": [
+        "ここでは4つの整形器で、答えが出る最短の行の長さを二分探索しているのだ。",
+        "ファスト1000の行では、演算上限を上げた列だけが44なのだ。",
+        "最短の行での整形時間も、10回ずつ測っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "time-grows",
+      "kind": "diagram",
+      "heading": "時間も比例する",
+      "lines": [
+        "処理時間も、ループの回数にほぼ比例して伸びたのだ。",
+        "1から1万まで足すと、ハーフバズで60.5ミリ秒、クロミウムで102.5ミリ秒なのだ。",
+        "同じ行を普通の等幅フォントで整形すると、最大0.029ミリ秒だったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>1 行の処理時間（中央値）</text><text x='60' y='150' font-size='28' fill='#64748b'>等幅フォントなら最大 0.029 ms</text><rect x='60' y='190' width='30' height='30' fill='#2563eb'/><text x='105' y='215' font-size='26'>HarfBuzz 15</text><rect x='60' y='240' width='30' height='30' fill='#64748b'/><text x='105' y='265' font-size='26'>Chromium 145</text><line x1='200' y1='600' x2='1060' y2='600' stroke='#64748b' stroke-width='2'/><rect x='260' y='577' width='110' height='23' fill='#2563eb'/><text x='315' y='565' font-size='28' text-anchor='middle'>5.8</text><rect x='380' y='562' width='110' height='38' fill='#64748b'/><text x='435' y='550' font-size='28' text-anchor='middle'>9.8</text><rect x='720' y='364' width='110' height='236' fill='#2563eb'/><text x='775' y='350' font-size='28' text-anchor='middle'>60.5 ms</text><rect x='840' y='200' width='110' height='400' fill='#64748b'/><text x='895' y='186' font-size='28' text-anchor='middle'>102.5 ms</text><text x='375' y='645' font-size='28' text-anchor='middle'>1〜1,000 を足す</text><text x='835' y='645' font-size='28' text-anchor='middle'>1〜10,000 を足す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 行の処理時間はループの回数にほぼ比例する",
+        "after_heading": "時間も仕事量に比例する"
+      }
+    },
+    {
+      "id": "first-render",
+      "kind": "diagram",
+      "heading": "最初の描画のずれ",
+      "lines": [
+        "クロミウムで新しいページの最初の1行だけ、答えが14362少なく出たのだ。",
+        "1から1000の和は500500なのに、最初は486138と描かれたのだ。",
+        "2回目以降は正しく、原因はまだ突き止めていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>最初の描画だけ答えがずれる</text><rect x='80' y='150' width='520' height='280' rx='16' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='340' y='220' font-size='30' text-anchor='middle'>新しいページの 1 回目</text><text x='340' y='350' font-size='80' text-anchor='middle' font-weight='bold' fill='#dc2626'>486138</text><rect x='680' y='150' width='520' height='280' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='940' y='220' font-size='30' text-anchor='middle'>2 回目以降</text><text x='940' y='350' font-size='80' text-anchor='middle' font-weight='bold' fill='#2563eb'>500500</text><text x='640' y='520' font-size='40' text-anchor='middle' font-weight='bold'>差は 14,362</text><text x='640' y='590' font-size='28' text-anchor='middle' fill='#64748b'>和のループ 4 本で同じ差</text><text x='640' y='645' font-size='28' text-anchor='middle' fill='#64748b'>HarfBuzz 15 では起きない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Chromium 145 の新しいページでは最初の描画だけ 14,362 少ない",
+        "after_heading": "新しいページで最初に描いたときだけ、答えが 14,362 少ない"
+      }
+    },
+    {
+      "id": "limits-check",
+      "kind": "diagram",
+      "heading": "制約の検証",
+      "lines": [
+        "リードミーの制約は、17件中16件が書かれたとおりだったのだ。",
+        "数値は10桁まで、11桁になるとナンバー・トゥー・ビッグのエラーなのだ。",
+        "違ったのは遅い機械での末尾呼び出しで、16段目でスタックがあふれたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>README の制約 17 件中 16 件</text><rect x='60' y='140' width='1160' height='80' rx='10' fill='#f8fafc'/><text x='110' y='194' font-size='36' text-anchor='middle' font-weight='bold' fill='#2563eb'>○</text><text x='170' y='192' font-size='28'>数値は 10 桁まで</text><text x='1190' y='192' font-size='26' text-anchor='end' fill='#64748b'>11 桁でエラー</text><rect x='60' y='240' width='1160' height='80' rx='10' fill='#f8fafc'/><text x='110' y='294' font-size='36' text-anchor='middle' font-weight='bold' fill='#2563eb'>○</text><text x='170' y='292' font-size='28'>配列は 24 要素まで</text><text x='1190' y='292' font-size='26' text-anchor='end' fill='#64748b'>25 個目でエラー</text><rect x='60' y='340' width='1160' height='80' rx='10' fill='#f8fafc'/><text x='110' y='394' font-size='36' text-anchor='middle' font-weight='bold' fill='#2563eb'>○</text><text x='170' y='392' font-size='28'>再帰は約 100 段</text><text x='1190' y='392' font-size='26' text-anchor='end' fill='#64748b'>実測 107 段</text><rect x='60' y='440' width='1160' height='80' rx='10' fill='#f8fafc'/><text x='110' y='494' font-size='36' text-anchor='middle' font-weight='bold' fill='#2563eb'>○</text><text x='170' y='492' font-size='28'>機械の再帰は 16 回まで</text><text x='1190' y='492' font-size='26' text-anchor='end' fill='#64748b'>書かれたとおり</text><rect x='60' y='540' width='1160' height='80' rx='10' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='110' y='594' font-size='36' text-anchor='middle' font-weight='bold' fill='#dc2626'>×</text><text x='170' y='592' font-size='28'>機械の末尾呼び出しは無制限</text><text x='1190' y='592' font-size='26' text-anchor='end' fill='#dc2626'>16 段目で停止</text><text x='60' y='680' font-size='26' fill='#64748b'>HarfBuzz 15・行 40,000 文字で確認</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "README の制約 17 件の検証。違ったのは機械の末尾呼び出し",
+        "after_heading": "README の制約は 17 件中 16 件が書かれたとおり"
+      }
+    },
+    {
+      "id": "demo-chromium",
+      "kind": "demo",
+      "heading": "Chromiumで照合",
+      "lines": [
+        "最後はクロミウム145で同じ20本を描き、ピクセルで照合しているのだ。",
+        "描かれた答えの列を見ると、フィボナッチ数の行だけが燃料切れなのだ。",
+        "新しいページの列では、ファスト1000などがディファレントになっているのだ。",
+        "レイアウト時間の列では、燃料切れの行が378.4ミリ秒もかかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "what-not-shown",
+      "kind": "diagram",
+      "heading": "示さないこと",
+      "lines": [
+        "測ったのは1台の機械と、ハーフバズ15とクロミウム145だけなのだ。",
+        "リードミーが測ったクロミウムの開発版や、ファイアフォックス、サファリは試していないのだ。",
+        "クロミウムの中のハーフバズの版も、確かめていないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='60' y='130' width='560' height='520' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='200' font-size='34' text-anchor='middle' font-weight='bold' fill='#2563eb'>示すこと</text><text x='100' y='290' font-size='28'>・HarfBuzz 15 で 7 本一致</text><text x='100' y='380' font-size='28'>・燃料は演算回数の上限</text><text x='100' y='470' font-size='28'>・燃料と時間は回数に比例</text><rect x='660' y='130' width='560' height='520' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='200' font-size='34' text-anchor='middle' font-weight='bold' fill='#dc2626'>示さないこと</text><text x='700' y='290' font-size='28'>・測った機械は 1 台だけ</text><text x='700' y='380' font-size='28'>・Firefox・Safari は未測定</text><text x='700' y='470' font-size='28'>・ずれの原因は未解明</text><text x='700' y='560' font-size='28'>・Chromium 内の版は不明</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の数字から言えることと言えないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "ハーフバズ15では、7本とも本物のルアと同じ答えが描かれたのだ。",
+        "燃料の正体は演算回数の上限で、必要な量はループの回数に比例したのだ。",
+        "同じフォントでも、整形エンジンの版によって描かれる答えが変わるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='90' font-size='40' font-weight='bold'>まとめ</text><rect x='60' y='140' width='200' height='100' fill='#2563eb'/><text x='160' y='202' font-size='30' text-anchor='middle' font-weight='bold' fill='#ffffff'>一致</text><rect x='260' y='140' width='960' height='100' fill='#f8fafc'/><text x='300' y='202' font-size='30'>HarfBuzz 15 で 7 本とも一致</text><rect x='60' y='265' width='200' height='100' fill='#2563eb'/><text x='160' y='327' font-size='30' text-anchor='middle' font-weight='bold' fill='#ffffff'>燃料</text><rect x='260' y='265' width='960' height='100' fill='#f8fafc'/><text x='300' y='327' font-size='30'>正体は演算回数の上限、回数に比例</text><rect x='60' y='390' width='200' height='100' fill='#dc2626'/><text x='160' y='452' font-size='30' text-anchor='middle' font-weight='bold' fill='#ffffff'>差</text><rect x='260' y='390' width='960' height='100' fill='#f8fafc'/><text x='300' y='452' font-size='30'>Chromium 145 では答えが変わる</text><rect x='60' y='515' width='200' height='100' fill='#64748b'/><text x='160' y='577' font-size='30' text-anchor='middle' font-weight='bold' fill='#ffffff'>限界</text><rect x='260' y='515' width='960' height='100' fill='#f8fafc'/><text x='300' y='577' font-size='30'>1 台・2 エンジンだけの計測</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "学びと限界のまとめ",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
