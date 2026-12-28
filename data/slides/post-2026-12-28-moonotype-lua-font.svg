@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">Lua を動かすフォントは正しく答えるか</text>
+<text x="48" y="158" font-size="30" fill="#17211b">HarfBuzz 15は7本全部<tspan fill="#2f6b12" font-weight="bold">正解</tspan>、Chromium 145は1本<tspan fill="#c4501a" font-weight="bold">答えず</tspan></text>
+<line x1="48" y1="184" x2="1232" y2="184" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="290" width="270" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="183" y="350" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">Lua 1 行</text>
+<text x="183" y="394" font-size="26" fill="#5d6962" text-anchor="middle">README の 7 本</text>
+<line x1="320" y1="360" x2="374" y2="360" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="378" y="290" width="290" height="140" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="523" y="336" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">フォント</text>
+<text x="523" y="374" font-size="26" fill="#5d6962" text-anchor="middle">置換規則だけで</text>
+<text x="523" y="410" font-size="26" fill="#5d6962" text-anchor="middle">Lua を実行</text>
+<path d="M670,360 L698,360 L698,280 L724,280" fill="none" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<path d="M698,360 L698,430 L724,430" fill="none" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="728" y="215" width="504" height="130" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="756" y="268" font-size="30" font-weight="bold" fill="#17211b">HarfBuzz 15</text>
+<text x="756" y="316" font-size="26" fill="#17211b">本物の Lua と全部一致</text>
+<text x="1204" y="306" font-size="72" font-weight="bold" fill="#2f6b12" text-anchor="end">7/7</text>
+<rect x="728" y="365" width="504" height="130" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="756" y="418" font-size="30" font-weight="bold" fill="#17211b">Chromium 145</text>
+<text x="756" y="466" font-size="26" fill="#c4501a">フィボナッチ数が出ない</text>
+<text x="1204" y="456" font-size="72" font-weight="bold" fill="#c4501a" text-anchor="end">6/7</text>
+<text x="48" y="482" font-size="26" fill="#5d6962">HarfBuzz・Chromium：文字を並べて描く処理</text>
+<rect x="48" y="525" width="376" height="147" rx="14" fill="#e3eeda"/>
+<text x="76" y="580" font-size="28" font-weight="bold" fill="#2f6b12">燃料＝行末の空白</text>
+<text x="76" y="628" font-size="26" fill="#17211b">演算回数の上限を上げる</text>
+<rect x="452" y="525" width="376" height="147" rx="14" fill="#e3eeda"/>
+<text x="480" y="580" font-size="28" font-weight="bold" fill="#2f6b12">1〜1,000 を足すには</text>
+<text x="480" y="628" font-size="26" fill="#17211b">141 文字の行が要る</text>
+<rect x="856" y="525" width="376" height="147" rx="14" fill="#e3eeda"/>
+<text x="884" y="580" font-size="28" font-weight="bold" fill="#2f6b12">README の制約</text>
+<text x="884" y="628" font-size="26" fill="#17211b">17 件中 16 件どおり</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "6d3112906105",
+ "url": "https://qiita.com/Nakanishi_RareTECH/items/16fd0b847aa68c152e00",
+ "title": "セキュリティの勉強になるサイト138選(2026年版) - Qiita",
+ "source": "x",
+ "discussion_url": "https://qiita.com/Nakanishi_RareTECH/items/16fd0b847aa68c152e00",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T00:33:31Z",
+ "status": "ok",
+ "reading_minutes": 28,
+ "summary": "Qiita の記事で、セキュリティを独学するときに役立つサイトを分野ごとに138本まとめたリンク集です。ほとんどは無料で、ブラウザだけで使えるものか、Docker（アプリを手元で手軽に動かす仕組み）で立てて試せるものです。扱う分野は、IPA や JPCERT/CC などの日本語資料、Webアプリの脆弱性（ソフトの弱点）、クラウド、コンテナ、マルウェア解析、暗号、脆弱性情報の追い方、資格、動画、Podcast、無料ツール、CI（自動テストの仕組み）への組み込みまでです。リンクはすべて2026年7月17日に開けることを確認したと書かれています。\n\n各サイトには短い紹介があり、使いどころや注意点も添えられています。たとえば、2025年版の OWASP Top 10（Webの代表的な危険の一覧）は本文が英語のままであること、Dependabot はレビュー済みの情報が出たときしか知らせないことが書かれています。また、ANY.RUN の無料枠や VirusTotal に上げたファイルは公開されるので、業務のファイルは上げないよう注意しています。CTF（問題を解いて「旗」を取る形式のセキュリティ競技）や、わざと穴を残した「やられサイト」で練習する方法も紹介されています。\n\n記事は、攻撃手法を試すのは自分で管理している環境か、許可を得た環境だけにするよう強調しています。最後のまとめでは、Web開発者が最初に触るなら PortSwigger の無料ラボを勧めています。また、マルウェア解析やフォレンジック（攻撃の痕跡を調べること）の日本語資料は JPCERT/CC がほぼ唯一だとしています。",
+ "points": [
+  "Web・クラウド・CTF・マルウェア解析・資格など、分野別に138サイトを紹介している",
+  "ほとんどが無料で、ブラウザだけかDockerで手元に立てればすぐ試せる",
+  "攻撃を試すのは自分で管理している環境か、許可を得た環境だけと強調している",
+  "Web開発者が最初に触るなら PortSwigger の無料ラボを勧めている",
+  "無料の検体分析サービスでは投稿したファイルが公開されるため、業務ファイルは上げないよう注意している"
+ ],
+ "why_you": "セキュリティやネットワークに関心がある読者にとって、TLS・Wireshark・Nmap などネットワーク分野も含めて、次に学ぶ教材を分野別に探せる索引として使えます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">独学の進め方（記事の構成から）</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\"><rect x=\"60\" y=\"110\" width=\"560\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"90\" y=\"158\">① 日本語の資料で基礎</text><rect x=\"180\" y=\"200\" width=\"560\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"210\" y=\"248\">② ブラウザで攻撃を試す</text><rect x=\"300\" y=\"290\" width=\"560\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"330\" y=\"338\">③ やられサイトを手元に</text><rect x=\"420\" y=\"380\" width=\"560\" height=\"76\" rx=\"10\" fill=\"#e3eeda\"/><text x=\"450\" y=\"428\">④ 演習サイト・CTF</text><rect x=\"540\" y=\"470\" width=\"560\" height=\"76\" rx=\"10\" fill=\"#2f6b12\"/><text x=\"570\" y=\"518\" fill=\"#ffffff\">⑤ バグバウンティ・資格</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"none\"><path d=\"M140 186 V238 H172\"/><path d=\"M260 276 V328 H292\"/><path d=\"M380 366 V418 H412\"/><path d=\"M500 456 V508 H532\"/></g><rect x=\"60\" y=\"580\" width=\"1080\" height=\"64\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"600\" y=\"623\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">攻撃は許可された環境でだけ試す</text></svg>",
+ "diagram_caption": "記事の分野をたどった学習の順序と前提となる注意",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "33f855cb8e55",
+ "url": "https://qiita.com/kawbow/items/29f373638c8b468c1eae",
+ "title": "脆弱性対応をベンダー任せにしない。これからの発注側に求められるセキュリティ知識とは？ - Qiita",
+ "source": "x",
+ "discussion_url": "https://qiita.com/kawbow/items/29f373638c8b468c1eae",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T00:33:55Z",
+ "status": "ok",
+ "reading_minutes": 8,
+ "summary": "システムの発注側（開発や運用を外部のベンダーに委託している企業の担当者）に向けて、脆弱性への対応をすべてベンダーに任せるやり方には限界がある、と論じるQiitaの記事です。見つかる脆弱性が増える一方で、ベンダーも複数の顧客を抱えています。依頼が集中すると回答が遅れ、対応の初動も遅れます。さらに判断までベンダーに頼ると、自社のリスクを自分たちで把握できなくなる、と筆者は指摘しています。\n\n発注側に求められるのは、自分で調査や改修をする力ではありません。ベンダーの報告が妥当かを判断するための知識です。CVSS（脆弱性の深刻度を0〜10で表す共通の指標）だけで順番を決めずに、次の情報を組み合わせるよう勧めています。KEV（実際に悪用された証拠がある脆弱性をCISAがまとめた一覧）、EPSS（今後30日以内に悪用される確率をFIRSTが推定する仕組み）、インターネットから届くかどうか、業務への影響です。たとえばCVSS 9.8でも、機能が無効で外部から届かないものがあります。それより、CVSS 7.5でも公開中の重要なシステムで実際に悪用されているものを先に直すべき場面がある、という例が挙げられています。\n\n役割分担の案は、ベンダーが技術調査と修正方法の提案を受け持ち、発注側が優先順位・期限・方針を決める、というものです。調査を頼むときは、悪用できる状態か、修正までの間に使える緩和策はあるか、修正しない場合に何が残るかまで聞くとよいとしています。すぐに直せない場合は、修正・緩和（WAF＝Webへの攻撃を遮るフィルタや、アクセス制限など）・監視・受容の中から選びます。受容するなら、その理由・責任者・期限・再評価する日を決めておく必要があると述べています。",
+ "points": [
+  "脆弱性の増加とベンダー側の人手不足から、対応をすべてベンダーに任せる運用には限界がある。",
+  "発注側に必要なのは自分で調査する力ではなく、報告の妥当性を判断する知識である。",
+  "CVSSの点数だけでなく、KEV・EPSS・外部から届くか・業務影響を組み合わせて優先順位を決める。",
+  "ベンダーは技術調査と修正の提案、発注側は優先順位と方針の決定、という分担を提案している。",
+  "すぐ直せない脆弱性は緩和・監視・受容も選択肢だが、受容する場合は責任者と再評価日を決める。"
+ ],
+ "why_you": "セキュリティに関心のある読者にとって、CVSS・KEV・EPSSの使い分けと、外部委託先との脆弱性管理の進め方を実務の目線で整理した記事です。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>点数だけで優先順位を決めない</text><rect x='80' y='140' width='480' height='300' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='3'/><text x='320' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#17211b'>ケースA</text><text x='320' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>CVSS 9.8</text><text x='320' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>機能は無効化済み</text><text x='320' y='370' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>外部から届かない</text><rect x='640' y='140' width='480' height='300' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='4'/><text x='880' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='34' fill='#2f6b12'>ケースB</text><text x='880' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>CVSS 7.5</text><text x='880' y='320' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>ネットに公開中</text><text x='880' y='370' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>実際に悪用されている</text><text x='880' y='490' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>こちらを先に対応</text><rect x='80' y='540' width='1040' height='90' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='600' y='597' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>CVSS ＋ KEV ＋ EPSS ＋ 公開範囲 ＋ 業務影響</text></svg>",
+ "diagram_caption": "CVSSの点数より実際の危険度で順番を決める例",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

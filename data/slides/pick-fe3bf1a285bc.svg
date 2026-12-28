@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="110" font-size="52" font-weight="700" fill="#17211b">SO-101でOpenLUTRAを試した</text>
+<text x="48" y="168" font-size="30" font-weight="700" fill="#2f6b12">目では見えないカメラの時刻ずれを検査で見つけ、学習は成功</text>
+<rect x="48" y="216" width="260" height="184" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="178" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">収集</text>
+<text x="178" y="322" font-size="26" fill="#5d6962" text-anchor="middle">人の操作で記録</text>
+<text x="178" y="362" font-size="26" fill="#5d6962" text-anchor="middle">24本・約22分</text>
+<rect x="356" y="216" width="260" height="184" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="486" y="272" font-size="30" font-weight="700" fill="#2f6b12" text-anchor="middle">品質チェック</text>
+<text x="486" y="322" font-size="26" fill="#17211b" text-anchor="middle">途切れ1本を除外</text>
+<text x="486" y="362" font-size="26" fill="#c4501a" text-anchor="middle">時刻ずれを発見</text>
+<rect x="664" y="216" width="260" height="184" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="794" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">ACTで学習</text>
+<text x="794" y="322" font-size="26" fill="#5d6962" text-anchor="middle">真似て覚える手法</text>
+<text x="794" y="362" font-size="26" fill="#5d6962" text-anchor="middle">23本・約3時間</text>
+<rect x="972" y="216" width="260" height="184" rx="14" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="1102" y="272" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">実機で動作</text>
+<text x="1102" y="322" font-size="26" fill="#5d6962" text-anchor="middle">ペンをマグへ</text>
+<text x="1102" y="362" font-size="26" fill="#2f6b12" text-anchor="middle">約20秒で成功</text>
+<g fill="#5d6962" stroke="#5d6962" stroke-width="4">
+<line x1="314" y1="308" x2="336" y2="308"/><polygon points="336,298 350,308 336,318" stroke="none"/>
+<line x1="622" y1="308" x2="644" y2="308"/><polygon points="644,298 658,308 644,318" stroke="none"/>
+<line x1="930" y1="308" x2="952" y2="308"/><polygon points="952,298 966,308 952,318" stroke="none"/>
+</g>
+<rect x="48" y="440" width="400" height="232" rx="14" fill="#e3eeda"/>
+<text x="248" y="556" font-size="96" font-weight="700" fill="#c4501a" text-anchor="middle">0〜1秒</text>
+<text x="248" y="608" font-size="26" fill="#17211b" text-anchor="middle">カメラ時刻が早くずれた</text>
+<text x="248" y="646" font-size="26" fill="#5d6962" text-anchor="middle">映像では気づけない</text>
+<circle cx="510" cy="486" r="9" fill="#2f6b12"/>
+<text x="536" y="496" font-size="28" fill="#17211b">録画・品質解析・書き出しを1つのOSSで</text>
+<circle cx="510" cy="556" r="9" fill="#2f6b12"/>
+<text x="536" y="566" font-size="28" fill="#17211b">原因はusbcam 0.8.1の不具合</text>
+<circle cx="510" cy="626" r="9" fill="#2f6b12"/>
+<text x="536" y="636" font-size="28" fill="#17211b">組み込み検査の漏れはPythonで補う</text>
+</g>
+</svg>

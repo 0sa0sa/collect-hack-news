@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0,0 L10,5 L0,10 Z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="108" font-size="52" font-weight="700">JSONの文字列判定を並列スキャンで</text>
+<text x="64" y="164" font-size="30" font-weight="700" fill="#2f6b12">遷移表スキャンは全バイト正解。2スレッドで状態機械の1.30倍</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="64" y="228" width="320" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="224" y="286" font-size="30" font-weight="700" text-anchor="middle">1バイト→遷移表</text>
+<text x="224" y="336" font-size="26" text-anchor="middle" fill="#5d6962">3状態の移り先</text>
+
+<line x1="392" y1="298" x2="470" y2="298" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="480" y="228" width="320" height="140" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="640" y="286" font-size="30" font-weight="700" text-anchor="middle">表を並列に合成</text>
+<text x="640" y="336" font-size="26" text-anchor="middle" fill="#5d6962">どこから組んでも同じ</text>
+
+<line x1="808" y1="298" x2="886" y2="298" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="896" y="228" width="320" height="140" rx="12" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="1056" y="286" font-size="30" font-weight="700" text-anchor="middle">全バイトの中/外</text>
+<text x="1056" y="336" font-size="26" text-anchor="middle" fill="#5d6962">1億バイトで51段</text>
+
+<text x="640" y="418" font-size="26" text-anchor="middle" fill="#5d6962">状態: OUT=文字列の外 / IN=中 / ESC=\の直後</text>
+
+<circle cx="76" cy="510" r="8" fill="#2f6b12"/>
+<text x="96" y="520" font-size="28">1億バイトで状態機械と全一致</text>
+<circle cx="76" cy="572" r="8" fill="#c4501a"/>
+<text x="96" y="582" font-size="28">引用符を数えるだけだと<tspan fill="#c4501a" font-weight="700">65.66%誤り</tspan></text>
+<circle cx="76" cy="634" r="8" fill="#5d6962"/>
+<text x="96" y="644" font-size="28">仕事は約2倍、1スレッドでは0.71倍</text>
+
+<rect x="700" y="456" width="516" height="216" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="958" y="500" font-size="26" text-anchor="middle" fill="#5d6962">2スレッドの速さ（対 状態機械）</text>
+<text x="958" y="604" font-size="96" font-weight="700" text-anchor="middle" fill="#2f6b12">1.30倍</text>
+<text x="958" y="650" font-size="26" text-anchor="middle" fill="#5d6962">0.855 対 0.659 GB/s</text>
+</g>
+</svg>

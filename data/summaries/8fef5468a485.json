@@ -1,0 +1,26 @@
+{
+ "id": "8fef5468a485",
+ "url": "https://leanprover.github.io/doppio/",
+ "title": "Verified optimization for Doppio, a Lean proof checker",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51047217",
+ "picked_on": "2026-12-27",
+ "fetched_at": "2026-12-28T00:32:54Z",
+ "status": "ok",
+ "reading_minutes": 5,
+ "summary": "Doppio は、Lean（数学の証明をコンピュータで確かめる言語）向けの証明チェッカー（証明が主張どおりかを検査するプログラム）です。AI エージェントが全体を x86-64 アセンブリで書きました。高速化するたびに、エージェントは次の性質を Lean で証明し直しました。Doppio があるファイルを受理したなら、検証済みの参照チェッカー con-leche も、Doppio が読んだ宣言を受理する、という性質です。記事はこれを検証主導の最適化と呼んでいます。テストに通るだけでは、テストにない入力での動きまでは分かりません。そこで、正しさを証明で確かめながら速くするという考え方を提案しています。\n\nエージェントは、命令数の計測を見て次に直す処理を選びました。証明が通り、Mathlib（Lean のコミュニティ数学ライブラリ）の検査にかかる命令数が減った版だけを残しています。たとえば大きな整数の掛け算では、ゼロの語の行を丸ごと飛ばす変更を入れ、結果が変わらないことを証明しました。約40時間で命令数は1765億から991億へ43.9%減りました。Mathlib の検査は 1 vCPU で55.76秒、メモリは最大10.65GiB でした。Lean Kernel Arena で Mathlib を受理した15のチェッカーの中で命令数は最も少なく、テストでの誤判定もなかったとしています。\n\n証明は三段でつながっています。配布されるバイナリからアセンブリへ、アセンブリから Lean で書いたモデルへ、モデルから con-leche へ、です。保証されるのは受理したときだけです。CPU が命令モデル Kraken のとおりに動くこと、Linux が想定どおりに起動しシステムコールを処理することは、信頼する前提に含まれます。今後は、別の x86-64 モデルとの突き合わせと Arm64 への移植を予定しています。",
+ "points": [
+  "AI エージェントが Lean の証明チェッカー Doppio を x86-64 アセンブリで書いた",
+  "受理したファイルは参照チェッカー con-leche も受理する、と版ごとに証明している",
+  "約40時間の改善で、Mathlib 検査の命令数を43.9%減らして991億にした",
+  "Arena で Mathlib を受理した15個の中で命令数が最も少なく、誤判定はなかった",
+  "保証は受理したときだけで、CPU と Linux の振る舞いは信頼の前提に含まれる"
+ ],
+ "why_you": "最適化したプログラムが元と同じ答えを返すことを機械で証明した例で、形式検証で実装を守る取り組みにそのままつながります。AI に検証付きのコードを書かせる実践例としても読めます。",
+ "discussion": "議論は短いものの、論点はいくつかに分かれています。あるコメントは、証明が片方向だけだと指摘しています。Doppio が受理したものを con-leche も受理することは示されていますが、逆は示されていません。そのため、最適化で正しい入力を拒否してしまうおそれがあり、実際の issue も挙げられています。ほかに、人が手で確かめられるほど小さな証明チェッカーはあるかという質問がありました。また、プログラムが特定のアルゴリズムに従っていることを定理としてどう書くのか、入出力だけからそれを言えるのか、という根本的な問いも出ています。似たプロジェクトを紹介するコメントもありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#2f6b12\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Doppio の受理を保証する証明のつながり</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"230\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"160\" y=\"290\">配布される</text><text x=\"160\" y=\"330\">実行ファイル</text><rect x=\"340\" y=\"230\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"460\" y=\"305\">アセンブリ</text><rect x=\"640\" y=\"230\" width=\"240\" height=\"130\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"760\" y=\"290\">Lean で書いた</text><text x=\"760\" y=\"330\">モデル</text><rect x=\"940\" y=\"230\" width=\"220\" height=\"130\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1050\" y=\"290\">参照チェッカー</text><text x=\"1050\" y=\"330\">con-leche</text></g><g stroke=\"#2f6b12\" stroke-width=\"4\" marker-end=\"url(#a)\"><line x1=\"282\" y1=\"295\" x2=\"336\" y2=\"295\"/><line x1=\"582\" y1=\"295\" x2=\"636\" y2=\"295\"/><line x1=\"882\" y1=\"295\" x2=\"936\" y2=\"295\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\"><text x=\"310\" y=\"420\">バイト一致</text><text x=\"610\" y=\"420\">動作一致</text><text x=\"910\" y=\"420\">判定一致</text></g><rect x=\"200\" y=\"500\" width=\"800\" height=\"100\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">保証は受理したときだけ</text><text x=\"600\" y=\"582\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">CPU と Linux は信頼の前提</text></svg>",
+ "diagram_caption": "バイナリから参照チェッカーまで三段で証明をつなぐ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

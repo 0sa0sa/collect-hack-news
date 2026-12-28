@@ -1,0 +1,26 @@
+{
+ "id": "fe3bf1a285bc",
+ "url": "https://fastlabel.hatenablog.com/entry/20261226/1798281762",
+ "title": "SO-101 で OpenLUTRA を試してみました（収集・品質チェックから ACT の学習、自律動作まで） - fastlabel’s blog",
+ "source": "x",
+ "discussion_url": "https://fastlabel.hatenablog.com/entry/20261226/1798281762",
+ "picked_on": "2026-12-28",
+ "fetched_at": "2026-12-28T00:34:09Z",
+ "status": "ok",
+ "reading_minutes": 19,
+ "summary": "ロボット向けのデータ収集を支援するFastLabelが、自社のOSS「OpenLUTRA」を低価格ロボットアームSO-101で試した記録です。OpenLUTRAは、ROS 2（ロボットのソフト同士がデータをやり取りする仕組み）のトピックをブラウザから録画するツールです。記録ごとに品質解析とバリデーション（条件を満たすかの検査）を自動で行い、選んだ記録を模倣学習用のLeRobot形式で書き出せます。課題は、ペンをつかんでマグカップに入れる作業です。手首と俯瞰の2台のカメラを使い、公開ドライバso101_driverで関節角度と映像をROS 2に流しました。テレオペ（人が操作用アームを動かし、もう一方のアームに真似させる操作）で24本を約22分で撮っています。\n\n品質チェックでは、手首カメラの映像が途切れた1本が見つかりました。もっと大きな発見はカメラの時刻ずれです。原因はaptで入るusb_cam 0.8.1の不具合で、マイクロ秒の値を誤って1000で割っていたため、画像の時刻が0〜1秒早く付いていました。映像が関節の動きより約8フレーム先に進んでいても、画面上はなめらかに見えるため、目では気づけなかったといいます。修正は2024年6月にソースへ入っていますが未リリースで、ソースから自前でビルドして解決しました。なお、組み込みのバリデーションではこのずれは合格になってしまうため、Pythonでカスタム検査を足す方法も紹介しています。\n\n残った23本でACT（画像と関節角度から先の動きをまとめて予測する模倣学習の手法）を学習しました。AMDのGPUで20,000ステップ、約3時間です。小さな中継プログラムを書いて実機を動かしたところ、約20秒でペンをマグに入れて元の姿勢に戻れました。ただし開始姿勢が収集時とずれていると失敗しやすく、姿勢を合わせてから動かしています。",
+ "points": [
+  "OpenLUTRAはROS 2の録画、品質解析、LeRobot形式への書き出しを1つにまとめたOSS",
+  "SO-101で24本を約22分で収集し、映像が途切れた1本を品質チェックで除外した",
+  "usb_cam 0.8.1の不具合で、カメラの時刻が0〜1秒早く付くずれが見つかった",
+  "時刻ずれは組み込み検査を通ってしまうため、Pythonのカスタム検査で補える",
+  "23本で学習したACTモデルが、ペンをマグに入れる一連の動作を実機で成功させた"
+ ],
+ "why_you": "記録データを自動で品質判定し、組み込みの検査では見逃す問題をカスタム検査で補う話で、データの品質を「テスト」する考え方の実例になっています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"80\" font-size=\"40\" fill=\"#17211b\" font-weight=\"bold\">収集から自律動作までの流れ</text><rect x=\"60\" y=\"140\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"220\" y=\"212\" font-size=\"30\" fill=\"#17211b\">テレオペで収集</text><rect x=\"440\" y=\"140\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"212\" font-size=\"30\" fill=\"#17211b\">MCAPに記録</text><rect x=\"820\" y=\"140\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"980\" y=\"212\" font-size=\"30\" fill=\"#2f6b12\" font-weight=\"bold\">品質解析・検証</text><rect x=\"820\" y=\"360\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"980\" y=\"432\" font-size=\"30\" fill=\"#17211b\">LeRobot形式へ</text><rect x=\"440\" y=\"360\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"600\" y=\"432\" font-size=\"30\" fill=\"#17211b\">ACTを学習</text><rect x=\"60\" y=\"360\" width=\"320\" height=\"120\" rx=\"16\" fill=\"#e3eeda\"/><text x=\"220\" y=\"432\" font-size=\"30\" fill=\"#17211b\">実機で自律動作</text><line x1=\"380\" y1=\"200\" x2=\"436\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"200\" x2=\"816\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"260\" x2=\"980\" y2=\"356\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"820\" y1=\"420\" x2=\"764\" y2=\"420\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"440\" y1=\"420\" x2=\"384\" y2=\"420\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"60\" y=\"540\" width=\"1080\" height=\"90\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"4\"/><text x=\"600\" y=\"596\" font-size=\"30\" fill=\"#c4501a\">品質チェックでカメラの時刻ずれを発見</text></g></svg>",
+ "diagram_caption": "OpenLUTRAで収集・検査してACTで自律動作させる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
