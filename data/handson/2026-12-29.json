@@ -1,0 +1,258 @@
+{
+ "day": "2026-12-29",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v2",
+ "items": [
+  {
+   "id": "51422823118c",
+   "url": "https://de-claude.net/",
+   "title": "Time to DeClaude",
+   "verdict": "skip",
+   "reason": "Claude の解約を呼びかけるコミュニティのサイトで、ニュースと意見を集めたものです。動かして測れる対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "a81bdf9e0eb9",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "title": "Check if Claude's trojan ran on your device",
+   "verdict": "run",
+   "reason": "Python 3.9 以上で動く読み取り専用のスクリプトです。記録ファイルとログ行を合成した擬似のデータフォルダを用意すれば、4 段階の判定がどう出るかを手元で確かめられます。",
+   "safety": "痕跡を見つけるための検出ツールで、Claude Desktop も問題のモジュールも動かしません。公式リポジトリをコミット固定で取得します。「ネットワークを使わない」という主張は、--network none で動かし、システムコールを記録して確かめます。",
+   "slug": "umber-finch-check",
+   "kind": "cli",
+   "experiment": "スクリプトのソースから判定に使うファイル名とログ行の形式を読み取り、「痕跡なし」「開始」「起動」「サーバーが報告を受理」の 4 段階に当たる擬似のデータフォルダを合成します。それぞれでスクリプトを走らせ、出力が想定どおりかを比べます。ログを古い方から削った場合に判定がどう下がるかも試し、作者の「痕跡がなくても動かなかった証明にはならない」という注意を実際に確かめます。--network none のもとで strace を使い、ネットワーク系と書き込み系のシステムコールが出ないことも確認します。",
+   "metrics": [
+    "4 段階 × 各 5 通りの合成フォルダで、判定が想定と一致した割合（%）",
+    "ログを 0〜100% 削ったときの判定段階の変化（削る割合 5 通り × 3 回）",
+    "strace で数えた connect/socket と書き込み系 open の回数（3 回実行）",
+    "実行時間（ms、10 回の中央値）"
+   ],
+   "fetch": [
+    "https://github.com/LayoutXML/Umber-Finch-check（コミットを固定）",
+    "python:3.12-slim イメージ（digest を固定）と strace（Debian パッケージ）"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "cfd7b976cd05",
+   "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+   "title": "Insecure RSA Keys in China's Passport-Issuing Certificates",
+   "verdict": "run",
+   "reason": "フェルマー法による分解、鍵どうしの GCD 計算、badkeys による検出は、合成した弱い RSA 鍵で再現して数字で確かめられます。",
+   "safety": "実在のパスポート発行用証明書（ICAO の公開一覧）の秘密鍵を復元すると、偽造に使える危険があるので扱いません。手元で生成した合成鍵だけで完結させます。badkeys は公式リポジトリまたは PyPI からバージョンを固定して取得します。",
+   "slug": "weak-rsa-fermat-gcd",
+   "kind": "algorithm",
+   "experiment": "2048 ビットの RSA 鍵を、素数の差を 2^k 刻みで変えた「近すぎる素数」の鍵、素数を共有させた鍵の組、正常な鍵（対照群）の 3 群に分けて合成します。badkeys がそれぞれをどれだけ検出するかを比べます。あわせて、フェルマー法の反復回数と時間が素数の差でどう増えるか、batch GCD の時間が鍵の数でどう増えるかを測ります。実在の証明書は使いません。",
+   "metrics": [
+    "badkeys の検出率（3 群それぞれで %、各 100 鍵）",
+    "フェルマー法で分解できるまでの反復回数と時間（素数の差 8 段階 × 5 回）",
+    "batch GCD の処理時間（鍵の数 100/1,000/10,000 × 3 回、秒）",
+    "正常な鍵での誤検出数（1,000 鍵）"
+   ],
+   "fetch": [
+    "badkeys（PyPI、バージョン固定）または https://github.com/badkeys/badkeys（タグを固定）",
+    "python:3.12-slim、gmpy2・cryptography（PyPI、バージョン固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "5b1cd0f64184",
+   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "verdict": "skip",
+   "reason": "侵入被害を公表したというニュースで、動かす対象がありません。",
+   "safety": "第三者のサービスで起きた事件なので、再現も調査もしません。"
+  },
+  {
+   "id": "69b0e0a11ba7",
+   "url": "https://github.com/fournarin/claymation",
+   "title": "Claymation with Three.js",
+   "verdict": "run",
+   "reason": "リポジトリに入っているシーンファイルを、CPU のヘッドレス Chromium（SwiftShader による WebGL）で書き出せば、読み込み量、ループのつなぎ目、書き出し時間を測れます。エージェントに場面を作らせる部分は LLM の API が要るので、実験の範囲から外します。",
+   "safety": "npm の依存は lockfile で固定して npm ci で取得し、計測は --network none のローカル配信で行います。外部 API は叩きません。",
+   "slug": "claymation-threejs",
+   "kind": "web-ui",
+   "experiment": "同梱のサンプルシーンを、three.js 0.162 のヘッドレス書き出し（1 秒 12 ポーズ）で動画にし、書き出し時間と出力を確かめます。埋め込み再生のページを Playwright で開き、転送量が約 210KB という主張と実測を比べます。最初と最後のポーズのフレームがどれだけ一致するかも画素の差で測り、「きれいにループする」という主張を確かめます。0.162 より新しい three.js では書き出せないという制約も、版を差し替えて確認します。",
+   "metrics": [
+    "埋め込み再生の転送量（KB、gzip の有無の両方、3 回）",
+    "1 シーンの書き出し時間とフレームあたりの時間（秒、シーン 3 つ × 3 回）",
+    "最初と最後のフレームの画素差（PSNR、dB）",
+    "three.js 0.162 と新しい版での書き出しの成否"
+   ],
+   "fetch": [
+    "https://github.com/fournarin/claymation（コミットを固定、npm ci）",
+    "mcr.microsoft.com/playwright イメージ（版を固定）、three@0.162.0"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "b74d7b2fb72a",
+   "url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/",
+   "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+   "verdict": "skip",
+   "reason": "実機（Starlink の Dish）と、そこから抜き出したファームウェアが要るので、サンドボックスでは再現できません。",
+   "safety": "遠隔からの乗っ取りまでつなぐ攻撃手順なので、再現すれば悪用手順そのものになります。安全面の基準からも見送ります。"
+  },
+  {
+   "id": "ef27ca896d15",
+   "url": "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/",
+   "title": "Show HN: Outfit – Portable Ruby for Computers and Smartphones",
+   "verdict": "run",
+   "reason": "Linux x86_64 版の Outfit と、ディストリビューションの Ruby を同じ入力で比べられます。比べる点は起動時間、ネイティブ拡張を含む gem が動くか、標準版とオプトイン版の大きな整数の計算の速さです。",
+   "safety": "ほとんどレビューされていない AI 生成のパッチを含むので、公式リポジトリのタグからソースでビルドします。リリースのバイナリを使う場合は、公開されているチェックサムを確かめます。gem はネットワークありの段階で、バージョンを固定して取得します。",
+   "slug": "outfit-portable-ruby",
+   "kind": "cli",
+   "experiment": "Outfit 1.0.0（Ruby 4.1.0）をソースからビルドし、標準版とオプトイン版の 2 種類を作ります。公式の ruby:4.1 イメージを対照にし、Ruby を入れていない別ディレクトリへ持ち出して動くかを確かめます。nokogiri などネイティブ拡張を含む gem の読み込み、eval とモンキーパッチの動作、起動時間、巨大整数の計算を比べます。",
+   "metrics": [
+    "`ruby -e 0` の起動時間（ms、30 回の中央値）",
+    "配布物の大きさ（MB）",
+    "大きな整数の計算時間（例: 10 万桁の階乗、標準版・オプトイン版・公式 Ruby の 3 種 × 5 回、秒）",
+    "ruby/spec の一部（core/integer など）の通過数と失敗数"
+   ],
+   "fetch": [
+    "Outfit の公式リポジトリ（1.0.0 のタグを固定）とリリースのチェックサム",
+    "ruby:4.1 公式イメージ（digest を固定）",
+    "nokogiri などの gem（バージョン固定）、ruby/spec（コミットを固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "1bd95ccbe204",
+   "url": "https://obeli.sk/blog/group-fsync/",
+   "title": "SQLite with synchronous=NORMAL, without losing data",
+   "verdict": "run",
+   "reason": "Obelisk の旧版と 0.43 で fsync の設定を変えて比べれば、500 並列のファンアウトが速くなるという主張を手元で実測できます。",
+   "safety": "公式リポジトリのタグからソースでビルドし、ローカルの SQLite だけを使うので、外部へは通信しません。",
+   "slug": "sqlite-group-fsync",
+   "kind": "library",
+   "experiment": "Obelisk 0.43 を使い、fsync の設定を FULL 相当、従来のまとめ書き込み、group の 3 通りに切り替えます。同じ 500 並列ファンアウトのワークフローを流し、かかる時間と fsync の回数を比べます。Docker のボリューム（ext4）の上で動かし、fsync の待ち時間を人工的に足した条件（約 2.4ms）と足さない条件の 2 つで、改善の幅が変わることを確かめます。",
+   "metrics": [
+    "500 並列ファンアウトの完了時間（秒、設定 3 通り × 5 回）",
+    "実行中の fsync の回数（strace で数える）",
+    "1 秒あたりのコミット数",
+    "fsync を遅くした条件と速い条件での速度比"
+   ],
+   "fetch": [
+    "Obelisk の公式リポジトリ（0.43 とその前の版のタグ、cargo fetch で依存を固定）",
+    "rust 公式イメージ（版を固定）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "7e32d8d6e710",
+   "url": "https://news.ycombinator.com/item?id=51083345",
+   "title": "I'm Exhausted",
+   "verdict": "skip",
+   "reason": "個人のエッセイで、動かす対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "bc123062c60a",
+   "url": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+   "title": "Windows 3.1 source code leaked",
+   "verdict": "skip",
+   "reason": "流出したソースコードを扱う話で、正当に動かして測れる対象がありません。",
+   "safety": "権利の扱いが不明な流出物で、出所も公式ではないので取得しません。"
+  },
+  {
+   "id": "a7b12f956e97",
+   "url": "https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/",
+   "title": "\"Goodbye, World!\" A funeral for coding",
+   "verdict": "skip",
+   "reason": "随筆で、動かす対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "e4f7a95cecdc",
+   "url": "https://chronicles.mad-scientist.club/tales/xxx/",
+   "title": "30 years on Linux, and where I'm going from there",
+   "verdict": "skip",
+   "reason": "Linux から離れるという個人の宣言で、主張の中心は意見です。比べて測れる技法がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "71abd427774e",
+   "url": "https://www.openssh.org/releasenotes.html",
+   "title": "OpenSSH 10.7",
+   "verdict": "run",
+   "reason": "10.6 と 10.7 をソースからビルドすれば、鍵生成の既定の変化、各署名方式の速度、ハンドシェイクの時間、ホスト名にワイルドカードを書いたときの扱いを、同じ機械で比べられます。",
+   "safety": "openssh.com の公式 tarball を取得し、署名とチェックサムを確かめてからビルドします。サーバーとクライアントはコンテナの中のループバックだけで通信します。修正された脆弱性の再現は扱いません。",
+   "slug": "openssh-10-7",
+   "kind": "cli",
+   "experiment": "OpenSSH 10.6p1 と 10.7p1 をソースからビルドし、それぞれの ssh-keygen を引数なしで実行したときに作られる鍵の種類を確かめます。Ed25519、ECDSA P-384、ML-DSA-87 と P-384 の複合署名について、鍵生成と署名の時間を比べます。コンテナ内の sshd に接続してハンドシェイクの時間と、どの方式で合意したかを記録します。コマンドラインのホスト名に * を書いたときの挙動の違いも確かめます。",
+   "metrics": [
+    "ssh-keygen の既定で作られる鍵の種類（両方の版）",
+    "鍵生成の時間（ms、方式 3 種 × 20 回の中央値）",
+    "ループバック接続のハンドシェイク時間（ms、版 2 つ × 方式ごとに 30 回）",
+    "公開鍵と署名の大きさ（バイト）"
+   ],
+   "fetch": [
+    "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p1.tar.gz と openssh-10.7p1.tar.gz（署名とチェックサムを確認）",
+    "debian:stable-slim のビルド用パッケージ（build-essential、zlib1g-dev、libssl-dev）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "99ad48b812df",
+   "url": "https://ivysly.com/blog/i-give-up-on-games",
+   "title": "I Give Up on Games",
+   "verdict": "skip",
+   "reason": "個人のエッセイで、動かす対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "902400c54bb2",
+   "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+   "title": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
+   "verdict": "skip",
+   "reason": "生物学の研究紹介で、ソフトウェアとして動かせる対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "6d417c27b72e",
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "verdict": "skip",
+   "reason": "保守が止まるという告知のニュースで、動かして比べる対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  },
+  {
+   "id": "4731e1c38d88",
+   "url": "https://somebodygpt.com/",
+   "title": "SomebodyGPT – Humans Replace AI",
+   "verdict": "skip",
+   "reason": "第三者が運営する Web サービスで、試すには外部のサイトを使うしかありません。手元で動かせる実装もありません。",
+   "safety": "外部のサービスを操作し、見知らぬ人に向けて投稿することになるので見送ります。"
+  },
+  {
+   "id": "565fe50657c1",
+   "url": "https://dither-lang.netlify.app/",
+   "title": "Dither is a programming language for creative coding",
+   "verdict": "run",
+   "reason": "同じスケッチをインタプリタ方式とコンパイル方式で動かせば、速さの差を CPU だけで測れます。GPU は使えないので、GPU 実行とシェーダーへの変換は範囲から外します。",
+   "safety": "公式リポジトリをコミット固定で取得し、ソースからビルドします。描画は Xvfb の仮想画面か画像書き出しで行い、--network none で動かします。",
+   "slug": "dither-interp-vs-compiled",
+   "kind": "cli",
+   "experiment": "公式の例題から CPU で重い処理（画素ごとのフラクタル、粒子シミュレーションなど）を 3 本選びます。それぞれをインタプリタ方式とコンパイル方式で同じ入力とフレーム数だけ動かし、時間を比べます。両方式の出力画像が一致するかも確かめます。比較の基準として、同じアルゴリズムを C で書いたものも測ります。",
+   "metrics": [
+    "一定のフレーム数を描くまでの時間（秒、例題 3 本 × 方式 2 つ × 5 回）",
+    "コンパイル方式で、コードを書き換えてから実行できるまでの時間（秒、5 回）",
+    "両方式の出力画像の画素差（一致する画素の割合 %）",
+    "最大メモリ使用量（MB）"
+   ],
+   "fetch": [
+    "Dither の公式リポジトリ（dither-lang.netlify.app から辿る GitHub、コミットを固定）",
+    "debian:stable-slim のビルド用パッケージ（build-essential、xvfb）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "6bde5f439553",
+   "url": "https://conflagrate.software",
+   "title": "conflagrate.software",
+   "verdict": "skip",
+   "reason": "マニフェストを掲げるサイトで、内容は意見です。動かす対象がありません。",
+   "safety": "実行するものがないので、セキュリティ上の確認点はありません。"
+  }
+ ]
+}
