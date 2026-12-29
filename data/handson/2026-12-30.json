@@ -1,0 +1,245 @@
+{
+ "day": "2026-12-30",
+ "model": "claude-opus-5-5",
+ "prompt_version": "handson-triage.v2",
+ "items": [
+  {
+   "id": "a3ac1c0010e1",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "title": "Unauthorized exfiltration from a testing environment",
+   "verdict": "skip",
+   "reason": "Google が侵入被害を公表したニュースで、手元で動かせるツールや技法がない。",
+   "safety": "第三者のシステムへの侵入事件で、再現すること自体が不適切。実験の対象にはしない。"
+  },
+  {
+   "id": "e19e0b642cc0",
+   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "verdict": "skip",
+   "reason": "人物インタビューが中心。Iron Curtain は公開されているが、方針をポリシーに変える処理と脆弱性探索のワークフローは LLM の API を前提としていて、ネットワークなしでは主張の中心を確かめられない。",
+   "safety": "脆弱性探索のワークフローを実在のソフトに向けて動かすことになり、ゼロデイの探索にもつながるため、慎重に扱うべき題材。"
+  },
+  {
+   "id": "81619deef758",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "verdict": "skip",
+   "reason": "端末情報の収集機能を削除したというニュースで、モジュールはすでに取り除かれているため動かすものがない。",
+   "safety": "監視型モジュールの挙動を再現する実験は、監視・追跡に転用できる知見につながるため避ける。"
+  },
+  {
+   "id": "af1e30245145",
+   "url": "https://osano.ai/words/anthropic-is-evil",
+   "title": "Why Anthropic is a bad company",
+   "verdict": "skip",
+   "reason": "企業を批判する論考で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "7e05ae3602bd",
+   "url": "https://foal.neocities.org/post/llm_programming",
+   "title": "Why is everyone excited to be unemployed?",
+   "verdict": "skip",
+   "reason": "雇用と生成 AI についての意見記事で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "9effa766a22d",
+   "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+   "title": "Anthropic has lost the plot",
+   "verdict": "skip",
+   "reason": "報道を紹介する批判記事で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "1b5e65f23f69",
+   "url": "https://kantiai.com/",
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+   "verdict": "run",
+   "reason": "CPU だけで動く 254KB のオープンソース TTS で、デスクトップ版をコンテナで動かせる。速度、メモリ、出力が毎回同じかを、ほかの軽量 TTS と比べて数字で確かめられる。",
+   "safety": "公式リポジトリをコミットで固定してソースから動かし、計測の段階は --network none で行う。外部への通信や第三者への影響はない。",
+   "slug": "kanti-tts-cpu",
+   "kind": "library",
+   "experiment": "同じ英文 50 文を、Kanti TTS（デスクトップ版）、espeak-ng、Piper（小型の英語モデル）で読み上げ、同じコンテナの CPU 上で比べる。生成速度とメモリに加えて、Whisper tiny で書き起こした結果から聞き取りやすさを測る。記事の『50 文でデスクトップ版と同じ出力』に合わせて、Kanti の出力が実行ごとに同じかも確かめる。",
+   "metrics": [
+    "リアルタイム係数（生成時間 ÷ 音声の長さ、50 文 × 3 回の中央値）",
+    "最大メモリ使用量（MB、/usr/bin/time -v、3 回）",
+    "Whisper tiny で書き起こした単語誤り率（%、50 文）",
+    "Kanti の出力 WAV の SHA-256 が 3 回の実行で一致した文の数（50 文中）"
+   ],
+   "fetch": [
+    "kantiai.com に載っている Kanti TTS の公式リポジトリ（git clone、コミット固定）",
+    "Debian パッケージ espeak-ng",
+    "pip: piper-tts（バージョン固定）と、公式 Hugging Face の en_US 低品質音声モデル（sha256 で確認）",
+    "pip: openai-whisper（バージョン固定）と tiny モデルの重み（sha256 で確認）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "df7b9989170e",
+   "url": "https://omalled.com/projects/apps/uncraq/",
+   "title": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+   "verdict": "run",
+   "reason": "小型の NAFNet をひび割れ除去用に追加学習した ONNX モデルで、CPU（WebAssembly）でも動く。合成したひび割れを正解付きで消せるか、古典的なインペインティングと比べて数字で測れる。",
+   "safety": "取得するのは作者のサイトで配られている ONNX の重みだけで、sha256 で固定する。計測はネットワークなしのローカル推論で、外部への通信はない。",
+   "slug": "uncraq-craquelure",
+   "kind": "algorithm",
+   "experiment": "パブリックドメインの絵画画像にひび模様を合成し、正解付きの入力を 20 枚作る。Uncraq のモデル（onnxruntime の CPU 版）と、OpenCV のインペインティング（ひびのマスク＋Telea 法）とで、元の画像にどれだけ戻せるかを比べる。あわせて、ブラウザの WebAssembly 版を Playwright で動かして処理時間を測る。",
+   "metrics": [
+    "合成ひびを消した後の PSNR（dB、20 枚の平均）",
+    "SSIM（20 枚の平均）",
+    "1 枚あたりの推論時間（秒。onnxruntime の CPU 版と、ブラウザの WASM 版をそれぞれ 3 回）",
+    "ひびのない領域の変化量（ひびのない部分の平均絶対誤差。細部をどれだけ残すかの指標）"
+   ],
+   "fetch": [
+    "omalled.com/projects/apps/uncraq/ から読み込まれる ONNX の重み（sha256 を記録して固定）",
+    "pip: onnxruntime、opencv-python-headless、scikit-image（いずれもバージョン固定）",
+    "npm: playwright（バージョン固定）と Chromium",
+    "Wikimedia Commons のパブリックドメインの絵画画像（数枚、sha256 を記録）"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "e0096e228687",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+   "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+   "verdict": "skip",
+   "reason": "カーネルの脆弱性で、Docker はホストのカーネルを共有するため再現できない。手元で起こすには PoC が公開されていない攻撃手順を自作する必要がある。",
+   "safety": "遠隔からメモリを壊す攻撃手順を組み立てることになり、公開済み advisory の範囲を超える。サンドボックスの外のホストカーネルを壊す恐れもあるため skip。"
+  },
+  {
+   "id": "cc5acb81b216",
+   "url": "https://pentester.ca/blog/troomi",
+   "title": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+   "verdict": "skip",
+   "reason": "特定企業の API の脆弱性を開示した記事で、手元で動かす公開物がない。",
+   "safety": "第三者のサービスに対する認可の欠陥で、試すと他人のシステムへの攻撃になるため skip。"
+  },
+  {
+   "id": "f1c0bda82893",
+   "url": "https://bamboui.art/",
+   "title": "BamboUI: C++20 UI Framework",
+   "verdict": "run",
+   "reason": "オープンソースの C++20 UI フレームワーク。GPU がなくても、ソフトウェア実装の Vulkan（Mesa の lavapipe）と Xvfb の上で動く見込みがある。サイトが主張する『アニメーション中のメモリ 40MiB 未満』を、egui の同等の画面と比べて実測できる。",
+   "safety": "公式リポジトリと、そこから取得する Dawn をコミットで固定してソースからビルドする。計測は --network none のローカル描画だけで、外部への通信はない。",
+   "slug": "bamboui-memory",
+   "kind": "library",
+   "experiment": "Xvfb と lavapipe の上で、BamboUI のサンプル（ダッシュボード風のアニメーション画面）と、egui で書いた同じ構成の画面を動かす。メモリ、フレーム時間、CPU 使用率を比べる。Dawn のビルドが 60 分に収まらない場合は、ビルドできた範囲を記録して見送る。",
+   "metrics": [
+    "アニメーション中の RSS（MiB、60 秒間の最大値、3 回）",
+    "フレーム時間（ms、中央値と 99 パーセンタイル、60 秒、3 回）",
+    "CPU 使用率（%、60 秒の平均、3 回）",
+    "起動して最初のフレームが出るまでの時間（ms、5 回）"
+   ],
+   "fetch": [
+    "bamboui.art に載っている BamboUI の公式リポジトリ（git clone、コミット固定）",
+    "Dawn（BamboUI が指定するコミット）",
+    "Debian パッケージ: mesa-vulkan-drivers、xvfb、cmake、ninja-build、clang",
+    "crates.io: eframe / egui（バージョン固定、cargo fetch）"
+   ],
+   "effort": "large"
+  },
+  {
+   "id": "c2aa18d722c6",
+   "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html",
+   "title": "Be careful, you cannot trust vibe coded projects even if they are open source",
+   "verdict": "skip",
+   "reason": "バイブコーディングに注意を促す論説で、動かす対象も具体的な事例もない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "775d19f1b0a2",
+   "url": "https://codeberg.org/ezemtsov/ewm",
+   "title": "EWM – Emacs Wayland Manager",
+   "verdict": "skip",
+   "reason": "TTY と DRM から起動する必要がある Wayland コンポジタで、入れ子では起動できないため、コンテナの中で動かす見込みが立たない。数字で確かめる主張も示されていない。",
+   "safety": "動かすには /dev/dri などホストの機器をコンテナに渡すことになり、サンドボックスの隔離が弱まる。"
+  },
+  {
+   "id": "ac4c6a30e932",
+   "url": "https://openuncensored.com",
+   "title": "OpenRouter for Uncensored Models",
+   "verdict": "skip",
+   "reason": "有料の外部 API で、支払いと API キーが要る。",
+   "safety": "外部サービスに有料で接続することになり、拒否を外したモデルの出力の評価も含むため skip。"
+  },
+  {
+   "id": "6dd32b97d164",
+   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+   "verdict": "skip",
+   "reason": "プライバシーポリシーの改定を伝えるニュースで、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "af89df0ea7d2",
+   "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x%40devuan/",
+   "title": "Linux man-pages are no longer maintained due to lack of funding",
+   "verdict": "skip",
+   "reason": "保守を休止するという告知で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "cc64ee167c7c",
+   "url": "https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/",
+   "title": "Why you can't just run a newer OS on your phone (or: Device trees considered harmful)",
+   "verdict": "skip",
+   "reason": "スマホの起動の仕組みを解説する記事で、主張を確かめるには実機のスマホとブートローダーが要る。",
+   "safety": "実機での作業が前提のため、サンドボックスの対象外。"
+  },
+  {
+   "id": "9c9a44641be3",
+   "url": "https://media.ccc.de/v/40c3-2813-youre-telling-me-a-qr-coded-this",
+   "title": "youre telling me a QR coded this?",
+   "verdict": "run",
+   "reason": "QR コードの誤り訂正の範囲で見た目を大きく崩しても読み取れる、という講演の主張は、オープンソースの生成ライブラリとデコーダで数字で確かめられる。講演の技法の細部が分からなくても、誤り訂正レベルごとの許容量という中心は検証できる。",
+   "safety": "ローカルで QR 画像を作って手元でデコードするだけで、外部への通信も第三者への影響もない。",
+   "slug": "cursed-qr-art",
+   "kind": "algorithm",
+   "experiment": "同じ URL 文字列を、誤り訂正レベル L・M・Q・H の 4 種類で QR コードにする。データ領域のモジュールを決まった割合で絵柄に置き換えたり反転させたりして、zbar と ZXing（zxing-cpp）で読めるかを比べる。ファインダーパターンなどの機能パターンを崩す場合と崩さない場合の差も測る。",
+   "metrics": [
+    "誤り訂正レベルごとに、読み取りが 50% 成功する最大の破損率（%、1 条件あたり 100 枚）",
+    "デコーダ別（zbar と zxing-cpp）の読み取り成功率（%、1 条件あたり 100 枚）",
+    "機能パターンを崩した場合と崩さない場合の成功率の差（ポイント）",
+    "1 枚あたりのデコード時間（ms、100 枚の中央値）"
+   ],
+   "fetch": [
+    "pip: segno、zxing-cpp、pyzbar、pillow（いずれもバージョン固定）",
+    "Debian パッケージ libzbar0"
+   ],
+   "effort": "small"
+  },
+  {
+   "id": "921a9d76d810",
+   "url": "https://emeraldbook.org/news/dec-2526-2/",
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "verdict": "skip",
+   "reason": "出典の示されていない論説で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  },
+  {
+   "id": "eb16cf658a02",
+   "url": "https://github.com/simeronAI/marlin",
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "verdict": "skip",
+   "reason": "Marlin-4B は 2.6GB で目安の 2GB を超え、比較の元になるループ型モデル（Ouro など）も大きい。速度の主張も M4 Max での数字で、CPU だけで 4GB の環境では主張の中心を確かめられない。",
+   "safety": "公式リポジトリのモデルを取得するだけなら問題はないが、資源の条件を満たさないため skip。"
+  },
+  {
+   "id": "1695fcfd40db",
+   "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+   "title": "The recovery of the Morris Worm's original source code, after 38 years",
+   "verdict": "skip",
+   "reason": "見つかったのはワーム本体のソースコードで、動かせばマルウェアの実行になる。筆者のシミュレーションのコードは公開されておらず、自作したモデルでは記事の主張を確かめたことにならない。",
+   "safety": "悪意のあるコードそのものを取得・実行する実験になるため、ルールにより skip。"
+  },
+  {
+   "id": "968d38022f14",
+   "url": "https://www.yanirnulman.com/humane",
+   "title": "Humane",
+   "verdict": "skip",
+   "reason": "ハードウェア製品の開発を振り返る回想記で、動かす対象がない。",
+   "safety": "実行するものがないため、安全上の論点はない。"
+  }
+ ]
+}
