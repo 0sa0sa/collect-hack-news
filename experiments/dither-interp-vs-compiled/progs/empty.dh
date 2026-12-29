@@ -1,0 +1,3 @@
+// Control: does nothing but print one line (startup + output only).
+include "std/io"
+io.println("empty ok")

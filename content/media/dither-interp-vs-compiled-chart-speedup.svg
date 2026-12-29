@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">Dither VM に比べて何倍速いか（中央値どうしの比、対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">同じ Dither のソースを、VM で解釈するか、C や JS に変換するか。手書き版は参考</text>
+<circle cx="378" cy="126" r="7" fill="#257de0"/>
+<text x="394.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Dither で書いたもの</text>
+<circle cx="672" cy="126" r="7" fill="#f47230"/>
+<text x="688.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">同じ処理を手で書いたもの</text>
+<text x="50.0" y="183.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">マンデルブロ集合</text>
+<text x="350.0" y="223.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS</text>
+<rect x="370" y="208" width="75.4" height="18" rx="4" fill="#257de0"><title>マンデルブロ集合 Dither → JS: 2.3×</title></rect>
+<text x="455.4" y="223.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2.3×</text>
+<text x="350.0" y="253.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C</text>
+<rect x="370" y="238" width="491.8" height="18" rx="4" fill="#257de0"><title>マンデルブロ集合 Dither → C: 220.1×</title></rect>
+<text x="871.8" y="253.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">220×</text>
+<text x="350.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS</text>
+<rect x="370" y="268" width="453.2" height="18" rx="4" fill="#f47230"><title>マンデルブロ集合 手書き JS: 144.2×</title></rect>
+<text x="833.2" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">144×</text>
+<text x="350.0" y="313.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C</text>
+<rect x="370" y="298" width="490.7" height="18" rx="4" fill="#f47230"><title>マンデルブロ集合 手書き C: 217.4×</title></rect>
+<text x="870.7" y="313.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">217×</text>
+<text x="50.0" y="341.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">粒子 160 個の重力</text>
+<text x="350.0" y="381.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS</text>
+<rect x="370" y="366" width="130.4" height="18" rx="4" fill="#257de0"><title>粒子 160 個の重力 Dither → JS: 4.2×</title></rect>
+<text x="510.4" y="381.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4.2×</text>
+<text x="350.0" y="411.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C</text>
+<rect x="370" y="396" width="627.5" height="18" rx="4" fill="#257de0"><title>粒子 160 個の重力 Dither → C: 974.9×</title></rect>
+<text x="1007.5" y="411.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">975×</text>
+<text x="350.0" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS</text>
+<rect x="370" y="426" width="446.9" height="18" rx="4" fill="#f47230"><title>粒子 160 個の重力 手書き JS: 134.5×</title></rect>
+<text x="826.9" y="441.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">135×</text>
+<text x="350.0" y="471.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C</text>
+<rect x="370" y="456" width="652.0" height="18" rx="4" fill="#f47230"><title>粒子 160 個の重力 手書き C: 1274.9×</title></rect>
+<text x="1032.0" y="471.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">1,275×</text>
+<text x="50.0" y="499.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">ライフゲーム</text>
+<text x="350.0" y="539.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS</text>
+<rect x="370" y="524" width="126.4" height="18" rx="4" fill="#257de0"><title>ライフゲーム Dither → JS: 4.0×</title></rect>
+<text x="506.4" y="539.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4.0×</text>
+<text x="350.0" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C</text>
+<rect x="370" y="554" width="582.6" height="18" rx="4" fill="#257de0"><title>ライフゲーム Dither → C: 595.6×</title></rect>
+<text x="962.6" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">596×</text>
+<text x="350.0" y="599.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS</text>
+<rect x="370" y="584" width="433.9" height="18" rx="4" fill="#f47230"><title>ライフゲーム 手書き JS: 116.6×</title></rect>
+<text x="813.9" y="599.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">117×</text>
+<text x="350.0" y="629.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C</text>
+<rect x="370" y="614" width="591.9" height="18" rx="4" fill="#f47230"><title>ライフゲーム 手書き C: 659.5×</title></rect>
+<text x="971.9" y="629.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">659×</text>
+<line x1="370.0" y1="160" x2="370.0" y2="639" stroke="#e5e5e5"/>
+<text x="370.0" y="663.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1×</text>
+<line x1="579.9437858283303" y1="160" x2="579.9437858283303" y2="639" stroke="#e5e5e5"/>
+<text x="579.9" y="663.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10×</text>
+<line x1="789.8875716566606" y1="160" x2="789.8875716566606" y2="639" stroke="#e5e5e5"/>
+<text x="789.9" y="663.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100×</text>
+<line x1="999.8313574849909" y1="160" x2="999.8313574849909" y2="639" stroke="#e5e5e5"/>
+<text x="999.8" y="663.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1,000×</text>
+</svg>

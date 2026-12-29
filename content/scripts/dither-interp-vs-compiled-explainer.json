@@ -1,0 +1,220 @@
+{
+  "title": "Dither をインタプリタとコンパイルで比べる",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "インタプリタ対コンパイル",
+      "lines": [
+        "Dither という新しい言語を、2 通りの方法で動かして速さを比べたのだ",
+        "インタプリタで動かすか、C や JS に変換するか、その差を測ったのだ",
+        "結論から言うと、C に変換すると最大 975 倍速かったのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "interp-vs-compile",
+      "kind": "diagram",
+      "heading": "動かし方は 2 通り",
+      "lines": [
+        "プログラムを動かす方法は、大きく 2 つあるのだ",
+        "インタプリタは、1 命令ずつ判断しながら実行するので遅めなのだ",
+        "コンパイルは、先に全体を機械語へ変換しておく方法なのだ",
+        "変換の手間はかかるけど、実行はずっと速くなるのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>インタプリタとコンパイル</text><rect x='60' y='120' width='540' height='540' rx='16' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='330' y='175' font-size='34' font-weight='bold' text-anchor='middle'>インタプリタ</text><rect x='150' y='210' width='360' height='70' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='330' y='255' font-size='28' text-anchor='middle'>1 命令を読む</text><rect x='150' y='320' width='360' height='70' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='330' y='365' font-size='28' text-anchor='middle'>何の命令か判断</text><rect x='150' y='430' width='360' height='70' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='330' y='475' font-size='28' text-anchor='middle'>実行する</text><line x1='330' y1='280' x2='330' y2='316' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='330' y1='390' x2='330' y2='426' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><path d='M510 465 H560 V245 H516' fill='none' stroke='#dc2626' stroke-width='3' marker-end='url(#ar)'/><text x='330' y='560' font-size='28' text-anchor='middle' fill='#dc2626'>1 行ごとに毎回判断</text><text x='330' y='615' font-size='28' text-anchor='middle' fill='#64748b'>すぐ動くが遅め</text><rect x='680' y='120' width='540' height='540' rx='16' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='950' y='175' font-size='34' font-weight='bold' text-anchor='middle'>コンパイル</text><rect x='770' y='210' width='360' height='70' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='950' y='255' font-size='28' text-anchor='middle'>全体を先に変換</text><rect x='770' y='320' width='360' height='70' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='950' y='365' font-size='28' text-anchor='middle'>機械語のファイル</text><rect x='770' y='430' width='360' height='70' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='950' y='475' font-size='28' text-anchor='middle'>CPU が直接実行</text><line x1='950' y1='280' x2='950' y2='316' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='950' y1='390' x2='950' y2='426' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><text x='950' y='560' font-size='28' text-anchor='middle' fill='#2563eb'>例: gcc -O3 prog.c</text><text x='950' y='615' font-size='28' text-anchor='middle' fill='#64748b'>変換に時間、実行は速い</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "インタプリタとコンパイルの違い",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "dither-three-paths",
+      "kind": "diagram",
+      "heading": "Dither の仕組み",
+      "lines": [
+        "Dither は、絵や動きをプログラムで作るための新しい言語なのだ",
+        "まずソースを、単純な命令を 1 行ずつ並べた中間コードにするのだ",
+        "これを VM が読めばインタプリタ、C や JS に書き換えればコンパイルなのだ",
+        "同じソースのまま出力先だけ変えて比べられるのが、面白いところなのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>Dither の 3 つの動かし方</text><rect x='60' y='300' width='200' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='160' y='360' font-size='28' text-anchor='middle'>.dh ソース</text><rect x='300' y='300' width='230' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='415' y='342' font-size='28' text-anchor='middle'>変換器</text><text x='415' y='382' font-size='26' text-anchor='middle' fill='#64748b'>parser.js</text><rect x='570' y='300' width='230' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='685' y='342' font-size='28' text-anchor='middle'>中間コード</text><text x='685' y='382' font-size='26' text-anchor='middle' fill='#64748b'>IR</text><line x1='260' y1='350' x2='296' y2='350' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='530' y1='350' x2='566' y2='350' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='800' y1='350' x2='876' y2='172' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='800' y1='350' x2='876' y2='350' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='800' y1='350' x2='876' y2='528' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='880' y='120' width='340' height='100' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='1050' y='162' font-size='28' text-anchor='middle'>VM が 1 行ずつ実行</text><text x='1050' y='202' font-size='26' text-anchor='middle' fill='#64748b'>Before（インタプリタ）</text><rect x='880' y='300' width='340' height='100' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1050' y='342' font-size='28' text-anchor='middle'>C に変換 → gcc</text><text x='1050' y='382' font-size='26' text-anchor='middle' fill='#64748b'>After（機械語）</text><rect x='880' y='480' width='340' height='100' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1050' y='522' font-size='28' text-anchor='middle'>JS に変換 → Node</text><text x='1050' y='562' font-size='26' text-anchor='middle' fill='#64748b'>After（V8 の JIT）</text><text x='640' y='665' font-size='30' text-anchor='middle' fill='#2563eb'>同じソースで、出力先だけを変える</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Dither のソースが VM・C・JS に分かれる流れ",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "what-we-measured",
+      "kind": "diagram",
+      "heading": "3 本で測った",
+      "lines": [
+        "試したのは、マンデルブロ集合、粒子の重力計算、ライフゲームの 3 本なのだ",
+        "物差しとして、同じ処理を手で書いた C と JS も用意したのだ",
+        "それぞれ慣らしを 1 回したあと、10 回ずつ測って中央値を取ったのだ",
+        "毎回チェックサムを正解と照合して、計算がずれていないかも確かめたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>3 本のプログラムと測り方</text><rect x='60' y='120' width='360' height='200' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='240' y='190' font-size='30' font-weight='bold' text-anchor='middle'>マンデルブロ集合</text><text x='240' y='245' font-size='26' text-anchor='middle' fill='#64748b'>400 × 300 画素</text><text x='240' y='290' font-size='26' text-anchor='middle' fill='#64748b'>最大 400 回の反復</text><rect x='460' y='120' width='360' height='200' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='640' y='190' font-size='30' font-weight='bold' text-anchor='middle'>粒子の重力計算</text><text x='640' y='245' font-size='26' text-anchor='middle' fill='#64748b'>160 個</text><text x='640' y='290' font-size='26' text-anchor='middle' fill='#64748b'>150 ステップ</text><rect x='860' y='120' width='360' height='200' rx='14' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='1040' y='190' font-size='30' font-weight='bold' text-anchor='middle'>ライフゲーム</text><text x='1040' y='245' font-size='26' text-anchor='middle' fill='#64748b'>128 × 128 マス</text><text x='1040' y='290' font-size='26' text-anchor='middle' fill='#64748b'>100 世代、整数だけ</text><rect x='60' y='400' width='260' height='90' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='190' y='455' font-size='28' text-anchor='middle'>慣らし 1 回</text><rect x='400' y='400' width='260' height='90' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='530' y='455' font-size='28' text-anchor='middle'>本番 10 回</text><rect x='740' y='400' width='260' height='90' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='870' y='455' font-size='28' text-anchor='middle'>中央値を取る</text><line x1='320' y1='445' x2='396' y2='445' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='660' y1='445' x2='736' y2='445' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='60' y='550' width='1160' height='100' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='612' font-size='30' text-anchor='middle'>毎回チェックサムを正解と照合、違えば停止</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "3 本のプログラムと計測の手順",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "demo-build-crash",
+      "kind": "demo",
+      "heading": "ビルドで落ちる",
+      "lines": [
+        "まず、固定したコミットと gcc や Node の版を確かめているのだ",
+        "次に Makefile どおりにビルドして、何もしないプログラムを動かすのだ",
+        "すると終了コード 139、セグメンテーション違反で落ちたのだ",
+        "チャー型を符号付きにする指定を足して、ビルドし直したのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-1",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "why-vm-crashed",
+      "kind": "diagram",
+      "heading": "落ちた理由",
+      "lines": [
+        "原因は、ファイルの終わりの印、EOF の比べ方なのだ",
+        "EOF はマイナス 1 で、それをチャー型に入れて比べているのだ",
+        "アーム 64 の Linux ではチャー型が符号なしなので、255 になるのだ",
+        "終わりに気づかず読み続けて壊れるので、符号付きにする指定で直したのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>arm64 で VM が落ちた理由</text><rect x='60' y='110' width='1160' height='80' rx='10' fill='#f1f5f9'/><text x='90' y='162' font-size='28'>char c;   while ((c = fgetc(fd)) != EOF)</text><text x='330' y='260' font-size='30' font-weight='bold' text-anchor='middle'>x86（char は符号付き）</text><rect x='60' y='290' width='540' height='80' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='330' y='342' font-size='28' text-anchor='middle'>EOF は -1 のまま</text><line x1='330' y1='370' x2='330' y2='416' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='60' y='420' width='540' height='80' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='330' y='472' font-size='28' text-anchor='middle'>終端に気づいて止まる</text><text x='950' y='260' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>arm64 Linux（符号なし）</text><rect x='680' y='290' width='540' height='80' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='2'/><text x='950' y='342' font-size='28' text-anchor='middle'>EOF が 255 になる</text><line x1='950' y1='370' x2='950' y2='416' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='680' y='420' width='540' height='80' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='950' y='472' font-size='28' text-anchor='middle'>読み続けて落ちる</text><text x='640' y='610' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>対処: gcc に -fsigned-char</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "arm64 の Linux で EOF を見落とす仕組み",
+        "after_heading": "試す途中で見つけたこと"
+      }
+    },
+    {
+      "id": "one-expr-many-lines",
+      "kind": "diagram",
+      "heading": "1 つの式が何行にも",
+      "lines": [
+        "中間コードでは、1 つの式が 1 演算ずつ何行にも分かれるのだ",
+        "VM はその 1 行ごとに、命令の種類や型を調べるので時間がかかるのだ",
+        "C に変換したときも同じように分かれているけど、gcc がまとめて消してくれるのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>1 つの式が何行にも</text><rect x='340' y='110' width='600' height='80' rx='10' fill='#f1f5f9'/><text x='640' y='162' font-size='30' text-anchor='middle'>y = 2 * x * y + y0</text><line x1='640' y1='190' x2='640' y2='236' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='340' y='240' width='600' height='190' rx='10' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='910' y='285' font-size='26' text-anchor='end' fill='#64748b'>中間コード</text><text x='380' y='295' font-size='28'>cast  r9  2</text><text x='380' y='345' font-size='28'>mul  r9  r9  x</text><text x='380' y='395' font-size='28'>mul  r9  r9  y  …</text><line x1='500' y1='430' x2='334' y2='496' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='780' y1='430' x2='946' y2='496' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><rect x='60' y='500' width='540' height='160' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='330' y='555' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>VM</text><text x='330' y='615' font-size='28' text-anchor='middle'>1 行ごとに種類を調べる</text><rect x='680' y='500' width='540' height='160' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='950' y='555' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>C に変換 + gcc</text><text x='950' y='615' font-size='28' text-anchor='middle'>一時変数をまとめて消す</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 つの式が中間コードで何行にも分かれる",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-vm-bench",
+      "kind": "demo",
+      "heading": "VM で計測",
+      "lines": [
+        "4 本を中間コードに変換するのは、マンデルブロ集合で 35 ミリ秒ほどなのだ",
+        "続いて、マンデルブロ集合のループの中間コードを表示しているのだ",
+        "VM で 4 本を 11 回ずつ動かすと、マンデルブロ集合は中央値で約 6 秒なのだ",
+        "最後の行で、すべての出力が正解と一致したと分かるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-compiled-bench",
+      "kind": "demo",
+      "heading": "5 通りで計測",
+      "lines": [
+        "今度は C 変換、JS 変換、手書き C、手書き JS など 5 通りで計測するのだ",
+        "C に変換したマンデルブロ集合は、27.2 ミリ秒で終わっているのだ",
+        "まとめの表の最後に、6 通りのチェックサムがすべて一致したと出ているのだ",
+        "おまけに、手書き C で反復回数を白黒の絵にして保存したのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "speedup-vs-vm",
+      "kind": "diagram",
+      "heading": "VM との速さの比",
+      "lines": [
+        "VM と比べると、C への変換は 220 倍から 975 倍も速かったのだ",
+        "しかも手書きの C との比は 0.99 から 1.31 倍で、ほぼ同じ速さなのだ",
+        "一方、JS への変換は 2.29 から 4.18 倍にとどまったのだ",
+        "C に変換しても、ビルドの待ち時間は 0.3 秒以下だったのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>VM に比べて何倍速いか</text><line x1='340' y1='120' x2='340' y2='540' stroke='#64748b' stroke-width='2'/><text x='60' y='195' font-size='28'>マンデルブロ</text><rect x='340' y='140' width='158' height='36' fill='#2563eb'/><text x='512' y='168' font-size='26'>220.1 倍</text><rect x='340' y='190' width='6' height='36' fill='#94a3b8'/><text x='360' y='218' font-size='26' fill='#64748b'>2.29 倍</text><text x='60' y='345' font-size='28'>粒子 160 個</text><rect x='340' y='290' width='700' height='36' fill='#2563eb'/><text x='1054' y='318' font-size='26'>974.9 倍</text><rect x='340' y='340' width='6' height='36' fill='#94a3b8'/><text x='360' y='368' font-size='26' fill='#64748b'>4.18 倍</text><text x='60' y='495' font-size='28'>ライフゲーム</text><rect x='340' y='440' width='428' height='36' fill='#2563eb'/><text x='782' y='468' font-size='26'>595.6 倍</text><rect x='340' y='490' width='6' height='36' fill='#94a3b8'/><text x='360' y='518' font-size='26' fill='#64748b'>4.00 倍</text><rect x='340' y='580' width='30' height='30' fill='#2563eb'/><text x='385' y='605' font-size='26'>C に変換</text><rect x='600' y='580' width='30' height='30' fill='#94a3b8'/><text x='645' y='605' font-size='26'>JS に変換</text><text x='60' y='675' font-size='26' fill='#64748b'>手書き C との比は 0.99〜1.31 倍</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "VM に比べた速さ（C 変換と JS 変換）",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "why-js-slow",
+      "kind": "diagram",
+      "heading": "JS 変換が遅い理由",
+      "lines": [
+        "マンデルブロ集合だと、JS 変換は 2,616.1 ミリ秒、手書き JS は 41.5 ミリ秒なのだ",
+        "生成された JS は、すべての関数が非同期になっていたのだ",
+        "ループもジャンプをまねた形で、JIT が最適化しにくそうなのだ",
+        "ただしこれはコードを読んだ推測で、プロファイルは取っていないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>マンデルブロ集合 1 回の時間</text><rect x='60' y='120' width='580' height='70' fill='#f8fafc'/><text x='80' y='166' font-size='28'>Dither VM</text><text x='620' y='166' font-size='28' text-anchor='end'>5,982.9 ms</text><rect x='60' y='200' width='580' height='70' fill='#ffffff'/><text x='80' y='246' font-size='28' fill='#dc2626'>Dither → JS</text><text x='620' y='246' font-size='28' text-anchor='end' fill='#dc2626'>2,616.1 ms</text><rect x='60' y='280' width='580' height='70' fill='#f8fafc'/><text x='80' y='326' font-size='28'>手書き JS</text><text x='620' y='326' font-size='28' text-anchor='end'>41.5 ms</text><rect x='60' y='360' width='580' height='70' fill='#ffffff'/><text x='80' y='406' font-size='28' fill='#2563eb'>Dither → C</text><text x='620' y='406' font-size='28' text-anchor='end' fill='#2563eb'>27.2 ms</text><rect x='60' y='440' width='580' height='70' fill='#f8fafc'/><text x='80' y='486' font-size='28'>手書き C</text><text x='620' y='486' font-size='28' text-anchor='end'>27.5 ms</text><text x='60' y='570' font-size='26' fill='#64748b'>10 回の中央値、起動時間込み</text><rect x='700' y='120' width='520' height='390' rx='16' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='730' y='175' font-size='30' font-weight='bold' fill='#dc2626'>JS 変換が遅い理由</text><text x='730' y='240' font-size='26'>・関数がすべて async</text><text x='730' y='300' font-size='26'>・goto をまねたループ</text><text x='730' y='360' font-size='26'>・数の変換で配列を作る</text><text x='730' y='460' font-size='26' fill='#64748b'>※ 推測、未プロファイル</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "マンデルブロ集合の時間と JS 変換が遅い理由",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "what-numbers-show",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "この数字は、アーム 64 の 2 CPU、1 台のマシンでの結果なのだ",
+        "倍率は、プロセスの起動時間も含めた中央値どうしの比なのだ",
+        "描画や音、GPU、ブラウザ版は動かしていないので、そこは分からないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='60' y='120' width='540' height='540' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='330' y='185' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>示すこと</text><text x='110' y='270' font-size='28'>CPU 計算の速さの差</text><text x='110' y='350' font-size='28'>6 通りの結果の一致</text><text x='110' y='430' font-size='28'>起動込みの時間の比</text><text x='110' y='510' font-size='28'>変換とビルドの時間</text><rect x='680' y='120' width='540' height='540' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='950' y='185' font-size='34' font-weight='bold' text-anchor='middle' fill='#64748b'>示さないこと</text><text x='730' y='270' font-size='28'>x86_64 での結果</text><text x='730' y='350' font-size='28'>描画・音・GPU の速さ</text><text x='730' y='430' font-size='28'>大きな作品での比</text><text x='730' y='510' font-size='28'>JS の遅さの原因の確証</text><text x='330' y='620' font-size='26' text-anchor='middle' fill='#64748b'>arm64・2 CPU の 1 台</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "この計測が示すことと示さないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "CPU で重い計算をするなら、C への変換がとても効くのだ",
+        "JS への変換は、まだ手書き JS より 29 から 63 倍遅いのだ",
+        "浮動小数点の計算を含めて、6 通りのチェックサムはすべて一致したのだ",
+        "アーム 64 のチャー型と、C 版に無いリスト・メイクという 2 つの穴も見つかったのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>まとめ</text><rect x='60' y='120' width='1160' height='100' rx='10' fill='#f8fafc'/><rect x='60' y='120' width='12' height='100' fill='#2563eb'/><text x='110' y='182' font-size='30' font-weight='bold'>C への変換</text><text x='560' y='182' font-size='28' fill='#2563eb'>VM の 220〜975 倍速い</text><rect x='60' y='240' width='1160' height='100' rx='10' fill='#f8fafc'/><rect x='60' y='240' width='12' height='100' fill='#64748b'/><text x='110' y='302' font-size='30' font-weight='bold'>JS への変換</text><text x='560' y='302' font-size='28' fill='#64748b'>VM の 2.3〜4.2 倍どまり</text><rect x='60' y='360' width='1160' height='100' rx='10' fill='#f8fafc'/><rect x='60' y='360' width='12' height='100' fill='#2563eb'/><text x='110' y='422' font-size='30' font-weight='bold'>チェックサム</text><text x='560' y='422' font-size='28' fill='#2563eb'>6 通りすべて一致</text><rect x='60' y='510' width='1160' height='140' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='100' y='560' font-size='30' font-weight='bold' fill='#dc2626'>見つかった穴</text><text x='100' y='615' font-size='28'>arm64 の char 型 / C 版に list.make がない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "学びと見つかった 2 つの穴",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+// Game of Life on a W x H torus, integer only.
+include "std/io"
+include "std/list"
+
+W := 128
+H := 128
+GENS := 100
+
+// list.make(n, 0) would be shorter, but the C backend has no list.make (link error at bc41eb0)
+cur := list[i32]{}
+nxt := list[i32]{}
+for (k := 0; k < W * H; k++) { cur.push(0); nxt.push(0) }
+seed := 12345
+for (k := 0; k < W * H; k++) {
+  seed = (seed * 1103 + 12345) % 65536
+  cur[k] = (seed >> 7) % 3 == 0 ? 1 : 0
+}
+
+for (g := 0; g < GENS; g++) {
+  for (i := 0; i < H; i++) {
+    up := ((i + H - 1) % H) * W
+    me := i * W
+    dn := ((i + 1) % H) * W
+    for (j := 0; j < W; j++) {
+      l := (j + W - 1) % W
+      r := (j + 1) % W
+      s := cur[up + l] + cur[up + j] + cur[up + r] + cur[me + l] + cur[me + r] + cur[dn + l] + cur[dn + j] + cur[dn + r]
+      c := cur[me + j]
+      nxt[me + j] = (s == 3 || (c == 1 && s == 2)) ? 1 : 0
+    }
+  }
+  t := cur
+  cur = nxt
+  nxt = t
+}
+
+pop := 0
+chk := 0
+for (k := 0; k < W * H; k++) {
+  pop += cur[k]
+  chk = (chk * 31 + cur[k] * (k % 97 + 1)) % 1000003
+}
+io.println("life W=%{W} H=%{H} gens=%{GENS} pop=%{pop} chk=%{chk}")

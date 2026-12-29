@@ -1,0 +1,35 @@
+// Mandelbrot: f64, escape-time iteration counts, checksum of all pixels.
+include "std/io"
+
+W := 400
+H := 300
+MAXIT := 400
+
+func mbrot(x0:f64, y0:f64) : i32 {
+  x : f64 = 0
+  y : f64 = 0
+  x2 : f64 = 0
+  y2 : f64 = 0
+  it := 0
+  while (it < MAXIT && x2 + y2 <= 4) {
+    y = 2 * x * y + y0
+    x = x2 - y2 + x0
+    x2 = x * x
+    y2 = y * y
+    it++
+  }
+  return it
+}
+
+sum := 0
+chk := 0
+for (i := 0; i < H; i++) {
+  y0 := (i as f64) * 2.0 / (H as f64) - 1.0
+  for (j := 0; j < W; j++) {
+    x0 := (j as f64) * 3.0 / (W as f64) - 2.0
+    q := mbrot(x0, y0)
+    sum += q
+    chk = (chk * 31 + q) % 1000003
+  }
+}
+io.println("mandel W=%{W} H=%{H} maxit=%{MAXIT} sum=%{sum} chk=%{chk}")

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">1 回の実行にかかった時間（ミリ秒、10 回の中央値、対数目盛）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">左ほど速い。線 = 10 回の最小〜最大。プロセスの起動から終了まで（何もしないプログラムで C 約 1 ms、Node 約 12 ms）</text>
+<circle cx="378" cy="126" r="7" fill="#257de0"/>
+<text x="394.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Dither で書いたもの</text>
+<circle cx="672" cy="126" r="7" fill="#f47230"/>
+<text x="688.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">同じ処理を手で書いたもの</text>
+<text x="50.0" y="183.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">マンデルブロ集合</text>
+<text x="350.0" y="222.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither VM（インタプリタ）</text>
+<line x1="370" y1="216" x2="1100" y2="216" stroke="#e5e5e5"/>
+<line x1="1059.0" y1="216" x2="1062.6" y2="216" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="1059.3" cy="216" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither VM（インタプリタ） マンデルブロ集合: 5982.9 ms</title></circle>
+<text x="1120.0" y="222.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">5,983 ms</text>
+<text x="350.0" y="249.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS（Node）</text>
+<line x1="370" y1="243" x2="1100" y2="243" stroke="#e5e5e5"/>
+<line x1="988.9" y1="243" x2="996.1" y2="243" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="993.7" cy="243" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → JS（Node） マンデルブロ集合: 2616.1 ms</title></circle>
+<text x="1120.0" y="249.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2,616 ms</text>
+<text x="350.0" y="276.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C（gcc -O3）</text>
+<line x1="370" y1="270" x2="1100" y2="270" stroke="#e5e5e5"/>
+<line x1="629.2" y1="270" x2="635.3" y2="270" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="631.8" cy="270" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → C（gcc -O3） マンデルブロ集合: 27.2 ms</title></circle>
+<text x="1120.0" y="276.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">27.2 ms</text>
+<text x="350.0" y="303.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS（Node）</text>
+<line x1="370" y1="297" x2="1100" y2="297" stroke="#e5e5e5"/>
+<line x1="659.8" y1="297" x2="671.5" y2="297" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="665.3" cy="297" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き JS（Node） マンデルブロ集合: 41.5 ms</title></circle>
+<text x="1120.0" y="303.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">41.5 ms</text>
+<text x="350.0" y="330.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C（gcc -O3）</text>
+<line x1="370" y1="324" x2="1100" y2="324" stroke="#e5e5e5"/>
+<line x1="628.0" y1="324" x2="636.9" y2="324" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="632.7" cy="324" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き C（gcc -O3） マンデルブロ集合: 27.5 ms</title></circle>
+<text x="1120.0" y="330.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">27.5 ms</text>
+<text x="50.0" y="354.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">粒子 160 個の重力</text>
+<text x="350.0" y="393.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither VM（インタプリタ）</text>
+<line x1="370" y1="387" x2="1100" y2="387" stroke="#e5e5e5"/>
+<line x1="1029.4" y1="387" x2="1032.1" y2="387" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="1030.2" cy="387" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither VM（インタプリタ） 粒子 160 個の重力: 4143.3 ms</title></circle>
+<text x="1120.0" y="393.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4,143 ms</text>
+<text x="350.0" y="420.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS（Node）</text>
+<line x1="370" y1="414" x2="1100" y2="414" stroke="#e5e5e5"/>
+<line x1="913.2" y1="414" x2="919.9" y2="414" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="916.8" cy="414" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → JS（Node） 粒子 160 個の重力: 991.7 ms</title></circle>
+<text x="1120.0" y="420.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">992 ms</text>
+<text x="350.0" y="447.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C（gcc -O3）</text>
+<line x1="370" y1="441" x2="1100" y2="441" stroke="#e5e5e5"/>
+<line x1="482.6" y1="441" x2="487.2" y2="441" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="484.7" cy="441" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → C（gcc -O3） 粒子 160 個の重力: 4.2 ms</title></circle>
+<text x="1120.0" y="447.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4.2 ms</text>
+<text x="350.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS（Node）</text>
+<line x1="370" y1="468" x2="1100" y2="468" stroke="#e5e5e5"/>
+<line x1="630.0" y1="468" x2="659.0" y2="468" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="641.7" cy="468" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き JS（Node） 粒子 160 個の重力: 30.8 ms</title></circle>
+<text x="1120.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">30.8 ms</text>
+<text x="350.0" y="501.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C（gcc -O3）</text>
+<line x1="370" y1="495" x2="1100" y2="495" stroke="#e5e5e5"/>
+<line x1="458.1" y1="495" x2="466.8" y2="495" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="463.4" cy="495" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き C（gcc -O3） 粒子 160 個の重力: 3.2 ms</title></circle>
+<text x="1120.0" y="501.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">3.2 ms</text>
+<text x="50.0" y="525.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">ライフゲーム</text>
+<text x="350.0" y="564.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither VM（インタプリタ）</text>
+<line x1="370" y1="558" x2="1100" y2="558" stroke="#e5e5e5"/>
+<line x1="998.0" y1="558" x2="1001.3" y2="558" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="999.9" cy="558" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither VM（インタプリタ） ライフゲーム: 2829.2 ms</title></circle>
+<text x="1120.0" y="564.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">2,829 ms</text>
+<text x="350.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS（Node）</text>
+<line x1="370" y1="585" x2="1100" y2="585" stroke="#e5e5e5"/>
+<line x1="886.7" y1="585" x2="893.9" y2="585" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="890.0" cy="585" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → JS（Node） ライフゲーム: 707.2 ms</title></circle>
+<text x="1120.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">707 ms</text>
+<text x="350.0" y="618.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C（gcc -O3）</text>
+<line x1="370" y1="612" x2="1100" y2="612" stroke="#e5e5e5"/>
+<line x1="490.4" y1="612" x2="511.7" y2="612" stroke="#257de0" stroke-width="3" opacity="0.5"/>
+<circle cx="493.5" cy="612" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Dither → C（gcc -O3） ライフゲーム: 4.8 ms</title></circle>
+<text x="1120.0" y="618.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4.8 ms</text>
+<text x="350.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き JS（Node）</text>
+<line x1="370" y1="639" x2="1100" y2="639" stroke="#e5e5e5"/>
+<line x1="620.4" y1="639" x2="632.1" y2="639" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="622.7" cy="639" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き JS（Node） ライフゲーム: 24.3 ms</title></circle>
+<text x="1120.0" y="645.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">24.3 ms</text>
+<text x="350.0" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C（gcc -O3）</text>
+<line x1="370" y1="666" x2="1100" y2="666" stroke="#e5e5e5"/>
+<line x1="479.3" y1="666" x2="495.5" y2="666" stroke="#f47230" stroke-width="3" opacity="0.5"/>
+<circle cx="485.4" cy="666" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>手書き C（gcc -O3） ライフゲーム: 4.3 ms</title></circle>
+<text x="1120.0" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">4.3 ms</text>
+<text x="370.0" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 ms</text>
+<text x="552.5" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<text x="735.0" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<text x="917.5" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">1 秒</text>
+<text x="1100.0" y="706.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10 秒</text>
+</svg>

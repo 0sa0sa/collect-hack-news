@@ -1,0 +1,65 @@
+// Particles: N bodies, 2D gravity (force ~ 1/r) with softening, bouncing walls.
+include "std/io"
+include "std/list"
+
+N := 160
+STEPS := 150
+
+typedef P = {
+  x : f64 = 0
+  y : f64 = 0
+  vx : f64 = 0
+  vy : f64 = 0
+}
+
+ps := list[P]{}
+for (i := 0; i < N; i++) {
+  p := P{}
+  p.x = (((i * 37) % 101) as f64) / 101.0
+  p.y = (((i * 61) % 103) as f64) / 103.0
+  p.vx = ((((i * 17) % 11) - 5) as f64) / 1024.0
+  p.vy = ((((i * 23) % 13) - 6) as f64) / 1024.0
+  ps.push(p)
+}
+
+G : f64 = 1.0 / 65536.0
+EPS : f64 = 1.0 / 1024.0
+DT : f64 = 1.0 / 4.0
+
+for (s := 0; s < STEPS; s++) {
+  for (i := 0; i < N; i++) {
+    a := ps[i]
+    ax : f64 = 0
+    ay : f64 = 0
+    for (j := 0; j < N; j++) {
+      if (j != i) {
+        b := ps[j]
+        dx := b.x - a.x
+        dy := b.y - a.y
+        inv := G / (dx * dx + dy * dy + EPS)
+        ax += dx * inv
+        ay += dy * inv
+      }
+    }
+    a.vx += ax * DT
+    a.vy += ay * DT
+  }
+  for (i := 0; i < N; i++) {
+    a := ps[i]
+    a.x += a.vx * DT
+    a.y += a.vy * DT
+    if (a.x < 0) { a.x = -a.x; a.vx = -a.vx }
+    if (a.x > 1) { a.x = 2 - a.x; a.vx = -a.vx }
+    if (a.y < 0) { a.y = -a.y; a.vy = -a.vy }
+    if (a.y > 1) { a.y = 2 - a.y; a.vy = -a.vy }
+  }
+}
+
+chk := 0
+for (i := 0; i < N; i++) {
+  qx := (ps[i].x * 1000000.0) as i32
+  qy := (ps[i].y * 1000000.0) as i32
+  chk = (chk * 31 + qx) % 1000003
+  chk = (chk * 31 + qy) % 1000003
+}
+io.println("particles N=%{N} steps=%{STEPS} chk=%{chk}")

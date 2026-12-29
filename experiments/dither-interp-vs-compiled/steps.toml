@@ -1,0 +1,95 @@
+# Dither (creative-coding language, commit bc41eb0): the same CPU-only programs run
+# before: interpreted (Dither -> IR -> the Dither VM written in C)
+# after:  compiled (Dither -> C -> gcc, Dither -> JS -> Node), next to hand-written C and JS.
+# Programs: mandel (f64 Mandelbrot), particles (160-body 2D gravity), life (Game of Life),
+# empty (start-up control). Every run's result line must equal progs/expected.txt.
+# `uv run digest term dither-interp-vs-compiled`
+title = "Dither をインタプリタで動かすか、C や JS にコンパイルするか"
+
+[fetch]  # the only phase with network: the official repository at a pinned commit (third_party/pull.sh is never run)
+cmd = [
+  "[ -d /work/cache/dither/.git ] || git clone -q https://github.com/LingDong-/dither-lang /work/cache/dither",
+  "cd /work/cache/dither && git -c advice.detachedHead=false checkout -q bc41eb0a2948fa5b6790639b65f07f9a50130883 && git rev-parse HEAD",
+]
+
+[[side]]
+name = "before"
+title = "インタプリタ: Dither VM で動かす"
+show = ["progs/mandel.dh#L8-L22", "progs/particles.dh#L35-L48"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "固定したコミットと道具を確かめる"
+  cmd = "git -C /work/cache/dither log -1 --format='%H %cs' && gcc --version | head -1 && node --version && uname -m"
+  expect = "bc41eb0a2948fa5b6790639b65f07f9a50130883"
+
+  [[side.step]]
+  title = "Makefile どおりにビルドすると arm64 では VM が落ちる"
+  cmd = "bash tools/try_plain.sh /work/cache/dither"
+  expect = "vm exit=139"
+
+  [[side.step]]
+  title = "-fsigned-char を足して VM と std をビルドする"
+  cmd = "bash tools/build_dither.sh /work/cache/dither /tmp/d -fsigned-char"
+  expect = "built build/vm"
+
+  [[side.step]]
+  title = "4 本を VM 用の中間コードに変換する（各 3 回）"
+  cmd = "python3 tools/compile.py vm /tmp/d /tmp/build results/before/compile-vm.json"
+  expect = "life"
+
+  [[side.step]]
+  title = "中間コード（mbrot 関数のループ）を見る"
+  cmd = '''awk '/^__func_ovld_mbrot/{f=1} f&&/^loopstart/{g=1} g{print; if(++n==22) exit}' /tmp/build/mandel.dsm'''
+  expect = "mul"
+
+  [[side.step]]
+  title = "VM で 4 本 × (1 + 10) 回実行し、結果行を照合する"
+  cmd = "python3 tools/bench.py results/before/bench-vm.json 10 'vm=DITHER_ROOT=/tmp/dither /tmp/d/build/vm /tmp/build/{p}.dsm'"
+  expect = "ALL OUTPUTS MATCH"
+
+[[side]]
+name = "after"
+title = "コンパイル: Dither を C と JS に変換して動かす"
+show = ["progs/mandel.c#L7-L18", "progs/mandel.js#L3-L13"]
+artifacts = ["results/after/*.json", "results/after/*.pgm"]
+
+  [[side.step]]
+  title = "同じフラグで Dither をビルドし直す"
+  cmd = "bash tools/build_dither.sh /work/cache/dither /tmp/d -fsigned-char"
+  expect = "built build/vm"
+
+  [[side.step]]
+  title = "Dither → C → gcc -O3（各 3 回）"
+  cmd = "python3 tools/compile.py dc /tmp/d /tmp/build results/after/compile-dc.json"
+  expect = "life"
+
+  [[side.step]]
+  title = "Dither → JavaScript（各 3 回）"
+  cmd = "python3 tools/compile.py dj /tmp/d /tmp/build results/after/compile-dj.json"
+  expect = "life"
+
+  [[side.step]]
+  title = "手書きの C を gcc -O3 でビルドする（対照つき）"
+  cmd = "python3 tools/compile.py c /tmp/d /tmp/build results/after/compile-c.json && python3 tools/compile.py c-default /tmp/d /tmp/build results/after/compile-c-default.json"
+  expect = "c-default"
+
+  [[side.step]]
+  title = "Dither が出した C（mbrot 関数のループ）を見る"
+  cmd = '''awk '/mbrot.*[{]$/{f=1} f&&/loopstart/{g=1} g{print; if(++n==22) exit}' /tmp/build/mandel.dc.c | cut -c1-94'''
+  expect = "OP_MUL"
+
+  [[side.step]]
+  title = "5 通りで 4 本 × (1 + 10) 回実行し、結果行を照合する"
+  cmd = "python3 tools/bench.py results/after/bench-compiled.json 10 'dither-c=/tmp/build/{p}.dc' 'dither-js=node /tmp/build/{p}.dj.js' 'c=/tmp/build/{p}.c.bin' 'c-default=/tmp/build/{p}.c-default.bin' 'js=node progs/{p}.js'"
+  expect = "ALL OUTPUTS MATCH"
+
+  [[side.step]]
+  title = "インタプリタとコンパイルの結果をまとめて突き合わせる"
+  cmd = "python3 tools/compare.py /tmp/ws-before/results/before results/after"
+  expect = "checksums: all 6 implementations agree"
+
+  [[side.step]]
+  title = "手書き C で、同じ反復回数を絵にして保存する"
+  cmd = "/tmp/build/mandel.c.bin results/after/mandel.pgm && head -c 15 results/after/mandel.pgm | head -2"
+  expect = "400 300"

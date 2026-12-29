@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ビルドにかかる時間と、できるものの大きさ（3 回の中央値）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">左: コマンド全体の時間（Node の起動を含む）。右: できたファイル（C は実行ファイル、他はテキスト）</text>
+<circle cx="378" cy="126" r="7" fill="#257de0"/>
+<text x="394.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">Dither で書いたもの</text>
+<circle cx="672" cy="126" r="7" fill="#f47230"/>
+<text x="688.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">同じ処理を手で書いたもの</text>
+<text x="370.0" y="175.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">ビルド時間</text>
+<text x="860.0" y="175.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">生成物の大きさ</text>
+<text x="50.0" y="208.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">マンデルブロ集合</text>
+<text x="350.0" y="250.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → VM 用の中間コード</text>
+<rect x="370" y="235" width="40.1" height="18" rx="4" fill="#257de0"/>
+<text x="420.1" y="250.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">35 ms</text>
+<rect x="860" y="235" width="21.1" height="18" rx="4" fill="#257de0"/>
+<text x="891.1" y="250.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">5.1 KB</text>
+<text x="350.0" y="282.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS</text>
+<rect x="370" y="267" width="40.7" height="18" rx="4" fill="#257de0"/>
+<text x="420.7" y="282.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">35 ms</text>
+<rect x="860" y="267" width="47.6" height="18" rx="4" fill="#257de0"/>
+<text x="917.6" y="282.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">11.5 KB</text>
+<text x="350.0" y="314.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C → gcc</text>
+<rect x="370" y="299" width="251.9" height="18" rx="4" fill="#257de0"/>
+<text x="631.9" y="314.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">218 ms</text>
+<rect x="860" y="299" width="297.3" height="18" rx="4" fill="#257de0"/>
+<text x="1167.3" y="314.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">71.6 KB</text>
+<text x="350.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C → gcc</text>
+<rect x="370" y="331" width="22.8" height="18" rx="4" fill="#f47230"/>
+<text x="402.8" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">20 ms</text>
+<rect x="860" y="331" width="286.2" height="18" rx="4" fill="#f47230"/>
+<text x="1156.2" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">68.9 KB</text>
+<text x="50.0" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">ライフゲーム</text>
+<text x="350.0" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → VM 用の中間コード</text>
+<rect x="370" y="409" width="60.2" height="18" rx="4" fill="#257de0"/>
+<text x="440.2" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">52 ms</text>
+<rect x="860" y="409" width="39.1" height="18" rx="4" fill="#257de0"/>
+<text x="909.1" y="424.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">9.4 KB</text>
+<text x="350.0" y="456.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → JS</text>
+<rect x="370" y="441" width="68.7" height="18" rx="4" fill="#257de0"/>
+<text x="448.7" y="456.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">60 ms</text>
+<rect x="860" y="441" width="70.2" height="18" rx="4" fill="#257de0"/>
+<text x="940.2" y="456.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">16.9 KB</text>
+<text x="350.0" y="488.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Dither → C → gcc</text>
+<rect x="370" y="473" width="330.0" height="18" rx="4" fill="#257de0"/>
+<text x="710.0" y="488.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">286 ms</text>
+<rect x="860" y="473" width="300.0" height="18" rx="4" fill="#257de0"/>
+<text x="1170.0" y="488.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">72.2 KB</text>
+<text x="350.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">手書き C → gcc</text>
+<rect x="370" y="505" width="30.0" height="18" rx="4" fill="#f47230"/>
+<text x="410.0" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">26 ms</text>
+<rect x="860" y="505" width="285.6" height="18" rx="4" fill="#f47230"/>
+<text x="1155.6" y="520.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">68.7 KB</text>
+</svg>

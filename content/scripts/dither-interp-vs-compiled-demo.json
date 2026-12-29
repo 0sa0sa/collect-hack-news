@@ -1,0 +1,195 @@
+{
+  "title": "Dither をインタプリタと C・JS 変換で比べる（ターミナル録画の解説）",
+  "scenes": [
+    {
+      "id": "check-commit-tools",
+      "kind": "demo",
+      "heading": "コミットと道具の確認",
+      "lines": [
+        "まずはインタプリタ側で、Dither VM で動かす手順なのだ。",
+        "最初の出力でコミットと gcc 13.3、Node 24、CPU が aarch64 だと確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "plain-build-crash",
+      "kind": "demo",
+      "heading": "そのままでは VM が落ちる",
+      "lines": [
+        "次は Makefile どおりにビルドして、何もしないプログラムを VM に渡すのだ。",
+        "出力にセグメンテーション違反と、終了コード139が出たのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "signed-char-build-ir",
+      "kind": "demo",
+      "heading": "直してから中間コードへ",
+      "lines": [
+        "下の3行が原因の箇所で、arm64 では char が符号なしなのだ。",
+        "そこで -fsigned-char を足してビルドすると、VM ができたのだ。",
+        "続いて4本を中間コードに変換するのだ。マンデルブロは34.8ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "read-ir",
+      "kind": "demo",
+      "heading": "中間コードを見る",
+      "lines": [
+        "これがマンデルブロのループの中間コードなのだ。",
+        "1行に1命令で、定数4も cast の行で毎回 f64 に変えているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "bench-vm",
+      "kind": "demo",
+      "heading": "VM で計測する",
+      "lines": [
+        "VM で4本を、慣らし1回と本番10回ずつ走らせるのだ。実時間で143秒なのだ。",
+        "中央値はマンデルブロ5982.9、粒子4143.3ミリ秒なのだ。",
+        "最後の行で、全部の出力が正解ファイルと一致したと分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "Before のまとめ",
+      "lines": [
+        "ここまでがインタプリタ側のまとめなのだ。",
+        "次は同じソースを、C と JavaScript に変換して動かすのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-dither-to-c",
+      "kind": "demo",
+      "heading": "C に変換してビルド",
+      "lines": [
+        "まず同じ -fsigned-char の指定で、Dither をビルドし直すのだ。",
+        "次は Dither から C を作り、gcc の最適化つきでビルドするのだ。",
+        "マンデルブロは218.5ミリ秒、生成された C は991行あるのだ。",
+        "それでも待ち時間は0.3秒以下なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "build-js-and-hand-c",
+      "kind": "demo",
+      "heading": "JS 変換と手書き C",
+      "lines": [
+        "こちらは JavaScript への変換で、マンデルブロは35.3ミリ秒なのだ。",
+        "次に、物差しにする手書きの C をビルドするのだ。",
+        "FMA へのまとめを許す版も、対照として一緒に作るのだ。",
+        "手書き C のビルドは20ミリ秒前後で終わるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "read-generated-c",
+      "kind": "demo",
+      "heading": "生成された C を見る",
+      "lines": [
+        "これが Dither が出した C のループなのだ。",
+        "中間コードと同じ形だけど、gcc が一時変数をまとめて消してくれるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "bench-compiled",
+      "kind": "demo",
+      "heading": "5 通りで計測する",
+      "lines": [
+        "5通りの実装で4本を11回ずつ走らせ、結果行を照合するのだ。",
+        "マンデルブロは、C への変換が27.2、手書き C が27.5ミリ秒なのだ。",
+        "JS への変換は2616.1ミリ秒で、手書き JS の41.5よりずっと遅いのだ。",
+        "何もしない対照では、Node の起動だけで約12ミリ秒かかっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "compare-all",
+      "kind": "demo",
+      "heading": "全体の突き合わせ",
+      "lines": [
+        "倍率の表を見るのだ。C への変換は VM の220.1倍から974.9倍速いのだ。",
+        "JS への変換は、2.29倍から4.18倍にとどまったのだ。",
+        "最後の行で、6通りのチェックサムが全部一致したと分かるのだ。",
+        "仕上げに手書き C で、反復回数を絵として保存したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "C に変換すれば、手書き C とほぼ同じ速さになったのだ。",
+        "ただし arm64 では、-fsigned-char を忘れないでほしいのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}
