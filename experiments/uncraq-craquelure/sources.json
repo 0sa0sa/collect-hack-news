@@ -1,0 +1,30 @@
+{
+ "model": {
+  "page": "https://omalled.com/projects/apps/uncraq/",
+  "note": "Fetched from the author's page as the browser does (inference.js loads ./model/float.onnx with ./model/weights.bin as external data). The page ships NAFNet's MIT/Apache notices next to the model but states no license for the fine-tuned weights, so they are used locally only and never copied into the repository or the site.",
+  "files": [
+   {"url": "https://omalled.com/projects/apps/uncraq/model/float.onnx", "path": "model/float.onnx", "bytes": 155083, "sha256": "7d3610e052ed56b292dcf170dab09fcd91f39616981d7cdd6e8644c50bb903cd"},
+   {"url": "https://omalled.com/projects/apps/uncraq/model/weights.bin", "path": "model/weights.bin", "bytes": 58319430, "sha256": "45d1944b6224386eaa5b9c64b061fe7eed28d2f05dcd3e9707be18c2895fabaf"},
+   {"url": "https://omalled.com/projects/apps/uncraq/model/NAFNet-LICENSE.txt", "path": "model/NAFNet-LICENSE.txt", "bytes": 12466, "sha256": "a29ecef3456149898f08e4c71b11b33e7d333664e087bc212e84e18ddd6599ad"},
+   {"url": "https://omalled.com/projects/apps/uncraq/inference.js", "path": "web/inference.js", "bytes": 3791, "sha256": "bd2937a1cb142cff2cefeb1b5fcdfad6e38e2f9302840e3560ca2b9ec40b567c"}
+  ]
+ },
+ "ort_web": {
+  "note": "ONNX Runtime Web 1.31.1 from the npm registry (MIT). The page's runtime/ort.min.mjs, ort-wasm-simd-threaded.jsep.mjs and .wasm are byte-identical to dist/ in this tarball (checked 2026-12-30).",
+  "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+  "path": "npm/onnxruntime-web-1.31.1.tgz",
+  "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
+  "sha256": "bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c",
+  "extract": {"package/dist/ort.min.mjs": "52a134dde25935f0b3d31aae963f5b858583cd356c5ba05a0c50cc62eb786d72",
+              "package/dist/ort-wasm-simd-threaded.jsep.mjs": "7838b4b2e77d6f1a739cd0de800e7f18a089328b365e6af4d416a88a94fd7fd3",
+              "package/dist/ort-wasm-simd-threaded.jsep.wasm": "5ab8361783822d02a57d1e97cf2514bceb451a628f2b29ae0d7b6e618201ff8f"}
+ },
+ "paintings": [
+  {"key": "sargent", "title": "John Singer Sargent, Carnation, Lily, Lily, Rose (c. 1885)", "page": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation,_Lily,_Lily,_Rose_-_Google_Art_Project.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/John_Singer_Sargent_-_Carnation%2C_Lily%2C_Lily%2C_Rose_-_Google_Art_Project.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 8693239, "sha1": "56221d562644603a2cd3894f962e7bc1f0d7058e", "sha256": "a1f95a3eb6461910ab2673dd47a5e8936cf4702c8d610931c675a7d12ba4c536"},
+  {"key": "monet", "title": "Claude Monet, Water Lilies (1906)", "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 1649097, "sha1": "9a5ddf324e6befa75bd86ea63b877054cfaff673", "sha256": "377b80d30c8ad7afb0e55cae9c4532d99d6260876a1385f4226d8f84bcaadcf2"},
+  {"key": "vangogh", "title": "Vincent van Gogh, Wheatfield with Crows (1890)", "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheatfield_with_crows_-_Google_Art_Project.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Vincent_van_Gogh_-_Wheatfield_with_crows_-_Google_Art_Project.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 2936175, "sha1": "fff411c81d9177430ea02fa10492a7e144c3bc19", "sha256": "d10e8e1e8336a131e0c35ffa5fd230c022f37c6cbfa06779b5d9ea67cc90f03a"},
+  {"key": "caillebotte", "title": "Gustave Caillebotte, Paris Street; Rainy Day (1877)", "page": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 5370449, "sha1": "78f7abf3d8d571d8090693e3d539300f95755449", "sha256": "e7e4dd6c3ff799538a1873c1e90df17c96cf9375d67e8a6947cc96efcfc9c45a"},
+  {"key": "cassatt", "title": "Mary Cassatt, The Child's Bath (1893)", "page": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 3170157, "sha1": "0a3e6a9a3dbdd759ab11a8545712c076daa19d7a", "sha256": "b08c675421916e3897298dfd7c6380ecffcbe2a886677ee9932596e0edabcd3f"},
+  {"key": "vermeer", "title": "Johannes Vermeer, Girl with a Pearl Earring (c. 1665), real craquelure, qualitative only", "page": "https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg", "license": "Public domain (Wikimedia Commons)", "bytes": 6229244, "sha1": "825dda3ae17fa7d43edde3cb75b6d81baf6ed616", "sha256": "4eb0ba1450bb63f9fc2cf6c3a214a0ae5aa8658ffc31476edf8105afc99b3f8a"}
+ ]
+}

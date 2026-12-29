@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">512×512 の 1 枚にかかる時間（秒、10 回の中央値。括弧は最小〜最大）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">Uncraq は 384×384 のタイル 4 枚に分けて処理。モデルの読み込みは含まない。2 CPU のサンドボックス</text>
+<line x1="470.0" y1="150" x2="470.0" y2="560" stroke="#e5e5e5"/>
+<text x="470.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="575.0" y1="150" x2="575.0" y2="560" stroke="#e5e5e5"/>
+<text x="575.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<line x1="680.0" y1="150" x2="680.0" y2="560" stroke="#e5e5e5"/>
+<text x="680.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<line x1="785.0" y1="150" x2="785.0" y2="560" stroke="#e5e5e5"/>
+<text x="785.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<line x1="890.0" y1="150" x2="890.0" y2="560" stroke="#e5e5e5"/>
+<text x="890.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="995.0" y1="150" x2="995.0" y2="560" stroke="#e5e5e5"/>
+<text x="995.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="1100.0" y1="150" x2="1100.0" y2="560" stroke="#e5e5e5"/>
+<text x="1100.0" y="586.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="1100.0" y="612.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">秒</text>
+<text x="454.0" y="197.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Telea＋推定マスク（1 スレッド）</text>
+<rect x="470" y="174" width="2.0" height="32" rx="4" fill="#257de0"><title>Telea＋推定マスク（1 スレッド）: 0.017 秒</title></rect>
+<text x="482.0" y="197.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">16.7 ms</text>
+<text x="454.0" y="307.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Uncraq onnxruntime CPU 2 スレッド</text>
+<rect x="470" y="284" width="126.8" height="32" rx="4" fill="#f47230"><title>Uncraq onnxruntime CPU 2 スレッド: 2.414 秒</title></rect>
+<text x="606.8" y="307.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">2.41 秒（2.36〜2.49）</text>
+<text x="454.0" y="417.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Uncraq onnxruntime CPU 1 スレッド</text>
+<rect x="470" y="394" width="238.5" height="32" rx="4" fill="#f47230"><title>Uncraq onnxruntime CPU 1 スレッド: 4.543 秒</title></rect>
+<text x="718.5" y="417.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">4.54 秒（4.33〜5.57）</text>
+<text x="454.0" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Uncraq ブラウザ WASM 1 スレッド</text>
+<rect x="470" y="504" width="497.2" height="32" rx="4" fill="#f47230"><title>Uncraq ブラウザ WASM 1 スレッド: 9.471 秒</title></rect>
+<text x="977.2" y="527.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">9.47 秒（9.15〜10.63）</text>
+<text x="50.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="start" font-weight="400">ブラウザは Chromium 145.0.7632.0、ONNX Runtime Web 1.31.1。モデル読み込み込みでは 10.63 秒。WebGPU は使っていない</text>
+</svg>

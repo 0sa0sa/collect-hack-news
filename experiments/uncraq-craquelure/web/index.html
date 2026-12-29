@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Uncraq bench harness</title>
+<!-- Our harness, not the author's page: it does what the page's main.js does on "Remove cracks"
+     (canvas -> RGBA bytes -> a fresh module worker running the page's inference.js -> result bytes),
+     and reports the worker's own `seconds` (tiles only) and the wall time including model load. -->
+<script type="module">
+window.runOnce = async (url, wantPixels) => {
+  const im = new Image(); im.src = url; await im.decode();
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0);
+  const {data} = ctx.getImageData(0, 0, c.width, c.height);
+  const t0 = performance.now();
+  const worker = new Worker('./wasm-only.js', {type: 'module'});
+  const d = await new Promise((resolve, reject) => {
+    worker.onerror = e => reject(new Error(e.message || 'worker error'));
+    worker.onmessage = ({data: m}) => {
+      if (m.ready) { worker.postMessage({data, width: c.width, height: c.height}, [data.buffer]); return; }
+      if (m.error) { reject(new Error(m.error)); return; }
+      if (m.result) resolve(m);
+    };
+  });
+  const wall = (performance.now() - t0) / 1000;
+  worker.terminate();
+  let pixels = null;
+  if (wantPixels) {
+    let s = ''; const b = new Uint8Array(d.result.buffer);
+    for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    pixels = btoa(s);
+  }
+  return {backend: d.backend, seconds: d.seconds, wall, width: d.width, height: d.height, pixels,
+          ua: navigator.userAgent, cores: navigator.hardwareConcurrency};
+};
+window.harnessReady = true;
+</script>

@@ -1,0 +1,221 @@
+{
+  "title": "古い絵のひびを消すアンクラックを、正解付きの20枚で採点した",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "古い絵のひびを消す",
+      "lines": [
+        "古い油絵のひび割れを、エーアイで消すアンクラックを採点したのだ。",
+        "正解付きの二十枚で、古典的な穴埋めと比べてみたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "premise-crack",
+      "kind": "diagram",
+      "heading": "ひびと穴埋め",
+      "lines": [
+        "古い油絵の表面には、クラクリュールという細かいひびの網ができるのだ。",
+        "古典的なやり方は、まずひびの位置をマスクという白黒画像で示すのだ。",
+        "そこを周りの色から埋めるのが、テレア法という穴埋めなのだ。",
+        "アンクラックはマスクを受け取らず、絵だけを見てひびを判断するのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>ひびと穴埋めのしくみ</text><rect x='60' y='160' width='340' height='230' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><polyline points='80,200 160,250 140,330 220,370' fill='none' stroke='#0f172a' stroke-width='4'/><polyline points='160,250 280,230 380,280' fill='none' stroke='#0f172a' stroke-width='4'/><polyline points='280,230 300,340 380,360' fill='none' stroke='#0f172a' stroke-width='4'/><rect x='470' y='160' width='340' height='230' rx='12' fill='#0f172a'/><polyline points='490,200 570,250 550,330 630,370' fill='none' stroke='#ffffff' stroke-width='6'/><polyline points='570,250 690,230 790,280' fill='none' stroke='#ffffff' stroke-width='6'/><polyline points='690,230 710,340 790,360' fill='none' stroke='#ffffff' stroke-width='6'/><rect x='880' y='160' width='340' height='230' rx='12' fill='#e2e8f0' stroke='#2563eb' stroke-width='3'/><line x1='405' y1='275' x2='462' y2='275' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='815' y1='275' x2='872' y2='275' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><text x='230' y='440' font-size='28' fill='#0f172a' text-anchor='middle'>ひび入りの絵</text><text x='640' y='440' font-size='28' fill='#0f172a' text-anchor='middle'>マスク（埋める所）</text><text x='1050' y='440' font-size='28' fill='#0f172a' text-anchor='middle'>周りの色で埋める</text><rect x='60' y='500' width='1160' height='80' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='90' y='552' font-size='30' fill='#64748b'>テレア法：マスクを自分で用意する</text><rect x='60' y='600' width='1160' height='80' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='90' y='652' font-size='30' fill='#2563eb'>アンクラック：絵だけを見てひびを判断する</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "ひび・マスク・穴埋めの関係",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-metrics",
+      "kind": "diagram",
+      "heading": "正解付きで採点する",
+      "lines": [
+        "直した絵が元にどれだけ近いかは、正解の絵があって初めて測れるのだ。",
+        "そこで、ひびのない絵にひびを合成して、正解付きの問題を作ったのだ。",
+        "物差しはPSNRとSSIM。PSNRは高いほど近く、SSIMは1で完全一致なのだ。",
+        "ひびの上と外で、色のずれの平均も別々に測ったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><defs><marker id='b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>正解付きの問題を作る</text><rect x='50' y='150' width='250' height='110' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='175' y='215' font-size='28' fill='#0f172a' text-anchor='middle'>元の絵（正解）</text><rect x='360' y='150' width='250' height='110' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='485' y='215' font-size='28' fill='#0f172a' text-anchor='middle'>ひびを合成</text><rect x='670' y='150' width='250' height='110' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='795' y='215' font-size='28' fill='#0f172a' text-anchor='middle'>修復する</text><rect x='980' y='150' width='250' height='110' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='1105' y='215' font-size='28' fill='#0f172a' text-anchor='middle'>正解と比べる</text><line x1='303' y1='205' x2='352' y2='205' stroke='#64748b' stroke-width='4' marker-end='url(#b)'/><line x1='613' y1='205' x2='662' y2='205' stroke='#64748b' stroke-width='4' marker-end='url(#b)'/><line x1='923' y1='205' x2='972' y2='205' stroke='#64748b' stroke-width='4' marker-end='url(#b)'/><rect x='50' y='360' width='360' height='260' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='230' y='460' font-size='44' fill='#2563eb' text-anchor='middle' font-weight='bold'>PSNR</text><text x='230' y='540' font-size='28' fill='#0f172a' text-anchor='middle'>高いほど近い</text><rect x='460' y='360' width='360' height='260' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='640' y='460' font-size='44' fill='#2563eb' text-anchor='middle' font-weight='bold'>SSIM</text><text x='640' y='540' font-size='28' fill='#0f172a' text-anchor='middle'>1で完全一致</text><rect x='870' y='360' width='360' height='260' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='1050' y='460' font-size='40' fill='#2563eb' text-anchor='middle' font-weight='bold'>平均絶対差</text><text x='1050' y='540' font-size='28' fill='#0f172a' text-anchor='middle'>0〜255のずれ</text><text x='1050' y='585' font-size='26' fill='#64748b' text-anchor='middle'>ひびの上と外で別々</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "合成ひびで正解付きのテスト画像を作り、3つの物差しで測る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "what-is-uncraq",
+      "kind": "diagram",
+      "heading": "アンクラックとは",
+      "lines": [
+        "アンクラックは、写真のノイズ取り用のナフネットを追加学習したモデルなのだ。",
+        "オニキス形式の約五十八メガバイトの重みを、ブラウザの中で動かすのだ。",
+        "作者のページには見比べる画像はあるけど、数字はなかったのだ。",
+        "だから、元の絵にどれだけ忠実かを数字で確かめることにしたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>アンクラックとは</text><line x1='80' y1='300' x2='1200' y2='300' stroke='#cbd5e1' stroke-width='6'/><rect x='40' y='240' width='270' height='120' rx='60' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='175' y='310' font-size='28' fill='#0f172a' text-anchor='middle'>ナフネット</text><rect x='345' y='240' width='280' height='120' rx='60' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='485' y='310' font-size='26' fill='#0f172a' text-anchor='middle'>ひび消しに追加学習</text><rect x='660' y='240' width='270' height='120' rx='60' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='795' y='300' font-size='26' fill='#0f172a' text-anchor='middle'>オニキス形式</text><text x='795' y='336' font-size='26' fill='#64748b' text-anchor='middle'>約58MB</text><rect x='965' y='240' width='270' height='120' rx='60' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1100' y='310' font-size='28' fill='#2563eb' text-anchor='middle'>ブラウザで実行</text><text x='1100' y='405' font-size='26' fill='#64748b' text-anchor='middle'>WASM / WebGPU</text><text x='175' y='405' font-size='26' fill='#64748b' text-anchor='middle'>ノイズ取り用</text><text x='485' y='405' font-size='26' fill='#64748b' text-anchor='middle'>マスクは不要</text><rect x='240' y='490' width='800' height='130' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='640' y='545' font-size='30' fill='#dc2626' text-anchor='middle'>ページに見比べる画像はあるが数字はない</text><text x='640' y='595' font-size='28' fill='#0f172a' text-anchor='middle'>→ 正解付きの画像で採点する</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "アンクラックの成り立ちと、今回の問い",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "method",
+      "kind": "diagram",
+      "heading": "比べた4つのやり方",
+      "lines": [
+        "名画五枚から、細かい模様の多い所を四か所ずつ、計二十枚切り出したのだ。",
+        "ひびは細い、中くらい、太く濃いの三種類で、絵の約一割を覆うのだ。",
+        "ビフォーは、ひびを画像処理で見つけて、テレア法で埋めるやり方なのだ。",
+        "アフターは、ひび入りの絵だけをアンクラックに渡すのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>テスト画像と、比べた4つのやり方</text><rect x='60' y='150' width='360' height='500' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='240' y='290' font-size='96' fill='#2563eb' text-anchor='middle' font-weight='bold'>20枚</text><text x='240' y='370' font-size='28' fill='#0f172a' text-anchor='middle'>名画5枚×4か所</text><text x='240' y='420' font-size='26' fill='#64748b' text-anchor='middle'>512×512画素</text><text x='240' y='510' font-size='28' fill='#0f172a' text-anchor='middle'>ひびは3種類</text><text x='240' y='560' font-size='26' fill='#64748b' text-anchor='middle'>細い・中・太く濃い</text><rect x='470' y='150' width='750' height='80' fill='#e2e8f0'/><text x='500' y='202' font-size='28' fill='#0f172a' font-weight='bold'>やり方</text><text x='950' y='202' font-size='28' fill='#0f172a' font-weight='bold'>マスク</text><rect x='470' y='230' width='750' height='105' fill='#ffffff' stroke='#e2e8f0'/><text x='500' y='295' font-size='28' fill='#64748b'>何もしない</text><text x='950' y='295' font-size='28' fill='#64748b'>なし</text><rect x='470' y='335' width='750' height='105' fill='#ffffff' stroke='#e2e8f0'/><text x='500' y='400' font-size='28' fill='#0f172a'>ビフォー：テレア法</text><text x='950' y='400' font-size='28' fill='#0f172a'>画像処理で推定</text><rect x='470' y='440' width='750' height='105' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='500' y='505' font-size='28' fill='#2563eb' font-weight='bold'>アフター：アンクラック</text><text x='950' y='505' font-size='28' fill='#2563eb'>不要</text><rect x='470' y='545' width='750' height='105' fill='#ffffff' stroke='#e2e8f0'/><text x='500' y='610' font-size='28' fill='#64748b'>参考：テレア法</text><text x='950' y='610' font-size='28' fill='#64748b'>正解を使う</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "20枚のテスト画像と、比べた4つのやり方",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "before-mask",
+      "kind": "diagram",
+      "heading": "推定マスクの弱点",
+      "lines": [
+        "ひびを見つける設定は、十五通り試して一番良いものを選んだのだ。",
+        "テスト画像そのもので選んだから、ビフォーに有利な設定なのだ。",
+        "それでも本当のひびの六十一パーセントしか拾えなかったのだ。",
+        "逆に絵の十六・三パーセントをひび扱いして、筆の跡まで埋めてしまうのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>ビフォーのマスクの問題</text><text x='60' y='145' font-size='26' fill='#64748b'>15通りの設定から一番良いものを選んでも</text><text x='60' y='250' font-size='30' fill='#0f172a'>本当のひび</text><rect x='420' y='215' width='70' height='50' fill='#94a3b8'/><text x='510' y='252' font-size='30' fill='#0f172a'>約10%</text><text x='60' y='370' font-size='30' fill='#0f172a'>推定マスクの面積</text><rect x='420' y='335' width='114' height='50' fill='#dc2626'/><text x='554' y='372' font-size='30' fill='#dc2626'>16.3%</text><text x='60' y='490' font-size='30' fill='#0f172a'>ひびを拾えた割合</text><rect x='420' y='455' width='700' height='50' fill='#f1f5f9'/><rect x='420' y='455' width='427' height='50' fill='#2563eb'/><text x='867' y='492' font-size='30' fill='#2563eb'>61%</text><rect x='60' y='570' width='1160' height='90' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='628' font-size='30' fill='#dc2626' text-anchor='middle'>ひびを取りこぼし、筆の跡まで埋めてしまう</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "推定マスクはひびの61%しか拾わず、絵の16.3%を覆う",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "ビフォーの実行",
+      "lines": [
+        "ここではテスト画像を作り、二十枚を三種類のひびに分けているのだ。",
+        "次の表が設定選び。閾値を下げるとひびは拾えるけど点数は下がるのだ。",
+        "最後に二十枚をテレア法で埋めて採点しているのだ。",
+        "モネの絵では、筆の跡まで埋めて、何もしないより点数が下がったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-score",
+      "kind": "demo",
+      "heading": "アンクラックで採点",
+      "lines": [
+        "まずモデルを点検。入出力の形が、ページのものと同じか確かめるのだ。",
+        "一枚目で、ひびの上の誤差が二十三・四五から八・四一に減ったのだ。",
+        "同じ二十枚を直すと、平均は三十二・〇九デシベルになったのだ。",
+        "ひびのない絵を通しても、変化は平均〇・一〇で、ほぼ何もしないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-speed",
+      "kind": "demo",
+      "heading": "速さと照合",
+      "lines": [
+        "CPU版は一スレッドで四・五四秒、二スレッドで二・四一秒なのだ。",
+        "ページと同じ仕組みをブラウザで動かすと、九・四七秒だったのだ。",
+        "ブラウザとパイソン版の出力は、最大でも一段階しか違わなかったのだ。",
+        "最後の表で、すべての方法を並べてまとめているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "psnr-result",
+      "kind": "diagram",
+      "heading": "元の絵への近さ",
+      "lines": [
+        "二十枚の平均は、何もしないと二十五・四〇デシベルなのだ。",
+        "テレア法は二十八・六五、アンクラックは三十二・〇九デシベル。",
+        "差は三・四四デシベルで、二十枚中十九枚でアンクラックが上だったのだ。",
+        "ただ、ひびの位置を正確に知るテレア法の三十六・七六には届かないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>元の絵への近さ（PSNR平均）</text><text x='1220' y='90' font-size='26' fill='#64748b' text-anchor='end'>縦軸は20dBから</text><line x1='110' y1='600' x2='1200' y2='600' stroke='#64748b' stroke-width='2'/><rect x='150' y='492' width='180' height='108' fill='#cbd5e1'/><text x='240' y='475' font-size='32' fill='#0f172a' text-anchor='middle'>25.40</text><rect x='420' y='427' width='180' height='173' fill='#94a3b8'/><text x='510' y='410' font-size='32' fill='#0f172a' text-anchor='middle'>28.65</text><rect x='690' y='358' width='180' height='242' fill='#2563eb'/><text x='780' y='341' font-size='36' fill='#2563eb' text-anchor='middle' font-weight='bold'>32.09</text><rect x='960' y='265' width='180' height='335' fill='#ffffff' stroke='#94a3b8' stroke-width='3' stroke-dasharray='10 6'/><text x='1050' y='248' font-size='32' fill='#64748b' text-anchor='middle'>36.76</text><text x='240' y='645' font-size='26' fill='#0f172a' text-anchor='middle'>何もしない</text><text x='510' y='645' font-size='26' fill='#0f172a' text-anchor='middle'>テレア＋推定</text><text x='780' y='645' font-size='26' fill='#2563eb' text-anchor='middle'>アンクラック</text><text x='1050' y='645' font-size='26' fill='#64748b' text-anchor='middle'>参考：正解マスク</text><rect x='560' y='170' width='340' height='70' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='730' y='216' font-size='28' fill='#2563eb' text-anchor='middle'>20枚中19枚で上</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "PSNR平均。アンクラックはテレア＋推定より3.44dB高い",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "by-style",
+      "kind": "diagram",
+      "heading": "ひびの太さ別",
+      "lines": [
+        "ひびの上に残った誤差を、ひびの太さ別に見てみるのだ。",
+        "細いひびでは、アンクラック八・五三で、テレア法の十二・六三より良いのだ。",
+        "でも太く濃いひびでは十八・八四で、テレア法の十六・五〇より悪いのだ。",
+        "太いひびで点数が高かったのは、ひびの外を壊さなかったからなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>ひびの上に残った誤差（太さ別）</text><text x='60' y='140' font-size='26' fill='#64748b'>低いほど良い</text><rect x='820' y='115' width='30' height='30' fill='#94a3b8'/><text x='862' y='140' font-size='26' fill='#0f172a'>テレア＋推定</text><rect x='1030' y='115' width='30' height='30' fill='#2563eb'/><text x='1072' y='140' font-size='26' fill='#0f172a'>アンクラック</text><line x1='100' y1='600' x2='1200' y2='600' stroke='#64748b' stroke-width='2'/><rect x='160' y='373' width='120' height='227' fill='#94a3b8'/><text x='220' y='358' font-size='28' fill='#0f172a' text-anchor='middle'>12.63</text><rect x='300' y='446' width='120' height='154' fill='#2563eb'/><text x='360' y='431' font-size='28' fill='#2563eb' text-anchor='middle'>8.53</text><rect x='540' y='340' width='120' height='260' fill='#94a3b8'/><text x='600' y='325' font-size='28' fill='#0f172a' text-anchor='middle'>14.47</text><rect x='680' y='374' width='120' height='226' fill='#2563eb'/><text x='740' y='359' font-size='28' fill='#2563eb' text-anchor='middle'>12.58</text><rect x='920' y='303' width='120' height='297' fill='#94a3b8'/><text x='980' y='288' font-size='28' fill='#0f172a' text-anchor='middle'>16.50</text><rect x='1060' y='261' width='120' height='339' fill='#dc2626'/><text x='1120' y='246' font-size='28' fill='#dc2626' text-anchor='middle' font-weight='bold'>18.84</text><text x='290' y='645' font-size='28' fill='#0f172a' text-anchor='middle'>細い</text><text x='670' y='645' font-size='28' fill='#0f172a' text-anchor='middle'>中くらい</text><text x='1050' y='645' font-size='28' fill='#dc2626' text-anchor='middle'>太く濃い</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "太く濃いひびだけ、アンクラックがテレアより悪い",
+        "after_heading": "結果の Before / After"
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "ひびは自作の合成で、作者が学習に使ったひびとは違うのだ。",
+        "ビフォーは手軽な古典的方法の一つで、考えうる最良ではないのだ。",
+        "PSNRやSSIMは、見た目の良さそのものは表さないのだ。",
+        "ジーピーユーがないので、ウェブジーピーユーの速さも測っていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='60' y='140' width='560' height='520' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='205' font-size='34' fill='#2563eb' text-anchor='middle' font-weight='bold'>示すこと</text><text x='100' y='290' font-size='28' fill='#0f172a'>・元の絵により近い</text><text x='100' y='370' font-size='28' fill='#0f172a'>・ひびの外をほぼ変えない</text><text x='100' y='450' font-size='28' fill='#0f172a'>・細いひびはよく消える</text><rect x='660' y='140' width='560' height='520' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='940' y='205' font-size='34' fill='#dc2626' text-anchor='middle' font-weight='bold'>示さないこと</text><text x='700' y='290' font-size='28' fill='#0f172a'>・作者と違う合成ひび</text><text x='700' y='370' font-size='28' fill='#0f172a'>・最良のビフォーではない</text><text x='700' y='450' font-size='28' fill='#0f172a'>・見た目の良さそのもの</text><text x='700' y='530' font-size='28' fill='#0f172a'>・WebGPUの速さ</text><text x='700' y='610' font-size='28' fill='#0f172a'>・ほかの解像度</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の数字で言えることと、言えないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "アンクラックは元の絵に近く、ひびでない所をほとんど変えないのだ。",
+        "ひびのない絵での変化は〇・一〇で、テレア法の約二十分の一なのだ。",
+        "弱点は太く濃いひびで、見た目にもほとんど消えなかったのだ。",
+        "一枚数秒から十秒ほどで、手元で試すには十分な速さなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#f8fafc'/><g font-family='Noto Sans CJK JP, sans-serif'><text x='60' y='90' font-size='40' fill='#0f172a' font-weight='bold'>まとめ</text><rect x='60' y='160' width='360' height='460' rx='14' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><rect x='60' y='160' width='360' height='16' fill='#2563eb'/><text x='240' y='250' font-size='36' fill='#2563eb' text-anchor='middle' font-weight='bold'>強み</text><text x='240' y='340' font-size='28' fill='#0f172a' text-anchor='middle'>ひびの外を</text><text x='240' y='380' font-size='28' fill='#0f172a' text-anchor='middle'>ほぼ変えない</text><text x='240' y='480' font-size='30' fill='#2563eb' text-anchor='middle'>変化 0.10</text><text x='240' y='530' font-size='26' fill='#64748b' text-anchor='middle'>テレアは 2.19</text><rect x='460' y='160' width='360' height='460' rx='14' fill='#ffffff' stroke='#dc2626' stroke-width='3'/><rect x='460' y='160' width='360' height='16' fill='#dc2626'/><text x='640' y='250' font-size='36' fill='#dc2626' text-anchor='middle' font-weight='bold'>弱み</text><text x='640' y='340' font-size='28' fill='#0f172a' text-anchor='middle'>太く濃いひびが</text><text x='640' y='380' font-size='28' fill='#0f172a' text-anchor='middle'>残る</text><text x='640' y='480' font-size='30' fill='#dc2626' text-anchor='middle'>誤差 18.84</text><text x='640' y='530' font-size='26' fill='#64748b' text-anchor='middle'>テレアは 16.50</text><rect x='860' y='160' width='360' height='460' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='3'/><rect x='860' y='160' width='360' height='16' fill='#64748b'/><text x='1040' y='250' font-size='36' fill='#0f172a' text-anchor='middle' font-weight='bold'>速さ</text><text x='1040' y='340' font-size='28' fill='#0f172a' text-anchor='middle'>1枚あたり</text><text x='1040' y='380' font-size='28' fill='#0f172a' text-anchor='middle'>2.41〜9.47秒</text><text x='1040' y='480' font-size='28' fill='#64748b' text-anchor='middle'>テレアは</text><text x='1040' y='530' font-size='28' fill='#64748b' text-anchor='middle'>16.7ミリ秒</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "アンクラックの強み・弱み・速さ",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

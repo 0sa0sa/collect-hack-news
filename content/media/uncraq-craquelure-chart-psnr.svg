@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">元の絵にどれだけ戻ったか（PSNR、dB。高いほど元に近い）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">合成したひびを入れた 20 枚。点が 1 枚ずつ、縦の太線が平均。マスク = 「ここがひび」という印</text>
+<line x1="470.0" y1="140" x2="470.0" y2="565" stroke="#e5e5e5"/>
+<text x="470.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="588.3" y1="140" x2="588.3" y2="565" stroke="#e5e5e5"/>
+<text x="588.3" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<line x1="706.7" y1="140" x2="706.7" y2="565" stroke="#e5e5e5"/>
+<text x="706.7" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">28</text>
+<line x1="825.0" y1="140" x2="825.0" y2="565" stroke="#e5e5e5"/>
+<text x="825.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">32</text>
+<line x1="943.3" y1="140" x2="943.3" y2="565" stroke="#e5e5e5"/>
+<text x="943.3" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">36</text>
+<line x1="1061.7" y1="140" x2="1061.7" y2="565" stroke="#e5e5e5"/>
+<text x="1061.7" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="1180.0" y1="140" x2="1180.0" y2="565" stroke="#e5e5e5"/>
+<text x="1180.0" y="591.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">44</text>
+<text x="1180.0" y="617.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">dB</text>
+<text x="450.0" y="197.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">何もしない（ひび入りのまま）</text>
+<circle cx="683.7" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 27.22 dB</title></circle>
+<circle cx="665.8" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 26.62 dB</title></circle>
+<circle cx="687.7" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 27.36 dB</title></circle>
+<circle cx="711.2" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 28.15 dB</title></circle>
+<circle cx="637.6" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 25.67 dB</title></circle>
+<circle cx="631.6" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 25.46 dB</title></circle>
+<circle cx="650.6" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 26.11 dB</title></circle>
+<circle cx="649.2" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 26.06 dB</title></circle>
+<circle cx="662.1" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 26.49 dB</title></circle>
+<circle cx="668.0" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 26.69 dB</title></circle>
+<circle cx="611.2" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.77 dB</title></circle>
+<circle cx="616.8" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.96 dB</title></circle>
+<circle cx="588.9" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.02 dB</title></circle>
+<circle cx="544.8" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 22.53 dB</title></circle>
+<circle cx="550.7" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 22.73 dB</title></circle>
+<circle cx="558.7" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 23.00 dB</title></circle>
+<circle cx="615.1" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.91 dB</title></circle>
+<circle cx="610.4" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.75 dB</title></circle>
+<circle cx="638.6" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 25.70 dB</title></circle>
+<circle cx="610.5" cy="190" r="8" fill="#9c9c9c" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>何もしない（ひび入りのまま）: 24.75 dB</title></circle>
+<rect x="627.7" y="166" width="4" height="48" rx="2" fill="#191919"/>
+<text x="629.7" y="158.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">平均 25.40</text>
+<text x="450.0" y="312.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">Before: Telea＋推定マスク</text>
+<circle cx="695.5" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 27.62 dB</title></circle>
+<circle cx="748.0" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 29.40 dB</title></circle>
+<circle cx="749.6" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 29.45 dB</title></circle>
+<circle cx="800.0" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 31.15 dB</title></circle>
+<circle cx="587.6" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 23.97 dB</title></circle>
+<circle cx="539.4" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 22.35 dB</title></circle>
+<circle cx="527.2" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 21.93 dB</title></circle>
+<circle cx="489.8" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 20.67 dB</title></circle>
+<circle cx="693.7" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 27.56 dB</title></circle>
+<circle cx="682.6" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 27.19 dB</title></circle>
+<circle cx="683.0" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 27.20 dB</title></circle>
+<circle cx="700.6" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 27.79 dB</title></circle>
+<circle cx="885.4" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 34.04 dB</title></circle>
+<circle cx="820.8" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 31.86 dB</title></circle>
+<circle cx="798.1" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 31.09 dB</title></circle>
+<circle cx="889.5" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 34.18 dB</title></circle>
+<circle cx="811.0" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 31.53 dB</title></circle>
+<circle cx="749.1" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 29.43 dB</title></circle>
+<circle cx="834.9" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 32.34 dB</title></circle>
+<circle cx="830.3" cy="305" r="8" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>Before: Telea＋推定マスク: 32.18 dB</title></circle>
+<rect x="723.8" y="281" width="4" height="48" rx="2" fill="#191919"/>
+<text x="725.8" y="273.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">平均 28.65</text>
+<text x="450.0" y="427.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">After: Uncraq（マスクなし）</text>
+<circle cx="906.4" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 34.75 dB</title></circle>
+<circle cx="872.4" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 33.60 dB</title></circle>
+<circle cx="822.3" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 31.91 dB</title></circle>
+<circle cx="942.0" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 35.95 dB</title></circle>
+<circle cx="744.3" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 29.27 dB</title></circle>
+<circle cx="644.1" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 25.88 dB</title></circle>
+<circle cx="753.6" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 29.59 dB</title></circle>
+<circle cx="718.6" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 28.40 dB</title></circle>
+<circle cx="742.2" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 29.20 dB</title></circle>
+<circle cx="879.2" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 33.83 dB</title></circle>
+<circle cx="765.1" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 29.98 dB</title></circle>
+<circle cx="741.6" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 29.18 dB</title></circle>
+<circle cx="964.1" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 36.70 dB</title></circle>
+<circle cx="827.5" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 32.08 dB</title></circle>
+<circle cx="771.0" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 30.17 dB</title></circle>
+<circle cx="909.2" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 34.85 dB</title></circle>
+<circle cx="883.8" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 33.99 dB</title></circle>
+<circle cx="786.1" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 30.69 dB</title></circle>
+<circle cx="991.9" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 37.64 dB</title></circle>
+<circle cx="888.3" cy="420" r="8" fill="#f47230" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>After: Uncraq（マスクなし）: 34.14 dB</title></circle>
+<rect x="825.7" y="396" width="4" height="48" rx="2" fill="#191919"/>
+<text x="827.7" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">平均 32.09</text>
+<text x="450.0" y="542.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">参考: Telea＋正解マスク</text>
+<circle cx="905.3" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 34.72 dB</title></circle>
+<circle cx="926.7" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 35.44 dB</title></circle>
+<circle cx="962.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 36.63 dB</title></circle>
+<circle cx="1002.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 37.98 dB</title></circle>
+<circle cx="837.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 32.41 dB</title></circle>
+<circle cx="836.3" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 32.38 dB</title></circle>
+<circle cx="817.8" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 31.76 dB</title></circle>
+<circle cx="797.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 31.05 dB</title></circle>
+<circle cx="909.8" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 34.86 dB</title></circle>
+<circle cx="912.4" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 34.95 dB</title></circle>
+<circle cx="904.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 34.67 dB</title></circle>
+<circle cx="927.1" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 35.45 dB</title></circle>
+<circle cx="1093.8" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 41.09 dB</title></circle>
+<circle cx="1056.1" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 39.81 dB</title></circle>
+<circle cx="1063.5" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 40.06 dB</title></circle>
+<circle cx="1074.2" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 40.42 dB</title></circle>
+<circle cx="1057.8" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 39.87 dB</title></circle>
+<circle cx="1056.3" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 39.82 dB</title></circle>
+<circle cx="1111.0" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 41.67 dB</title></circle>
+<circle cx="1066.1" cy="535" r="8" fill="#00b894" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>参考: Telea＋正解マスク: 40.15 dB</title></circle>
+<rect x="963.8" y="511" width="4" height="48" rx="2" fill="#191919"/>
+<text x="965.8" y="503.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">平均 36.76</text>
+</svg>

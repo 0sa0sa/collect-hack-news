@@ -1,0 +1,71 @@
+# Uncraq (a NAFNet fine-tuned to remove craquelure, shipped as ONNX for the browser) against the classical
+# route (find the cracks, then OpenCV Telea inpainting) on the same 20 crops of five public-domain paintings
+# with a synthetic craquelure painted on, scored against the crack-free originals. Same container for both
+# (2 CPUs, 2 GB, --network none). `uv run digest term uncraq-craquelure`.
+title = "ひび割れ（クラクリュール）を AI で消す Uncraq を、古典的なインペインティングと比べる"
+
+[fetch]  # the only phase with network: pinned wheels (version + sha256), then fetch.py (sha256 for every file)
+cmd = ["pip download -q --no-deps --only-binary=:all: --require-hashes -r requirements.txt -d /work/cache/wheels",
+       "python3 fetch.py"]
+
+[[side]]
+name = "before"
+title = "Before: ひびを画像処理で見つけ、OpenCV のインペインティング（Telea 法）で埋める"
+dir = "bench"
+show = ["bench/baseline.py#L21-L31"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v -i -E 'notice|warning|consider'; python3 -c 'import cv2, skimage, onnxruntime; print(\"opencv\", cv2.__version__, \"/ scikit-image\", skimage.__version__, \"/ onnxruntime\", onnxruntime.__version__)'"
+  expect = "onnxruntime 1.31.1"
+
+  [[side.step]]
+  title = "テスト画像を作る: 5 枚の名画から 20 か所を切り出し、ひび模様を合成する（正解とマスク付き）"
+  cmd = "python3 prepare.py"
+  expect = "20 crops of 512x512"
+
+  [[side.step]]
+  title = "ひびを見つける設定（カーネル × 閾値）を 15 通り試し、Before に一番有利なものを選ぶ"
+  cmd = "python3 sweep.py results/before"
+  expect = "wrote /work/out/results/before/sweep.json"
+
+  [[side.step]]
+  title = "20 枚を Telea で埋めて採点する（推定マスク / 正解マスク / 何もしない）"
+  cmd = "python3 baseline.py results/before"
+  expect = "wrote /work/out/results/before/metrics.json"
+
+[[side]]
+name = "after"
+title = "After: Uncraq の ONNX モデル（マスクなし。絵だけを見て直す）"
+dir = "bench"
+show = ["bench/common.py#L58-L74"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v -i -E 'notice|warning|consider'; python3 -c 'import onnxruntime; print(\"onnxruntime\", onnxruntime.__version__)'"
+  expect = "onnxruntime 1.31.1"
+
+  [[side.step]]
+  title = "答え合わせの前の点検: モデルの sha256・入出力、ひびが減り、ひびのない絵は動かないか"
+  cmd = "python3 uncraq_eval.py --check"
+  expect = "sanity OK"
+
+  [[side.step]]
+  title = "同じ 20 枚を Uncraq で直して採点し、ひびのない 20 枚も通す（対照）"
+  cmd = "python3 uncraq_eval.py results/after"
+  expect = "wrote /work/out/results/after/metrics.json"
+
+  [[side.step]]
+  title = "1 枚あたりの時間: onnxruntime の CPU 版、1 スレッドと 2 スレッド（各 1+10 回）"
+  cmd = "python3 timing.py results/after"
+  expect = "wrote /work/out/results/after/timing.json"
+
+  [[side.step]]
+  title = "ページと同じ inference.js をブラウザ（WebAssembly）で 1+10 回動かし、結果の画素も照合"
+  cmd = "python3 browser_bench.py results/after"
+  expect = "wrote /work/out/results/after/browser.json"
+
+  [[side.step]]
+  title = "Before と並べてまとめる（平均・最小〜最大・ひびの種類別・対照・時間）"
+  cmd = "python3 compare.py results/after"
+  expect = "wrote /work/out/results/after/compare.json"

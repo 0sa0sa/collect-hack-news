@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 734">
+<rect width="1280" height="734" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">ひびの上に残った誤差（0〜255 の平均絶対差。低いほど良い）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">ひびの画素だけで、元の絵との差を測る。何もしないと 34〜36。太く濃いひびでは Uncraq が Telea に負ける</text>
+<line x1="420.0" y1="150" x2="420.0" y2="664" stroke="#e5e5e5"/>
+<text x="420.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="507.5" y1="150" x2="507.5" y2="664" stroke="#e5e5e5"/>
+<text x="507.5" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="595.0" y1="150" x2="595.0" y2="664" stroke="#e5e5e5"/>
+<text x="595.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="682.5" y1="150" x2="682.5" y2="664" stroke="#e5e5e5"/>
+<text x="682.5" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="770.0" y1="150" x2="770.0" y2="664" stroke="#e5e5e5"/>
+<text x="770.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="857.5" y1="150" x2="857.5" y2="664" stroke="#e5e5e5"/>
+<text x="857.5" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">25</text>
+<line x1="945.0" y1="150" x2="945.0" y2="664" stroke="#e5e5e5"/>
+<text x="945.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="1032.5" y1="150" x2="1032.5" y2="664" stroke="#e5e5e5"/>
+<text x="1032.5" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">35</text>
+<line x1="1120.0" y1="150" x2="1120.0" y2="664" stroke="#e5e5e5"/>
+<text x="1120.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<text x="1120.0" y="716.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0〜255 の差</text>
+<text x="50.0" y="172.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">細いひび（1 px、小さな区画）・7 枚</text>
+<text x="408.0" y="202.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">何もしない</text>
+<rect x="420" y="184" width="587.5" height="24" rx="4" fill="#9c9c9c"><title>細いひび（1 px、小さな区画）・7 枚 / 何もしない（ひび入りのまま）: 33.57 0〜255 の差</title></rect>
+<text x="1017.5" y="202.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">33.57</text>
+<text x="408.0" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Before: Telea＋推定マスク</text>
+<rect x="420" y="214" width="220.9" height="24" rx="4" fill="#257de0"><title>細いひび（1 px、小さな区画）・7 枚 / Before: Telea＋推定マスク: 12.63 0〜255 の差</title></rect>
+<text x="650.9" y="232.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">12.63</text>
+<text x="408.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">After: Uncraq</text>
+<rect x="420" y="244" width="149.3" height="24" rx="4" fill="#f47230"><title>細いひび（1 px、小さな区画）・7 枚 / After: Uncraq（マスクなし）: 8.53 0〜255 の差</title></rect>
+<text x="579.3" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">8.53</text>
+<text x="408.0" y="292.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">参考: Telea＋正解マスク</text>
+<rect x="420" y="274" width="136.0" height="24" rx="4" fill="#00b894"><title>細いひび（1 px、小さな区画）・7 枚 / 参考: Telea＋正解マスク: 7.77 0〜255 の差</title></rect>
+<text x="566.0" y="292.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">7.77</text>
+<text x="50.0" y="352.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">中くらい・7 枚</text>
+<text x="408.0" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">何もしない</text>
+<rect x="420" y="364" width="622.5" height="24" rx="4" fill="#9c9c9c"><title>中くらい・7 枚 / 何もしない（ひび入りのまま）: 35.57 0〜255 の差</title></rect>
+<text x="1052.5" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">35.57</text>
+<text x="408.0" y="412.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Before: Telea＋推定マスク</text>
+<rect x="420" y="394" width="253.3" height="24" rx="4" fill="#257de0"><title>中くらい・7 枚 / Before: Telea＋推定マスク: 14.47 0〜255 の差</title></rect>
+<text x="683.3" y="412.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">14.47</text>
+<text x="408.0" y="442.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">After: Uncraq</text>
+<rect x="420" y="424" width="220.2" height="24" rx="4" fill="#f47230"><title>中くらい・7 枚 / After: Uncraq（マスクなし）: 12.58 0〜255 の差</title></rect>
+<text x="650.2" y="442.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">12.58</text>
+<text x="408.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">参考: Telea＋正解マスク</text>
+<rect x="420" y="454" width="158.4" height="24" rx="4" fill="#00b894"><title>中くらい・7 枚 / 参考: Telea＋正解マスク: 9.05 0〜255 の差</title></rect>
+<text x="588.4" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">9.05</text>
+<text x="50.0" y="532.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">太く濃いひび（2〜3 px）・6 枚</text>
+<text x="408.0" y="562.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">何もしない</text>
+<rect x="420" y="544" width="634.1" height="24" rx="4" fill="#9c9c9c"><title>太く濃いひび（2〜3 px）・6 枚 / 何もしない（ひび入りのまま）: 36.23 0〜255 の差</title></rect>
+<text x="1064.1" y="562.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">36.23</text>
+<text x="408.0" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">Before: Telea＋推定マスク</text>
+<rect x="420" y="574" width="288.8" height="24" rx="4" fill="#257de0"><title>太く濃いひび（2〜3 px）・6 枚 / Before: Telea＋推定マスク: 16.50 0〜255 の差</title></rect>
+<text x="718.8" y="592.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">16.50</text>
+<text x="408.0" y="622.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">After: Uncraq</text>
+<rect x="420" y="604" width="329.7" height="24" rx="4" fill="#f47230"><title>太く濃いひび（2〜3 px）・6 枚 / After: Uncraq（マスクなし）: 18.84 0〜255 の差</title></rect>
+<text x="759.7" y="622.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">18.84</text>
+<text x="408.0" y="652.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">参考: Telea＋正解マスク</text>
+<rect x="420" y="634" width="155.9" height="24" rx="4" fill="#00b894"><title>太く濃いひび（2〜3 px）・6 枚 / 参考: Telea＋正解マスク: 8.91 0〜255 の差</title></rect>
+<text x="585.9" y="652.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="400">8.91</text>
+</svg>
