@@ -1,0 +1,69 @@
+# Umber-Finch-check (LayoutXML/Umber-Finch-check @ 392bc776) on synthetic folders.
+# Only the detector script is fetched (pinned commit, sha256-checked in lab/get.py);
+# strace 6.8 comes from the Ubuntu 24.04 archive, sha256-pinned, unpacked without install.
+# Nothing of Claude Desktop or the module is fetched or run. Every step runs with --network none.
+# `uv run digest term umber-finch-check`
+title = "Umber Finch の痕跡チェッカーを、合成した偽のフォルダで試す"
+
+[fetch]
+cmd = [
+  "rm -rf /work/cache/src && mkdir -p /work/cache/src && git init -q /work/cache/src/repo && git -C /work/cache/src/repo fetch -q --depth 1 https://github.com/LayoutXML/Umber-Finch-check.git 392bc77671558c58614b27eb19f73c4738fb2244 && git -C /work/cache/src/repo -c advice.detachedHead=false checkout -q FETCH_HEAD && git -C /work/cache/src/repo rev-parse HEAD",
+  "rm -rf /work/cache/strace && mkdir -p /work/cache/strace && cd /work/cache/strace && curl -fsSL -o strace.deb http://ports.ubuntu.com/ubuntu-ports/pool/main/s/strace/strace_6.8-0ubuntu2_arm64.deb && echo '41a1f7409e46251b6e66db834456cbda1e4f0bf58c52d015a0130630f6ef0a24  strace.deb' | sha256sum -c && dpkg-deb -x strace.deb . && ./usr/bin/strace -V | head -1",
+]
+
+[[side]]
+name = "before"
+title = "痕跡がそろっているとき: README の表どおりに 4 段階を判定するか"
+show = ["upstream/umber_finch_check.py#L121-L137", "lab/fixtures.py#L47-L54"]
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "コミット固定の検出スクリプトを取り出し、SHA-256 を照合する"
+  cmd = "python3 lab/get.py"
+  expect = "commit 392bc7767155"
+
+  [[side.step]]
+  title = "実行する前に、ソースを構文木で読んで何に触れうるかを数える"
+  cmd = "python3 lab/audit.py"
+  expect = "static check: opens files for reading only"
+
+  [[side.step]]
+  title = "作者のテスト（偽のファイルを使う 15 件）を通す"
+  cmd = "cd upstream && python3 -m unittest 2>&1 | tail -3"
+  expect = "OK"
+
+  [[side.step]]
+  title = "例: 記録 2 だけがある偽フォルダで、出力をそのまま見る"
+  cmd = "python3 lab/show.py activated '記録 2 だけ'"
+  expect = "IT WAS ACTIVATED"
+
+  [[side.step]]
+  title = "4 段階 × 5 通り + 対照 2 件、ログ行の形 7 通りで判定を比べる"
+  cmd = "python3 lab/matrix.py results/before/matrix.json"
+  expect = "4 stages:"
+
+[[side]]
+name = "after"
+title = "痕跡が欠けるとき、そして本当に読むだけか"
+show = ["upstream/umber_finch_check.py#L25-L28", "upstream/umber_finch_check.py#L201-L207"]
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "同じスクリプトを取り出し直す"
+  cmd = "python3 lab/get.py"
+  expect = "commit 392bc7767155"
+
+  [[side.step]]
+  title = "28 日分のログを古い方から 0〜100% 削る（5% 刻み × 3 通り × 2 場面）"
+  cmd = "python3 lab/trim.py results/after/trim.json"
+  expect = "logs-only:"
+
+  [[side.step]]
+  title = "strace でシステムコールを数える（検出 3 回、基準、わざと書く対照）"
+  cmd = "python3 lab/trace.py results/after/trace.json"
+  expect = "detector:"
+
+  [[side.step]]
+  title = "実行時間（ウォームアップ 1 回 + 10 回、3 種類の大きさ）"
+  cmd = "python3 lab/timing.py results/after/timing.json"
+  expect = "control: python3 -I -c pass"

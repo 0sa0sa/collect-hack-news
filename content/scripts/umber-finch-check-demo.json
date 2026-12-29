@@ -1,0 +1,177 @@
+{
+  "title": "Umber Finch の痕跡チェッカーを偽のフォルダで試す（録画解説）",
+  "scenes": [
+    {
+      "id": "fetch-and-verify",
+      "kind": "demo",
+      "heading": "取り出して照合する",
+      "lines": [
+        "ここからはターミナルの録画を、順番に見ていくのだ。",
+        "最初のコマンドで、コミットを固定した検出スクリプトを取り出すのだ。",
+        "2 つのファイルの右端が OK なら、ハッシュ値が一致しているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "static-audit",
+      "kind": "demo",
+      "heading": "実行前にソースを読む",
+      "lines": [
+        "次は、実行する前にソースを構文木で読んで調べるのだ。",
+        "ファイルを開く 5 か所は全部読み取りで、通信や書き込みの名前は 0 なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "upstream-tests",
+      "kind": "demo",
+      "heading": "作者のテスト15件",
+      "lines": [
+        "作者が用意したテスト 15 件を、そのまま流すのだ。",
+        "最後の行に OK と出ているので、全部通ったと分かるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "sample-output",
+      "kind": "demo",
+      "heading": "記録2だけの出力例",
+      "lines": [
+        "記録 2 だけを置いた偽フォルダで、出力をそのまま見るのだ。",
+        "一番下の RESULT の欄は、起動を意味する答えなのだ。",
+        "偽の記録の値は表示されず、記録の時刻だけが出ているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "matrix-22",
+      "kind": "demo",
+      "heading": "22件をまとめて比べる",
+      "lines": [
+        "4 段階かける 5 通りと、対照 2 件をまとめて流すのだ。",
+        "上の表の一致の列を見ると、20 件中 20 件が表どおりなのだ。",
+        "下の 7 行は書き方違いで、時刻の形が変わる 3 通りは見逃したのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "前半のまとめ",
+      "lines": [
+        "前半のまとめなのだ。痕跡がそろっていれば、判定は表どおりなのだ。",
+        "後半は、痕跡が欠けるときと、本当に読むだけかを確かめるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "refetch",
+      "kind": "demo",
+      "heading": "もう一度取り出す",
+      "lines": [
+        "同じスクリプトを取り出し直して、もう一度照合するのだ。",
+        "今回も 2 つのファイルとも OK なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "trim-logs",
+      "kind": "demo",
+      "heading": "古いログを削る",
+      "lines": [
+        "28 日分の偽のログを、古い方から 5% 刻みで削るのだ。",
+        "表の A は起動、c は痕跡なしでたぶん動いていない、の意味なのだ。",
+        "記録を残した行は、どれだけ削っても A のままなのだ。",
+        "記録がない行は、起動の行が消えると c に変わり、63 回中 27 回なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "strace-count",
+      "kind": "demo",
+      "heading": "システムコールを数える",
+      "lines": [
+        "ストレースで、システムコールを 1 つずつ数えるのだ。",
+        "検出の 3 行は、通信も書き込みも新しいプロセスも 0 なのだ。",
+        "わざと通信や書き込みをする対照の行では、ちゃんと数が出ているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "timing",
+      "kind": "demo",
+      "heading": "実行時間を測る",
+      "lines": [
+        "最後は実行時間で、それぞれ 10 回の中央値を見るのだ。",
+        "小さいフォルダは 12.5 ミリ秒、20 メガのログでも 337.5 ミリ秒なのだ。",
+        "そのうち Python の起動だけで 4.5 ミリ秒かかっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "後半のまとめ",
+      "lines": [
+        "読むだけの作りで、判定も README の表どおりだったのだ。",
+        "でも記録がないときは、LOGS の欄の日付まで確かめるのが大事なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

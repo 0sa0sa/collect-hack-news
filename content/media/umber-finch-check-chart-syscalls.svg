@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect x="0.0" y="0.0" width="1280.0" height="720.0" rx="0" fill="#ffffff"/>
+<text x="50.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">strace で数えたシステムコール（--network none）</text>
+<text x="50.0" y="94.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#666666" text-anchor="start" font-weight="400">「新しいプロセス」は python 自身の起動 1 回を引いた数。橙 = 0 でない値</text>
+<text x="545.0" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">通信系</text>
+<text x="695.0" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">書き込みで open</text>
+<text x="845.0" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">削除・改名など</text>
+<text x="995.0" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">新しいプロセス</text>
+<text x="1145.0" y="154.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">システムコール総数</text>
+<text x="450.0" y="212.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="700">検出: 記録 1+2+3 とモジュール入り app</text>
+<rect x="474.0" y="176.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="545.0" y="220.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="624.0" y="176.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="695.0" y="220.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="774.0" y="176.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="845.0" y="220.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="924.0" y="176.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="995.0" y="220.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="1074.0" y="176.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="1145.0" y="220.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">911</text>
+<text x="450.0" y="296.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="700">検出: gzip 済みログに起動の行</text>
+<rect x="474.0" y="260.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="545.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="624.0" y="260.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="695.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="774.0" y="260.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="845.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="924.0" y="260.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="995.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="1074.0" y="260.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="1145.0" y="304.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">900</text>
+<text x="450.0" y="380.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="700">検出: 28 日分のログ</text>
+<rect x="474.0" y="344.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="545.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="624.0" y="344.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="695.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="774.0" y="344.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="845.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="924.0" y="344.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="995.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="1074.0" y="344.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="1145.0" y="388.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">892</text>
+<text x="450.0" y="464.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">基準: python3 -I -c pass</text>
+<rect x="474.0" y="428.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="545.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="624.0" y="428.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="695.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="774.0" y="428.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="845.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="924.0" y="428.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="995.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">0</text>
+<rect x="1074.0" y="428.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="1145.0" y="472.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">303</text>
+<text x="450.0" y="548.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">対照: わざと通信・書き込み・起動</text>
+<rect x="474.0" y="512.0" width="142.0" height="70.0" rx="4" fill="#f47230"/>
+<text x="545.0" y="556.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<rect x="624.0" y="512.0" width="142.0" height="70.0" rx="4" fill="#f47230"/>
+<text x="695.0" y="556.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<rect x="774.0" y="512.0" width="142.0" height="70.0" rx="4" fill="#f47230"/>
+<text x="845.0" y="556.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<rect x="924.0" y="512.0" width="142.0" height="70.0" rx="4" fill="#f47230"/>
+<text x="995.0" y="556.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<rect x="1074.0" y="512.0" width="142.0" height="70.0" rx="4" fill="#f2f2f2"/>
+<text x="1145.0" y="556.0" font-family="Noto Sans CJK JP, sans-serif" font-size="24" fill="#191919" text-anchor="middle" font-weight="700">762</text>
+<text x="50.0" y="694.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">書き込み先は 3 回とも標準出力のパイプ 1 回だけ（結果の表示）</text>
+</svg>

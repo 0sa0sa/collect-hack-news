@@ -1,0 +1,243 @@
+{
+  "title": "Umber Finch の痕跡チェッカーを偽のフォルダで試す",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "痕跡チェッカーを試す",
+      "lines": [
+        "クロード・デスクトップの痕跡チェッカーを、偽のフォルダで試したのだ",
+        "判定は20件すべて一致。でも古いログが消えると答えが変わるのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "premise-records",
+      "kind": "diagram",
+      "heading": "記録ファイルと4段階",
+      "lines": [
+        "デスクトップアプリは、設定や状態を自分用のフォルダに保存するのだ",
+        "リードミーによると、チェックが進むごとに小さな記録ファイルが増えるのだ",
+        "記録は、ジェイソンという名前と値を書くデータの書式なのだ",
+        "スクリプトはこれを読んで、痕跡なし・開始・起動・受理の4段階で答えるのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>記録ファイルと 4 段階</text><text x='60' y='136' font-size='28' fill='#64748b'>データフォルダ ~/.config/Claude にできる</text><rect x='60' y='480' width='260' height='120' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='190' y='550' font-size='32' text-anchor='middle'>痕跡なし</text><rect x='360' y='400' width='260' height='200' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='490' y='470' font-size='32' text-anchor='middle'>開始</text><rect x='660' y='320' width='260' height='280' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='790' y='390' font-size='32' text-anchor='middle'>起動</text><text x='790' y='440' font-size='26' text-anchor='middle' fill='#64748b'>またはログの行</text><rect x='960' y='240' width='260' height='360' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='1090' y='310' font-size='32' text-anchor='middle' font-weight='bold' fill='#2563eb'>受理</text><text x='190' y='650' font-size='26' text-anchor='middle' fill='#64748b'>記録なし</text><text x='490' y='650' font-size='26' text-anchor='middle'>umber-finch.json</text><text x='790' y='650' font-size='26' text-anchor='middle'>umber-finch-2.json</text><text x='1090' y='650' font-size='26' text-anchor='middle'>umber-finch-3.json</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "チェックが進むごとに増える記録ファイルと 4 段階",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-logs",
+      "kind": "diagram",
+      "heading": "ログと正規表現",
+      "lines": [
+        "ログは、アプリがいつ何をしたかを1行ずつ書き足すファイルなのだ",
+        "大きくなりすぎないよう、古い分は圧縮されたり消されたりするのだ",
+        "スクリプトは正規表現という決まりで、日付・時刻・印の並んだ行を拾うのだ",
+        "決まりから外れた形の行は、拾えないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>ログとローテーション</text><rect x='60' y='160' width='600' height='480' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='100' y='215' font-size='30' font-weight='bold'>ログファイル</text><text x='100' y='285' font-size='28' fill='#94a3b8'>12月1日の行 …</text><line x1='95' y1='275' x2='420' y2='275' stroke='#dc2626' stroke-width='3'/><text x='100' y='355' font-size='28' fill='#94a3b8'>12月2日の行 …</text><line x1='95' y1='345' x2='420' y2='345' stroke='#dc2626' stroke-width='3'/><text x='100' y='425' font-size='28'>12月27日の行 …</text><text x='100' y='495' font-size='28'>12月28日の行 …</text><text x='100' y='595' font-size='28' fill='#dc2626'>古い行は消える（ローテーション）</text><rect x='720' y='160' width='500' height='480' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='750' y='215' font-size='30' font-weight='bold'>正規表現で拾う形</text><text x='750' y='295' font-size='28'>2026-12-21 09:01:10</text><text x='750' y='345' font-size='28'>[info] [umber-finch]</text><line x1='750' y1='385' x2='1190' y2='385' stroke='#cbd5e1' stroke-width='2'/><text x='750' y='450' font-size='28' fill='#2563eb'>形が合う → 拾う</text><text x='750' y='520' font-size='28' fill='#dc2626'>形が違う → 拾わない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "ログのローテーションと、正規表現で行を拾うしくみ",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-strace",
+      "kind": "diagram",
+      "heading": "システムコールと箱",
+      "lines": [
+        "ファイルを開く、通信する、といった動きは全部オーエスへの依頼を通るのだ",
+        "エストレースは、その依頼を一つずつ書き出す道具なのだ",
+        "実験は外と通信できないドッカーの箱の中だけで動かしたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#0f172a'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>システムコールと strace</text><rect x='40' y='120' width='1200' height='560' rx='16' fill='none' stroke='#64748b' stroke-width='2' stroke-dasharray='12 8'/><text x='70' y='170' font-size='28' fill='#64748b'>コンテナの中（外と通信できない）</text><rect x='90' y='240' width='300' height='150' rx='12' fill='#f1f5f9' stroke='#0f172a' stroke-width='2'/><text x='240' y='325' font-size='30' text-anchor='middle'>スクリプト</text><line x1='392' y1='315' x2='482' y2='315' stroke='#0f172a' stroke-width='3' marker-end='url(#a)'/><rect x='490' y='240' width='320' height='150' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='650' y='305' font-size='30' text-anchor='middle'>システムコール</text><text x='650' y='355' font-size='26' text-anchor='middle' fill='#64748b'>開く・通信・起動</text><line x1='812' y1='315' x2='902' y2='315' stroke='#0f172a' stroke-width='3' marker-end='url(#a)'/><rect x='910' y='240' width='280' height='150' rx='12' fill='#f1f5f9' stroke='#0f172a' stroke-width='2'/><text x='1050' y='325' font-size='30' text-anchor='middle'>OS</text><line x1='650' y1='480' x2='650' y2='400' stroke='#2563eb' stroke-width='3' stroke-dasharray='8 6' marker-end='url(#a)'/><rect x='490' y='480' width='320' height='130' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='650' y='535' font-size='30' text-anchor='middle' fill='#2563eb'>strace が</text><text x='650' y='580' font-size='26' text-anchor='middle'>1 つずつ書き出す</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "why-chosen",
+      "kind": "diagram",
+      "heading": "なぜ試したか",
+      "lines": [
+        "知らない人のスクリプトをそのまま動かすのは皮肉だ、という声があったのだ",
+        "だから、読む、偽のデータで試す、数える、の手順を見せることにしたのだ",
+        "パイソンは実行前に全部読めるので、220行なら数分で確かめられるのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' markerWidth='12' markerHeight='12' refX='10' refY='6' orient='auto'><path d='M0,0 L12,6 L0,12 z' fill='#0f172a'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>なぜ選んだか</text><rect x='140' y='130' width='1000' height='130' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='210' font-size='32' text-anchor='middle'>知らない人のスクリプトをそのまま実行？</text><text x='640' y='330' font-size='28' text-anchor='middle' fill='#64748b'>代わりに、この手順を見せる</text><circle cx='240' cy='460' r='80' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='240' y='478' font-size='48' font-weight='bold' text-anchor='middle' fill='#2563eb'>1</text><line x1='325' y1='460' x2='550' y2='460' stroke='#0f172a' stroke-width='3' marker-end='url(#a)'/><circle cx='640' cy='460' r='80' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='640' y='478' font-size='48' font-weight='bold' text-anchor='middle' fill='#2563eb'>2</text><line x1='725' y1='460' x2='950' y2='460' stroke='#0f172a' stroke-width='3' marker-end='url(#a)'/><circle cx='1040' cy='460' r='80' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='1040' y='478' font-size='48' font-weight='bold' text-anchor='middle' fill='#2563eb'>3</text><text x='240' y='605' font-size='30' text-anchor='middle'>ソースを読む</text><text x='640' y='605' font-size='30' text-anchor='middle'>偽データで試す</text><text x='1040' y='605' font-size='30' text-anchor='middle'>strace で数える</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "実行前に読む・偽データで試す・数える、の 3 手順",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "verdict-order",
+      "kind": "diagram",
+      "heading": "判定のしくみ",
+      "lines": [
+        "判定は、強い痕跡から順に調べて、最初に当たったものを答えるのだ",
+        "痕跡があれば終了コード0、なければ1、はっきりしないときは2なのだ",
+        "痕跡なしでも、ほかのヘルパーのログがあれば、たぶん動いていないと答えるのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>判定は強い痕跡から順に</text><rect x='60' y='120' width='1160' height='70' fill='#0f172a'/><text x='110' y='166' font-size='28' text-anchor='middle' fill='#ffffff'>順</text><text x='180' y='166' font-size='28' fill='#ffffff'>見つけた痕跡</text><text x='740' y='166' font-size='28' fill='#ffffff'>答え</text><text x='1130' y='166' font-size='28' text-anchor='middle' fill='#ffffff'>終了コード</text><rect x='60' y='190' width='1160' height='88' fill='#f8fafc'/><text x='110' y='246' font-size='28' text-anchor='middle'>1</text><text x='180' y='246' font-size='28'>記録 3</text><text x='740' y='246' font-size='28' fill='#2563eb'>受理まで</text><text x='1130' y='246' font-size='28' text-anchor='middle'>0</text><rect x='60' y='278' width='1160' height='88' fill='#ffffff'/><text x='110' y='334' font-size='28' text-anchor='middle'>2</text><text x='180' y='334' font-size='28'>記録 2 か、起動の行</text><text x='740' y='334' font-size='28' fill='#2563eb'>起動</text><text x='1130' y='334' font-size='28' text-anchor='middle'>0</text><rect x='60' y='366' width='1160' height='88' fill='#f8fafc'/><text x='110' y='422' font-size='28' text-anchor='middle'>3</text><text x='180' y='422' font-size='28'>記録 1 か、ほかの行</text><text x='740' y='422' font-size='28' fill='#2563eb'>開始</text><text x='1130' y='422' font-size='28' text-anchor='middle'>0</text><rect x='60' y='454' width='1160' height='88' fill='#ffffff'/><text x='110' y='510' font-size='28' text-anchor='middle'>4</text><text x='180' y='510' font-size='28'>壊れた記録・フォルダなし</text><text x='740' y='510' font-size='28' fill='#dc2626'>はっきりしない</text><text x='1130' y='510' font-size='28' text-anchor='middle'>2</text><rect x='60' y='542' width='1160' height='88' fill='#f8fafc'/><text x='110' y='598' font-size='28' text-anchor='middle'>5</text><text x='180' y='598' font-size='28'>何もない</text><text x='740' y='598' font-size='28'>痕跡なし</text><text x='1130' y='598' font-size='28' text-anchor='middle'>1</text><line x1='60' y1='630' x2='1220' y2='630' stroke='#64748b' stroke-width='2'/><text x='60' y='685' font-size='26' fill='#64748b'>上から調べ、最初に当たった行で答える</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "判定は強い痕跡から順に調べ、最初に当たった答えを返す",
+        "after_heading": "判定のしくみ: README の表とコード"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "取得・確認・出力例",
+      "lines": [
+        "まず、取り出したファイルのハッシュ値を照合して、全部オーケーなのだ",
+        "次にソースを自動で読み、開くのは読み取りだけ、通信はゼロと出たのだ",
+        "作者のテスト15件も通ったのだ",
+        "記録2だけの偽フォルダでは、結果欄に起動と出て、偽の値は表示されないのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-1",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "matrix-result",
+      "kind": "diagram",
+      "heading": "判定は20件一致",
+      "lines": [
+        "4段階それぞれに5通りの偽フォルダを作り、20件すべて想定どおりだったのだ",
+        "壊れた記録とフォルダなしの対照2件も、終了コード2で想定どおりなのだ",
+        "ただ、同じ行でも時刻の形を変えた7通りのうち、3通りを見逃したのだ",
+        "ミリ秒つき、角かっこ、ティー区切りの3つ。本物の形は確かめていないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>判定は 20/20、行の形には弱い</text><rect x='60' y='140' width='480' height='500' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='300' y='330' font-size='96' font-weight='bold' text-anchor='middle' fill='#2563eb'>20/20</text><text x='300' y='410' font-size='30' text-anchor='middle'>4 段階 × 5 通り</text><text x='300' y='460' font-size='30' text-anchor='middle'>想定どおり</text><text x='300' y='560' font-size='28' text-anchor='middle' fill='#64748b'>対照 2 件も一致</text><text x='600' y='180' font-size='30' font-weight='bold'>同じ行を 7 通りに書く</text><text x='620' y='245' font-size='26' font-weight='bold' fill='#2563eb'>検出</text><text x='760' y='245' font-size='26'>ソースのコメントどおり</text><text x='620' y='307' font-size='26' font-weight='bold' fill='#2563eb'>検出</text><text x='760' y='307' font-size='26'>レベルの後に空白 2 つ</text><text x='620' y='369' font-size='26' font-weight='bold' fill='#2563eb'>検出</text><text x='760' y='369' font-size='26'>改行が CRLF</text><text x='620' y='431' font-size='26' font-weight='bold' fill='#2563eb'>検出</text><text x='760' y='431' font-size='26'>大文字 [INFO]</text><text x='620' y='493' font-size='26' font-weight='bold' fill='#dc2626'>見逃し</text><text x='760' y='493' font-size='26'>ミリ秒つき</text><text x='620' y='555' font-size='26' font-weight='bold' fill='#dc2626'>見逃し</text><text x='760' y='555' font-size='26'>時刻を [] で囲む</text><text x='620' y='617' font-size='26' font-weight='bold' fill='#dc2626'>見逃し</text><text x='760' y='617' font-size='26'>T 区切り（ISO 8601）</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "4 段階の一致は 20/20、時刻の形が違う 3 通りは見逃し",
+        "after_heading": "行の書き方が変わると、同じ行を見逃す"
+      }
+    },
+    {
+      "id": "demo-matrix",
+      "kind": "demo",
+      "heading": "22件の判定表",
+      "lines": [
+        "マッチの列が、4段階すべて5分の5になっているのだ",
+        "下の7行では、ミスドと出た3行が見逃しなのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "trim-result",
+      "kind": "diagram",
+      "heading": "古いログを削る",
+      "lines": [
+        "12月1日から28日までの偽のログを、古い方から5パーセント刻みで削ったのだ",
+        "記録ファイルがないと、63回中27回が、たぶん動いていないという答えになったのだ",
+        "記録を残すと、どれだけ削っても63回すべて起動のままなのだ",
+        "その期間とは残ったログの日付のこと。結果の1行だけで安心しないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>古いログを削ると答えが変わる</text><text x='274' y='150' font-size='26' text-anchor='middle' fill='#2563eb'>5日</text><text x='582' y='150' font-size='26' text-anchor='middle' fill='#2563eb'>13日</text><text x='891' y='150' font-size='26' text-anchor='middle' fill='#2563eb'>21日</text><text x='274' y='192' font-size='32' text-anchor='middle' fill='#2563eb'>▼</text><text x='582' y='192' font-size='32' text-anchor='middle' fill='#2563eb'>▼</text><text x='891' y='192' font-size='32' text-anchor='middle' fill='#2563eb'>▼</text><text x='1180' y='150' font-size='26' text-anchor='end' fill='#64748b'>▼ 起動の行</text><rect x='100' y='200' width='1080' height='60' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><rect x='100' y='200' width='430' height='60' fill='#fecaca'/><text x='315' y='242' font-size='26' text-anchor='middle' fill='#dc2626'>削った古い部分</text><text x='100' y='300' font-size='26'>12月1日</text><text x='1180' y='300' font-size='26' text-anchor='end'>12月28日</text><text x='640' y='360' font-size='28' text-anchor='middle' fill='#64748b'>5% 刻みで 0〜100% 削る × 起動の日 3 通り</text><rect x='100' y='410' width='520' height='240' rx='14' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='360' y='470' font-size='30' font-weight='bold' text-anchor='middle'>記録ファイルなし</text><text x='360' y='548' font-size='40' font-weight='bold' text-anchor='middle' fill='#dc2626'>63 回中 27 回</text><text x='360' y='612' font-size='28' text-anchor='middle'>「たぶん動いていない」</text><rect x='660' y='410' width='520' height='240' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='920' y='470' font-size='30' font-weight='bold' text-anchor='middle'>記録ファイルあり</text><text x='920' y='548' font-size='40' font-weight='bold' text-anchor='middle' fill='#2563eb'>63 回すべて</text><text x='920' y='612' font-size='28' text-anchor='middle'>「起動」のまま</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "記録がないと、古いログが消えた時点で答えが変わる",
+        "after_heading": "痕跡が欠けるとき: 記録がないと「たぶん動いていない」と出る"
+      }
+    },
+    {
+      "id": "demo-trim",
+      "kind": "demo",
+      "heading": "削ったときの判定表",
+      "lines": [
+        "表のエーが起動、シーがたぶん動いていない、横棒がログ不足なのだ",
+        "起動の日が新しいほど、シーに変わるのが遅くなるのが見えるのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "strace-result",
+      "kind": "diagram",
+      "heading": "本当に読むだけか",
+      "lines": [
+        "検出の3回とも、通信・書き込み・削除・新しいプロセスはゼロ回だったのだ",
+        "書き込みは、結果を画面に出す1回だけなのだ",
+        "わざと通信や書き込みをする対照では、ちゃんと数えられたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>strace で数えた回数</text><rect x='760' y='110' width='28' height='28' fill='#94a3b8'/><text x='800' y='134' font-size='26'>わざと書く対照</text><rect x='1010' y='110' width='28' height='28' fill='#2563eb'/><text x='1050' y='134' font-size='26'>検出 3 回</text><line x1='80' y1='600' x2='1200' y2='600' stroke='#64748b' stroke-width='2'/><rect x='120' y='490' width='100' height='110' fill='#94a3b8'/><text x='170' y='478' font-size='32' text-anchor='middle'>2</text><rect x='230' y='596' width='100' height='4' fill='#2563eb'/><text x='280' y='580' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>0</text><rect x='400' y='545' width='100' height='55' fill='#94a3b8'/><text x='450' y='533' font-size='32' text-anchor='middle'>1</text><rect x='510' y='596' width='100' height='4' fill='#2563eb'/><text x='560' y='580' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>0</text><rect x='680' y='545' width='100' height='55' fill='#94a3b8'/><text x='730' y='533' font-size='32' text-anchor='middle'>1</text><rect x='790' y='596' width='100' height='4' fill='#2563eb'/><text x='840' y='580' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>0</text><rect x='960' y='270' width='100' height='330' fill='#94a3b8'/><text x='1010' y='258' font-size='32' text-anchor='middle'>6</text><rect x='1070' y='596' width='100' height='4' fill='#2563eb'/><text x='1120' y='580' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>0</text><text x='225' y='648' font-size='28' text-anchor='middle'>通信</text><text x='505' y='648' font-size='28' text-anchor='middle'>書き込み</text><text x='785' y='648' font-size='28' text-anchor='middle'>削除・改名</text><text x='1065' y='648' font-size='28' text-anchor='middle'>新プロセス</text><text x='640' y='700' font-size='26' text-anchor='middle' fill='#64748b'>検出の新プロセスは python 自身の起動を除く</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "検出の 3 回は通信・書き込み・削除・新プロセスが 0",
+        "after_heading": "本当に読むだけか: strace で 0 回"
+      }
+    },
+    {
+      "id": "demo-trace-timing",
+      "kind": "demo",
+      "heading": "回数と実行時間",
+      "lines": [
+        "ネット、ダブリュー・オープンなどの列が、検出の3行ではすべて0なのだ",
+        "実行時間は、小さなフォルダで中央値12.5ミリ秒なのだ",
+        "20メガバイトのログでも、337.5ミリ秒で終わったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "what-it-shows",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "偽フォルダは、リードミーとソースから作ったものなのだ",
+        "なので20分の20は、説明とコードが食い違っていないことしか示さないのだ",
+        "本物のアプリが何を書くか、モジュールが何をしたかは確かめていないのだ",
+        "エストレースの結果も、今回通った道筋についてだけなのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='60' y='130' width='560' height='530' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='192' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>示すこと</text><text x='100' y='280' font-size='28'>・表どおり 4 段階を返す</text><text x='100' y='370' font-size='28'>・記録があれば答えは不変</text><text x='100' y='460' font-size='28'>・時刻の形が違うと見逃す</text><text x='100' y='550' font-size='28'>・今回は読むだけだった</text><rect x='660' y='130' width='560' height='530' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='940' y='192' font-size='32' font-weight='bold' text-anchor='middle' fill='#64748b'>示さないこと</text><text x='700' y='280' font-size='28'>・本物のアプリが書く内容</text><text x='700' y='370' font-size='28'>・モジュールが何をしたか</text><text x='700' y='460' font-size='28'>・macOS・Windows の動き</text><text x='700' y='550' font-size='28'>・ほかの道筋での動き</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の数字が示すことと、示さないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "220行のスクリプトは、ファイルを読むだけの作りだったのだ",
+        "読んで、箱の中で偽データに走らせ、数えれば裏付けが取れるのだ",
+        "痕跡なしと出ても、動かなかった証明にはならないのだ",
+        "ログの日付の欄まで見るのが大事なのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='84' font-size='40' font-weight='bold'>まとめ</text><circle cx='130' cy='195' r='40' fill='#2563eb'/><text x='130' y='208' font-size='36' font-weight='bold' text-anchor='middle' fill='#ffffff'>1</text><text x='200' y='185' font-size='32' font-weight='bold'>読む</text><text x='200' y='230' font-size='26' fill='#64748b'>220 行は数分で読めた</text><circle cx='130' cy='325' r='40' fill='#2563eb'/><text x='130' y='338' font-size='36' font-weight='bold' text-anchor='middle' fill='#ffffff'>2</text><text x='200' y='315' font-size='32' font-weight='bold'>試す</text><text x='200' y='360' font-size='26' fill='#64748b'>偽フォルダで判定 20/20</text><circle cx='130' cy='455' r='40' fill='#2563eb'/><text x='130' y='468' font-size='36' font-weight='bold' text-anchor='middle' fill='#ffffff'>3</text><text x='200' y='445' font-size='32' font-weight='bold'>数える</text><text x='200' y='490' font-size='26' fill='#64748b'>通信・書き込み・起動 0 回</text><rect x='80' y='540' width='1120' height='120' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='640' y='595' font-size='32' font-weight='bold' text-anchor='middle' fill='#dc2626'>痕跡なし ≠ 動いていない</text><text x='640' y='640' font-size='26' text-anchor='middle'>LOGS 欄の日付まで見る</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "読む・試す・数えるの 3 手順と、痕跡なしの限界",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}
