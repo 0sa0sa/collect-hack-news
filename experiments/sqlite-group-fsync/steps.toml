@@ -1,0 +1,76 @@
+# SQLite group fsync (Obelisk 0.43) vs one fsync per commit and batched FULL commits,
+# measured on a minimal Rust reimplementation of Obelisk's write path (not Obelisk itself:
+# see notes.md for why). Same 500-way fan-out workflow, fresh database per run.
+# The fetch phase downloads crates (Cargo.lock) and the Obelisk v0.43.0 source (commit checked);
+# every step runs with --network none. `uv run digest term sqlite-group-fsync`.
+title = "SQLite の fsync をまとめて待つ: 500 並列ファンアウトで 3 つのコミット方式を比べる"
+
+[fetch]
+cmd = ["bash fetch.sh /work/cache"]
+
+[[side]]
+name = "before"
+title = "synchronous=FULL: コミットごと、またはまとめ書きごとにディスクを待つ"
+show = ["bench/src/main.rs#L244-L264"]
+artifacts = ["results/*.json"]
+
+  [[side.step]]
+  title = "Obelisk 0.43.0 のソースで、まねする箇所を確かめる"
+  cmd = "source env.sh && grep -n -E '\\[\"synchronous\", \"FULL\"\\]|IDLE_SYNC_DELAY: Duration|\"lock_inner\"|fn fsync_wal|file.sync_data' $OBELISK/crates/db-sqlite/src/*.rs"
+  expect = "IDLE_SYNC_DELAY: Duration = Duration::from_secs(1)"
+
+  [[side.step]]
+  title = "ベンチ（Rust + rusqlite 0.41.1）と fsync を数えて遅くする LD_PRELOAD シムをビルド"
+  cmd = "bash build.sh"
+  expect = "shim built"
+
+  [[side.step]]
+  title = "検算: 4 方式とも 500 子が完了し、synchronous と fsync 回数が想定どおりか"
+  cmd = "python3 check.py results/check.json"
+  expect = "SANITY-OK"
+
+  [[side.step]]
+  title = "fsync の追加遅延なし: commit と batch を交互に 10 回ずつ"
+  cmd = "python3 bench.py results/bench-before-d0.json --modes commit,batch --delay-us 0"
+  expect = "wrote bench-before-d0.json"
+
+  [[side.step]]
+  title = "fsync ごとに 2.4 ms を足す: commit と batch を交互に 10 回ずつ"
+  cmd = "python3 bench.py results/bench-before-d2400.json --modes commit,batch --delay-us 2400"
+  expect = "wrote bench-before-d2400.json"
+
+  [[side.step]]
+  title = "途中で kill -9: 外に見せた書き込みは残るか（commit, batch）"
+  cmd = "python3 crash.py results/crash-before.json --modes commit,batch --trials 5 --seed 29"
+  expect = "wrote crash-before.json"
+
+[[side]]
+name = "after"
+title = "synchronous=NORMAL + group fsync: 外に見せる直前だけ、1 回の fsync を共有して待つ"
+show = ["bench/src/main.rs#L94-L152"]
+artifacts = ["results/*.json"]
+
+  [[side.step]]
+  title = "同じベンチを同じ設定でビルド"
+  cmd = "bash build.sh"
+  expect = "shim built"
+
+  [[side.step]]
+  title = "fsync の追加遅延なし: group, nowait（対照）, batch（再測定）を交互に 10 回ずつ"
+  cmd = "python3 bench.py results/bench-after-d0.json --modes group,nowait,batch --delay-us 0"
+  expect = "wrote bench-after-d0.json"
+
+  [[side.step]]
+  title = "fsync ごとに 2.4 ms を足す: group, nowait, batch を交互に 10 回ずつ"
+  cmd = "python3 bench.py results/bench-after-d2400.json --modes group,nowait,batch --delay-us 2400"
+  expect = "wrote bench-after-d2400.json"
+
+  [[side.step]]
+  title = "途中で kill -9: group と、待たない nowait で、見せた書き込みは残るか"
+  cmd = "python3 crash.py results/crash-after.json --modes group,nowait --trials 5 --seed 29"
+  expect = "wrote crash-after.json"
+
+  [[side.step]]
+  title = "まとめ: 速度比、fsync 回数、対照（batch の再測定）、クラッシュ結果"
+  cmd = "python3 summarize.py results /tmp/ws-before/results results/summary.json"
+  expect = "SUMMARY written"

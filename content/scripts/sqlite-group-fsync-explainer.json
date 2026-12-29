@@ -1,0 +1,258 @@
+{
+  "title": "SQLite の fsync を「外に見せる直前」だけ待つ: group fsync を作り直して測った",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "SQLite の group fsync",
+      "lines": [
+        "SQLite の書き込みで、ディスクを待つ場所だけを変えて速くする実験なのだ。",
+        "ワークフローエンジン Obelisk の仕組みを、小さく作り直して測ったのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "prereq-fsync",
+      "kind": "diagram",
+      "heading": "書いたデータの行き先",
+      "lines": [
+        "プログラムが書いたデータは、まず OS のメモリに置かれるだけなのだ。",
+        "プロセスが落ちても、OS が生きていれば後でディスクに書かれるのだ。",
+        "でも電源が切れると消えるので、エフシンクでディスクまで届けて待つのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>書いたデータはどこにある？</text><rect x='80' y='170' width='300' height='140' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='230' y='252' font-size='30' text-anchor='middle' fill='#0f172a'>プログラム</text><rect x='490' y='170' width='300' height='140' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='232' font-size='30' text-anchor='middle' fill='#0f172a'>ページキャッシュ</text><text x='640' y='275' font-size='26' text-anchor='middle' fill='#64748b'>（OS のメモリ）</text><rect x='900' y='170' width='300' height='140' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1050' y='252' font-size='30' text-anchor='middle' fill='#0f172a'>ディスク</text><line x1='380' y1='240' x2='486' y2='240' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><text x='435' y='220' font-size='26' text-anchor='middle' fill='#64748b'>write</text><line x1='790' y1='240' x2='896' y2='240' stroke='#64748b' stroke-width='3' marker-end='url(#a)'/><text x='845' y='220' font-size='26' text-anchor='middle' fill='#2563eb'>fsync</text><text x='640' y='385' font-size='28' text-anchor='middle' fill='#0f172a'>fsync ＝ ディスクに届くまで待つ（数ミリ秒）</text><rect x='80' y='440' width='1120' height='90' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='120' y='497' font-size='28' fill='#0f172a'>プロセスだけ落ちる → OS が後で書くので残る</text><rect x='80' y='560' width='1120' height='90' rx='12' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='120' y='617' font-size='28' fill='#dc2626'>OS・電源ごと落ちる → 届いていない分は消える</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "write はまずメモリへ。fsync でディスクに届くまで待つ",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prereq-wal",
+      "kind": "diagram",
+      "heading": "WAL とフルとノーマル",
+      "lines": [
+        "SQLite の WAL は、変更を別ファイルの末尾に追記していく方式なのだ。",
+        "フル設定はコミットのたびにエフシンクして、安全だけど遅いのだ。",
+        "ノーマルは速いけど、電源断で最後の数件が巻き戻ることがあるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>WAL での 2 つの設定</text><text x='80' y='145' font-size='28' fill='#64748b'>WAL：変更を別ファイルの末尾に追記する方式</text><rect x='80' y='180' width='1120' height='80' fill='#f1f5f9'/><rect x='80' y='180' width='1120' height='350' fill='none' stroke='#64748b' stroke-width='2'/><line x1='80' y1='260' x2='1200' y2='260' stroke='#64748b' stroke-width='2'/><line x1='80' y1='350' x2='1200' y2='350' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='440' x2='1200' y2='440' stroke='#cbd5e1' stroke-width='2'/><line x1='380' y1='180' x2='380' y2='530' stroke='#cbd5e1' stroke-width='2'/><line x1='790' y1='180' x2='790' y2='530' stroke='#cbd5e1' stroke-width='2'/><text x='585' y='232' font-size='30' font-weight='bold' text-anchor='middle' fill='#0f172a'>FULL</text><text x='995' y='232' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>NORMAL</text><text x='110' y='315' font-size='28' fill='#0f172a'>コミットのたび</text><text x='585' y='315' font-size='28' text-anchor='middle' fill='#0f172a'>WAL を fsync</text><text x='995' y='315' font-size='28' text-anchor='middle' fill='#0f172a'>fsync しない</text><text x='110' y='405' font-size='28' fill='#0f172a'>速さ</text><text x='585' y='405' font-size='28' text-anchor='middle' fill='#0f172a'>遅い</text><text x='995' y='405' font-size='28' text-anchor='middle' fill='#2563eb'>速い</text><text x='110' y='495' font-size='28' fill='#0f172a'>電源断のとき</text><text x='585' y='495' font-size='28' text-anchor='middle' fill='#0f172a'>返ったものは残る</text><text x='995' y='495' font-size='28' text-anchor='middle' fill='#dc2626'>最後の数件が戻る</text><text x='640' y='615' font-size='28' text-anchor='middle' fill='#2563eb'>どちらでもデータベースは壊れない</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "WAL のとき、FULL と NORMAL は fsync するタイミングが違う",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "prereq-workflow",
+      "kind": "diagram",
+      "heading": "ワークフローとファンアウト",
+      "lines": [
+        "ワークフローエンジンは、途中経過を全部データベースに記録するのだ。",
+        "落ちたら記録を最初から再生して、続きから再開するのだ。",
+        "今回は、親が子の処理を500個同時に投げるファンアウトを試すのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='80' y='80' font-size='40' font-weight='bold' fill='#0f172a'>ワークフローとファンアウト</text><rect x='80' y='250' width='300' height='120' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='230' y='320' font-size='30' text-anchor='middle' fill='#0f172a'>親ワークフロー</text><text x='670' y='135' font-size='26' text-anchor='middle' fill='#64748b'>アクティビティ</text><rect x='520' y='150' width='300' height='64' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='670' y='193' font-size='28' text-anchor='middle' fill='#0f172a'>子 1</text><rect x='520' y='240' width='300' height='64' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='670' y='283' font-size='28' text-anchor='middle' fill='#0f172a'>子 2</text><rect x='520' y='330' width='300' height='64' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='670' y='373' font-size='28' text-anchor='middle' fill='#0f172a'>…</text><rect x='520' y='420' width='300' height='64' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='670' y='463' font-size='28' text-anchor='middle' fill='#0f172a'>子 500</text><line x1='380' y1='310' x2='516' y2='182' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><line x1='380' y1='310' x2='516' y2='272' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><line x1='380' y1='310' x2='516' y2='362' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><line x1='380' y1='310' x2='516' y2='452' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><rect x='940' y='250' width='260' height='120' rx='12' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1070' y='302' font-size='30' text-anchor='middle' fill='#0f172a'>SQLite</text><text x='1070' y='342' font-size='26' text-anchor='middle' fill='#64748b'>に全部記録</text><line x1='820' y1='182' x2='936' y2='300' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><line x1='820' y1='452' x2='936' y2='320' stroke='#64748b' stroke-width='2' marker-end='url(#a)'/><rect x='80' y='540' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='602' font-size='30' text-anchor='middle' fill='#0f172a'>落ちたら記録を最初から再生（リプレイ）して再開</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "親が子 500 個を同時に投げ、途中経過は全部 SQLite に記録",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "group-fsync-idea",
+      "kind": "diagram",
+      "heading": "外に見せる直前だけ待つ",
+      "lines": [
+        "Obelisk 0.43 は、コミットではディスクを待たないノーマル設定にしたのだ。",
+        "待つのは、状態を外の世界に見せる直前だけなのだ。",
+        "1回のエフシンクはそれまでの全部を守るので、待つ人全員で共有できるのだ。",
+        "見せていない分が消えても、再生すれば同じ内容が作り直せる前提なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#2563eb'/></marker></defs><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>group fsync：見せる直前だけ待つ</text><text x='80' y='228' font-size='28' fill='#0f172a'>まとめ書き</text><text x='80' y='266' font-size='26' fill='#64748b'>（FULL）</text><rect x='300' y='180' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='360' y='229' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='420' y='180' width='150' height='80' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='495' y='229' font-size='26' text-anchor='middle' fill='#dc2626'>fsync</text><rect x='590' y='180' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='650' y='229' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='710' y='180' width='150' height='80' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='785' y='229' font-size='26' text-anchor='middle' fill='#dc2626'>fsync</text><rect x='880' y='180' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='940' y='229' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='1000' y='180' width='150' height='80' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='1075' y='229' font-size='26' text-anchor='middle' fill='#dc2626'>fsync</text><text x='80' y='408' font-size='28' fill='#2563eb'>group</text><text x='80' y='446' font-size='26' fill='#64748b'>（NORMAL）</text><rect x='300' y='360' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='360' y='409' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='440' y='360' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='500' y='409' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='580' y='360' width='120' height='80' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><text x='640' y='409' font-size='26' text-anchor='middle' fill='#0f172a'>コミット</text><rect x='720' y='360' width='150' height='80' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='795' y='409' font-size='26' text-anchor='middle' fill='#2563eb'>fsync</text><line x1='870' y1='400' x2='956' y2='400' stroke='#2563eb' stroke-width='3' marker-end='url(#a)'/><text x='975' y='410' font-size='28' fill='#2563eb'>全員を起こす</text><text x='80' y='540' font-size='30' fill='#0f172a'>1 回の fsync が、それまでの全コミットを守る</text><text x='80' y='610' font-size='28' fill='#64748b'>消えてよいのは、外に見せていない分だけ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "FULL はまとめ書きごとに待つ。group は 1 回の fsync を共有する",
+        "after_heading": "ソースの Before / After: いつディスクを待つか"
+      }
+    },
+    {
+      "id": "workload",
+      "kind": "diagram",
+      "heading": "1回の実行の流れ",
+      "lines": [
+        "親を作って子を500個登録し、100本の作業役が実行するのだ。",
+        "子を実行する前と、親の作成・完了の問い合わせが、外に見せる点なのだ。",
+        "親は応答を1件ずつ順番に記録する。これが順番待ちの列になるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>1 回の実行の流れ</text><rect x='80' y='130' width='1120' height='80' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='130' cy='170' r='26' fill='#0f172a'/><text x='130' y='180' font-size='28' text-anchor='middle' fill='#ffffff'>1</text><text x='190' y='180' font-size='28' fill='#0f172a'>クライアントが親を作る（時計開始）</text><rect x='980' y='145' width='190' height='50' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='1075' y='179' font-size='26' text-anchor='middle' fill='#2563eb'>見せる点</text><rect x='80' y='235' width='1120' height='80' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='130' cy='275' r='26' fill='#0f172a'/><text x='130' y='285' font-size='28' text-anchor='middle' fill='#ffffff'>2</text><text x='190' y='285' font-size='28' fill='#0f172a'>親が子を 500 個まとめて登録</text><rect x='80' y='340' width='1120' height='80' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='130' cy='380' r='26' fill='#0f172a'/><text x='130' y='390' font-size='28' text-anchor='middle' fill='#ffffff'>3</text><text x='190' y='390' font-size='28' fill='#0f172a'>作業役 100 本が子を実行（実行前に待つ）</text><rect x='980' y='355' width='190' height='50' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='1075' y='389' font-size='26' text-anchor='middle' fill='#2563eb'>見せる点</text><rect x='80' y='445' width='1120' height='80' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='130' cy='485' r='26' fill='#0f172a'/><text x='130' y='495' font-size='28' text-anchor='middle' fill='#ffffff'>4</text><text x='190' y='495' font-size='28' fill='#0f172a'>親が応答を 1 件ずつ記録</text><rect x='980' y='460' width='190' height='50' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='1075' y='494' font-size='26' text-anchor='middle' fill='#dc2626'>順番待ちの列</text><rect x='80' y='550' width='1120' height='80' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='130' cy='590' r='26' fill='#0f172a'/><text x='130' y='600' font-size='28' text-anchor='middle' fill='#ffffff'>5</text><text x='190' y='600' font-size='28' fill='#0f172a'>完了を問い合わせる（時計停止）</text><rect x='980' y='565' width='190' height='50' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='1075' y='599' font-size='26' text-anchor='middle' fill='#2563eb'>見せる点</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 回の実行の 5 段階。青が外に見せる点、赤が順番待ちの列",
+        "after_heading": "ワークロード: 500 並列のファンアウト"
+      }
+    },
+    {
+      "id": "four-modes",
+      "kind": "diagram",
+      "heading": "4つの方式と数え方",
+      "lines": [
+        "1書き込みごとに待つコミット、まとめて待つバッチ、そしてグループを比べたのだ。",
+        "対照として、だれも待たないノーウェイトも測ったのだ。",
+        "エフシンクは差し替えたライブラリで数え、2.4ミリ秒ずつ遅くもしたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>比べた 4 つの方式</text><rect x='80' y='320' width='1120' height='90' fill='#eff6ff'/><rect x='80' y='140' width='1120' height='360' fill='none' stroke='#64748b' stroke-width='2'/><line x1='80' y1='230' x2='1200' y2='230' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='320' x2='1200' y2='320' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='410' x2='1200' y2='410' stroke='#cbd5e1' stroke-width='2'/><line x1='320' y1='140' x2='320' y2='500' stroke='#cbd5e1' stroke-width='2'/><line x1='560' y1='140' x2='560' y2='500' stroke='#cbd5e1' stroke-width='2'/><text x='110' y='195' font-size='30' fill='#0f172a'>commit</text><text x='440' y='195' font-size='28' text-anchor='middle' fill='#64748b'>FULL</text><text x='590' y='195' font-size='28' fill='#0f172a'>1 書き込みごとに fsync</text><text x='110' y='285' font-size='30' fill='#0f172a'>batch</text><text x='440' y='285' font-size='28' text-anchor='middle' fill='#64748b'>FULL</text><text x='590' y='285' font-size='28' fill='#0f172a'>まとめ書きごとに fsync</text><text x='110' y='375' font-size='30' font-weight='bold' fill='#2563eb'>group</text><text x='440' y='375' font-size='28' text-anchor='middle' fill='#64748b'>NORMAL</text><text x='590' y='375' font-size='28' fill='#2563eb'>見せる前だけ共有の fsync</text><text x='110' y='465' font-size='30' fill='#0f172a'>nowait</text><text x='440' y='465' font-size='28' text-anchor='middle' fill='#64748b'>NORMAL</text><text x='590' y='465' font-size='28' fill='#dc2626'>だれも待たない（対照）</text><rect x='80' y='550' width='1120' height='100' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='612' font-size='28' text-anchor='middle' fill='#0f172a'>シム（LD_PRELOAD）で fsync を数え、2.4 ms 遅くする</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "比べた 4 方式。fsync は差し替えたライブラリで数えて遅くした",
+        "after_heading": "検算: ワークロードとシムは正しく動いているか"
+      }
+    },
+    {
+      "id": "demo-check",
+      "kind": "demo",
+      "heading": "計測前の検算",
+      "lines": [
+        "計測の前に、4方式とも500個の子が完了するかを確かめているのだ。",
+        "最後の行がサニティ・オーケーなら、想定どおり動いているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-before-bench",
+      "kind": "demo",
+      "heading": "Before の計測",
+      "lines": [
+        "ここではフル設定のコミットとバッチを、交互に10回ずつ測っているのだ。",
+        "2.4ミリ秒足した条件の1行目、コミットは約9.1秒かかっているのだ。",
+        "まとめ書きのバッチでも、約3秒かかっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-bench",
+      "kind": "demo",
+      "heading": "After の計測",
+      "lines": [
+        "こちらはグループとノーウェイト、比べるためのバッチを交互に測っているのだ。",
+        "遅い条件でも、グループは103.3ミリ秒で終わっているのだ。",
+        "同じ行のエフシンクは28回。バッチの526回から大きく減ったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "speed",
+      "kind": "diagram",
+      "heading": "速さの比較",
+      "lines": [
+        "親が1件ずつ記録する条件で、所要時間を並べた図なのだ。横軸は対数なのだ。",
+        "遅いディスクの条件で、グループはバッチの約30.5倍速かったのだ。",
+        "エフシンクそのままの条件でも、約20.8倍だったのだ。",
+        "だれも待たないノーウェイトと比べても、1.4〜1.6倍遅いだけなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='80' font-size='40' font-weight='bold' fill='#0f172a'>所要時間（親が 1 件ずつ記録）</text><text x='80' y='125' font-size='26' fill='#64748b'>fsync +2.4 ms の条件・横軸は対数</text><line x1='380' y1='150' x2='380' y2='515' stroke='#64748b' stroke-width='2'/><text x='360' y='205' font-size='28' text-anchor='end' fill='#0f172a'>commit</text><rect x='380' y='165' width='690' height='60' fill='#94a3b8'/><text x='1085' y='205' font-size='26' fill='#0f172a'>9,129.8 ms</text><text x='360' y='295' font-size='28' text-anchor='end' fill='#0f172a'>batch</text><rect x='380' y='255' width='582' height='60' fill='#94a3b8'/><text x='977' y='295' font-size='26' fill='#0f172a'>3,153.2 ms</text><text x='360' y='385' font-size='28' font-weight='bold' text-anchor='end' fill='#2563eb'>group</text><rect x='380' y='345' width='236' height='60' fill='#2563eb'/><text x='631' y='385' font-size='26' fill='#2563eb'>103.3 ms</text><text x='360' y='475' font-size='28' text-anchor='end' fill='#0f172a'>nowait</text><rect x='380' y='435' width='201' height='60' fill='#cbd5e1'/><text x='596' y='475' font-size='26' fill='#0f172a'>72.9 ms</text><text x='80' y='585' font-size='34' fill='#2563eb'>batch ÷ group ＝ 30.5 倍</text><text x='80' y='645' font-size='28' fill='#64748b'>fsync そのままの条件では 20.8 倍</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "親が 1 件ずつ記録する条件の所要時間（fsync +2.4 ms、対数）",
+        "after_heading": "結果の Before / After: 速さ"
+      }
+    },
+    {
+      "id": "why-chain",
+      "kind": "diagram",
+      "heading": "差を生むのは順番待ち",
+      "lines": [
+        "親が記録をしない条件だと、差は1.14倍と1.33倍しかなかったのだ。",
+        "書き込みが同時に来るなら、まとめ書きだけで十分速くなるのだ。",
+        "前が終わらないと次を出せない列があるとき、グループの差が大きく出るのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='70' font-size='40' font-weight='bold' fill='#0f172a'>倍率は「順番待ちの列」で決まる</text><text x='80' y='120' font-size='26' fill='#64748b'>batch ÷ group の倍率</text><rect x='170' y='327' width='140' height='273' fill='#2563eb'/><text x='240' y='312' font-size='28' text-anchor='middle' fill='#0f172a'>20.8 倍</text><rect x='370' y='200' width='140' height='400' fill='#2563eb'/><text x='440' y='185' font-size='28' text-anchor='middle' fill='#0f172a'>30.5 倍</text><rect x='770' y='585' width='140' height='15' fill='#64748b'/><text x='840' y='570' font-size='28' text-anchor='middle' fill='#0f172a'>1.14 倍</text><rect x='970' y='583' width='140' height='17' fill='#64748b'/><text x='1040' y='568' font-size='28' text-anchor='middle' fill='#0f172a'>1.33 倍</text><line x1='120' y1='600' x2='1200' y2='600' stroke='#0f172a' stroke-width='2'/><text x='240' y='638' font-size='26' text-anchor='middle' fill='#64748b'>そのまま</text><text x='440' y='638' font-size='26' text-anchor='middle' fill='#64748b'>+2.4 ms</text><text x='840' y='638' font-size='26' text-anchor='middle' fill='#64748b'>そのまま</text><text x='1040' y='638' font-size='26' text-anchor='middle' fill='#64748b'>+2.4 ms</text><text x='340' y='690' font-size='28' text-anchor='middle' fill='#2563eb'>1 件ずつ記録する</text><text x='940' y='690' font-size='28' text-anchor='middle' fill='#0f172a'>記録しない</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "親の記録の列があると数十倍、ないと 1.1〜1.3 倍",
+        "after_heading": "結果の Before / After: 速さ"
+      }
+    },
+    {
+      "id": "fsync-count",
+      "kind": "diagram",
+      "heading": "fsync の回数",
+      "lines": [
+        "1回の実行でのエフシンクは、コミットが1537回、バッチが526回なのだ。",
+        "グループは28回。物理コミットはバッチとほぼ同じ、約550回なのだ。",
+        "コミットのたびにディスクを待たないことが効いているのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='80' font-size='40' font-weight='bold' fill='#0f172a'>1 回の実行での fsync の回数</text><text x='80' y='125' font-size='26' fill='#64748b'>親が 1 件ずつ記録・+2.4 ms・中央値</text><line x1='380' y1='150' x2='380' y2='515' stroke='#64748b' stroke-width='2'/><text x='360' y='205' font-size='28' text-anchor='end' fill='#0f172a'>commit</text><rect x='380' y='165' width='700' height='60' fill='#94a3b8'/><text x='1095' y='205' font-size='26' fill='#0f172a'>1,537 回</text><text x='360' y='295' font-size='28' text-anchor='end' fill='#0f172a'>batch</text><rect x='380' y='255' width='240' height='60' fill='#94a3b8'/><text x='635' y='295' font-size='26' fill='#0f172a'>526 回</text><text x='360' y='385' font-size='28' font-weight='bold' text-anchor='end' fill='#2563eb'>group</text><rect x='380' y='345' width='13' height='60' fill='#2563eb'/><text x='408' y='385' font-size='26' fill='#2563eb'>28 回</text><text x='360' y='475' font-size='28' text-anchor='end' fill='#0f172a'>nowait</text><rect x='380' y='435' width='7' height='60' fill='#cbd5e1'/><text x='402' y='475' font-size='26' fill='#0f172a'>15 回</text><text x='80' y='590' font-size='28' fill='#0f172a'>物理コミットは batch 507 回、group 552 回</text><text x='80' y='645' font-size='28' fill='#2563eb'>違いは、コミットごとにディスクを待つかどうか</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "group はコミット数が batch とほぼ同じでも、fsync は 28 回",
+        "after_heading": "結果の Before / After: fsync の回数"
+      }
+    },
+    {
+      "id": "demo-crash",
+      "kind": "demo",
+      "heading": "途中で強制終了",
+      "lines": [
+        "ここでは実行の途中で、キル・マイナス9で強制終了しているのだ。",
+        "電源断モデルの列を見ると、ノーウェイトだけ全部失っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "crash-result",
+      "kind": "diagram",
+      "heading": "強制終了と電源断",
+      "lines": [
+        "プロセスの強制終了では、どの方式も見せた記録を1件も失わなかったのだ。",
+        "最後のエフシンクまで切り詰める電源断モデルでも、グループは0件なのだ。",
+        "待たないノーウェイトは2506件すべてを失ったのだ。データベースは壊れていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>外に見せた記録（ack）は残ったか</text><rect x='80' y='150' width='1120' height='90' fill='#f1f5f9'/><rect x='80' y='510' width='1120' height='90' fill='#fef2f2'/><rect x='80' y='150' width='1120' height='450' fill='none' stroke='#64748b' stroke-width='2'/><line x1='80' y1='240' x2='1200' y2='240' stroke='#64748b' stroke-width='2'/><line x1='80' y1='330' x2='1200' y2='330' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='420' x2='1200' y2='420' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='510' x2='1200' y2='510' stroke='#cbd5e1' stroke-width='2'/><line x1='380' y1='150' x2='380' y2='600' stroke='#cbd5e1' stroke-width='2'/><line x1='790' y1='150' x2='790' y2='600' stroke='#cbd5e1' stroke-width='2'/><text x='585' y='205' font-size='28' text-anchor='middle' fill='#0f172a'>kill -9 で失った</text><text x='995' y='205' font-size='28' text-anchor='middle' fill='#0f172a'>電源断モデルで失った</text><text x='110' y='295' font-size='30' fill='#0f172a'>commit</text><text x='585' y='295' font-size='30' text-anchor='middle' fill='#0f172a'>0 件</text><text x='995' y='295' font-size='30' text-anchor='middle' fill='#0f172a'>0 件</text><text x='110' y='385' font-size='30' fill='#0f172a'>batch</text><text x='585' y='385' font-size='30' text-anchor='middle' fill='#0f172a'>0 件</text><text x='995' y='385' font-size='30' text-anchor='middle' fill='#0f172a'>0 件</text><text x='110' y='475' font-size='30' font-weight='bold' fill='#2563eb'>group</text><text x='585' y='475' font-size='30' text-anchor='middle' fill='#2563eb'>0 件</text><text x='995' y='475' font-size='30' text-anchor='middle' fill='#2563eb'>0 件</text><text x='110' y='565' font-size='30' fill='#dc2626'>nowait</text><text x='585' y='565' font-size='30' text-anchor='middle' fill='#0f172a'>0 件</text><text x='995' y='565' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>2,506 件すべて</text><text x='80' y='665' font-size='26' fill='#64748b'>データベースはどれも壊れていない（integrity_check ok）</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "kill -9 ではどれも失わず、電源断モデルでは nowait だけ全部失う",
+        "after_heading": "結果の Before / After: kill -9 しても、外に見せたものは残るか"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "学びと限界",
+      "lines": [
+        "外に見せる直前だけ共有のエフシンクを待つと、安全と速さを両立できたのだ。",
+        "ただし効き目は、順番待ちの書き込みがあるかで大きく変わるのだ。",
+        "測ったのは作り直したモデルで、Obelisk 本体ではないのだ。",
+        "本物の電源断や、ディスクのキャッシュの嘘も確かめていないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720' font-family='Noto Sans CJK JP, sans-serif'><rect width='1280' height='720' fill='#ffffff'/><text x='80' y='90' font-size='40' font-weight='bold' fill='#0f172a'>学びと限界</text><rect x='80' y='140' width='540' height='500' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='110' y='205' font-size='34' font-weight='bold' fill='#2563eb'>学び</text><text x='110' y='290' font-size='26' fill='#0f172a'>・見せる直前だけ共有の fsync</text><text x='110' y='375' font-size='26' fill='#0f172a'>・順番待ちありで約 19〜31 倍</text><text x='110' y='460' font-size='26' fill='#0f172a'>・fsync 526 回 → 28 回</text><text x='110' y='545' font-size='26' fill='#0f172a'>・見せた記録は失わなかった</text><rect x='660' y='140' width='540' height='500' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='690' y='205' font-size='34' font-weight='bold' fill='#64748b'>限界</text><text x='690' y='290' font-size='26' fill='#0f172a'>・Obelisk 本体は動かしていない</text><text x='690' y='375' font-size='26' fill='#0f172a'>・順番待ちなしは 1.1〜1.3 倍</text><text x='690' y='460' font-size='26' fill='#0f172a'>・電源断は単純なモデル</text><text x='690' y='545' font-size='26' fill='#0f172a'>・VM 上の btrfs で測定</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "分かったことと、この実験では確かめていないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

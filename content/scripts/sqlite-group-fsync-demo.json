@@ -1,0 +1,162 @@
+{
+ "title": "SQLite の group fsync を再実装して測る: ターミナル録画の解説",
+ "scenes": [
+  {
+   "id": "source-check",
+   "kind": "demo",
+   "heading": "Obelisk のソース確認",
+   "lines": [
+    "まずはビフォー側、シンクロナス・フルの方式から始めるのだ。",
+    "最初のコマンドは、取ってきたObelisk 0.43のソースを検索しているのだ。",
+    "既定がフルなこと、1秒のアイドル同期、WALを同期する関数を確かめたのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "start",
+    "to": "before-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "build-and-check",
+   "kind": "demo",
+   "heading": "ビルドと検算",
+   "lines": [
+    "ベンチとシムをビルド。シムはfsyncを数えて、わざと遅くする部品なのだ。",
+    "検算の出力は、4方式とも親の結果が500、最後がサニティ・オーケーなのだ。",
+    "コミット方式はWALのfsyncが1524回、グループ方式は22回だけなのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-no-delay",
+   "kind": "demo",
+   "heading": "遅延なしで計測",
+   "lines": [
+    "遅延なしで、コミットとバッチを交互に10回ずつ測っているのだ。",
+    "シーケンシャルの行では、コミットが約2716ミリ秒、バッチが約953ミリ秒なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-4",
+    "to": "before-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-slow-disk",
+   "kind": "demo",
+   "heading": "2.4ミリ秒を足す",
+   "lines": [
+    "fsyncごとに2.4ミリ秒足すと、コミットは約9130ミリ秒まで伸びるのだ。",
+    "バッチも約3033ミリ秒。fsyncは1回の実行で526回も呼ばれているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-5",
+    "to": "before-6"
+   },
+   "figure": null
+  },
+  {
+   "id": "before-kill",
+   "kind": "demo",
+   "heading": "強制終了の試験",
+   "lines": [
+    "次は実行の途中でキル・マイナス9、つまり強制終了する試験なのだ。",
+    "アックスの列は、外の世界にもう見せた記録の数なのだ。",
+    "プロセス・クラッシュの列はどの回もゼロ。何も失っていないのだ。",
+    "電源断のモデルは、WALを最後のfsyncの時点まで切り詰めたものなのだ。",
+    "コミットもバッチも、こちらでも失った記録はゼロだったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-6",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "to-after",
+   "kind": "demo",
+   "heading": "アフターへ",
+   "lines": [
+    "ここまでがビフォー。安全だけど、ディスク待ちでとても遅いのだ。",
+    "アフターはシンクロナス・ノーマルに、グループfsyncを足した方式なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-sum",
+    "to": "after-1"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-no-delay",
+   "kind": "demo",
+   "heading": "遅延なしで比較",
+   "lines": [
+    "同じ設定でビルドし直し、グループ、ノーウェイト、バッチを交互に測るのだ。",
+    "シーケンシャルの行を見ると、グループは45.7ミリ秒なのだ。",
+    "同じ回のバッチは951.8ミリ秒。約21倍も速いのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-1",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-slow-disk",
+   "kind": "demo",
+   "heading": "遅いディスクで比較",
+   "lines": [
+    "2.4ミリ秒足すと、グループは103.3ミリ秒、バッチは3153.2ミリ秒なのだ。",
+    "fsyncは28回だけ。親の記録がない行では、差は約1.3倍に縮むのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "after-kill",
+   "kind": "demo",
+   "heading": "アフターの強制終了",
+   "lines": [
+    "グループもノーウェイトも、プロセスの強制終了では何も失わないのだ。",
+    "でも電源断のモデルでは、待たないノーウェイトだけが全部失ったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "summary-table",
+   "kind": "demo",
+   "heading": "まとめの表",
+   "lines": [
+    "最後はまとめの表。バッチ割るグループは、20.82倍と30.52倍なのだ。",
+    "対照のバッチの再測定は、ビフォー側とほぼ同じ値だったのだ。",
+    "この再実装では、見せる直前だけ待てば、速さと安全をほぼ両立できたのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "end"
+   },
+   "figure": null
+  }
+ ]
+}

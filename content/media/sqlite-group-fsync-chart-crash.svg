@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 496">
+<rect width="1280" height="496" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">実行の途中で kill -9 して、外に見せた記録が DB に残っているか</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">fsync 遅延 2.4 ms、親が応答を 1 件ずつ記録、ランダムな時点（20〜80%）で SIGKILL</text>
+<text x="330.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">外に見せた記録（ack）</text>
+<text x="620.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">プロセスの強制終了（実測）</text>
+<text x="950.0" y="150.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="700">電源断のモデル</text>
+<rect x="50" y="180" width="1180" height="56" rx="6" fill="#f7f7f7"/>
+<rect x="64" y="198" width="20" height="20" rx="4" fill="#257de0"/>
+<text x="96.0" y="215.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">commit</text>
+<text x="330.0" y="215.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="400">1,921 件（5 回）</text>
+<text x="620.0" y="215.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<text x="950.0" y="215.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<rect x="50" y="244" width="1180" height="56" rx="6" fill="#f7f7f7"/>
+<rect x="64" y="262" width="20" height="20" rx="4" fill="#18a999"/>
+<text x="96.0" y="279.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">batch</text>
+<text x="330.0" y="279.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="400">2,505 件（5 回）</text>
+<text x="620.0" y="279.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<text x="950.0" y="279.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<rect x="50" y="308" width="1180" height="56" rx="6" fill="#fff4ec"/>
+<rect x="64" y="326" width="20" height="20" rx="4" fill="#f47230"/>
+<text x="96.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">group</text>
+<text x="330.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="400">2,039 件（5 回）</text>
+<text x="620.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<text x="950.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<rect x="50" y="372" width="1180" height="56" rx="6" fill="#f7f7f7"/>
+<rect x="64" y="390" width="20" height="20" rx="4" fill="#9a9a9a"/>
+<text x="96.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="700">nowait</text>
+<text x="330.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="middle" font-weight="400">2,506 件（5 回）</text>
+<text x="620.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="middle" font-weight="700">失われたもの 0 件</text>
+<text x="950.0" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="700">2,506 件が消えた</text>
+<text x="50.0" y="466.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">電源断のモデル = WAL を「最後に完了した fsync の開始時点の長さ」まで切り詰めてから開き直す。本物の電源断・ディスクのキャッシュの嘘は試せていない</text>
+</svg>

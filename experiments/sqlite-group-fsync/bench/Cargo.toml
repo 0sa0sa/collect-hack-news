@@ -1,0 +1,13 @@
+[package]
+name = "gf"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Same rusqlite / libsqlite3-sys versions as Obelisk v0.43.0's Cargo.lock; `bundled` compiles
+# the SQLite amalgamation shipped inside libsqlite3-sys, so no system SQLite is involved.
+[dependencies]
+rusqlite = { version = "=0.41.1", features = ["bundled"] }
+
+[profile.release]
+debug = false

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 790">
+<rect width="1280" height="790" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">500 並列ファンアウトが終わるまでの時間（短いほど速い）</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">親ワークフローが応答を 1 件ずつ自分の履歴に記録する条件（この実験の主条件）</text>
+<text x="50.0" y="128.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">fsync そのまま（この VM で中央値 1.0 ms）</text>
+<line x1="360.0" y1="144" x2="360.0" y2="350.0" stroke="#e5e5e5"/>
+<text x="360.0" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">3 ms</text>
+<line x1="463.9" y1="144" x2="463.9" y2="350.0" stroke="#e5e5e5"/>
+<text x="463.9" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<line x1="558.7" y1="144" x2="558.7" y2="350.0" stroke="#e5e5e5"/>
+<text x="558.7" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">30 ms</text>
+<line x1="662.7" y1="144" x2="662.7" y2="350.0" stroke="#e5e5e5"/>
+<text x="662.7" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<line x1="757.5" y1="144" x2="757.5" y2="350.0" stroke="#e5e5e5"/>
+<text x="757.5" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">300 ms</text>
+<line x1="861.4" y1="144" x2="861.4" y2="350.0" stroke="#e5e5e5"/>
+<text x="861.4" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1 s</text>
+<line x1="956.2" y1="144" x2="956.2" y2="350.0" stroke="#e5e5e5"/>
+<text x="956.2" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">3 s</text>
+<line x1="1060.2" y1="144" x2="1060.2" y2="350.0" stroke="#e5e5e5"/>
+<text x="1060.2" y="372.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 s</text>
+<rect x="360" y="150" width="587.7" height="34" rx="3" fill="#257de0"/>
+<line x1="944.2" y1="167.0" x2="954.2" y2="167.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="944.2" y1="159" x2="944.2" y2="175" stroke="#191919" stroke-width="1.6"/>
+<line x1="954.2" y1="159" x2="954.2" y2="175" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="173.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">commit</text>
+<text x="964.2" y="173.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">2.72 s</text>
+<rect x="360" y="200" width="497.2" height="34" rx="3" fill="#18a999"/>
+<line x1="849.5" y1="217.0" x2="864.9" y2="217.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="849.5" y1="209" x2="849.5" y2="225" stroke="#191919" stroke-width="1.6"/>
+<line x1="864.9" y1="209" x2="864.9" y2="225" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="223.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">batch</text>
+<text x="874.9" y="223.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">951.8 ms</text>
+<rect x="360" y="250" width="235.1" height="34" rx="3" fill="#f47230"/>
+<line x1="569.8" y1="267.0" x2="623.3" y2="267.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="569.8" y1="259" x2="569.8" y2="275" stroke="#191919" stroke-width="1.6"/>
+<line x1="623.3" y1="259" x2="623.3" y2="275" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="273.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">group</text>
+<text x="633.3" y="273.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">45.7 ms</text>
+<rect x="360" y="300" width="197.1" height="34" rx="3" fill="#9a9a9a"/>
+<line x1="541.5" y1="317.0" x2="586.6" y2="317.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="541.5" y1="309" x2="541.5" y2="325" stroke="#191919" stroke-width="1.6"/>
+<line x1="586.6" y1="309" x2="586.6" y2="325" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">nowait</text>
+<text x="596.6" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">29.4 ms</text>
+<text x="50.0" y="428.0" font-family="Noto Sans CJK JP, sans-serif" font-size="21" fill="#191919" text-anchor="start" font-weight="700">fsync ごとに 2.4 ms を足す（中央値 5.8 ms）</text>
+<line x1="360.0" y1="444" x2="360.0" y2="650.0" stroke="#e5e5e5"/>
+<text x="360.0" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">3 ms</text>
+<line x1="463.9" y1="444" x2="463.9" y2="650.0" stroke="#e5e5e5"/>
+<text x="463.9" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<line x1="558.7" y1="444" x2="558.7" y2="650.0" stroke="#e5e5e5"/>
+<text x="558.7" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">30 ms</text>
+<line x1="662.7" y1="444" x2="662.7" y2="650.0" stroke="#e5e5e5"/>
+<text x="662.7" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<line x1="757.5" y1="444" x2="757.5" y2="650.0" stroke="#e5e5e5"/>
+<text x="757.5" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">300 ms</text>
+<line x1="861.4" y1="444" x2="861.4" y2="650.0" stroke="#e5e5e5"/>
+<text x="861.4" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1 s</text>
+<line x1="956.2" y1="444" x2="956.2" y2="650.0" stroke="#e5e5e5"/>
+<text x="956.2" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">3 s</text>
+<line x1="1060.2" y1="444" x2="1060.2" y2="650.0" stroke="#e5e5e5"/>
+<text x="1060.2" y="672.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 s</text>
+<rect x="360" y="450" width="692.3" height="34" rx="3" fill="#257de0"/>
+<line x1="1045.3" y1="467.0" x2="1053.4" y2="467.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="1045.3" y1="459" x2="1045.3" y2="475" stroke="#191919" stroke-width="1.6"/>
+<line x1="1053.4" y1="459" x2="1053.4" y2="475" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="473.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">commit</text>
+<text x="1063.4" y="473.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">9.13 s</text>
+<rect x="360" y="500" width="600.5" height="34" rx="3" fill="#18a999"/>
+<line x1="958.4" y1="517.0" x2="961.5" y2="517.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="958.4" y1="509" x2="958.4" y2="525" stroke="#191919" stroke-width="1.6"/>
+<line x1="961.5" y1="509" x2="961.5" y2="525" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">batch</text>
+<text x="971.5" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">3.15 s</text>
+<rect x="360" y="550" width="305.5" height="34" rx="3" fill="#f47230"/>
+<line x1="656.6" y1="567.0" x2="673.1" y2="567.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="656.6" y1="559" x2="656.6" y2="575" stroke="#191919" stroke-width="1.6"/>
+<line x1="673.1" y1="559" x2="673.1" y2="575" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">group</text>
+<text x="683.1" y="573.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">103.3 ms</text>
+<rect x="360" y="600" width="275.4" height="34" rx="3" fill="#9a9a9a"/>
+<line x1="619.8" y1="617.0" x2="645.2" y2="617.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="619.8" y1="609" x2="619.8" y2="625" stroke="#191919" stroke-width="1.6"/>
+<line x1="645.2" y1="609" x2="645.2" y2="625" stroke="#191919" stroke-width="1.6"/>
+<text x="348.0" y="623.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">nowait</text>
+<text x="655.2" y="623.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">72.9 ms</text>
+<text x="50.0" y="760.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">棒 = 中央値、線 = 最小〜最大（各 10 回、方式を交互に実行）。横軸は対数。commit は before 側、ほかは after 側の測定</text>
+</svg>
