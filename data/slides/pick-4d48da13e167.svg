@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="700" fill="#17211b">FastAPI が MCP に対応</text>
+<text x="64" y="164" font-size="30" font-weight="700" fill="#2f6b12">関数1つで API と AI ツールを公開。ただし認証は別に要る</text>
+
+<rect x="64" y="250" width="340" height="180" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="234" y="320" font-size="34" font-weight="700" fill="#17211b" text-anchor="middle">1つの関数</text>
+<text x="234" y="366" font-size="26" fill="#5d6962" text-anchor="middle">API ルートと</text>
+<text x="234" y="402" font-size="26" fill="#5d6962" text-anchor="middle">mcp.tool を重ねる</text>
+
+<line x1="404" y1="320" x2="572" y2="280" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="404" y1="360" x2="572" y2="430" stroke="#5d6962" stroke-width="4" marker-end="url(#arr)"/>
+
+<rect x="580" y="220" width="636" height="120" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="608" y="268" font-size="30" font-weight="700" fill="#17211b">ブラウザ → API ルート</text>
+<text x="608" y="312" font-size="26" fill="#2f6b12">FastAPI の認証が効く</text>
+
+<rect x="580" y="360" width="636" height="150" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="608" y="406" font-size="30" font-weight="700" fill="#17211b">AI → /mcp のツール</text>
+<text x="608" y="448" font-size="26" fill="#c4501a">既定では誰でも呼べる（認証が効かない）</text>
+<text x="608" y="488" font-size="26" fill="#5d6962">MCP＝AI がツールを見つけて呼ぶ仕組み</text>
+
+<rect x="64" y="548" width="368" height="124" rx="14" fill="#e3eeda"/>
+<text x="88" y="600" font-size="26" fill="#17211b">追加パッケージ mcp で</text>
+<text x="88" y="644" font-size="26" fill="#17211b">FastMCP が入る</text>
+
+<rect x="456" y="548" width="368" height="124" rx="14" fill="#e3eeda"/>
+<text x="480" y="600" font-size="26" fill="#17211b">関数の説明文と型注釈が</text>
+<text x="480" y="644" font-size="26" fill="#17211b">AI へのツール説明に</text>
+
+<rect x="848" y="548" width="368" height="124" rx="14" fill="#e3eeda"/>
+<text x="872" y="600" font-size="26" font-weight="700" fill="#2f6b12">保護は別途指定</text>
+<text x="872" y="644" font-size="26" fill="#17211b">app.mcp(auth=...)</text>
+</g>
+</svg>

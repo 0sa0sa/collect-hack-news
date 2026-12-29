@@ -1,0 +1,26 @@
+{
+ "id": "ca444722a931",
+ "url": "https://github.com/facebookresearch/stem-fission",
+ "title": "Show HN: Stem Fission, a new music source separation model",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51094636",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:33:58Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Stem Fission は、1 曲の音源をボーカル・ドラム・ベース・その他の 4 つのステム（楽器パートごとに分けた音声トラック）に分ける音源分離モデルです。facebookresearch の GitHub リポジトリで、推論コードと学習済みの重みが公開されました。作者側は、公開時点で最高水準の品質だとしています。人が聴いて評価すると、平均で元の正解ステムと同じくらい高い点がついたそうです。分離したボーカルから残響を取り除く dereverb-v1-Large も用意されています。\n\nモデルは 2 種類あります。最上位の v1-Large はパラメータが約 10 億で、bf16（メモリを節約する数値の形式）で動かすと約 7GB の vRAM（GPU のメモリ）が要ります。v1-Small は約 4 億 4 千万パラメータで、必要なメモリは 4GB です。Large より約 40 倍速く、一般向けの機器でも動かしやすいとされています。Python 3.11 以上で pip から入れれば、`stem-fission song.wav` の 1 行で分離できます。Python のコードから呼ぶこともできます。重みは初回の実行時に Hugging Face から自動でダウンロードされます。GPU の利用が強く推奨されています。\n\n曲は 8 秒ずつ、前後を重ねた区切りで処理されます。quality 設定で、重ねる量と推定を磨き直す回数を変え、速さと品質の釣り合いを調整します。今回公開されたのは速度の最適化をしていない参照実装です。作者側は、調整したカーネル（GPU 向けに速くした計算処理）を使えばさらに速くなるとしています。コードと重みは MIT ライセンスです。",
+ "points": [
+  "曲をボーカル・ドラム・ベース・その他の 4 パートに分ける音源分離モデル",
+  "作者側は、聴き比べの評価で平均して正解ステム並みの品質だとしている",
+  "v1-Small は v1-Large より約 40 倍速く、必要な GPU メモリは 4GB",
+  "コマンド 1 行か Python から使え、重みは初回に自動でダウンロードされる",
+  "公開されたのは最適化前の参照実装で、コードと重みは MIT ライセンス"
+ ],
+ "why_you": "pip で入れて自分の GPU で動かせる分離ツールで、小さいモデルなら一般向けの機器でも試せます。ローカル実行や開発者ツールに関心がある読者に向いています。",
+ "discussion": "反応はおおむね好意的で、期待の声が多く出ています。一方で、性能の根拠をもっと見たいという声が目立ちます。耳で確かめられる例や、既存の分離モデル demucs との比較を求める人がいます。評価用データセット MUSDB18-HQ での結果が見当たらず、自分で測ろうか迷っているコメントもありました。ジャンルや楽器で得意不得意があるかも論点です。ハウスやテクノのキックやパーカッション、ほかのモデルが苦手だったハードコアでどうなるかを試したいという声があります。分けられるパートの種類については、ギターやピアノを足せないか、弦楽器や管楽器のようなポップス以外の楽器に対応するか、という質問が出ています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"75\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">1 曲を 4 つのパートに分ける</text><rect x=\"50\" y=\"245\" width=\"250\" height=\"150\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"175\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">曲（ミックス）</text><line x1=\"300\" y1=\"320\" x2=\"392\" y2=\"320\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><rect x=\"400\" y=\"225\" width=\"320\" height=\"190\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"560\" y=\"305\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"36\" fill=\"#2f6b12\">Stem Fission</text><text x=\"560\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">8 秒ずつ重ねて処理</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"830\" y=\"125\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"176\">ボーカル</text><rect x=\"830\" y=\"225\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"276\">ドラム</text><rect x=\"830\" y=\"325\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"376\">ベース</text><rect x=\"830\" y=\"425\" width=\"320\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"476\">その他</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"none\"><line x1=\"720\" y1=\"300\" x2=\"822\" y2=\"168\" marker-end=\"url(#a)\"/><line x1=\"720\" y1=\"310\" x2=\"822\" y2=\"266\" marker-end=\"url(#a)\"/><line x1=\"720\" y1=\"330\" x2=\"822\" y2=\"366\" marker-end=\"url(#a)\"/><line x1=\"720\" y1=\"340\" x2=\"822\" y2=\"462\" marker-end=\"url(#a)\"/></g><rect x=\"150\" y=\"560\" width=\"400\" height=\"70\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"350\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">v1-Large：高品質</text><rect x=\"650\" y=\"560\" width=\"400\" height=\"70\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"850\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">v1-Small：約 40 倍速</text></svg>",
+ "diagram_caption": "曲を 4 パートに分ける流れと 2 つのモデルの違い",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

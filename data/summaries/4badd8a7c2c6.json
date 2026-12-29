@@ -1,0 +1,26 @@
+{
+ "id": "4badd8a7c2c6",
+ "url": "https://speakerdeck.com/nihonbuson/property-based-testing",
+ "title": "プロパティベースドテスト / Property Based Testing",
+ "source": "x",
+ "discussion_url": "https://speakerdeck.com/nihonbuson/property-based-testing",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:32:10Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "このスライドは、プロパティベースドテストの入門講座の資料です。プロパティベースドテストは、テストの入力ごとに「答えはこれ」と期待値を決める代わりに、「どんな入力でも常に成り立つべき性質」（プロパティ）を先に決めておく手法です。そのうえで入力をランダムに大量に作り、毎回その性質が保たれるかを確かめます。例として、整数のリストを逆順にする関数が挙げられています。この関数には「長さが変わらない」「含まれる数値とその個数が変わらない」「要素が0個か1個なら中身も変わらない」といった性質があります。\n\nプロパティを考えるときの手がかりとして、5つの考え方が紹介されています。逆の操作で元に戻るか確かめる、手順を入れ替えても結果が同じになるか見る、変わらない量に注目する、などです。もう一つは、並べ替えの正しさのように「証明するのは難しいが確認するのは簡単」な性質を使うことです。数個のプロパティを書くだけで数百件以上のテストを回せる点と、シュリンク（失敗した入力を小さく単純にして原因を見えやすくする機能）が利点とされています。\n\n弱点も2つ挙げられています。1つ目は、入力がランダムなので境界値（条件が切り替わる値）に弱いことです。入場料の例では、「20歳未満」とすべき条件を「20歳以下」と書き間違えても見逃すことがある、と示されています。ただし、境界値も意識して入力を作るフレームワークもあると補足されています。2つ目は、実装したいものを表すプロパティを残らず挙げるのが難しいことです。デモ動画とワークの部分は資料では省かれているため、詳しい内容は本文からは分かりません。",
+ "points": [
+  "期待値ではなく「常に真であるべき性質」を定め、ランダムな入力で確かめる手法",
+  "逆操作、順序の入れ替え、不変な量などがプロパティを考える手がかりになる",
+  "数個のプロパティで数百件以上のテストを回せ、シュリンクで失敗例を単純化できる",
+  "ランダム生成のため境界値の誤りを見逃しやすいが、それを補うフレームワークもある",
+  "実装の意図を表すプロパティを挙げ切るのは難しい"
+ ],
+ "why_you": "仕様を「常に成り立つ性質」として書き出し、それを機械で確かめるという考え方の入門資料で、テストと仕様の関係や、形式検証に近い発想に関心がある読者に合います。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\"><text x=\"600\" y=\"85\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\" font-weight=\"bold\">プロパティベースドテストの流れ</text><rect x=\"30\" y=\"180\" width=\"260\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"160\" y=\"250\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">プロパティを定義</text><rect x=\"320\" y=\"180\" width=\"260\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"450\" y=\"250\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ランダム入力生成</text><rect x=\"610\" y=\"180\" width=\"260\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"740\" y=\"250\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">関数を適用</text><rect x=\"900\" y=\"180\" width=\"260\" height=\"120\" rx=\"14\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1030\" y=\"250\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">プロパティを確認</text><line x1=\"290\" y1=\"240\" x2=\"316\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"580\" y1=\"240\" x2=\"606\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"870\" y1=\"240\" x2=\"896\" y2=\"240\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"1030\" y1=\"300\" x2=\"1030\" y2=\"394\" stroke=\"#c4501a\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"1050\" y=\"360\" font-size=\"28\" fill=\"#c4501a\">NG</text><rect x=\"860\" y=\"400\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"1020\" y=\"465\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">シュリンクで単純化</text><rect x=\"30\" y=\"400\" width=\"700\" height=\"110\" rx=\"14\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\" stroke-dasharray=\"10 8\"/><text x=\"380\" y=\"465\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">弱点：ランダム生成は境界値に弱い</text><text x=\"600\" y=\"610\" font-size=\"30\" fill=\"#2f6b12\" text-anchor=\"middle\">期待値は考えず、性質だけ確かめる</text></g></svg>",
+ "diagram_caption": "性質を決め、ランダムな入力で確かめ、失敗例は単純化する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

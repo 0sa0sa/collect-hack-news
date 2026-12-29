@@ -1,0 +1,33 @@
+{
+ "id": "5fef213ea335",
+ "url": "https://gigazine.net/news/20261227-sculta/",
+ "title": "AIエージェント向けにヘッドレスBlenderを代替可能な「Sculta」、ネイティブ版で約1.7MB・WASM版で約0.8MBのRust製ヘッドレス3D多面体モデリングエンジン",
+ "source": "x",
+ "discussion_url": "https://gigazine.net/news/20261227-sculta/",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:32:23Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Sculta は、AI エージェントが短いテキストで部品を書くだけで、検査済みの 3D モデル、プレビュー画像、CAD ファイルを得られる Rust 製のモデリングエンジンです。開発元はこれを「ヘッドレス Blender（画面を出さずに動かす Blender）」の代わりと位置付けていて、Blender も GPU もいらないとしています。「box | cut(...)」のように形と操作をつないで書く宣言的な言語を使い、辺を番号ではなく top_rim のような名前で選べるのが特徴です。記事によると、もとは Forma という名前で、v0.4.7 で改名されました。\n\n開発元の説明では、結果は毎回隙間や壊れた辺がないか検査され、失敗した手順は理由付きのエラーとともに取り消されます。寸法・体積・欠陥がテキストで返り、画像も描けるので、エージェントが自分の作業を確かめられます。MCP（AI エージェントが外部ツールを呼び出すための共通の規格）サーバー、CLI、npm パッケージから使え、STL、glTF、STEP など多くの形式を読み書きできます。ただし FBX の書き出しと .blend の読み書きには Blender が、STEP の読み込みには別のツールが必要です。\n\n記事と開発元では数値が食い違っています。記事はネイティブ版約 1.7MB、WASM（ブラウザなどで動く実行形式）版約 0.8MB とし、Blender より約 77〜89 倍速いとも書いています。一方、開発元の説明ではネイティブ版はそれぞれ 9MB 未満、WASM 版は 3MB です。開発元が示す成績は旧版を 12 の AI モデルで試したもので、3 回以内の成功率は 95.5%（Blender の Python API は 79.1%）、書くのに使うトークンは 3.5 分の 1 でした。速度とメモリの倍率は、渡された説明には見当たりません。",
+ "points": [
+  "AI エージェントが短いスクリプトで 3D 部品を作れる、Rust 製のモデリングエンジン",
+  "辺を番号ではなく名前で選べるので、言語モデルが書きやすいとしている",
+  "結果を毎回検査し、失敗した手順は理由付きのエラーとともに取り消す",
+  "MCP サーバー、CLI、npm から使え、多くの 3D・CAD 形式を変換できる",
+  "サイズと性能の数値は記事と開発元で食い違い、ここでは開発元の数値を採った"
+ ],
+ "why_you": "AI エージェントに MCP 経由で 3D モデリングをさせるための道具で、エージェント開発と 3D・Web グラフィックスの両方の興味に直接関わります。WASM 版はブラウザやエッジ環境でも動くとされています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">Sculta の流れ</text><rect x=\"60\" y=\"250\" width=\"280\" height=\"150\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"200\" y=\"315\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">AIエージェント</text><text x=\"200\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">短いスクリプト</text><line x1=\"340\" y1=\"325\" x2=\"440\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"440,312 465,325 440,338\" fill=\"#5d6962\"/><text x=\"400\" y=\"300\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">MCP</text><rect x=\"470\" y=\"190\" width=\"300\" height=\"270\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"4\"/><text x=\"620\" y=\"250\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\" text-anchor=\"middle\">Sculta</text><text x=\"620\" y=\"310\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">形を組み立てる</text><text x=\"620\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">隙間を検査</text><text x=\"620\" y=\"410\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">失敗は取り消し</text><line x1=\"770\" y1=\"325\" x2=\"840\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"840\" y1=\"200\" x2=\"840\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"840\" y1=\"200\" x2=\"870\" y2=\"200\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"840\" y1=\"325\" x2=\"870\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\"/><line x1=\"840\" y1=\"450\" x2=\"870\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"875\" y=\"160\" width=\"270\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"210\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">3Dモデル</text><rect x=\"875\" y=\"285\" width=\"270\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"335\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">プレビュー画像</text><rect x=\"875\" y=\"410\" width=\"270\" height=\"80\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1010\" y=\"460\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">CADファイル</text><path d=\"M620 460 L620 560 L200 560 L200 400\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><polygon points=\"187,420 200,398 213,420\" fill=\"#2f6b12\"/><text x=\"410\" y=\"605\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">寸法・欠陥を文字で返す</text></svg>",
+ "diagram_caption": "スクリプトから検査済みモデルと画像を返す流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://github.com/wrong-nebula/sculta",
+  "title": "GitHub - wrong-nebula/sculta: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+  "publisher": "GitHub",
+  "minutes": 3,
+  "captions": null
+ }
+}

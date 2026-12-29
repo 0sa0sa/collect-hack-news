@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/>
+</marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="106" font-size="52" font-weight="bold">Stem Fission：曲を4パートに分離</text>
+<text x="48" y="160" font-size="30" fill="#2f6b12" font-weight="bold">1曲を4つの楽器パートに分ける、自分のGPUで動く公開モデル</text>
+<line x1="48" y1="192" x2="1232" y2="192" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="290" width="230" height="100" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="163" y="350" font-size="28" text-anchor="middle" font-weight="bold">1曲の音源</text>
+
+<line x1="282" y1="340" x2="344" y2="340" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+
+<rect x="350" y="270" width="300" height="140" rx="14" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="500" y="332" font-size="30" text-anchor="middle" font-weight="bold" fill="#2f6b12">Stem Fission</text>
+<text x="500" y="374" font-size="26" text-anchor="middle">音源分離モデル</text>
+
+<line x1="652" y1="320" x2="754" y2="252" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="652" y1="333" x2="754" y2="310" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="652" y1="347" x2="754" y2="368" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="652" y1="360" x2="754" y2="426" stroke="#2f6b12" stroke-width="3" marker-end="url(#ah)"/>
+
+<rect x="760" y="228" width="230" height="48" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="875" y="262" font-size="26" text-anchor="middle">ボーカル</text>
+<rect x="760" y="286" width="230" height="48" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="875" y="320" font-size="26" text-anchor="middle">ドラム</text>
+<rect x="760" y="344" width="230" height="48" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="875" y="378" font-size="26" text-anchor="middle">ベース</text>
+<rect x="760" y="402" width="230" height="48" rx="8" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="875" y="436" font-size="26" text-anchor="middle">その他</text>
+
+<rect x="1022" y="270" width="210" height="140" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="1127" y="318" font-size="26" text-anchor="middle" fill="#5d6962">ステム＝</text>
+<text x="1127" y="354" font-size="26" text-anchor="middle" fill="#5d6962">パートごとの</text>
+<text x="1127" y="390" font-size="26" text-anchor="middle" fill="#5d6962">音声トラック</text>
+
+<line x1="48" y1="474" x2="1232" y2="474" stroke="#d8ded9" stroke-width="2"/>
+
+<rect x="48" y="492" width="380" height="180" rx="14" fill="#e3eeda"/>
+<text x="238" y="592" font-size="80" text-anchor="middle" font-weight="bold" fill="#2f6b12">約40倍</text>
+<text x="238" y="644" font-size="26" text-anchor="middle">SmallはLargeより高速</text>
+
+<circle cx="486" cy="531" r="9" fill="#2f6b12"/>
+<text x="510" y="541" font-size="28">聴き比べで正解ステム並みと作者側が評価</text>
+<circle cx="486" cy="586" r="9" fill="#2f6b12"/>
+<text x="510" y="596" font-size="28">Smallは4GBのGPUメモリで動く</text>
+<circle cx="486" cy="641" r="9" fill="#2f6b12"/>
+<text x="510" y="651" font-size="28">コマンド1行で分離、MITライセンス</text>
+</g>
+</svg>

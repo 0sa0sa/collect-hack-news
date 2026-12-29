@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">OpenSSH 10.7 で既定が変わった</text>
+<text x="48" y="158" font-size="30" font-weight="700" fill="#2f6b12">既定の鍵は ECDSA P-384 に。接続時間の差は揺れの中</text>
+<line x1="48" y1="184" x2="1232" y2="184" stroke="#d8ded9" stroke-width="2"/>
+<text x="414" y="234" font-size="26" font-weight="700" fill="#c4501a" text-anchor="middle">10.6p2（前）</text>
+<text x="704" y="234" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">10.7p1（新）</text>
+<text x="56" y="292" font-size="26" fill="#17211b">作る鍵の既定</text>
+<rect x="304" y="250" width="220" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="414" y="292" font-size="26" fill="#c4501a" text-anchor="middle">Ed25519</text>
+<line x1="530" y1="282" x2="576" y2="282" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="584" y="250" width="240" height="64" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="704" y="292" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">ECDSA P-384</text>
+<text x="56" y="368" font-size="26" fill="#17211b">選ぶサーバー鍵</text>
+<rect x="304" y="326" width="220" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="414" y="368" font-size="26" fill="#c4501a" text-anchor="middle">Ed25519</text>
+<line x1="530" y1="358" x2="576" y2="358" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="584" y="326" width="240" height="64" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="704" y="368" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">耐量子の複合鍵</text>
+<text x="56" y="444" font-size="26" fill="#17211b">ホスト名に * ?</text>
+<rect x="304" y="402" width="220" height="64" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="2"/>
+<text x="414" y="444" font-size="26" fill="#c4501a" text-anchor="middle">そのまま接続</text>
+<line x1="530" y1="434" x2="576" y2="434" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="584" y="402" width="240" height="64" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="2"/>
+<text x="704" y="444" font-size="26" font-weight="700" fill="#2f6b12" text-anchor="middle">接続前に拒否</text>
+<rect x="864" y="206" width="368" height="260" rx="12" fill="#e3eeda"/>
+<text x="1048" y="250" font-size="26" font-weight="700" fill="#17211b" text-anchor="middle">耐量子署名 ML-DSA-87</text>
+<text x="1048" y="290" font-size="26" fill="#5d6962" text-anchor="middle">量子計算機にも強い署名</text>
+<text x="1048" y="388" font-size="88" font-weight="700" fill="#2f6b12" text-anchor="middle">0.83<tspan font-size="40"> ms</tspan></text>
+<text x="1048" y="440" font-size="26" fill="#17211b" text-anchor="middle">署名 1 回・1 ms 未満</text>
+<rect x="48" y="512" width="368" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="72" y="580" font-size="28" fill="#17211b">接続時間の版の差は</text>
+<text x="72" y="628" font-size="28" fill="#17211b">揺れより小さい</text>
+<rect x="456" y="512" width="368" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="480" y="580" font-size="28" fill="#17211b">ML-DSA-44 の署名は</text>
+<text x="480" y="628" font-size="28" fill="#17211b">約半分の時間に</text>
+<rect x="864" y="512" width="368" height="160" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="888" y="580" font-size="28" fill="#17211b">鍵のファイル名は</text>
+<text x="888" y="628" font-size="28" fill="#17211b">id_ecdsa に変わる</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+ "id": "4d48da13e167",
+ "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+ "title": "FastAPI now supports MCP (powered by FastMCP)",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51086720",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:33:57Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "FastAPI（Python で Web API を作るフレームワーク）の公式チュートリアルに、MCP（Model Context Protocol、AI アプリがサーバー側の「ツール」を見つけて呼び出すための仕組み）を扱うページが加わった。`fastapi[standard,mcp]` のように追加パッケージ付きで入れると FastMCP が一緒に入る。`app.mcp()` を呼ぶと、アプリの `/mcp` に MCP サーバーができる。関数に mcp.tool というデコレータ（関数に機能を足す Python の書き方）を付けると、その関数が AI クライアントから呼べるツールとして公開される。ツールの説明には、関数の説明文と型注釈が使われる。\n\n同じ関数に通常の API ルートの定義も重ねられる。そうすると一つの関数で、ブラウザからの HTTP アクセスにも AI からのツール呼び出しにも応えられる。ただし文書は、既定では MCP サーバーに届く人なら誰でもツールを呼べると警告している。FastAPI の依存性注入（認証などの共通処理を引数として差し込む仕組み）も MCP ツールには効かない。API 側に認証を付けても、ツール側は開いたままになる。\n\n保護するには、`app.mcp(auth=...)` で FastMCP の認証を渡す。依存を両方で使いたいときは、FastMCP 版の Depends も同じ型注釈に並べて書く。公開ドメインで動かす場合は、環境変数 FASTAPI_PUBLIC_URL の設定が必要とされている。",
+ "points": [
+  "FastAPI に mcp 追加パッケージができ、FastMCP が同梱されるようになった",
+  "app.mcp() でアプリ内に MCP サーバーが立ち、既定の場所は /mcp",
+  "関数の説明文と型注釈が、AI に見せるツール説明として使われる",
+  "一つの関数を API ルートと MCP ツールの両方として公開できる",
+  "FastAPI の依存や認証は MCP ツールに効かず、別途 auth= の指定が要る"
+ ],
+ "why_you": "自分の Web API を AI エージェントにツールとして渡す方法の話で、AIエージェント・LLM開発に関わる。認証の抜け穴という注意点も、実務で役に立つ。",
+ "discussion": "反応は分かれている。普通の REST API と API 文書をエージェントに渡せば同じことができるのでは、と疑問を出す声がある。エージェントは有名なフレームワークならすぐ使いこなすので必要性が薄い、という見方もある。最も具体的な懸念は、FastAPI の依存や認証が MCP ツールに効かない点だ。多くの人がつまずくだろうと警告されている。セキュリティの面では、ブラウザ側で動く WebMCP に期待する声や、エージェントには長く使える鍵を持たせず短命で範囲の狭い資格情報に交換すべきだという意見がある。ある人は、中身は FastMCP を同梱しただけなので、既に両方を使っている人には特に変化がないと確認している。FastAPI そのものを強く否定するコメントや、Python で Fast を名乗る皮肉もあった。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">1つの関数を2つの入口から使う</text><rect x=\"60\" y=\"150\" width=\"340\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"230\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ブラウザ・HTTP</text><rect x=\"60\" y=\"300\" width=\"340\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">API ルート</text><rect x=\"800\" y=\"150\" width=\"340\" height=\"90\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"970\" y=\"205\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">AI クライアント</text><rect x=\"800\" y=\"300\" width=\"340\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"970\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">/mcp サーバー</text><rect x=\"460\" y=\"300\" width=\"280\" height=\"90\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"355\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\">get_stock 関数</text><line x1=\"230\" y1=\"240\" x2=\"230\" y2=\"294\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"970\" y1=\"240\" x2=\"970\" y2=\"294\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"400\" y1=\"345\" x2=\"454\" y2=\"345\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"800\" y1=\"345\" x2=\"746\" y2=\"345\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><rect x=\"60\" y=\"450\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"230\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">依存・認証が効く</text><text x=\"230\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">FastAPI の Depends</text><rect x=\"800\" y=\"450\" width=\"340\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"2\"/><text x=\"970\" y=\"500\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">既定は誰でも呼べる</text><text x=\"970\" y=\"545\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">認証は auth= で別途</text></svg>",
+ "diagram_caption": "同じ関数を API と MCP ツールの両方で公開。認証は別々に設定する",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

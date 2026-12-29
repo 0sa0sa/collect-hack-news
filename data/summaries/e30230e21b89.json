@@ -1,0 +1,26 @@
+{
+ "id": "e30230e21b89",
+ "url": "https://qiita.com/0ts_st/items/b363e7402b06f697fdfc",
+ "title": "クソなアーキテクチャ「クソーンアーキテクチャ」を作ってみた - Qiita",
+ "source": "x",
+ "discussion_url": "https://qiita.com/0ts_st/items/b363e7402b06f697fdfc",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:33:09Z",
+ "status": "ok",
+ "reading_minutes": 14,
+ "summary": "Qiitaに投稿されたジョーク記事です。クリーンアーキテクチャ（業務の重要なルールを中心に置き、データベースやUIなど外側の技術から守るように依存関係を整理する設計の考え方）を復習しながら、その原則をわざと悪い方向へ「発展」させた架空の設計手法「クソーンアーキテクチャ」を紹介しています。題材はECサイトの注文システムで、注文・在庫・決済・通知を別々のサービスに分けるところから始まります。\n\n原則は4つあります。1つ目は関心の分離です。画面に出す注文ステータスの文字列を、別サービスの処理条件にもそのまま使います。そのため表示の文言を変えると在庫確定の処理が動かなくなり、やがて誰も文言に触れなくなります。2つ目は独自の「依存性再逆転の原則」です。DIP（具体的な実装ではなく抽象に依存させる原則）に従ってinterfaceを注入しておきながら、使う時点でGoの型アサーション（interfaceの中身を具体的な型として取り出す操作）によってPostgreSQLの具体型に戻します。このためテスト用のモックを渡すとpanicします。3つ目は単一責任で、すべての責任をSystemManagerという1つのモジュールと、テックリード1人に集めます。4つ目はドライ原則で、レビューコメントやADR（設計上の判断と背景を残す記録）から背景と意図を省きます。\n\n最後に筆者は、一つ一つの判断にはもっともらしい理由を付けられてしまう点が面白いと述べています。そのうえで、パターンに名前を付けるだけでなく、組み合わせた結果に何が起き、何を失うのかを考えることが大切だとまとめています。",
+ "points": [
+  "クリーンアーキテクチャの原則をわざと悪用した架空の設計手法を紹介するジョーク記事",
+  "表示用の文字列を処理条件にも使うと、文言を変えただけで在庫確定が止まる",
+  "注入したinterfaceを具体型に戻す「依存性再逆転」で、モックを渡すとpanicする",
+  "責任を1つのモジュールや1人に集めると、その人の不在で開発が止まる",
+  "個々の判断に理由が付いても、組み合わせた結果を考えるべきだと結論づけている"
+ ],
+ "why_you": "関心の分離、DIP、SRP、DRYといった設計・アーキテクチャの基本原則を、わざと誤用した例を通じて見直せる記事です。正しい使い方がなぜ必要かを裏側から確かめられます。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"75\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">クリーンとクソーンの対比</text><text x=\"170\" y=\"155\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">原則</text><text x=\"530\" y=\"155\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\">クリーン</text><text x=\"970\" y=\"155\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">クソーン</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\"><text x=\"170\" y=\"238\" text-anchor=\"middle\" fill=\"#17211b\">関心の分離</text><rect x=\"320\" y=\"185\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"530\" y=\"240\" text-anchor=\"middle\" fill=\"#17211b\">責務を分けて整理</text><line x1=\"745\" y1=\"230\" x2=\"770\" y2=\"230\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"780\" y=\"185\" width=\"380\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"970\" y=\"240\" text-anchor=\"middle\" fill=\"#17211b\">開発者の関心が離れる</text><text x=\"170\" y=\"353\" text-anchor=\"middle\" fill=\"#17211b\">依存性逆転</text><rect x=\"320\" y=\"300\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"530\" y=\"355\" text-anchor=\"middle\" fill=\"#17211b\">抽象に依存する</text><line x1=\"745\" y1=\"345\" x2=\"770\" y2=\"345\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"780\" y=\"300\" width=\"380\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"970\" y=\"355\" text-anchor=\"middle\" fill=\"#17211b\">具体型に戻し再依存</text><text x=\"170\" y=\"468\" text-anchor=\"middle\" fill=\"#17211b\">単一責任</text><rect x=\"320\" y=\"415\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"530\" y=\"470\" text-anchor=\"middle\" fill=\"#17211b\">変更理由ごとに分割</text><line x1=\"745\" y1=\"460\" x2=\"770\" y2=\"460\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"780\" y=\"415\" width=\"380\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"970\" y=\"470\" text-anchor=\"middle\" fill=\"#17211b\">全責任を一か所に</text><text x=\"170\" y=\"583\" text-anchor=\"middle\" fill=\"#17211b\">DRY</text><rect x=\"320\" y=\"530\" width=\"420\" height=\"90\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"530\" y=\"585\" text-anchor=\"middle\" fill=\"#17211b\">知識の重複を避ける</text><line x1=\"745\" y1=\"575\" x2=\"770\" y2=\"575\" stroke=\"#5d6962\" stroke-width=\"4\"/><rect x=\"780\" y=\"530\" width=\"380\" height=\"90\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"970\" y=\"585\" text-anchor=\"middle\" fill=\"#17211b\">会話から意図を省く</text></g></svg>",
+ "diagram_caption": "4つの設計原則と、それをわざと悪く解釈した例",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

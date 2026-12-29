@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="bold" fill="#17211b">わざと悪い設計「クソーンアーキテクチャ」</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12" font-weight="bold">個々の判断に理由が付いても、組み合わせた結果を考えよう</text>
+<line x1="48" y1="196" x2="1232" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="226" width="340" height="220" rx="16" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="218" y="320" font-size="30" font-weight="bold" fill="#17211b" text-anchor="middle">設計の原則</text>
+<text x="218" y="374" font-size="26" fill="#5d6962" text-anchor="middle">関心の分離・単一責任</text>
+<line x1="398" y1="336" x2="448" y2="336" stroke="#5d6962" stroke-width="4"/>
+<polygon points="448,324 464,336 448,348" fill="#5d6962"/>
+<rect x="470" y="226" width="340" height="220" rx="16" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="640" y="320" font-size="30" font-weight="bold" fill="#c4501a" text-anchor="middle">わざと逆に使う</text>
+<text x="640" y="374" font-size="26" fill="#5d6962" text-anchor="middle">もっともらしい理由付き</text>
+<line x1="820" y1="336" x2="870" y2="336" stroke="#5d6962" stroke-width="4"/>
+<polygon points="870,324 886,336 870,348" fill="#5d6962"/>
+<rect x="892" y="226" width="340" height="220" rx="16" fill="#c4501a"/>
+<text x="1062" y="320" font-size="30" font-weight="bold" fill="#ffffff" text-anchor="middle">組み合わせると壊れる</text>
+<text x="1062" y="374" font-size="26" fill="#ffffff" text-anchor="middle">文言変更で在庫確定停止</text>
+<line x1="48" y1="476" x2="1232" y2="476" stroke="#d8ded9" stroke-width="2"/>
+<rect x="52" y="524" width="16" height="16" fill="#2f6b12"/>
+<text x="84" y="542" font-size="28" fill="#17211b">表示の文言を変えると在庫確定が止まる</text>
+<rect x="52" y="580" width="16" height="16" fill="#2f6b12"/>
+<text x="84" y="598" font-size="28" fill="#17211b">部品を具体型に戻すと、テスト用の代役で落ちる</text>
+<rect x="52" y="636" width="16" height="16" fill="#2f6b12"/>
+<text x="84" y="654" font-size="28" fill="#17211b">責任を1人に集めると不在で開発が止まる</text>
+<rect x="880" y="500" width="352" height="172" rx="16" fill="#e3eeda"/>
+<text x="1056" y="604" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">4つ</text>
+<text x="1056" y="652" font-size="26" fill="#17211b" text-anchor="middle">わざと誤用した設計原則</text>
+</g>
+</svg>

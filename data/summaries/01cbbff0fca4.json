@@ -1,0 +1,26 @@
+{
+ "id": "01cbbff0fca4",
+ "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+ "title": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51093486",
+ "picked_on": "2026-12-29",
+ "fetched_at": "2026-12-29T00:33:03Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "GitHubで公開された、AIベンダーを調達するときのセキュリティ評価キットです。管理しているのはAligned Instituteという団体で、主な利用者として企業のCISO（最高情報セキュリティ責任者）、M&Aの技術デューデリジェンス（買収前の詳細調査）の担当者、サイバー保険の引受審査担当者を想定しています。\n\n作者によると、SIGやCAIQのような標準のベンダー質問票には弱点があります。プロンプトインジェクション（入力文でLLMの動作を乗っ取る攻撃）への対策を尋ね、ベンダーが「はい」に印を付けるだけで証拠として扱ってしまう点です。そこでこのキットでは、30項目の管理策ごとに状態を4つに分けます。ベンダーの自己申告（SELF_ATTESTED）、外部テストや署名付き成果物で裏付けたもの（VERIFIED_EMPIRICAL）、未評価（UNKNOWN）、不合格（FAIL）です。各項目は、OWASP LLM Top 10 v2.0（LLMアプリの代表的な脆弱性一覧）、MITRE ATLAS、NIST AI 600-1（生成AI向けのリスク管理指針）、保険引受の質問に対応付けられています。\n\n中身はMarkdownのチェックリスト、CSVとJSONの採点表、依存ライブラリなしで動くPython 3のCLIです。CLIは記入済みのCSVを読み、裏付けのない項目がどれだけあるかを割合で示し、判定を出します。ライセンスはMITです。README（リポジトリの説明文）の終わりには、運営団体の有料監査サービスの案内も載っています。",
+ "points": [
+  "AIベンダーの自己申告と実際に検証した証拠を分けて評価するためのキット",
+  "30項目をOWASP LLM v2.0、MITRE ATLAS、NIST AI 600-1などに対応付けている",
+  "各項目を検証済み・自己申告・未評価・不合格の4つの状態で記録する",
+  "依存なしのPython CLIで、裏付けのない項目の割合と判定を出せる",
+  "MITライセンスで公開されており、運営団体の有料監査サービスの案内も載っている"
+ ],
+ "why_you": "LLMやAIエージェントを開発・導入する立場で、ベンダーの安全性をどう確かめるかに関わる話です。ローカルで動く依存なしのCLIツールとしても参考になります。",
+ "discussion": "渡されたコメントは1件だけで、作成者側によるものと思われます。そのコメントは、外部AIベンダーを審査するたびに同じ問題に当たったことが開発のきっかけだと説明しています。問題とは、プロンプトインジェクション対策、ベクトルDBのテナント分離、エージェントのツール権限について、質問票の「はい」がテスト結果と同じ重みで扱われてしまうことです。あわせて、MCPサーバーの権限やRAG経由の間接的なインジェクションについて、足りない管理策がないか意見を求めています。賛否の分かれ方は、このコメントだけからは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"75\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">約束と証拠を分けて採点する</text><rect x=\"60\" y=\"140\" width=\"330\" height=\"110\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"225\" y=\"190\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">30項目の管理策</text><text x=\"225\" y=\"230\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">OWASP・NIST等</text><line x1=\"390\" y1=\"195\" x2=\"480\" y2=\"195\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"480,183 500,195 480,207\" fill=\"#5d6962\"/><rect x=\"510\" y=\"120\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"660\" y=\"170\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#2f6b12\" text-anchor=\"middle\">検証済み</text><rect x=\"510\" y=\"215\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"660\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">自己申告のみ</text><rect x=\"510\" y=\"310\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"660\" y=\"360\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">未評価</text><rect x=\"510\" y=\"405\" width=\"300\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"660\" y=\"455\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">不合格</text><line x1=\"810\" y1=\"300\" x2=\"880\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"880,288 900,300 880,312\" fill=\"#5d6962\"/><rect x=\"910\" y=\"220\" width=\"240\" height=\"160\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"1030\" y=\"285\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">採点CLI</text><text x=\"1030\" y=\"330\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">未検証の割合</text><text x=\"600\" y=\"580\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\" text-anchor=\"middle\">質問票の「はい」だけでは安全とみなさない</text></svg>",
+ "diagram_caption": "各管理策を4つの状態に分け、CLIで裏付けのない割合を出す",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
