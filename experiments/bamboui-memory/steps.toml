@@ -1,0 +1,52 @@
+title = "BamboUI vs egui: same dashboard, Xvfb + lavapipe (software Vulkan), 2 CPUs / 2 GB"
+
+# No [fetch]: sources, crates and builds are prepared by prepare.sh (network
+# only for the pinned fetch; every build runs with --network none) into
+# .cache/term/bamboui-memory, which digest term mounts at /work/cache.
+
+[[side]]
+name = "before"
+title = "egui 0.38.1 (eframe + wgpu, Rust)"
+show = ["egui_bench/src/main.rs#L128-L150"]
+artifacts = ["results/egui.json", "results/egui-screen.png"]
+
+  [[side.step]]
+  title = "ビルド済みの egui 版と lavapipe を確認"
+  cmd = "ls -l /work/cache/build/egui/release/egui_random_bench && sha256sum /work/cache/lvp/libvulkan_lvp.so && cat /work/cache/lvp/lvp_icd.json | grep library_path"
+  expect = "libvulkan_lvp.so"
+
+  [[side.step]]
+  title = "egui 版を 10 回起動して 20 秒ずつ計測"
+  cmd = "python3 bench/measure.py --name egui --title 'egui Random' --runs 10 --out results/egui.json -- /work/cache/build/egui/release/egui_random_bench"
+  expect = "SANITY OK"
+
+[[side]]
+name = "after"
+title = "BamboUI e884c61 (Dawn/WebGPU, C++20)"
+show = ["bench/measure.py#L1-L17"]
+artifacts = ["results/bamboui.json", "results/bamboui-screen.png", "results/bamboui-icd0.json", "results/bamboui-rebuild.json", "results/compare.json"]
+
+  [[side.step]]
+  title = "ビルド済みの BamboUI 版を確認"
+  cmd = "ls -l /work/cache/build/bamboui/bamboo_random_bench_example /work/cache/build/bamboui/libbamboo.so && cat /work/cache/build/bamboui/PINS"
+  expect = "e884c61662c8fdb6d9f8746970a2a2143275a2c2"
+
+  [[side.step]]
+  title = "BamboUI 版を 10 回起動して 20 秒ずつ計測"
+  cmd = "python3 bench/measure.py --name bamboui --title 'BamboUI Random' --runs 10 --out results/bamboui.json -- /work/cache/build/bamboui/bamboo_random_bench_example"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "対照: ICD 絞り込みを切って 3 回（変わらないはず）"
+  cmd = "python3 bench/measure.py --name bamboui-icd0 --title 'BamboUI Random' --runs 3 --env BAMBOO_VULKAN_ICD=0 --out results/bamboui-icd0.json -- /work/cache/build/bamboui/bamboo_random_bench_example"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "参考: 毎 tick 木を作り直すモードで 3 回"
+  cmd = "python3 bench/measure.py --name bamboui-rebuild --title 'BamboUI Random' --runs 3 --env BENCH_LEGACY_REBUILD=1 --out results/bamboui-rebuild.json -- /work/cache/build/bamboui/bamboo_random_bench_example"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "egui と BamboUI を並べる"
+  cmd = "python3 bench/compare.py /tmp/ws-before/results/egui.json results/bamboui.json results/bamboui-icd0.json results/bamboui-rebuild.json results/compare.json"
+  expect = "COMPARE OK"

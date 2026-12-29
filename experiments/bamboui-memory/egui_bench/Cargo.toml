@@ -1,0 +1,14 @@
+[package]
+name = "egui_random_bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Same scene as BamboUI's examples/random_bench (seed 0x5EED1234, 25 cards,
+# 32 bars, 1080x760, 60 Hz ticks), written for this experiment because the
+# upstream comparison crate is not published.
+[dependencies]
+eframe = { version = "=0.38.1", default-features = false, features = ["wgpu", "x11", "default_fonts"] }
+
+[profile.release]
+opt-level = 2

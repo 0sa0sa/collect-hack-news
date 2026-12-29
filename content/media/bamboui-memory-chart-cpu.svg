@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 934">
+<rect width="1280" height="934" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">CPU とフレーム: 同じ画面を回すコストはどちらが軽いか</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">lavapipe はピクセルを CPU で描くので、ここでの CPU にはレンダリングそのものが入る</text>
+<text x="50.0" y="132.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">CPU 使用率（1 コア = 100%）</text>
+<line x1="300.0" y1="142" x2="300.0" y2="262" stroke="#e5e5e5"/>
+<text x="300.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="467.9" y1="142" x2="467.9" y2="262" stroke="#e5e5e5"/>
+<text x="467.9" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="635.7" y1="142" x2="635.7" y2="262" stroke="#e5e5e5"/>
+<text x="635.7" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="803.6" y1="142" x2="803.6" y2="262" stroke="#e5e5e5"/>
+<text x="803.6" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">150</text>
+<line x1="971.4" y1="142" x2="971.4" y2="262" stroke="#e5e5e5"/>
+<text x="971.4" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<rect x="300" y="150" width="462.5" height="40" rx="3" fill="#257de0"/>
+<line x1="755.6" y1="170.0" x2="956.0" y2="170.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="755.6" y1="160" x2="755.6" y2="180" stroke="#191919" stroke-width="1.6"/>
+<line x1="956.0" y1="160" x2="956.0" y2="180" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">egui</text>
+<text x="966.0" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">137.75 %</text>
+<rect x="300" y="216" width="126.7" height="40" rx="3" fill="#18a999"/>
+<line x1="423.2" y1="236.0" x2="429.6" y2="236.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="423.2" y1="226" x2="423.2" y2="246" stroke="#191919" stroke-width="1.6"/>
+<line x1="429.6" y1="226" x2="429.6" y2="246" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BamboUI</text>
+<text x="439.6" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">37.75 %</text>
+<text x="50.0" y="328.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">画面に出たフレームの間隔の中央値</text>
+<line x1="300.0" y1="338" x2="300.0" y2="458" stroke="#e5e5e5"/>
+<text x="300.0" y="480.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="471.5" y1="338" x2="471.5" y2="458" stroke="#e5e5e5"/>
+<text x="471.5" y="480.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="642.9" y1="338" x2="642.9" y2="458" stroke="#e5e5e5"/>
+<text x="642.9" y="480.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="814.4" y1="338" x2="814.4" y2="458" stroke="#e5e5e5"/>
+<text x="814.4" y="480.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="985.8" y1="338" x2="985.8" y2="458" stroke="#e5e5e5"/>
+<text x="985.8" y="480.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<rect x="300" y="346" width="632.0" height="40" rx="3" fill="#257de0"/>
+<line x1="928.6" y1="366.0" x2="956.0" y2="366.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="928.6" y1="356" x2="928.6" y2="376" stroke="#191919" stroke-width="1.6"/>
+<line x1="956.0" y1="356" x2="956.0" y2="376" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="373.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">egui</text>
+<text x="966.0" y="373.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">18.43 ms</text>
+<rect x="300" y="412" width="608.0" height="40" rx="3" fill="#18a999"/>
+<line x1="905.2" y1="432.0" x2="911.4" y2="432.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="905.2" y1="422" x2="905.2" y2="442" stroke="#191919" stroke-width="1.6"/>
+<line x1="911.4" y1="422" x2="911.4" y2="442" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="439.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BamboUI</text>
+<text x="921.4" y="439.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">17.73 ms</text>
+<text x="50.0" y="524.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">同 99 パーセンタイル（引っかかりの目安）</text>
+<line x1="300.0" y1="534" x2="300.0" y2="654" stroke="#e5e5e5"/>
+<text x="300.0" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="420.7" y1="534" x2="420.7" y2="654" stroke="#e5e5e5"/>
+<text x="420.7" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="541.4" y1="534" x2="541.4" y2="654" stroke="#e5e5e5"/>
+<text x="541.4" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="662.2" y1="534" x2="662.2" y2="654" stroke="#e5e5e5"/>
+<text x="662.2" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="782.9" y1="534" x2="782.9" y2="654" stroke="#e5e5e5"/>
+<text x="782.9" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="903.6" y1="534" x2="903.6" y2="654" stroke="#e5e5e5"/>
+<text x="903.6" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="1024.3" y1="534" x2="1024.3" y2="654" stroke="#e5e5e5"/>
+<text x="1024.3" y="676.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">60</text>
+<rect x="300" y="542" width="287.0" height="40" rx="3" fill="#257de0"/>
+<line x1="578.3" y1="562.0" x2="956.0" y2="562.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="578.3" y1="552" x2="578.3" y2="572" stroke="#191919" stroke-width="1.6"/>
+<line x1="956.0" y1="552" x2="956.0" y2="572" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">egui</text>
+<text x="966.0" y="569.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">23.77 ms</text>
+<rect x="300" y="608" width="294.3" height="40" rx="3" fill="#18a999"/>
+<line x1="591.1" y1="628.0" x2="598.8" y2="628.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="591.1" y1="618" x2="591.1" y2="638" stroke="#191919" stroke-width="1.6"/>
+<line x1="598.8" y1="618" x2="598.8" y2="638" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="635.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BamboUI</text>
+<text x="608.8" y="635.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">24.38 ms</text>
+<text x="50.0" y="720.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">起動から最初の描画関数まで</text>
+<line x1="300.0" y1="730" x2="300.0" y2="850" stroke="#e5e5e5"/>
+<text x="300.0" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="417.1" y1="730" x2="417.1" y2="850" stroke="#e5e5e5"/>
+<text x="417.1" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="534.3" y1="730" x2="534.3" y2="850" stroke="#e5e5e5"/>
+<text x="534.3" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="651.4" y1="730" x2="651.4" y2="850" stroke="#e5e5e5"/>
+<text x="651.4" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<line x1="768.6" y1="730" x2="768.6" y2="850" stroke="#e5e5e5"/>
+<text x="768.6" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="885.7" y1="730" x2="885.7" y2="850" stroke="#e5e5e5"/>
+<text x="885.7" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="1002.9" y1="730" x2="1002.9" y2="850" stroke="#e5e5e5"/>
+<text x="1002.9" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">60</text>
+<line x1="1120.0" y1="730" x2="1120.0" y2="850" stroke="#e5e5e5"/>
+<text x="1120.0" y="872.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">70</text>
+<rect x="300" y="738" width="428.7" height="40" rx="3" fill="#257de0"/>
+<line x1="578.8" y1="758.0" x2="956.0" y2="758.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="578.8" y1="748" x2="578.8" y2="768" stroke="#191919" stroke-width="1.6"/>
+<line x1="956.0" y1="748" x2="956.0" y2="768" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="765.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">egui</text>
+<text x="966.0" y="765.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">36.6 ms</text>
+<rect x="300" y="804" width="254.8" height="40" rx="3" fill="#18a999"/>
+<line x1="513.2" y1="824.0" x2="647.9" y2="824.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="513.2" y1="814" x2="513.2" y2="834" stroke="#191919" stroke-width="1.6"/>
+<line x1="647.9" y1="814" x2="647.9" y2="834" stroke="#191919" stroke-width="1.6"/>
+<text x="288.0" y="831.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">BamboUI</text>
+<text x="657.9" y="831.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="start" font-weight="700">21.75 ms</text>
+<text x="50.0" y="904.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="start" font-weight="400">棒 = 10 回の中央値、線 = 最小〜最大。フレーム間隔は X サーバーの DAMAGE 通知から外側で測った（60 Hz なら 16.7 ms）</text>
+</svg>

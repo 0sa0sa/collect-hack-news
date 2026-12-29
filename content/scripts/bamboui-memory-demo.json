@@ -1,0 +1,126 @@
+{
+ "title": "BamboUIとeguiのメモリをGPUなしで比べる",
+ "scenes": [
+  {
+   "id": "check-egui-build",
+   "kind": "demo",
+   "heading": "egui版の準備を確認",
+   "lines": [
+    "まずは egui 版の準備ができているか確かめるのだ。",
+    "ls と sha256sum で、実行ファイルとラバパイプを見ているのだ。",
+    "最後の行は、ラバパイプのドライバのファイルを指す設定なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "start",
+    "to": "before-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "measure-egui",
+   "kind": "demo",
+   "heading": "egui版を10回計測",
+   "lines": [
+    "次に measure.py で、egui 版を10回起動して測るのだ。",
+    "表の1行が1回分。毎回20秒、アニメを動かしたまま測るのだ。",
+    "RSSmax の列は、どの回も124メビバイト前後なのだ。",
+    "LLVM+lvp の列は63メビバイト。ソフトウェア描画の分なのだ。",
+    "CPU% は7回目から上がり、8〜10回目は195%前後なのだ。",
+    "最後の行の中央値は、RSS 124.55、CPU 137.75% なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-2",
+    "to": "before-sum"
+   },
+   "figure": null
+  },
+  {
+   "id": "check-bamboui-build",
+   "kind": "demo",
+   "heading": "BamboUI版を確認",
+   "lines": [
+    "egui 側のまとめが出たら、次は BamboUI の番なのだ。",
+    "ls で本体の libbamboo.so と、PINS ファイルを出しているのだ。",
+    "PINS には、使ったソースのコミットや道具の版が並ぶのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "before-sum",
+    "to": "after-2"
+   },
+   "figure": null
+  },
+  {
+   "id": "measure-bamboui",
+   "kind": "demo",
+   "heading": "BamboUI版を10回計測",
+   "lines": [
+    "同じ measure.py で、BamboUI 版も10回測るのだ。",
+    "まず RSSmax の列。どの回も170メビバイト台なのだ。",
+    "サイトの「40メビバイト未満」には、まったく届かないのだ。",
+    "LLVM+lvp は63.4メビバイトで、egui とほぼ同じなのだ。",
+    "一方で CPU% は37%前後。egui よりずっと低いのだ。",
+    "中央値は RSS 171.05、CPU 37.75% と出ているのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-2",
+    "to": "after-3"
+   },
+   "figure": null
+  },
+  {
+   "id": "control-icd-off",
+   "kind": "demo",
+   "heading": "対照：絞り込みを切る",
+   "lines": [
+    "ここは対照実験。環境変数でドライバの絞り込みを切るのだ。",
+    "この環境にはラバパイプしかないので、変わらないはずなのだ。",
+    "3回の中央値は RSS 171.2メビバイト。やっぱり同じなのだ。",
+    "絞り込みは、使わないドライバがある環境でこそ効くのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-3",
+    "to": "after-4"
+   },
+   "figure": null
+  },
+  {
+   "id": "legacy-rebuild",
+   "kind": "demo",
+   "heading": "参考：作り直し方式",
+   "lines": [
+    "参考に、毎回画面の木を作り直す古い方式でも3回測るのだ。",
+    "CPU% の列が、64%前後に上がっているのが分かるのだ。",
+    "変わった部品だけ更新する通常方式より、約1.7倍重いのだ。",
+    "それでも egui の半分以下なのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-4",
+    "to": "after-5"
+   },
+   "figure": null
+  },
+  {
+   "id": "compare-results",
+   "kind": "demo",
+   "heading": "二つの結果を並べる",
+   "lines": [
+    "最後に compare.py で、二つの結果を並べるのだ。",
+    "RSS は egui が124.55、BamboUI が171.05メビバイトなのだ。",
+    "CPU の比は3.65倍で、BamboUI のほうが軽いのだ。",
+    "GPU のない環境では、40メビバイト未満は成り立たなかったのだ。"
+   ],
+   "svg": null,
+   "clip": {
+    "from": "after-5",
+    "to": "after-sum"
+   },
+   "figure": null
+  }
+ ]
+}
