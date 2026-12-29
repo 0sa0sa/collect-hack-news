@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">SQLiteのfsyncは見せる直前だけ待つ</text>
+<text x="48" y="158" font-size="30" fill="#2f6b12">1回のfsyncを待つ全員で共有し、まとめ書きより約20〜30倍速い</text>
+<line x1="48" y1="186" x2="1232" y2="186" stroke="#d8ded9" stroke-width="2"/>
+<rect x="48" y="210" width="540" height="220" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="78" y="256" font-size="28" font-weight="700" fill="#c4501a">Before：FULL まとめ書き</text>
+<text x="78" y="300" font-size="26" fill="#17211b">書くたびにディスクを待つ</text>
+<g fill="#c4501a">
+<rect x="78" y="322" width="14" height="30"/><rect x="102" y="322" width="14" height="30"/><rect x="126" y="322" width="14" height="30"/><rect x="150" y="322" width="14" height="30"/><rect x="174" y="322" width="14" height="30"/><rect x="198" y="322" width="14" height="30"/><rect x="222" y="322" width="14" height="30"/><rect x="246" y="322" width="14" height="30"/><rect x="270" y="322" width="14" height="30"/><rect x="294" y="322" width="14" height="30"/><rect x="318" y="322" width="14" height="30"/><rect x="342" y="322" width="14" height="30"/><rect x="366" y="322" width="14" height="30"/><rect x="390" y="322" width="14" height="30"/><rect x="414" y="322" width="14" height="30"/><rect x="438" y="322" width="14" height="30"/><rect x="462" y="322" width="14" height="30"/><rect x="486" y="322" width="14" height="30"/><rect x="510" y="322" width="14" height="30"/><rect x="534" y="322" width="14" height="30"/>
+</g>
+<text x="78" y="404" font-size="40" font-weight="700" fill="#c4501a">fsync 526回</text>
+<line x1="604" y1="320" x2="664" y2="320" stroke="#5d6962" stroke-width="6"/>
+<polygon points="664,304 688,320 664,336" fill="#5d6962"/>
+<rect x="692" y="210" width="540" height="220" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="722" y="256" font-size="28" font-weight="700" fill="#2f6b12">After：group fsync</text>
+<text x="722" y="300" font-size="26" fill="#17211b">見せる直前だけ・1回を共有</text>
+<g fill="#2f6b12">
+<rect x="722" y="322" width="14" height="30"/><rect x="746" y="322" width="14" height="30"/>
+</g>
+<text x="722" y="404" font-size="40" font-weight="700" fill="#2f6b12">fsync 28回</text>
+<text x="640" y="474" font-size="26" fill="#5d6962" text-anchor="middle">fsync＝書いた内容がディスクに届くまで待つ命令</text>
+<rect x="48" y="504" width="400" height="168" fill="#e3eeda"/>
+<text x="248" y="598" font-size="80" font-weight="700" fill="#2f6b12" text-anchor="middle">約30倍</text>
+<text x="248" y="646" font-size="26" fill="#17211b" text-anchor="middle">まとめ書き比・遅いディスク時</text>
+<rect x="488" y="526" width="14" height="14" fill="#2f6b12"/>
+<text x="516" y="544" font-size="28" fill="#17211b">順番待ちの書き込みがあると大きく効く</text>
+<rect x="488" y="578" width="14" height="14" fill="#2f6b12"/>
+<text x="516" y="596" font-size="28" fill="#17211b">並列だけなら1.1〜1.3倍止まり</text>
+<rect x="488" y="630" width="14" height="14" fill="#2f6b12"/>
+<text x="516" y="648" font-size="28" fill="#17211b">電源断モデルでも見せた記録は残る</text>
+</g>
+</svg>
