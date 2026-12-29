@@ -1,0 +1,235 @@
+{
+  "title": "OpenSSH 10.7 と 10.6p2 をターミナルで比べる",
+  "scenes": [
+    {
+      "id": "before-intro",
+      "kind": "demo",
+      "heading": "前の版 10.6p2 から",
+      "lines": [
+        "まずは一つ前の版、10.6p2 の手順から流すのだ。",
+        "ソースのハッシュと、ssh -V の版の名前を確かめているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-keygen",
+      "kind": "demo",
+      "heading": "引数なしの鍵作り",
+      "lines": [
+        "引数なしの ssh-keygen は、Ed25519 の鍵を作ったのだ。",
+        "ホスト鍵の優先順も、1 番目は ssh-ed25519 なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-keybench",
+      "kind": "demo",
+      "heading": "署名の速さと大きさ",
+      "lines": [
+        "表の 1 sig の列が、署名 1 回ぶんの時間なのだ。",
+        "ML-DSA-44 と Ed25519 の組は 0.449 ミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-handshake",
+      "kind": "demo",
+      "heading": "接続を 50 回ずつ",
+      "lines": [
+        "手元だけで待ち受ける sshd を立てて、接続を測るのだ。",
+        "host key の列を見ると、既定は ssh-ed25519 に決まったのだ。",
+        "中央値はどの条件も 94 から 96 ミリ秒くらいなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-glob",
+      "kind": "demo",
+      "heading": "名前にグロブ文字",
+      "lines": [
+        "ホスト名に、星や疑問符を入れて接続してみるのだ。",
+        "10.6p2 では 4 つのうち 3 つがサーバーで実行されたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-6",
+        "to": "before-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-keyscan-bulk",
+      "kind": "demo",
+      "heading": "JSON 出力と転送",
+      "lines": [
+        "ssh-keyscan の JSON 出力は、この版にはまだないのだ。",
+        "次に 256 メビバイトを ssh で 10 回流すのだ。",
+        "中央値は毎秒 485 メビバイトだったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-7",
+        "to": "before-9"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-cleanup",
+      "kind": "demo",
+      "heading": "片付けとまとめ",
+      "lines": [
+        "sshd を止めて、作った鍵はディレクトリごと消すのだ。",
+        "ここまでが Before のまとめなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-9",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-intro",
+      "kind": "demo",
+      "heading": "新しい版 10.7p1",
+      "lines": [
+        "ここから新しい 10.7p1 を同じ手順で流すのだ。",
+        "公式の配布物なのに、名乗りは 10.7p2 になっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-keygen",
+      "kind": "demo",
+      "heading": "既定の鍵が変わった",
+      "lines": [
+        "引数なしの鍵は、ECDSA の P-384 に変わったのだ。",
+        "ホスト鍵の 1 番目は、耐量子の複合署名になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-keybench",
+      "kind": "demo",
+      "heading": "ML-DSA-87 の重さ",
+      "lines": [
+        "新しい ML-DSA-87 と P-384 の組は、署名 1 回 0.831 ミリ秒。",
+        "ML-DSA-44 の組は 0.245 ミリ秒に速くなったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-handshake",
+      "kind": "demo",
+      "heading": "10.7p1 どうしの接続",
+      "lines": [
+        "新旧の sshd を並べて立ててから、接続を測るのだ。",
+        "既定ではホスト鍵が ssh-mldsa44-ed25519 に決まったのだ。",
+        "時間の差は揺れの中で、差があるとは言えないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-cross",
+      "kind": "demo",
+      "heading": "新旧の組み合わせ",
+      "lines": [
+        "クライアントとサーバーの版を入れ替えて 6 通り測るのだ。",
+        "決まる方式は、クライアント側の版で決まっていたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-glob",
+      "kind": "demo",
+      "heading": "グロブ文字は拒否",
+      "lines": [
+        "10.7p1 は、星などを含む名前を接続前に止めたのだ。",
+        "記号のない lab0 は、両方の版で成功しているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-keyscan-bulk",
+      "kind": "demo",
+      "heading": "JSON と転送の比較",
+      "lines": [
+        "ssh-keyscan が、ホスト鍵ごとに JSON を 4 つ出したのだ。",
+        "転送は交互に流して、10.7p1 が毎秒 490 メビバイト。",
+        "ただ範囲が重なっていて、揺れと区別はできないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-8",
+        "to": "after-10"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-summary",
+      "kind": "demo",
+      "heading": "並べてまとめる",
+      "lines": [
+        "最後に Before と After の数字を並べて見比べるのだ。",
+        "既定の鍵と優先順、グロブ文字の扱いが変わったのだ。",
+        "sshd を止めて鍵を消したら、録画はおしまいなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-10",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

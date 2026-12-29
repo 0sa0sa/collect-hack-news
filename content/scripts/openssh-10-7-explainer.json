@@ -1,0 +1,243 @@
+{
+  "title": "OpenSSH 10.7 を 10.6p2 と並べて動かした",
+  "scenes": [
+    {
+      "id": "intro",
+      "kind": "title",
+      "heading": "OpenSSH 10.7 を試す",
+      "lines": [
+        "OpenSSH の新しい版 10.7 を、一つ前の 10.6p2 と並べて動かしたのだ。",
+        "既定の鍵、署名の速さ、接続の時間、ホスト名の扱いを確かめたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-is-ssh",
+      "kind": "diagram",
+      "heading": "SSH と OpenSSH",
+      "lines": [
+        "SSH は、ネットワーク越しに別のマシンを暗号化して操作する決まりなのだ。",
+        "OpenSSH はその代表的な実装で、手元の ssh と相手の sshd が話すのだ。",
+        "C 言語で書かれているので、二つの版を公式のソースからコンパイルしたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>SSH と OpenSSH の登場人物</text><rect x='80' y='180' width='440' height='300' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='300' y='250' font-size='32' font-weight='bold' text-anchor='middle'>手元のマシン</text><text x='300' y='330' font-size='28' text-anchor='middle'>ssh・scp・sftp</text><text x='300' y='400' font-size='28' text-anchor='middle'>ssh-keygen（鍵を作る）</text><rect x='760' y='180' width='440' height='300' rx='16' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='980' y='250' font-size='32' font-weight='bold' text-anchor='middle'>相手のマシン</text><text x='980' y='350' font-size='28' text-anchor='middle'>sshd（接続を待つ）</text><line x1='530' y1='340' x2='750' y2='340' stroke='#64748b' stroke-width='4' marker-start='url(#ar)' marker-end='url(#ar)'/><text x='640' y='310' font-size='26' text-anchor='middle' fill='#2563eb'>暗号化した通信</text><rect x='80' y='540' width='1120' height='110' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='607' font-size='28' text-anchor='middle'>C 言語のソース → configure・make → 動くプログラム</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "SSH の手元側と相手側、OpenSSH の主な道具",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "keys-and-signatures",
+      "kind": "diagram",
+      "heading": "鍵と署名の種類",
+      "lines": [
+        "秘密鍵で署名すると、公開鍵を持つ人が本物かどうか確かめられるのだ。",
+        "エド25519 は小さく速い署名で、10.6 までの既定だったのだ。",
+        "ECDSA の P-384 は、米国標準の楕円曲線を使う署名なのだ。",
+        "ML-DSA は、将来の量子コンピューターでも破られにくい署名なのだ。",
+        "複合署名は、ML-DSA と楕円曲線の両方がそろって初めて正しいのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>署名のしくみと、4 つの種類</text><rect x='80' y='140' width='320' height='90' rx='14' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='240' y='196' font-size='28' text-anchor='middle'>秘密鍵で署名</text><rect x='480' y='140' width='320' height='90' rx='14' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='640' y='196' font-size='28' text-anchor='middle'>データ＋署名</text><rect x='880' y='140' width='320' height='90' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1040' y='196' font-size='28' text-anchor='middle'>公開鍵で検証</text><line x1='405' y1='185' x2='472' y2='185' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><line x1='805' y1='185' x2='872' y2='185' stroke='#64748b' stroke-width='4' marker-end='url(#ar)'/><rect x='80' y='310' width='260' height='300' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='210' y='380' font-size='30' font-weight='bold' text-anchor='middle'>Ed25519</text><text x='210' y='460' font-size='26' text-anchor='middle'>小さく速い</text><text x='210' y='520' font-size='26' text-anchor='middle'>10.6 までの既定</text><rect x='366' y='310' width='260' height='300' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='496' y='380' font-size='30' font-weight='bold' text-anchor='middle'>ECDSA P-384</text><text x='496' y='460' font-size='26' text-anchor='middle'>米国標準の</text><text x='496' y='520' font-size='26' text-anchor='middle'>楕円曲線</text><rect x='652' y='310' width='260' height='300' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='782' y='380' font-size='30' font-weight='bold' text-anchor='middle'>ML-DSA</text><text x='782' y='460' font-size='26' text-anchor='middle'>耐量子署名</text><text x='782' y='520' font-size='26' text-anchor='middle'>FIPS 204</text><rect x='938' y='310' width='260' height='300' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1068' y='380' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>複合署名</text><text x='1068' y='460' font-size='26' text-anchor='middle'>ML-DSA＋楕円曲線</text><text x='1068' y='520' font-size='26' text-anchor='middle'>両方で検証</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "署名と検証の流れ、記事に出てくる 4 種類の鍵",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "negotiation",
+      "kind": "diagram",
+      "heading": "方式の決まり方",
+      "lines": [
+        "接続の最初に、両者は使える方式の一覧を好みの順に送り合うのだ。",
+        "クライアントの一覧で先に来て、サーバーも使えるものに決まるのだ。",
+        "だから既定の順番が変わると、設定しなくても決まる方式が変わるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>方式はクライアントの順で決まる</text><text x='300' y='170' font-size='28' text-anchor='middle' fill='#64748b'>クライアントの好み順</text><text x='980' y='170' font-size='28' text-anchor='middle' fill='#64748b'>サーバーが使える</text><rect x='120' y='200' width='360' height='70' rx='12' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><text x='300' y='246' font-size='28' text-anchor='middle' fill='#64748b'>1. 方式 A（相手なし）</text><rect x='120' y='290' width='360' height='70' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='300' y='336' font-size='28' text-anchor='middle'>2. 方式 B</text><rect x='120' y='380' width='360' height='70' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='300' y='426' font-size='28' text-anchor='middle'>3. 方式 C</text><rect x='800' y='290' width='360' height='70' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='980' y='336' font-size='28' text-anchor='middle'>方式 B</text><rect x='800' y='380' width='360' height='70' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='980' y='426' font-size='28' text-anchor='middle'>方式 C</text><line x1='480' y1='325' x2='800' y2='325' stroke='#2563eb' stroke-width='4'/><line x1='480' y1='415' x2='800' y2='415' stroke='#94a3b8' stroke-width='2' stroke-dasharray='8 8'/><rect x='440' y='500' width='400' height='96' rx='14' fill='#2563eb'/><text x='640' y='560' font-size='32' text-anchor='middle' fill='#ffffff' font-weight='bold'>決まるのは 方式 B</text><text x='640' y='665' font-size='26' text-anchor='middle' fill='#64748b'>既定の順番が変わると、結果も変わる</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "what-we-compared",
+      "kind": "diagram",
+      "heading": "何を比べたか",
+      "lines": [
+        "10.7 は2026年12月28日に公開された、変更のとても多い版なのだ。",
+        "リリースノートが変えたと書く点だけを選んで、10.6p2 と比べたのだ。",
+        "どちらも同じ OpenSSL 3.5.10 につないで、暗号ライブラリの差をなくしたのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>同じ条件で 2 つの版を比べる</text><rect x='120' y='140' width='420' height='100' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><text x='330' y='202' font-size='32' text-anchor='middle'>Before 10.6p2</text><rect x='740' y='140' width='420' height='100' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='950' y='202' font-size='32' text-anchor='middle' fill='#2563eb'>After 10.7p1</text><line x1='330' y1='240' x2='500' y2='300' stroke='#64748b' stroke-width='3'/><line x1='950' y1='240' x2='780' y2='300' stroke='#64748b' stroke-width='3'/><rect x='330' y='300' width='620' height='80' rx='14' fill='#f1f5f9' stroke='#0f172a' stroke-width='2'/><text x='640' y='352' font-size='30' text-anchor='middle'>同じ OpenSSL 3.5.10</text><text x='120' y='470' font-size='28'>① 既定の鍵の種類</text><text x='680' y='470' font-size='28'>② 新しい複合署名</text><text x='120' y='550' font-size='28'>③ 既定の優先順と接続時間</text><text x='680' y='550' font-size='28'>④ ホスト名のグロブ文字</text><text x='120' y='630' font-size='28'>⑤ 小さな変更 3 つ</text><text x='680' y='630' font-size='28' fill='#64748b'>脆弱性の再現はしない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "10.6p2 と 10.7p1 を同じ OpenSSL で作り、5 点を比べた",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "sandbox",
+      "kind": "diagram",
+      "heading": "閉じた箱で計測",
+      "lines": [
+        "すべてコンテナの中で、自分のマシン宛ての接続だけで試したのだ。",
+        "計測中はネットワークを切り、鍵はその場で作って最後に消したのだ。",
+        "CPU 二個をクライアントとサーバーで取り合っている点に注意なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>閉じたコンテナの中で計測</text><rect x='80' y='140' width='760' height='500' rx='18' fill='#ffffff' stroke='#0f172a' stroke-width='3' stroke-dasharray='12 8'/><text x='460' y='200' font-size='30' text-anchor='middle'>Docker コンテナ（CPU 2 個）</text><rect x='130' y='260' width='280' height='110' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='270' y='325' font-size='28' text-anchor='middle'>ssh クライアント</text><rect x='510' y='260' width='280' height='110' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='650' y='325' font-size='28' text-anchor='middle'>sshd 127.0.0.1</text><line x1='415' y1='315' x2='505' y2='315' stroke='#64748b' stroke-width='4' marker-start='url(#ar)' marker-end='url(#ar)'/><text x='460' y='470' font-size='28' text-anchor='middle'>鍵はその場で作り、最後に消す</text><text x='460' y='550' font-size='28' text-anchor='middle' fill='#dc2626'>計測中はネットワークなし</text><rect x='900' y='200' width='320' height='100' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='1060' y='260' font-size='26' text-anchor='middle'>取得とビルドだけ通信</text><rect x='900' y='360' width='320' height='100' rx='14' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='1060' y='420' font-size='26' text-anchor='middle'>SHA-256 と署名を照合</text><line x1='1060' y1='300' x2='1060' y2='355' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/><line x1='900' y1='410' x2='848' y2='410' stroke='#64748b' stroke-width='3' marker-end='url(#ar)'/></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "計測はネットワークを切ったコンテナ内のループバックだけ",
+        "after_heading": "環境（サンドボックス）"
+      }
+    },
+    {
+      "id": "defaults-changed",
+      "kind": "diagram",
+      "heading": "既定値が変わった",
+      "lines": [
+        "引数なしの ssh-keygen は、10.6p2 ではエド25519 の鍵を作ったのだ。",
+        "10.7p1 では ECDSA の P-384 になり、ファイル名も id_ecdsa に変わったのだ。",
+        "ホスト鍵の1番目は、ML-DSA-44 とエド25519 の複合署名になったのだ。",
+        "耐量子でない鍵交換では、P-384 の方式が先頭に来たのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>何も設定しないときの既定値</text><rect x='80' y='130' width='1140' height='70' fill='#f1f5f9'/><text x='630' y='177' font-size='30' text-anchor='middle' fill='#64748b'>10.6p2</text><text x='1025' y='177' font-size='30' text-anchor='middle' fill='#2563eb' font-weight='bold'>10.7p1</text><line x1='80' y1='300' x2='1220' y2='300' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='400' x2='1220' y2='400' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='500' x2='1220' y2='500' stroke='#cbd5e1' stroke-width='2'/><line x1='80' y1='600' x2='1220' y2='600' stroke='#cbd5e1' stroke-width='2'/><text x='100' y='260' font-size='28'>ssh-keygen の鍵</text><text x='630' y='260' font-size='28' text-anchor='middle'>ssh-ed25519</text><text x='1025' y='260' font-size='28' text-anchor='middle' fill='#2563eb'>ecdsa-sha2-nistp384</text><text x='100' y='360' font-size='28'>鍵のファイル名</text><text x='630' y='360' font-size='28' text-anchor='middle'>id_ed25519</text><text x='1025' y='360' font-size='28' text-anchor='middle' fill='#2563eb'>id_ecdsa</text><text x='100' y='460' font-size='28'>ホスト鍵の 1 番目</text><text x='630' y='460' font-size='28' text-anchor='middle'>ssh-ed25519</text><text x='1025' y='460' font-size='28' text-anchor='middle' fill='#2563eb'>ssh-mldsa44-ed25519</text><text x='100' y='560' font-size='28'>非 PQ 鍵交換の 1 番目</text><text x='630' y='560' font-size='28' text-anchor='middle'>curve25519-sha256</text><text x='1025' y='560' font-size='28' text-anchor='middle' fill='#2563eb'>ecdh-sha2-nistp384</text><text x='100' y='665' font-size='26' fill='#64748b'>鍵交換の 1 番目は両版とも mlkem768x25519-sha256</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "引数なしの ssh-keygen と既定の優先順の新旧比較",
+        "after_heading": "引数なしの ssh-keygen と、既定の優先順"
+      }
+    },
+    {
+      "id": "demo-after-keygen",
+      "kind": "demo",
+      "heading": "10.7p1 の既定と署名",
+      "lines": [
+        "10.7p1 で ssh-keygen を打つと、made の行に ecdsa の P-384 と出るのだ。",
+        "次の表には、新しい mldsa87-p384 の行が増えているのだ。",
+        "右から三つ目の列が、署名1回あたりのミリ秒なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "sign-time",
+      "kind": "diagram",
+      "heading": "署名1回の時間",
+      "lines": [
+        "ssh-keygen の起動は数ミリ秒かかり、暗号の差が埋もれてしまうのだ。",
+        "そこで400個と1個の署名時間の差を399で割り、1回ぶんを出したのだ。",
+        "新しい ML-DSA-87 と P-384 は0.831ミリ秒で、エド25519 の約21倍なのだ。",
+        "ML-DSA-44 の複合署名は、0.449から0.245ミリ秒へ約半分になったのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>署名 1 回の時間（ミリ秒）</text><line x1='490' y1='140' x2='490' y2='600' stroke='#64748b' stroke-width='2'/><line x1='870' y1='140' x2='870' y2='600' stroke='#e2e8f0' stroke-width='2'/><text x='490' y='640' font-size='26' text-anchor='middle' fill='#64748b'>0</text><text x='870' y='640' font-size='26' text-anchor='middle' fill='#64748b'>0.5</text><text x='470' y='198' font-size='26' text-anchor='end'>Ed25519</text><rect x='490' y='160' width='30' height='56' fill='#94a3b8'/><text x='532' y='198' font-size='26'>0.040</text><text x='470' y='288' font-size='26' text-anchor='end'>ECDSA P-384</text><rect x='490' y='250' width='325' height='56' fill='#94a3b8'/><text x='827' y='288' font-size='26'>0.427</text><text x='470' y='378' font-size='26' text-anchor='end'>ML-DSA-44 系（10.6p2）</text><rect x='490' y='340' width='341' height='56' fill='#cbd5e1'/><text x='843' y='378' font-size='26'>0.449</text><text x='470' y='468' font-size='26' text-anchor='end'>ML-DSA-44 系（10.7p1）</text><rect x='490' y='430' width='186' height='56' fill='#2563eb'/><text x='688' y='468' font-size='26' fill='#2563eb'>0.245</text><text x='470' y='558' font-size='26' text-anchor='end'>ML-DSA-87＋P-384</text><rect x='490' y='520' width='632' height='56' fill='#0f172a'/><text x='1134' y='558' font-size='26' font-weight='bold'>0.831</text><text x='80' y='690' font-size='26' fill='#64748b'>Ed25519・P-384 は版による差なし（10.7p1 の値）</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "起動時間を除いた署名 1 回ぶんの時間の比較",
+        "after_heading": "鍵生成と署名の時間、鍵と署名の大きさ"
+      }
+    },
+    {
+      "id": "key-sizes",
+      "kind": "diagram",
+      "heading": "鍵と署名の大きさ",
+      "lines": [
+        "エド25519 は、公開鍵51バイト、署名64バイトととても小さいのだ。",
+        "ML-DSA-87 と P-384 は、公開鍵2717バイト、署名4731バイトなのだ。",
+        "エド25519 と比べると、公開鍵は約53倍、署名は約74倍なのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>公開鍵と署名の大きさ（バイト）</text><rect x='80' y='140' width='260' height='420' rx='16' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='210' y='200' font-size='28' font-weight='bold' text-anchor='middle'>Ed25519</text><text x='210' y='310' font-size='26' text-anchor='middle' fill='#64748b'>公開鍵</text><text x='210' y='365' font-size='44' text-anchor='middle'>51</text><text x='210' y='445' font-size='26' text-anchor='middle' fill='#64748b'>署名</text><text x='210' y='500' font-size='44' text-anchor='middle'>64</text><rect x='366' y='140' width='260' height='420' rx='16' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='496' y='200' font-size='28' font-weight='bold' text-anchor='middle'>ECDSA P-384</text><text x='496' y='310' font-size='26' text-anchor='middle' fill='#64748b'>公開鍵</text><text x='496' y='365' font-size='44' text-anchor='middle'>136</text><text x='496' y='445' font-size='26' text-anchor='middle' fill='#64748b'>署名</text><text x='496' y='500' font-size='44' text-anchor='middle'>105</text><rect x='652' y='140' width='260' height='420' rx='16' fill='#ffffff' stroke='#64748b' stroke-width='2'/><text x='782' y='200' font-size='28' font-weight='bold' text-anchor='middle'>ML-DSA-44</text><text x='782' y='240' font-size='26' text-anchor='middle'>＋ Ed25519</text><text x='782' y='310' font-size='26' text-anchor='middle' fill='#64748b'>公開鍵</text><text x='782' y='365' font-size='44' text-anchor='middle'>1,371</text><text x='782' y='445' font-size='26' text-anchor='middle' fill='#64748b'>署名</text><text x='782' y='500' font-size='44' text-anchor='middle'>2,484</text><rect x='938' y='140' width='260' height='420' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1068' y='200' font-size='28' font-weight='bold' text-anchor='middle' fill='#2563eb'>ML-DSA-87</text><text x='1068' y='240' font-size='26' text-anchor='middle' fill='#2563eb'>＋ P-384</text><text x='1068' y='310' font-size='26' text-anchor='middle' fill='#64748b'>公開鍵</text><text x='1068' y='365' font-size='44' text-anchor='middle' fill='#2563eb'>2,717</text><text x='1068' y='445' font-size='26' text-anchor='middle' fill='#64748b'>署名</text><text x='1068' y='500' font-size='44' text-anchor='middle' fill='#2563eb'>4,731</text><text x='640' y='635' font-size='28' text-anchor='middle' fill='#2563eb'>ML-DSA-87 系は Ed25519 の約 53 倍・約 74 倍</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "4 種類の公開鍵と署名のバイト数",
+        "after_heading": "鍵生成と署名の時間、鍵と署名の大きさ"
+      }
+    },
+    {
+      "id": "handshake-noise",
+      "kind": "diagram",
+      "heading": "接続時間は揺れの中",
+      "lines": [
+        "接続して echo が返るまでを、条件ごとに50回ずつ測ったのだ。",
+        "この実行では、10.7p1 のほうが2から7ミリ秒ほど速く出たのだ。",
+        "でも前の実行では逆に、10.7p1 のほうが少し遅かったのだ。",
+        "差の向きが入れ替わるので、版の差があるとは言えないのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>接続時間の中央値（ミリ秒）</text><text x='80' y='140' font-size='26' fill='#64748b'>各条件の中央値の範囲・2 回の実行</text><line x1='300' y1='170' x2='300' y2='560' stroke='#e2e8f0' stroke-width='2'/><line x1='593' y1='170' x2='593' y2='560' stroke='#e2e8f0' stroke-width='2'/><line x1='887' y1='170' x2='887' y2='560' stroke='#e2e8f0' stroke-width='2'/><line x1='1180' y1='170' x2='1180' y2='560' stroke='#e2e8f0' stroke-width='2'/><line x1='300' y1='560' x2='1180' y2='560' stroke='#64748b' stroke-width='2'/><text x='300' y='600' font-size='26' text-anchor='middle' fill='#64748b'>70</text><text x='593' y='600' font-size='26' text-anchor='middle' fill='#64748b'>80</text><text x='887' y='600' font-size='26' text-anchor='middle' fill='#64748b'>90</text><text x='1180' y='600' font-size='26' text-anchor='middle' fill='#64748b'>100</text><text x='270' y='232' font-size='28' text-anchor='end'>今回 10.6p2</text><rect x='1003' y='200' width='72' height='44' rx='8' fill='#94a3b8'/><text x='270' y='322' font-size='28' text-anchor='end'>今回 10.7p1</text><rect x='790' y='290' width='236' height='44' rx='8' fill='#2563eb'/><text x='270' y='432' font-size='28' text-anchor='end'>前回 10.6p2</text><rect x='425' y='400' width='53' height='44' rx='8' fill='#94a3b8'/><text x='270' y='522' font-size='28' text-anchor='end'>前回 10.7p1</text><rect x='487' y='490' width='46' height='44' rx='8' fill='#2563eb'/><text x='640' y='670' font-size='30' text-anchor='middle' fill='#dc2626'>版の差の向きが実行ごとに逆</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "2 回の実行で接続時間の版の差の向きが逆になった",
+        "after_heading": "接続にかかる時間と、決まった方式"
+      }
+    },
+    {
+      "id": "demo-handshake",
+      "kind": "demo",
+      "heading": "決まった方式を読む",
+      "lines": [
+        "default の行では、ホスト鍵が ssh-mldsa44-ed25519 に決まっているのだ。",
+        "nonpq-kex の行では、鍵交換が ecdh-sha2-nistp384 なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "glob-names",
+      "kind": "diagram",
+      "heading": "ホスト名のグロブ文字",
+      "lines": [
+        "設定に Host lab* と書き、コマンドラインの名前に星や疑問符を入れたのだ。",
+        "10.6p2 は、星などを含む名前を設定に当てはめて、そのまま接続したのだ。",
+        "10.7p1 は、四つとも接続する前に拒否したのだ。",
+        "設定ファイルの中のパターンは、10.7 でもそのまま使えるのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#ffffff\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>コマンドラインの名前に * ? [ ]</text><rect x='80' y='150' width='360' height='130' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='260' y='205' font-size='30' text-anchor='middle'>設定: Host lab*</text><text x='260' y='255' font-size='26' text-anchor='middle' fill='#64748b'>→ 127.0.0.1 の sshd</text><rect x='520' y='140' width='680' height='70' fill='#f1f5f9'/><text x='620' y='186' font-size='28' text-anchor='middle' fill='#64748b'>名前</text><text x='830' y='186' font-size='28' text-anchor='middle' fill='#64748b'>10.6p2</text><text x='1070' y='186' font-size='28' text-anchor='middle' fill='#2563eb'>10.7p1</text><text x='620' y='260' font-size='28' text-anchor='middle'>lab0</text><text x='830' y='260' font-size='28' text-anchor='middle'>実行</text><text x='1070' y='260' font-size='28' text-anchor='middle'>実行</text><line x1='520' y1='290' x2='1200' y2='290' stroke='#cbd5e1' stroke-width='2'/><text x='620' y='340' font-size='28' text-anchor='middle'>lab*</text><text x='830' y='340' font-size='28' text-anchor='middle' fill='#dc2626'>実行</text><text x='1070' y='340' font-size='28' text-anchor='middle' fill='#2563eb'>接続前に拒否</text><line x1='520' y1='370' x2='1200' y2='370' stroke='#cbd5e1' stroke-width='2'/><text x='620' y='420' font-size='28' text-anchor='middle'>lab?</text><text x='830' y='420' font-size='28' text-anchor='middle' fill='#dc2626'>実行</text><text x='1070' y='420' font-size='28' text-anchor='middle' fill='#2563eb'>接続前に拒否</text><line x1='520' y1='450' x2='1200' y2='450' stroke='#cbd5e1' stroke-width='2'/><text x='620' y='500' font-size='28' text-anchor='middle'>lab[0]</text><text x='830' y='500' font-size='28' text-anchor='middle' fill='#dc2626'>実行</text><text x='1070' y='500' font-size='28' text-anchor='middle' fill='#2563eb'>接続前に拒否</text><text x='80' y='610' font-size='26' fill='#64748b'>lab0 は対照（両版で成功）</text><text x='80' y='660' font-size='26'>設定ファイルのパターンは 10.7 でも使える</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "グロブ文字入りの名前は 10.7p1 で接続前に拒否",
+        "after_heading": "コマンドラインのホスト名に * ? [ ] を書く"
+      }
+    },
+    {
+      "id": "demo-glob",
+      "kind": "demo",
+      "heading": "10.7p1 の拒否",
+      "lines": [
+        "10.7p1 では、星入りの名前に、ホスト名に無効な文字があると出て止まったのだ。",
+        "対照の lab0 だけは、サーバーでコマンドが実行されているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-8"
+      },
+      "figure": null
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "学びと限界",
+      "lines": [
+        "10.7 では、何も設定しない人の鍵が P-384 になり、耐量子の署名が優先されるのだ。",
+        "新しい複合署名は重いけど、ループバックの接続時間には差が出なかったのだ。",
+        "ただし、実際のネットワーク越しの接続は測っていないのだ。",
+        "遅い回線では大きな署名が効くかもしれないので、別に確かめてほしいのだ。"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f8fafc\"/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>分かったことと、示さないこと</text><rect x='80' y='140' width='540' height='520' rx='18' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='350' y='210' font-size='34' font-weight='bold' text-anchor='middle' fill='#2563eb'>分かったこと</text><text x='120' y='300' font-size='28'>・既定の鍵は P-384 に</text><text x='120' y='380' font-size='28'>・ホスト鍵は耐量子が先</text><text x='120' y='460' font-size='28'>・ML-DSA-87 系は 0.831 ms</text><text x='120' y='540' font-size='28'>・グロブ文字は接続前に拒否</text><rect x='660' y='140' width='540' height='520' rx='18' fill='#ffffff' stroke='#64748b' stroke-width='3'/><text x='930' y='210' font-size='34' font-weight='bold' text-anchor='middle' fill='#dc2626'>示さないこと</text><text x='700' y='300' font-size='28'>・実ネットワークの接続</text><text x='700' y='380' font-size='28'>・遅い回線での影響</text><text x='700' y='460' font-size='28'>・接続時間の版の差</text><text x='700' y='540' font-size='28'>・脆弱性の再現</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の計測で分かったことと、分からないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

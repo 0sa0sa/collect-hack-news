@@ -1,0 +1,121 @@
+# OpenSSH 10.6p2 (before) vs 10.7p1 (after), both built in [fetch] from the signed
+# release tarballs against the same OpenSSL 3.5.10 (also built from its signed tarball).
+# Only what the 10.7 release notes list as changed: the default ssh-keygen key type,
+# the new ssh-mldsa87-p384 composite signature, the default algorithm preference order,
+# glob characters in command-line host/user names, %C, ssh-keyscan -O json, sshbuf growth.
+# Every sshd and client runs inside the container on 127.0.0.1 with --network none.
+# `uv run digest term openssh-10-7`
+title = "OpenSSH 10.6p2 と 10.7p1 を同じ機械で比べる"
+
+[fetch]  # the only phase with network: three source tarballs (SHA-256 + PGP signature), built from source
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "OpenSSH 10.6p2（10.7 の 1 つ前）"
+artifacts = ["results/before/*.json"]
+
+  [[side.step]]
+  title = "ソースからビルドした 10.6p2 を確かめる"
+  cmd = "cat /work/cache/openssh-10.6p2/.source-sha256; /work/cache/openssh-10.6p2/bin/ssh -V"
+  expect = "OpenSSH_10.6p2, OpenSSL 3.5.10"
+
+  [[side.step]]
+  title = "引数なしの ssh-keygen が作る鍵と、既定の優先順"
+  cmd = "python3 lab/lab.py defaults --ver before --out results/before/defaults.json"
+  expect = "made id_ed25519, id_ed25519.pub  ->  ssh-ed25519"
+
+  [[side.step]]
+  title = "鍵の生成・署名・検証の時間と大きさ（各 20 回）"
+  cmd = "python3 lab/lab.py keybench --ver before -n 20 --out results/before/keybench.json"
+  expect = "mldsa87-p384: not available in this version"
+
+  [[side.step]]
+  title = "10.6p2 の sshd をループバックに立てる"
+  cmd = "python3 lab/lab.py up --ver before"
+  expect = "sshd 10.6p2 on 127.0.0.1:2206"
+
+  [[side.step]]
+  title = "接続して echo するまでの時間と、決まった方式（各 50 回）"
+  cmd = "python3 lab/lab.py handshake --ver before -n 50 --out results/before/handshake.json"
+  expect = "sshd accepted"
+
+  [[side.step]]
+  title = "コマンドラインのホスト名に * や ? を書く"
+  cmd = "python3 lab/lab.py glob --ver before --out results/before/glob.json"
+  expect = "ran on the server: 3 of 4"
+
+  [[side.step]]
+  title = "ssh-keyscan -O json（10.7 の新機能）を 10.6p2 で試す"
+  cmd = "python3 lab/lab.py keyscan --ver before --out results/before/keyscan.json"
+  expect = "no JSON from this version"
+
+  [[side.step]]
+  title = "256 MiB を ssh で流す（10 回）"
+  cmd = "python3 lab/lab.py bulk --ver before --out results/before/bulk.json"
+  expect = "every byte counted"
+
+  [[side.step]]
+  title = "sshd を止め、鍵ごと消す"
+  cmd = "python3 lab/lab.py down"
+  expect = "keys gone"
+
+[[side]]
+name = "after"
+title = "OpenSSH 10.7p1"
+artifacts = ["results/after/*.json"]
+
+  [[side.step]]
+  title = "ソースからビルドした 10.7p1 を確かめる（名乗りは 10.7p2）"
+  cmd = "cat /work/cache/openssh-10.7p1/.source-sha256; /work/cache/openssh-10.7p1/bin/ssh -V"
+  expect = "OpenSSH_10.7p2, OpenSSL 3.5.10"
+
+  [[side.step]]
+  title = "引数なしの ssh-keygen が作る鍵と、既定の優先順"
+  cmd = "python3 lab/lab.py defaults --ver after --out results/after/defaults.json"
+  expect = "made id_ecdsa, id_ecdsa.pub  ->  ecdsa-sha2-nistp384"
+
+  [[side.step]]
+  title = "鍵の生成・署名・検証の時間と大きさ（各 20 回、ML-DSA-87 + P-384 を含む）"
+  cmd = "python3 lab/lab.py keybench --ver after -n 20 --out results/after/keybench.json"
+  expect = "tampered message rejected by every type"
+
+  [[side.step]]
+  title = "10.6p2 と 10.7p1 の sshd を並べて立てる"
+  cmd = "python3 lab/lab.py up --ver before,after"
+  expect = "sshd 10.7p1 on 127.0.0.1:2207"
+
+  [[side.step]]
+  title = "接続して echo するまでの時間と、決まった方式（各 50 回）"
+  cmd = "python3 lab/lab.py handshake --ver after -n 50 --out results/after/handshake.json"
+  expect = "sshd accepted"
+
+  [[side.step]]
+  title = "新旧を組み合わせて接続（対照: 10.6p2 どうしをもう一度）"
+  cmd = "python3 lab/lab.py cross -n 50 --out results/after/cross.json"
+  expect = "10.6p2->10.6p2"
+
+  [[side.step]]
+  title = "コマンドラインのホスト名に * や ? を書く"
+  cmd = "python3 lab/lab.py glob --ver after --out results/after/glob.json"
+  expect = "ran on the server: 0 of 4"
+
+  [[side.step]]
+  title = "ssh-keyscan -O json で、決まった方式を JSON で見る"
+  cmd = "python3 lab/lab.py keyscan --ver after --out results/after/keyscan.json"
+  expect = "JSON objects"
+
+  [[side.step]]
+  title = "256 MiB を ssh で流す（10 回、10.6p2 と交互に）"
+  cmd = "python3 lab/lab.py bulk --ver before,after --out results/after/bulk.json"
+  expect = "every byte counted"
+
+  [[side.step]]
+  title = "Before と並べて数字をまとめる"
+  cmd = "python3 lab/compare.py /work/out/results/before results/after"
+  expect = "summary written"
+
+  [[side.step]]
+  title = "sshd を止め、鍵ごと消す"
+  cmd = "python3 lab/lab.py down"
+  expect = "keys gone"
