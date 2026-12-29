@@ -1,0 +1,387 @@
+{
+  "day": "2026-12-30",
+  "since": "2026-12-28T22:09:29.657Z",
+  "until": "2026-12-29T22:06:55.456Z",
+  "model": "claude-opus-5-5",
+  "prompt_version": "people-report.v3",
+  "overview": "Anthropic の Claude Code チームの Addy Osmani が、Claude Desktop アプリで試していた不正防止のための端末チェックの撤回を告知し、透明性が足りなかったと謝罪しました。swyx はこの件を含む Anthropic への評判の変化を論じ、Theo は Claude に言及したことを理由に T3 Code が App Store で止められかけていると報告しています。形式検証の分野では、Harmonic の Aristotle が Google の C++ ライブラリの新しい文字列検索を検証し、2017 年からのバグを見つけたと発表しました。Hillel Wayne が warpspec で TLC に比べて 50〜100 倍の高速化を確認しており、Murat Demirbas も TLA+ のオープンソースのエコシステムが急速に進んでいると述べています。",
+  "people": [
+    {
+      "handle": "addyosmani",
+      "name": "Addy Osmani",
+      "about": "Anthropic の Claude Code チーム",
+      "posts": 2,
+      "summary": "Claude Desktop アプリで試験していた不正防止用の端末チェックについて、更新情報としてサポート記事を共有しました。記事の題名は、この試験を取り除くことを示しています。続く投稿では、システムのフィンガープリントを取るこのチェックについて、もっと透明であるべきだったと謝罪しています。コードの範囲も必要以上に広かったと認め、利用者が怒るのは当然だと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/addyosmani/status/2137717905844519226",
+          "note": "Claude Desktop の不正防止用端末チェックの試験を取り除くと説明する、Claude のサポート記事へのリンクです。"
+        },
+        {
+          "url": "https://x.com/addyosmani/status/2137782466043654191",
+          "note": "フィンガープリントのチェックについて、透明性が足りずコードの範囲も広すぎたと謝罪しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "theo",
+      "name": "Theo",
+      "about": "t3 stack の作者、開発者向け YouTube",
+      "posts": 25,
+      "summary": "Theo は、T3 Code の更新が Apple の審査で止まっていると報告しました。12 月 23 日に指摘を受けて 1 時間以内に修正したものの、5 日以上待たされ、説明文で Claude に触れたことで 24 時間以内に配信停止になるおそれがあると書いています。ほかに、ACP 対応をめぐって Mistral と協業しにくい理由を説明しています。また、エージェントとのターミナル作業に SSH を使うべきでないという 22 分の動画を公開しました。T3 Code のトークン消費が素の Codex と同程度（1 タスクあたり約 1 万 1 千対約 1 万）だという反論もしています。T3 Code が TypeScript の公式発表資料で例に使われたことも報告しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/theo/status/2138016006954193180",
+          "note": "説明文で Claude に触れたことを理由に、T3 Code が App Store から外されるおそれがあると報告しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2137680009653592282",
+          "note": "Claude Code と Codex に公式の方法で対応し、さらに ACP にも対応した経緯から、Mistral と協業しにくい理由を説明しています。"
+        },
+        {
+          "url": "https://x.com/theo/status/2137815821040943262",
+          "note": "T3 Code のトークン消費は素の Codex とほぼ同じだと、実際の数値で反論しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "HarmonicMath",
+      "name": "Harmonic",
+      "about": "Lean で数学の証明を書く AI の会社",
+      "posts": 1,
+      "summary": "Harmonic は、同社の AI「Aristotle」が Google の C++ ライブラリの新しい文字列検索を検証したと発表しました。新しい実装が標準の実装と常に同じ結果になることを証明したとしています。その過程で、2017 年から残っていたバグも見つけたと述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/HarmonicMath/status/2138009750239326390",
+          "note": "Aristotle が新しい文字列検索の等価性を証明し、2017 年からのバグを見つけたと発表しています。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "OpenAIDevs",
+      "name": "OpenAI Developers",
+      "about": "Codex と OpenAI Platform の開発者向け公式",
+      "posts": 1,
+      "summary": "OpenAI Developers は、Codex で GPT-6.3 Astra と音声生成を使って仮想世界の環境音を作った事例を紹介しました。題材は、重力に逆らうプール、国際宇宙ステーションの再現、アルプスを飛ぶウイングスーツのゲームの 3 つです。",
+      "highlights": [
+        {
+          "url": "https://x.com/OpenAIDevs/status/2137989116163707147",
+          "note": "Codex と GPT-6.3 Astra で 3 つの仮想世界の環境音を作った事例の紹介です。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "swyx",
+      "name": "swyx",
+      "about": "AI エンジニアリングのニュースレターとポッドキャスト",
+      "posts": 4,
+      "summary": "Anthropic に対する開発者の空気が 2025 年から 2026 年にかけて変わったことは、ビジネススクールの事例研究になるだろうと述べています。一部は過剰反応だとも考えているものの、Anthropic 自身の失点もあると書いています。また、ニュースレターを書く中で、$ANT が IPO 時から 50% 上がって最高値にあると知ったとし、SNS の情報をうのみにしないよう呼びかけています。",
+      "highlights": [
+        {
+          "url": "https://x.com/swyx/status/2137692204474978510",
+          "note": "Anthropic への評判の変化について、過剰反応もあるが失点もあるという見方を示しています。"
+        },
+        {
+          "url": "https://x.com/swyx/status/2137799644390531265",
+          "note": "$ANT が IPO から 50% 上昇していると指摘し、SNS の論調を鵜呑みにしないよう述べています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "hillelogram",
+      "name": "Hillel Wayne",
+      "about": "TLA+・Alloy の教育者。コード全体の形式検証はたいていのソフトには高すぎると書いている",
+      "posts": 1,
+      "summary": "TLA+ 向けの warpspec を試し、とても速いと報告しました。手元の GPU では 4000 倍までは出ないものの、TLC と比べて 50〜100 倍の高速化を何度も確認していると書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hillelogram/status/2137956832731611225",
+          "note": "warpspec が TLC より 50〜100 倍速いという実測の報告です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "uehaj",
+      "name": "uehaj",
+      "about": "社内の AI 自動レビューやソフトウェアファクトリーを作る AI エンジニア。sys1grep の作者",
+      "posts": 13,
+      "summary": "新しい言語 Blood について、Rust のライフタイム変数を書かなくてよい代わりに失ったものを解説しました。Blood では関数の中身から約束が自動的に作られる点が Rust との違いだと説明しています。そのうえで、読みやすさの利点はこの欠点よりずっと大きいと補足しています。ほかに、試用メモ「Blood Notes」の英語版と新しい節の公開、Blood に非同期ランタイムを足したフォーク「myaku」の紹介をしています。Rattle で証明済みの業務アプリを作るために、HTTP と SQLite を自前で用意する方針も書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/uehaj/status/2137830528607031366",
+          "note": "Blood がライフタイム変数を省いたことで、Rust にできて Blood にできなくなったことを解説しています。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2137726010875605320",
+          "note": "Blood 0.0.23 の試用メモ「Blood Notes」を更新し、英語版や新しい節を追加したと告知しています。"
+        },
+        {
+          "url": "https://x.com/uehaj/status/2137886197330645189",
+          "note": "Rattle で証明済みのサンプル業務アプリを作るため、手書きの HTTP と C の SQLite を使う方針を説明しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "jarredsumner",
+      "name": "Jarred Sumner",
+      "about": "Bun の作者。Anthropic",
+      "posts": 2,
+      "summary": "Bun の `Thread` を今週マージする見込みだと書いています。現時点では AoT とインタプリタだけで動き、JIT には対応していません。マージ前に、JIT で対応する難しさを見極めるとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/jarredsumner/status/2137889938226155904",
+          "note": "Bun の `Thread` を今週マージする予定で、現状は JIT 非対応だと報告しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "danluu",
+      "name": "Dan Luu",
+      "about": "CPU 検証の経験があるエッセイスト。信頼性を生むのは推論よりテストだと書いている",
+      "posts": 1,
+      "summary": "AI に反対する著名な論者の多くが、基本的な事実を誤っていると述べています。AI 推進派の誤った発言をもとにすれば、反対の論はたやすく組み立てられるはずだという見方も示しています。引用元の投稿は、ある AI 懐疑派の予測がどれだけ当たったかを検証した記事を紹介しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/danluu/status/2137748232990322878",
+          "note": "AI 反対派の多くが基本的な事実を誤っていると論じています。引用元はある懐疑派の予測を検証した記事です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "poteto",
+      "name": "poteto",
+      "about": "開発手法 pstack・poteto-mode の作者",
+      "posts": 1,
+      "summary": "新しいプロジェクトの統計を共有しました。プロジェクトは Grok の build 機能で管理しています。全体をまとめる Project が、ほかの 2 つの Project（そのひとつは「Perf Demon」）を管理し、本人は調査と方針づくりに関わっています。引用元の投稿では、設計原則、プロジェクト目標、実証的な調査という 3 つのスキルを使っていると紹介しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/poteto/status/2137749795133354178",
+          "note": "Grok の build で全体をまとめる Project が複数の Project を管理する、新しいプロジェクトの体制を紹介しています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "realmpyw",
+      "name": "mpyw",
+      "about": "Go・Rust と Claude・Codex に関心のあるエンジニア。テストオラクルの限界を問いかけている",
+      "posts": 15,
+      "summary": "wasm2go を使って gophper を WASM に依存しない Pure Go にできたと報告しました。Fiber と JIT 以外の機能は、ほぼ Go バイナリに入っているそうです。また、AI が curl_getinfo() にバッファオーバーフローのようなバグを見つけたと書いています。以前の Lean の学習を再開するとも述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/realmpyw/status/2137769625710629130",
+          "note": "wasm2go を使って gophper を WASM 非依存の Pure Go にしたと報告しています。"
+        },
+        {
+          "url": "https://x.com/realmpyw/status/2137789252662673874",
+          "note": "AI が curl_getinfo() にバッファオーバーフローのようなバグを見つけたと書いています。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "muratdemirbas",
+      "name": "Murat Demirbas",
+      "about": "TLA+ と分散システムの研究者。仕様が誤れば LLM の「構成的に正しい」実装も誤ると書いている",
+      "posts": 4,
+      "summary": "TLA+ のオープンソースのエコシステムが、非常に速く進んでいると述べています。",
+      "highlights": [
+        {
+          "url": "https://x.com/muratdemirbas/status/2137968757737988365",
+          "note": "TLA+ のオープンソースのエコシステムが急速に進んでいるという感想です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "NyxFoundation",
+      "name": "Nyx Foundation",
+      "about": "イーサリアムに特化した研究機関。形式検証とホワイトハッキングを研究している",
+      "posts": 2,
+      "summary": "形式検証ニュースレター第 5 号を公開しました。線形注意のトランスフォーマーがチューリング完全であることを Lean 4 で証明した論文や、臨床試験の統計設計を形式化した論文など、10 本を紹介しています。また、2026 年の振り返りを公開しました。耐量子暗号への移行、AI エージェント、形式検証、金融へと研究を広げた 1 年だったとしています。",
+      "highlights": [
+        {
+          "url": "https://x.com/NyxFoundation/status/2137768261618139259",
+          "note": "Lean 4 での証明など 10 本の論文を紹介する形式検証ニュースレター第 5 号へのリンクです。"
+        },
+        {
+          "url": "https://x.com/NyxFoundation/status/2137829474347405798",
+          "note": "耐量子暗号や形式検証などに取り組んだ 2026 年の振り返り記事へのリンクです。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "simonw",
+      "name": "Simon Willison",
+      "about": "Datasette の作者、Django の共同作者",
+      "posts": 1,
+      "summary": "12 月 1 日から 25 日まで毎日公開した、Datasette のアドベントカレンダー動画企画の振り返りを公開しました。動画の編集に GPT-6.3 Astra と Claude Opus 5.6 を使ったときのメモも含まれています。",
+      "highlights": [
+        {
+          "url": "https://x.com/simonw/status/2138008527033835598",
+          "note": "Datasette 動画企画の振り返り記事へのリンクです。GPT-6.3 Astra と Claude Opus 5.6 を動画編集に使ったメモを含みます。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "pidotdev",
+      "name": "pi",
+      "about": "コーディングエージェント pi",
+      "posts": 2,
+      "summary": "pi は、Pi Roam の上で Windows XP 風のアプリが動き、ほかの Pi Roam アプリを起動・表示できる例を紹介しました。引用元の投稿によると、Pi Roam のプラグインはすでに 1300 を超えています。",
+      "highlights": [
+        {
+          "url": "https://x.com/pidotdev/status/2137985922767413706",
+          "note": "Pi Roam のプラグインが 1300 を超えたという報告を引用しています。"
+        },
+        {
+          "url": "https://x.com/pidotdev/status/2137952711077212241",
+          "note": "Pi Roam アプリとして動く Windows XP 風の環境を紹介しています。"
+        }
+      ],
+      "group": "org"
+    },
+    {
+      "handle": "rauchg",
+      "name": "Guillermo Rauch",
+      "about": "Vercel の CEO",
+      "posts": 2,
+      "summary": "感心した AI の成果と、それを誰が作ったかを記録していると述べています。その作り手は常に、ソフトウェアのことを日夜考えている経験豊富なエンジニアだったと書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/rauchg/status/2138007487752372594",
+          "note": "印象的な AI の成果は、いつも熟練エンジニアによるものだったという意見です。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "pickles_works",
+      "name": "ぴくるす",
+      "about": "TypeScript のフリーランスアーキテクト。仕様記述言語を試し、仕様 DSL からのコード生成を推している",
+      "posts": 15,
+      "summary": "勝手な造語や概念の構造のずれといった意味のドリフトがコードにあると、AI がそれを参照して人間の指示を誤解すると述べています。そのため、機能さえ満たせばコードはどうでもよいという態度では、運用を続けるうちに意思疎通ができなくなるという意見です。プロジェクトの特性によってワークフローが大きく変わるとも書いています。",
+      "highlights": [
+        {
+          "url": "https://x.com/pickles_works/status/2137719184717201850",
+          "note": "コードの意味のドリフトが AI の誤解を招くので、可読性は重要だという意見です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "hiroyuki_n_1986",
+      "name": "Hiroyuki Nakahata",
+      "about": "ソフトウェアエンジニア。設計上の性質を法則として書いて確かめる ArchSig の作者",
+      "posts": 5,
+      "summary": "来年の LLM に期待することとして、意味のないメタ記述をやめてほしいと書いています。ドキュメントからある記述を外すよう頼むと、「ここでは書きません」という一文を足してしまう振る舞いを例に挙げています。今年 Qiita に 27 本の記事を書いたことも報告しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/hiroyuki_n_1986/status/2137830320661749811",
+          "note": "記述を削るよう頼むと、LLM が不要なメタ記述を足してしまうことへの不満です。"
+        }
+      ],
+      "group": "verification"
+    },
+    {
+      "handle": "mizchi",
+      "name": "mizchi",
+      "about": "フロントエンドのパフォーマンスに強いエンジニア。MoonBit や AI での開発を発信",
+      "posts": 1,
+      "summary": "Google のブログ記事「Unauthorized exfiltration from a testing environment」へのリンクを、短い反応とともに共有しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/mizchi/status/2137933592873533815",
+          "note": "テスト環境からの不正な持ち出しを扱う Google のブログ記事へのリンクです。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "nrslib",
+      "name": "nrs",
+      "about": "AI エージェントのチームを指揮する OSS「takt」の作者",
+      "posts": 3,
+      "summary": "Dotloft に Organization 機能を作ったと報告しました。また、リリース前にアイデアを公開するのが危険な時代になったと述べています。一方で、先に称賛を得ると満足してしまい創作の妨げになるので、公開しないほうが健全かもしれないとも考えています。",
+      "highlights": [
+        {
+          "url": "https://x.com/nrslib/status/2137694686173356462",
+          "note": "Dotloft に Organization 機能を追加したという報告です。"
+        },
+        {
+          "url": "https://x.com/nrslib/status/2137754404732449005",
+          "note": "リリース前にアイデアを公開する危うさについての考えです。"
+        }
+      ],
+      "group": "engineer"
+    },
+    {
+      "handle": "GeminiApp",
+      "name": "Google Gemini",
+      "about": "Gemini アプリ公式",
+      "posts": 1,
+      "summary": "Gemini アプリの「Images」タブ、または「+」メニューの「Create images」を使うと、複雑なプロンプトなしで写真の雰囲気を変えられると案内しています。",
+      "highlights": [
+        {
+          "url": "https://x.com/GeminiApp/status/2137731721760227552",
+          "note": "Gemini で写真の見た目を変える画像機能の使い方の案内です。"
+        }
+      ],
+      "group": "org"
+    }
+  ],
+  "quiet": [
+    "AnthropicAI",
+    "claudeai",
+    "OpenAI",
+    "GoogleDeepMind",
+    "googleaidevs",
+    "deepseek_ai",
+    "MistralAI",
+    "Alibaba_Qwen",
+    "SpaceXSI",
+    "Kimi_Moonshot",
+    "zai_org",
+    "AIatMeta",
+    "huggingface",
+    "ollama",
+    "OpenRouter",
+    "GitHubCopilot",
+    "MarcJBrooker",
+    "miike",
+    "AntithesisHQ",
+    "Leonard41111588",
+    "leanprover",
+    "ilyasergey",
+    "TaliaRinger",
+    "RanjitJhala",
+    "galois",
+    "AxiomMathAI",
+    "hatsugai",
+    "y_taka_23",
+    "bendlang",
+    "rizumita",
+    "kawasima",
+    "orga_chem",
+    "tomooda",
+    "karpathy",
+    "bcherny",
+    "thorstenball",
+    "Rich_Harris",
+    "shadcn",
+    "mitchellh",
+    "antirez",
+    "kentcdodds"
+  ]
+}

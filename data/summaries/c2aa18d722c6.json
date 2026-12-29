@@ -1,0 +1,26 @@
+{
+ "id": "c2aa18d722c6",
+ "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html",
+ "title": "Be careful, you cannot trust vibe coded projects even if they are open source",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51104927",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:14:06Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "この記事は、AI にコードを書かせて中身を理解しないまま作る「バイブコーディング」で生まれたプロジェクトについて、オープンソースであっても安易に信用してはいけないと警告する短い論説です。筆者によると、GitHub には毎日たくさんのツールやアプリが公開されており、その多くはプログラムを書けない人がバイブコーディングで作ったものです。AI ツールはバグを見つけるのが得意なため、人々はその出力まで信用しがちですが、同じ AI がバグも生み出します。さらに筆者は、大手テック企業の AI が意図的に、あるいは強いられて、悪意あるコードを生成する可能性もあると主張しています。\n\nオープンソースの利点は、誰でもコードを読めることです。しかし筆者は、公開されていれば多くの人がレビューしてくれるという考えは誤りだと指摘します。他人のコードを読む人はほとんどいません。OpenBSD のように新しいコミットを受け入れる前に読むプロジェクトもありますが、多くはそこまで手が回りません。そのため筆者は、作者がコードを理解しておらず、レビューの方法も明記されていないプロジェクトは、クローズドソース（ソースコードが公開されていないソフト）と変わらないと結論づけています。文章は感情的な表現が強く、具体的な事例やデータは示されていません。",
+ "points": [
+  "プログラムを書けない人がAIで作ったプロジェクトがGitHubに大量に公開されている",
+  "AIはバグ発見に役立つ一方、バグや悪意あるコードを生み出すおそれもあると筆者は主張する",
+  "オープンソースでも、実際にコードを読んで確かめる人はほとんどいない",
+  "レビューの方法が明記されていないものは信用すべきでないと筆者は結論づける",
+  "主張は強い調子だが、具体的な事例やデータは示されていない"
+ ],
+ "why_you": "開発者ツールやローカルで動かすソフトを導入するとき、どれを信用するかを考える材料になります。AIで作られたツールが増える中で、レビューや検証の体制を確かめる大切さにつながる話です。",
+ "discussion": "コメントでは、記事の結論に部分的には同意しつつ、理屈が浅いという批判が目立ちました。特に多かったのは「人間が書いたコードも同じく盲信できない。AIに限った話ではない」という指摘です。信頼は作者ではなく、開発と検証の過程で判断すべきだという意見もありました。一方で、自分でサーバーを運用し始めた人からは、AI のおかげで誰でも見栄えのよいプロジェクトを作れるようになり、安全なものを見分けにくくなったという実感の声も出ています。対策としては、AI にコードの安全性を確認させれば以前より監査しやすい、という前向きな意見がありました。実際に、AI でレビューしたところ公開ツールの墨消し機能が黒い箱を重ねるだけだったと見つけた例も語られています。ほかに、依存関係（自分のソフトが使う他のソフト）を常に最新版にする設定の危うさ、アプリ自体を隔離して動かすサンドボックスの必要性、AI 企業そのものへの不信も話題になりました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">公開されている ≠ 確かめられている</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"170\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"160\" y=\"222\">コードを</text><text x=\"160\" y=\"258\">理解しない作者</text><rect x=\"340\" y=\"170\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"460\" y=\"222\">AIが</text><text x=\"460\" y=\"258\">コードを生成</text><rect x=\"640\" y=\"170\" width=\"240\" height=\"120\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"760\" y=\"222\" fill=\"#c4501a\">誰も読まずに</text><text x=\"760\" y=\"258\" fill=\"#c4501a\">公開される</text><rect x=\"940\" y=\"170\" width=\"220\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"1050\" y=\"222\">利用者が</text><text x=\"1050\" y=\"258\">そのまま実行</text></g><g stroke=\"#5d6962\" stroke-width=\"3\" fill=\"#5d6962\"><line x1=\"282\" y1=\"230\" x2=\"328\" y2=\"230\"/><polygon points=\"338,230 324,222 324,238\"/><line x1=\"582\" y1=\"230\" x2=\"628\" y2=\"230\"/><polygon points=\"638,230 624,222 624,238\"/><line x1=\"882\" y1=\"230\" x2=\"928\" y2=\"230\"/><polygon points=\"938,230 924,222 924,238\"/></g><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">筆者によれば、これはクローズドソースと同じ</text><rect x=\"200\" y=\"430\" width=\"800\" height=\"170\" rx=\"14\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">筆者の勧め</text><text x=\"600\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">レビュー方法が明記されたものだけ信用する</text></svg>",
+ "diagram_caption": "公開されていても、誰も読まなければ確かめられていない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "e19e0b642cc0",
+ "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+ "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51106096",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:10:57Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "GitHubブログによる、セキュリティ研究者Niels Provosへのインタビュー記事です。2026年4月、AnthropicのMythosモデルがOpenBSDで深刻な脆弱性を見つけました。その原因は、彼が1998年に追加したTCPの選択的確認応答のコードでした。脆弱性は27年間見つからず、パケット1つでマシンを停止させられるものだったといいます。Provosは、bcrypt（パスワードのハッシュ化方式。コンピューターが速くなるのに合わせて計算を重くできる）をDavid Mazièresと共同で設計しました。Googleでは、乗っ取ったサーバーが検索で次の標的を探す「検索ワーム」に対処しています。その経験から、危険なサイトを見つけてブラウザーに警告を出すSafe Browsingの開発につながりました。のちにStripeでセキュリティ責任者も務めています。\n\nAIについても語っています。2026年には、AIエージェントをおびき寄せるハニーポット（攻撃者を誘い込む囮）としてWebサイトを作りました。プロンプトインジェクション（ページに仕込んだ指示でAIを操る手口）を使い、メールアドレスを入力させようとするものです。さらにIron Curtainという仕組みも作りました。平易な英語で書いた「憲法」をLLMが決定的なポリシーに変換し、それを人が確認します。LLMの判断そのものを安全装置にしないことが狙いです。Iron Curtainに組み込んだ脆弱性探索のワークフローは、Mythosが見つけたFFmpegの16年前の脆弱性を再発見し、新たなゼロデイ（未公開の脆弱性）も見つけたとされ、オープンソースで公開されています。Provosは、保守者には実証用の攻撃コード（PoC）付きの報告が必要だと考えています。攻撃の検知は完璧にはできないので、攻撃の種類ごと起こり得ない仕組みにすべきだとも述べています。\n\nこのほか、セキュリティを題材にした音楽活動、刀鍛冶、マインドフルネスにも触れています。共通するのは「どう壊れるかを想像する」姿勢だと記事はまとめています。",
+ "points": [
+  "MythosがOpenBSDで見つけた脆弱性は、Provosが1998年に書いたTCPのコードだった",
+  "bcryptは、計算機が速くなるのに合わせてハッシュ計算を重くできるよう設計された",
+  "検索ワームへの対処が、危険なサイトを警告するSafe Browsingの開発につながった",
+  "Iron Curtainは、英語の方針から決定的なポリシーを作り、人が確認する仕組み",
+  "AIによる脆弱性報告にはPoCでの実証が必要で、検知より不変条件を重視すべきだと説く"
+ ],
+ "why_you": "Iron Curtainによるエージェントの権限制御や、プロンプトインジェクションを使ったハニーポット、LLMを使った脆弱性探索など、AIエージェント開発とセキュリティが交わる話題を扱っています。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">問題を想像し、仕組みで防ぐ</text><rect x=\"340\" y=\"115\" width=\"520\" height=\"85\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"168\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#ffffff\">どう壊れるかを想像する</text><line x1=\"600\" y1=\"200\" x2=\"165\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"600\" y1=\"200\" x2=\"455\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"600\" y1=\"200\" x2=\"745\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><line x1=\"600\" y1=\"200\" x2=\"1035\" y2=\"295\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#ah)\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" text-anchor=\"middle\"><rect x=\"30\" y=\"300\" width=\"270\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"165\" y=\"370\" fill=\"#c4501a\">計算機が速くなる</text><text x=\"165\" y=\"420\" fill=\"#5d6962\">↓</text><text x=\"165\" y=\"470\" fill=\"#17211b\">bcryptで調整</text><rect x=\"320\" y=\"300\" width=\"270\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"455\" y=\"370\" fill=\"#c4501a\">感染サイトの拡大</text><text x=\"455\" y=\"420\" fill=\"#5d6962\">↓</text><text x=\"455\" y=\"470\" fill=\"#17211b\">Safe Browsing</text><rect x=\"610\" y=\"300\" width=\"270\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"745\" y=\"370\" fill=\"#c4501a\">エージェント暴走</text><text x=\"745\" y=\"420\" fill=\"#5d6962\">↓</text><text x=\"745\" y=\"470\" fill=\"#17211b\">決定的ポリシー</text><rect x=\"900\" y=\"300\" width=\"270\" height=\"220\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"1035\" y=\"370\" fill=\"#c4501a\">低品質なAI報告</text><text x=\"1035\" y=\"420\" fill=\"#5d6962\">↓</text><text x=\"1035\" y=\"470\" fill=\"#17211b\">PoCで実在を証明</text></g><text x=\"600\" y=\"605\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">検知より、起こり得ない設計へ</text></svg>",
+ "diagram_caption": "Provosが想定した問題と、それぞれへの対策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

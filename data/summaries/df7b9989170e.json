@@ -1,0 +1,26 @@
+{
+ "id": "df7b9989170e",
+ "url": "https://omalled.com/projects/apps/uncraq/",
+ "title": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51096951",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:12:50Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Uncraq は、古い絵画の画像からクラクリュール（絵の具の層が年月とともに割れてできる、細かいひびの網目）を取り除く小さな機械学習モデルです。ブラウザの中だけで動き、ひびを消しながら筆の跡などの細部を残すことを目指しています。作者によると、実物の修復作業ではかえってひびが悪化することもあるため、画像上で直すデジタル修復には利点があります。比較として、OpenAI の画像生成モデルに「ひびを消して」と頼んだ結果も載せています。生成モデルはひび以外の筆の跡まで消してしまい、作者は「修復というより描き直しに近い」と評しています。\n\n中身は、画像のノイズやぼけを取るための小型モデル NAFNet をファインチューニング（既存のモデルを追加で学習させ、特定の用途に合わせること）したものです。モデルが小さいので、古い MacBook Air で数日で作れたそうです。手を加える前の NAFNet では、ひびが薄くなるだけで画像全体がぼけました。本来なら同じ絵の「古くなる前と後」の写真が学習に欲しいところですが、そうした写真は存在しません。そこで作者は、古い絵からひびの模様を取り出し、ひびの少ない最近の絵に重ねて合成画像を作りました。この合成のひびを元に戻すよう学習させています。性能を最も押し上げたのは、ひび模様の種類を増やすことでした。\n\n学習に使っていない 3 枚の絵で試したところ、2 枚はうまくいきましたが、3 枚目ではひびを消しきれなかったと作者は認めています。ブラウザは 16 ビットの重みをダウンロードし、ONNX Runtime Web を使って WebGPU か WebAssembly 上で計算します。",
+ "points": [
+  "Uncraq は古い絵画の画像からひび割れを消し、筆の跡などの細部は残すモデル",
+  "画像生成モデルはひび以外の筆の跡まで消し、修復より描き直しに近かった",
+  "小型の画像修復モデル NAFNet を古い MacBook Air で数日かけて追加学習した",
+  "古い絵のひび模様を新しい絵に重ねた合成データで学習し、模様の多様さが鍵だった",
+  "WebGPU か WebAssembly でブラウザだけで動くが、ひどいひびはまだ消しきれない"
+ ],
+ "why_you": "学習済みモデルを ONNX Runtime Web と WebGPU でブラウザだけで動かす実例です。ローカルで動く AI ツールやフロントエンドに興味がある人には、小さなモデルを Web で配って動かす具体的な手本になります。",
+ "discussion": "渡されたコメントは 1 件だけで、内容は好意的です。ひどいひび割れ（作者が失敗例として挙げた 3 枚目の絵）を消すのは今後も難しいだろうとしつつ、このモデルは元の絵に忠実で、ない物を「でっち上げない」点を評価しています。ページの見せ方が分かりやすいことにも触れています。コメントが少ないため、意見がどう分かれているかは分かりません。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Uncraq の作り方</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"130\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"180\">古い絵から</text><text x=\"210\" y=\"218\">ひび模様を抽出</text><rect x=\"450\" y=\"130\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"600\" y=\"180\">ひびの少ない</text><text x=\"600\" y=\"218\">新しい絵に重ねる</text><rect x=\"840\" y=\"130\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"990\" y=\"180\">合成した</text><text x=\"990\" y=\"218\">学習データ</text><line x1=\"360\" y1=\"185\" x2=\"445\" y2=\"185\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"750\" y1=\"185\" x2=\"835\" y2=\"185\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"990\" y1=\"240\" x2=\"990\" y2=\"335\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"840\" y=\"340\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"990\" y=\"390\">NAFNet を</text><text x=\"990\" y=\"428\">追加学習</text><line x1=\"840\" y1=\"395\" x2=\"755\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"450\" y=\"340\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#2f6b12\"/><text x=\"600\" y=\"390\" fill=\"#ffffff\">Uncraq</text><text x=\"600\" y=\"428\" fill=\"#ffffff\">ブラウザで実行</text><line x1=\"450\" y1=\"395\" x2=\"365\" y2=\"395\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"60\" y=\"340\" width=\"300\" height=\"110\" rx=\"12\" fill=\"#e3eeda\"/><text x=\"210\" y=\"390\">ひびを消し</text><text x=\"210\" y=\"428\">細部は残す</text><text x=\"600\" y=\"540\" fill=\"#5d6962\">鍵はひび模様の多様さ</text><text x=\"600\" y=\"600\" fill=\"#c4501a\">ひどいひびはまだ苦手</text></g></svg>",
+ "diagram_caption": "合成したひびを元に戻すよう学習させる流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

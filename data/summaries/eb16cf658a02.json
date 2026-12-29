@@ -1,0 +1,26 @@
+{
+ "id": "eb16cf658a02",
+ "url": "https://github.com/simeronAI/marlin",
+ "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51105330",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:16:04Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "Marlin は、Simeron Technologies の研究者 2 人が公開した小型言語モデル向けの手法と、それを使ったモデル群です。手法の対象は「ループ型言語モデル」（同じ層を何度も繰り返して計算を深めるモデル）です。ループの途中の内部状態は、入力の単語埋め込み（単語を表すベクトル）が取る範囲から外れていきます。しかも同じ位置で上書きされて消えてしまいます。Marlin はこの途中の状態を埋め込み表の上に射影し直し、文頭の直後に設けた専用の KV メモリ（注意機構が参照する過去情報の置き場）に書き込みます。作者らは、追加のパラメータは要らないとしています。Ouro や Huginn などのループ型モデルでは、2 段の推論が要る課題の正答率がほぼ 0% から 95% 以上に上がったと報告しています。\n\n公開モデルの中心は、Qwen3.5-4B を元にした Marlin-4B です。4 ビット量子化（重みを粗い数値で持って小さくする手法）で 2.6GB になり、Apple M4 Max で毎秒約 115 トークンを出します。6 種類のベンチマークの平均は 66.0% です。Devstral Small 2 24B（65.1%）や Ministral 3 14B は上回りますが、Gemma 4 12B（78.0%）や Qwen3.5-9B（68.8%）には届きません。評価は、思考モードを切って出力を 2048 トークンまでとした条件で行われています。ループ型ではない Qwen3.5 にこの仕組みをどう当てはめたのかは、本文からは詳しく分かりません。\n\nタイトルは「Mistral 24B や Gemma 12B に勝つ」とうたっています。しかし今の表では、Gemma 4 12B のほうが高い点数です。コメントによると、当初の比較相手は古い世代のモデルでした。批判を受けて、作者が新しいモデルとの比較を書き足しています。",
+ "points": [
+  "ループ型モデルの途中状態を埋め込み空間へ戻し、専用の KV メモリに保存する手法",
+  "Marlin-4B は 2.6GB で M4 Max 上で毎秒約 115 トークン、6 試験の平均は 66.0%",
+  "Devstral Small 2 24B は上回るが、Gemma 4 12B や Qwen3.5-9B には届かない",
+  "Marlin-4B-Dory は外部の教師モデルなしの自己蒸留で MATH-500 を 21.4% から 70.0% に上げた",
+  "評価は思考モードを切り、出力 2048 トークンまでとした条件で、生の結果 JSON も公開"
+ ],
+ "why_you": "一致したトピックはありません。手元のノート PC やスマホで動く小型モデルについて、性能・速度・サイズの兼ね合いを考える材料になります。",
+ "discussion": "目立つのはタイトルへの批判です。比較相手に選ばれた Mistral 24B や Gemma 12B は 1 年以上前の古いモデルで、都合のよい相手を選んでいるという指摘が出ています。Liquid など小型モデル専門のグループのモデルとも比べるべきだという声もあります。作者は途中で Gemma 4 と Ministral 3 との比較を足しました。それでも、あるコメントは Gemma 4 E4B の公式スコアのほうがかなり高いと数値を示しています。小型モデルはベンチマークで評価が後から覆りがちだ、という懐疑的な意見もあります。一方で、9B 版を試して答えが簡潔で要点をついていると好意的に評価する人もいます。ほかには、狭い用途に絞って小型モデルを微調整する価値、スマホで動かすときの電池の消費、マルチモーダル（画像なども扱える）対応がないことが話題になっています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Marlin の仕組み</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"60\" y=\"150\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"220\" y=\"230\">プロンプト入力</text><rect x=\"440\" y=\"150\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"230\">ループ途中の状態</text><rect x=\"820\" y=\"150\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"980\" y=\"230\">埋め込み表へ射影</text><rect x=\"820\" y=\"380\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"460\">文頭直後のKVに保存</text><rect x=\"440\" y=\"380\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"445\">短い内部推論</text><text x=\"600\" y=\"485\">→ 直接回答</text><rect x=\"60\" y=\"380\" width=\"320\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"220\" y=\"460\" fill=\"#2f6b12\">追加パラメータなし</text></g><line x1=\"380\" y1=\"220\" x2=\"436\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"760\" y1=\"220\" x2=\"816\" y2=\"220\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"980\" y1=\"290\" x2=\"980\" y2=\"376\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"820\" y1=\"450\" x2=\"764\" y2=\"450\" stroke=\"#5d6962\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"610\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#5d6962\">途中の考えを消さずに記憶として残す</text></svg>",
+ "diagram_caption": "ループ途中の状態を埋め込み空間に戻して KV メモリに残す流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

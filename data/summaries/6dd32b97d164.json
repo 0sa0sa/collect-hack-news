@@ -1,0 +1,33 @@
+{
+ "id": "6dd32b97d164",
+ "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+ "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51102198",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:14:49Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "ソニー・インタラクティブエンタテインメント（SIE）は、PlayStationのプライバシーポリシーを「Version 10 (08.2026)」に改定しました。個人情報を新しい技術の開発に使えるとする条文に、AI（人工知能）と機械学習モデル（データから規則を学ぶプログラム）の開発・訓練を加えています。Inven Globalの調査報告によると、2026年3月の米国版など旧版の開発関連の項目は、画面の使い勝手やゲーム性能の改善に触れるだけで、AIには言及していませんでした。新ポリシーは地域ごとに分かれていた旧版を1つのグローバル版にまとめ、現地の法律が求める国・地域にだけ追加の説明を載せる形です。\n\nSIEは利用者へのメールで、ポリシーを拡充・明確化し「AI powered tools and capabilities」のような新技術にも個人情報を使い得ると説明しました。変更を有効にするための操作は不要としています。発効日は9月29日ですが、紹介記事によると、メールが届き始めたのは12月下旬で、約3か月遅れでした。条文は、訓練に使う個人情報の種類を特定していません。記事は、PlayStation上の個人情報には、ボイスやテキストのメッセージの内容、サポート通話の録音、プレイ映像、ゲーム内での行動などが含まれると指摘しています。\n\nポリシーが挙げる利用者の選択肢は、パーソナライズ広告、購入のおすすめ、端末データの収集、マーケティング連絡、ソーシャル情報の共有、チャット文字起こし用の音声データなどです。AI訓練だけを拒否するオプトアウト（利用を断る設定）はありません。SIEは、法的根拠がある場合に限って個人情報を使うとし、国・地域によっては追加の権利があるとしています。記事によると、すでに訓練に使っているのか、なぜ通知が遅れたのかについて、SIEは説明していません。",
+ "points": [
+  "PlayStationのプライバシーポリシーVersion 10に、個人情報をAI・機械学習の訓練に使える条文が加わった。",
+  "旧版の開発関連の項目はUIとゲーム性能の改善だけで、AIへの言及はなかった。",
+  "発効は2026年9月29日だが、利用者への通知メールは12月下旬で、約3か月遅れた。",
+  "訓練に使う個人情報の種類は特定されておらず、AI訓練だけを拒否する設定もない。",
+  "地域別だった旧版は、1つのグローバル版にまとめられた。"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、AIの学習データを企業がどう集めるか、利用者がそれを拒否できるかという、広く関わる問題の具体例として読めます。",
+ "discussion": "強い反発が中心です。多くのコメントが、オプトアウトがないことはGDPR（EUの個人データ保護規則）に反するのではないかと疑い、発効日をさかのぼった通知に法的な効力があるのかを問題にしています。規約が変わったら返金を受けられるべきだという意見もあります。対抗策としては、本体をオフラインのまま使う、脱獄する、アカウントを削除する（削除にはサポートとのやり取りやアプリが必要で手間がかかるという報告あり）、PCに移る、といった声が出ています。一方で、「財布で投票する」と言っても実際に行動する人は少ない、どの企業も結局同じことをする、利用者の多くはAIの学習データに無関心だ、という冷めた見方も目立ちます。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>PlayStation 個人情報の使い道</text><rect x='70' y='140' width='440' height='220' rx='16' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='290' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>旧版（2026年3月）</text><text x='290' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>UIの開発・最適化</text><text x='290' y='310' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>ゲーム性能の最適化</text><line x1='530' y1='250' x2='650' y2='250' stroke='#2f6b12' stroke-width='6'/><polygon points='650,230 685,250 650,270' fill='#2f6b12'/><rect x='690' y='140' width='440' height='220' rx='16' fill='#e3eeda' stroke='#2f6b12' stroke-width='3'/><text x='910' y='195' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>Version 10（9/29発効）</text><text x='910' y='260' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>UI・性能・新技術</text><text x='910' y='310' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>＋AI・機械学習の訓練</text><rect x='70' y='420' width='1060' height='190' rx='16' fill='#ffffff' stroke='#5d6962' stroke-width='2'/><text x='600' y='475' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#5d6962'>利用者が選べる設定</text><text x='340' y='550' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>広告・おすすめ・音声など</text><text x='340' y='590' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#2f6b12'>あり</text><text x='860' y='550' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>AI訓練の除外</text><text x='860' y='590' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>なし</text><line x1='600' y1='510' x2='600' y2='600' stroke='#5d6962' stroke-width='2'/></svg>",
+ "diagram_caption": "AI訓練が用途に加わったが、除外する設定はない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "report",
+  "url": "https://www.invenglobal.com/articles/30477/ai-powered-tools-and-capabilities-playstation-privacy-policy-says-personal-data-may-train-ai",
+  "title": "\"AI powered tools and capabilities\": PlayStation privacy policy says personal data may train AI",
+  "publisher": "InvenGlobal",
+  "minutes": 2,
+  "captions": null
+ }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="112" font-size="52" font-weight="700" fill="#17211b">Lean で大予想を「証明」と主張</text>
+<text x="64" y="170" font-size="30" fill="#2f6b12" font-weight="700">本当に正しいかは未確認。本文も読めず、判断材料は乏しい</text>
+<line x1="64" y1="202" x2="1216" y2="202" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="252" font-size="26" fill="#5d6962">対象: ラングランズ相互律、グランド・リーマン予想 など</text>
+<rect x="64" y="280" width="230" height="120" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="179" y="332" font-size="30" font-weight="700" fill="#c4501a" text-anchor="middle">前提</text>
+<text x="179" y="372" font-size="26" fill="#17211b" text-anchor="middle">公理・定義</text>
+<line x1="298" y1="340" x2="351" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="357" y="280" width="230" height="120" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="472" y="332" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">Lean</text>
+<text x="472" y="372" font-size="26" fill="#17211b" text-anchor="middle">機械で検査</text>
+<line x1="591" y1="340" x2="644" y2="340" stroke="#5d6962" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="650" y="280" width="230" height="120" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="765" y="332" font-size="30" font-weight="700" fill="#17211b" text-anchor="middle">「証明済み」</text>
+<text x="765" y="372" font-size="26" fill="#5d6962" text-anchor="middle">に見える</text>
+<text x="64" y="452" font-size="26" fill="#c4501a">前提の書き方しだいで、未解決問題も「通る」ことがある</text>
+<rect x="920" y="230" width="296" height="240" rx="12" fill="#e3eeda"/>
+<text x="1068" y="282" font-size="28" fill="#17211b" text-anchor="middle">README は</text>
+<text x="1068" y="392" font-size="96" font-weight="700" fill="#2f6b12" text-anchor="middle">6 行</text>
+<text x="1068" y="442" font-size="28" fill="#17211b" text-anchor="middle">しかない</text>
+<rect x="64" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="88" y="560" font-size="30" font-weight="700" fill="#2f6b12">1</text>
+<text x="88" y="615" font-size="26" fill="#17211b">本文は取得できていない</text>
+<rect x="456" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="480" y="560" font-size="30" font-weight="700" fill="#2f6b12">2</text>
+<text x="480" y="615" font-size="26" fill="#17211b">正しさの検証はまだない</text>
+<rect x="848" y="510" width="368" height="150" rx="12" fill="#ffffff" stroke="#d8ded9" stroke-width="2"/>
+<text x="872" y="560" font-size="30" font-weight="700" fill="#2f6b12">3</text>
+<text x="872" y="615" font-size="26" fill="#17211b">重複投稿との指摘あり</text>
+</g>
+</svg>

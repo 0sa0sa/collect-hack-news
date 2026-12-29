@@ -1,0 +1,26 @@
+{
+ "id": "775d19f1b0a2",
+ "url": "https://codeberg.org/ezemtsov/ewm",
+ "title": "EWM – Emacs Wayland Manager",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51099258",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:14:23Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "EWM（Emacs Wayland Manager）は、テキストエディタの Emacs の中で動く Linux 向けデスクトップ環境です。Rust で書かれ、Smithay（Wayland コンポジタを作るための Rust ライブラリ）を土台にしています。Wayland は Linux で画面にウィンドウを表示する新しい仕組みで、コンポジタは各アプリの描画をまとめて画面に出す中核のプログラムです。EWM は Emacs の動的モジュール（Emacs に外部のコードを組み込む機能）として動きます。ブラウザなどのグラフィカルなアプリが Emacs の普通のバッファ（編集中のファイルなどを表す単位）として現れ、Emacs と同じコマンドやキー操作で扱えます。\n\n狙いは、キーボードだけで気を散らさずに作業できる環境です。作者は、操作を覚えれば画面を見なくてもキー入力で確実に実行できる点を Emacs の強みとし、欠けていたグラフィカルなウィンドウの管理を EWM で補うと説明しています。複数モニターとホットプラグ（接続中の抜き差し）、画面共有、入力メソッド、画面ロックなどに対応しています。一方で、既存のデスクトップの中で入れ子にしては起動できず、TTY（文字だけのコンソール画面）から起動する必要があります。\n\n設計は、X11 時代の Emacs 用ウィンドウマネージャ EXWM と、Wayland コンポジタの niri を参考にしています。作者によると、最初の土台作りでは AI のコーディングエージェントを使って niri のコードを読み解き、必要な部分を取り出しました。今はエージェントで EWM を niri などと比べ、実績のある実装とのずれを早めに見つけているそうです。LLM を使いたくない人には、手書きで作られた別の Emacs 向けコンポジタ reka を勧めています。ライセンスは GPL-3.0-or-later です。",
+ "points": [
+  "Emacs の中で動く Wayland コンポジタで、GUI アプリを Emacs のバッファとして扱える",
+  "Rust 製で Smithay を土台にし、Emacs の動的モジュールとして読み込まれる",
+  "複数モニター、画面共有、入力メソッド、画面ロックなどに対応している",
+  "TTY から起動する必要があり、既存デスクトップの中での入れ子起動はできない",
+  "初期開発で AI エージェントを使い、niri の実装を参考に部品を取り出した"
+ ],
+ "why_you": "Emacs をデスクトップ全体の操作の中心にする開発者向けツールで、手元の Linux マシンで動かして試せます。AI エージェントで既存のコードを読み解いて開発を速めた例としても参考になります。",
+ "discussion": null,
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">EWM の構成</text><rect x=\"120\" y=\"130\" width=\"960\" height=\"300\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"180\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\" text-anchor=\"middle\">Emacs セッション</text><rect x=\"170\" y=\"215\" width=\"250\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"295\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">テキストバッファ</text><rect x=\"475\" y=\"215\" width=\"250\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"600\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">ブラウザ</text><rect x=\"780\" y=\"215\" width=\"250\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"905\" y=\"265\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">他の GUI アプリ</text><text x=\"600\" y=\"345\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\" text-anchor=\"middle\">どれも同じキー操作で扱うバッファ</text><rect x=\"300\" y=\"370\" width=\"600\" height=\"44\" rx=\"8\" fill=\"#2f6b12\"/><text x=\"600\" y=\"402\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#ffffff\" text-anchor=\"middle\">ewm 動的モジュール（Rust）</text><line x1=\"600\" y1=\"430\" x2=\"600\" y2=\"490\" stroke=\"#17211b\" stroke-width=\"3\"/><polygon points=\"588,488 612,488 600,506\" fill=\"#17211b\"/><rect x=\"300\" y=\"510\" width=\"600\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#17211b\" stroke-width=\"2\"/><text x=\"600\" y=\"560\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\">Smithay / Wayland / モニター</text><text x=\"600\" y=\"635\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\" text-anchor=\"middle\">TTY から起動（入れ子起動は不可）</text></svg>",
+ "diagram_caption": "Emacs 内のモジュールがアプリをバッファとして表示",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

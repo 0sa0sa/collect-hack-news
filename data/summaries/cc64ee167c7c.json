@@ -1,0 +1,26 @@
+{
+ "id": "cc64ee167c7c",
+ "url": "https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/",
+ "title": "Why you can't just run a newer OS on your phone (or: Device trees considered harmful)",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/fltubv/why_you_can_t_just_run_newer_os_on_your_phone",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:15:09Z",
+ "status": "ok",
+ "reading_minutes": 7,
+ "summary": "スマートフォンでは、新しい Android や別の OS を入れるのが簡単ではありません。筆者はその理由を、機種ごとに違う起動の仕組みにあると説明しています。カーネル（OS の中核）は、どの機器がどこにつながっているかを「デバイスツリー」（ハードウェア構成を記したデータ）で知ります。スマホではこれがカーネルと一緒に配られ、機種ごとに用意しなければなりません。さらに、チップのドライバはメーカーが独自に改変した Linux（ダウンストリームのフォーク）に入っていることが多く、ブートローダー（OS を読み込むプログラム）もメーカーごとに違います。Linux のドライバ向け ABI（バイナリの互換規約）は安定していないため、新しいカーネルに移すにはメーカーの変更を移植する大がかりな作業が必要になります。\n\n一方 PC では、UEFI（起動のための標準ファームウェア）と ACPI（ファームウェアが機器構成を OS に伝える仕組み）によって、同じインストールイメージがほとんどの機種で起動します。筆者は、壊れた ACPI 表や攻撃面が広がることといった欠点も認めたうえで、OS とハードウェアを切り離せた点を評価しています。\n\n改善の動きとして、Google の Project Treble や汎用カーネルイメージ、Microsoft が Windows on Arm で UEFI と ACPI を必須にしたこと、中国の独自アーキテクチャ機が PC と同じ方式を使っていることが挙げられています。規制で解決することについては、ブートローダーのロック解除だけでは不十分で、特定の技術を固定してしまう恐れもあるとして、筆者は懐疑的です。",
+ "points": [
+  "スマホは機種ごとにデバイスツリーやブートローダーが違い、OS の移植が重い",
+  "メーカー独自の Linux フォークとドライバ ABI の不安定さが、新しいカーネルへの移行を阻む",
+  "PC は UEFI と ACPI により、汎用イメージがほとんどの機種で起動する",
+  "Windows on Arm は UEFI と ACPI を必須にし、Android より良い方向にある",
+  "ブートローダーのロック解除を規制するだけでは不十分だと筆者は見ている"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、OS がハードウェアをどう認識して起動するかという基盤の話なので、組み込み開発や代替 OS に関心がある人には参考になります。",
+ "discussion": "コメントの多くは、PC にはある抽象化層がスマホにないという問題意識に同意しています。一方で、デバイスツリーは機器の列挙を担う小さな部分にすぎず、本当に難しいのはドライバだという反論もあります。ACPI についても、AML（ACPI の記述言語）を動かすには実行環境が必要で、最も信頼される層に複雑さを持ち込むと批判する声があり、ドライバ用のユーザー空間 ABI を標準化すべきだという提案も出ています。PCI のような列挙の仕組みを仮想的に使いたいという意見のほか、本質は Linux カーネルが機種ごとの回避策を Wintel 機ではドライバ側に、それ以外ではデバイスツリー側に持たせている点にあるという指摘もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" text-anchor=\"middle\"><text x=\"600\" y=\"70\" font-size=\"40\" fill=\"#17211b\">OS を起動するまでの違い</text><text x=\"320\" y=\"130\" font-size=\"32\" fill=\"#17211b\">スマホ</text><text x=\"880\" y=\"130\" font-size=\"32\" fill=\"#17211b\">PC</text><rect x=\"80\" y=\"160\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"205\" font-size=\"28\" fill=\"#17211b\">独自のブートローダー</text><rect x=\"80\" y=\"255\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"300\" font-size=\"28\" fill=\"#17211b\">機種ごとのデバイスツリー</text><rect x=\"80\" y=\"350\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"2\"/><text x=\"320\" y=\"395\" font-size=\"28\" fill=\"#17211b\">メーカー独自のカーネル</text><rect x=\"640\" y=\"160\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"880\" y=\"205\" font-size=\"28\" fill=\"#17211b\">UEFI で起動</text><rect x=\"640\" y=\"255\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"880\" y=\"300\" font-size=\"28\" fill=\"#17211b\">ACPI で機器を把握</text><rect x=\"640\" y=\"350\" width=\"480\" height=\"70\" rx=\"10\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"2\"/><text x=\"880\" y=\"395\" font-size=\"28\" fill=\"#17211b\">汎用のカーネル</text><line x1=\"320\" y1=\"430\" x2=\"320\" y2=\"480\" stroke=\"#5d6962\" stroke-width=\"4\"/><polygon points=\"305,478 335,478 320,500\" fill=\"#5d6962\"/><line x1=\"880\" y1=\"430\" x2=\"880\" y2=\"480\" stroke=\"#2f6b12\" stroke-width=\"4\"/><polygon points=\"865,478 895,478 880,500\" fill=\"#2f6b12\"/><rect x=\"80\" y=\"510\" width=\"480\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"320\" y=\"566\" font-size=\"30\" fill=\"#c4501a\">機種ごとに移植が必要</text><rect x=\"640\" y=\"510\" width=\"480\" height=\"90\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"880\" y=\"566\" font-size=\"30\" fill=\"#2f6b12\">同じイメージで動く</text></g></svg>",
+ "diagram_caption": "スマホと PC で OS 起動の仕組みはこう違う",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

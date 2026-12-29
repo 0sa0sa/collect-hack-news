@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="70" y="108" font-size="52" font-weight="bold">BamboUI：C++20製のUI土台</text>
+<text x="70" y="162" font-size="30" fill="#2f6b12" font-weight="bold">画面を関数で書き、GPUでまとめて描くデスクトップUI</text>
+<line x1="70" y1="192" x2="1210" y2="192" stroke="#d8ded9" stroke-width="2"/>
+<rect x="70" y="220" width="230" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="185" y="282" font-size="30" font-weight="bold" text-anchor="middle">画面 = 関数</text>
+<text x="185" y="332" font-size="26" text-anchor="middle" fill="#5d6962">部品の木を返す</text>
+<line x1="304" y1="295" x2="354" y2="295" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="360" y="220" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="485" y="282" font-size="30" font-weight="bold" text-anchor="middle">コア</text>
+<text x="485" y="332" font-size="26" text-anchor="middle" fill="#5d6962">配置・文字・描画</text>
+<line x1="614" y1="295" x2="664" y2="295" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="670" y="220" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="282" font-size="30" font-weight="bold" text-anchor="middle">Dawn</text>
+<text x="795" y="332" font-size="26" text-anchor="middle" fill="#5d6962">GPUを扱う部品</text>
+<line x1="924" y1="295" x2="974" y2="295" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="980" y="220" width="230" height="150" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1095" y="264" font-size="26" text-anchor="middle">Vulkan</text>
+<text x="1095" y="304" font-size="26" text-anchor="middle">D3D12</text>
+<text x="1095" y="344" font-size="26" text-anchor="middle">Metal</text>
+<text x="640" y="415" font-size="26" text-anchor="middle" fill="#5d6962">仮想DOM（差分計算の仕組み）もマクロも使わない</text>
+<text x="70" y="500" font-size="28"><tspan fill="#2f6b12" font-weight="bold">●</tspan> Linux・Windows対応のOSS</text>
+<text x="70" y="568" font-size="28"><tspan fill="#2f6b12" font-weight="bold">●</tspan> 図形と文字を1回でまとめて描画</text>
+<text x="70" y="636" font-size="28"><tspan fill="#c4501a" font-weight="bold">●</tspan> 全項目で勝つわけではないと明記</text>
+<rect x="760" y="450" width="450" height="210" rx="14" fill="#e3eeda"/>
+<text x="985" y="495" font-size="26" text-anchor="middle" fill="#5d6962">アニメ中のメモリ（比較時）</text>
+<text x="985" y="590" font-size="88" font-weight="bold" text-anchor="middle" fill="#2f6b12">40MiB<tspan font-size="40">未満</tspan></text>
+<text x="985" y="638" font-size="26" text-anchor="middle" fill="#5d6962">数値は環境で変わる</text>
+</g>
+</svg>

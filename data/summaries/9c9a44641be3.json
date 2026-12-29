@@ -1,0 +1,26 @@
+{
+ "id": "9c9a44641be3",
+ "url": "https://media.ccc.de/v/40c3-2813-youre-telling-me-a-qr-coded-this",
+ "title": "youre telling me a QR coded this?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/wqjixk/youre_telling_me_qr_coded_this",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:15:19Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "40C3（Chaos Communication Congress、ドイツで毎年開かれるハッカーの大型カンファレンス）で行われた、約39分の講演の紹介ページです。テーマは QR コード（スマホで読み取れる2次元バーコード）で、企業ロゴを真ん中に載せた程度のものよりはるかに「呪われた」見た目なのに、ちゃんと読み取れる QR コードを作る話だとしています。\n\n講演概要によれば、QR コードの作り方、誤り訂正（一部が欠けたり汚れたりしても元のデータを復元できる仕組み）、読み取りの各段階には変わった癖がいくつもあります。講演では凝った視覚表現を使ってその仕組みを説明し、QR コードでできること、やるべきこと・やるべきでないことを紹介したうえで、それでも読み取れる奇抜なバーコードアートの作り方を見せるとしています。生成 AI（ControlNet など、画像生成モデルに形を指定する技術）で作る QR コードは扱わないと明記されています。\n\n会場でスマホを使って試せるよう、Android 向けのオープンソースの読み取りアプリが勧められています。長く読み取りを続けると電池を多く使うという注意もあります。講演はドイツ手話への通訳付きで、動画は CC BY 4.0 で公開されています。具体的な技法の中身は、このページの本文からは分かりません。",
+ "points": [
+  "40C3 で行われた、QR コードの仕組みと奇抜なアートを扱う約39分の講演。",
+  "作り方、誤り訂正、読み取りの癖を、凝った視覚表現で説明する内容とされる。",
+  "見た目が大きく崩れていても読み取れる QR コードアートの作り方を紹介する。",
+  "生成 AI で作る QR コードは対象外だと明記されている。",
+  "コメントによれば、スライドやアニメーションはすべてブラウザ上で作られている。"
+ ],
+ "why_you": "一致したトピックはありませんが、誤り訂正のような身近な技術の仕組みを、遊び心のある実例で直感的に学べる講演です。",
+ "discussion": "コメントはおおむね絶賛で、反対意見は見当たりません。講演者本人と思われる投稿がスライドと QR 作成ツールへのリンクを紹介し、スライドやアニメーションがすべてブラウザで作られている点に感心する声が続きました。可視化の手法が素晴らしいという評価や、タイトルだけで誰の講演か分かったという声もあります。関連する話題として、QR コードに画像を埋め込む既存の手法（qart codes）を実装した経験を語り、その裏にある数学の面白さに触れるコメントがありました。好きな場面として、手書きの QR コードや、講演中の小ネタを挙げる人もいました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">崩れても読める QR コードの考え方</text><rect x=\"60\" y=\"230\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"210\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">データ</text><text x=\"210\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">URL など</text><rect x=\"450\" y=\"230\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">誤り訂正を追加</text><text x=\"600\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">欠けても復元</text><rect x=\"840\" y=\"230\" width=\"300\" height=\"150\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"990\" y=\"300\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#17211b\">絵で一部を崩す</text><text x=\"990\" y=\"345\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">QR アート</text><line x1=\"365\" y1=\"305\" x2=\"440\" y2=\"305\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"755\" y1=\"305\" x2=\"830\" y2=\"305\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"990\" y1=\"385\" x2=\"990\" y2=\"470\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><rect x=\"760\" y=\"480\" width=\"460\" height=\"110\" rx=\"16\" fill=\"#2f6b12\"/><text x=\"990\" y=\"548\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#ffffff\">それでも読み取れる</text></svg>",
+ "diagram_caption": "誤り訂正の余裕を使って見た目を崩しても読める",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

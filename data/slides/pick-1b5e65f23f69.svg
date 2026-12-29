@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6962"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="106" font-size="52" font-weight="bold" fill="#17211b">254KBのTTSがマイコンで動く</text>
+<text x="48" y="162" font-size="30" fill="#2f6b12">CPUだけで声を作る小さなモデル。ただしPSRAMのあるボードが必要</text>
+<rect x="48" y="205" width="140" height="85" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="118" y="257" font-size="28" fill="#17211b" text-anchor="middle">文章</text>
+<line x1="192" y1="247" x2="244" y2="247" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="252" y="205" width="290" height="85" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="397" y="242" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">Kanti Tiny</text>
+<text x="397" y="277" font-size="26" fill="#5d6962" text-anchor="middle">CPUだけで計算</text>
+<line x1="546" y1="247" x2="598" y2="247" stroke="#5d6962" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="606" y="205" width="140" height="85" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="676" y="257" font-size="28" fill="#17211b" text-anchor="middle">音声</text>
+<text x="48" y="334" font-size="26" fill="#5d6962">必要RAM 約0.5MB（PSRAM＝外付けメモリ）</text>
+<rect x="48" y="352" width="345" height="108" rx="10" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="72" y="396" font-size="26" font-weight="bold" fill="#2f6b12">PSRAMあり → 動く</text>
+<text x="72" y="440" font-size="26" fill="#17211b">ESP32-S3・P4</text>
+<rect x="415" y="352" width="345" height="108" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="439" y="396" font-size="26" font-weight="bold" fill="#c4501a">PSRAMなし → 不足</text>
+<text x="439" y="440" font-size="26" fill="#17211b">初代ESP32・Picoなど</text>
+<rect x="800" y="205" width="432" height="255" rx="12" fill="#e3eeda"/>
+<text x="1016" y="258" font-size="28" fill="#17211b" text-anchor="middle">ESP32-P4 実機</text>
+<text x="1016" y="370" font-size="96" font-weight="bold" fill="#2f6b12" text-anchor="middle">0.50秒</text>
+<text x="1016" y="425" font-size="26" fill="#5d6962" text-anchor="middle">1秒の音声を作る時間</text>
+<rect x="48" y="500" width="376" height="160" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="72" y="565" font-size="26" fill="#17211b">オープンソースで</text>
+<text x="72" y="610" font-size="26" fill="#17211b">マイコン版を公開</text>
+<rect x="452" y="500" width="376" height="160" rx="10" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="476" y="565" font-size="26" fill="#17211b">多くの数値は実機でなく</text>
+<text x="476" y="610" font-size="26" fill="#17211b">PC上の再現での推定</text>
+<rect x="856" y="500" width="376" height="160" rx="10" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="880" y="565" font-size="26" fill="#17211b">ESP32-C3では</text>
+<text x="880" y="610" font-size="26" fill="#c4501a">短い1文に9.96秒</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "id": "81619deef758",
+ "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+ "title": "Anthropic removes Claude feature that silently scanned your devices",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51101985",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:11:19Z",
+ "status": "ok",
+ "reading_minutes": 1,
+ "summary": "Anthropicは、Claude Desktop（パソコン向けのClaudeアプリ）に入れていた端末情報収集のコードを取り除いたと、公式ヘルプで発表した。同社によると、これは「不正防止のテスト」で、12月15〜27日に動いていた。対象は Free・Pro・Max・Ultra の個人向けアカウントの10%未満で、Team・Enterprise、API、ターミナル版の Claude Code では動いていないという。同社は理由として、偽アカウントを大量に作り、利用禁止になった人や非対応地域の人に転売する動きが急増していたことを挙げている。\n\n同社が示した収集項目は次のとおり。\n- 端末の識別子：機械IDやTPM（PC内のセキュリティ用チップ）の公開鍵など。端末上でハッシュ化（元に戻せない符号への変換）してから送ったとしている\n- CPU・メモリなどのハードウェア\n- OS、ディスク暗号化、ウイルス対策の状態\n- VPN（通信を別経路に通す仕組み）やプロキシの有無\n- 地域設定\n- 遠隔操作や組織管理の有無\n\nチャットや文書、入力した内容は読んでいないと説明している。集めたデータは削除中だという。iOS・Android アプリにも似たテストのコードがあったが、すでに停止したとしている。\n\nThe Verge の記事によると、中国の開発者が「Umber Finch」というモジュールを見つけ、153件のシステム照会と136項目のレポートを確認したことで批判が広がった。記事は「ユーザーの活動」も集めていたと書いているが、公式の一覧にその項目はなく、両者は食い違っている。同社自身も、コードがテストに必要な範囲より広く、集めていないデータにも手が届く作りだったと認めている。そのうえで、今後は透明性を高めるとしている。",
+ "points": [
+  "Anthropicは端末情報を集める「不正防止テスト」を停止し、コードを削除したと発表した。",
+  "テストは12月15〜27日、個人向けプランの10%未満で動き、法人向けとAPIは対象外とされる。",
+  "集めたのは端末ID（ハッシュ化）、ハードウェア、セキュリティ設定、VPNの有無などだという。",
+  "チャットや文書、入力内容は読んでいないとし、集めたデータは削除中と説明している。",
+  "同社はコードが必要以上に広い範囲に手が届く作りだったと認め、透明性の改善を約束した。"
+ ],
+ "why_you": "AIエージェントやLLMのデスクトップアプリは手元のPCで深い権限を持って動きます。どこまで端末を調べ得るのか、利用者がどう確かめるのかを考える実例になります。",
+ "discussion": "多くのコメントは強く反発しています。「信頼はもう戻らない」「見つからなければ続けていた」「謝罪は捕まったからにすぎない」という声が多く、アプリを削除した、他社のモデルや OpenRouter などに乗り換えるという書き込みも目立ちます。「機能」という呼び方への違和感もたびたび挙がっています。\n\n一方で、少数ながら冷静な見方もあります。これはマルウェアではなく、不正防止でよく使われるフィンガープリント（端末の特徴で個体を見分ける手法）だという指摘です。ゲームのカーネル級チート対策を受け入れてきた人も多い、という意見もあります。ただ、その立場の人も「開示すべきだった」点では一致しています。\n\n技術面では、遠隔サーバーからの指示が収集開始のスイッチにすぎなかったのか、任意の命令を送れる仕組みだったのかを知りたいという疑問が出ています。モバイル版の「似たテスト」の中身が説明されていない点を気にする声もあります。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\" text-anchor=\"middle\">端末チェックのテストと撤回の経緯</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"120\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"165\" y=\"182\">不正アカウント</text><text x=\"165\" y=\"220\">の急増</text><rect x=\"330\" y=\"120\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"455\" y=\"182\">端末チェック</text><text x=\"455\" y=\"220\">のテスト</text><rect x=\"620\" y=\"120\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"745\" y=\"182\">開発者が発見</text><text x=\"745\" y=\"220\">批判が広がる</text><rect x=\"910\" y=\"120\" width=\"250\" height=\"140\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"182\">停止・コード</text><text x=\"1035\" y=\"220\">とデータ削除</text></g><g stroke=\"#5d6962\" stroke-width=\"4\" fill=\"#5d6962\"><line x1=\"292\" y1=\"190\" x2=\"316\" y2=\"190\"/><polygon points=\"328,190 314,181 314,199\"/><line x1=\"582\" y1=\"190\" x2=\"606\" y2=\"190\"/><polygon points=\"618,190 604,181 604,199\"/><line x1=\"872\" y1=\"190\" x2=\"896\" y2=\"190\"/><polygon points=\"908,190 894,181 894,199\"/></g><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><rect x=\"40\" y=\"310\" width=\"540\" height=\"320\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"310\" y=\"365\" font-size=\"32\" text-anchor=\"middle\" fill=\"#2f6b12\">集めた情報（同社説明）</text><text x=\"80\" y=\"425\" font-size=\"28\">・端末ID（ハッシュ化）</text><text x=\"80\" y=\"475\" font-size=\"28\">・CPU・メモリなど</text><text x=\"80\" y=\"525\" font-size=\"28\">・暗号化・ウイルス対策</text><text x=\"80\" y=\"575\" font-size=\"28\">・VPN・地域設定</text><rect x=\"620\" y=\"310\" width=\"540\" height=\"320\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"890\" y=\"365\" font-size=\"32\" text-anchor=\"middle\" fill=\"#c4501a\">集めていない（同社説明）</text><text x=\"660\" y=\"425\" font-size=\"28\">・チャットの内容</text><text x=\"660\" y=\"475\" font-size=\"28\">・文書の中身</text><text x=\"660\" y=\"525\" font-size=\"28\">・入力した文字</text></g></svg>",
+ "diagram_caption": "不正防止テストの経緯と、同社が示した収集範囲",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": {
+  "kind": "announcement",
+  "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+  "title": "Removing a fraud prevention test from Claude | Claude Help Center",
+  "publisher": "support.claude.com",
+  "minutes": 4,
+  "captions": null
+ }
+}

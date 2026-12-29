@@ -1,0 +1,26 @@
+{
+ "id": "cc5acb81b216",
+ "url": "https://pentester.ca/blog/troomi",
+ "title": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51108351",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:13:52Z",
+ "status": "ok",
+ "reading_minutes": 6,
+ "summary": "Troomiは、5〜17歳の子ども向けに独自の「KidSmart OS」を載せたSamsung製スマートフォンを販売する米ユタ州の企業で、「軍事レベルのセキュリティ」を宣伝している。筆者は2025年12月、保護者向けポータルのAPI（アプリとサーバーがやり取りする窓口）のほぼすべてにBOLA（求められたデータが本人のものかを確かめない認可の欠陥）があったと報告した。ログインさえしていれば、連番の端末IDを指定するだけで他人の子どもの通話履歴や連絡先を読めた。知らない相手からの連絡申請を承認したり、端末の設定を変えたり、再起動したりすることもできたという。\n\nさらに、アプリカタログを編集する窓口を使うと、全端末に自動でインストールされるシステムアプリについて、APK（Androidアプリの配布ファイル）の取得先を書き換えられた。全端末にマルウェアを配れた可能性があったことになる。ほかにも、他ユーザーの認証トークンを取り出してアカウントを乗っ取ることや、権限の値を書き換えて管理者になることもできたとしている。\n\n同社は脆弱性を認めて段階的に修正し、報酬や継続的な監査の話も持ちかけた。しかし2026年4月以降、返信は途絶えた。1年後に「家族のデータは安全」とうたう年次振り返りのメールが届き、筆者は公表を決めた。修正されたことは筆者自身が確かめている。そのうえで、利用者に知らせなかったことや、VDP（脆弱性の報告を受け付ける制度）とsecurity.txt（報告先を示すファイル）がないことを批判している。",
+ "points": [
+  "子ども向け携帯のAPIが、要求者が対象の所有者かをほぼ全く確認していなかった",
+  "連番の端末IDを指定するだけで、他人の子の通話履歴や連絡先を読み書きできた",
+  "システムアプリの配布先を書き換え、全端末へマルウェアを配れる恐れがあった",
+  "認証トークンの取得によるアカウント乗っ取りや、管理者への昇格も可能だった",
+  "同社は修正したが、報告者への連絡は途絶え、利用者への通知もなかったという"
+ ],
+ "why_you": "API認可の典型的な欠陥であるBOLAが、子どもの端末管理という影響の大きい場面でどこまで被害を広げうるかを示す事例です。脆弱性開示の進め方の難しさも分かります。",
+ "discussion": "コメントは少なめで、論点は二つに分かれる。一つは「軍事レベルのセキュリティ」という宣伝文句への皮肉で、「その表現どおりの出来だ」と冗談めかす声や、見つけたのが善意の研究者だったのは同社にとって幸運だという声がある。筆者の扱われ方に同情する意見もある。もう一つは記事ページへの苦情で、背景の砂嵐のような演出や細いセリフ体のフォントが読みにくいという指摘が複数ある。文章が機械生成のようだと批判し、読者への配慮を求めるコメントもある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><text x='600' y='80' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='40' fill='#17211b'>所有者を確かめないAPI</text><rect x='60' y='260' width='280' height='130' rx='12' fill='#e3eeda' stroke='#5d6962' stroke-width='2'/><text x='200' y='315' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>任意のユーザー</text><text x='200' y='358' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>ログイン済み</text><rect x='450' y='240' width='300' height='170' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='3'/><text x='600' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#17211b'>保護者向けAPI</text><text x='600' y='345' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>トークンだけ確認</text><text x='600' y='385' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#c4501a'>所有者は未確認</text><line x1='340' y1='325' x2='440' y2='325' stroke='#17211b' stroke-width='4'/><polygon points='440,312 462,325 440,338' fill='#17211b'/><text x='390' y='300' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#5d6962'>連番ID</text><rect x='860' y='130' width='300' height='100' rx='12' fill='#e3eeda'/><text x='1010' y='192' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>通話履歴・連絡先</text><rect x='860' y='275' width='300' height='100' rx='12' fill='#e3eeda'/><text x='1010' y='337' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>設定変更・再起動</text><rect x='860' y='420' width='300' height='100' rx='12' fill='#e3eeda'/><text x='1010' y='482' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='28' fill='#17211b'>全端末へアプリ配布</text><line x1='750' y1='300' x2='850' y2='185' stroke='#2f6b12' stroke-width='4'/><line x1='750' y1='325' x2='850' y2='325' stroke='#2f6b12' stroke-width='4'/><line x1='750' y1='350' x2='850' y2='465' stroke='#2f6b12' stroke-width='4'/><text x='600' y='600' text-anchor='middle' font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' font-size='30' fill='#2f6b12'>他人の子の端末に読み書きできた</text></svg>",
+ "diagram_caption": "所有者を確かめないAPIで、他人の端末を操作できた",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

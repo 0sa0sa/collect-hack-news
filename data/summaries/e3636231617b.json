@@ -1,0 +1,26 @@
+{
+ "id": "e3636231617b",
+ "url": "https://melb.now/",
+ "title": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51099219",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:12:49Z",
+ "status": "unavailable",
+ "reading_minutes": null,
+ "summary": "この記事の本文は取得できなかったため、以下は議論のコメントから分かることだけをまとめたものです。投稿者本人とみられるコメントによると、melb.now はオーストラリアのメルボルンを 3D で再現し、実在のトラム・電車・バスの位置をほぼリアルタイムで動かして見せる Web サイトです。好きな車両を追いかける、運転席の視点に座る、降りて街を歩く、といった見方ができ、登録はいりません。\n\n投稿者は AI エンジニアで、コードの大半を Claude Code や Codex（どちらも AI のコーディング支援ツール）に書かせたとしています。自分の役割は何を作るかを決め、カーブでトラムが曲がらない、高架のはずの電車が地面を走る、といった不具合を差し戻すことだったそうです。仕組みについても説明があります。届く位置情報は 20 秒〜2 分遅れているので、直近の報告から速度を出して線路沿いに車両を進め、次の報告で位置を補正します。公式データにはトラムの約半数が欠けていたため、運行会社の到着案内サービスで補っています。OpenStreetMap（誰でも編集できる地図データ）には橋の高さがないことが多く、約 2,800 か所の交差について、橋の高さを一つの最適化問題（条件を満たす最善の値を計算で求める問題）としてまとめて解いたとのことです。3D モデルはファイルを読み込まず、コードで描いているとされています。",
+ "points": [
+  "本文は取得できず、内容は投稿者とみられるコメントなど議論から分かる範囲に限られる",
+  "メルボルンの街を 3D で再現し、実際の公共交通の位置をほぼリアルタイムで動かす",
+  "数十秒〜2 分遅れの位置データを、推定した速度で線路沿いに補間して動かしている",
+  "公式データに欠けていたトラムは、運行会社の到着案内サービスで補っている",
+  "コードの大半は AI のコーディングツールに書かせたと投稿者は説明している"
+ ],
+ "why_you": "ブラウザの中で都市全体を 3D 表示し、ライブデータで動かす Web グラフィックスの実例です。AI のコーディングツールを使った個人開発の進め方もコメントで語られており、開発者ツールの使われ方の例としても読めます。",
+ "discussion": "反応は大きく分かれています。自宅まで見られることに驚く声や、本来なら大人数で 1 年以上かかる規模だと称賛する声がある一方、AI に書かせた似たような都市ビューが少し前に大量に投稿されていたと、冷めた見方をする人もいます。正確さを疑う声もあり、2 台の電車が正面からぶつかって片方が消えたという報告や、実際の遅延・運休・渋滞での低速運転まで映るのかという皮肉が出ています。ほかには、ソースコードの公開や使った言語・ホスティングを尋ねる質問、ブラウザが重くなるという声、運営者が誰なのかはっきりしないという指摘がありました。2014 年に交通データを three.js（Web で 3D を描くライブラリ）で音楽にした広告企画を例に、似た試みは以前からあったと紹介する人もいます。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"90\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">遅れて届く位置から車両を動かす</text><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><rect x=\"60\" y=\"240\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"220\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">位置の報告</text><text x=\"220\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#c4501a\">20秒〜2分遅れ</text><rect x=\"440\" y=\"240\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">速度を推定し</text><text x=\"600\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">線路沿いに進める</text><rect x=\"820\" y=\"240\" width=\"320\" height=\"170\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"315\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">次の報告で</text><text x=\"980\" y=\"360\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">位置を補正</text><line x1=\"385\" y1=\"325\" x2=\"432\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><line x1=\"765\" y1=\"325\" x2=\"812\" y2=\"325\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><path d=\"M980,415 L980,500 L220,500 L220,420\" fill=\"none\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#a)\"/><text x=\"600\" y=\"550\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">報告が届くたびにくり返す</text></svg>",
+ "diagram_caption": "投稿者のコメントによる車両位置の補間の流れ",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

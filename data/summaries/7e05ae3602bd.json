@@ -1,0 +1,26 @@
+{
+ "id": "7e05ae3602bd",
+ "url": "https://foal.neocities.org/post/llm_programming",
+ "title": "Why is everyone excited to be unemployed?",
+ "source": "lobsters",
+ "discussion_url": "https://lobste.rs/s/b4ne78/why_is_everyone_excited_be_unemployed",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:12:02Z",
+ "status": "ok",
+ "reading_minutes": 26,
+ "summary": "筆者は、LLM（大規模言語モデル）によるコード生成を、何の利害関係もない開発者までが熱心に歓迎していることに戸惑いを示す。筆者の職場では、エージェント型開発（AIが自律的にコードを書き進める開発）に加わらない開発者を、経営陣が解雇するとほのめかしているという。社内の作業手順やCIも、そのために作り替えられた。筆者の見方では、開発者の高い給与を支えてきたのは人手不足と給与情報の共有だった。組織化（団結して要求する力）を伴わない以上、その優位は雇用主に左右されるものにすぎなかったと論じる。\n\n筆者は、LLMが書くコードの品質はもう論点ではないとする。企業が見るのは「利益が出る程度に動くか」だけで、LLMはその水準にすでに届いているからだ。一方で、生成コードは書いた本人からコードの理解（頭の中の設計図）を奪う。人間のレビューも追いつかなくなり、レビューもLLMに任せることになる。この流れが続けば人間の開発者の大半は不要になる、と筆者は予測する。\n\nさらに筆者は、AI企業が利用の強制、諦めと受容、規制の取り込み、常態化という順で支配を固めると主張する。ローカルモデル（手元の機器で動かすAI）も、ハードウェアの値上がりや法規制によって抑え込まれるという。結論として、開発者は他業種の労働者と連帯し、生成AIの利用そのものを拒むべきだと呼びかける。ただし、偽旗攻撃などの見立ては筆者の推測で、本文に十分な裏付けは示されていない。",
+ "points": [
+  "筆者は、開発者の高給は団結ではなく人手不足に支えられた脆いものだったと論じる。",
+  "LLMのコードは「利益が出る程度」には達しており、品質論争は的外れだと筆者は見る。",
+  "生成コードは開発者からコードの理解を奪い、LLMへの依存を加速させると主張する。",
+  "AI企業は強制・受容・規制の取り込み・常態化の順に支配を固めると予測する。",
+  "開発者は全業種の労働者と連帯し、生成AIの利用を拒むべきだと呼びかけている。"
+ ],
+ "why_you": "AIエージェントによる開発が職場や開発者の交渉力をどう変えるかを、強く批判する立場から論じた記事です。LLM開発の推進側とは逆の視点として、反対論の論点をまとめて知るのに役立ちます。",
+ "discussion": "コメントは批判的なものが目立つ。「問題は技術ではなく社会と政治で、解決には組合などの社会的な手段が要る」という指摘があった。ジュニア採用を反労働的とみる主張には異論が出た。スマホで動くローカルモデルはまだ遠いという主張には、すでに実用化されているという反論が出た。偽旗攻撃の予測は陰謀論的だとする声もある。組合活動の経験者は、世界革命を前提にした計画では人を説得できないと述べた。ジェヴォンズのパラドックス（安くなるほど需要が増える）から、仕事はむしろ増えるという反論もある。一方で、資本家がAIで階級闘争を仕掛けているという見方に同意する声もあった。視覚障害のある開発者は、採算が合わず誰も作らなかった支援ソフトを作れるようになったと肯定的に語った。LLMが書いたコードの保守性を疑う声や、開発者もこれまで他業種の効率化で恩恵を受けてきたという指摘も出ている。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#5d6962\"/></marker></defs><text x=\"600\" y=\"110\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">筆者が描くAI企業の戦略</text><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\" text-anchor=\"middle\"><rect x=\"40\" y=\"240\" width=\"250\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"165\" y=\"310\">AI利用の強制</text><rect x=\"330\" y=\"240\" width=\"250\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"455\" y=\"310\">諦め・受容</text><rect x=\"620\" y=\"240\" width=\"250\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"745\" y=\"310\">規制の取り込み</text><rect x=\"910\" y=\"240\" width=\"250\" height=\"120\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"1035\" y=\"310\">常態化</text></g><line x1=\"292\" y1=\"300\" x2=\"326\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#arr)\"/><line x1=\"582\" y1=\"300\" x2=\"616\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#arr)\"/><line x1=\"872\" y1=\"300\" x2=\"906\" y2=\"300\" stroke=\"#5d6962\" stroke-width=\"4\" marker-end=\"url(#arr)\"/><text x=\"600\" y=\"450\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">筆者の提案</text><rect x=\"250\" y=\"475\" width=\"700\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"540\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#c4501a\">労働者の連帯で利用を拒否</text></svg>",
+ "diagram_caption": "筆者が予測するAI企業の4段階の戦略と、筆者が示す対抗策",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

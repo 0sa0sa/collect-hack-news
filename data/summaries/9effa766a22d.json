@@ -1,0 +1,26 @@
+{
+ "id": "9effa766a22d",
+ "url": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+ "title": "Anthropic has lost the plot",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51101800",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:11:59Z",
+ "status": "ok",
+ "reading_minutes": 2,
+ "summary": "AI 企業 Anthropic を批判する論考です。筆者は、同社について立て続けに出た 4 つの報道を挙げ、全体として傲慢さ、偽善、強欲がうかがえると主張しています。どの指摘も筆者の解釈や報道の紹介として書かれており、本文の中では裏付けとなる一次資料は確認できません。\n\n1 つ目は、Windows 版 Claude Desktop に「umber-finch」という仕組みが入っていて、マウスのクリック、キー入力、ネットの利用状況などを集められたという報道です。筆者はこれをスパイウェア（利用者に知らせずに情報を集めるソフト）と呼び、違法の疑いがあると述べています。同社の説明は「自社の知的財産を流用されたくなかった」というものだったようですが、筆者は、芸術家や作家の作品を利用してきた会社が言うのは偽善だと批判しています。2 つ目は、ある社員が「人の生死を Claude が自律的に決めてもよい」という趣旨の投稿をして、のちに削除したことです。会社はこれにコメントしていません。3 つ目は、科学者の研究成果を盗んでいるという報告が集まり、Claude の利用をやめる動きが広がっていることです。4 つ目は、生物学者向けの「Conjecture」プログラムです。参加すると知的財産を差し出し、訴える権利も手放すことになるとして反発を受けているといいます。\n\n筆者は、同社が自分自身を制御できなくなりかけているとも述べています。そのうえで、Claude をやめる「Declaude」運動が今後さらに広がると予想しています。",
+ "points": [
+  "Windows 版 Claude Desktop に、入力や操作を記録する仕組みが入っていたと批判している",
+  "人の生死を AI が決めてよいとする社員の投稿を問題にしている（投稿は後に削除）",
+  "科学者の研究を流用しているという報告が増え、Claude をやめる動きがあるとしている",
+  "生物学者向けプログラムは、知的財産の提供と訴訟権の放棄を伴うと指摘している",
+  "いずれも筆者の見方と報道の紹介であり、本文からは事実関係を検証できない"
+ ],
+ "why_you": "LLM（大規模言語モデル）を開発・提供する企業の信頼性やプライバシーへの姿勢は、どの AI エージェントや開発ツールを選ぶかの判断に直接かかわります。",
+ "discussion": "コメント欄の反応ははっきり分かれています。Anthropic の技術者の振る舞いや「コーディングは解決済み」といった発言に嫌悪感を示し、自分も Claude をやめたと報告する声があります。一方で、筆者自身への不信感も根強くあります。筆者は退屈だという意見や、筆者こそ論点を見失っているという反論が出ています。後者の人たちは、非営利から営利に転じたり安全性チームを解散したりした別の AI 企業の方が問題が大きいと述べています。また、Conjecture は Claude が自分で生物学の仮説を立てる取り組みではないか、それならなぜ盗用になるのか、と事実関係を疑う指摘もあります。全体としては、記事の主張にそのまま賛同する声と、筆者の立場や根拠を疑う声が混在しています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"70\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">筆者が挙げる 4 つの批判</text><rect x=\"440\" y=\"290\" width=\"320\" height=\"100\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"600\" y=\"352\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"34\" fill=\"#2f6b12\">Anthropic</text><rect x=\"60\" y=\"130\" width=\"380\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"250\" y=\"180\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">利用者の操作を収集</text><text x=\"250\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Windows 版アプリ</text><rect x=\"760\" y=\"130\" width=\"380\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"950\" y=\"180\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">生死を AI に委ねる</text><text x=\"950\" y=\"220\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">社員の投稿</text><rect x=\"60\" y=\"440\" width=\"380\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"250\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">科学者の成果を流用</text><text x=\"250\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">との報告が増加</text><rect x=\"760\" y=\"440\" width=\"380\" height=\"110\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"950\" y=\"490\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#17211b\">知財と訴権を放棄</text><text x=\"950\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">Conjecture 参加条件</text><line x1=\"440\" y1=\"240\" x2=\"520\" y2=\"290\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"760\" y1=\"240\" x2=\"680\" y2=\"290\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"440\" y1=\"440\" x2=\"520\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"3\"/><line x1=\"760\" y1=\"440\" x2=\"680\" y2=\"390\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"630\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"30\" fill=\"#2f6b12\">→ Claude をやめる動きが拡大と予想</text></svg>",
+ "diagram_caption": "筆者が問題視する 4 つの報道と、その帰結として予想される動き",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

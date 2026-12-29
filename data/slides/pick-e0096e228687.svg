@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="108" font-size="52" font-weight="bold" fill="#17211b">Linux TCP に遠隔メモリ破壊の穴</text>
+<text x="48" y="162" font-size="30" font-weight="bold" fill="#2f6b12">IPv4/IPv6 両対応サーバーは標準設定でも影響、古い安定版は未修正</text>
+<text x="48" y="224" font-size="26" fill="#5d6962">仕組み: 型の取り違え（IPv4 用の情報を IPv6 用として読む）</text>
+<rect x="48" y="248" width="260" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="178" y="300" font-size="26" text-anchor="middle" fill="#17211b">偽の IPv4</text>
+<text x="178" y="340" font-size="26" text-anchor="middle" fill="#17211b">ICMP エラー</text>
+<text x="178" y="388" font-size="26" text-anchor="middle" fill="#5d6962">経路異常の通知</text>
+<rect x="356" y="248" width="260" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="486" y="300" font-size="26" text-anchor="middle" fill="#17211b">IPv6 ソケットに</text>
+<text x="486" y="340" font-size="26" text-anchor="middle" fill="#17211b">IPv4 の経路情報</text>
+<text x="486" y="388" font-size="26" text-anchor="middle" fill="#5d6962">確認せず保存</text>
+<rect x="664" y="248" width="260" height="170" rx="12" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="794" y="300" font-size="26" text-anchor="middle" fill="#17211b">IPv6 側が</text>
+<text x="794" y="340" font-size="26" text-anchor="middle" fill="#17211b">大きい構造体</text>
+<text x="794" y="388" font-size="26" text-anchor="middle" fill="#17211b">として読む</text>
+<rect x="972" y="248" width="260" height="170" rx="12" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="1102" y="300" font-size="26" text-anchor="middle" fill="#c4501a">範囲外の値を</text>
+<text x="1102" y="340" font-size="26" text-anchor="middle" fill="#c4501a">ポインタに使う</text>
+<text x="1102" y="388" font-size="26" font-weight="bold" text-anchor="middle" fill="#c4501a">メモリ破壊</text>
+<g stroke="#5d6962" stroke-width="4" fill="#5d6962">
+<line x1="314" y1="333" x2="338" y2="333"/><polygon points="350,333 336,324 336,342" stroke="none"/>
+<line x1="622" y1="333" x2="646" y2="333"/><polygon points="658,333 644,324 644,342" stroke="none"/>
+<line x1="930" y1="333" x2="954" y2="333"/><polygon points="966,333 952,324 952,342" stroke="none"/>
+</g>
+<line x1="48" y1="456" x2="1232" y2="456" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="508" font-size="26" fill="#5d6962">実験でカーネルパニックまで</text>
+<text x="48" y="612" font-size="110" font-weight="bold" fill="#c4501a">48分</text>
+<text x="48" y="662" font-size="26" fill="#5d6962">KASLR 無効なら遠隔コード実行も</text>
+<line x1="540" y1="484" x2="540" y2="672" stroke="#d8ded9" stroke-width="2"/>
+<circle cx="582" cy="520" r="8" fill="#2f6b12"/>
+<text x="606" y="531" font-size="30" fill="#17211b">v3.6 以降は標準設定でも影響</text>
+<circle cx="582" cy="582" r="8" fill="#2f6b12"/>
+<text x="606" y="593" font-size="30" fill="#17211b">6.12・6.6・6.1 系は未修正</text>
+<circle cx="582" cy="644" r="8" fill="#2f6b12"/>
+<text x="606" y="655" font-size="30" fill="#17211b">暫定策は iptables と sysctl</text>
+</g>
+</svg>

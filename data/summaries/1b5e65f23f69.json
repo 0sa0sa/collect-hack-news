@@ -1,0 +1,26 @@
+{
+ "id": "1b5e65f23f69",
+ "url": "https://kantiai.com/",
+ "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51104266",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-29T22:12:33Z",
+ "status": "ok",
+ "reading_minutes": 3,
+ "summary": "Kanti TTS は、文章を音声に変える TTS（テキスト読み上げ）のニューラルネットワーク（学習で作る計算モデル）を、GPU を使わず CPU だけで動かすことを狙ったオープンソースのモデルです。タイトルによると、モデルの大きさは 254KB です。渡された本文はほぼ全体が、小型版の「Kanti Tiny」がどのマイコンボードで動くかをまとめた対応表になっています。\n\n本文によると、リポジトリのコードは約 0.5MB の RAM を使います。そのため、PSRAM（外付けの追加メモリ）を持つ ESP32-S3 などでは動き、ESP32-S3 では 1 秒の音声を作るのに 0.56〜0.97 秒かかると見積もっています。ESP32-P4 では、協力者が実際のボードで 1 秒の音声を 0.50 秒で作れたと測っており、50 文のテストすべてでデスクトップ版と同じ出力になりました。一方、Raspberry Pi Pico 2 や Teensy 4.1 も載せられますが、1 行ごとに待ち時間が出ます。ESP32-C3 は実機で「Hello, I am Kanti.」を作るのに 9.96 秒かかりました。PSRAM のない ESP32 や Pico 初代、nRF52840 などはメモリが足りません。\n\n多くの数値はエミュレータ（実機の動作を PC 上で再現するソフト）で出した見積もりで、プロセッサだけを再現しボード全体は再現していない場合もあると、本文ははっきり書いています。音質や学習方法、他のモデルとの比較は、本文からは分かりません。",
+ "points": [
+  "254KB の CPU 専用ニューラル TTS で、小型版 Kanti Tiny をオープンソースで公開している",
+  "リポジトリのコードは約 0.5MB の RAM が必要で、PSRAM のないボードの多くでは動かない",
+  "ESP32-P4 の実機では 1 秒の音声を 0.50 秒で作れたという",
+  "ESP32-S3 は話す速さに追いつけると見積もっているが、多くの数値はエミュレータでの推定",
+  "ESP32-C3 の実機では短い 1 文を作るのに 9.96 秒かかった"
+ ],
+ "why_you": "ニューラル音声合成をクラウドや GPU なしでマイコン上で動かす例で、ML モデルを小さくしてローカルで動かすことに関心のある読者に直接つながります。",
+ "discussion": "モデルの小ささと音質に驚く声が多く、ESP32 で動く玩具や、マイコン上の LLM と組み合わせたいという人もいます。一方で、80 年代の SAM（数 KB で動いた合成音声）、picotts、Mac OS 9 の読み上げのような従来の手法で足りるのではないかという疑問や、既存モデルと比べて何が新しいかを説明してほしいという厳しい指摘も出ています。要望としては、英語以外の言語、男性の声、ストリーミング再生、学習コードとデータの公開、WASM やモバイルでの利用、OS 標準の読み上げとしての利用などが挙がりました。小さな音声認識モデルを探す人も目立ちます。サイトの文章が機械的だという批判もありました。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><text x=\"600\" y=\"80\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"40\" fill=\"#17211b\">Kanti Tiny はどのマイコンで動くか</text><text x=\"600\" y=\"130\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">分かれ目は RAM 約 0.5MB</text><rect x=\"60\" y=\"180\" width=\"340\" height=\"420\" rx=\"16\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"230\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#2f6b12\">話す速さに追いつく</text><text x=\"230\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ESP32-P4</text><text x=\"230\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ESP32-S3</text><text x=\"230\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">（PSRAM 付き）</text><text x=\"230\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">P4 実測 0.50 秒</text><rect x=\"430\" y=\"180\" width=\"340\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"600\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#5d6962\">動くが待ちが出る</text><text x=\"600\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ESP32-C3</text><text x=\"600\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Pico 2</text><text x=\"600\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Teensy 4.1</text><text x=\"600\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">1 行ごとに待つ</text><rect x=\"800\" y=\"180\" width=\"340\" height=\"420\" rx=\"16\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"970\" y=\"240\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"32\" fill=\"#c4501a\">メモリ不足</text><text x=\"970\" y=\"330\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">ESP32（WROOM）</text><text x=\"970\" y=\"375\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">Pico 初代</text><text x=\"970\" y=\"420\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#17211b\">nRF52840 など</text><text x=\"970\" y=\"530\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">0.5MB に届かない</text><text x=\"600\" y=\"645\" text-anchor=\"middle\" font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" font-size=\"28\" fill=\"#5d6962\">多くはエミュレータでの見積もり</text></svg>",
+ "diagram_caption": "RAM の量で分かれる Kanti Tiny の対応ボード",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

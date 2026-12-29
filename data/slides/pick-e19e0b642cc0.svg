@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6b12"/></marker>
+</defs>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="64" y="108" font-size="52" font-weight="bold" fill="#17211b">壊れ方を想像するセキュリティ</text>
+<text x="64" y="162" font-size="30" fill="#2f6b12" font-weight="bold">AIの判断に頼らず、攻撃が起こり得ない仕組みで守る</text>
+<text x="64" y="226" font-size="26" fill="#5d6962">Iron Curtain：LLMの判断そのものを安全装置にしない</text>
+<rect x="50" y="252" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="175" y="318" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">英語の「憲法」</text>
+<text x="175" y="362" font-size="26" fill="#5d6962" text-anchor="middle">平易な方針文</text>
+<line x1="304" y1="327" x2="356" y2="327" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="360" y="252" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="485" y="318" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">LLMが変換</text>
+<text x="485" y="362" font-size="26" fill="#5d6962" text-anchor="middle">ルールに翻訳</text>
+<line x1="614" y1="327" x2="666" y2="327" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="670" y="252" width="250" height="150" rx="14" fill="#e3eeda" stroke="#d8ded9" stroke-width="2"/>
+<text x="795" y="318" font-size="28" font-weight="bold" fill="#17211b" text-anchor="middle">決定的ポリシー</text>
+<text x="795" y="362" font-size="26" fill="#5d6962" text-anchor="middle">毎回同じ判定</text>
+<line x1="924" y1="327" x2="976" y2="327" stroke="#2f6b12" stroke-width="4" marker-end="url(#ah)"/>
+<rect x="980" y="252" width="250" height="150" rx="14" fill="#ffffff" stroke="#2f6b12" stroke-width="3"/>
+<text x="1105" y="318" font-size="28" font-weight="bold" fill="#2f6b12" text-anchor="middle">人が確認</text>
+<text x="1105" y="362" font-size="26" fill="#5d6962" text-anchor="middle">最終チェック</text>
+<line x1="64" y1="440" x2="1216" y2="440" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="462" width="320" height="206" rx="14" fill="#ffffff" stroke="#c4501a" stroke-width="3"/>
+<text x="224" y="580" font-size="100" font-weight="bold" fill="#c4501a" text-anchor="middle">27年</text>
+<text x="224" y="636" font-size="26" fill="#17211b" text-anchor="middle">見つからなかった穴</text>
+<circle cx="440" cy="502" r="9" fill="#2f6b12"/>
+<text x="466" y="512" font-size="30" fill="#17211b">1998年のTCPコードの穴をAIが発見</text>
+<circle cx="440" cy="572" r="9" fill="#2f6b12"/>
+<text x="466" y="582" font-size="30" fill="#17211b">AIの脆弱性報告には実証コードが必要</text>
+<circle cx="440" cy="642" r="9" fill="#2f6b12"/>
+<text x="466" y="652" font-size="30" fill="#17211b">検知より攻撃の種類ごと封じる</text>
+</g>
+</svg>
