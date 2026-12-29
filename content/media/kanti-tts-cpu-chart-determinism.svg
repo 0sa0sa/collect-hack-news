@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500">
+<rect width="1280" height="500" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">同じ文から、毎回まったく同じ音が出るか</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">ビット単位の一致。Piper の声（VITS）は既定で合成のたびに乱数のゆらぎを入れる</text>
+<rect x="430" y="150" width="640" height="38" rx="3" fill="#f2f2f2"/>
+<rect x="430" y="150" width="640.0" height="38" rx="3" fill="#257de0"/>
+<text x="416.0" y="175.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">espeak-ng 1.51: 10 回とも同じ WAV</text>
+<text x="1082.0" y="175.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">100 / 100</text>
+<rect x="430" y="206" width="640" height="38" rx="3" fill="#f2f2f2"/>
+<rect x="430" y="206" width="0.0" height="38" rx="3" fill="#18a999"/>
+<text x="416.0" y="231.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">Piper lessac-low: 10 回とも同じ WAV</text>
+<text x="1082.0" y="231.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0 / 100</text>
+<rect x="430" y="262" width="640" height="38" rx="3" fill="#f2f2f2"/>
+<rect x="430" y="262" width="640.0" height="38" rx="3" fill="#f47230"/>
+<text x="416.0" y="287.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">Kanti Tiny: 10 回とも同じ WAV</text>
+<text x="1082.0" y="287.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">100 / 100</text>
+<rect x="430" y="318" width="640" height="38" rx="3" fill="#f2f2f2"/>
+<rect x="430" y="318" width="640.0" height="38" rx="3" fill="#f47230"/>
+<text x="416.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">Kanti 公式テスト（-ffp-contract=off）</text>
+<text x="1082.0" y="343.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">50 / 50</text>
+<rect x="430" y="374" width="640" height="38" rx="3" fill="#f2f2f2"/>
+<rect x="430" y="374" width="0.0" height="38" rx="3" fill="#9a9a9a"/>
+<text x="416.0" y="399.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="end" font-weight="400">Kanti 公式テスト（-ffp-contract=fast）</text>
+<text x="1082.0" y="399.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0 / 50</text>
+<text x="50.0" y="450.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">上 3 本: 100 文 × 10 回で、WAV の SHA-256 が 10 回とも一致した文の数。</text>
+<text x="50.0" y="474.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">下 2 本: Kanti の test/expected.txt（作者の環境で出したサンプル数とチェックサム）と一致した文の数。fast は積和の融合だけを許したビルド</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 550">
+<rect width="1280" height="550" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">1 文を読み上げるコマンドの最大メモリ（ピーク RSS、少ないほど軽い）</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">横軸は対数。1 MiB = 1,048,576 バイト</text>
+<line x1="330.0" y1="144" x2="330.0" y2="440.0" stroke="#e5e5e5"/>
+<text x="330.0" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.5 MiB</text>
+<line x1="408.3" y1="144" x2="408.3" y2="440.0" stroke="#e5e5e5"/>
+<text x="408.3" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1 MiB</text>
+<line x1="668.3" y1="144" x2="668.3" y2="440.0" stroke="#e5e5e5"/>
+<text x="668.3" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 MiB</text>
+<line x1="928.3" y1="144" x2="928.3" y2="440.0" stroke="#e5e5e5"/>
+<text x="928.3" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100 MiB</text>
+<line x1="1110.0" y1="144" x2="1110.0" y2="440.0" stroke="#e5e5e5"/>
+<text x="1110.0" y="462.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">500 MiB</text>
+<rect x="330" y="150" width="295.3" height="40" rx="3" fill="#257de0"/>
+<line x1="625.3" y1="170.0" x2="625.4" y2="170.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="625.3" y1="161" x2="625.3" y2="179" stroke="#191919" stroke-width="1.6"/>
+<line x1="625.4" y1="161" x2="625.4" y2="179" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">espeak-ng 1.51</text>
+<text x="635.4" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">6.8 MiB</text>
+<rect x="330" y="208" width="688.9" height="40" rx="3" fill="#18a999"/>
+<line x1="1018.1" y1="228.0" x2="1019.3" y2="228.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="1018.1" y1="219" x2="1018.1" y2="237" stroke="#191919" stroke-width="1.6"/>
+<line x1="1019.3" y1="219" x2="1019.3" y2="237" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Piper lessac-low</text>
+<text x="1029.3" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">223.2 MiB</text>
+<rect x="330" y="266" width="164.2" height="40" rx="3" fill="#f47230"/>
+<line x1="494.2" y1="286.0" x2="494.4" y2="286.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="494.2" y1="277" x2="494.2" y2="295" stroke="#191919" stroke-width="1.6"/>
+<line x1="494.4" y1="277" x2="494.4" y2="295" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Kanti Tiny</text>
+<text x="504.4" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">2.1 MiB</text>
+<rect x="330" y="324" width="320.5" height="40" rx="3" fill="#9a9a9a"/>
+<text x="316.0" y="351.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">対照: python3 -c pass</text>
+<text x="660.5" y="351.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">8.5 MiB</text>
+<rect x="330" y="382" width="61.7" height="40" rx="3" fill="#9a9a9a"/>
+<text x="316.0" y="409.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">対照: /bin/true</text>
+<text x="401.7" y="409.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0.9 MiB</text>
+<text x="50.0" y="500.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">各エンジンの CLI を 1 文ごとに起動し（5 文 × 3 回）、小さな C の親プロセスで wait4 の ru_maxrss を読んだ。</text>
+<text x="50.0" y="524.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">棒 = 3 回それぞれの 5 文中の最大の中央値。Piper は Python の CLI なので、インタプリタの分も入る</text>
+</svg>

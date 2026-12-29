@@ -1,0 +1,158 @@
+INFO fetch (network on): bash fetch.sh
+$ bash fetch.sh
+kanti e451882c6bf0efe8b6c698e9820cdea91f7a0465: SHA256SUMS ok
+ctranslate2-4.9.5.dist-info
+faster_whisper-1.2.1.dist-info
+onnxruntime-1.32.0.dist-info
+piper_tts-1.9.3.dist-info
+ok en_US-lessac-low.onnx
+ok en_US-lessac-low.onnx.json
+ok MODEL_CARD
+ok model.bin
+ok model.bin
+ok config.json
+ok tokenizer.json
+ok vocabulary.txt
+ok config.json
+ok tokenizer.json
+ok vocabulary.txt
+ok openai_whisper-20250625.tar.gz
+LICENSE
+normalizers
+676M
+INFO running steps with --network none
+INFO waiting for the sandbox measurement lock
+[before 1] $ ls /work/cache/py | grep -E '^(piper_tts|onnxruntime|faster_whisper|ctranslate2)-' && sha256sum /work/cache/models/piper/en_US-lessac-low.onnx | cut -c1-16 && LD_LIBRARY_PATH=/work/cache/espeak/usr/lib/aarch64-linux-gnu /work/cache/espeak/usr/bin/espeak-ng --version
+ctranslate2-4.9.5.dist-info
+faster_whisper-1.2.1.dist-info
+onnxruntime-1.32.0.dist-info
+piper_tts-1.9.3.dist-info
+f7d01dde37155573
+Error processing file '/usr/lib/aarch64-linux-gnu/espeak-ng-data/phontab': No such file or directory.
+eSpeak NG text-to-speech: 1.51  Data at: /usr/lib/aarch64-linux-gnu/espeak-ng-data
+[exit 0, 0.07 s]
+[before 2] $ bash build.sh
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+71544 bench_espeak
+339840 bench_kanti
+339744 kanti
+70680 peakrss
+workload: 100 lines, sha256 df19d3bed9a8f764
+[exit 0, 1.94 s]
+[before 3] $ python3 -I bench.py results/before 10 espeak piper
+round 1/10: espeak 0.11 s, piper 12.87 s
+round 2/10: espeak 0.10 s, piper 13.38 s
+round 3/10: espeak 0.10 s, piper 13.35 s
+round 4/10: espeak 0.10 s, piper 13.31 s
+round 5/10: espeak 0.10 s, piper 13.31 s
+round 6/10: espeak 0.11 s, piper 13.26 s
+round 7/10: espeak 0.10 s, piper 13.27 s
+round 8/10: espeak 0.13 s, piper 13.80 s
+round 9/10: espeak 0.13 s, piper 13.50 s
+round 10/10: espeak 0.11 s, piper 14.52 s
+wrote results/before/bench-espeak.json
+espeak-ng 1.51     RTF median 0.0005 (min 0.0005, max 0.0006), 214.0 s of audio, identical WAV in all 10 rounds: 100/100 lines
+wrote results/before/bench-piper.json
+Piper lessac-low   RTF median 0.0580 (min 0.0563, max 0.0628), 228.7 s of audio, identical WAV in all 10 rounds: 0/100 lines
+[exit 0, 148.31 s]
+[before 4] $ python3 -I sanity.py results/before/wav espeak piper
+espeak-ng 1.51     100 WAVs, 214.0 s in all, 1.23-5.12 s each, r(characters, seconds) = 0.94
+Piper lessac-low   100 WAVs, 228.7 s in all, 1.18-5.63 s each, r(characters, seconds) = 0.93
+sanity ok: workload sha256 df19d3bed9a8f764..., 2 engine(s)
+[exit 0, 0.28 s]
+[before 5] $ cp -r results/before/wav /tmp/broken && python3 -I -c "import sys; sys.path.insert(0, '.'); from common import read_wav; import wave; r, p = read_wav('/tmp/broken/espeak/007.wav'); w = wave.open('/tmp/broken/espeak/007.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(r); w.writeframes(bytes(len(p)))" && python3 -I sanity.py /tmp/broken espeak
+espeak-ng 1.51     100 WAVs, 214.0 s in all, 1.23-5.12 s each, r(characters, seconds) = 0.94
+SANITY FAIL: espeak line 7: silent (RMS 0)
+[exit 1, 0.20 s]
+[before 6] $ python3 -I cli_mem.py results/before/cli.json espeak piper python true
+espeak-ng 1.51     peak RSS     6.8 MB (reps: 6.8, 6.8, 6.8), median wall per command 0.016 s
+Piper lessac-low   peak RSS   220.8 MB (reps: 219.7, 220.8, 224.3), median wall per command 1.616 s
+python3 -c pass    peak RSS     8.6 MB (reps: 8.6, 8.6, 8.6), median wall per command 0.005 s
+/bin/true          peak RSS     0.9 MB (reps: 0.9, 0.9, 0.9), median wall per command 0.001 s
+wrote results/before/cli.json
+[exit 0, 26.24 s]
+[before 7] $ python3 -I asr.py results/before/wav results/before/asr.json tiny.en,base.en espeak piper
+whisper tiny.en  espeak-ng 1.51     WER all  27.0%  kanti50  22.9%  harvard50  31.2%  perfect  28/100  (shifted control 106%)
+whisper tiny.en  Piper lessac-low   WER all   4.0%  kanti50   3.4%  harvard50   4.6%  perfect  76/100  (shifted control 104%)
+whisper base.en  espeak-ng 1.51     WER all  18.9%  kanti50  13.8%  harvard50  24.3%  perfect  32/100  (shifted control 104%)
+whisper base.en  Piper lessac-low   WER all   3.3%  kanti50   3.0%  harvard50   3.6%  perfect  81/100  (shifted control 104%)
+wrote results/before/asr.json
+[exit 0, 208.71 s]
+[before 8] $ python3 -I sizes.py results/before/sizes.json espeak piper
+espeak-ng 1.51        1,615,602 bytes  (1.62 MB)
+          68,360  espeak-ng (CLI)
+         674,752  libespeak-ng.so.1 + libsonic + libpcaudio
+         872,490  espeak-ng-data: English files only (phondata, phonindex, phontab, intonations, en_dict, voices/)
+Piper lessac-low    248,155,260 bytes  (248.16 MB)
+      63,206,176  voice model en_US-lessac-low.onnx (+ .json)
+      64,220,062  onnxruntime (Python package)
+      70,893,995  numpy (Python package)
+      49,835,027  piper_tts (Python package, with its own espeak-ng data)
+wrote results/before/sizes.json
+[exit 0, 0.15 s]
+[after 1] $ git -C /work/cache/kanti-git log -1 --format='%H %cs' e451882c6bf0efe8b6c698e9820cdea91f7a0465 && cd /work/cache/kanti && head -2 LICENSE | tail -1 && sha256sum -c --quiet SHA256SUMS && echo "SHA256SUMS: $(wc -l < SHA256SUMS) files ok"
+e451882c6bf0efe8b6c698e9820cdea91f7a0465 2026-12-30
+                                 Apache License
+SHA256SUMS: 77 files ok
+[exit 0, 0.05 s]
+[after 2] $ bash build.sh && make -s -C /tmp/kanti test
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+71544 bench_espeak
+339840 bench_kanti
+339744 kanti
+70680 peakrss
+workload: 100 lines, sha256 df19d3bed9a8f764
+50 of 50 sentences match, sample for sample
+Version number matches the spoken form
+[exit 0, 6.63 s]
+[after 3] $ bash fpcheck.sh
+-ffp-contract=off: 50 of 50 sentences match test/expected.txt sample for sample
+-ffp-contract=fast: 0 of 50 sentences match test/expected.txt sample for sample
+[exit 0, 10.03 s]
+[after 4] $ python3 -I bench.py results/after 10 kanti
+round 1/10: kanti 5.59 s
+round 2/10: kanti 6.84 s
+round 3/10: kanti 7.32 s
+round 4/10: kanti 6.98 s
+round 5/10: kanti 6.96 s
+round 6/10: kanti 7.07 s
+round 7/10: kanti 6.24 s
+round 8/10: kanti 5.64 s
+round 9/10: kanti 6.91 s
+round 10/10: kanti 5.31 s
+wrote results/after/bench-kanti.json
+Kanti Tiny         RTF median 0.0278 (min 0.0215, max 0.0296), 247.6 s of audio, identical WAV in all 10 rounds: 100/100 lines
+[exit 0, 69.16 s]
+[after 5] $ python3 -I sanity.py results/after/wav kanti
+Kanti Tiny         100 WAVs, 247.6 s in all, 1.41-5.68 s each, r(characters, seconds) = 0.92
+sanity ok: workload sha256 df19d3bed9a8f764..., 1 engine(s)
+[exit 0, 0.18 s]
+[after 6] $ python3 -I cli_mem.py results/after/cli.json kanti true
+Kanti Tiny         peak RSS     2.1 MB (reps: 2.1, 2.1, 2.1), median wall per command 0.070 s
+/bin/true          peak RSS     0.9 MB (reps: 0.9, 0.9, 0.9), median wall per command 0.001 s
+wrote results/after/cli.json
+[exit 0, 1.29 s]
+[after 7] $ python3 -I asr.py results/after/wav results/after/asr.json tiny.en,base.en kanti
+whisper tiny.en  Kanti Tiny         WER all   2.9%  kanti50   2.0%  harvard50   3.8%  perfect  86/100  (shifted control 104%)
+whisper base.en  Kanti Tiny         WER all   1.8%  kanti50   1.5%  harvard50   2.0%  perfect  90/100  (shifted control 104%)
+wrote results/after/asr.json
+[exit 0, 95.39 s]
+[after 8] $ python3 -I sizes.py results/after/sizes.json kanti
+Kanti Tiny              329,720 bytes  (0.33 MB)
+         329,720  kanti (CLI, voice and dictionary compiled in, stripped)
+wrote results/after/sizes.json
+[exit 0, 0.03 s]
+[after 9] $ python3 -I bench.py results/after/control 2 piper
+round 1/2: piper 12.46 s
+round 2/2: piper 12.57 s
+wrote results/after/control/bench-piper.json
+Piper lessac-low   RTF median 0.0544 (min 0.0540, max 0.0549), 230.7 s of audio, identical WAV in all 2 rounds: 0/100 lines
+[exit 0, 27.22 s]
+[after 10] $ python3 -I summary.py /work/out/lab/results/before results/after results/after/summary.json
+wrote results/after/summary.json
+                             RTF (1 core)  same WAV  peak RSS   WER tiny.en    on disk
+espeak-ng 1.51     0.0005 (0.0005-0.0006)   100/100     6.8MB        27.0%     1.62MB
+Piper lessac-low   0.0580 (0.0563-0.0628)     0/100   220.8MB         4.0%   248.16MB
+Kanti Tiny         0.0278 (0.0215-0.0296)   100/100     2.1MB         2.9%     0.33MB
+drift control: Piper RTF before 0.0580, re-run after Kanti 0.0540, 0.0549
+[exit 0, 0.03 s]

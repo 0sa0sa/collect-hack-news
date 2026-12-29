@@ -1,0 +1,8 @@
+# Pinned with: uv pip compile requirements.in --generate-hashes --python-version 3.12 --python-platform aarch64-manylinux_2_28 --only-binary :all:
+piper-tts==1.9.3
+faster-whisper==1.2.1
+# whisper.normalizers (from the openai-whisper source archive) needs regex and more-itertools
+regex==2026.12.32
+more-itertools==11.2.1
+# faster-whisper 1.2.1 calls av.open(metadata_errors=...), which PyAV 19 no longer takes
+av==15.1.0

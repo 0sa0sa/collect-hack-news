@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 434">
+<rect width="1280" height="434" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">英語を話すのに要るファイルの大きさ（小さいほど軽い）</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">横軸は対数</text>
+<line x1="330.0" y1="144" x2="330.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="330.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.1 MB</text>
+<line x1="525.0" y1="144" x2="525.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="525.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1 MB</text>
+<line x1="720.0" y1="144" x2="720.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="720.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 MB</text>
+<line x1="915.0" y1="144" x2="915.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="915.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100 MB</text>
+<line x1="1110.0" y1="144" x2="1110.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="1110.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1000 MB</text>
+<rect x="330" y="150" width="235.6" height="40" rx="3" fill="#257de0"/>
+<text x="316.0" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">espeak-ng 1.51</text>
+<text x="575.6" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">1.62 MB</text>
+<rect x="330" y="208" width="662.0" height="40" rx="3" fill="#18a999"/>
+<text x="316.0" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Piper lessac-low</text>
+<text x="1002.0" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">248 MB</text>
+<rect x="330" y="266" width="101.0" height="40" rx="3" fill="#f47230"/>
+<text x="316.0" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Kanti Tiny</text>
+<text x="441.0" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0.33 MB</text>
+<text x="50.0" y="384.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">Kanti = strip した CLI 1 本（声・辞書・規則を含む、arm64 Linux）。espeak-ng = CLI + 共有ライブラリ + 英語のデータ。</text>
+<text x="50.0" y="408.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">Piper = 声のモデル（ONNX）+ onnxruntime + numpy + piper_tts のパッケージ（Python 本体は数えていない）</text>
+</svg>

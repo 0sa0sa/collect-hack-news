@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 434">
+<rect width="1280" height="434" fill="#ffffff"/>
+<text x="50.0" y="54.0" font-family="Noto Sans CJK JP, sans-serif" font-size="28" fill="#191919" text-anchor="start" font-weight="700">1 秒の音声を作るのにかかる時間（短いほど速い）</text>
+<text x="50.0" y="88.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">同じ 100 文・同じコンテナ・1 コア。espeak-ng はニューラルではない規則合成</text>
+<line x1="330.0" y1="144" x2="330.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="330.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">0.1 ms</text>
+<line x1="554.3" y1="144" x2="554.3" y2="324.0" stroke="#e5e5e5"/>
+<text x="554.3" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">1 ms</text>
+<line x1="778.6" y1="144" x2="778.6" y2="324.0" stroke="#e5e5e5"/>
+<text x="778.6" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10 ms</text>
+<line x1="1003.0" y1="144" x2="1003.0" y2="324.0" stroke="#e5e5e5"/>
+<text x="1003.0" y="346.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100 ms</text>
+<rect x="330" y="150" width="161.8" height="40" rx="3" fill="#257de0"/>
+<line x1="482.8" y1="170.0" x2="501.4" y2="170.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="482.8" y1="161" x2="482.8" y2="179" stroke="#191919" stroke-width="1.6"/>
+<line x1="501.4" y1="161" x2="501.4" y2="179" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">espeak-ng 1.51</text>
+<text x="511.4" y="177.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">0.53 ms</text>
+<rect x="330" y="208" width="620.3" height="40" rx="3" fill="#18a999"/>
+<line x1="947.2" y1="228.0" x2="961.9" y2="228.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="947.2" y1="219" x2="947.2" y2="237" stroke="#191919" stroke-width="1.6"/>
+<line x1="961.9" y1="219" x2="961.9" y2="237" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Piper lessac-low</text>
+<text x="971.9" y="235.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">58.2 ms</text>
+<rect x="330" y="266" width="520.9" height="40" rx="3" fill="#f47230"/>
+<line x1="849.1" y1="286.0" x2="856.2" y2="286.0" stroke="#191919" stroke-width="1.6"/>
+<line x1="849.1" y1="277" x2="849.1" y2="295" stroke="#191919" stroke-width="1.6"/>
+<line x1="856.2" y1="277" x2="856.2" y2="295" stroke="#191919" stroke-width="1.6"/>
+<text x="316.0" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="end" font-weight="400">Kanti Tiny</text>
+<text x="866.2" y="293.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="700">21.0 ms</text>
+<text x="50.0" y="384.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">1 秒ぶんの音声を作るのにかかった CPU 時間（= 実時間係数 × 1000）。棒 = 10 回の中央値、線 = 最小〜最大。横軸は対数</text>
+<text x="50.0" y="408.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="start" font-weight="400">どれも taskset -c 0 で 1 コアに固定し、声の読み込みとウォームアップ（5 文）を除いて 100 文を合成した時間</text>
+</svg>

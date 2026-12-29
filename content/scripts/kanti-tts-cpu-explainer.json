@@ -1,0 +1,246 @@
+{
+  "title": "254 KB の Kanti Tiny を espeak-ng・Piper と比べる",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "254 KB の読み上げを試す",
+      "lines": [
+        "254キロバイトの英語読み上げ、カンティ・タイニーを試したのだ",
+        "おなじみの軽い読み上げソフト2つと、同じ100文・同じ1コアで比べたのだ"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "premise-tts",
+      "kind": "diagram",
+      "heading": "読み上げの仕組み",
+      "lines": [
+        "テキスト読み上げは、文字の文章を音声に変える仕組みなのだ",
+        "まず綴りを、発音記号の並びである音素に直すのだ",
+        "次に、その音素の並びから音の波形を作るのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a1' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='100' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>読み上げは 2 段階で声を作る</text><rect x='60' y='260' width='300' height='160' rx='16' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='210' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' fill='#0f172a'>文字の文章</text><text x='210' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>coffee is ready</text><rect x='490' y='260' width='300' height='160' rx='16' fill='#f8fafc' stroke='#0f172a' stroke-width='3'/><text x='640' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' fill='#0f172a'>音素の並び</text><text x='640' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>発音記号の列</text><rect x='920' y='260' width='300' height='160' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1070' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' fill='#0f172a'>音の波形</text><text x='1070' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>鳴らせる音声</text><line x1='365' y1='340' x2='480' y2='340' stroke='#64748b' stroke-width='4' marker-end='url(#a1)'/><line x1='795' y1='340' x2='910' y2='340' stroke='#64748b' stroke-width='4' marker-end='url(#a1)'/><text x='425' y='480' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>① G2P</text><text x='855' y='480' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>② 波形づくり</text><rect x='60' y='550' width='1160' height='100' rx='16' fill='#eff6ff'/><text x='640' y='612' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#2563eb'>②のやり方が、規則合成とニューラルで違う</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "テキスト読み上げは、綴りを音素に直してから波形を作る",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-methods",
+      "kind": "diagram",
+      "heading": "規則合成とニューラル",
+      "lines": [
+        "昔からの規則合成は、人が書いた規則で波形を組み立てるのだ",
+        "イースピーク・エヌジーがその代表で、とても速いけどロボット声なのだ",
+        "ニューラル方式は、録音から学習した計算モデルが波形を作るのだ",
+        "パイパーは63メガのモデルを推論エンジンで動かし、カンティは全部C言語に収めたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>規則合成とニューラル TTS</text><rect x='920' y='140' width='320' height='480' fill='#eff6ff'/><text x='440' y='190' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#0f172a'>espeak-ng</text><text x='440' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>規則合成</text><text x='760' y='190' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#0f172a'>Piper</text><text x='760' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>ニューラル</text><text x='1080' y='190' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='32' font-weight='bold' fill='#2563eb'>Kanti Tiny</text><text x='1080' y='235' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>ニューラル</text><line x1='40' y1='260' x2='1240' y2='260' stroke='#cbd5e1' stroke-width='2'/><line x1='40' y1='380' x2='1240' y2='380' stroke='#cbd5e1' stroke-width='2'/><line x1='40' y1='500' x2='1240' y2='500' stroke='#cbd5e1' stroke-width='2'/><line x1='40' y1='620' x2='1240' y2='620' stroke='#cbd5e1' stroke-width='2'/><text x='60' y='330' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>作り方</text><text x='440' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>人が書いた規則</text><text x='760' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>録音から学習</text><text x='1080' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>録音から学習</text><text x='60' y='450' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>動かすもの</text><text x='440' y='450' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>C のライブラリ</text><text x='760' y='450' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>onnxruntime</text><text x='1080' y='450' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>C99 のみ</text><text x='60' y='570' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>特徴</text><text x='440' y='570' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>速いがロボット声</text><text x='760' y='570' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>モデル 63 MB</text><text x='1080' y='570' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#2563eb'>254 KB と主張</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "規則合成の espeak-ng と、ニューラルの Piper・Kanti",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-metrics",
+      "kind": "diagram",
+      "heading": "3 つの物差し",
+      "lines": [
+        "速さは、1秒の音声を作る時間の割合、実時間係数で比べるのだ",
+        "メモリは使った量の最大値、聞き取りやすさは単語の誤り率なのだ",
+        "誤り率は人でなく、音声認識のウィスパーに書き起こさせて数えたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>3 つの物差し</text><rect x='60' y='150' width='360' height='380' rx='20' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='240' y='230' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='44' font-weight='bold' fill='#2563eb'>RTF</text><text x='240' y='290' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>実時間係数</text><text x='240' y='360' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>1 秒の音声を</text><text x='240' y='400' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>作る時間の割合</text><text x='240' y='475' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' fill='#0f172a'>0.02 = 50 倍速</text><rect x='460' y='150' width='360' height='380' rx='20' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='640' y='230' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='44' font-weight='bold' fill='#2563eb'>ピーク RSS</text><text x='640' y='290' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>最大メモリ</text><text x='640' y='360' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>使った物理メモリ</text><text x='640' y='400' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>の最大値</text><text x='640' y='475' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' fill='#0f172a'>小さいほど軽い</text><rect x='860' y='150' width='360' height='380' rx='20' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='1040' y='230' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='44' font-weight='bold' fill='#2563eb'>WER</text><text x='1040' y='290' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>単語誤り率</text><text x='1040' y='360' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Whisper の</text><text x='1040' y='400' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>書き起こしで数える</text><text x='1040' y='475' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' font-weight='bold' fill='#0f172a'>機械の耳で測る</text><text x='640' y='620' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#64748b'>＋ 出力の指紋（SHA-256）で毎回同じかも見る</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "比べた物差し：速さ（RTF）、最大メモリ、単語誤り率",
+        "after_heading": "なぜ選んだか"
+      }
+    },
+    {
+      "id": "what-tried",
+      "kind": "diagram",
+      "heading": "何を比べたか",
+      "lines": [
+        "カンティは、声もエンジンも辞書も254キロバイトに収めたと言っているのだ",
+        "でも、デスクトップでの速さや、他との比較は書かれていないのだ",
+        "そこで同じ100文を、同じコンテナと同じ1コアで3つに読ませたのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a2' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>同じ 100 文・同じ 1 コアで比べる</text><text x='60' y='150' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>入力</text><rect x='60' y='170' width='320' height='120' rx='14' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='220' y='220' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Kanti のテスト文</text><text x='220' y='265' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>50 文</text><rect x='60' y='320' width='320' height='120' rx='14' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='220' y='370' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Harvard 文</text><text x='220' y='415' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>50 文（対照）</text><line x1='385' y1='305' x2='460' y2='305' stroke='#64748b' stroke-width='4' marker-end='url(#a2)'/><rect x='470' y='170' width='340' height='100' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='215' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>espeak-ng 1.51</text><text x='640' y='252' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Before・規則合成</text><rect x='470' y='290' width='340' height='100' rx='14' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='335' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Piper lessac-low</text><text x='640' y='372' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Before・ニューラル</text><rect x='470' y='410' width='340' height='100' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='640' y='455' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>Kanti Tiny</text><text x='640' y='492' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>After・ニューラル</text><line x1='815' y1='340' x2='890' y2='340' stroke='#64748b' stroke-width='4' marker-end='url(#a2)'/><rect x='900' y='170' width='320' height='340' rx='14' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='930' y='220' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#0f172a'>測る 5 つ</text><text x='930' y='280' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>① 速さ（RTF）</text><text x='930' y='328' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>② メモリ</text><text x='930' y='376' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>③ 聞き取りやすさ</text><text x='930' y='424' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>④ 再現性</text><text x='930' y='472' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>⑤ 大きさ</text><text x='640' y='610' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#64748b'>合成は 1 コアに固定・10 回くり返す</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "同じ 100 文を 3 つのエンジンに読ませ、5 つを測った",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "sandbox",
+      "kind": "diagram",
+      "heading": "取得と計測を分ける",
+      "lines": [
+        "取ってくる段階だけネットワークを使い、版とハッシュを固定したのだ",
+        "計測はネットワークなしのコンテナで、合成は1コアに固定したのだ",
+        "アカウントもAPIキーも、GPUも使っていないのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a3' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>取得と計測を分ける</text><rect x='60' y='160' width='500' height='380' rx='20' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><text x='310' y='225' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#0f172a'>① 取得</text><text x='310' y='270' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>ネットワークあり</text><text x='310' y='350' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>コミットを固定</text><text x='310' y='410' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>SHA-256 で照合</text><text x='310' y='470' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>合計 676 MB</text><line x1='570' y1='350' x2='705' y2='350' stroke='#64748b' stroke-width='5' marker-end='url(#a3)'/><rect x='720' y='160' width='500' height='380' rx='20' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='970' y='225' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#0f172a'>② 計測</text><text x='970' y='270' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#2563eb'>ネットワークなし</text><text x='970' y='350' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>CPU 2 個・メモリ 2 GB</text><text x='970' y='410' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>合成は 1 コアに固定</text><text x='970' y='470' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>外へ通信できない</text><text x='640' y='620' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#64748b'>アカウント・API キー・GPU は不要</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "取得だけネットワークあり、計測はネットワークなしで 1 コア",
+        "after_heading": "環境（サンドボックス）"
+      }
+    },
+    {
+      "id": "demo-before-bench",
+      "kind": "demo",
+      "heading": "Before の合成と確認",
+      "lines": [
+        "ここはビフォーの計測で、100文を10回ずつ合成しているのだ",
+        "イースピークは1回0.1秒ほど、パイパーは13秒ほどかかっているのだ",
+        "出力の最後で、同じWAVはイースピーク100文、パイパー0文と出るのだ",
+        "わざと無音にした写しでは、サニティ・フェイルとはっきり失敗するのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "demo-after-test",
+      "kind": "demo",
+      "heading": "公式テストと対照",
+      "lines": [
+        "アフターでは、カンティを公式のメイクファイルでビルドしたのだ",
+        "公式テストは、50文中50文がサンプル単位で一致したのだ",
+        "でも積和の融合を許すビルドだと、一致は0文になったのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "speed",
+      "kind": "diagram",
+      "heading": "速さの結果",
+      "lines": [
+        "1秒の音声を作る時間は、カンティが21.0ミリ秒なのだ",
+        "パイパーは58.2ミリ秒で、カンティは約2.8倍速いのだ",
+        "ただ規則合成のイースピークは0.53ミリ秒で、さらに約40倍速いのだ",
+        "絶対値は機械の混み具合で3割ほど動くので、比で見るのがいいのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>1 秒の音声を作る時間（1 コア）</text><text x='1220' y='150' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>10 回の中央値</text><line x1='330' y1='170' x2='330' y2='540' stroke='#0f172a' stroke-width='2'/><text x='60' y='235' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>espeak-ng</text><rect x='330' y='190' width='8' height='70' fill='#64748b'/><text x='355' y='237' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>0.53 ms</text><text x='60' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>Piper</text><rect x='330' y='320' width='737' height='70' fill='#64748b'/><text x='1080' y='367' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>58.2 ms</text><text x='60' y='495' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>Kanti Tiny</text><rect x='330' y='450' width='266' height='70' fill='#2563eb'/><text x='615' y='497' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>21.0 ms</text><text x='60' y='620' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>Kanti は Piper の約 2.8 倍速い</text><text x='60' y='670' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#64748b'>espeak-ng はさらに約 40 倍速い</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "1 秒の音声を作る時間。Kanti は Piper の約 2.8 倍速い",
+        "after_heading": "速さ"
+      }
+    },
+    {
+      "id": "memory-size",
+      "kind": "diagram",
+      "heading": "メモリと大きさ",
+      "lines": [
+        "1文を読むコマンドの最大メモリは、カンティが2192キロバイトなのだ",
+        "パイパーの約100分の1で、何もしないプロセスのすぐ上なのだ",
+        "話すのに要るファイルも、パイパーの約750分の1なのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>メモリとファイルの大きさ</text><text x='590' y='180' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#64748b'>ピーク RSS</text><text x='1010' y='180' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#64748b'>話すのに要るファイル</text><line x1='60' y1='210' x2='1220' y2='210' stroke='#cbd5e1' stroke-width='2'/><text x='80' y='280' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>espeak-ng</text><text x='590' y='280' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>6,996 KB</text><text x='1010' y='280' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>1.62 MB</text><line x1='60' y1='320' x2='1220' y2='320' stroke='#cbd5e1' stroke-width='2'/><text x='80' y='380' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>Piper</text><text x='590' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>228,576 KB</text><text x='1010' y='380' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>248.16 MB</text><rect x='60' y='420' width='1160' height='100' fill='#eff6ff'/><text x='80' y='482' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>Kanti Tiny</text><text x='590' y='482' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>2,192 KB</text><text x='1010' y='482' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>0.33 MB</text><rect x='60' y='570' width='540' height='80' rx='40' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='330' y='620' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>RSS は Piper の約 1/100</text><rect x='680' y='570' width='540' height='80' rx='40' fill='#ffffff' stroke='#2563eb' stroke-width='3'/><text x='950' y='620' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>ファイルは約 1/750</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "ピーク RSS とファイルの大きさ。Kanti が最も小さい",
+        "after_heading": "メモリ"
+      }
+    },
+    {
+      "id": "wer",
+      "kind": "diagram",
+      "heading": "聞き取りやすさ",
+      "lines": [
+        "ウィスパー・ベースでの誤り率は、カンティが1.8パーセントなのだ",
+        "パイパーは3.3パーセント、イースピークは18.9パーセントなのだ",
+        "カンティと関係ないハーバード文でも、カンティが一番低かったのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>Whisper base.en の単語誤り率</text><text x='1220' y='150' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>tiny.en でも同じ順番</text><line x1='180' y1='560' x2='1100' y2='560' stroke='#0f172a' stroke-width='2'/><rect x='240' y='201' width='160' height='359' fill='#64748b'/><text x='320' y='185' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>18.9%</text><rect x='560' y='497' width='160' height='63' fill='#64748b'/><text x='640' y='481' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#0f172a'>3.3%</text><rect x='880' y='526' width='160' height='34' fill='#2563eb'/><text x='960' y='510' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#2563eb'>1.8%</text><text x='320' y='600' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>espeak-ng</text><text x='640' y='600' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Piper</text><text x='960' y='600' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>Kanti Tiny</text><text x='640' y='670' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>Harvard 文だけでも Kanti が最低（2.0%）</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Whisper base.en の WER。Kanti 1.8% が最も低い",
+        "after_heading": "聞き取りやすさ"
+      }
+    },
+    {
+      "id": "determinism",
+      "kind": "diagram",
+      "heading": "再現性と積和融合",
+      "lines": [
+        "10回合成して、ファイルの指紋が全部同じかを調べたのだ",
+        "カンティとイースピークは100文とも同じ、パイパーは毎回ゆらぐ仕様なのだ",
+        "積和融合は、掛け算と足し算を途中で丸めず1命令でやるものなのだ",
+        "これを許すだけで最後の桁が変わり、公式テストは0文一致になったのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>同じ出力は、ビルド設定が支える</text><rect x='60' y='150' width='540' height='420' rx='20' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='90' y='205' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>10 回とも同じ WAV</text><text x='90' y='285' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>espeak-ng</text><text x='570' y='285' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>100 / 100</text><text x='90' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>Piper</text><text x='570' y='365' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#dc2626'>0 / 100</text><text x='90' y='445' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#2563eb'>Kanti Tiny</text><text x='570' y='445' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>100 / 100</text><text x='90' y='530' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>Piper は毎回ゆらぐ仕様</text><rect x='680' y='150' width='540' height='420' rx='20' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><text x='710' y='205' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>Kanti 公式テスト 50 文</text><text x='710' y='290' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>-ffp-contract=off</text><text x='1190' y='290' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#2563eb'>50 / 50</text><text x='710' y='370' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#0f172a'>-ffp-contract=fast</text><text x='1190' y='370' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#dc2626'>0 / 50</text><text x='710' y='460' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>fast は a×b+c を</text><text x='710' y='500' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>途中で丸めず融合</text><text x='640' y='650' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='30' fill='#dc2626'>融合を許すだけで最後の桁が変わる</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "10 回の一致と公式テスト。積和の融合を許すと 0/50",
+        "after_heading": "再現性"
+      }
+    },
+    {
+      "id": "demo-control",
+      "kind": "demo",
+      "heading": "交互に測る対照",
+      "lines": [
+        "ここは対照で、カンティとパイパーを交互に3回ずつ測っているのだ",
+        "時間の比は2.77、2.75、2.68で、本計測とそろったのだ",
+        "最後に、3つのエンジンを1つの表にまとめているのだ"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-9",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "示すこと・示さないこと",
+      "lines": [
+        "示しているのは、同じ1コアで比べたときの速さとメモリの差なのだ",
+        "人の耳での自然さ、パイパーの他の声、マイコンでの速さは測っていないのだ",
+        "複数スレッドを使えば、パイパーとの差は縮むはずなのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>数字が示すこと・示さないこと</text><rect x='60' y='150' width='560' height='440' rx='20' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='100' y='215' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#2563eb'>示すこと</text><text x='100' y='295' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・同じ 1 コアでの速さの差</text><text x='100' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・メモリと大きさの差</text><text x='100' y='435' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・Whisper の聞き取りやすさ</text><text x='100' y='505' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・参照値とのサンプル一致</text><rect x='660' y='150' width='560' height='440' rx='20' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><text x='700' y='215' font-family='Noto Sans CJK JP, sans-serif' font-size='34' font-weight='bold' fill='#64748b'>示さないこと</text><text x='700' y='295' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・人の耳での自然さ</text><text x='700' y='365' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・Piper の他の声</text><text x='700' y='435' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・複数スレッドでの速さ</text><text x='700' y='505' font-family='Noto Sans CJK JP, sans-serif' font-size='28' fill='#0f172a'>・マイコンでの速さ</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "この計測が示すことと、示さないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "カンティは、Cコンパイラとメイクだけでビルドでき、主張どおり動いたのだ",
+        "パイパーより速くて軽く、ウィスパーの誤り率も一番低かったのだ",
+        "速さだけなら、規則合成のイースピークにはかなわないのだ",
+        "参照値とぴったり同じになるのは、積和融合を禁じるビルド設定のおかげなのだ"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><text x='60' y='90' font-family='Noto Sans CJK JP, sans-serif' font-size='40' font-weight='bold' fill='#0f172a'>まとめ：学びと限界</text><rect x='60' y='150' width='1160' height='100' rx='16' fill='#f8fafc'/><circle cx='115' cy='200' r='28' fill='#2563eb'/><text x='115' y='210' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#ffffff'>1</text><text x='170' y='212' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>速さ：Piper の約 2.8 倍</text><text x='1190' y='212' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>espeak-ng には約 40 倍負ける</text><rect x='60' y='270' width='1160' height='100' rx='16' fill='#f8fafc'/><circle cx='115' cy='320' r='28' fill='#2563eb'/><text x='115' y='330' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#ffffff'>2</text><text x='170' y='332' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>メモリ：Piper の約 1/100</text><text x='1190' y='332' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>2,192 KB</text><rect x='60' y='390' width='1160' height='100' rx='16' fill='#f8fafc'/><circle cx='115' cy='440' r='28' fill='#2563eb'/><text x='115' y='450' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#ffffff'>3</text><text x='170' y='452' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>WER：1.8% で最も低い</text><text x='1190' y='452' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#64748b'>自然さとは別の物差し</text><rect x='60' y='510' width='1160' height='100' rx='16' fill='#fef2f2'/><circle cx='115' cy='560' r='28' fill='#dc2626'/><text x='115' y='570' text-anchor='middle' font-family='Noto Sans CJK JP, sans-serif' font-size='28' font-weight='bold' fill='#ffffff'>!</text><text x='170' y='572' font-family='Noto Sans CJK JP, sans-serif' font-size='30' font-weight='bold' fill='#0f172a'>同じ出力はビルド設定次第</text><text x='1190' y='572' text-anchor='end' font-family='Noto Sans CJK JP, sans-serif' font-size='26' fill='#dc2626'>融合を許すと 0/50</text></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "学び 3 つと、ビルド設定に依存するという限界",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+# Kanti Tiny (Show HN, 2026-12-29): a 254 KB, CPU-only neural TTS in plain C99, against the two usual
+# small English TTS engines on the same 100 lines, the same container (2 CPUs, 2 GB, --network none)
+# and the same CPU budget (every synthesis process pinned to one core with taskset -c 0).
+# Workload: Kanti's own 50 test sentences (test/sentences.txt at the pinned commit) + Harvard
+# sentences lists 1-5 (IEEE 1969, 50 lines). Metrics: real-time factor over 10 rounds, peak RSS of
+# each engine's own command line, Whisper word error rate (tiny.en and base.en), identical WAVs across
+# rounds, bytes on disk. `uv run digest term kanti-tts-cpu`.
+title = "Kanti Tiny: 254 KB の CPU 専用ニューラル TTS を、espeak-ng と Piper と同じ条件で比べる"
+
+[fetch]  # the only phase with network: pinned commit, .debs, wheels and models, all by sha256
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Before: いつもの軽量 TTS（espeak-ng 1.51 と Piper lessac-low）"
+dir = "lab"
+show = ["lab/bench_piper.py#L17-L33", "lab/bench_espeak.c#L1-L19"]
+artifacts = ["lab/results/before/*.json", "lab/results/before/wav/*/*.wav"]
+
+  [[side.step]]
+  title = "取ってきたものの版とハッシュを確かめる（ここからネットワークなし）"
+  cmd = "ls /work/cache/py | grep -E '^(piper_tts|onnxruntime|faster_whisper|ctranslate2)-' && sha256sum /work/cache/models/piper/en_US-lessac-low.onnx | cut -c1-16 && LD_LIBRARY_PATH=/work/cache/espeak/usr/lib/aarch64-linux-gnu /work/cache/espeak/usr/bin/espeak-ng --path=/work/cache/espeak/usr/lib/aarch64-linux-gnu --version"
+  expect = "eSpeak NG text-to-speech: 1.51"
+
+  [[side.step]]
+  title = "計測用のハーネスと各エンジンの CLI をビルドし、100 文の入力を作る"
+  cmd = "bash build.sh"
+  expect = "workload: 100 lines, sha256 df19d3bed9a8f764"
+
+  [[side.step]]
+  title = "espeak-ng と Piper で 100 文を 10 回ずつ合成する（1 コア、毎回プロセスを新しく起動）"
+  cmd = "python3 -I bench.py results/before 10 espeak piper"
+  expect = "wrote results/before/bench-piper.json"
+
+  [[side.step]]
+  title = "確認: 出力が 100 本そろい、無音でなく、文の長さと音の長さが合っているか"
+  cmd = "python3 -I sanity.py results/before/wav espeak piper"
+  expect = "sanity ok"
+
+  [[side.step]]
+  title = "確認: わざと 1 本を無音にした写しは、はっきり失敗するか"
+  cmd = "cp -r results/before/wav /tmp/broken && python3 -I -c \"import sys; sys.path.insert(0, '.'); from common import read_wav; import wave; r, p = read_wav('/tmp/broken/espeak/007.wav'); w = wave.open('/tmp/broken/espeak/007.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(r); w.writeframes(bytes(len(p)))\" && python3 -I sanity.py /tmp/broken espeak"
+  expect = "SANITY FAIL: espeak line 7: silent"
+  exit = 1
+
+  [[side.step]]
+  title = "それぞれの CLI を 1 文ずつ起動して、最大メモリ（ピーク RSS）を測る"
+  cmd = "python3 -I cli_mem.py results/before/cli.json espeak piper python true"
+  expect = "wrote results/before/cli.json"
+
+  [[side.step]]
+  title = "Whisper（tiny.en と base.en）で書き起こし、単語誤り率を出す"
+  cmd = "python3 -I asr.py results/before/wav results/before/asr.json tiny.en,base.en espeak piper"
+  expect = "wrote results/before/asr.json"
+
+  [[side.step]]
+  title = "英語を話すのに要るファイルの大きさ"
+  cmd = "python3 -I sizes.py results/before/sizes.json espeak piper"
+  expect = "wrote results/before/sizes.json"
+
+[[side]]
+name = "after"
+title = "After: Kanti Tiny（C99、254 KB、コミット固定）"
+dir = "lab"
+show = ["lab/bench_kanti.c#L1-L14", "lab/fpcheck.sh#L7-L13"]
+artifacts = ["lab/results/after/*.json", "lab/results/after/control/*.json", "lab/results/after/wav/*/*.wav"]
+
+  [[side.step]]
+  title = "公式リポジトリのコミットとライセンス、同梱の SHA256SUMS を確かめる"
+  cmd = "git -C /work/cache/kanti-git log -1 --format='%H %cs' e451882c6bf0efe8b6c698e9820cdea91f7a0465 && cd /work/cache/kanti && head -2 LICENSE | tail -1 && sha256sum -c --quiet SHA256SUMS && echo \"SHA256SUMS: $(wc -l < SHA256SUMS) files ok\""
+  expect = "files ok"
+
+  [[side.step]]
+  title = "Kanti を公式の Makefile でビルドし、公式テスト（50 文をサンプル単位で照合）を通す"
+  cmd = "bash build.sh && make -s -C /tmp/kanti test"
+  expect = "50 of 50 sentences match, sample for sample"
+
+  [[side.step]]
+  title = "対照: 積和の融合を許すだけのビルド（-ffp-contract=fast）でも一致するか"
+  cmd = "bash fpcheck.sh"
+  expect = "-ffp-contract=off: 50 of 50"
+
+  [[side.step]]
+  title = "Kanti で同じ 100 文を 10 回合成する（1 コア、毎回プロセスを新しく起動）"
+  cmd = "python3 -I bench.py results/after 10 kanti"
+  expect = "wrote results/after/bench-kanti.json"
+
+  [[side.step]]
+  title = "確認: 出力が 100 本そろい、無音でなく、文の長さと音の長さが合っているか"
+  cmd = "python3 -I sanity.py results/after/wav kanti"
+  expect = "sanity ok"
+
+  [[side.step]]
+  title = "Kanti の CLI を 1 文ずつ起動して、ピーク RSS を測る"
+  cmd = "python3 -I cli_mem.py results/after/cli.json kanti true"
+  expect = "wrote results/after/cli.json"
+
+  [[side.step]]
+  title = "Whisper（tiny.en と base.en）で書き起こし、単語誤り率を出す"
+  cmd = "python3 -I asr.py results/after/wav results/after/asr.json tiny.en,base.en kanti"
+  expect = "wrote results/after/asr.json"
+
+  [[side.step]]
+  title = "英語を話すのに要るファイルの大きさ"
+  cmd = "python3 -I sizes.py results/after/sizes.json kanti"
+  expect = "wrote results/after/sizes.json"
+
+  [[side.step]]
+  title = "対照: Kanti と Piper を交互に 3 回ずつ測り直し、同じ時間帯での速さの比を見る"
+  cmd = "python3 -I bench.py results/after/control 3 kanti piper"
+  expect = "wrote results/after/control/bench-piper.json"
+
+  [[side.step]]
+  title = "3 つを 1 つの表にまとめる"
+  cmd = "python3 -I summary.py /work/out/lab/results/before results/after results/after/summary.json"
+  expect = "wrote results/after/summary.json"
