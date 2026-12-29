@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">フェルマー法が分解までに回した回数（素数の差 q − p ≈ 2^k）</text>
+<text x="60.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">各段階 5 鍵（点）。縦軸は対数。差が 1 ビット増えると回数は約 4 倍。badkeys は 100 回で打ち切る</text>
+<line x1="150" x2="1220" y1="600.0" y2="600.0" stroke="#e5e5e5"/>
+<text x="138.0" y="607.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<line x1="150" x2="1220" y1="543.8" y2="543.8" stroke="#e5e5e5"/>
+<text x="138.0" y="550.8" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="150" x2="1220" y1="487.5" y2="487.5" stroke="#e5e5e5"/>
+<text x="138.0" y="494.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="150" x2="1220" y1="431.2" y2="431.2" stroke="#e5e5e5"/>
+<text x="138.0" y="438.2" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1,000</text>
+<line x1="150" x2="1220" y1="375.0" y2="375.0" stroke="#e5e5e5"/>
+<text x="138.0" y="382.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10,000</text>
+<line x1="150" x2="1220" y1="318.8" y2="318.8" stroke="#e5e5e5"/>
+<text x="138.0" y="325.8" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100,000</text>
+<line x1="150" x2="1220" y1="262.5" y2="262.5" stroke="#e5e5e5"/>
+<text x="138.0" y="269.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1,000,000</text>
+<line x1="150" x2="1220" y1="206.2" y2="206.2" stroke="#e5e5e5"/>
+<text x="138.0" y="213.2" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10,000,000</text>
+<line x1="150" x2="1220" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="138.0" y="157.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100,000,000</text>
+<line x1="150" x2="1220" y1="487.5" y2="487.5" stroke="#f47230" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="160.0" y="477.5" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#191919" text-anchor="start" font-weight="400">badkeys の打ち切り（100 回）</text>
+<circle cx="182.6" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="188.6" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="194.6" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="200.6" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="206.6" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="194.6" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^500</text>
+<text x="194.6" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="271.8" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="277.8" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="283.8" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="289.8" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="295.8" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="283.8" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^508</text>
+<text x="283.8" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="360.9" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="366.9" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="372.9" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="378.9" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="384.9" cy="600.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="372.9" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^512</text>
+<text x="372.9" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="450.1" cy="573.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="456.1" cy="573.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="462.1" cy="573.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="468.1" cy="573.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="474.1" cy="573.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="462.1" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^514</text>
+<text x="462.1" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="539.2" cy="541.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="545.2" cy="543.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="551.2" cy="546.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="557.2" cy="543.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="563.2" cy="541.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="551.2" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^515</text>
+<text x="551.2" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="628.4" cy="509.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="634.4" cy="512.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="640.4" cy="512.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="646.4" cy="513.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="652.4" cy="509.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="640.4" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^516</text>
+<text x="640.4" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#191919" text-anchor="middle" font-weight="700">20/20</text>
+<circle cx="717.6" cy="480.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="723.6" cy="477.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="729.6" cy="477.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="735.6" cy="479.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="741.6" cy="479.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="729.6" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^517</text>
+<text x="729.6" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<circle cx="806.8" cy="447.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="812.8" cy="441.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="818.8" cy="444.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="824.8" cy="442.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="830.8" cy="445.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="818.8" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^518</text>
+<text x="818.8" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<text x="818.8" y="428.3" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">586</text>
+<circle cx="895.9" cy="377.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="901.9" cy="377.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="907.9" cy="378.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="913.9" cy="375.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="919.9" cy="374.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="907.9" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^520</text>
+<text x="907.9" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<circle cx="985.1" cy="309.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="991.1" cy="310.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="997.1" cy="307.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1003.1" cy="305.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1009.1" cy="306.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="997.1" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^522</text>
+<text x="997.1" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<text x="997.1" y="291.4" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">159,398</text>
+<circle cx="1074.2" cy="241.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1080.2" cy="243.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1086.2" cy="238.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1092.2" cy="243.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1098.2" cy="241.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1086.2" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^524</text>
+<text x="1086.2" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<circle cx="1163.4" cy="173.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1169.4" cy="174.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1175.4" cy="172.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1181.4" cy="171.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1187.4" cy="176.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1175.4" y="630.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^526</text>
+<text x="1175.4" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">0/20</text>
+<text x="1175.4" y="157.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">38,138,579</text>
+<text x="60.0" y="658.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="start" font-weight="400">badkeys 検出</text>
+<text x="60.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">対照の正常な鍵 5 個（素数の差 ≈ 2^1019〜2^1022）は 1,000,000 回で見つからず。式の見積もりでは 2^1011 回以上</text>
+</svg>

@@ -1,0 +1,176 @@
+{
+  "title": "弱い RSA 鍵を1つずつ調べる・まとめて調べる: ターミナル録画の解説",
+  "scenes": [
+    {
+      "id": "before-intro",
+      "kind": "demo",
+      "heading": "前半の始まりと版確認",
+      "lines": [
+        "ここからは、ターミナルの録画を見ていくのだ。",
+        "前半のビフォーは、鍵を1つずつ調べるやり方なのだ。",
+        "最初のコマンドで、版を固定した部品をネットなしで入れているのだ。",
+        "出力の1行目で、バッドキーズ0.0.24などの版を確かめられるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sanity",
+      "kind": "demo",
+      "heading": "健全性チェック",
+      "lines": [
+        "次は健全性チェックで、道具が正しく動くかを先に確かめるのだ。",
+        "最後の行の「SANITY OK」が合格の印なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-keygen",
+      "kind": "demo",
+      "heading": "1340個の鍵を作る",
+      "lines": [
+        "ここでは2048ビットの鍵を1340個、固定した種から作るのだ。",
+        "素数が近い群240、共有する群100、正常な群1000なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-badkeys",
+      "kind": "demo",
+      "heading": "バッドキーズの判定",
+      "lines": [
+        "表を見ると、素数を共有する群と正常な群は検出0なのだ。",
+        "素数が近い群は半分で、2の516乗までは全部、517乗からは0なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-fermat",
+      "kind": "demo",
+      "heading": "フェルマー法の手間",
+      "lines": [
+        "フェルマー法の表は、左が素数の差、真ん中が回した回数なのだ。",
+        "516乗で約36回、517乗で約141回。バッドキーズは100回で打ち切るのだ。",
+        "526乗だと約3800万回で4.2秒。正常な鍵は100万回でも見つからないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-summary",
+      "kind": "demo",
+      "heading": "前半のまとめ",
+      "lines": [
+        "前半で分かったのは、近い素数は境目まで見つかり、共有は見つからないことなのだ。",
+        "後半のアフターでは、鍵の集合をまとめて調べるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after-1"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-setup",
+      "kind": "demo",
+      "heading": "後半も同じ版で準備",
+      "lines": [
+        "後半も、同じ版の部品をネットなしで入れるところから始めるのだ。",
+        "出力の版は、前半とまったく同じなのだ。",
+        "条件をそろえて、調べ方だけを比べるためなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-1",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-keygen",
+      "kind": "demo",
+      "heading": "同じ鍵を作り直す",
+      "lines": [
+        "同じ種から、前半と同じ1340個の鍵を作り直しているのだ。",
+        "素数の差を示す行も、前半と同じ値になっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-batch",
+      "kind": "demo",
+      "heading": "バッチGCDの結果",
+      "lines": [
+        "バッチGCDは0.17秒で、素数を共有する100鍵を全部見つけたのだ。",
+        "見つけた素数を教えると、バッドキーズの判定も0から100になったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-bulk",
+      "kind": "demo",
+      "heading": "1万鍵の集合を作る",
+      "lines": [
+        "次は正常な鍵を足して、1万個の公開鍵の集合を作るのだ。",
+        "素数は外に出さず、公開鍵だけを使っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-scale",
+      "kind": "demo",
+      "heading": "時間を比べる",
+      "lines": [
+        "最後は、鍵の数を変えて2つの方法の時間を測るのだ。",
+        "上の3行がバッチGCDで、1万鍵でも約2.15秒なのだ。",
+        "下の3行は総当たりで、3000鍵で約35秒かかったのだ。",
+        "どの行も、仕込んだ鍵を全部見つけたことを確かめているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# badkeys 0.0.24 (PyPI, released 2026-12-20) and its runtime dependencies, pinned by version and
+# sha256 (aarch64 wheels for the sandbox's Python 3.12). Hashes checked against PyPI's JSON API.
+badkeys==0.0.24 \
+    --hash=sha256:27e39b483c231b9d9f41216b16706b2159c5f318f68e1651a35ae4a4cf994f25
+gmpy2==2.3.2 \
+    --hash=sha256:83838f152e2adef68ae8ec7b81109f9cefca1358adb1cbccc6c7960e8794f25e
+cryptography==51.0.1 \
+    --hash=sha256:5aab91224c3816f77309554a2ffa0d00df12c335fee028e17d448678a2bd71c3
+pyopenssl==26.5.1 \
+    --hash=sha256:4bac4bdf7c4a8004318afbf6291b0a67da0ac5c83c70a277215cd7a846f5df1c
+cffi==2.1.1 \
+    --hash=sha256:68e62fe11f30d5ca8289242866f0a5291402d8529ca2178ab8afc5c9694ae890
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+typing-extensions==4.16.0 \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8

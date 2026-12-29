@@ -1,0 +1,245 @@
+{
+  "title": "近すぎる素数と共有された素数: 弱いRSA鍵を自作の1,340鍵で確かめる",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "弱いRSA鍵を数えてみた",
+      "lines": [
+        "弱いRSA鍵を、自分で作った1,340個の鍵で調べてみたのだ。",
+        "近すぎる素数と、共有された素数の2つの弱点を試すのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "premise-rsa",
+      "kind": "diagram",
+      "heading": "RSA鍵のしくみ",
+      "lines": [
+        "RSAは、HTTPSの証明書や電子署名で使われる暗号なのだ。",
+        "大きな素数pとqを掛けたnを、公開鍵として見せるのだ。",
+        "nからpとqが分かると、秘密鍵がばれてしまうのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>RSA 鍵のしくみ</text><rect x='80' y='200' width='400' height='200' rx='16' fill='#f1f5f9' stroke='#64748b' stroke-width='3'/><text x='280' y='270' font-size='32' text-anchor='middle'>秘密鍵のもと</text><text x='280' y='330' font-size='36' font-weight='bold' text-anchor='middle'>素数 p と q</text><text x='280' y='380' font-size='26' text-anchor='middle' fill='#64748b'>約1024ビットずつ</text><line x1='500' y1='300' x2='760' y2='300' stroke='#2563eb' stroke-width='6'/><polygon points='760,284 790,300 760,316' fill='#2563eb'/><text x='645' y='275' font-size='28' text-anchor='middle' fill='#2563eb'>掛け算は簡単</text><rect x='800' y='200' width='400' height='200' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='1000' y='270' font-size='32' text-anchor='middle'>公開鍵</text><text x='1000' y='330' font-size='36' font-weight='bold' text-anchor='middle'>n = p × q</text><text x='1000' y='380' font-size='26' text-anchor='middle' fill='#64748b'>2048ビット・約617桁</text><path d='M1000 420 Q1000 560 640 560 Q280 560 280 440' fill='none' stroke='#dc2626' stroke-width='5' stroke-dasharray='14 10'/><polygon points='264,446 280,414 296,446' fill='#dc2626'/><text x='640' y='630' font-size='30' text-anchor='middle' fill='#dc2626'>逆の素因数分解は ふつうは無理</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "RSAの公開鍵 n は2つの素数 p と q の積",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-weak",
+      "kind": "diagram",
+      "heading": "2つの弱点",
+      "lines": [
+        "ふつうは、nを素因数分解するのは現実的に無理なのだ。",
+        "でも、pとqが近すぎると、フェルマー法ですぐ分解できるのだ。",
+        "差が1ビット増えると、手間は約4倍になるのだ。",
+        "別の鍵と素数を共有していると、最大公約数で一瞬で出るのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>鍵の作り方の癖が弱点になる</text><rect x='60' y='150' width='560' height='500' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='340' y='210' font-size='32' font-weight='bold' text-anchor='middle'>弱点1 素数が近すぎる</text><line x1='100' y1='340' x2='580' y2='340' stroke='#64748b' stroke-width='4'/><circle cx='290' cy='340' r='12' fill='#2563eb'/><text x='290' y='310' font-size='30' text-anchor='middle' fill='#2563eb'>p</text><circle cx='390' cy='340' r='12' fill='#2563eb'/><text x='390' y='310' font-size='30' text-anchor='middle' fill='#2563eb'>q</text><line x1='340' y1='322' x2='340' y2='358' stroke='#0f172a' stroke-width='4'/><text x='340' y='398' font-size='26' text-anchor='middle'>√n</text><text x='340' y='480' font-size='28' text-anchor='middle'>√n のすぐ近くを探す</text><text x='340' y='530' font-size='28' text-anchor='middle'>フェルマー法で分解</text><text x='340' y='600' font-size='28' text-anchor='middle' fill='#dc2626'>差が1ビット増えると約4倍</text><rect x='660' y='150' width='560' height='500' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='940' y='210' font-size='32' font-weight='bold' text-anchor='middle'>弱点2 素数を共有</text><text x='940' y='300' font-size='32' text-anchor='middle'>n1 = p × q1</text><text x='940' y='360' font-size='32' text-anchor='middle'>n2 = p × q2</text><line x1='940' y1='385' x2='940' y2='440' stroke='#2563eb' stroke-width='5'/><polygon points='924,440 940,462 956,440' fill='#2563eb'/><rect x='760' y='470' width='360' height='80' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='940' y='522' font-size='30' text-anchor='middle'>最大公約数 → p</text><text x='940' y='610' font-size='28' text-anchor='middle' fill='#dc2626'>互除法なら一瞬で出る</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "近すぎる素数はフェルマー法、共有素数はGCDで分かる",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-batch",
+      "kind": "diagram",
+      "heading": "まとめて調べる方法",
+      "lines": [
+        "どの鍵が共有しているかは分からないので、全部の組を調べるのだ。",
+        "1万鍵なら、組は約5,000万もあるのだ。",
+        "バッチGCDは、積の木と剰余の木で、全部を一度に調べるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>バッチGCD: 全部の鍵を一度に</text><g stroke='#64748b' stroke-width='3'><line x1='160' y1='520' x2='250' y2='450'/><line x1='340' y1='520' x2='250' y2='450'/><line x1='520' y1='520' x2='610' y2='450'/><line x1='700' y1='520' x2='610' y2='450'/><line x1='250' y1='380' x2='430' y2='310'/><line x1='610' y1='380' x2='430' y2='310'/></g><rect x='100' y='520' width='120' height='70' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='160' y='565' font-size='30' text-anchor='middle'>n1</text><rect x='280' y='520' width='120' height='70' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='340' y='565' font-size='30' text-anchor='middle'>n2</text><rect x='460' y='520' width='120' height='70' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='520' y='565' font-size='30' text-anchor='middle'>n3</text><rect x='640' y='520' width='120' height='70' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='700' y='565' font-size='30' text-anchor='middle'>n4</text><rect x='150' y='380' width='200' height='70' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='250' y='425' font-size='30' text-anchor='middle'>n1×n2</text><rect x='510' y='380' width='200' height='70' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='610' y='425' font-size='30' text-anchor='middle'>n3×n4</text><rect x='300' y='240' width='260' height='70' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='430' y='285' font-size='30' text-anchor='middle'>P（全部の積）</text><rect x='820' y='220' width='400' height='380' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='850' y='290' font-size='30'>① 積の木を上へ作る</text><text x='850' y='370' font-size='30'>② 剰余の木を下へ</text><text x='850' y='450' font-size='30'>③ 各鍵で gcd を1回</text><text x='850' y='545' font-size='30' fill='#dc2626'>1 以外 → 共有あり</text><text x='100' y='665' font-size='26' fill='#64748b'>1万鍵の組は約5,000万。1つずつは試さない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "積の木と剰余の木で全部の鍵とGCDを取る",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "why-tried",
+      "kind": "diagram",
+      "heading": "元の記事の主張",
+      "lines": [
+        "元の記事は、パスポート用証明書の弱い鍵を報告していたのだ。",
+        "調べるツールのバッドキーズは、近い素数なら常に見つけるそうなのだ。",
+        "でも共有された素数は、知っている素数しか見つからないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>元の記事が報告したこと</text><rect x='80' y='150' width='520' height='170' rx='16' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='340' y='230' font-size='56' font-weight='bold' text-anchor='middle' fill='#dc2626'>20件</text><text x='340' y='290' font-size='28' text-anchor='middle'>素数が近すぎる</text><rect x='680' y='150' width='520' height='170' rx='16' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='940' y='230' font-size='56' font-weight='bold' text-anchor='middle' fill='#dc2626'>38件</text><text x='940' y='290' font-size='28' text-anchor='middle'>素数を共有</text><text x='640' y='375' font-size='26' text-anchor='middle' fill='#64748b'>中国のパスポート発行用証明書の RSA 鍵</text><rect x='80' y='410' width='1120' height='130' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='462' font-size='30' text-anchor='middle'>バッドキーズ: 近い素数は常に検出</text><text x='640' y='512' font-size='30' text-anchor='middle'>共有素数は 知っている素数だけ</text><rect x='80' y='570' width='1120' height='90' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='640' y='628' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>→ 自作の鍵だけで数えて確かめる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "元の記事の報告と、今回確かめた主張",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "key-groups",
+      "kind": "diagram",
+      "heading": "3つの鍵の群",
+      "lines": [
+        "鍵は2048ビットで、固定した種から作ったのだ。",
+        "素数が近い群240個は、差を2の500乗から526乗まで12段階にしたのだ。",
+        "共有する群100個と、正常な対照1,000個も用意したのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>自作した 2048ビット鍵 1,340個</text><text x='80' y='240' font-size='32' font-weight='bold'>素数が近い</text><text x='80' y='280' font-size='26' fill='#64748b'>12段階 × 20鍵</text><rect x='420' y='215' width='156' height='70' fill='#2563eb'/><text x='596' y='262' font-size='32' font-weight='bold'>240</text><text x='80' y='390' font-size='32' font-weight='bold'>素数を共有</text><text x='80' y='430' font-size='26' fill='#64748b'>同じ p の組 × 50</text><rect x='420' y='365' width='65' height='70' fill='#dc2626'/><text x='505' y='412' font-size='32' font-weight='bold'>100</text><text x='80' y='540' font-size='32' font-weight='bold'>正常（対照）</text><text x='80' y='580' font-size='26' fill='#64748b'>別々に選んだ p と q</text><rect x='420' y='515' width='650' height='70' fill='#64748b'/><text x='1090' y='562' font-size='32' font-weight='bold'>1,000</text><text x='80' y='665' font-size='26' fill='#64748b'>同じ種からは同じ鍵ができる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "素数が近い群・共有する群・正常な群の鍵の数",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "sandbox",
+      "kind": "diagram",
+      "heading": "隔離した環境",
+      "lines": [
+        "実験はネットワークなしのコンテナの中だけで動かしたのだ。",
+        "実在の証明書には触れず、素数も外に出していないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>隔離したコンテナの中だけで</text><rect x='80' y='150' width='700' height='510' rx='20' fill='#eff6ff' stroke='#2563eb' stroke-width='4'/><text x='110' y='205' font-size='30' font-weight='bold' fill='#2563eb'>コンテナ（ネットワークなし）</text><rect x='120' y='240' width='620' height='80' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='430' y='292' font-size='30' text-anchor='middle'>固定した種から鍵を作る</text><rect x='120' y='350' width='620' height='80' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='430' y='402' font-size='30' text-anchor='middle'>公開鍵 n だけを受け渡す</text><rect x='120' y='460' width='620' height='80' rx='12' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='430' y='512' font-size='30' text-anchor='middle'>結果は件数と時間だけ</text><text x='430' y='610' font-size='26' text-anchor='middle' fill='#64748b'>CPU 2個・メモリ 2GB</text><rect x='840' y='150' width='360' height='510' rx='20' fill='#fef2f2' stroke='#dc2626' stroke-width='3'/><text x='1020' y='205' font-size='30' font-weight='bold' text-anchor='middle' fill='#dc2626'>持ち込まない</text><text x='1020' y='300' font-size='28' text-anchor='middle'>実在の証明書</text><text x='1020' y='380' font-size='28' text-anchor='middle'>公開された鍵</text><text x='1020' y='460' font-size='28' text-anchor='middle'>素数 p・q の出力</text><text x='1020' y='540' font-size='28' text-anchor='middle'>ネットへの接続</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "自作の鍵だけを、ネットなしのコンテナで扱った",
+        "after_heading": "環境（サンドボックス）"
+      }
+    },
+    {
+      "id": "demo-badkeys",
+      "kind": "demo",
+      "heading": "バッドキーズの検査",
+      "lines": [
+        "ここでは、バッドキーズで1,340鍵を1つずつ検査しているのだ。",
+        "素数が近い群は240中120、共有する群は0なのだ。",
+        "段階ごとの行を見ると、516まで20、517からは0なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "detect-rate",
+      "kind": "diagram",
+      "heading": "検出率の前と後",
+      "lines": [
+        "正常な1,000鍵の誤検出は0だったのだ。",
+        "共有する100鍵は、バッドキーズだけでは1つも見つからないのだ。",
+        "バッチGCDで見つけた素数を教えると、100鍵全部になったのだ。",
+        "記事の言うとおり、知っている素数しか見つからないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>バッドキーズの検出率</text><rect x='700' y='60' width='28' height='28' fill='#94a3b8'/><text x='740' y='84' font-size='26'>前: そのまま</text><rect x='950' y='60' width='28' height='28' fill='#2563eb'/><text x='990' y='84' font-size='26'>後: 素数を教えた</text><line x1='140' y1='560' x2='1160' y2='560' stroke='#64748b' stroke-width='3'/><rect x='195' y='360' width='100' height='200' fill='#94a3b8'/><text x='245' y='345' font-size='28' text-anchor='middle'>50%</text><rect x='305' y='360' width='100' height='200' fill='#2563eb'/><text x='355' y='345' font-size='28' text-anchor='middle'>50%</text><rect x='535' y='556' width='100' height='4' fill='#94a3b8'/><text x='585' y='540' font-size='28' text-anchor='middle' fill='#dc2626'>0%</text><rect x='645' y='160' width='100' height='400' fill='#2563eb'/><text x='695' y='145' font-size='28' text-anchor='middle' fill='#2563eb'>100%</text><rect x='875' y='556' width='100' height='4' fill='#94a3b8'/><text x='925' y='540' font-size='28' text-anchor='middle'>0%</text><rect x='985' y='556' width='100' height='4' fill='#2563eb'/><text x='1035' y='540' font-size='28' text-anchor='middle'>0%</text><text x='300' y='610' font-size='32' text-anchor='middle'>素数が近い</text><text x='640' y='610' font-size='32' text-anchor='middle'>素数を共有</text><text x='980' y='610' font-size='32' text-anchor='middle'>正常（対照）</text><text x='300' y='655' font-size='26' text-anchor='middle' fill='#64748b'>120 → 120 / 240</text><text x='640' y='655' font-size='26' text-anchor='middle' fill='#64748b'>0 → 100 / 100</text><text x='980' y='655' font-size='26' text-anchor='middle' fill='#64748b'>0 → 0 / 1000</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "共有素数は、素数を教えるまで1つも見つからない",
+        "after_heading": "badkeys は何を見つけたか"
+      }
+    },
+    {
+      "id": "demo-fermat",
+      "kind": "demo",
+      "heading": "フェルマー法の計測",
+      "lines": [
+        "次は、自作のフェルマー法で回数と時間を測っているのだ。",
+        "左のkが増えるほど、回数の列がどんどん大きくなるのだ。",
+        "最後のほうの行は、正常な鍵が100万回でも見つからないという結果なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-5",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "round-cap",
+      "kind": "diagram",
+      "heading": "100回の打ち切り",
+      "lines": [
+        "バッドキーズのフェルマー法は、100回で打ち切るのだ。",
+        "差が2の516乗なら中央値36回、517乗なら141回なのだ。",
+        "だから境目は、このたった1ビットの間にあるのだ。",
+        "でも打ち切らなければ、524乗の差でも0.26秒で分解できたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>100回の打ち切りが境目</text><text x='80' y='130' font-size='26' fill='#64748b'>フェルマー法の回数（中央値・対数目盛り）</text><line x1='180' y1='560' x2='1120' y2='560' stroke='#64748b' stroke-width='3'/><rect x='220' y='512' width='100' height='48' fill='#2563eb'/><text x='270' y='500' font-size='26' text-anchor='middle'>3</text><rect x='370' y='460' width='100' height='100' fill='#2563eb'/><text x='420' y='448' font-size='26' text-anchor='middle'>10</text><rect x='520' y='404' width='100' height='156' fill='#2563eb'/><text x='570' y='392' font-size='26' text-anchor='middle'>36</text><rect x='670' y='345' width='100' height='215' fill='#94a3b8'/><text x='720' y='333' font-size='26' text-anchor='middle'>141</text><rect x='820' y='283' width='100' height='277' fill='#94a3b8'/><text x='870' y='271' font-size='26' text-anchor='middle'>586</text><rect x='970' y='164' width='100' height='396' fill='#94a3b8'/><text x='1020' y='152' font-size='26' text-anchor='middle'>9,182</text><line x1='180' y1='360' x2='1120' y2='360' stroke='#dc2626' stroke-width='4' stroke-dasharray='14 10'/><text x='190' y='345' font-size='26' fill='#dc2626'>打ち切り 100回</text><line x1='645' y1='170' x2='645' y2='680' stroke='#64748b' stroke-width='2' stroke-dasharray='6 8'/><text x='80' y='605' font-size='26' fill='#64748b'>k</text><text x='270' y='605' font-size='28' text-anchor='middle'>514</text><text x='420' y='605' font-size='28' text-anchor='middle'>515</text><text x='570' y='605' font-size='28' text-anchor='middle'>516</text><text x='720' y='605' font-size='28' text-anchor='middle'>517</text><text x='870' y='605' font-size='28' text-anchor='middle'>518</text><text x='1020' y='605' font-size='28' text-anchor='middle'>520</text><text x='80' y='665' font-size='26' fill='#64748b'>検出</text><text x='420' y='665' font-size='28' text-anchor='middle' fill='#2563eb'>20 / 20 ずつ</text><text x='870' y='665' font-size='28' text-anchor='middle' fill='#dc2626'>0 / 20 ずつ</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "差2^516は36回で検出、2^517は141回で打ち切り",
+        "after_heading": "badkeys の「100 回」とフェルマー法の手間"
+      }
+    },
+    {
+      "id": "demo-batch",
+      "kind": "demo",
+      "heading": "バッチGCDの実行",
+      "lines": [
+        "こちらはバッチGCDで、1,340鍵をまとめて調べているのだ。",
+        "0.17秒で、共有する100鍵を全部見つけたのだ。",
+        "下の行で、バッドキーズの検出が0から100に変わったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "scale-time",
+      "kind": "diagram",
+      "heading": "鍵が増えたときの時間",
+      "lines": [
+        "鍵の数を変えて、バッチGCDと総当たりの時間を比べたのだ。",
+        "1,000鍵では、バッチGCDが約0.12秒、総当たりは3.92秒なのだ。",
+        "総当たりは3,000鍵で35秒、バッチGCDは1万鍵でも2.15秒なのだ。",
+        "どの大きさでも、仕込んだ鍵を全部、それだけ見つけたのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='90' font-size='40' font-weight='bold'>まとめて調べると、ずっと速い</text><rect x='120' y='140' width='1060' height='90' fill='#f1f5f9'/><text x='270' y='198' font-size='30' font-weight='bold' text-anchor='middle'>鍵の数</text><text x='610' y='198' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>バッチGCD</text><text x='990' y='198' font-size='30' font-weight='bold' text-anchor='middle'>総当たり GCD</text><g stroke='#cbd5e1' stroke-width='2'><line x1='120' y1='230' x2='1180' y2='230'/><line x1='120' y1='320' x2='1180' y2='320'/><line x1='120' y1='410' x2='1180' y2='410'/><line x1='120' y1='500' x2='1180' y2='500'/><line x1='120' y1='590' x2='1180' y2='590'/><line x1='420' y1='140' x2='420' y2='590'/><line x1='800' y1='140' x2='800' y2='590'/></g><text x='270' y='288' font-size='30' text-anchor='middle'>100</text><text x='610' y='288' font-size='30' text-anchor='middle' fill='#2563eb'>5.3 ミリ秒</text><text x='990' y='288' font-size='30' text-anchor='middle'>37.9 ミリ秒</text><text x='270' y='378' font-size='30' text-anchor='middle'>1,000</text><text x='610' y='378' font-size='30' text-anchor='middle' fill='#2563eb'>0.12 秒</text><text x='990' y='378' font-size='30' text-anchor='middle'>3.92 秒</text><text x='270' y='468' font-size='30' text-anchor='middle'>3,000</text><text x='610' y='468' font-size='30' text-anchor='middle' fill='#64748b'>未計測</text><text x='990' y='468' font-size='30' text-anchor='middle' fill='#dc2626'>35.4 秒</text><text x='270' y='558' font-size='30' text-anchor='middle'>10,000</text><text x='610' y='558' font-size='30' font-weight='bold' text-anchor='middle' fill='#2563eb'>2.15 秒</text><text x='990' y='558' font-size='30' text-anchor='middle' fill='#64748b'>未計測</text><text x='120' y='655' font-size='26' fill='#64748b'>1,000鍵ではバッチGCDが約32分の1（中央値）</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "鍵の数ごとの、バッチGCDと総当たりの時間",
+        "after_heading": "batch GCD と総当たりの GCD"
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "diagram",
+      "heading": "数字の読み方",
+      "lines": [
+        "時間はパイソンと多倍長ライブラリ、CPU2個分の数字なのだ。",
+        "実在の証明書の鍵や、C実装のファストGCDとは比べていないのだ。",
+        "差を各段階ちょうど2のk乗にしたので、本物よりばらつきが少ないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>数字が示すこと・示さないこと</text><rect x='80' y='150' width='540' height='500' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='350' y='215' font-size='32' font-weight='bold' text-anchor='middle' fill='#2563eb'>示すこと</text><text x='115' y='310' font-size='28'>・境目は 516 と 517 ビットの間</text><text x='115' y='400' font-size='28'>・正常な鍵の誤検出は 0</text><text x='115' y='490' font-size='28'>・共有素数は 知れば全部検出</text><rect x='660' y='150' width='540' height='500' rx='16' fill='#f8fafc' stroke='#64748b' stroke-width='3'/><text x='930' y='215' font-size='32' font-weight='bold' text-anchor='middle' fill='#64748b'>示さないこと</text><text x='695' y='310' font-size='28'>・実在の証明書の鍵</text><text x='695' y='400' font-size='28'>・C の fastgcd との比較</text><text x='695' y='490' font-size='28'>・ROCA・ほかの鍵の長さ</text><text x='695' y='580' font-size='28'>・ばらついた素数の差</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の数字から言えることと、言えないこと",
+        "after_heading": "計測の方法と、数字が示すこと・示さないこと"
+      }
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "近い素数は、差が2の516乗まで全部見つかったのだ。",
+        "100回を超えた鍵も、安全というわけではないのだ。",
+        "共有された素数は、鍵を集めてまとめて調べる必要があるのだ。",
+        "バッチGCDなら、1万鍵でも約2秒で済むのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='80' y='100' font-size='40' font-weight='bold'>まとめ</text><line x1='140' y1='200' x2='140' y2='560' stroke='#64748b' stroke-width='4'/><circle cx='140' cy='200' r='26' fill='#2563eb'/><text x='140' y='210' font-size='30' text-anchor='middle' fill='#ffffff'>1</text><text x='200' y='212' font-size='32'>近い素数は 2^516 の差まで全部検出</text><circle cx='140' cy='320' r='26' fill='#2563eb'/><text x='140' y='330' font-size='30' text-anchor='middle' fill='#ffffff'>2</text><text x='200' y='332' font-size='32'>100回を超えても 分解はできる</text><circle cx='140' cy='440' r='26' fill='#2563eb'/><text x='140' y='450' font-size='30' text-anchor='middle' fill='#ffffff'>3</text><text x='200' y='452' font-size='32'>共有素数は 集めてまとめて調べる</text><circle cx='140' cy='560' r='26' fill='#2563eb'/><text x='140' y='570' font-size='30' text-anchor='middle' fill='#ffffff'>4</text><text x='200' y='572' font-size='32'>バッチGCD なら 1万鍵で約2秒</text><text x='200' y='650' font-size='26' fill='#64748b'>自作の鍵だけで確かめた結果</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "今回の実験で分かった4つのこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

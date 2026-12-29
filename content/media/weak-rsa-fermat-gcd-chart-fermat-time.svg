@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">フェルマー法 1 回の時間（Python + gmpy2、2 CPU のコンテナ）</text>
+<text x="60.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">各段階 5 鍵 × 10 回（2^526 だけ 3 回）。点は鍵ごとの中央値。縦軸は対数</text>
+<line x1="150" x2="1220" y1="610.0" y2="610.0" stroke="#e5e5e5"/>
+<text x="138.0" y="617.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">0.1 µs</text>
+<line x1="150" x2="1220" y1="552.5" y2="552.5" stroke="#e5e5e5"/>
+<text x="138.0" y="559.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1.0 µs</text>
+<line x1="150" x2="1220" y1="495.0" y2="495.0" stroke="#e5e5e5"/>
+<text x="138.0" y="502.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10.0 µs</text>
+<line x1="150" x2="1220" y1="437.5" y2="437.5" stroke="#e5e5e5"/>
+<text x="138.0" y="444.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100.0 µs</text>
+<line x1="150" x2="1220" y1="380.0" y2="380.0" stroke="#e5e5e5"/>
+<text x="138.0" y="387.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1.0 ms</text>
+<line x1="150" x2="1220" y1="322.5" y2="322.5" stroke="#e5e5e5"/>
+<text x="138.0" y="329.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10.0 ms</text>
+<line x1="150" x2="1220" y1="265.0" y2="265.0" stroke="#e5e5e5"/>
+<text x="138.0" y="272.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">100.0 ms</text>
+<line x1="150" x2="1220" y1="207.5" y2="207.5" stroke="#e5e5e5"/>
+<text x="138.0" y="214.5" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">1.00 秒</text>
+<line x1="150" x2="1220" y1="150.0" y2="150.0" stroke="#e5e5e5"/>
+<text x="138.0" y="157.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="end" font-weight="400">10.00 秒</text>
+<circle cx="182.6" cy="554.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="188.6" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="194.6" cy="555.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="200.6" cy="557.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="206.6" cy="556.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="194.6" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^500</text>
+<circle cx="271.8" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="277.8" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="283.8" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="289.8" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="295.8" cy="556.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="283.8" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^508</text>
+<circle cx="360.9" cy="556.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="366.9" cy="555.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="372.9" cy="556.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="378.9" cy="556.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="384.9" cy="557.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="372.9" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^512</text>
+<circle cx="450.1" cy="549.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="456.1" cy="550.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="462.1" cy="549.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="468.1" cy="549.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="474.1" cy="550.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="462.1" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^514</text>
+<circle cx="539.2" cy="536.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="545.2" cy="537.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="551.2" cy="538.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="557.2" cy="537.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="563.2" cy="536.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="551.2" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^515</text>
+<circle cx="628.4" cy="513.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="634.4" cy="513.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="640.4" cy="515.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="646.4" cy="516.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="652.4" cy="513.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="640.4" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^516</text>
+<text x="640.4" y="497.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">4.7 µs</text>
+<circle cx="717.6" cy="486.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="723.6" cy="483.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="729.6" cy="482.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="735.6" cy="486.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="741.6" cy="484.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="729.6" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^517</text>
+<circle cx="806.8" cy="452.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="812.8" cy="446.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="818.8" cy="449.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="824.8" cy="447.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="830.8" cy="450.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="818.8" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^518</text>
+<circle cx="895.9" cy="381.3" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="901.9" cy="380.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="907.9" cy="382.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="913.9" cy="379.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="919.9" cy="377.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="907.9" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^520</text>
+<text x="907.9" y="364.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">976.4 µs</text>
+<circle cx="985.1" cy="311.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="991.1" cy="312.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="997.1" cy="309.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1003.1" cy="305.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1009.1" cy="308.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="997.1" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^522</text>
+<circle cx="1074.2" cy="240.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1080.2" cy="243.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1086.2" cy="237.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1092.2" cy="243.4" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1098.2" cy="241.2" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1086.2" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^524</text>
+<text x="1086.2" y="225.2" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">259.8 ms</text>
+<circle cx="1163.4" cy="171.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1169.4" cy="172.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1175.4" cy="169.8" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1181.4" cy="168.6" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="1187.4" cy="173.7" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="1175.4" y="640.0" font-family="Noto Sans CJK JP, sans-serif" font-size="17" fill="#666666" text-anchor="middle" font-weight="400">2^526</text>
+<text x="1175.4" y="155.6" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="middle" font-weight="400">4.22 秒</text>
+<text x="60.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">差が 2 ビット増えるごとに、回数と同じく時間も約 16 倍になる</text>
+</svg>

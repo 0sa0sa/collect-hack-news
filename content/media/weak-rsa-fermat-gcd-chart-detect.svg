@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-family="Noto Sans CJK JP, sans-serif" font-size="32" fill="#191919" text-anchor="start" font-weight="700">badkeys 0.0.24 が「弱い鍵」と判定した割合</text>
+<text x="60.0" y="98.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#666666" text-anchor="start" font-weight="400">Before: 1 鍵ずつ検査（同梱の既知素数表のまま）。After: batch GCD で見つけた素数を表に足して、もう一度検査</text>
+<rect x="60" y="129" width="20" height="20" rx="3" fill="#f47230"/>
+<text x="90.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">Before: badkeys だけ</text>
+<rect x="508" y="129" width="20" height="20" rx="3" fill="#257de0"/>
+<text x="538.0" y="145.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">After: batch GCD の結果を足す</text>
+<text x="380.0" y="262.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">素数が近い（240 鍵）</text>
+<rect x="400" y="210" width="320.0" height="40" rx="4" fill="#f47230"/>
+<text x="732.0" y="238.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">50%（120/240）</text>
+<rect x="400" y="256" width="320.0" height="40" rx="4" fill="#257de0"/>
+<text x="732.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">50%（120/240）</text>
+<text x="380.0" y="400.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">素数を共有（100 鍵）</text>
+<rect x="400" y="348" width="2.0" height="40" rx="4" fill="#f47230"/>
+<text x="414.0" y="376.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0%（0/100）</text>
+<rect x="400" y="394" width="640.0" height="40" rx="4" fill="#257de0"/>
+<text x="1052.0" y="422.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">100%（100/100）</text>
+<text x="380.0" y="538.0" font-family="Noto Sans CJK JP, sans-serif" font-size="22" fill="#191919" text-anchor="end" font-weight="700">正常・対照（1,000 鍵）</text>
+<rect x="400" y="486" width="2.0" height="40" rx="4" fill="#f47230"/>
+<text x="414.0" y="514.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0%（0/1000）</text>
+<rect x="400" y="532" width="2.0" height="40" rx="4" fill="#257de0"/>
+<text x="414.0" y="560.0" font-family="Noto Sans CJK JP, sans-serif" font-size="20" fill="#191919" text-anchor="start" font-weight="400">0%（0/1000）</text>
+<line x1="400" x2="400" y1="200" y2="584" stroke="#666666"/>
+<text x="60.0" y="690.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">素数が近い群で検出されたのは、差が 2^516 以下の 6 段階（全鍵）。2^517 以上の 6 段階は 1 鍵も検出されない</text>
+</svg>

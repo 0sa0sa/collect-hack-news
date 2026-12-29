@@ -1,0 +1,77 @@
+# Weak RSA keys, synthetic only. The article (Hanno Böck, 2026-12-28) found passport-issuing
+# certificates whose RSA keys fall to Fermat factoring (primes too close) or to a GCD with other
+# keys (a shared prime). Here: keys we generate ourselves from fixed text seeds (lab/keys.py),
+# 2048-bit, in three groups: close primes (q - p ~ 2^k, 12 values of k, 20 keys each), 50 pairs
+# sharing a prime, and 1,000 normal keys. No real certificate or key is fetched or analysed, and
+# no private key is written to disk: only public moduli, inside the sandbox.
+# before: check each key on its own (badkeys 0.0.24, and Fermat's method)
+# after:  check the keys as a set (batch GCD), then give badkeys the primes it found
+# `uv run digest term weak-rsa-fermat-gcd`
+title = "弱い RSA 鍵を見つける: 1 鍵ずつの検査（badkeys・フェルマー法）と、鍵の集合での batch GCD"
+
+[fetch]  # the only phase with network: badkeys and its dependencies from PyPI, pinned by version + sha256
+cmd = ["pip download -q --no-deps --only-binary=:all: --require-hashes -r requirements.txt -d /work/cache/wheels"]
+
+[[side]]
+name = "before"
+title = "Before: 1 鍵ずつ調べる（badkeys 0.0.24 とフェルマー法）"
+dir = "lab"
+show = ["lab/lab.py#L51-L64", "lab/keys.py#L35-L44"]
+artifacts = ["lab/results/before/*.json"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-warn-script-location --no-deps --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import badkeys, gmpy2, cryptography; print(\"badkeys\", badkeys.__version__, \"gmpy2\", gmpy2.version(), \"cryptography\", cryptography.__version__)'"
+  expect = "badkeys 0.0.24"
+
+  [[side.step]]
+  title = "健全性チェック（生成器・フェルマー法・GCD・badkeys が正しく動くか）"
+  cmd = "python3 lab.py sanity"
+  expect = "SANITY OK"
+
+  [[side.step]]
+  title = "3 群の 2048 ビット鍵 1,340 個を、固定した種から作る"
+  cmd = "python3 lab.py gen work/keys.json results/before/keygen.json"
+  expect = "1340 keys"
+
+  [[side.step]]
+  title = "badkeys で 1 鍵ずつ検査する（blocklist 以外の標準チェック）"
+  cmd = "python3 lab.py badkeys work/keys.json results/before/badkeys.json"
+  expect = "wrote results/before/badkeys.json"
+
+  [[side.step]]
+  title = "フェルマー法: 素数の差 2^k ごとに 5 鍵、回数と時間を測る"
+  cmd = "python3 lab.py fermat work/keys.json results/before/fermat.json"
+  expect = "wrote results/before/fermat.json"
+
+[[side]]
+name = "after"
+title = "After: 鍵の集合をまとめて調べる（batch GCD）"
+dir = "lab"
+show = ["lab/lab.py#L74-L84"]
+artifacts = ["lab/results/after/*.json"]
+
+  [[side.step]]
+  title = "固定した wheel をオフラインで入れ、版を確かめる"
+  cmd = "pip install -q --user --no-warn-script-location --no-deps --no-index --find-links /work/cache/wheels --require-hashes -r ../requirements.txt 2>&1 | grep -v notice; python3 -c 'import badkeys, gmpy2, cryptography; print(\"badkeys\", badkeys.__version__, \"gmpy2\", gmpy2.version(), \"cryptography\", cryptography.__version__)'"
+  expect = "badkeys 0.0.24"
+
+  [[side.step]]
+  title = "同じ種から、同じ 1,340 鍵を作る"
+  cmd = "python3 lab.py gen work/keys.json results/after/keygen.json"
+  expect = "1340 keys"
+
+  [[side.step]]
+  title = "batch GCD で 1,340 鍵をまとめて調べ、見つけた素数を badkeys に教えて再検査"
+  cmd = "python3 lab.py batch work/keys.json results/after/batch.json"
+  expect = "wrote results/after/batch.json"
+
+  [[side.step]]
+  title = "正常な鍵を足して 10,000 鍵の集合を作る（公開鍵 n だけ）"
+  cmd = "python3 lab.py bulk work/keys.json work/bulk.json"
+  expect = "10000 public moduli"
+
+  [[side.step]]
+  title = "鍵の数を変えて、batch GCD と総当たり GCD の時間を測る"
+  cmd = "python3 lab.py scale work/bulk.json results/after/scale.json"
+  expect = "wrote results/after/scale.json"
