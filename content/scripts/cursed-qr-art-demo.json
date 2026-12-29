@@ -1,0 +1,202 @@
+{
+  "title": "QR コードに絵を描く: 中央に貼る方法と終端の後ろで描く方法",
+  "scenes": [
+    {
+      "id": "before-versions",
+      "kind": "demo",
+      "heading": "Before: 版の確認",
+      "lines": [
+        "まずは Before、ふつうの QR の中央に絵を貼る方法なのだ。",
+        "最初のコマンドで、使う道具の版とQRのサイズを確認するのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "start",
+        "to": "before-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-sanity",
+      "kind": "demo",
+      "heading": "健全性チェック",
+      "lines": [
+        "次は測り方が正しいかの確認なのだ。ok の行が並ぶのを見てほしいのだ。",
+        "最後の行が「sanity: OK」なら、全部の確認が通っているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-2",
+        "to": "before-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-logo",
+      "kind": "demo",
+      "heading": "絵を貼る円を広げる",
+      "lines": [
+        "絵を中央の円に貼り、読めなくなるまで円を広げていくのだ。",
+        "表の「picture shown」の列が、顔の中で絵と一致した割合なのだ。",
+        "いちばん強い H でも 69.0% 止まりで、L では 55.0% なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-margin",
+      "kind": "demo",
+      "heading": "Before の余力",
+      "lines": [
+        "仕上がった QR に、あと何個傷を足しても読めるかを数えるのだ。",
+        "logo の行は 2〜8 個。絵なしの clean よりずっと少ないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-4",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "before-wrap",
+      "kind": "demo",
+      "heading": "Before のまとめ",
+      "lines": [
+        "貼る方法では、絵の分の間違いを全部誤り訂正が直しているのだ。",
+        "だから絵は少ししか入らず、余力もほとんど残らないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-sum",
+        "to": "after"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-versions",
+      "kind": "demo",
+      "heading": "After: 版の確認",
+      "lines": [
+        "ここから After、終端の後ろの自由なビットで絵を描く方法なのだ。",
+        "同じく、まず版の確認から始めるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after",
+        "to": "after-2"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-regions",
+      "kind": "demo",
+      "heading": "部位の地図",
+      "lines": [
+        "部位を 1 つずつ反転して、読めた割合を表にしているのだ。",
+        "timing の行は全部反転しても読めて、finder は 10% でも危ないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-2",
+        "to": "after-3"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-art",
+      "kind": "demo",
+      "heading": "pad と qart と対照",
+      "lines": [
+        "L の qart の行を見ると、絵の一致は 94.5% まで上がるのだ。",
+        "限界を 1 つ超えた control の行は、どちらも 0/20 で読めないのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-4"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-margin",
+      "kind": "demo",
+      "heading": "After の余力",
+      "lines": [
+        "また、あと何個の傷まで読めるかを数えるのだ。",
+        "qart の行は L で 16 個。絵なしの QR と同じ余力が残るのだ。",
+        "誤り訂正を t 個使った qart+ec100 の行は、余力が 0 なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-4",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-timing",
+      "kind": "demo",
+      "heading": "デコード時間",
+      "lines": [
+        "1 枚を読む時間は、zbar も zxing もどれも 1 ミリ秒未満なのだ。",
+        "絵を入れても、読むのが遅くなることはなかったのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-5",
+        "to": "after-6"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-samples",
+      "kind": "demo",
+      "heading": "記事用の画像",
+      "lines": [
+        "URL 00 で、4 レベル × 5 通りの画像を作っているのだ。",
+        "L の行は qart で 95%、H の行は誤り訂正を使って 85% なのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-6",
+        "to": "after-7"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-compare",
+      "kind": "demo",
+      "heading": "Before と並べる",
+      "lines": [
+        "上の表は、貼るなら H、描くなら L が有利なことを示すのだ。",
+        "下の表で、logo は余力が少なく、qart は絵なしと同じなのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "after-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-wrap",
+      "kind": "demo",
+      "heading": "まとめ",
+      "lines": [
+        "終端の後ろを解けば、誤り訂正を使わずに絵がたくさん入るのだ。",
+        "誤り訂正を使えば絵は増えるけど、余力はその分減るのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-sum",
+        "to": "end"
+      },
+      "figure": null
+    }
+  ]
+}

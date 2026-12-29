@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620">
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">仕上がった QR の余力: あと何個ランダムに傷をつけても読めるか</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">データ領域のモジュールを 0,1,2,3,4,6,8,12,16,24,32,48,64,… 個反転。20 シードの中央値（2 つの読み取りの悪いほう）</text>
+<circle cx="68.0" cy="134.0" r="8" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"></circle>
+<text x="84.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">絵なしの QR</text>
+<circle cx="208.4" cy="134.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="224.4" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">Before: 中央に貼る</text>
+<rect x="432.0" y="126.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="456.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: 終端の後ろだけ（pad）</text>
+<path d="M68.0,156.0 L78.0,166.0 L68.0,176.0 L58.0,166.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"></path>
+<text x="84.0" y="172.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: 線形代数で狙う（qart）</text>
+<path d="M406.0,156.0 L416.0,174.0 L396.0,174.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"></path>
+<text x="422.0" y="172.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: qart ＋ 誤り訂正を t 個</text>
+<line x1="260.0" x2="260.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="260.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="375.0" x2="375.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="375.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<line x1="490.0" x2="490.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="490.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<line x1="605.0" x2="605.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="605.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<line x1="720.0" x2="720.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="720.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">32</text>
+<line x1="835.0" x2="835.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="835.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<line x1="950.0" x2="950.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="950.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">48</text>
+<line x1="1065.0" x2="1065.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="1065.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">56</text>
+<line x1="1180.0" x2="1180.0" y1="201" y2="539" stroke="#e5e5e5"/>
+<text x="1180.0" y="565.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">64</text>
+<text x="236.0" y="241.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 L（約 7%）</text>
+<line x1="260" x2="1180" y1="235" y2="235" stroke="#e5e5e5"/>
+<circle cx="490.0" cy="223.0" r="8" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"><title>L 絵なしの QR: 16 個</title></circle>
+<circle cx="331.9" cy="223.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>L Before: 中央に貼る: 5 個</title></circle>
+<rect x="482.0" y="221.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>L After: 終端の後ろだけ（pad）: 16 個</title></rect>
+<path d="M490.0,225.0 L500.0,235.0 L490.0,245.0 L480.0,235.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>L After: 線形代数で狙う（qart）: 16 個</title></path>
+<path d="M260.0,213.0 L270.0,231.0 L250.0,231.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>L After: qart ＋ 誤り訂正を t 個: 0 個</title></path>
+<text x="236.0" y="329.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 M（約 15%）</text>
+<line x1="260" x2="1180" y1="323" y2="323" stroke="#e5e5e5"/>
+<circle cx="605.0" cy="311.0" r="8" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"><title>M 絵なしの QR: 24 個</title></circle>
+<circle cx="288.8" cy="311.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>M Before: 中央に貼る: 2 個</title></circle>
+<rect x="597.0" y="309.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>M After: 終端の後ろだけ（pad）: 24 個</title></rect>
+<path d="M605.0,313.0 L615.0,323.0 L605.0,333.0 L595.0,323.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>M After: 線形代数で狙う（qart）: 24 個</title></path>
+<path d="M260.0,301.0 L270.0,319.0 L250.0,319.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>M After: qart ＋ 誤り訂正を t 個: 0 個</title></path>
+<text x="236.0" y="417.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 Q（約 25%）</text>
+<line x1="260" x2="1180" y1="411" y2="411" stroke="#e5e5e5"/>
+<circle cx="720.0" cy="399.0" r="8" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"><title>Q 絵なしの QR: 32 個</title></circle>
+<circle cx="281.6" cy="399.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Q Before: 中央に貼る: 1.5 個</title></circle>
+<rect x="712.0" y="397.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Q After: 終端の後ろだけ（pad）: 32 個</title></rect>
+<path d="M720.0,401.0 L730.0,411.0 L720.0,421.0 L710.0,411.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Q After: 線形代数で狙う（qart）: 32 個</title></path>
+<path d="M260.0,389.0 L270.0,407.0 L250.0,407.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Q After: qart ＋ 誤り訂正を t 個: 0 個</title></path>
+<text x="236.0" y="505.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 H（約 30%）</text>
+<line x1="260" x2="1180" y1="499" y2="499" stroke="#e5e5e5"/>
+<circle cx="950.0" cy="487.0" r="8" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"><title>H 絵なしの QR: 48 個</title></circle>
+<circle cx="375.0" cy="487.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>H Before: 中央に貼る: 8 個</title></circle>
+<rect x="1057.0" y="479.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>H After: 終端の後ろだけ（pad）: 56 個</title></rect>
+<path d="M950.0,483.0 L960.0,493.0 L950.0,503.0 L940.0,493.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>H After: 線形代数で狙う（qart）: 48 個</title></path>
+<path d="M260.0,477.0 L270.0,495.0 L250.0,495.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>H After: qart ＋ 誤り訂正を t 個: 0 個</title></path>
+</svg>

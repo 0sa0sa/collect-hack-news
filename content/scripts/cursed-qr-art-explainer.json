@@ -1,0 +1,229 @@
+{
+  "title": "QR コードはどこまで絵にできるか",
+  "scenes": [
+    {
+      "id": "title",
+      "kind": "title",
+      "heading": "QR に絵を描く",
+      "lines": [
+        "QR コードにどこまで絵を描けるか、試したのだ。",
+        "中央に絵を貼る方法と、読まれないビットで描く方法を比べるのだ。",
+        "顔の絵で、どれだけ絵が出て、どれだけ丈夫かを数えたのだ。"
+      ],
+      "svg": null,
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "premise-modules",
+      "kind": "diagram",
+      "heading": "QR コードの部品",
+      "lines": [
+        "QR コードは、白と黒の小さな四角、モジュールの集まりなのだ。",
+        "今回のバージョン 7 は、45 かける 45 マスなのだ。",
+        "3 隅の回の字や点線は、読み取りのための目印なのだ。",
+        "残りの 1,568 マスが、中身を入れるデータ領域なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>QR コードの部品</text><rect x='80' y='140' width='420' height='420' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><rect x='95' y='155' width='90' height='90' fill='#0f172a'/><rect x='108' y='168' width='64' height='64' fill='#ffffff'/><rect x='121' y='181' width='38' height='38' fill='#0f172a'/><rect x='395' y='155' width='90' height='90' fill='#0f172a'/><rect x='408' y='168' width='64' height='64' fill='#ffffff'/><rect x='421' y='181' width='38' height='38' fill='#0f172a'/><rect x='95' y='455' width='90' height='90' fill='#0f172a'/><rect x='108' y='468' width='64' height='64' fill='#ffffff'/><rect x='121' y='481' width='38' height='38' fill='#0f172a'/><line x1='195' y1='230' x2='385' y2='230' stroke='#0f172a' stroke-width='10' stroke-dasharray='10 10'/><line x1='170' y1='255' x2='170' y2='445' stroke='#0f172a' stroke-width='10' stroke-dasharray='10 10'/><rect x='360' y='420' width='40' height='40' fill='#0f172a'/><rect x='366' y='426' width='28' height='28' fill='#ffffff'/><rect x='374' y='434' width='12' height='12' fill='#0f172a'/><text x='300' y='360' text-anchor='middle' font-size='30' fill='#2563eb'>データ</text><text x='290' y='610' text-anchor='middle' font-size='28' fill='#64748b'>バージョン 7：45×45</text><text x='580' y='200' font-size='28'>ファインダー：3 隅の回の字</text><text x='580' y='280' font-size='28'>タイミング：白黒の点線</text><text x='580' y='360' font-size='28'>アライメント：小さな回の字</text><text x='580' y='440' font-size='28' fill='#2563eb'>データ領域：1,568 マス</text><text x='580' y='540' font-size='28' fill='#64748b'>目印と中身に分かれている</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "QR コードは読み取り用の目印と、中身のデータ領域でできている",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-ec",
+      "kind": "diagram",
+      "heading": "誤り訂正のレベル",
+      "lines": [
+        "データには誤り訂正という、直すための予備が付いているのだ。",
+        "強さは L・M・Q・H の 4 段階で、H がいちばん強いのだ。",
+        "ブロックごとに t 個まで直せて、t+1 個で読めなくなるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>誤り訂正のレベル</text><text x='60' y='125' font-size='26' fill='#64748b'>直せる割合の目安</text><text x='100' y='200' font-size='32' font-weight='bold'>L</text><rect x='160' y='160' width='140' height='56' fill='#2563eb'/><text x='320' y='200' font-size='28'>約 7%</text><text x='100' y='280' font-size='32' font-weight='bold'>M</text><rect x='160' y='240' width='300' height='56' fill='#2563eb'/><text x='480' y='280' font-size='28'>約 15%</text><text x='100' y='360' font-size='32' font-weight='bold'>Q</text><rect x='160' y='320' width='500' height='56' fill='#2563eb'/><text x='680' y='360' font-size='28'>約 25%</text><text x='100' y='440' font-size='32' font-weight='bold'>H</text><rect x='160' y='400' width='600' height='56' fill='#2563eb'/><text x='780' y='440' font-size='28'>約 30%</text><text x='100' y='540' font-size='30'>ブロックごとに t 個まで直せる</text><text x='100' y='600' font-size='26' fill='#64748b'>L：t=10、2 ブロック　H：t=13、5 ブロック</text><text x='100' y='660' font-size='28' fill='#dc2626'>t+1 個で、その QR は読めない</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "誤り訂正は 4 段階。ブロックごとに t 個までの間違いを直せる",
+        "after_heading": "はじめに読む前提"
+      }
+    },
+    {
+      "id": "premise-terminator",
+      "kind": "diagram",
+      "heading": "終端の後ろは自由",
+      "lines": [
+        "データの最後には、ここで終わりという印、終端があるのだ。",
+        "読み取りは終端で止まるので、その後ろのビットは中身に関係ないのだ。",
+        "ただし誤り訂正は、その後ろも含めて計算されているのだ。",
+        "誤り訂正は排他的論理和の足し算なので、連立方程式で解けるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>終端の後ろは読まれない</text><rect x='60' y='180' width='340' height='90' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='230' y='235' text-anchor='middle' font-size='26'>URL（29 バイト）</text><rect x='400' y='180' width='140' height='90' fill='#0f172a'/><text x='470' y='235' text-anchor='middle' font-size='26' fill='#ffffff'>終端</text><rect x='540' y='180' width='360' height='90' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='720' y='235' text-anchor='middle' font-size='26'>終端の後ろ</text><rect x='900' y='180' width='320' height='90' fill='#ffedd5' stroke='#ea580c' stroke-width='2'/><text x='1060' y='235' text-anchor='middle' font-size='26'>誤り訂正</text><text x='230' y='320' text-anchor='middle' font-size='28' fill='#2563eb'>中身</text><text x='720' y='320' text-anchor='middle' font-size='28' fill='#16a34a'>読み取りは無視</text><text x='1060' y='320' text-anchor='middle' font-size='28' fill='#ea580c'>後ろも含めて計算</text><rect x='160' y='400' width='960' height='220' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='640' y='480' text-anchor='middle' font-size='30'>誤り訂正のビット ＝ データのビットの XOR</text><text x='640' y='560' text-anchor='middle' font-size='32' fill='#2563eb'>→ 連立方程式にして解ける</text></g></svg>",
+      "clip": null,
+      "figure": null
+    },
+    {
+      "id": "approaches",
+      "kind": "diagram",
+      "heading": "Before と After",
+      "lines": [
+        "きっかけは、40C3 というハッカーの大会の講演なのだ。",
+        "Before は、ふつうの QR の中央に絵を上書きする方法なのだ。",
+        "After は、終端の後ろを未知数にして、絵に合うよう解く方法なのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>Before と After</text><rect x='60' y='130' width='560' height='520' fill='#f8fafc' stroke='#64748b' stroke-width='2'/><text x='90' y='190' font-size='34' font-weight='bold'>Before：中央に貼る</text><text x='90' y='270' font-size='28'>① ふつうの QR を作る</text><text x='90' y='350' font-size='28'>② 中央の円を絵で上書き</text><text x='90' y='430' font-size='28'>③ 間違いは誤り訂正が直す</text><text x='90' y='510' font-size='28'>④ 円を限界まで広げる</text><text x='90' y='610' font-size='28' fill='#dc2626'>誤り訂正を使い切る</text><rect x='660' y='130' width='560' height='520' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='690' y='190' font-size='34' font-weight='bold' fill='#2563eb'>After：解いて描く</text><text x='690' y='270' font-size='28'>① URL を終端で閉じる</text><text x='690' y='350' font-size='28'>② 後ろのビットを未知数に</text><text x='690' y='430' font-size='28'>③ 絵の色を式にする</text><text x='690' y='510' font-size='28'>④ 消去法で解く</text><text x='690' y='610' font-size='28' fill='#2563eb'>間違いは 0 個</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "中央に貼る Before と、自由なビットを解いて描く After",
+        "after_heading": "何を試したか"
+      }
+    },
+    {
+      "id": "before-method",
+      "kind": "diagram",
+      "heading": "Before の測り方",
+      "lines": [
+        "Before では、中央の円を少しずつ広げていったのだ。",
+        "読めた最後の円で、絵がどれだけ出たかを測るのだ。",
+        "誤り訂正 H でも、半径 11 マスが限界だったのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>Before：円を広げて限界を探す</text><rect x='100' y='160' width='260' height='260' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='230' cy='290' r='40' fill='#93c5fd'/><rect x='510' y='160' width='260' height='260' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='640' cy='290' r='80' fill='#93c5fd' stroke='#2563eb' stroke-width='4'/><rect x='920' y='160' width='260' height='260' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><circle cx='1050' cy='290' r='120' fill='#93c5fd' stroke='#dc2626' stroke-width='4'/><line x1='370' y1='290' x2='500' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='780' y1='290' x2='910' y2='290' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><text x='230' y='480' text-anchor='middle' font-size='28'>小さい円：読める</text><text x='640' y='480' text-anchor='middle' font-size='28' fill='#2563eb'>半径 11：限界</text><text x='1050' y='480' text-anchor='middle' font-size='28' fill='#dc2626'>広げすぎ：読めない</text><text x='640' y='590' text-anchor='middle' font-size='34'>H でも絵の一致は 69.0%</text><text x='640' y='650' text-anchor='middle' font-size='26' fill='#64748b'>20 URL × 4 レベルで測定</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "Before は絵を貼る円を広げ、読めた最後の円で測る",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "demo-before",
+      "kind": "demo",
+      "heading": "円を広げる実行",
+      "lines": [
+        "ここでは 20 個の URL と 4 つのレベルで、円を広げているのだ。",
+        "表の picture shown の列が、顔の中で絵と一致した割合なのだ。",
+        "L は 55.0%、H でも 69.0% までしか出なかったのだ。",
+        "次の余力の表では、Before はあと 2〜8 個の傷で読めなくなるのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "before-3",
+        "to": "before-sum"
+      },
+      "figure": null
+    },
+    {
+      "id": "after-method",
+      "kind": "diagram",
+      "heading": "After の解き方",
+      "lines": [
+        "After では、顔の中心に近いマスから順に、色の式を作るのだ。",
+        "前の式と独立なら採用、そうでなければ飛ばすのだ。",
+        "自由なビットは、L で 1,000 個、H では 280 個しかないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#64748b'/></marker></defs><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>After：中心から順に式を積む</text><rect x='60' y='150' width='340' height='100' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='230' y='210' text-anchor='middle' font-size='28'>中心に近い順に選ぶ</text><rect x='470' y='150' width='340' height='100' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='210' text-anchor='middle' font-size='28'>色の式を作る</text><rect x='880' y='150' width='340' height='100' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='1050' y='210' text-anchor='middle' font-size='28'>前の式と独立？</text><line x1='400' y1='200' x2='465' y2='200' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='810' y1='200' x2='875' y2='200' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='1050' y1='250' x2='760' y2='335' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><line x1='1050' y1='250' x2='1100' y2='335' stroke='#64748b' stroke-width='4' marker-end='url(#a)'/><rect x='620' y='340' width='280' height='90' fill='#2563eb'/><text x='760' y='395' text-anchor='middle' font-size='28' fill='#ffffff'>独立 → 採用</text><rect x='960' y='340' width='280' height='90' fill='#f1f5f9' stroke='#64748b' stroke-width='2'/><text x='1100' y='395' text-anchor='middle' font-size='28'>従属 → 飛ばす</text><text x='80' y='530' font-size='30'>L：自由なビット 1,000 個</text><text x='80' y='590' font-size='30'>H：自由なビット 280 個</text><text x='80' y='660' font-size='26' fill='#64748b'>誤り訂正の場所にも絵を寄せられる</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "After は顔の中心に近い順に式を足し、消去法で解く",
+        "after_heading": "コードの Before / After"
+      }
+    },
+    {
+      "id": "art-result",
+      "kind": "diagram",
+      "heading": "絵の出た割合",
+      "lines": [
+        "結果は、Before と After で逆の傾向になったのだ。",
+        "Before は H が最良で 69.0%、After のキューアートは L で 94.5% なのだ。",
+        "誤り訂正を t 個まで使うと、どのレベルでも 85% を超えたのだ。",
+        "貼るなら H、描くなら L、ということなのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>顔の中で絵と一致した割合</text><rect x='700' y='112' width='24' height='24' fill='#94a3b8'/><text x='734' y='134' font-size='26'>貼る</text><rect x='840' y='112' width='24' height='24' fill='#2563eb'/><text x='874' y='134' font-size='26'>qart</text><rect x='980' y='112' width='24' height='24' fill='#1e3a8a'/><text x='1014' y='134' font-size='26'>qart＋t</text><line x1='170' y1='200' x2='1200' y2='200' stroke='#e2e8f0' stroke-width='2'/><line x1='170' y1='400' x2='1200' y2='400' stroke='#e2e8f0' stroke-width='2'/><text x='160' y='210' text-anchor='end' font-size='26' fill='#64748b'>100%</text><text x='160' y='410' text-anchor='end' font-size='26' fill='#64748b'>50%</text><rect x='200' y='380' width='60' height='220' fill='#94a3b8'/><rect x='270' y='222' width='60' height='378' fill='#2563eb'/><rect x='340' y='212.8' width='60' height='387.2' fill='#1e3a8a'/><rect x='450' y='358.4' width='60' height='241.6' fill='#94a3b8'/><rect x='520' y='250.4' width='60' height='349.6' fill='#2563eb'/><rect x='590' y='235.2' width='60' height='364.8' fill='#1e3a8a'/><rect x='700' y='326' width='60' height='274' fill='#94a3b8'/><rect x='770' y='302' width='60' height='298' fill='#2563eb'/><rect x='840' y='251.2' width='60' height='348.8' fill='#1e3a8a'/><rect x='950' y='324' width='60' height='276' fill='#94a3b8'/><rect x='1020' y='344.8' width='60' height='255.2' fill='#2563eb'/><rect x='1090' y='259.6' width='60' height='340.4' fill='#1e3a8a'/><text x='230' y='370' text-anchor='middle' font-size='26'>55.0</text><text x='300' y='212' text-anchor='middle' font-size='26'>94.5</text><text x='370' y='203' text-anchor='middle' font-size='26'>96.8</text><text x='980' y='314' text-anchor='middle' font-size='26'>69.0</text><text x='1050' y='335' text-anchor='middle' font-size='26'>63.8</text><text x='1120' y='250' text-anchor='middle' font-size='26'>85.1</text><line x1='170' y1='600' x2='1200' y2='600' stroke='#0f172a' stroke-width='2'/><text x='300' y='645' text-anchor='middle' font-size='30' font-weight='bold'>L</text><text x='550' y='645' text-anchor='middle' font-size='30' font-weight='bold'>M</text><text x='800' y='645' text-anchor='middle' font-size='30' font-weight='bold'>Q</text><text x='1050' y='645' text-anchor='middle' font-size='30' font-weight='bold'>H</text><text x='1220' y='695' text-anchor='end' font-size='26' fill='#64748b'>20 URL の中央値</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "貼る方法は H が最良、解いて描く方法は L が最良",
+        "after_heading": "絵がどれだけ出たか"
+      }
+    },
+    {
+      "id": "demo-after",
+      "kind": "demo",
+      "heading": "After の実行",
+      "lines": [
+        "ここでは終端の後ろを使う方法と、誤り訂正を使う方法を試しているのだ。",
+        "2 つの読み取りの列は、どの方法でも 20 枚中 20 枚読めているのだ。",
+        "対照の t+1 の行だけは、どちらも 0 枚。理屈どおりなのだ。",
+        "続く余力の表では、キューアートは絵なしと同じ 16 個まで耐えたのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-3",
+        "to": "after-5"
+      },
+      "figure": null
+    },
+    {
+      "id": "margin",
+      "kind": "diagram",
+      "heading": "絵を入れた後の余力",
+      "lines": [
+        "キューアートは誤り訂正を使わないので、余力は絵なしと同じなのだ。",
+        "誤り訂正を t 個使うと、余力は 0 になってしまうのだ。",
+        "画面では読めても、少しの汚れで読めなくなるかもしれないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>絵を入れた後の余力（L）</text><text x='60' y='122' font-size='26' fill='#64748b'>あと何個の反転まで読めたか（中央値）</text><text x='280' y='185' text-anchor='end' font-size='28'>絵なし</text><rect x='300' y='150' width='640' height='50' fill='#94a3b8'/><text x='956' y='185' font-size='28'>16</text><text x='280' y='255' text-anchor='end' font-size='28'>Before 貼る</text><rect x='300' y='220' width='200' height='50' fill='#64748b'/><text x='516' y='255' font-size='28'>5</text><text x='280' y='325' text-anchor='end' font-size='28'>pad</text><rect x='300' y='290' width='640' height='50' fill='#93c5fd'/><text x='956' y='325' font-size='28'>16</text><text x='280' y='395' text-anchor='end' font-size='28'>qart</text><rect x='300' y='360' width='640' height='50' fill='#2563eb'/><text x='956' y='395' font-size='28'>16</text><text x='280' y='465' text-anchor='end' font-size='28'>qart＋t/2</text><rect x='300' y='430' width='320' height='50' fill='#2563eb'/><text x='636' y='465' font-size='28'>8</text><text x='280' y='535' text-anchor='end' font-size='28'>qart＋t</text><text x='316' y='535' font-size='28' fill='#dc2626'>0</text><text x='60' y='620' font-size='30' fill='#2563eb'>誤り訂正を使わなければ、絵なしと同じ</text><text x='60' y='675' font-size='30' fill='#dc2626'>t 個使うと余力は 0</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "誤り訂正を使わない qart は、絵なしと同じ余力が残る",
+        "after_heading": "絵を入れた後の余力"
+      }
+    },
+    {
+      "id": "regions",
+      "kind": "diagram",
+      "heading": "崩してよい部位",
+      "lines": [
+        "部位ごとに崩すと、タイミングの点線は全部反転しても読めたのだ。",
+        "アライメントを崩すと、ゼットクロッシングは読めても、ゼットバーは読めないのだ。",
+        "ファインダーは 1 割崩すだけで、ゼットクロッシングは読めなくなるのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>どの部位なら崩してよいか</text><text x='80' y='170' font-size='28' font-weight='bold'>部位</text><text x='470' y='170' font-size='28' font-weight='bold'>崩し方</text><text x='860' y='170' text-anchor='middle' font-size='28' font-weight='bold'>zbar</text><text x='1110' y='170' text-anchor='middle' font-size='28' font-weight='bold'>zxing-cpp</text><line x1='60' y1='195' x2='1220' y2='195' stroke='#0f172a' stroke-width='2'/><text x='80' y='265' font-size='28'>タイミング</text><text x='470' y='265' font-size='28'>全部反転</text><text x='860' y='265' text-anchor='middle' font-size='28' fill='#2563eb'>読める</text><text x='1110' y='265' text-anchor='middle' font-size='28' fill='#2563eb'>読める</text><line x1='60' y1='300' x2='1220' y2='300' stroke='#e2e8f0' stroke-width='2'/><text x='80' y='355' font-size='28'>アライメント</text><text x='470' y='355' font-size='28'>全部反転</text><text x='860' y='355' text-anchor='middle' font-size='28' fill='#dc2626'>読めない</text><text x='1110' y='355' text-anchor='middle' font-size='28' fill='#2563eb'>読める</text><line x1='60' y1='390' x2='1220' y2='390' stroke='#e2e8f0' stroke-width='2'/><text x='80' y='445' font-size='28'>ファインダー</text><text x='470' y='445' font-size='28'>10% 反転</text><text x='860' y='445' text-anchor='middle' font-size='28' fill='#64748b'>一部だけ</text><text x='1110' y='445' text-anchor='middle' font-size='28' fill='#dc2626'>読めない</text><line x1='60' y1='480' x2='1220' y2='480' stroke='#e2e8f0' stroke-width='2'/><text x='80' y='535' font-size='28'>形式情報（右上・左下）</text><text x='470' y='535' font-size='28'>全部反転</text><text x='860' y='535' text-anchor='middle' font-size='28' fill='#2563eb'>読める</text><text x='1110' y='535' text-anchor='middle' font-size='28' fill='#2563eb'>読める</text><text x='60' y='640' font-size='26' fill='#64748b'>誤り訂正 M・URL 00 の QR で測定</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "部位ごとの崩しやすさ。2 つのデコーダーで答えが違う部位がある",
+        "after_heading": "どの部位なら崩してよいか"
+      }
+    },
+    {
+      "id": "demo-compare",
+      "kind": "demo",
+      "heading": "並べて比べる",
+      "lines": [
+        "最後に Before と After を 1 枚の表に並べているのだ。",
+        "上の表の qart の列と、Before の列を見比べてほしいのだ。",
+        "下の表では、qart+ec100 の列が全部 0 になっているのだ。"
+      ],
+      "svg": null,
+      "clip": {
+        "from": "after-7",
+        "to": "end"
+      },
+      "figure": null
+    },
+    {
+      "id": "summary",
+      "kind": "diagram",
+      "heading": "まとめ",
+      "lines": [
+        "絵を描くなら、終端の後ろのビットを解く方法が強いのだ。",
+        "誤り訂正を使えば絵は増えるけど、そのぶん余力が減るのだ。",
+        "1 つのデコーダーで読めても、別のもので読めるとは限らないのだ。",
+        "印刷やスマホのカメラは、まだ試していないのだ。"
+      ],
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect width='1280' height='720' fill='#ffffff'/><g font-family='Noto Sans CJK JP, sans-serif' fill='#0f172a'><text x='60' y='80' font-size='40' font-weight='bold'>まとめ</text><rect x='60' y='120' width='680' height='540' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='90' y='180' font-size='32' font-weight='bold' fill='#2563eb'>分かったこと</text><text x='90' y='260' font-size='28'>貼るなら H、描くなら L</text><text x='90' y='340' font-size='28'>L で 94.5%、余力は絵なしと同じ</text><text x='90' y='420' font-size='28'>誤り訂正を t まで使うと余力 0</text><text x='90' y='500' font-size='28'>読める部位はデコーダーで違う</text><rect x='780' y='120' width='440' height='540' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='810' y='180' font-size='32' font-weight='bold' fill='#dc2626'>試していないこと</text><text x='810' y='260' font-size='28'>印刷とカメラ</text><text x='810' y='340' font-size='28'>スマホの読み取りアプリ</text><text x='810' y='420' font-size='28'>絵 1 種・バージョン 7 だけ</text></g></svg>",
+      "clip": null,
+      "figure": {
+        "caption": "分かったことと、まだ試していないこと",
+        "after_heading": "まとめ"
+      }
+    }
+  ]
+}

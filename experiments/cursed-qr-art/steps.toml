@@ -1,0 +1,82 @@
+# cursed-qr-art: how much of a QR code can be a picture, and which parts?
+# Talk: 40C3 "youre telling me a QR coded this?" (media.ccc.de/v/40c3-2813).
+# One payload family (20 URLs on example.com, 29 bytes), version 7 (45x45), EC L/M/Q/H, one smiley.
+# before: the usual way -- an ordinary code with the picture pasted over the centre (a "logo"),
+#         paid for entirely by error correction.
+# after:  the talk's way -- bits after the terminator are free; Reed-Solomon is linear, so those free
+#         bits can steer modules anywhere (qart); then spend the error-correction budget on purpose.
+# Readers: zbar 0.23.93 (Ubuntu package) via pyzbar 0.1.9, and zxing-cpp 3.2.3. Clean digital images.
+# `uv run digest term cursed-qr-art`
+title = "QR コードはどこまで絵にできるか: ロゴを貼る方法と、終端の後ろと誤り訂正で描く方法"
+
+[fetch]  # the only phase with network: PyPI wheels and one Ubuntu .deb, all pinned by SHA-256 (fetch.sh)
+cmd = ["bash fetch.sh"]
+
+[[side]]
+name = "before"
+title = "Before: ふつうの QR の中央に絵を貼る（ロゴと同じやり方）"
+dir = "lab"
+show = ["lab/art.py#L51-L58", "lab/bench.py#L203-L219"]
+artifacts = ["lab/results/before/*.json"]
+
+  [[side.step]]
+  title = "版の確認（固定した wheel と libzbar、ネットワークなし）"
+  cmd = "python3 bench.py versions"
+  expect = "zxing-cpp                              3.2.3"
+
+  [[side.step]]
+  title = "健全性チェック: 自作エンコーダー＝segno、無傷は読める、白紙は読めない、t 個までの誤りは直る"
+  cmd = "python3 bench.py sanity"
+  expect = "sanity: OK"
+
+  [[side.step]]
+  title = "絵を中央の円に貼り、読めなくなるまで円を広げる（20 URL × 4 レベル × マスク 1+8 通り）"
+  cmd = "python3 bench.py logo results/before/logo.json"
+  expect = "codes built: 20 payloads x 4 EC x (1 + 8 masks)"
+
+  [[side.step]]
+  title = "余力: 仕上がった QR に、あと何個ランダムな傷を足しても読めるか"
+  cmd = "python3 bench.py margin results/before/margin.json clean logo"
+  expect = "not readable even with 0 extra flips"
+
+[[side]]
+name = "after"
+title = "After: 終端の後ろの自由なビットと誤り訂正の予算で絵を描く"
+dir = "lab"
+show = ["lab/art.py#L80-L140", "lab/art.py#L142-L162"]
+artifacts = ["lab/results/after/*.json", "lab/results/after/samples/*.png", "lab/results/after/samples/*.json"]
+
+  [[side.step]]
+  title = "版の確認（固定した wheel と libzbar、ネットワークなし）"
+  cmd = "python3 bench.py versions"
+  expect = "zxing-cpp                              3.2.3"
+
+  [[side.step]]
+  title = "部位の地図: 1 つの部位だけを 10〜100% 反転させて読めるか（20 シード）"
+  cmd = "python3 bench.py regions results/after/regions.json 20"
+  expect = "mirrored"
+
+  [[side.step]]
+  title = "終端の後ろ（pad）、線形代数で狙う（qart）、誤り訂正を t/2・t 個使う、t+1 個（対照）"
+  cmd = "python3 bench.py art results/after/art.json"
+  expect = "codes built: 20 payloads x 4 EC x 5 methods"
+
+  [[side.step]]
+  title = "余力: 仕上がった QR に、あと何個ランダムな傷を足しても読めるか"
+  cmd = "python3 bench.py margin results/after/margin.json pad qart qart+ec50 qart+ec100"
+  expect = "not readable even with 0 extra flips"
+
+  [[side.step]]
+  title = "1 枚あたりのデコード時間（30 回の中央値）"
+  cmd = "python3 bench.py timing results/after/timing.json 30"
+  expect = "qart+ec100 H"
+
+  [[side.step]]
+  title = "記事用の画像を作る（URL 00、4 レベル × 5 通り）"
+  cmd = "python3 bench.py samples results/after/samples"
+  expect = "thumbnails: 4 EC levels x 5 methods"
+
+  [[side.step]]
+  title = "Before と After を並べる"
+  cmd = "python3 bench.py compare /work/out/lab/results/before/logo.json results/after/art.json /work/out/lab/results/before/margin.json results/after/margin.json"
+  expect = "extra random flips survived"

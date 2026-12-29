@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 850">
+<rect width="1280" height="850" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">どの部位なら崩しても読めるか（誤り訂正 M、1 つの部位だけを反転）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">マスの数字は読めた割合（%）。10〜50% は反転するモジュールを変えた 20 シード、100% は 1 通り。濃いほど読めた</text>
+<text x="500.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">zbar 0.23.93</text>
+<text x="540.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<text x="620.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<text x="700.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<text x="780.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="870.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="start" font-weight="700">zxing-cpp 3.2.3</text>
+<text x="910.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">10%</text>
+<text x="990.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">25%</text>
+<text x="1070.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<text x="1150.0" y="168.0" font-family="Noto Sans CJK JP, sans-serif" font-size="15" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="480.0" y="204.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">ファインダー（3 つ全部）（147）</text>
+<rect x="500" y="180" width="78" height="34" rx="2" fill="#6aabf1"><title>ファインダー（3 つ全部） 10% 反転, zbar: 25%</title></rect>
+<text x="539.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">25</text>
+<rect x="580" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 25% 反転, zbar: 0%</title></rect>
+<text x="619.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="660" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 10% 反転, zxing: 0%</title></rect>
+<text x="909.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="950" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 25% 反転, zxing: 0%</title></rect>
+<text x="989.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1030" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="180" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（3 つ全部） 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="203.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="244.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">ファインダー（右上の 1 つ）（49）</text>
+<rect x="500" y="220" width="78" height="34" rx="2" fill="#2370cd"><title>ファインダー（右上の 1 つ） 10% 反転, zbar: 65%</title></rect>
+<text x="539.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">65</text>
+<rect x="580" y="220" width="78" height="34" rx="2" fill="#9dc8f7"><title>ファインダー（右上の 1 つ） 25% 反転, zbar: 10%</title></rect>
+<text x="619.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">10</text>
+<rect x="660" y="220" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（右上の 1 つ） 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="220" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（右上の 1 つ） 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="220" width="78" height="34" rx="2" fill="#9dc8f7"><title>ファインダー（右上の 1 つ） 10% 反転, zxing: 15%</title></rect>
+<text x="909.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">15</text>
+<rect x="950" y="220" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（右上の 1 つ） 25% 反転, zxing: 0%</title></rect>
+<text x="989.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1030" y="220" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（右上の 1 つ） 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="220" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダー（右上の 1 つ） 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="243.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="284.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">ファインダーの白枠（45）</text>
+<rect x="500" y="260" width="78" height="34" rx="2" fill="#0e3d7e"><title>ファインダーの白枠 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="260" width="78" height="34" rx="2" fill="#0e3d7e"><title>ファインダーの白枠 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="260" width="78" height="34" rx="2" fill="#338ced"><title>ファインダーの白枠 50% 反転, zbar: 50%</title></rect>
+<text x="699.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">50</text>
+<rect x="740" y="260" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダーの白枠 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="260" width="78" height="34" rx="2" fill="#9dc8f7"><title>ファインダーの白枠 10% 反転, zxing: 20%</title></rect>
+<text x="909.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">20</text>
+<rect x="950" y="260" width="78" height="34" rx="2" fill="#cce3fd"><title>ファインダーの白枠 25% 反転, zxing: 5%</title></rect>
+<text x="989.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">5</text>
+<rect x="1030" y="260" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダーの白枠 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="260" width="78" height="34" rx="2" fill="#f2f2f2"><title>ファインダーの白枠 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="283.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="324.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">タイミングパターン（48）</text>
+<rect x="500" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 50% 反転, zbar: 100%</title></rect>
+<text x="699.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="740" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 100% 反転, zbar: 100%</title></rect>
+<text x="779.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="870" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="300" width="78" height="34" rx="2" fill="#0e3d7e"><title>タイミングパターン 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="323.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="364.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">アライメントパターン（150）</text>
+<rect x="500" y="340" width="78" height="34" rx="2" fill="#0e3d7e"><title>アライメントパターン 10% 反転, zbar: 95%</title></rect>
+<text x="539.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">95</text>
+<rect x="580" y="340" width="78" height="34" rx="2" fill="#6aabf1"><title>アライメントパターン 25% 反転, zbar: 35%</title></rect>
+<text x="619.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">35</text>
+<rect x="660" y="340" width="78" height="34" rx="2" fill="#6aabf1"><title>アライメントパターン 50% 反転, zbar: 25%</title></rect>
+<text x="699.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">25</text>
+<rect x="740" y="340" width="78" height="34" rx="2" fill="#f2f2f2"><title>アライメントパターン 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="340" width="78" height="34" rx="2" fill="#0e3d7e"><title>アライメントパターン 10% 反転, zxing: 95%</title></rect>
+<text x="909.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">95</text>
+<rect x="950" y="340" width="78" height="34" rx="2" fill="#0e3d7e"><title>アライメントパターン 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="340" width="78" height="34" rx="2" fill="#0e3d7e"><title>アライメントパターン 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="340" width="78" height="34" rx="2" fill="#0e3d7e"><title>アライメントパターン 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="363.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="404.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">形式情報（左上の写し）（15）</text>
+<rect x="500" y="380" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（左上の写し） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="380" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（左上の写し） 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="380" width="78" height="34" rx="2" fill="#1757ac"><title>形式情報（左上の写し） 50% 反転, zbar: 85%</title></rect>
+<text x="699.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">85</text>
+<rect x="740" y="380" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（左上の写し） 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="380" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（左上の写し） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="380" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（左上の写し） 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="380" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（左上の写し） 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="380" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（左上の写し） 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="403.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="444.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">形式情報（右上・左下の写し）（15）</text>
+<rect x="500" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="420" width="78" height="34" rx="2" fill="#1757ac"><title>形式情報（右上・左下の写し） 50% 反転, zbar: 80%</title></rect>
+<text x="699.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">80</text>
+<rect x="740" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 100% 反転, zbar: 100%</title></rect>
+<text x="779.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="870" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="420" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（右上・左下の写し） 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="443.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="484.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">形式情報（両方）（30）</text>
+<rect x="500" y="460" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（両方） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="460" width="78" height="34" rx="2" fill="#2370cd"><title>形式情報（両方） 25% 反転, zbar: 70%</title></rect>
+<text x="619.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">70</text>
+<rect x="660" y="460" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（両方） 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="460" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（両方） 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="460" width="78" height="34" rx="2" fill="#0e3d7e"><title>形式情報（両方） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="460" width="78" height="34" rx="2" fill="#9dc8f7"><title>形式情報（両方） 25% 反転, zxing: 10%</title></rect>
+<text x="989.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">10</text>
+<rect x="1030" y="460" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（両方） 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="460" width="78" height="34" rx="2" fill="#f2f2f2"><title>形式情報（両方） 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="483.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="524.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">型番情報（右上の写し）（18）</text>
+<rect x="500" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 50% 反転, zbar: 100%</title></rect>
+<text x="699.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="740" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 100% 反転, zbar: 100%</title></rect>
+<text x="779.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="870" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="500" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（右上の写し） 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="523.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="564.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">型番情報（左下の写し）（18）</text>
+<rect x="500" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 50% 反転, zbar: 100%</title></rect>
+<text x="699.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="740" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 100% 反転, zbar: 100%</title></rect>
+<text x="779.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="870" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="540" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（左下の写し） 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="563.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="604.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">型番情報（両方）（36）</text>
+<rect x="500" y="580" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（両方） 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="580" width="78" height="34" rx="2" fill="#6aabf1"><title>型番情報（両方） 25% 反転, zbar: 35%</title></rect>
+<text x="619.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">35</text>
+<rect x="660" y="580" width="78" height="34" rx="2" fill="#f2f2f2"><title>型番情報（両方） 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="580" width="78" height="34" rx="2" fill="#f2f2f2"><title>型番情報（両方） 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="580" width="78" height="34" rx="2" fill="#0e3d7e"><title>型番情報（両方） 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="580" width="78" height="34" rx="2" fill="#6aabf1"><title>型番情報（両方） 25% 反転, zxing: 35%</title></rect>
+<text x="989.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">35</text>
+<rect x="1030" y="580" width="78" height="34" rx="2" fill="#f2f2f2"><title>型番情報（両方） 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="580" width="78" height="34" rx="2" fill="#f2f2f2"><title>型番情報（両方） 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="603.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="644.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">常に黒の 1 マス（1）</text>
+<rect x="500" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 10% 反転, zbar: 100%</title></rect>
+<text x="539.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="580" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 25% 反転, zbar: 100%</title></rect>
+<text x="619.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="660" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 50% 反転, zbar: 100%</title></rect>
+<text x="699.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="740" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 100% 反転, zbar: 100%</title></rect>
+<text x="779.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="870" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 10% 反転, zxing: 100%</title></rect>
+<text x="909.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="950" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 25% 反転, zxing: 100%</title></rect>
+<text x="989.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1030" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 50% 反転, zxing: 100%</title></rect>
+<text x="1069.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<rect x="1110" y="620" width="78" height="34" rx="2" fill="#0e3d7e"><title>常に黒の 1 マス 100% 反転, zxing: 100%</title></rect>
+<text x="1149.0" y="643.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="400">100</text>
+<text x="480.0" y="684.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">データ: URL の部分（248）</text>
+<rect x="500" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 10% 反転, zbar: 0%</title></rect>
+<text x="539.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="580" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 25% 反転, zbar: 0%</title></rect>
+<text x="619.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="660" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 10% 反転, zxing: 0%</title></rect>
+<text x="909.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="950" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 25% 反転, zxing: 0%</title></rect>
+<text x="989.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1030" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="660" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: URL の部分 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="683.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="724.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">データ: 終端の後ろ（744）</text>
+<rect x="500" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 10% 反転, zbar: 0%</title></rect>
+<text x="539.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="580" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 25% 反転, zbar: 0%</title></rect>
+<text x="619.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="660" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 10% 反転, zxing: 0%</title></rect>
+<text x="909.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="950" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 25% 反転, zxing: 0%</title></rect>
+<text x="989.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1030" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="700" width="78" height="34" rx="2" fill="#f2f2f2"><title>データ: 終端の後ろ 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="723.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<text x="480.0" y="764.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="end" font-weight="400">誤り訂正の符号語（576）</text>
+<rect x="500" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 10% 反転, zbar: 0%</title></rect>
+<text x="539.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="580" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 25% 反転, zbar: 0%</title></rect>
+<text x="619.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="660" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 50% 反転, zbar: 0%</title></rect>
+<text x="699.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="740" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 100% 反転, zbar: 0%</title></rect>
+<text x="779.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="870" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 10% 反転, zxing: 0%</title></rect>
+<text x="909.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="950" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 25% 反転, zxing: 0%</title></rect>
+<text x="989.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1030" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 50% 反転, zxing: 0%</title></rect>
+<text x="1069.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+<rect x="1110" y="740" width="78" height="34" rx="2" fill="#f2f2f2"><title>誤り訂正の符号語 100% 反転, zxing: 0%</title></rect>
+<text x="1149.0" y="763.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#191919" text-anchor="middle" font-weight="400">0</text>
+</svg>

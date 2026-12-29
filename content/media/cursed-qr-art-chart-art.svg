@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600">
+<rect width="1280" height="600" fill="#ffffff"/>
+<text x="60.0" y="58.0" font-family="Noto Sans CJK JP, sans-serif" font-size="30" fill="#191919" text-anchor="start" font-weight="700">絵がどれだけ出たか（顔の円の中のデータモジュールのうち、絵と一致した割合）</text>
+<text x="60.0" y="92.0" font-family="Noto Sans CJK JP, sans-serif" font-size="18" fill="#666666" text-anchor="start" font-weight="400">20 個の URL の中央値。50% はでたらめと同じ。どの点も zbar と zxing-cpp の両方で読めた QR</text>
+<circle cx="68.0" cy="134.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"></circle>
+<text x="84.0" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">Before: 中央に貼る</text>
+<rect x="291.6" y="126.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"></rect>
+<text x="315.6" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: 終端の後ろだけ（pad）</text>
+<path d="M622.4,124.0 L632.4,134.0 L622.4,144.0 L612.4,134.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"></path>
+<text x="638.4" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: 線形代数で狙う（qart）</text>
+<path d="M960.4,124.0 L970.4,142.0 L950.4,142.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"></path>
+<text x="976.4" y="140.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#191919" text-anchor="start" font-weight="400">After: qart ＋ 誤り訂正を t 個</text>
+<line x1="260.0" x2="260.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="260.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">50%</text>
+<line x1="444.0" x2="444.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="444.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">60%</text>
+<line x1="628.0" x2="628.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="628.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">70%</text>
+<line x1="812.0" x2="812.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="812.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">80%</text>
+<line x1="996.0" x2="996.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="996.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">90%</text>
+<line x1="1180.0" x2="1180.0" y1="181" y2="519" stroke="#e5e5e5"/>
+<text x="1180.0" y="545.0" font-family="Noto Sans CJK JP, sans-serif" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="236.0" y="221.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 L（約 7%）</text>
+<line x1="260" x2="1180" y1="215" y2="215" stroke="#e5e5e5"/>
+<circle cx="352.8" cy="215.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>L Before: 中央に貼る: 55.0%</title></circle>
+<rect x="935.4" y="207.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>L After: 終端の後ろだけ（pad）: 87.1%</title></rect>
+<path d="M1079.7,205.0 L1089.7,215.0 L1079.7,225.0 L1069.7,215.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>L After: 線形代数で狙う（qart）: 94.5%</title></path>
+<path d="M1121.3,205.0 L1131.3,223.0 L1111.3,223.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>L After: qart ＋ 誤り訂正を t 個: 96.8%</title></path>
+<text x="352.8" y="199.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">55.0</text>
+<text x="1121.3" y="199.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">96.8</text>
+<text x="236.0" y="309.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 M（約 15%）</text>
+<line x1="260" x2="1180" y1="303" y2="303" stroke="#e5e5e5"/>
+<circle cx="452.1" cy="303.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>M Before: 中央に貼る: 60.4%</title></circle>
+<rect x="706.3" y="295.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>M After: 終端の後ろだけ（pad）: 74.7%</title></rect>
+<path d="M949.1,293.0 L959.1,303.0 L949.1,313.0 L939.1,303.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>M After: 線形代数で狙う（qart）: 87.4%</title></path>
+<path d="M1018.1,293.0 L1028.1,311.0 L1008.1,311.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>M After: qart ＋ 誤り訂正を t 個: 91.2%</title></path>
+<text x="452.1" y="287.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">60.4</text>
+<text x="1018.1" y="287.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">91.2</text>
+<text x="236.0" y="397.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 Q（約 25%）</text>
+<line x1="260" x2="1180" y1="391" y2="391" stroke="#e5e5e5"/>
+<circle cx="600.7" cy="391.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Q Before: 中央に貼る: 68.5%</title></circle>
+<rect x="577.6" y="383.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Q After: 終端の後ろだけ（pad）: 67.7%</title></rect>
+<path d="M710.5,381.0 L720.5,391.0 L710.5,401.0 L700.5,391.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Q After: 線形代数で狙う（qart）: 74.5%</title></path>
+<path d="M944.3,381.0 L954.3,399.0 L934.3,399.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>Q After: qart ＋ 誤り訂正を t 個: 87.2%</title></path>
+<text x="600.7" y="375.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">68.5</text>
+<text x="944.3" y="375.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">87.2</text>
+<text x="236.0" y="485.0" font-family="Noto Sans CJK JP, sans-serif" font-size="19" fill="#191919" text-anchor="end" font-weight="400">誤り訂正 H（約 30%）</text>
+<line x1="260" x2="1180" y1="479" y2="479" stroke="#e5e5e5"/>
+<circle cx="609.3" cy="479.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>H Before: 中央に貼る: 69.0%</title></circle>
+<rect x="397.8" y="471.0" width="16" height="16" rx="2" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>H After: 終端の後ろだけ（pad）: 57.9%</title></rect>
+<path d="M514.6,469.0 L524.6,479.0 L514.6,489.0 L504.6,479.0 Z" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>H After: 線形代数で狙う（qart）: 63.8%</title></path>
+<path d="M906.5,469.0 L916.5,487.0 L896.5,487.0 Z" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>H After: qart ＋ 誤り訂正を t 個: 85.1%</title></path>
+<text x="609.3" y="463.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">69.0</text>
+<text x="906.5" y="463.0" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#666666" text-anchor="middle" font-weight="400">85.1</text>
+</svg>

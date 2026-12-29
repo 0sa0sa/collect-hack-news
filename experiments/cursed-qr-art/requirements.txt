@@ -1,0 +1,12 @@
+# Wheels only (--only-binary=:all: --require-hashes --no-deps), sha256 from PyPI's JSON API.
+# zxing-cpp: official wheel of the zxing-cpp project (C++ ZXing port with Python bindings).
+zxing-cpp==3.2.3 \
+    --hash=sha256:5a7edff7e076e414741f200123f8edb9193ff329ef148e51702bd445f99ee193
+# pyzbar: pure-Python ctypes binding to libzbar (the library itself comes from Ubuntu, see fetch.sh).
+pyzbar==0.1.9 \
+    --hash=sha256:4559628b8192feb25766d954b36a3753baaf5c97c03135aec7e4a026036b475d
+# segno: pure-Python QR encoder, used only as a reference to check our own encoder bit for bit.
+segno==1.6.6 \
+    --hash=sha256:28c7d081ed0cf935e0411293a465efd4d500704072cdb039778a2ab8736190c7
+numpy==2.6.0 \
+    --hash=sha256:15da4b65ce6dec765761d0c82586a3af717ea968b87b7bc7c1e86652245508e4
