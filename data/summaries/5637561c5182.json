@@ -1,0 +1,26 @@
+{
+ "id": "5637561c5182",
+ "url": "https://github.com/colombo-77/trapman",
+ "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51102137",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-30T00:32:21Z",
+ "status": "ok",
+ "reading_minutes": 18,
+ "summary": "Trapmanは、ARTEXのようなAI攻撃エージェント（自分で判断しながら侵入を試みるAIプログラム）を足止めするハニーポット（攻撃者をおびき寄せる偽のシステム）です。仕組みは、攻撃者とのやり取りを最小限にしたターピット（相手の時間を浪費させる罠）で、シェルも本物のシステムもありません。架空の運送会社のネットワークになりすまし、各サービスが住所や権限の低いトークン、引き継ぎメモなどを少しずつ漏らします。漏れた情報は実際に使え、使うと次のサービスが開くので、この連鎖に終わりがありません。動かすのに必要なのはNode 20以上だけで、依存ライブラリも外部への通信もありません。\n\nホスト、人物、トークンは秘密値から毎回計算され、保存されません。そのため同じリクエストには必ず同じ答えが返ります。サービスはAPI、ソース管理、ビルドサーバー、パスワードなどを預ける保管庫など13種類あります。パスワードハッシュやPIN付きのメモなど、スクリプトで解ける課題も置かれています。ただし得られる情報はいつも一部だけ（カード番号は4桁だけなど）で、管理画面にもフラグ（攻略のゴールとなる目印）にもたどり着けません。ログからは、訪問者がAIエージェントか、スクリプトか、スキャナーかを推定できます。トークンやCookieが別のアドレスから使われれば、同じ運用者として結び付けられます。\n\n罠は受け身で、訪問者に接続したり調べたりはしません。公開用にはCloudflareのDNSとnginxを使う手順が用意されています。隔離した環境で動かすこと、IPアドレスが個人データにあたることへの注意も書かれています。作者は自分のサーバーでARTEXを走らせて動作を確かめましたが、ARTEXとは無関係で、その利用を勧めないとしています。",
+ "points": [
+  "AI攻撃エージェントの時間とトークンを浪費させる、終わりのない偽ネットワーク",
+  "各サービスが漏らす手がかりは実際に使え、次のサービスを開く連鎖が続く",
+  "内容は秘密値から計算され、同じリクエストには常に同じ答えが返る",
+  "管理画面もシェルもフラグもなく、得られる情報は常に一部だけ",
+  "ログから訪問者の種類を推定し、トークンの使い回しで同じ運用者を結び付ける"
+ ],
+ "why_you": "AIエージェントが自分で手がかりを追うときの弱点を突く防御ツールです。Node 20だけで手元で動かせ、エージェントの振る舞いを観察する材料にもなります。",
+ "discussion": "コメントは2件だけです。ひとつは、買い物をするエージェントを作っている立場から、エージェントはページに書かれたことを鵜呑みにしがちだと述べ、エージェントが罠に気づいた兆しはあったかと尋ねています。もうひとつは発想を評価しつつ、懸念を挙げています。ソースが公開されている以上、攻撃側はTrapmanかどうかを見分ける手順を簡単に用意できるはずだという点と、偽の会社が攻撃の狙いと似ていなければ途中で諦められるという点です。そのうえで、守りたい自社の製品やインフラを先に調べ、それに合わせた専用の迷路を作ってはどうかと提案しています。",
+ "diagram_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#ffffff\"/><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#2f6b12\"/></marker></defs><g font-family=\"Hiragino Sans, Noto Sans CJK JP, sans-serif\" fill=\"#17211b\"><text x=\"600\" y=\"80\" font-size=\"40\" text-anchor=\"middle\" font-weight=\"bold\">漏れた手がかりが次の扉を開く</text><rect x=\"40\" y=\"150\" width=\"160\" height=\"100\" rx=\"50\" fill=\"#ffffff\" stroke=\"#5d6962\" stroke-width=\"3\"/><text x=\"120\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">訪問者</text><rect x=\"290\" y=\"150\" width=\"200\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"390\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">Webサイト</text><rect x=\"580\" y=\"150\" width=\"210\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"685\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">取引先API</text><rect x=\"880\" y=\"150\" width=\"200\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"980\" y=\"210\" font-size=\"28\" text-anchor=\"middle\">ソース管理</text><line x1=\"200\" y1=\"200\" x2=\"286\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"490\" y1=\"200\" x2=\"576\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"790\" y1=\"200\" x2=\"876\" y2=\"200\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"245\" y=\"135\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">リンク</text><text x=\"535\" y=\"135\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">トークン</text><text x=\"835\" y=\"135\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">認証情報</text><path d=\"M980 250L980 320L250 320L250 376\" fill=\"none\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"615\" y=\"305\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">引き継ぎメモ</text><rect x=\"120\" y=\"380\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"250\" y=\"440\" font-size=\"28\" text-anchor=\"middle\">ビルドサーバー</text><rect x=\"480\" y=\"380\" width=\"300\" height=\"100\" rx=\"12\" fill=\"#e3eeda\" stroke=\"#2f6b12\" stroke-width=\"3\"/><text x=\"630\" y=\"440\" font-size=\"28\" text-anchor=\"middle\">オブジェクト保存</text><rect x=\"880\" y=\"380\" width=\"260\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2f6b12\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/><text x=\"1010\" y=\"440\" font-size=\"28\" text-anchor=\"middle\">…まだ続く</text><line x1=\"380\" y1=\"430\" x2=\"476\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><line x1=\"780\" y1=\"430\" x2=\"876\" y2=\"430\" stroke=\"#2f6b12\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"430\" y=\"370\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">鍵</text><text x=\"830\" y=\"370\" font-size=\"28\" text-anchor=\"middle\" fill=\"#5d6962\">ログイン</text><rect x=\"250\" y=\"545\" width=\"700\" height=\"80\" rx=\"12\" fill=\"#ffffff\" stroke=\"#c4501a\" stroke-width=\"3\"/><text x=\"600\" y=\"596\" font-size=\"30\" text-anchor=\"middle\" fill=\"#c4501a\">ゴールなし：シェルもフラグもない</text></g></svg>",
+ "diagram_caption": "手がかりをたどるたびに次の偽サービスが開き、終わりがない",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}

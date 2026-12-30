@@ -1,0 +1,26 @@
+{
+ "id": "754ffe805856",
+ "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+ "title": "A 26-year-old glibc bug that gives you root without a password",
+ "source": "hn",
+ "discussion_url": "https://news.ycombinator.com/item?id=51109070",
+ "picked_on": "2026-12-30",
+ "fetched_at": "2026-12-30T00:33:01Z",
+ "status": "ok",
+ "reading_minutes": 9,
+ "summary": "セキュリティ企業 Wakefield の研究者らが、glibc（多くの Linux ディストリビューションが使う標準 C ライブラリ）に、パスワードなしで root 権限を奪える脆弱性を見つけたと報告した。この種の攻撃をローカル権限昇格（一般ユーザーが管理者権限を得る攻撃）と呼ぶ。原因は、出力の文字コードを指定する環境変数 OUTPUT_CHARSET にある。setuid プログラム（実行すると所有者である root の権限で動くプログラム）でも、この変数が消されずに読まれていた。変数は 1999 年に追加されたが、2000 年に作られた「setuid 起動時に消す危険な環境変数」の一覧には入らないままだった。\n\n攻撃の流れは次のとおり。OUTPUT_CHARSET に UTF-7（7 ビット文字しか通らないメール向けの古い文字コード）を指定すると、翻訳メッセージ末尾の終端文字が印字可能な文字に変わる。そのため文字列がそこで終わらなくなる。さらに 2020 年の文字コード名パーサの変更により、攻撃者が変数に仕込んだ文字列がメッセージのすぐ後ろのメモリに残ることがあった。su などのプログラムは翻訳済みの文を fprintf の書式文字列として渡すため、書式文字列攻撃（書式指定を悪用してメモリを読み書きさせる攻撃）が成立する。\n\n研究者らは Debian、Ubuntu のデスクトップ版、RHEL、Fedora、Amazon Linux、Arch、openSUSE で root を取れたとしている。1 回の試行で失敗してもプログラムが落ちるだけなので、繰り返せば数秒から 30 分ほどで成功する。ただし翻訳ファイルが入っていることが条件で、musl を使う Alpine、言語パックのない Ubuntu サーバー、多くのコンテナは影響を受けない。修正は 2026 年 12 月 8 日に公開された。対策は glibc の更新である。",
+ "points": [
+  "setuid プログラムでも環境変数 OUTPUT_CHARSET が消されず、利用者が指定できた",
+  "UTF-7 変換で終端文字が「+AA」に変わり、メッセージの文字列が終わらなくなる",
+  "2020 年の変更で、仕込んだ文字列が翻訳文の直後のメモリに残るようになった",
+  "翻訳文が fprintf の書式として使われるため、書式文字列攻撃で root を取れる",
+  "主要ディストリで再現。12 月 8 日公開の glibc 更新で、この変数を無視するよう修正された"
+ ],
+ "why_you": "一致した興味トピックはありません。ただ、Linux のサーバーやデスクトップを使っている人にとっては、glibc の更新が必要かを確かめるきっかけになる記事です。",
+ "discussion": "多くのコメントが根本原因を論じた。UTF-7 や printf の %n（書き込みを行う書式指定）をやめるべきだという声、UTF-8 以外の文字コードの扱いを捨てるべきだという声、文字列処理の積み重ねが複雑さを隠すという指摘がある。setuid バイナリをなくすべきだという意見や、Rust での書き直し論もある。一方で Rust でも全部は解決しないという反論も出ている。記事については、AI が書いたようで読みにくく、glibc の公式勧告のほうが分かりやすいという批判がある。公開された実証コードは見当たらないという声も出た。成功率の低さやローカルでの操作が必要な点から、危険度を割り引く見方もある。「多くのシステムはまだ脆弱」という記事の主張に対しては、Debian・RHEL・Ubuntu はすでに修正済みだという反論がある。AI による脆弱性発見の広がりを指摘する声や、意図的なバックドアではないかと推測する声もある。",
+ "diagram_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'><rect width='1200' height='675' fill='#ffffff'/><defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#5d6962'/></marker></defs><g font-family='Hiragino Sans, Noto Sans CJK JP, sans-serif' fill='#17211b'><text x='600' y='80' font-size='40' text-anchor='middle'>root 取得までの流れ</text><rect x='50' y='140' width='340' height='150' rx='12' fill='#e3eeda'/><text x='220' y='200' font-size='28' text-anchor='middle' fill='#2f6b12'>1999 年</text><text x='220' y='250' font-size='28' text-anchor='middle'>setuid でも読まれる</text><rect x='430' y='140' width='340' height='150' rx='12' fill='#e3eeda'/><text x='600' y='200' font-size='28' text-anchor='middle' fill='#2f6b12'>2000 年 UTF-7</text><text x='600' y='250' font-size='28' text-anchor='middle'>終端文字が +AA に</text><rect x='810' y='140' width='340' height='150' rx='12' fill='#e3eeda'/><text x='980' y='200' font-size='28' text-anchor='middle' fill='#2f6b12'>2020 年 パーサ</text><text x='980' y='250' font-size='28' text-anchor='middle'>仕込んだ文字列が隣に</text><line x1='390' y1='215' x2='426' y2='215' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='770' y1='215' x2='806' y2='215' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><line x1='980' y1='290' x2='640' y2='376' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><rect x='240' y='380' width='340' height='150' rx='12' fill='#e3eeda'/><text x='410' y='440' font-size='28' text-anchor='middle' fill='#2f6b12'>fprintf の書式に</text><text x='410' y='490' font-size='28' text-anchor='middle'>書式文字列攻撃</text><rect x='630' y='380' width='340' height='150' rx='12' fill='#ffffff' stroke='#c4501a' stroke-width='4'/><text x='800' y='440' font-size='28' text-anchor='middle' fill='#c4501a'>root シェル</text><text x='800' y='490' font-size='28' text-anchor='middle'>パスワード不要</text><line x1='580' y1='455' x2='626' y2='455' stroke='#5d6962' stroke-width='4' marker-end='url(#a)'/><text x='600' y='610' font-size='28' text-anchor='middle' fill='#5d6962'>修正: setuid では OUTPUT_CHARSET を無視</text></g></svg>",
+ "diagram_caption": "21 年離れた 3 つの変更が重なって root 取得に至る",
+ "model": "claude-opus-5-5",
+ "prompt_version": "pick-summary.v3",
+ "origin": null
+}
