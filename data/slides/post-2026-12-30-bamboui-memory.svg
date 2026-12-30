@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="64" y="104" font-size="52" font-weight="bold">BamboUI「40 MiB」を GPU なしで検証</text>
+<text x="64" y="160" font-size="30" font-weight="bold" fill="#2f6b12">40 MiB は GPU なしで再現せず、CPU は egui の約3.6倍軽い</text>
+<line x1="64" y1="196" x2="1216" y2="196" stroke="#d8ded9" stroke-width="2"/>
+<text x="64" y="246" font-size="28" font-weight="bold">メモリ（RSS）</text>
+<text x="64" y="301" font-size="26" fill="#5d6962">主張値</text>
+<rect x="210" y="272" width="56" height="40" fill="#e3eeda" stroke="#2f6b12" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="278" y="301" font-size="26" fill="#5d6962">39.6 MiB</text>
+<text x="64" y="357" font-size="26">egui</text>
+<rect x="210" y="328" width="175" height="40" fill="#5d6962"/>
+<text x="397" y="357" font-size="26">124.55 MiB</text>
+<text x="64" y="413" font-size="26" font-weight="bold">BamboUI</text>
+<rect x="210" y="384" width="240" height="40" fill="#c4501a"/>
+<text x="462" y="413" font-size="26" font-weight="bold" fill="#c4501a">171.05 MiB</text>
+<text x="64" y="472" font-size="26" fill="#5d6962">主張値は実 GPU でドライバを絞った値</text>
+<line x1="640" y1="224" x2="640" y2="500" stroke="#d8ded9" stroke-width="2"/>
+<text x="672" y="246" font-size="28" font-weight="bold">CPU 使用率（1 コア = 100%）</text>
+<text x="672" y="301" font-size="26">egui</text>
+<rect x="810" y="272" width="260" height="40" fill="#5d6962"/>
+<text x="1082" y="301" font-size="26">137.75%</text>
+<text x="672" y="357" font-size="26" font-weight="bold">BamboUI</text>
+<rect x="810" y="328" width="71" height="40" fill="#2f6b12"/>
+<text x="893" y="357" font-size="26" font-weight="bold" fill="#2f6b12">37.75%</text>
+<text x="672" y="452" font-size="72" font-weight="bold" fill="#2f6b12">約 3.6 倍</text>
+<text x="672" y="496" font-size="26">BamboUI が egui より軽い</text>
+<line x1="64" y1="530" x2="1216" y2="530" stroke="#d8ded9" stroke-width="2"/>
+<rect x="64" y="562" width="12" height="12" fill="#c4501a"/>
+<text x="92" y="580" font-size="26">メモリは BamboUI のほうが大きい</text>
+<rect x="64" y="602" width="12" height="12" fill="#5d6962"/>
+<text x="92" y="620" font-size="26">描画ドライバの約 63 MiB は避けられない</text>
+<rect x="64" y="642" width="12" height="12" fill="#2f6b12"/>
+<text x="92" y="660" font-size="26">変わった所だけ描く作りが CPU に効く</text>
+</g>
+</svg>

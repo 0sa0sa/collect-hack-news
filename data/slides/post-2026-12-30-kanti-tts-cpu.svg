@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#17211b">
+<text x="48" y="104" font-size="52" font-weight="700">254 KBのニューラル読み上げを比べた</text>
+<text x="48" y="158" font-size="30" font-weight="700" fill="#2f6b12">KantiはPiperより速く軽く、3つで最も聞き取りやすい</text>
+<line x1="48" y1="190" x2="1232" y2="190" stroke="#d8ded9" stroke-width="2"/>
+<rect x="650" y="208" width="170" height="264" rx="12" fill="#e3eeda"/>
+<text x="395" y="244" font-size="28" font-weight="700" text-anchor="middle">espeak-ng</text>
+<text x="565" y="244" font-size="28" font-weight="700" text-anchor="middle">Piper</text>
+<text x="735" y="244" font-size="28" font-weight="700" text-anchor="middle" fill="#2f6b12">Kanti</text>
+<text x="395" y="278" font-size="26" text-anchor="middle" fill="#5d6962">規則合成</text>
+<text x="565" y="278" font-size="26" text-anchor="middle" fill="#5d6962">ニューラル</text>
+<text x="735" y="278" font-size="26" text-anchor="middle" fill="#5d6962">ニューラル</text>
+<line x1="48" y1="292" x2="820" y2="292" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="331" font-size="26">1秒分の合成時間</text>
+<text x="395" y="331" font-size="26" text-anchor="middle">0.53 ms</text>
+<text x="565" y="331" font-size="26" text-anchor="middle">58.2 ms</text>
+<text x="735" y="331" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">21.0 ms</text>
+<line x1="48" y1="352" x2="820" y2="352" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="391" font-size="26">メモリ（最大）</text>
+<text x="395" y="391" font-size="26" text-anchor="middle">6,996 KB</text>
+<text x="565" y="391" font-size="26" text-anchor="middle" fill="#c4501a">228,576 KB</text>
+<text x="735" y="391" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">2,192 KB</text>
+<line x1="48" y1="412" x2="820" y2="412" stroke="#d8ded9" stroke-width="2"/>
+<text x="48" y="451" font-size="26">単語誤り率</text>
+<text x="395" y="451" font-size="26" text-anchor="middle" fill="#c4501a">18.9%</text>
+<text x="565" y="451" font-size="26" text-anchor="middle">3.3%</text>
+<text x="735" y="451" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6b12">1.8%</text>
+<text x="48" y="512" font-size="26" fill="#5d6962">誤り率＝音声認識が聞き違えた単語の割合</text>
+<rect x="868" y="208" width="364" height="264" rx="12" fill="none" stroke="#d8ded9" stroke-width="2"/>
+<text x="1050" y="258" font-size="26" text-anchor="middle" fill="#5d6962">Kantiの速さ</text>
+<text x="1050" y="378" font-size="110" font-weight="700" text-anchor="middle" fill="#2f6b12">2.8倍</text>
+<text x="1050" y="438" font-size="26" text-anchor="middle" fill="#5d6962">Piper比・1コアで</text>
+<rect x="48" y="544" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="562" font-size="26">Piperの約1/100のメモリで動く</text>
+<rect x="48" y="589" width="14" height="14" fill="#2f6b12"/>
+<text x="76" y="607" font-size="26">無関係な文でも誤り率が最も低い</text>
+<rect x="48" y="634" width="14" height="14" fill="#c4501a"/>
+<text x="76" y="652" font-size="26">毎回同じ音。ビルド設定を変えると崩れる</text>
+</g>
+</svg>

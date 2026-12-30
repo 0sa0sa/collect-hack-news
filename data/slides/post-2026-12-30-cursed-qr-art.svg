@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#ffffff"/>
+<g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+<text x="48" y="104" font-size="52" font-weight="700" fill="#17211b">QR に絵を描く：貼るか、解くか</text>
+<text x="48" y="164" font-size="30" fill="#2f6b12" font-weight="700">URL の後ろの空きビットで描けば、絵は 94.5% で傷にも強いまま</text>
+<rect x="48" y="214" width="480" height="342" rx="16" fill="#ffffff" stroke="#d8ded9" stroke-width="3"/>
+<text x="78" y="258" font-size="28" font-weight="700" fill="#c4501a">Before：中央に絵を貼る</text>
+<text x="78" y="298" font-size="26" fill="#5d6962">誤り訂正（傷を直す力）は最強の H</text>
+<rect x="78" y="324" width="130" height="130" fill="#ffffff" stroke="#17211b" stroke-width="3"/>
+<rect x="86" y="332" width="30" height="30" fill="#17211b"/><rect x="94" y="340" width="14" height="14" fill="#ffffff"/>
+<rect x="170" y="332" width="30" height="30" fill="#17211b"/><rect x="178" y="340" width="14" height="14" fill="#ffffff"/>
+<rect x="86" y="416" width="30" height="30" fill="#17211b"/><rect x="94" y="424" width="14" height="14" fill="#ffffff"/>
+<rect x="126" y="334" width="8" height="8" fill="#17211b"/><rect x="182" y="378" width="8" height="8" fill="#17211b"/><rect x="186" y="430" width="8" height="8" fill="#17211b"/><rect x="92" y="384" width="8" height="8" fill="#17211b"/>
+<circle cx="143" cy="389" r="28" fill="#c4501a"/>
+<text x="240" y="360" font-size="26" fill="#17211b">絵の一致</text>
+<text x="240" y="430" font-size="64" font-weight="700" fill="#c4501a">69.0%</text>
+<text x="78" y="520" font-size="26" fill="#17211b">傷への余力：8 か所</text>
+<line x1="540" y1="385" x2="588" y2="385" stroke="#5d6962" stroke-width="6"/>
+<polygon points="602,385 584,372 584,398" fill="#5d6962"/>
+<rect x="612" y="214" width="620" height="342" rx="16" fill="#e3eeda" stroke="#2f6b12" stroke-width="3"/>
+<text x="642" y="258" font-size="28" font-weight="700" fill="#2f6b12">After：無視されるビットで描く</text>
+<text x="642" y="298" font-size="26" fill="#5d6962">URL の終わりより後ろは読み取りが無視</text>
+<rect x="642" y="324" width="130" height="130" fill="#ffffff" stroke="#17211b" stroke-width="3"/>
+<rect x="650" y="332" width="30" height="30" fill="#17211b"/><rect x="658" y="340" width="14" height="14" fill="#ffffff"/>
+<rect x="734" y="332" width="30" height="30" fill="#17211b"/><rect x="742" y="340" width="14" height="14" fill="#ffffff"/>
+<rect x="650" y="416" width="30" height="30" fill="#17211b"/><rect x="658" y="424" width="14" height="14" fill="#ffffff"/>
+<circle cx="707" cy="389" r="26" fill="none" stroke="#2f6b12" stroke-width="5"/>
+<circle cx="698" cy="382" r="4" fill="#2f6b12"/><circle cx="716" cy="382" r="4" fill="#2f6b12"/>
+<path d="M696 396 Q707 406 718 396" fill="none" stroke="#2f6b12" stroke-width="4"/>
+<text x="810" y="360" font-size="26" fill="#17211b">絵の一致（最弱の L）</text>
+<text x="810" y="450" font-size="96" font-weight="700" fill="#2f6b12">94.5%</text>
+<text x="642" y="520" font-size="26" fill="#17211b">傷への余力：16 か所＝絵なしと同じ</text>
+<rect x="48" y="584" width="378" height="80" rx="12" fill="#e3eeda"/>
+<text x="237" y="634" font-size="26" fill="#17211b" text-anchor="middle">貼るなら H、描くなら L</text>
+<rect x="451" y="584" width="378" height="80" rx="12" fill="#e3eeda"/>
+<text x="640" y="634" font-size="26" fill="#17211b" text-anchor="middle">誤り訂正を使い切ると余力 0</text>
+<rect x="854" y="584" width="378" height="80" rx="12" fill="#e3eeda"/>
+<text x="1043" y="634" font-size="26" fill="#17211b" text-anchor="middle">崩せる部位はソフトで違う</text>
+</g>
+</svg>
